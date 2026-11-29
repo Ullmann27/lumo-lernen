@@ -1,0 +1,145 @@
+name: LUMO Kart bounded Flutter and Android export preflight
+on:
+  push:
+    branches: [feature/apex-tiefenrausch-android-qa-20261129]
+    paths:
+      - .github/workflows/lumo-kart-reference-host-preflight.yml
+      - scripts/quality_refresh/verify_kart_android_preflight.py
+      - lib/features/kart_friends/kart_friend_ghost.dart
+permissions:
+  contents: read
+concurrency:
+  group: lumo-kart-host-preflight-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+jobs:
+  flutter-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          channel: stable
+          cache: true
+      - name: Preserve exact identity and resolve locked Flutter dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof
+          git rev-parse HEAD > quality-proof/FLUTTER-COMMIT.txt
+          sha256sum config/godot-source.json config/test-apk-request.json \
+            config/intelligence-2-0-apk-request.json pubspec.yaml > quality-proof/UNCHANGED-SOURCE.sha256
+          flutter pub get --enforce-lockfile
+      - name: Analyze actual Flutter source
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings \
+            2>&1 | tee quality-proof/FLUTTER-ANALYSIS.txt
+      - name: Run existing kart friends host lifecycle and save tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter test --no-pub --reporter expanded --timeout=60s --concurrency=2 \
+            test/kart_friend_ghost_test.dart test/kart_friends_ui_test.dart \
+            test/kart_online_settings_test.dart test/embedded_game_service_test.dart \
+            test/lumo3d_launcher_lifecycle_test.dart test/lumo_native_origin_return_test.dart \
+            test/local_backup_format_test.dart test/local_backup_flow_test.dart \
+            test/learning_profile_isolation_test.dart \
+            2>&1 | tee quality-proof/FLUTTER-HOST-TESTS.txt
+          sha256sum -c quality-proof/UNCHANGED-SOURCE.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LUMO-KART-FLUTTER-HOST-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
+  android-export-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Prepare exact compiler libraries and pinned Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p quality-proof "$RUNNER_TEMP/lumo-kart-native-preflight"
+          git rev-parse HEAD > quality-proof/FLUTTER-COMMIT.txt
+          sha256sum config/godot-source.json config/test-apk-request.json \
+            config/intelligence-2-0-apk-request.json pubspec.yaml > quality-proof/UNCHANGED-SOURCE.sha256
+          curl -fL --retry 2 --max-time 180 \
+            https://services.gradle.org/distributions/gradle-9.1.0-bin.zip \
+            -o "$RUNNER_TEMP/lumo-kart-native-preflight/gradle.zip"
+          printf '%s  %s\n' a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806 \
+            "$RUNNER_TEMP/lumo-kart-native-preflight/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/lumo-kart-native-preflight/gradle.zip" \
+            -d "$RUNNER_TEMP/lumo-kart-native-preflight"
+          echo "LUMO_KOTLIN_LIB_DIR=$RUNNER_TEMP/lumo-kart-native-preflight/gradle-9.1.0/lib" >> "$GITHUB_ENV"
+          bash scripts/install_godot_for_build.sh
+      - name: Exercise existing native ghost return and export safeguards
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import glob, os; assert glob.glob(os.environ["LUMO_KOTLIN_LIB_DIR"] + "/kotlin-compiler-embeddable-*.jar"), "Kotlin compiler missing"'
+          python3 -m unittest \
+            scripts.tests.test_kart_friends_contract \
+            scripts.tests.test_game_return_contract \
+            scripts.tests.test_embedded_android \
+            scripts.tests.test_prepare_android \
+            scripts.tests.test_export_embedded_game \
+            scripts.tests.test_recovered_import_cleanup \
+            scripts.tests.test_install_godot_version \
+            scripts.tests.test_install_ndk_for_build \
+            scripts.tests.test_unified_apk_abis \
+            scripts.tests.test_verify_kart_driver_package -v \
+            2>&1 | tee quality-proof/NATIVE-EXPORT-CONTRACTS.txt
+      - name: Inspect actual pinned AAR ABI alignment and Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          aar_base=https://repo.maven.apache.org/maven2/org/godotengine/godot/4.6.3.stable/godot-4.6.3.stable.aar
+          curl -fL --retry 2 --max-time 180 "$aar_base" \
+            -o "$RUNNER_TEMP/lumo-kart-native-preflight/godot.aar"
+          curl -fL --retry 2 --max-time 60 "$aar_base.sha1" \
+            -o "$RUNNER_TEMP/lumo-kart-native-preflight/godot.aar.sha1"
+          python3 scripts/quality_refresh/verify_kart_android_preflight.py \
+            --aar "$RUNNER_TEMP/lumo-kart-native-preflight/godot.aar" \
+            --aar-sha1 "$RUNNER_TEMP/lumo-kart-native-preflight/godot.aar.sha1" \
+            --sdk-root "$ANDROID_SDK_ROOT" \
+            --expected-godot-revision a67345d72a5c055d56fa4447c964a02deddc564e \
+            --output quality-proof/ANDROID-PREFLIGHT.json
+          sha256sum -c quality-proof/UNCHANGED-SOURCE.sha256
+      - name: Record scope of this bounded check
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p quality-proof
+          printf '%s\n' \
+            'Existing source/host tests plus actual AAR and SDK inspection only.' \
+            'Godot pin, APK requests and version remain unchanged.' \
+            'No PCK exported; no APK built, installed, signed or published.' \
+            'No Android runtime or Fold7 performance measured. Mandatory final full build gates remain unchanged.' \
+            > quality-proof/SCOPE.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LUMO-KART-ANDROID-PREFLIGHT-${{ github.run_id }}-${{ github.run_attempt }}
+          path: quality-proof/
+          retention-days: 30
+          if-no-files-found: error
