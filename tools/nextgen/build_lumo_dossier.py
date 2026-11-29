@@ -261,6 +261,7 @@ def main() -> None:
         flutter/"AUDIO_RECOVERY_WIP.md",
         flutter/"BABY_LUMO_AUDIO_UX_REVIEW.md",
         godot/"KART_GAMES_PRODUCTION.md",
+        args.workspace/"lumo-godot/art/nextgen_refresh_20261129/README.md",
         godot/"STERNENRETTER_PILOT.md",
         godot/"PILOT_QA_REVIEW.md",
         godot/"evidence/renderer-status.md",

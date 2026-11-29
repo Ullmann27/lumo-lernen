@@ -41,7 +41,7 @@ Spätere reine Dokumentations-/Quellasset-Commits können einen anderen PR-Kopf 
 | Produktions-Meshy | Erneuter Workflow 46279416733 auf a67345d7 erfolgreich: 120 Projektchecks, 518 Produktionsfahrzeug-Assertions, 14 Nahhüllen, erhaltene Mechanik/LODs/Tuning und 333 zusätzliche Fahrerchecks. | Unterschiedliche Prüfpunkte nicht als unabhängige Spieltests summieren. |
 | Korrigierter Pilot | 202 Checks; drei reale importierte LODs; drei Rendererbilder auf c8c1ed2. Unabhängige GLB-/Geometrieprüfung bestätigt die neuen Speichenpositionen. | Noch keine Fahrer-/Chassis-/Kollisions-/Rennfreigabe. |
 | Finale Garage | Zwölf Vorher-/Nachher-Bilder aus vollständiger Garage/Werkstatt bei drei Größen auf c8c1ed2; Workflow erfolgreich. | Kein pixelgleicher Kamerawinkel wegen Autodrehung, kein physischer Android-FPS-Nachweis. |
-| Statischer neuer Quellumfang | Zehn neue .gd/.tscn/.py-Dateien, Typisierung, keine leeren pass-/TODO-Abkürzungen, echte Git-Ressourcenpfade und drei Manifest-/Dateihashes geprüft. | Ein Text-/AST-Prüfer ersetzt die gesondert ausgeführten Engine- und Flutterläufe nicht. |
+| Statischer neuer Quellumfang | Elf neue .gd/.tscn/.py-Dateien, Typisierung, keine leeren pass-/TODO-Abkürzungen, echte Git-Ressourcenpfade und drei Manifest-/Dateihashes geprüft. | Ein Text-/AST-Prüfer ersetzt die gesondert ausgeführten Engine- und Flutterläufe nicht. |
 
 Audioanalyse: keine Fehler/Warnungen, vier vorhandene Stilhinweise. Finale UI-Analyse: keine Fehler/Warnungen, drei vorhandene Stilhinweise. Der frühere vollständige Flutter-Analyzer meldete keine Fehler, fünf Warnungen und 306 Hinweise; deshalb keine pauschale Behauptung eines hinweisfreien Gesamtprojekts.
 
@@ -85,7 +85,7 @@ Drei Ursachen wurden aus dem unveränderten Original-Artefakt reproduziert: Der 
 
 ### Kandidat 2104 – erneute vollständige Abnahme
 
-`0.15.21+2104` verbindet dieselben NextGen-Produktverbesserungen mit den nachgewiesenen Prüf-/Exportkorrekturen und Godot `a67345d72a5c055d56fa4447c964a02deddc564e`. Der enge Import-Cleanup besteht 71 Regressionen ohne ResourceWarning; die tatsächlichen Original-GLBs und Importmetadaten sind für beide zusätzlich freigegebenen Pins bytegleich nachgewiesen. Alle bestehenden Build-, nativen, Signatur-, Backup-, Update-, Tour- und Publikationsbedingungen bleiben verbindlich. Die vollständige Kette wurde auf dieser exakten Quelle als Lauf 46280581741 tatsächlich gestartet. Beim Schreiben ist sie noch nicht vollständig abgeschlossen; der Endstand wird hier fortgeschrieben.
+`0.15.21+2104` verbindet dieselben NextGen-Produktverbesserungen mit den nachgewiesenen Prüf-/Exportkorrekturen und Godot `a67345d72a5c055d56fa4447c964a02deddc564e`. Der enge Import-Cleanup besteht 71 Regressionen ohne ResourceWarning; die tatsächlichen Original-GLBs und Importmetadaten sind für beide zusätzlich freigegebenen Pins bytegleich nachgewiesen. Alle bestehenden Build-, nativen, Signatur-, Backup-, Update-, Tour- und Publikationsbedingungen bleiben verbindlich. Die vollständige Kette wurde auf dieser exakten Quelle als Lauf 46280581741 tatsächlich gestartet. Fokus, native Verträge, vollständige Flutter-Suite (4.272 bestanden/193 übersprungen), alle vier Godot-Gruppen und signierter Bau sind erfolgreich. Die tatsächliche Android-Tour läuft; eine endgültige Freigabe oder einen öffentlichen Download bestätigen diese Teilresultate noch nicht.
 
 [2104-Gesamtworkflow](https://github.com/Ullmann27/lumo-lernen/actions/runs/46280581741)
 
@@ -108,8 +108,12 @@ Die Abdeckungsmatrix enthält präzise Aufträge für vollständige Kompetenzzuo
 
 Physisch zu prüfen bleiben Fold7 offen/geschlossen, ein mittleres Android-Gerät und ein Tablet: tatsächliche Framezeitverteilung, längere thermische Belastung, Falten/SafeArea, Hintergrund/Rückkehr, Audio und vollständig installierte Spielstarts. **60 FPS werden ohne diese Messung nicht behauptet.**
 
-## 8. Auslieferung und Wiederaufnahme
+## 8. Maschinenlesbare Produktionsaufträge
 
-Das PDF enthält die vollständigen Konzepte und Aufträge, die entsprechenden Markdown-Dateien bleiben editierbar. Das ZIP enthält die exakten Repo-Deltas, vollständige Git-Binärpatches, bearbeitbare Blender-Quelle, GLBs, Originalbilder/Logs, Quellenmanifest und SHA-256-Liste. Die Paketierung wendet beide Patches auf jeweils einen getrennten Index der vorgegebenen Basis an und vergleicht den resultierenden vollständigen Git-Tree.
+`lumo-godot/art/nextgen_refresh_20261129/production_orders.json` enthält 19 eindeutige Fahrzeugthemen mit jeweils zwölf Produktionsstufen. 61 vorhandene Referenzdateien sind gegen den exakten Produktbaum verifiziert. Comet wird nicht doppelt beauftragt; für Glider und Phantom bestehen zwei ergänzende Referenzpläne. Alle Abgaben sind ausdrücklich `planned_not_produced` beziehungsweise `planned_not_created`; Leistungsbudgets sind Vorschläge. Das Paket beschreibt konkrete Modell-/Textur-/LOD-/Anker-/Renderlieferungen und ihre Abnahmekriterien. Es behauptet keine 19 neu produzierten Fahrzeuge.
+
+## 9. Auslieferung und Wiederaufnahme
+
+Das PDF enthält die vollständigen Konzepte und Aufträge, die entsprechenden Markdown-Dateien bleiben editierbar. Das ZIP enthält die exakten Repo-Deltas, vollständige Git-Binärpatches, bearbeitbare Blender-Quelle, GLBs, Originalbilder/Logs, Quellenmanifest und SHA-256-Liste. Die Paketierung wendet beide Patches auf jeweils einen getrennten Index der vorgegebenen Basis an und vergleicht den resultierenden vollständigen Git-Tree. Jede kopierte Datei wird zusätzlich gegen ihren Git-Blob-Hash geprüft. In diesem partiellen Checkout werden unveränderte große Basisblobs bei der Tree-Berechnung nicht erneut heruntergeladen; deren unveränderte Objekt-IDs bleiben Teil des vollständigen Tree-Hashs. Der erste Probelauf machte diesen unnötigen Download und den Speicherengpass sichtbar; es wurde dabei kein erfolgreiches Paket ausgegeben.
 
 Der gemeinsame SESSION_HANDOFF nennt erledigte Module, echte Verträge und den nächsten Arbeitsschritt. Neue Imperathen-Sockets oder dortige Komponenten wurden weder erfunden noch in LUMO eingebaut. Das Dateipaket enthält keine Schlüssel, Zugangsdaten oder fremden Arbeitsverzeichnisse.

@@ -22,6 +22,11 @@ EVIDENCE_ARCHIVES = {
     "garage-final.zip": "51897e74d76cb8f2cc82be1fa16abc75e8a700afaed839388555cb80dc971d77",
     "native-2104.zip": "164929fdc2896bee34d15b1ec35c9b5385d8c4b30fdb851fbeda76202db4f352",
 }
+PDF_EVIDENCE_IMAGES = {
+    "material": {"captures/comet_before.png", "captures/comet_factory_finish.png"},
+    "garage-final": {"after/garage-kart-1280x720.png", "after/werkstatt-412x915.png"},
+    "sternenretter-final": {"captures/sternenretter_lod0.png", "captures/sternenretter_lod2.png"},
+}
 
 def run(root: Path, *args: str, env: dict | None = None) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), *args], env=env)
@@ -67,6 +72,8 @@ def main() -> None:
                 raise RuntimeError(f"Uncommitted data: {name}\n{dirty}")
             head = run(root,"rev-parse","HEAD").decode().strip()
             tree = run(root,"rev-parse",f"{head}^{{tree}}").decode().strip()
+            if run(root,"rev-parse","--show-object-format").decode().strip() != "sha1":
+                raise RuntimeError("This delivery uses SHA-1 Git repository identities")
             if tree != remote[name]["tree"]:
                 raise RuntimeError(f"Remote/local tree mismatch: {name}")
             paths = run(root,"diff","--name-only","--diff-filter=ACMR",base,head).decode().splitlines()
@@ -74,8 +81,13 @@ def main() -> None:
             for relative in paths:
                 dest = payload/name/relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(run(root,"show",f"{head}:{relative}"))
-                mode = run(root,"ls-tree",head,"--",relative).decode().split()[0]
+                data = run(root,"show",f"{head}:{relative}")
+                entry = run(root,"ls-tree",head,"--",relative).decode().split(None,3)
+                identity = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                if entry[1] != "blob" or identity != entry[2]:
+                    raise RuntimeError("Copied bytes differ from the pinned Git blob: " + relative)
+                dest.write_bytes(data)
+                mode = entry[0]
                 dest.chmod(0o755 if mode=="100755" else 0o644)
             patch = patches/(name+".patch")
             patch.write_bytes(run(root,"diff","--binary","--full-index","--no-ext-diff",base,head))
@@ -84,7 +96,10 @@ def main() -> None:
             env["GIT_INDEX_FILE"] = str(index)
             subprocess.run(["git","-C",str(root),"read-tree",base],env=env,check=True,capture_output=True)
             subprocess.run(["git","-C",str(root),"apply","--cached","--binary",str(patch)],env=env,check=True,capture_output=True)
-            applied = run(root,"write-tree",env=env).decode().strip()
+            # All changed blobs were read and verified above and the real patch
+            # was applied. A partial clone can omit huge unchanged base blobs;
+            # their immutable IDs still participate in the complete tree hash.
+            applied = run(root,"write-tree","--missing-ok",env=env).decode().strip()
             if applied != tree:
                 raise RuntimeError(f"Patch does not reconstruct exact tree: {name}")
             index.unlink()
@@ -95,6 +110,7 @@ def main() -> None:
                 "base":base, "local_head":head, "remote_head":remote[name]["remote"],
                 "expected_tree":tree, "changed_files":len(paths), "deleted_files":deleted,
                 "patch":str(patch.relative_to(payload)), "patch_sha256":sha256(patch),
+                "all_copied_blob_bytes_verified":True,
                 "patch_applied_to_separate_index":True}
         report = payload/"reports"
         report.mkdir()
@@ -119,6 +135,11 @@ def main() -> None:
                         raise RuntimeError("Unsafe evidence member: " + member.filename)
                     if member.is_dir():
                         continue
+                    # Keep every original capture in the immutable archive;
+                    # expose only the PDF inputs and small reports a second time.
+                    if (relative.suffix.lower() not in (".json", ".log", ".txt")
+                            and member.filename not in PDF_EVIDENCE_IMAGES.get(source.stem,set())):
+                        continue
                     target = evidence/source.stem/relative
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with archive.open(member) as src, target.open("wb") as dest:
@@ -135,7 +156,9 @@ def main() -> None:
 - lumo-lernen/ und lumo-godot/: geänderte Dateien in exakter Repositorystruktur.
 - patches/: vollständige Git-Binärpatches von den ausdrücklich vorgegebenen Baselines.
 - reports/: vollständiges PDF und Prüf-/Quellenmetadaten.
-- renderer_evidence/: unveränderte CI-Artefakte und extrahierte Originalbilder/Logs.
+- renderer_evidence/: unveränderte CI-Original-ZIPs mit sämtlichen Aufnahmen;
+  zusätzlich direkt zugängliche PDF-Bilder, Manifeste und Logs. Vollständige
+  Einzelbildserien bleiben ohne doppelte Ablage im jeweiligen Original-ZIP.
 - delivery_tools/: reproduzierbare Paketierung und begrenzter statischer Vorcheck.
 - Editierbare Blender-Quelle: lumo-godot/art/prototypes/sternenretter/.
   Die .gdignore-Datei schützt diesen Quellordner vor Godot-Import.
@@ -171,6 +194,14 @@ Für Godot lumo-godot.patch verwenden. Der Tree muss mit expected_tree aus
 DELIVERY_MANIFEST.json übereinstimmen. Die Paketierung hat jeden Patch schon mit
 einem getrennten temporären Index auf exakt diesen Tree geprüft. Eigene Änderungen
 in anderen Branches bleiben erhalten.
+
+Bei einem partiellen Clone muss die Paketprüfung unveränderte große Basisblobs
+nicht nachladen: git write-tree --missing-ok verwendet weiterhin deren exakte
+Objekt-IDs im vollständigen Tree. Alle geänderten Dateibytes werden zusätzlich
+gegen ihren festgehaltenen Git-Blob-Hash geprüft; der echte Patch muss auf den
+exakten Ziel-Tree führen. Das ersetzt keine vollständige Installation der
+unveränderten Basisassets für einen späteren App-Build. Git-Referenz:
+https://git-scm.com/docs/git-write-tree
 
 Alle Dateien lassen sich mit SHA256SUMS.txt prüfen:
 
