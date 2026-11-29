@@ -261,6 +261,8 @@ def main() -> None:
         flutter/"AUDIO_RECOVERY_WIP.md",
         flutter/"BABY_LUMO_AUDIO_UX_REVIEW.md",
         godot/"KART_GAMES_PRODUCTION.md",
+        godot/"FLEET_MATERIAL_INVENTORY.md",
+        godot/"FLEET_LOD_REVIEW.md",
         args.workspace/"lumo-godot/art/nextgen_refresh_20261129/README.md",
         godot/"STERNENRETTER_PILOT.md",
         godot/"PILOT_QA_REVIEW.md",
@@ -285,6 +287,8 @@ def main() -> None:
         (evidence/"material/captures/comet_factory_finish.png", "Comet-Außenhülle mit geprüftem Materialadapter. Streifen und Farben erhalten; die Abbildung umfasst noch keine vollständige PBR-Neuproduktion."),
         (evidence/"garage-final/after/garage-kart-1280x720.png", "Vollständige vorhandene 3D-Garage auf dem final geprüften Quellenstand."),
         (evidence/"garage-final/after/werkstatt-412x915.png", "Tuning-Werkstatt nach korrigierter logischer Skalierung der Wertebalken."),
+        (evidence/"fleet-before/captures/boru_rally_lod0_front_three_quarter.png", "Vollständiger Flottenaudit: Boru Rally vor der LOD-Korrektur, ursprüngliche Nahansicht auf a67345d7."),
+        (evidence/"fleet-before/captures/boru_rally_lod1_front_three_quarter.png", "Derselbe Produktionsstand und Fahrer: LOD1 wechselt sichtbar auf eine andere Karosserie. Vergrößerte Diagnoseansicht aus dem echten Renderer."),
         (evidence/"sternenretter-final/captures/sternenretter_lod0.png", "Tatsächlicher Godot-Import des geometrisch korrigierten Sternenretter-Piloten."),
         (evidence/"sternenretter-final/captures/sternenretter_lod2.png", "Derselbe Pilot in seiner fernsten, tatsächlich reduzierten Detailstufe."),
     ]

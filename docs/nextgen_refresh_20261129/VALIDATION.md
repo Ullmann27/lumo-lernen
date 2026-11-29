@@ -38,6 +38,8 @@ Spätere reine Dokumentations-/Quellasset-Commits können einen anderen PR-Kopf 
 | Baby-Header | 20 finale Layout-/Capture-/Lifecycle-Tests. 280 × 700 mit Textskalierung 1,6, 360 × 800 und 967 × 805; Elternzugang mindestens 48 × 48 logische Pixel. | Überlappung mit Audio; keine weiteren 20 unabhängigen Sprachtests. |
 | Buildverträge | 7 Tests für exakte Engineversion; 14 Tests für Version/Kandidatenherkunft. | Kein Ersatz für tatsächliche APK-/Androidprüfung. |
 | Material | 90 Checks mit drei echten GLBs und neun tatsächlichen Godot-Rendererbildern. | Farbheuristik ist keine Material-ID-Maske; nicht alle 24 Designs visuell abgenommen. |
+| Vollständiger Flottenaudit | Lauf 46283384984: 24 Designs, 120 Fahrzeugbilder, drei Leerbilder, 60 verifizierte Quellenblobs. Alle fünf Übersichten und ausgewählte Originale visuell geprüft. | Belegt auch einen noch zu behebenden Karosseriewechsel in den 14 Meshy-Fernmodellen; erfolgreiche Aufnahme ist keine künstlerische Freigabe. |
+| Vollständiges Materialinventar | Alle 14 Original-GLBs, 55.479.512 Bytes, 264.988 Quelldreiecke, Hashes und dekodierte 2048er-BaseColor-PNGs geprüft. | 111 referenzierte Nullnormalen in zehn Quellen bleiben offener Ausgangsbefund; keine sichtbare Auswirkung oder Importkorrektur behauptet. |
 | Produktions-Meshy | Erneuter Workflow 46279416733 auf a67345d7 erfolgreich: 120 Projektchecks, 518 Produktionsfahrzeug-Assertions, 14 Nahhüllen, erhaltene Mechanik/LODs/Tuning und 333 zusätzliche Fahrerchecks. | Unterschiedliche Prüfpunkte nicht als unabhängige Spieltests summieren. |
 | Korrigierter Pilot | 202 Checks; drei reale importierte LODs; drei Rendererbilder auf c8c1ed2. Unabhängige GLB-/Geometrieprüfung bestätigt die neuen Speichenpositionen. | Noch keine Fahrer-/Chassis-/Kollisions-/Rennfreigabe. |
 | Finale Garage | Zwölf Vorher-/Nachher-Bilder aus vollständiger Garage/Werkstatt bei drei Größen auf c8c1ed2; Workflow erfolgreich. | Kein pixelgleicher Kamerawinkel wegen Autodrehung, kein physischer Android-FPS-Nachweis. |
@@ -97,8 +99,11 @@ Drei Ursachen wurden aus dem unveränderten Original-Artefakt reproduziert: Der 
 | Erste Garage, Lauf 46274023479 | 3f201074f0b7d2ff468e33d00742d4be88bb4624d63015d63f7be3fbd9187cac |
 | Korrigierter Pilot, Lauf 46276789351 | 76dec6049943f27cb072cc5b173873659a0c4111e9bdbb16bd60fbe104c155b3 |
 | Finale Garage, Lauf 46276789328 | 51897e74d76cb8f2cc82be1fa16abc75e8a700afaed839388555cb80dc971d77 |
+| Vollständige Flotte vor LOD-Korrektur, Lauf 46283384984 | d5699abf18d49190e0814e88468e4354f3d385b2f12d7a984f0c24185a48779d |
 
 [Materialbilder](https://github.com/Ullmann27/lumo-godot/actions/runs/46271419913) · [Finale Pilotbilder](https://github.com/Ullmann27/lumo-godot/actions/runs/46276789351) · [Finale Garagenbilder](https://github.com/Ullmann27/lumo-godot/actions/runs/46276789328)
+
+Die tatsächlichen 120 Flottenbilder führten zu einem weiteren direkten Umsetzungsmodul: Die 14 Meshy-Karosserien benötigen passende Fernstufen mit erhaltenem Aussehen. Zwei Ableitungen je Original und deren atomare Laufzeitanbindung werden umgesetzt. Beim Schreiben dieses Zwischenstands ist ihre Nachher-/Android-Abnahme noch offen; 2104 enthält diese spätere Änderung nicht. Vollständige Befunde stehen in `FLEET_LOD_REVIEW.md` und `FLEET_MATERIAL_INVENTORY.md`.
 
 Die lokale X11-Ausführung war anfangs durch eine Socket-Regel blockiert; ein Eskalationsantrag wurde automatisch abgewiesen. Es wurde keine Freigabe umgangen. Die gültigen späteren Bilder stammen aus getrennten autorisierten Repository-Workflows.
 

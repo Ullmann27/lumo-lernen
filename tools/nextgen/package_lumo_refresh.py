@@ -21,11 +21,14 @@ EVIDENCE_ARCHIVES = {
     "sternenretter-final.zip": "76dec6049943f27cb072cc5b173873659a0c4111e9bdbb16bd60fbe104c155b3",
     "garage-final.zip": "51897e74d76cb8f2cc82be1fa16abc75e8a700afaed839388555cb80dc971d77",
     "native-2104.zip": "164929fdc2896bee34d15b1ec35c9b5385d8c4b30fdb851fbeda76202db4f352",
+    "fleet-before.zip": "d5699abf18d49190e0814e88468e4354f3d385b2f12d7a984f0c24185a48779d",
 }
 PDF_EVIDENCE_IMAGES = {
     "material": {"captures/comet_before.png", "captures/comet_factory_finish.png"},
     "garage-final": {"after/garage-kart-1280x720.png", "after/werkstatt-412x915.png"},
     "sternenretter-final": {"captures/sternenretter_lod0.png", "captures/sternenretter_lod2.png"},
+    "fleet-before": {"captures/boru_rally_lod0_front_three_quarter.png",
+                     "captures/boru_rally_lod1_front_three_quarter.png"},
 }
 
 def run(root: Path, *args: str, env: dict | None = None) -> bytes:
