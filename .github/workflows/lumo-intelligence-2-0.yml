@@ -7,7 +7,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 # erzeugt genau diese bestehende App-ID), Schlüssel tools/lumo-debug.keystore wie 2078.
 on:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, feature/apex-tiefenrausch-android-qa-20261129]
     paths:
       - config/intelligence-2-0-apk-request.json
 
@@ -805,7 +805,7 @@ jobs:
   publish:
     name: Abgenommenen ARM64-Build veröffentlichen
     needs: [intelligence-tests, flutter-full, native-contracts, native-qa, apk, android-tour]
-    if: success() && github.repository == 'Ullmann27/lumo-lernen' && (github.ref_name == 'integration/lumo-final-release-20261126' || github.ref_name == 'refresh/lumo-nextgen-20261129')
+    if: success() && github.repository == 'Ullmann27/lumo-lernen' && (github.ref_name == 'integration/lumo-final-release-20261126' || github.ref_name == 'refresh/lumo-nextgen-20261129' || github.ref_name == 'feature/apex-tiefenrausch-android-qa-20261129')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
