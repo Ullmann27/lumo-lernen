@@ -398,17 +398,9 @@ class _LumoAgentContentState extends State<LumoAgentContent>
     ));
     if (_conversation.responseMaySpeak &&
         widget.appState.state.settings.voiceEnabled) {
-      final voice = LumoVoice.instance;
-      final before = voice.completedPlaybackCount;
-      final previousRevision = voice.requestRevision;
       try {
-        final playback = _conversation.speak(reply,
+        return await _conversation.speakCompleted(reply,
             style: blocked ? VoiceStyle.comfort : VoiceStyle.explain);
-        final revision = voice.requestRevision;
-        await playback;
-        return revision != previousRevision &&
-            revision == voice.requestRevision &&
-            voice.completedPlaybackCount > before;
       } catch (_) {
         return false;
       }

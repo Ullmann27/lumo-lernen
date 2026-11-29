@@ -44,7 +44,7 @@ class LumoVoice {
   Duration _mediaDuration = Duration.zero;
   bool _audibilityPending = false;
   LumoSpeechCancellation? _pendingRequest;
-  Completer<void>? _playbackFinished;
+  Completer<bool>? _playbackFinished;
   Future<void> _startup = Future<void>.value();
   final Set<Future<void>> _nativeStops = {};
   int? _playingGeneration;
@@ -214,7 +214,21 @@ class LumoVoice {
     bool freshLocalAudio = false,
     double speedFactor = 1,
   }) async {
-    if (!_enabled || text.trim().isEmpty) return;
+    await _speakRequest(text,
+        style: style,
+        waitForCompletion: waitForCompletion,
+        freshLocalAudio: freshLocalAudio,
+        speedFactor: speedFactor);
+  }
+
+  Future<bool> _speakRequest(
+    String text, {
+    VoiceStyle style = VoiceStyle.warm,
+    bool waitForCompletion = false,
+    bool freshLocalAudio = false,
+    double speedFactor = 1,
+  }) async {
+    if (!_enabled || text.trim().isEmpty) return false;
     // Preflight is independent of the playing generation. Missing offline
     // task audio must not cut a valid praise/welcome recording in mid-sentence.
     final revision = ++_requestRevision;
@@ -233,7 +247,7 @@ class LumoVoice {
               ? LumoVoiceClips.freeLookup(text)
               : LumoVoiceClips.lookup(text))
           : null;
-      if (!_enabled || revision != _requestRevision) return;
+      if (!_enabled || revision != _requestRevision) return false;
       if (profile == LumoVoiceIdentity.freeOffline &&
           original == null &&
           !_localVoiceLicenseAccepted) {
@@ -242,7 +256,7 @@ class LumoVoice {
           'Neue Texte können nach Bestätigung der kostenlosen Sprachlizenz '
           'im Elternbereich direkt auf diesem Gerät gesprochen werden.',
         );
-        return;
+        return false;
       }
       if (profile == LumoVoiceIdentity.sulafatOriginal &&
           original == null &&
@@ -252,7 +266,7 @@ class LumoVoice {
           'Der Text bleibt lesbar. Neue Sulafat-Sätze benötigen eine '
           'Online-Stimmenfreigabe im Elternbereich.',
         );
-        return;
+        return false;
       }
       String? parentAuthorization;
       if (profile == LumoVoiceIdentity.sulafatOriginal && original == null) {
@@ -268,12 +282,12 @@ class LumoVoice {
           }
         }
         if (!_enabled || !_cloudVoiceEnabled || revision != _requestRevision) {
-          return;
+          return false;
         }
         if (!LumoSulafatClient.hasParentAuthorization(parentAuthorization)) {
           _reportUnavailable(
               const LumoSpeechAuthorizationUnavailable().userMessage);
-          return;
+          return false;
         }
       }
       // An automatically advancing lesson may ask its next question before
@@ -286,19 +300,19 @@ class LumoVoice {
         final finished = _playbackFinished;
         if (finished != null) await finished.future;
         if (!_enabled || profile != _identity || revision != _requestRevision) {
-          return;
+          return false;
         }
       }
       generation = ++_speechGeneration;
       await _stopPlayback();
-      if (!_enabled || generation != _speechGeneration) return;
+      if (!_enabled || generation != _speechGeneration) return false;
       _speechSpeedFactor =
           speedFactor.isFinite ? speedFactor.clamp(0.70, 1.60).toDouble() : 1;
       _playingStyle = effectiveStyle;
       lastError.value = null;
       status.value = VoiceStatus.preparing;
       if (original != null) {
-        final end = Completer<void>();
+        final end = Completer<bool>();
         await _play(
           AssetSource(original.assetSource),
           generation,
@@ -310,41 +324,54 @@ class LumoVoice {
               ? 'Lumo Frei / F2 / lokale Aufnahme ${original.id}.m4a'
               : null,
         );
-        if (waitForCompletion) await end.future;
-        return;
+        if (!waitForCompletion) return false;
+        final completed = await end.future;
+        return completed &&
+            _enabled &&
+            lastError.value == null &&
+            revision == _requestRevision &&
+            generation == _speechGeneration;
       }
       final operation = profile == LumoVoiceIdentity.freeOffline
           ? _speakLocal(text, effectiveStyle, generation, revision)
           : _speakDynamic(text, effectiveStyle, generation, revision,
               parentAuthorization: parentAuthorization!);
       if (waitForCompletion) {
-        await operation;
+        final completed = await operation;
+        return completed &&
+            _enabled &&
+            lastError.value == null &&
+            revision == _requestRevision &&
+            generation == _speechGeneration;
       } else {
-        unawaited(operation);
+        unawaited(operation.then<void>((_) {}));
+        return false;
       }
     } catch (e) {
       if (!_enabled ||
           (generation == null
               ? revision != _requestRevision
               : generation != _speechGeneration)) {
-        return;
+        return false;
       }
       _reportUnavailable(
           '$selectedVoiceName-Audio konnte nicht gestartet werden.');
+      return false;
     }
   }
 
-  Future<void> _speakLocal(String text, VoiceStyle style, int generation,
+  Future<bool> _speakLocal(String text, VoiceStyle style, int generation,
       int requestRevision) async {
     final cleaned = LumoVoicePolicy.prepare(text);
     // Segmentation is a pure shared helper, not a Sulafat/provider call.
     final fragments = LumoSulafatClient.segments(cleaned, limit: 180);
+    if (fragments.isEmpty) return false;
     for (final fragment in fragments) {
       if (!_enabled ||
           !_localVoiceLicenseAccepted ||
           _identity != LumoVoiceIdentity.freeOffline ||
           generation != _speechGeneration) {
-        return;
+        return false;
       }
       try {
         _localInferenceGeneration = generation;
@@ -360,26 +387,26 @@ class LumoVoice {
             _localInferenceGeneration = null;
           }
         }
-        if (!_enabled || generation != _speechGeneration) return;
+        if (!_enabled || generation != _speechGeneration) return false;
         final pcm = LumoWavAudio.parse(audio);
-        final end = Completer<void>();
+        final end = Completer<bool>();
         await _play(BytesSource(audio), generation,
             requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
             onFinished: end,
             identity: 'Lumo Frei / F2 / lokale Synthese');
-        await end.future;
-        if (lastError.value != null) return;
+        if (!await end.future || lastError.value != null) return false;
       } catch (error) {
-        if (!_enabled || generation != _speechGeneration) return;
+        if (!_enabled || generation != _speechGeneration) return false;
         _reportUnavailable(error is LumoOfflineSpeechException
             ? error.userMessage
             : 'Die lokale Lumo-Stimme konnte diesen Satz nicht vorlesen. '
                 'Der Text bleibt lesbar.');
-        return;
+        return false;
       }
     }
+    return true;
   }
 
   void _reportUnavailable(String message) {
@@ -393,14 +420,15 @@ class LumoVoice {
     }
   }
 
-  Future<void> _speakDynamic(
+  Future<bool> _speakDynamic(
       String text, VoiceStyle style, int generation, int requestRevision,
       {required String parentAuthorization}) async {
     final cleaned = LumoVoicePolicy.prepare(text);
     final fragments = LumoSulafatClient.segments(cleaned);
+    if (fragments.isEmpty) return false;
     for (final fragment in fragments) {
       if (!_enabled || !_cloudVoiceEnabled || generation != _speechGeneration) {
-        return;
+        return false;
       }
       try {
         final cancellation = LumoSpeechCancellation();
@@ -416,10 +444,10 @@ class LumoVoice {
         if (!_enabled ||
             !_cloudVoiceEnabled ||
             generation != _speechGeneration) {
-          return;
+          return false;
         }
         final pcm = LumoWavAudio.parse(audio);
-        final end = Completer<void>();
+        final end = Completer<bool>();
         await _play(BytesSource(audio), generation,
             requestRevision: requestRevision,
             duration: pcm.duration,
@@ -427,10 +455,9 @@ class LumoVoice {
             onFinished: end);
         // The playback watchdog measures active time, not time spent paused.
         // A wall-clock timeout would silently end a deliberately paused lesson.
-        await end.future;
-        if (lastError.value != null) return;
+        if (!await end.future || lastError.value != null) return false;
       } catch (e) {
-        if (!_enabled || generation != _speechGeneration) return;
+        if (!_enabled || generation != _speechGeneration) return false;
         // No Android fallback, even if the provider, network or cache fails.
         lastError.value = switch (e) {
           LumoSpeechHttpException() => e.userMessage,
@@ -439,14 +466,24 @@ class LumoVoice {
               'Bitte Online-Stimme im Elternbereich und die Serververbindung prüfen.',
         };
         status.value = VoiceStatus.error;
-        return;
+        return false;
       }
     }
+    return true;
   }
 
   Future<void> speakAndWait(String text,
           {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) =>
       speak(text,
+          style: style, waitForCompletion: true, speedFactor: speedFactor);
+
+  /// Confirms this complete request, including every generated segment.
+  /// Stops, watchdogs, failed preflight/synthesis and superseding requests are
+  /// false even if another source or an earlier segment completed meanwhile.
+  /// Existing fire-and-forget and Future<void> callers keep their original API.
+  Future<bool> speakAndWaitCompleted(String text,
+          {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) =>
+      _speakRequest(text,
           style: style, waitForCompletion: true, speedFactor: speedFactor);
 
   Future<void> _play(
@@ -455,7 +492,7 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
-    Completer<void>? onFinished,
+    Completer<bool>? onFinished,
     String? identity,
   }) async {
     await _serializeNative(() async {
@@ -468,7 +505,7 @@ class LumoVoice {
             identity: identity);
       } catch (_) {
         if (onFinished != null && !onFinished.isCompleted) {
-          onFinished.complete();
+          onFinished.complete(false);
         }
         _finishAudio(generation: generation);
         rethrow;
@@ -496,12 +533,12 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
-    Completer<void>? onFinished,
+    Completer<bool>? onFinished,
     String? identity,
   }) async {
     void completeCancelled() {
       if (onFinished != null && !onFinished.isCompleted) {
-        onFinished.complete();
+        onFinished.complete(false);
       }
     }
 
@@ -694,7 +731,7 @@ class LumoVoice {
     mediaAudibility.value = false;
     clipMouth.value = null;
     if (_playbackFinished != null && !_playbackFinished!.isCompleted) {
-      _playbackFinished!.complete();
+      _playbackFinished!.complete(completed);
     }
     _playbackFinished = null;
     if (status.value == VoiceStatus.speaking ||

@@ -63,7 +63,7 @@ class LumoConversationController extends ChangeNotifier {
   String? _lastHelpKey;
   String _lastHelpReply = '';
   String _lastHelpInput = '';
-  int _audioCompletionBefore = 0;
+  bool _audioCompleted = false;
   bool _disposed = false;
   bool _paused = false;
   bool _dispatchingAction = false;
@@ -416,25 +416,32 @@ class LumoConversationController extends ChangeNotifier {
 
   Future<void> speak(String text,
       {VoiceStyle style = VoiceStyle.explain}) async {
+    await speakCompleted(text, style: style);
+  }
+
+  /// Only this complete, still-current answer can permit the opt-in mic loop.
+  /// Completing an older source or only an earlier segment is insufficient.
+  Future<bool> speakCompleted(String text,
+      {VoiceStyle style = VoiceStyle.explain}) async {
     if (!_current(_responseGeneration) ||
         !_responseMaySpeak ||
         _responseRevision != context.revision ||
         !context.appState.state.settings.voiceEnabled ||
         (_responseIdentity != null &&
             !context.requests.isCurrentLearningIdentity(_responseIdentity!))) {
-      return;
+      return false;
     }
     final generation = _generation;
     final utterance = ++_utteranceSequence;
     _audioUtterance = utterance;
     _audioIdentity = _responseIdentity;
     _audioPresentation = context.requests.learningPresentation.value;
-    _audioCompletionBefore = LumoVoice.instance.completedPlaybackCount;
+    _audioCompleted = false;
     _subtitle = text;
     final voice = LumoVoice.instance;
     final before = voice.requestRevision;
-    final speaking =
-        voice.speakAndWait(text, style: style, speedFactor: _responseSpeed);
+    final speaking = voice.speakAndWaitCompleted(text,
+        style: style, speedFactor: _responseSpeed);
     // Capture before the first await, including requests still in preflight.
     // Empty/disabled speech cannot acquire an unrelated transport owner.
     _audioRequestRevision =
@@ -444,7 +451,17 @@ class LumoConversationController extends ChangeNotifier {
       if (!_disposed) notifyListeners();
     }
     try {
-      await speaking;
+      final completed = await speaking;
+      if (!_current(generation) ||
+          _audioUtterance != utterance ||
+          !_ownsAudio ||
+          _responseRevision != context.revision ||
+          (_audioIdentity != null &&
+              !context.requests.isCurrentLearningIdentity(_audioIdentity!))) {
+        return false;
+      }
+      _audioCompleted = completed;
+      return completed;
     } finally {
       if (_current(generation) && _audioUtterance == utterance) {
         _publishAudio();
@@ -549,6 +566,7 @@ class LumoConversationController extends ChangeNotifier {
     _audioIdentity = null;
     _audioPresentation = null;
     _audioRequestRevision = null;
+    _audioCompleted = false;
     if (stopAudio &&
         voiceRevision != null &&
         voiceRevision == LumoVoice.instance.requestRevision) {
@@ -614,15 +632,17 @@ class LumoConversationController extends ChangeNotifier {
     }
     final voice = LumoVoice.instance;
     final status = voice.status.value;
+    if ((status == VoiceStatus.speaking || status == VoiceStatus.paused) &&
+        voice.playbackRequestRevision != _audioRequestRevision) {
+      return;
+    }
     final playing = status == VoiceStatus.speaking;
     final audioState = switch (status) {
       VoiceStatus.preparing => 'preparing',
       VoiceStatus.speaking => 'playing',
       VoiceStatus.paused => 'paused',
       VoiceStatus.error => 'unavailable',
-      VoiceStatus.idle => voice.completedPlaybackCount > _audioCompletionBefore
-          ? 'completed'
-          : 'idle',
+      VoiceStatus.idle => _audioCompleted ? 'completed' : 'idle',
     };
     context.requests.publishLearningAudio(LumoLearningAudioFrame(
       identity: identity,

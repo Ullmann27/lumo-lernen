@@ -1,6 +1,7 @@
 import '../../../core/curriculum/primary_activity_catalog.dart';
 import '../../../core/school_exercise_generator.dart';
 import 'learning_lab_catalog.dart';
+import 'learning_workshop_model_definitions.dart';
 
 part 'learning_workshop_guides.dart';
 
@@ -29,6 +30,7 @@ class WorkshopGuide {
     required this.answerExplanation,
     this.caseSensitive = false,
     this.extension = false,
+    this.model,
   });
 
   final String id, subject, unit, title, goal, mistake, challenge;
@@ -37,6 +39,7 @@ class WorkshopGuide {
   final List<WorkshopStep> steps;
   final List<String> answers;
   final bool caseSensitive, extension;
+  final WorkshopModelDefinition? model;
 
   bool accepts(String input) {
     String clean(String value) {
