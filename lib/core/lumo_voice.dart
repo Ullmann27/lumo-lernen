@@ -48,6 +48,7 @@ class LumoVoice {
   Future<void> _startup = Future<void>.value();
   final Set<Future<void>> _nativeStops = {};
   int? _playingGeneration;
+  int? _playbackRequestRevision;
   Timer? _mouthTicker;
   Stopwatch? _playbackWatch;
   Duration _playbackMax = Duration.zero;
@@ -83,6 +84,13 @@ class LumoVoice {
   /// stop only while this value still matches. Another request (even one still
   /// preparing) or stop retires the old page's right to cancel shared audio.
   int get requestRevision => _requestRevision;
+
+  /// The request whose native source actually started. A newer request may
+  /// still be in preflight while this older source continues. Retained while
+  /// paused, cleared on completion/stop, and never adopted from the latest
+  /// request after an asynchronous native start.
+  int? get playbackRequestRevision => _playbackRequestRevision;
+
   String get selectedVoiceName =>
       _identity == LumoVoiceIdentity.freeOffline ? 'Lumo Frei' : 'Sulafat';
   bool get localVoiceLicenseAccepted => _localVoiceLicenseAccepted;
@@ -294,6 +302,7 @@ class LumoVoice {
         await _play(
           AssetSource(original.assetSource),
           generation,
+          requestRevision: revision,
           duration: original.duration,
           mouth: original.mouthAt,
           onFinished: end,
@@ -305,8 +314,8 @@ class LumoVoice {
         return;
       }
       final operation = profile == LumoVoiceIdentity.freeOffline
-          ? _speakLocal(text, effectiveStyle, generation)
-          : _speakDynamic(text, effectiveStyle, generation,
+          ? _speakLocal(text, effectiveStyle, generation, revision)
+          : _speakDynamic(text, effectiveStyle, generation, revision,
               parentAuthorization: parentAuthorization!);
       if (waitForCompletion) {
         await operation;
@@ -325,8 +334,8 @@ class LumoVoice {
     }
   }
 
-  Future<void> _speakLocal(
-      String text, VoiceStyle style, int generation) async {
+  Future<void> _speakLocal(String text, VoiceStyle style, int generation,
+      int requestRevision) async {
     final cleaned = LumoVoicePolicy.prepare(text);
     // Segmentation is a pure shared helper, not a Sulafat/provider call.
     final fragments = LumoSulafatClient.segments(cleaned, limit: 180);
@@ -355,6 +364,7 @@ class LumoVoice {
         final pcm = LumoWavAudio.parse(audio);
         final end = Completer<void>();
         await _play(BytesSource(audio), generation,
+            requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
             onFinished: end,
@@ -383,7 +393,8 @@ class LumoVoice {
     }
   }
 
-  Future<void> _speakDynamic(String text, VoiceStyle style, int generation,
+  Future<void> _speakDynamic(
+      String text, VoiceStyle style, int generation, int requestRevision,
       {required String parentAuthorization}) async {
     final cleaned = LumoVoicePolicy.prepare(text);
     final fragments = LumoSulafatClient.segments(cleaned);
@@ -410,7 +421,10 @@ class LumoVoice {
         final pcm = LumoWavAudio.parse(audio);
         final end = Completer<void>();
         await _play(BytesSource(audio), generation,
-            duration: pcm.duration, mouth: pcm.mouthAt, onFinished: end);
+            requestRevision: requestRevision,
+            duration: pcm.duration,
+            mouth: pcm.mouthAt,
+            onFinished: end);
         // The playback watchdog measures active time, not time spent paused.
         // A wall-clock timeout would silently end a deliberately paused lesson.
         await end.future;
@@ -438,6 +452,7 @@ class LumoVoice {
   Future<void> _play(
     Source source,
     int generation, {
+    required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
     Completer<void>? onFinished,
@@ -446,6 +461,7 @@ class LumoVoice {
     await _serializeNative(() async {
       try {
         await _playReady(source, generation,
+            requestRevision: requestRevision,
             duration: duration,
             mouth: mouth,
             onFinished: onFinished,
@@ -477,6 +493,7 @@ class LumoVoice {
   Future<void> _playReady(
     Source source,
     int generation, {
+    required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
     Completer<void>? onFinished,
@@ -535,6 +552,7 @@ class LumoVoice {
             ? 'Originalaufnahme ${source.path.split('/').last}'
             : 'Sulafat / ${LumoSulafatClient.referenceProfile} / ${LumoSulafatClient.referenceModel}');
     ++_startedPlaybackCount;
+    _playbackRequestRevision = requestRevision;
     status.value = VoiceStatus.speaking;
     clipMouth.value = 0;
     _playbackWatch = Stopwatch()..start();
@@ -666,6 +684,7 @@ class LumoVoice {
     if (generation != null && generation != _playingGeneration) return;
     if (completed && _playingGeneration != null) ++_completedPlaybackCount;
     _playingGeneration = null;
+    _playbackRequestRevision = null;
     _playingStyle = null;
     _mouthTicker?.cancel();
     _mouthTicker = null;

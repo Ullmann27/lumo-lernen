@@ -1,0 +1,24 @@
+00:00 +0: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart
+00:00 +0: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: complete sprite modes blend and settle instead of snapping
+00:01 +1: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: reduced motion freezes every decorative part and mouth
+00:02 +2: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: TTS word events animate mouth only during enabled speech
+00:03 +3: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+00:05 +4: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: background and inactive routes freeze and safely resume motion
+00:06 +5: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart
+00:06 +5: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: unowned speech cannot move the conversation avatar
+00:06 +6: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: task change has one bus invalidation, not a second old-owner stop
+00:06 +7: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: old pause preserves the new task, gesture and audio request
+00:06 +8: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: old dispose preserves the new task, gesture and audio request
+00:06 +9: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: a replaced controller cannot cancel its successor on the same task
+00:06 +10: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: explicit current Stop still cancels voice, mouth and figure together
+00:06 +11: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: disposing the old Agent preserves a newer task and transport
+00:07 +12: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects foreign route
+00:07 +13: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects new audio owner
+00:08 +14: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_agent_hologlass_layout_test.dart
+00:08 +14: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_agent_hologlass_layout_test.dart: local helper fits phone, small cover and Fold with parents access
+00:09 +15: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart
+00:09 +15: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: (setUpAll)
+00:09 +15: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: capture actual Lumo conversation phone
+00:10 +16: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: capture actual Lumo conversation fold
+00:11 +17: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: (tearDownAll)
+00:11 +17: All tests passed!

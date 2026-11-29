@@ -82,6 +82,7 @@ class LumoConversationController extends ChangeNotifier {
     return !_disposed &&
         !_paused &&
         _ownsAudio &&
+        voice.playbackRequestRevision == _audioRequestRevision &&
         _audioUtterance != null &&
         _responseRevision == context.revision &&
         (_audioIdentity == null ||

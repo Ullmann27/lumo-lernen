@@ -1,7 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
+readonly LUMO_REQUIRED_GODOT_VERSION='4.6.3'
+
+verify_godot_version() {
+  local executable="$1"
+  local actual
+  actual="$("$executable" --version)"
+  case "$actual" in
+    "$LUMO_REQUIRED_GODOT_VERSION.stable"|"$LUMO_REQUIRED_GODOT_VERSION.stable."*)
+      printf '%s\n' "$actual"
+      ;;
+    *)
+      printf 'Expected Godot %s-stable, found %s; refusing an unpinned build engine\n' \
+        "$LUMO_REQUIRED_GODOT_VERSION" "$actual" >&2
+      return 1
+      ;;
+  esac
+}
+
 if command -v godot >/dev/null 2>&1; then
-  godot --version
+  verify_godot_version "$(command -v godot)"
   exit 0
 fi
 # Official Godot 4.6.3-stable Linux x86_64 release archive. Pinned so a build
@@ -22,4 +40,4 @@ ln -sf "$LUMO_GODOT_DIRECTORY/Godot_v4.6.3-stable_linux.x86_64" "$LUMO_GODOT_DIR
 if [ -n "${GITHUB_PATH:-}" ]; then
   echo "$LUMO_GODOT_DIRECTORY" >> "$GITHUB_PATH"
 fi
-"$LUMO_GODOT_DIRECTORY/godot" --version
+verify_godot_version "$LUMO_GODOT_DIRECTORY/godot"

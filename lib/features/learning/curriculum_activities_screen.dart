@@ -22,6 +22,7 @@ class CurriculumActivitiesScreen extends StatelessWidget {
   final int grade;
   final String subject;
   final LumoAppState? appState;
+
   /// A selected workshop opens its actual activity without an unrelated list.
   final String? activityId;
 
@@ -279,12 +280,12 @@ class _ActivityCard extends StatelessWidget {
             LanguagePracticeMaterial(activity)
           else
             const Text(
-              '1 · Lies den Auftrag und bereite das Material vor.\n'
-              '2 · Probiere ihn aus und beobachte genau.\n'
-              '3 · Erkläre: Was hast du gemacht? Was hast du bemerkt? '
-              'Was möchtest du noch ausprobieren?',
-              style: TextStyle(
-                  color: LumoVisualTokens.white, height: 1.45, fontSize: 14)),
+                '1 · Lies den Auftrag und bereite das Material vor.\n'
+                '2 · Probiere ihn aus und beobachte genau.\n'
+                '3 · Erkläre: Was hast du gemacht? Was hast du bemerkt? '
+                'Was möchtest du noch ausprobieren?',
+                style: TextStyle(
+                    color: LumoVisualTokens.white, height: 1.45, fontSize: 14)),
           if (activity.requiresAdult) ...[
             const SizedBox(height: 10),
             const Text('Führe diese Aufgabe mit einer erwachsenen Person aus.',
