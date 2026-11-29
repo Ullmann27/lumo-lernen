@@ -16,6 +16,10 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # infer permission from ancestry: CI may use a shallow pinned checkout.
     'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
     'a67345d72a5c055d56fa4447c964a02deddc564e',
+    # 2105 audio: all four reviewed GLB/import Git blobs are identical to 2104;
+    # see docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json.
+    # Keep the exact source pin and every GLB/PNG/UID verification below.
+    '43b0bd36abb80928d12a45c4042250af324e6c53',
 ))
 WORLD_MODELS = {
     'assets/creative/lumo_world/meshy/market_stall.glb': (
@@ -133,3 +137,4 @@ def cleanup_recovered_imports(repo: Path, before: set[str], source: dict):
     if restore:
         metadata.write_bytes(original)
         print('[LumoRecoveredImport] restored original metadata after UID-only import change')
+

@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "purpose": "Exact Git blob identity evidence for the narrowly scoped recovered-import cleanup of audio candidate 2105",
+  "repository": "https://github.com/Ullmann27/lumo-godot",
+  "reviewed_host_source": "89d7a4fa3b95845325698e02bbca79c10a597c13",
+  "previous_native_revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "candidate_native_revision": "43b0bd36abb80928d12a45c4042250af324e6c53",
+  "verification": "Read both complete, untruncated recursive Git trees through the GitHub connector; compare exact type, mode, size, and blob SHA at each path. No binary assets were downloaded.",
+  "previous_tree_api": "https://api.github.com/repos/Ullmann27/lumo-godot/git/trees/a67345d72a5c055d56fa4447c964a02deddc564e?recursive=1",
+  "candidate_tree_api": "https://api.github.com/repos/Ullmann27/lumo-godot/git/trees/43b0bd36abb80928d12a45c4042250af324e6c53?recursive=1",
+  "tree_responses_truncated": [
+    false,
+    false
+  ],
+  "files": [
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "previous_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "candidate_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "bytes": 3894360,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "previous_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "candidate_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "bytes": 4998144,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "previous_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "candidate_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "bytes": 6012864,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "previous_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "candidate_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "bytes": 1083,
+      "mode": "100644",
+      "identical": true
+    }
+  ],
+  "pcm_import_preservation": {
+    "tracked_motor_wav_sidecars": 50,
+    "inspected_host_functions": [
+      "scripts/export_embedded_game.py: remove_generated_sidecars (new untracked .gd.uid/.gdshader.uid only)",
+      "scripts/export_embedded_game.py: remove_generated_gate_images (exact gate JPEG names only)",
+      "scripts/export_embedded_game.py: remove_generated_production_meshy_imports (verified production GLB.import and PNG names only)",
+      "scripts/lumo_recovered_import_cleanup.py: cleanup_recovered_imports (two World PNG names and exact learning Actor.glb.import only)"
+    ],
+    "protection": "No inspected cleanup function selects a .wav.import path; the final dirty-source gate still rejects unexpected tracked changes.",
+    "scope": "Static source and Git-tree inspection; successful Android packaging and audible-device validation are separate required evidence."
+  }
+}
+
