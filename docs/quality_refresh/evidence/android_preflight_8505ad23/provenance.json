@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "repository": "Ullmann27/lumo-lernen",
+  "source_commit": "8505ad23103e44896a3db0d34f7039f70e96c848",
+  "run_id": 46299102265,
+  "run_attempt": 1,
+  "scope": "Byte-identical original preflight artifacts; no PCK/APK build, runtime tour or Fold7 measurement.",
+  "artifacts": [
+    {
+      "id": 15324824238,
+      "bytes": 7756,
+      "sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca"
+    },
+    {
+      "id": 15324764347,
+      "bytes": 6954,
+      "sha256": "663a30e2b5ef2ec355ff2ace7887ba0a2f14d1ade4dce94864e3f940e5b254aa"
+    }
+  ],
+  "files": [
+    {
+      "kind": "native",
+      "artifact": 15324824238,
+      "archive_sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca",
+      "path": "ANDROID-PREFLIGHT.json",
+      "bytes": 2186,
+      "sha256": "3984da3e241721d9be40b267afaaf90bd6cf88623578306c93eb2cc77e6412c6",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/native/ANDROID-PREFLIGHT.json"
+    },
+    {
+      "kind": "native",
+      "artifact": 15324824238,
+      "archive_sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca",
+      "path": "FLUTTER-COMMIT.txt",
+      "bytes": 41,
+      "sha256": "5c631639995701e0cde63833c0e0a02590d73485bf35b0c70065d5865f3d1de2",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/native/FLUTTER-COMMIT.txt"
+    },
+    {
+      "kind": "native",
+      "artifact": 15324824238,
+      "archive_sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca",
+      "path": "NATIVE-EXPORT-CONTRACTS.txt",
+      "bytes": 68063,
+      "sha256": "7ae31cfb65bcc11a4a3498e97e1e82f557124a46b97a0485ab415fe65f7061a8",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/native/NATIVE-EXPORT-CONTRACTS.txt"
+    },
+    {
+      "kind": "native",
+      "artifact": 15324824238,
+      "archive_sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca",
+      "path": "SCOPE.txt",
+      "bytes": 286,
+      "sha256": "104439c56e69c8e400a1fb70c691bbe2e77878340711715b8db081db6fbc3a20",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/native/SCOPE.txt"
+    },
+    {
+      "kind": "native",
+      "artifact": 15324824238,
+      "archive_sha256": "5fd36f41f4f7ae30787bf7b596a2c855d492acb5f83653b625a9d3da53937fca",
+      "path": "UNCHANGED-SOURCE.sha256",
+      "bytes": 372,
+      "sha256": "0606827c4967b807aa62e700bddf4d504c7f0ea776927ed382a7b6a2cad971b4",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/native/UNCHANGED-SOURCE.sha256"
+    },
+    {
+      "kind": "host",
+      "artifact": 15324764347,
+      "archive_sha256": "663a30e2b5ef2ec355ff2ace7887ba0a2f14d1ade4dce94864e3f940e5b254aa",
+      "path": "FLUTTER-HOST-TESTS.txt",
+      "bytes": 15029,
+      "sha256": "6efe4de93b81653fbc12c2d063ab8f120cd99bdff220fa60742a57e6ffc7af4e",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/host/FLUTTER-HOST-TESTS.txt"
+    },
+    {
+      "kind": "host",
+      "artifact": 15324764347,
+      "archive_sha256": "663a30e2b5ef2ec355ff2ace7887ba0a2f14d1ade4dce94864e3f940e5b254aa",
+      "path": "FLUTTER-COMMIT.txt",
+      "bytes": 41,
+      "sha256": "5c631639995701e0cde63833c0e0a02590d73485bf35b0c70065d5865f3d1de2",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/host/FLUTTER-COMMIT.txt"
+    },
+    {
+      "kind": "host",
+      "artifact": 15324764347,
+      "archive_sha256": "663a30e2b5ef2ec355ff2ace7887ba0a2f14d1ade4dce94864e3f940e5b254aa",
+      "path": "UNCHANGED-SOURCE.sha256",
+      "bytes": 372,
+      "sha256": "0606827c4967b807aa62e700bddf4d504c7f0ea776927ed382a7b6a2cad971b4",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/host/UNCHANGED-SOURCE.sha256"
+    },
+    {
+      "kind": "host",
+      "artifact": 15324764347,
+      "archive_sha256": "663a30e2b5ef2ec355ff2ace7887ba0a2f14d1ade4dce94864e3f940e5b254aa",
+      "path": "FLUTTER-ANALYSIS.txt",
+      "bytes": 65773,
+      "sha256": "0d4aa3dadb9eee9550378ae6c451e8509df78828ecc2c47cb34afb3f03e0078a",
+      "destination": "docs/quality_refresh/evidence/android_preflight_8505ad23/host/FLUTTER-ANALYSIS.txt"
+    }
+  ],
+  "results": {
+    "flutter_tests_passed": 81,
+    "native_export_contracts_passed": 151,
+    "analysis_errors": 0,
+    "analysis_warnings": 5,
+    "analysis_infos": 306,
+    "analysis_options": "--no-fatal-infos --no-fatal-warnings (existing project workflow policy)",
+    "actual_aar_sdk_passed": true,
+    "source_pin_changed": false,
+    "apk_built": false,
+    "pck_export_performed": false,
+    "android_runtime_measured": false,
+    "fold7_performance_measured": false
+  }
+}

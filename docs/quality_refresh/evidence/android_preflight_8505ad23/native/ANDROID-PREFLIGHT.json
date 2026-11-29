@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "actual AAR/SDK inspection and unchanged source identity",
+  "flutter_commit": "8505ad23103e44896a3db0d34f7039f70e96c848",
+  "godot_pin": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+    "engine": "4.6.3"
+  },
+  "godot_dependency": "org.godotengine:godot:4.6.3.stable",
+  "aar_bytes": 101344186,
+  "aar_sha256": "9589a935fa0d21b829adc9fd946b22af4d42577676410e4c2faa9a89d1914ef6",
+  "published_maven_sha1": "d10e62b444c5cf3fcfc573fd0ed21c588331c7b8",
+  "aar_origin": "https://repo.maven.apache.org/maven2/org/godotengine/godot/4.6.3.stable/godot-4.6.3.stable.aar",
+  "jni_libraries": {
+    "arm64-v8a": {
+      "entry": "jni/arm64-v8a/libgodot_android.so",
+      "bytes": 70322664,
+      "sha256": "b4085c7f15575246530474b1fa4291c70e4a8177173d2d6fc597300208cac282",
+      "machine": 183,
+      "load_segment_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    "x86_64": {
+      "entry": "jni/x86_64/libgodot_android.so",
+      "bytes": 73254912,
+      "sha256": "10c34d99e5a0e5bfa90f54c42d71b65c841596c4f5b9c6163c3cf0d63a4e45f5",
+      "machine": 62,
+      "load_segment_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    }
+  },
+  "sdk_platform": "android-36",
+  "build_tools": "36.0.0",
+  "android_jar_sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a",
+  "tool_versions": {
+    "aapt": "Android Asset Packaging Tool, v0.2-13193326",
+    "apksigner": "0.9",
+    "godot": "4.6.3.stable.official.7d41c59c4"
+  },
+  "protected_source_sha256": {
+    "config/godot-source.json": "6b03ddae0122a246bddfdd02f6dc586d14efdf1d6d8699cdc39ecd97d5dd55e1",
+    "config/test-apk-request.json": "e3b9665e756bcc9afd0341d570fa22eec4cf2d5dce66e691cfea3826ef5f19c9",
+    "config/intelligence-2-0-apk-request.json": "19b813db53915e8e7b21cd00480e489fd75dd1516ed2bf3e76e5254e171223fb",
+    "pubspec.yaml": "5d3d051d17a4b5866a8536cdd139f02a592ea5e7042fd3d522c285116536f2c5"
+  },
+  "pck_export_performed": false,
+  "apk_built": false,
+  "android_runtime_measured": false,
+  "fold7_performance_measured": false
+}

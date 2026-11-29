@@ -1,0 +1,4 @@
+Existing source/host tests plus actual AAR and SDK inspection only.
+Godot pin, APK requests and version remain unchanged.
+No PCK exported; no APK built, installed, signed or published.
+No Android runtime or Fold7 performance measured. Mandatory final full build gates remain unchanged.
