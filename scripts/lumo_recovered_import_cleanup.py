@@ -20,6 +20,10 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # see docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json.
     # Keep the exact source pin and every GLB/PNG/UID verification below.
     '43b0bd36abb80928d12a45c4042250af324e6c53',
+    # 2106 WAV loop bounds: the same four GLB/import blobs remain byte-identical
+    # to 2105; see evidence/audio-2106/import-blob-identity.json in the same
+    # docs/nextgen_refresh_20261129 tree. Preserve every verification below.
+    'b28667005e1db285c69b4142565b11c23b86ad12',
 ))
 WORLD_MODELS = {
     'assets/creative/lumo_world/meshy/market_stall.glb': (
