@@ -35,6 +35,7 @@ class RecoveredImportTests(unittest.TestCase):
         'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
         'a67345d72a5c055d56fa4447c964a02deddc564e',
         '43b0bd36abb80928d12a45c4042250af324e6c53',
+        'b69baef6e11c05cf33900039786d4e2a92d9248d',
     )
 
     def setUp(self):
@@ -204,7 +205,7 @@ class RecoveredImportTests(unittest.TestCase):
         self.assertTrue(self.outputs[1].exists())
         self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
 
-    def test_audio_pin_preserves_pcm_wav_imports(self):
+    def test_audio_and_fleet_pins_preserve_pcm_wav_imports(self):
         audio = self.repo / 'assets/audio/kart/motors'
         audio.mkdir(parents=True)
         imports = {}
@@ -226,17 +227,21 @@ class RecoveredImportTests(unittest.TestCase):
         unexpected.write_bytes(b'[params]\ncompress/mode=0\n')
         imports[unexpected] = unexpected.read_bytes()
 
-        self.run_cleanup(source={'revision': self.NEXTGEN_PINS[2]})
-
-        self.assertEqual(self.metadata.read_bytes(), META)
-        self.assertFalse(any(path.exists() for path in self.outputs))
-        for path, data in imports.items():
-            with self.subTest(path=path.name):
-                self.assertEqual(path.read_bytes(), data)
-        self.assertEqual(subprocess.check_output(
-            ['git', 'diff', '--', relative], cwd=self.repo), b'')
-        self.assertIn(b'unreviewed.wav.import', subprocess.check_output(
-            ['git', 'status', '--porcelain'], cwd=self.repo))
+        for pin in self.NEXTGEN_PINS[2:]:
+            with self.subTest(pin=pin):
+                self.metadata.write_bytes(self.changed_meta)
+                for output in self.outputs:
+                    output.write_bytes(PNG)
+                self.run_cleanup(source={'revision': pin})
+                self.assertEqual(self.metadata.read_bytes(), META)
+                self.assertFalse(any(path.exists() for path in self.outputs))
+                for path, data in imports.items():
+                    with self.subTest(path=path.name):
+                        self.assertEqual(path.read_bytes(), data)
+                self.assertEqual(subprocess.check_output(
+                    ['git', 'diff', '--', relative], cwd=self.repo), b'')
+                self.assertIn(b'unreviewed.wav.import', subprocess.check_output(
+                    ['git', 'status', '--porcelain'], cwd=self.repo))
 
 
 if __name__ == '__main__':

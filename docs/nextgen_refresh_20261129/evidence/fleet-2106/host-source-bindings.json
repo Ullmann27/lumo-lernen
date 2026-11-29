@@ -1,0 +1,140 @@
+{
+  "scope": "Local repeated 89-case host contract run after executor recovery; exact tested source bytes. This is not a completed APK/Android acceptance.",
+  "base_checkpoint": "ceee5ccb055c63e436ca1047f6e982639fe1741e",
+  "native_revision": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "files": [
+    {
+      "path": ".github/workflows/lumo-intelligence-2-0.yml",
+      "bytes": 51414,
+      "sha256": "7aecef860834b3eb4a08490c0b44578ef29371025da456271d6b26569cf3b703",
+      "git_blob": "864d5ded2a47d112efcd326bcc2406b43fb1237e"
+    },
+    {
+      "path": "config/godot-source.json",
+      "bytes": 145,
+      "sha256": "c1744571ec9e1f2a3bcd2181f51cf15b6f6b4be716030f961b5f9648a66aa7ea",
+      "git_blob": "15698406e3476a5081c3f55f483fec66d3200696"
+    },
+    {
+      "path": "config/intelligence-2-0-apk-request.json",
+      "bytes": 8073,
+      "sha256": "f3d6b6b1e117388d90a72b2759784354f648deb143bb72cc2f35dafe459299bb",
+      "git_blob": "8a8de6959a2c8e907279c5d39d57d471b1e82be5"
+    },
+    {
+      "path": "config/lumo-notices.json",
+      "bytes": 1313,
+      "sha256": "516d3bd9e94697674d6fbf09fde9cfb3655e243fa8893d5927582c6b53a1a59a",
+      "git_blob": "cf515763761a9663cf0a58463abd14f5503952d8"
+    },
+    {
+      "path": "config/test-apk-request.json",
+      "bytes": 6750,
+      "sha256": "93e14a603aa8c3ddbbfa6444c73c0dfcf468dc448362b298850c1f735afc33c6",
+      "git_blob": "695ff15dfd45025dd1f7c509e78d39f95d60ff78"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json",
+      "bytes": 3081,
+      "sha256": "9c43ac2e2490701f406b54b997bcd744691c14d53e91383e7c5777ba52ab2fe1",
+      "git_blob": "125dabec3047b422b4398f052b54c9220d496924"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106/import-blob-identity.json",
+      "bytes": 2413,
+      "sha256": "9dd30820c2043542f3f076baaccc0922e3111aae43067ef3e9ec22cd092fd8b8",
+      "git_blob": "07c066bc9b9d7ab27598b100b627a214ce654bea"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 2720,
+      "sha256": "265ce94075d770c659c156086125d6c6a20f46187a513cb4ccee648b7e9884d4",
+      "git_blob": "7ab05899333e4690628e3e7193812351ced125a8"
+    },
+    {
+      "path": "scripts/export_embedded_game.py",
+      "bytes": 24643,
+      "sha256": "0e028c58db83c0f1f49110fabf4cdc27f67959168ae1b64b2c2152b6c8808658",
+      "git_blob": "76d162b80b266686a24b263f58fa7321eeb15881"
+    },
+    {
+      "path": "scripts/lumo_recovered_import_cleanup.py",
+      "bytes": 6986,
+      "sha256": "67227e3b9057d5a9a18e5058194f4227cf4505280a1186af4314eb0a1f803e29",
+      "git_blob": "eaefaa1c16637ce67f0477701bc053ba562cb6aa"
+    },
+    {
+      "path": "scripts/package_notices.py",
+      "bytes": 6926,
+      "sha256": "2a0a2bc6bd4ccd4f6aedc92b91349aceee0f44f6d5d0f2008f81c105c9c156ce",
+      "git_blob": "e706edf1d87c4222f17498ff8ef67ade30443dfc"
+    },
+    {
+      "path": "scripts/prepare_android.py",
+      "bytes": 14847,
+      "sha256": "47f384399663cce882111e744aab350ba4f38fbd186293603e66773813f259d7",
+      "git_blob": "9cde270bb94cd3d06aeb34c54bf588c5bcb9adc2"
+    },
+    {
+      "path": "scripts/tests/notice_fixtures.py",
+      "bytes": 1622,
+      "sha256": "69a63a367e0bbdd2941b0cb12d03fe40a36b08d9f52afb85898b4a6f00f9cd69",
+      "git_blob": "fc99b36bce1f647ca6134acd37cc2fc6247e527c"
+    },
+    {
+      "path": "scripts/tests/test_export_embedded_game.py",
+      "bytes": 46627,
+      "sha256": "ba0135ecdc420fa8cde7f75c408d2c3a633122c2b59afe390cd67b15eb605361",
+      "git_blob": "f69c54fccae8dee347cd6a41cefb89bd233f13e3"
+    },
+    {
+      "path": "scripts/tests/test_packaged_notices.py",
+      "bytes": 6916,
+      "sha256": "6e3ea629f848e4378ebb1021ac81d2bde7c412726bdcaa3f34442350bccd2ae8",
+      "git_blob": "f6dba61589a15220cea4fe3eb7800d6c58b5f776"
+    },
+    {
+      "path": "scripts/tests/test_recovered_import_cleanup.py",
+      "bytes": 12213,
+      "sha256": "f912da86f2ec3bd1ab0953684d16b9b9fe3bc565792b5ddcd574b072ebe73dd4",
+      "git_blob": "eb7131ee0adf791d6d5062b1a955fe48dbc4a5ee"
+    },
+    {
+      "path": "scripts/tests/test_verify_test_apk_candidate.py",
+      "bytes": 7080,
+      "sha256": "40f577813f979511be4803d6b554aabe99521af9f51810e18b660eb69ab29c3b",
+      "git_blob": "50ce72ee1ec5e0906d1864355de03f3883527643"
+    },
+    {
+      "path": "scripts/verify_android_apk.py",
+      "bytes": 3688,
+      "sha256": "1914f1294f618653c23ab54d9bdaf3e69cf74e4050c2a7ade97486345addbbdc",
+      "git_blob": "02b08f5aff49e9dc71c30ff9f37fa686c4d73d64"
+    },
+    {
+      "path": "scripts/verify_play_bundle.py",
+      "bytes": 17151,
+      "sha256": "dc50b5fe6a54e7ed98ed44a08b5cc87018269cb5224fb192782e59040c949dd4",
+      "git_blob": "1a7aac51f55132aac2d607867e3bdee8bf5787ab"
+    },
+    {
+      "path": "scripts/verify_test_apk_candidate.py",
+      "bytes": 8295,
+      "sha256": "1fde40a55e0d45a2b7652c187b4d46132e2277f0f98f2ff7cca0435c3e55f79c",
+      "git_blob": "2a8b436345f57fe62f7de19438f4c11be225c066"
+    },
+    {
+      "path": "scripts/verify_unified_apk.py",
+      "bytes": 13676,
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620",
+      "git_blob": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40"
+    },
+    {
+      "path": "tools/nextgen/build_lumo_dossier.py",
+      "bytes": 17177,
+      "sha256": "3eee2edb95c30f8b98708d023bdfd285fa5a852a50923d462b65a396f0c2bee8",
+      "git_blob": "96199c43922991206b8963a1e77d6bd9d237a4fa"
+    }
+  ],
+  "documentation_note": "The integration report was updated after this run to describe these observed results; it is not executable test input and is excluded from the tested-source hash set."
+}

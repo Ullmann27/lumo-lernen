@@ -38,11 +38,14 @@ Quellbaum vorhandenes Fernmodell darf die APK-Prüfung nicht bestehen lassen.
 - Alle vorhandenen Audio-, Flutter-, Android-, Signatur-, Sicherungs-,
   Update- und Herkunftsprüfungen bleiben verbindlich.
 
-Der endgültige native Flotten-Pin wird nach Prüfung des integrierten
-Godot-Commits gesetzt. Bis dahin bleibt der tatsächlich vorhandene Audio-Pin
-`43b0bd36abb80928d12a45c4042250af324e6c53` eingetragen. Dieser Zwischenstand
-ist kein abgenommener 2106-Build und darf vor der endgültigen Pin- und
-Importprüfung nicht als solcher ausgeliefert werden.
+Der endgültige native Flotten-Pin ist
+`b69baef6e11c05cf33900039786d4e2a92d9248d`, Tree
+`97f42fe2f2c235997abaf8bac7bde88072b457f1`. Alle vier vorhandenen
+Import-Blob-Verträge wurden gegen den unveränderten 2104-Quellstand geprüft;
+nur dieser volle SHA wurde in die bestehende Freigabeliste aufgenommen.
+Der neue Flottenstand besitzt 28 tatsächliche Godot-Importprofile. Die
+bestehenden fünf Lizenzhinweise stimmen ebenfalls mit ihren exakten
+Quellblobs und Bytezahlen überein. Der neue Gesamtbuild muss noch bestehen.
 
 ## Nachvollziehbare Wiederherstellung
 
@@ -57,7 +60,13 @@ sieben Lizenzpaketprüfungen erfolgreich; ein anfänglicher Importpfadfehler
 beim Sammelaufruf des Lizenztests war durch dessen vorgesehenen
 `unittest discover`-Aufruf behoben worden. Die lokalen Rohprotokolle sind
 nicht Bestandteil dieses wiederhergestellten Checkpoints. Die rekonstruierte
-Quelle benötigt ihre eigene erneute Prüfung und einen vollständigen CI-Lauf.
+Quelle wurde anschließend mit dem endgültigen nativen Pin erneut geprüft:
+**89 Tests bestanden, null Fehler, null übersprungen**, einschließlich der
+PCM-Importprüfung für Audio- und Flotten-Pin. `ResourceWarning` wurde als
+Fehler behandelt. YAML, alle Shellblöcke, eingebettetes Paket-Beweis-Python,
+sieben Auftragsgruppen und sämtliche Veröffentlichungsabhängigkeiten sind
+geprüft. Neue Originalprotokolle und genaue Quellhashes liegen unter
+`evidence/fleet-2106/`. Der vollständige APK-/Android-Lauf bleibt erforderlich.
 
 ## Belegter Zustand des vorangehenden Kandidaten 2104
 

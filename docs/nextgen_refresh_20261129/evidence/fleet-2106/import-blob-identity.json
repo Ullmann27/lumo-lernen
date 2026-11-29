@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "purpose": "Exact Git blob identity evidence for narrowly scoped recovered-import cleanup of fleet/audio candidate 2106",
+  "repository": "https://github.com/Ullmann27/lumo-godot",
+  "previous_native_revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "candidate_native_revision": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "candidate_native_tree": "97f42fe2f2c235997abaf8bac7bde88072b457f1",
+  "verification": "Read both complete, untruncated recursive Git trees through the GitHub connector; compare type, mode, size and blob SHA at all four exact paths. Verify the candidate commit's tree independently. No binary assets were rewritten.",
+  "previous_tree_api": "https://api.github.com/repos/Ullmann27/lumo-godot/git/trees/a67345d72a5c055d56fa4447c964a02deddc564e?recursive=1",
+  "candidate_tree_api": "https://api.github.com/repos/Ullmann27/lumo-godot/git/trees/b69baef6e11c05cf33900039786d4e2a92d9248d?recursive=1",
+  "tree_responses_truncated": [
+    false,
+    false
+  ],
+  "files": [
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "previous_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "candidate_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "bytes": 3894360,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "previous_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "candidate_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "bytes": 4998144,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "previous_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "candidate_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "bytes": 6012864,
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "previous_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "candidate_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "bytes": 1083,
+      "mode": "100644",
+      "identical": true
+    }
+  ],
+  "scope": "Only this full native SHA is added to the existing allowlist; original GLB/embedded-PNG/UID-only checks remain mandatory. No new cleanup paths are admitted."
+}
