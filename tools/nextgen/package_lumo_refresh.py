@@ -126,8 +126,8 @@ def main() -> None:
         tools = payload/"delivery_tools"
         tools.mkdir()
         for name in ("build_lumo_dossier.py","validate_refresh_contracts.py","package_lumo_refresh.py"):
-            shutil.copy2(workspace/"tools"/name,tools/name)
-        shutil.copy2(workspace/"deliverables/sternenretter/sternenretter_preview.png",report/"sternenretter_preview.png")
+            shutil.copy2(payload/"lumo-lernen/tools/nextgen"/name,tools/name)
+        shutil.copy2(payload/"lumo-godot/docs/nextgen_refresh_20261129/evidence/sternenretter-source-preview.png",report/"sternenretter_preview.png")
         readme = """# LUMO NextGen – Quellen, Produktion und Nachweise
 
 ## Inhalt
@@ -139,6 +139,16 @@ def main() -> None:
 - delivery_tools/: reproduzierbare Paketierung und begrenzter statischer Vorcheck.
 - Editierbare Blender-Quelle: lumo-godot/art/prototypes/sternenretter/.
   Die .gdignore-Datei schützt diesen Quellordner vor Godot-Import.
+
+## Dossier erneut erzeugen
+
+Die mitgelieferten Berichtstexte und Originalbilder reichen zum erneuten PDF-Satz.
+Benötigt werden Python 3, ReportLab und die Open-Sans-TTFs unter
+/usr/share/fonts/truetype/open-sans/. Vom entpackten Paketverzeichnis aus:
+
+~~~sh
+python3 delivery_tools/build_lumo_dossier.py --workspace . --output LUMO_Dossier.pdf
+~~~
 
 Dies ist ein Deltapaket. Für einen vollständigen Build werden die beiden vorhandenen
 Repositories einschließlich ihrer unveränderten Basisassets benötigt. Die weiteren
@@ -168,9 +178,10 @@ Alle Dateien lassen sich mit SHA256SUMS.txt prüfen:
 sha256sum --check SHA256SUMS.txt
 ~~~
 
-Aktueller Build, APK-Link, Signatur, Version und Grenzen stehen im Prüfbericht
-und delivery-build-state.json. Die signierte Test-APK wird über ihren verifizierten
-direkten Release-Link geliefert; das ZIP ersetzt diese APK nicht.
+Aktueller Build, APK-Status, Signatur, Version und Grenzen stehen im Prüfbericht
+und delivery-build-state.json. Nur der Status released bestätigt die Freigabe
+und den dort angegebenen verifizierten direkten APK-Download. Bei pending oder
+blocked gilt ausdrücklich noch keine APK-Freigabe; Grund und Prüflauf sind genannt.
 """
         (payload/"README.md").write_text(readme)
         (payload/"DELIVERY_MANIFEST.json").write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n")

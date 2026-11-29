@@ -50,3 +50,6 @@ Godot a67345d7: vollständiger Meshy-Runtime-Workflow 46279416733 erfolgreich, d
 
 ## Aktiver gemeinsamer Build
 Kandidat 2104 ist als d8411342fe5b3d6127ad7aa606ee94cd04e42210 veröffentlicht, identischer lokaler Tree 38f0798ad0d6a951830d393744ed6a745224a698. Tatsächlicher Gesamtworkflow 46280581741 läuft. Der native Pin a67345d72a5c055d56fa4447c964a02deddc564e bleibt unverändert. Nachfolgende Dokumentations-/Lieferwerkzeug-Commits sind nicht die APK-Quelle.
+
+## Temporärer Renderbereich erneut wiederhergestellt
+Die Repository-Arbeitsbäume und veröffentlichten Checkpoints blieben erhalten; /tmp und /mnt/data wurden neu initialisiert. Sechs ursprüngliche Renderer-/Native-ZIPs wurden erneut über ihre bekannten Artefakt-IDs bezogen und gegen dieselben SHA-256-Digests geprüft. Der Pilot wurde aus der versionierten .blend-Datei mit Blender 4.3.2 / Cycles CPU / 96 Samples erneut gerendert; Vorschau jetzt zusätzlich versioniert unter Godot docs/nextgen_refresh_20261129/evidence/sternenretter-source-preview.png. Keine verlorenen Laufzeitänderungen oder nachträglich erfundenen Testerfolge. PDF und Lieferwerkzeuge sind aus den Repositorydateien wieder aufgebaut.

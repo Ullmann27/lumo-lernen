@@ -67,10 +67,10 @@ def make_styles():
                         textColor=NAVY, spaceAfter=22))
     s.add(ParagraphStyle("LCoverSub", fontName="Lumo", fontSize=16, leading=23,
                         textColor=TEAL, spaceAfter=18))
-    s.add(ParagraphStyle("LToc0", fontName="Lumo-Bold", fontSize=10.5, leading=16,
-                        textColor=NAVY, leftIndent=0, firstLineIndent=0, spaceBefore=9))
-    s.add(ParagraphStyle("LToc1", fontName="Lumo", fontSize=8.6, leading=13,
-                        textColor=INK, leftIndent=12, firstLineIndent=0, spaceBefore=2))
+    s.add(ParagraphStyle("LToc0", fontName="Lumo-Bold", fontSize=10.5, leading=15,
+                        textColor=NAVY, leftIndent=0, firstLineIndent=0, spaceBefore=7))
+    s.add(ParagraphStyle("LToc1", fontName="Lumo", fontSize=8.6, leading=12,
+                        textColor=INK, leftIndent=12, firstLineIndent=0, spaceBefore=1))
     return s
 
 def inline(raw: str) -> str:
@@ -135,6 +135,8 @@ class Dossier(BaseDocTemplate):
 
 def table_widths(headers: list[str]) -> list[float]:
     count = len(headers)
+    if headers == ["Suite", "Tests", "Ergebnis", "Protokoll"]:
+        return [CONTENT_W * value for value in [.30, .08, .12, .50]]
     if headers[1:] == ["Klasse 1", "Klasse 2", "Klasse 3", "Klasse 4"]:
         return [CONTENT_W * value for value in [.18, .205, .205, .205, .205]]
     if count == 5 and headers[-1] == "Verbleibender Abschlussauftrag":
@@ -230,6 +232,8 @@ def main() -> None:
     flutter = args.workspace/"lumo-lernen/docs/nextgen_refresh_20261129"
     godot = args.workspace/"lumo-godot/docs/nextgen_refresh_20261129"
     evidence = args.workspace/"deliverables/renderer_evidence"
+    if not evidence.is_dir():
+        evidence = args.workspace/"renderer_evidence"
     story: list = [
         Spacer(1, 36),
         Paragraph("LUMO<br/>NEXT GENERATION", styles["LCover"]),
@@ -239,7 +243,7 @@ def main() -> None:
         Paragraph("Dieses Dossier enthält die vollständigen Fachkonzepte und Aufgabenpakete sowie die tatsächlich implementierten Erweiterungen. Jede Abnahme bleibt an ihren Quellstand gebunden. Produktionspläne und Pilotmodelle werden als solche gekennzeichnet.", styles["LBody"]),
         Spacer(1, 18),
     ]
-    hero = args.workspace/"deliverables/sternenretter/sternenretter_preview.png"
+    hero = godot/"evidence/sternenretter-source-preview.png"
     story += figure(hero, "Eigene Blender-Produktion: Sternenretter, drei reale LODs. Produktionspilot; noch kein auswählbares Rennfahrzeug.", styles, 260)
     story.append(PageBreak())
     story.append(Paragraph("Inhalt", styles["LH1"]))
