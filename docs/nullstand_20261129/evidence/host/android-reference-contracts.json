@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PURE_CONTRACTS_PASS",
+  "host_base": "57d98caeee6e7adfcd6554080929a9a4324ecd47",
+  "command": "python3 -m unittest discover -s tools/android_qa/tests -p test_kart_reference_evidence.py -v",
+  "exit_code": 0,
+  "tests_passed": 18,
+  "tests_seconds": 0.588,
+  "wall_seconds": 0.7078362800002651,
+  "files": {
+    ".github/probes/modernization_android_tour.py": {
+      "git_blob": "9899fdfbd21caa42ae23558d226fa3948f6766a7",
+      "sha256": "5cd072d1c24457eefd5627c002b9ae9bf54c7341146046274bb8374fc1d89b2a",
+      "bytes": 113948
+    },
+    ".github/workflows/lumo-intelligence-2-0.yml": {
+      "git_blob": "d8e940f45e21b647510dad9011e8b0b288c36351",
+      "sha256": "590af3f910adfd15381822b10cf28109078f80e768b12336af30d37adc49b110",
+      "bytes": 57334
+    },
+    "tools/android_qa/kart_reference_evidence.py": {
+      "git_blob": "c8396332969f8583b1cbbe8512d197b5f557a4e9",
+      "sha256": "66e3fe83d8d0cb3f82b5ee46a86c6a33c7c58ef3ef1bc741554771800bbaaa8b",
+      "bytes": 12528
+    },
+    "tools/android_qa/tests/test_kart_reference_evidence.py": {
+      "git_blob": "0497a6ef9bb88e155f9206f37a2ed0a4cc9aca8a",
+      "sha256": "219c5857e31b8ae365e78a535dde3f566bb7c70b11ea99f28b62d37d96b52d66",
+      "bytes": 23385
+    }
+  },
+  "python_ast": "PASS",
+  "workflow_yaml": "PASS",
+  "shell_blocks_checked": 34,
+  "shell_syntax": "PASS",
+  "jobs": [
+    "intelligence-tests",
+    "flutter-full",
+    "native-contracts",
+    "native-qa",
+    "apk",
+    "android-tour",
+    "publish"
+  ],
+  "actual_android_tour_executed": false,
+  "actual_reference_races_started": false,
+  "device_fps_measured": false,
+  "scope": "Synthetic OCR/image/session mutation contracts and actual Python station orchestration with mocked device I/O. This is not emulator, UI, track-driving, visual, or performance acceptance.",
+  "runtime_gate": "Existing android-tour job must run both actual menu-selection/new-race/clock/HUD/crash/Flutter-return stations and verify raw evidence on the final pinned candidate.",
+  "expected_negative_log": "ReferenceCourseStarts FAIL comes from the passing test which refuses a missing Tiefenrausch station."
+}

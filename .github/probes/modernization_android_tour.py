@@ -40,6 +40,7 @@ import creative_android_probe as probe  # noqa: E402  (pinned live helpers)
 import kart_complete_android_probe as complete  # noqa: E402  (proven race-save reader)
 import kart_tour_evidence as evidence  # noqa: E402  (tools/android_qa, added by probe)
 import kart_garage_evidence as garage_evidence  # noqa: E402
+import kart_reference_evidence as reference_evidence  # noqa: E402
 from kart_android_race import (  # noqa: E402
     focused_race_hud_text, focused_race_hud_visible, marker as race_marker,
     race_state, race_view_visible, read_frame,
@@ -65,7 +66,9 @@ LOG_IMAGES = (
     '21_lumo_kart_real_race', '21_race_hud', '21_race_driving_late', '21_lumo_kart_pause',
     '23_zurueck_in_flutter', '24_lernen_nach_kart', '25_start_nach_kart', '26_neustart',
     'skypost-flight', 'skypost-finish', 'skypost-return', '99_fehler',
-)
+) + tuple('reference-courses/' + track + '/' + image
+          for track, _ in reference_evidence.COURSES
+          for image in ('reference-selection', '21_race_hud', '23_zurueck_in_flutter'))
 
 
 def diagnostic_logcat_context(out: Path) -> dict | None:
@@ -1396,6 +1399,204 @@ def wait_race_running(session: RaceSession, timeout: float = 150, *,
         f'Saved race never showed a running race clock: {last}; preview taps: {PREVIEW_SKIPS}')
 
 
+def _reference_track_scroll_recovery():
+    """Scroll only between two stable, currently observed track-card rows."""
+    previous, swipes = None, 0
+
+    def recovery(frame, lines, source, *, deadline, previous_missing_frame):
+        nonlocal previous, swipes
+        try:
+            current = reference_evidence.track_scroll_observation(frame, lines)
+        except RuntimeError as error:
+            previous = None
+            return {'status': 'WAITING_FOR_TRACK_LIST', 'reason': str(error)}
+        stable = (previous is not None and previous_missing_frame is not None and
+                  previous_missing_frame.get('pixels') == frame['pixels'] and
+                  len(current['anchor_bounds']) == len(previous['anchor_bounds']) and
+                  all(max(abs(a - b) for a, b in zip(one, two)) <= 12
+                      for one, two in zip(current['anchor_bounds'], previous['anchor_bounds'])) and
+                  max(abs(a - b) for a, b in zip(current['gesture'], previous['gesture'])) <= 12)
+        previous = current
+        if not stable:
+            return {'status': 'WAITING_FOR_SECOND_TRACK_LIST_FRAME', **current}
+        reference_evidence.demand(swipes < 16, 'Reference course stayed offscreen after sixteen observed list gestures')
+        reference_evidence.demand(probe.digest(source) == frame['source_sha256'],
+                                  'Track-list screenshot changed before its gesture')
+        remaining = deadline - time.monotonic()
+        reference_evidence.demand(remaining > 0, 'Track-list scrolling exceeded its bounded deadline')
+        base.adb('shell', 'input', 'swipe', *map(str, current['gesture']), '650',
+                 timeout=min(15, remaining))
+        swipes += 1
+        previous = None
+        return {'status': 'SWIPE_SENT', 'swipe_number': swipes, **current}
+
+    return recovery
+
+
+def _reference_track_list(out: Path, tag: str, timeout: float = 120) -> list[dict]:
+    """Observe the real list even if the desired title is already visible."""
+    deadline = time.monotonic() + timeout
+    frames = []
+    try:
+        while time.monotonic() < deadline:
+            name = tag + '-' + str(len(frames))
+            shot = probe.capture(out, name, timeout=deadline - time.monotonic())
+            source = out / shot['file']
+            frame = probe.inspect_surface(source)
+            frames.append(frame)
+            if frame['acceptable_for_target_sampling']:
+                lines = probe.image_lines(out, name, source_path=source,
+                                          timeout=max(.1, deadline - time.monotonic()))
+                try:
+                    frame['track_list'] = reference_evidence.track_scroll_observation(frame, lines)
+                    return lines
+                except RuntimeError as error:
+                    frame['track_list_error'] = str(error)
+            time.sleep(min(1.5, max(0, deadline - time.monotonic())))
+        raise RuntimeError('The actual reference-course selection list was not observed')
+    finally:
+        (out / (tag + '-list-readiness.json')).write_text(
+            json.dumps({'frames': frames}, indent=2, ensure_ascii=False) + '\n')
+
+
+def _wait_reference_race(session: RaceSession, previous_id: str | None,
+                         timeout: float = 300) -> dict:
+    """Only an observed caption may skip this course's fly-over; no blind tap."""
+    deadline = time.monotonic() + timeout
+    observed_id, attempt, skipped = None, 0, False
+    last = 'no persisted new race'
+    while time.monotonic() < deadline:
+        if not godot_alive():
+            raise RuntimeError('Godot quit before the reference race started')
+        try:
+            state = session.read('reference-start-' + str(attempt), validate=False)
+        except RuntimeError as error:
+            if observed_id is not None:
+                raise
+            last = str(error)
+        else:
+            observed_id, ready = reference_evidence.race_readiness(
+                state, session.expected_track, previous_id, observed_id)
+            if ready:
+                session.expected_result_id = observed_id
+                return state
+            last = {key: state.get(key) for key in ('result_id', 'track_id', 'countdown', 'elapsed')}
+            if (observed_id is not None and not skipped and state['elapsed'] == 0 and
+                    state['distance'] == 0 and attempt % 4 == 1):
+                try:
+                    probe.native_tap(session.out, 'Tippen zum Überspringen',
+                                     'reference-preview-skip-' + str(attempt), exact=True,
+                                     timeout=min(30, max(.1, deadline - time.monotonic())))
+                    skipped = True
+                except (RuntimeError, TimeoutError) as error:
+                    last['observed_preview_skip_error'] = str(error)
+        attempt += 1
+        time.sleep(min(2, max(0, deadline - time.monotonic())))
+    raise RuntimeError('No new running reference-course race was observed: ' + str(last))
+
+
+def _reference_clock_advance(session: RaceSession, first: dict, previous_id: str | None,
+                             timeout: float = 60) -> dict:
+    deadline = time.monotonic() + timeout
+    attempt = 0
+    while time.monotonic() < deadline:
+        state = session.read('reference-running-' + str(attempt))
+        reference_evidence.race_readiness(state, session.expected_track, previous_id, first['result_id'])
+        if state['elapsed'] > first['elapsed']:
+            reference_evidence.clock_progress(first, state, session.expected_track, previous_id)
+            return state
+        attempt += 1
+        time.sleep(min(2, max(0, deadline - time.monotonic())))
+    raise RuntimeError('The selected reference race did not keep an advancing clock')
+
+
+def _reference_course_station(out: Path, track: str, return_to_flutter) -> dict:
+    """Flutter -> actual track menu -> selected race -> actual Flutter return."""
+    out.mkdir(parents=True, exist_ok=True)
+    label = dict(reference_evidence.COURSES)[track]
+    report = {'status': 'RUNNING', 'track_id': track, 'caption': label,
+              'scope': 'actual_menu_selection_and_started_race', 'screenshots': {},
+              'not_tested': ['complete two-lap race', 'physical Fold 7', 'device 60 FPS', 'audio output']}
+    errors = []
+    try:
+        report['previous_result_id'] = _previous_kart_race_id(out)
+        if try_tap(out, ['Spielen', 'Spiele'], 'reference-nav-spiele') is None:
+            raise RuntimeError('The actual Flutter Spiele navigation is unavailable')
+        opened = try_tap(out, ['Lumo Kart. Fahre mit Lumo um die Wette! Spielen',
+                              'Losfahren', 'Rennen starten'], 'open-kart')
+        if opened is None:
+            raise RuntimeError('Lumo Kart could not be opened through its Flutter card')
+        report['flutter_entry_caption'] = opened
+        probe.native_tap(out, 'Strecken', 'reference-open-tracks', exact=True, timeout=180)
+        _reference_track_list(out, 'reference-list-before-selection')
+        probe.native_tap(out, label, 'reference-select-course', exact=True, timeout=600,
+                         missing_caption=_reference_track_scroll_recovery())
+        report['selection_touch'] = reference_evidence.file_identity(
+            out / 'reference-select-course-surface-readiness.json')
+        lines = _reference_track_list(out, 'reference-list-after-selection')
+        probe.capture(out, 'reference-selection')
+        report['screenshots']['selection'] = reference_evidence.file_identity(out / 'reference-selection.png')
+        captions = {probe.normalized(row['text']) for row in lines}
+        start_caption = 'Rennen starten' if 'rennenstarten' in captions else 'START' if 'start' in captions else None
+        if start_caption is None:
+            raise RuntimeError('No actual start footer was observed in the track list')
+        pid = base.adb('shell', 'pidof', PACKAGE + ':lumo_game', check=False).strip()
+        reference_evidence.demand(bool(re.fullmatch(r'[1-9]\d*', pid)), 'Expected one actual Godot process')
+        report['engine_pid_before'] = pid
+        before = base.adb('logcat', '-d', '-v', 'brief', '--pid', pid, timeout=60)
+        (out / 'reference-logcat-before.txt').write_text(before)
+        report['logcat_before'] = reference_evidence.file_identity(out / 'reference-logcat-before.txt')
+        probe.native_tap(out, start_caption, 'reference-start-race', exact=True, timeout=120)
+        report['start_touch'] = reference_evidence.file_identity(out / 'reference-start-race-surface-readiness.json')
+        session = RaceSession(out, expected_mode='race', expected_track=track)
+        first = _wait_reference_race(session, report['previous_result_id'])
+        report['session_start'] = first
+        report['hud'] = wait_race_hud(out)
+        report['screenshots']['race'] = reference_evidence.file_identity(out / '21_race_hud.png')
+        report['session_running'] = _reference_clock_advance(session, first, report['previous_result_id'])
+        report['engine_pid_after'] = base.adb('shell', 'pidof', PACKAGE + ':lumo_game', check=False).strip()
+        after = base.adb('logcat', '-d', '-v', 'brief', '--pid', pid, timeout=60)
+        (out / 'reference-logcat-after.txt').write_text(after)
+        report['logcat_after'] = reference_evidence.file_identity(out / 'reference-logcat-after.txt')
+        report['world_ready'] = reference_evidence.world_marker(before, after, track)
+    except Exception as error:
+        errors.append(type(error).__name__ + ': ' + str(error))
+        try:
+            probe.capture(out, 'reference-failure')
+        except Exception:
+            pass
+    finally:
+        try:
+            report['return'] = return_to_flutter(out)
+            report['screenshots']['returned'] = reference_evidence.file_identity(out / '23_zurueck_in_flutter.png')
+        except Exception as error:
+            errors.append('Flutter return: ' + str(error))
+        try:
+            fatal = logcat_fatal()
+            (out / 'reference-fatal-logcat.txt').write_text('\n\n'.join(fatal))
+            report['fatal_crashes'] = len(fatal)
+            report['fatal_log'] = reference_evidence.file_identity(out / 'reference-fatal-logcat.txt')
+            # Keep the full device log even when an earlier menu/start phase
+            # failed. Do not clear it between stations or erase prior crashes.
+            (out / 'reference-device-logcat.txt').write_text(
+                base.adb('logcat', '-d', '-v', 'brief', timeout=60))
+        except Exception as error:
+            errors.append('Runtime diagnostics: ' + str(error))
+        report['status'] = 'FAIL' if errors else 'PASS'
+        if not errors:
+            try:
+                reference_evidence.require_report(report, out, track)
+            except Exception as error:
+                errors.append(str(error))
+                report['status'] = 'FAIL'
+        report['errors'] = errors
+        (out / 'reference-course-result.json').write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+    if report['status'] != 'PASS':
+        raise RuntimeError('Reference course ' + track + ': ' + '; '.join(errors))
+    return report
+
+
 def _pause_actual_race(out: Path, session: RaceSession, identity: str) -> dict:
     scoped = session.in_folder(out)
     base.adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
@@ -1664,7 +1865,9 @@ def main() -> int:
     args = parser.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
+    reference_courses_required = os.environ.get('LUMO_ANDROID_REFERENCE_COURSES') == '1'
     result: dict = {'status': 'RUNNING', 'apk_sha256': probe.digest(args.apk),
+                    'reference_courses_required': reference_courses_required,
                     'steps': [], 'not_tested': [
                         'physical Samsung Fold', 'device GPU frame times / 60 FPS',
                         'audio output', 'complete two-lap race and reward (kart_complete_android_probe)']}
@@ -1787,7 +1990,7 @@ def main() -> int:
             if paused is not None and identity['versionCode'] >= 2065:
                 attempt('showroom-after-race', lambda: _showroom_after_race(out))
 
-        def return_to_flutter() -> dict:
+        def return_to_flutter(folder: Path = out) -> dict:
             # Back while paused hands the session back to Flutter. Whatever
             # happened before, leave the game the way a child would.
             for _ in range(5):
@@ -1800,14 +2003,19 @@ def main() -> int:
                 if 'LumoGameActivity' in current:
                     base.adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
                 time.sleep(4)
-            shot = probe.flutter_return_capture(out, '23_zurueck_in_flutter')
-            returned = Image.open(out / '23_zurueck_in_flutter.png')
+            shot = probe.flutter_return_capture(folder, '23_zurueck_in_flutter')
+            returned = Image.open(folder / '23_zurueck_in_flutter.png')
             if not alive() or returned.height <= returned.width:
                 raise RuntimeError('Flutter is not visible in portrait after the Kart')
             return {'capture': shot['file'], 'foreground_is_flutter': True}
 
         if kart is not None:
             attempt('return-from-kart', return_to_flutter)
+
+        if reference_courses_required:
+            for track, _ in reference_evidence.COURSES:
+                attempt('reference-course-' + track, lambda track=track: _reference_course_station(
+                    out / 'reference-courses' / track, track, return_to_flutter))
 
         attempt('learning-state-after-kart', lambda: evidence.learning_preserved(
             prefs_before, probe.prefs(out, 'after-kart')))
@@ -1891,6 +2099,8 @@ def main() -> int:
         base.display(1080, 2400, 420)
 
         required = HARD_STEPS
+        if reference_courses_required:
+            required = (*required, *reference_evidence.STEPS)
         if identity['versionCode'] >= 2065:
             required = (*required, 'showroom-after-race')
         if os.environ.get('LUMO_ANDROID_SKYPOST_PROBE') == '1':
