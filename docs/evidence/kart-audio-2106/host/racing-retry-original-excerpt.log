@@ -1,0 +1,17 @@
+2026-11-29T19:11:53.9660979Z HEAD is now at b2866700 fix(kart): keep WAV loop endpoints within stored PCM frames
+2026-11-29T19:11:54.1046959Z [LearningImport] PASS 4 repaired primitives; 1 textured primitives preserved
+2026-11-29T19:15:35.0515707Z [SignatureWorld] PASS
+2026-11-29T19:15:56.5201042Z [SignatureRace] PASS
+2026-11-29T19:16:18.9983363Z [SignatureRace] PASS
+2026-11-29T19:16:39.1519477Z [SignatureRace] PASS
+2026-11-29T19:16:48.8415664Z [KartAdventure] PASS: eleven routes, separate tunnel roofs, retained boost fields, two tunnel LODs, untouched Sonnenhafen
+2026-11-29T19:16:52.8083193Z [ProductionKart] PASS: imported variants, real mechanics, pause/reverse, LOD, tuning, garage/workshop and rival hooks (518 assertions)
+2026-11-29T19:17:37.8547780Z [KartFleet] PASS: 24 designs, animated chassis, LOD, budgets, garage views, scenery and actual race starts
+2026-11-29T19:19:12.6268618Z [KartRivalAI] SUMME gemuetlich: {"items":38,"mistakes":29,"overtakes":16,"races":2,"slipstreams":0,"yields":0}
+2026-11-29T19:19:12.6271999Z [KartRivalAI] SUMME flott: {"items":27,"mistakes":11,"overtakes":15,"races":2,"slipstreams":3,"yields":0}
+2026-11-29T19:19:12.6272586Z [KartRivalAI] SUMME pro: {"items":38,"mistakes":0,"overtakes":24,"races":2,"slipstreams":1,"yields":0}
+2026-11-29T19:19:12.6272948Z [KartRivalAI] PASS 28 checks on 2 tracks x 3 levels
+2026-11-29T19:19:12.9307469Z ##[group]Run set -euo pipefail
+2026-11-29T19:19:12.9308021Z [36;1mset -euo pipefail[0m
+2026-11-29T19:19:14.9002242Z SHA256 digest of uploaded artifact zip is ac536a1c9b7a544f6cff648348b8b7cbd940b3ce55fc378fb18a9e5b28cc9d67
+2026-11-29T19:19:15.2478467Z Artifact download URL: https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15325960893

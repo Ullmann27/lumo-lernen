@@ -1,0 +1,31 @@
+{
+  "gas_touch": [
+    2288,
+    981
+  ],
+  "hold_ms": 9000,
+  "samples": [
+    {
+      "pulse": 1,
+      "distance": 3.9689185e-06,
+      "elapsed": 1.0000000000000013,
+      "speed": 0.0,
+      "distance_gain": 0.0,
+      "elapsed_gain": 0.0
+    },
+    {
+      "pulse": 2,
+      "distance": 146.79614755924558,
+      "elapsed": 6.016666666666651,
+      "speed": 51.65336653471957,
+      "distance_gain": 146.796,
+      "elapsed_gain": 5.017
+    }
+  ],
+  "native_progress": {
+    "result_id": "e9fd568e-7ff1-4e6b-b238-1acf241cf9df-1795979149770-39974748",
+    "distance_gain": 146.8,
+    "elapsed_gain": 5.02,
+    "checkpoint_index": 0
+  }
+}

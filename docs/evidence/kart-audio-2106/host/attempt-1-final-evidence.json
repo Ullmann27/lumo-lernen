@@ -1,0 +1,275 @@
+{
+  "run": {
+    "id": 46292922004,
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "head_sha": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+    "updated_at": "2026-11-29T19:08:52Z"
+  },
+  "jobs": [
+    {
+      "id": 141440352910,
+      "name": "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753112,
+      "name": "Signierte Test-APK bauen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753120,
+      "name": "Android – Sprach-, Lern- und Sicherungsverträge",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753124,
+      "name": "Flutter – vollständige Testsuite",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753173,
+      "name": "Godot – world",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753174,
+      "name": "Godot – racing",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141441753189,
+      "name": "Godot – core-memory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141441753206,
+      "name": "Godot – controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141445732452,
+      "name": "Installierte APK im Android-Emulator prüfen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460066382,
+      "name": "Abgenommenen ARM64-Build veröffentlichen",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "android": {
+    "job_id": 141445732452,
+    "conclusion": "success",
+    "main_tour_status": "PASS",
+    "main_tour_steps": [
+      {
+        "step": "apk-identity",
+        "ok": true
+      },
+      {
+        "step": "launch",
+        "ok": true
+      },
+      {
+        "step": "onboarding",
+        "ok": true
+      },
+      {
+        "step": "navigate-start",
+        "ok": true
+      },
+      {
+        "step": "atelier-roundtrip",
+        "ok": true
+      },
+      {
+        "step": "navigate-lernen",
+        "ok": true
+      },
+      {
+        "step": "navigate-spiele",
+        "ok": true
+      },
+      {
+        "step": "open-kart",
+        "ok": true
+      },
+      {
+        "step": "start-kart-race",
+        "ok": true
+      },
+      {
+        "step": "race-running",
+        "ok": true
+      },
+      {
+        "step": "race-hud",
+        "ok": true
+      },
+      {
+        "step": "race-drive",
+        "ok": true
+      },
+      {
+        "step": "pause-menu",
+        "ok": true
+      },
+      {
+        "step": "showroom-after-race",
+        "ok": true
+      },
+      {
+        "step": "return-from-kart",
+        "ok": true
+      },
+      {
+        "step": "learning-state-after-kart",
+        "ok": true
+      },
+      {
+        "step": "lernen-usable-after-kart",
+        "ok": true
+      },
+      {
+        "step": "profile-after-kart",
+        "ok": true
+      },
+      {
+        "step": "restart-keeps-learning-state",
+        "ok": true
+      },
+      {
+        "step": "display-fold_offen",
+        "ok": true
+      },
+      {
+        "step": "display-fold_aussen",
+        "ok": true
+      },
+      {
+        "step": "display-quer",
+        "ok": true
+      },
+      {
+        "step": "skypost-roundtrip",
+        "ok": true
+      }
+    ],
+    "native_starts_status": "PASS",
+    "native_required_scenes": [
+      "run",
+      "quiz",
+      "memory",
+      "chess",
+      "kart",
+      "cards",
+      "world",
+      "stars"
+    ],
+    "native_scope": "Observed UI launch and process survival, not full gameplay or physical-device FPS.",
+    "parent_insight": {
+      "status": "PASS",
+      "passed_steps": 6,
+      "answer_task_record": {
+        "expected": {
+          "count": 6,
+          "correct": 5,
+          "wrong": 1,
+          "assisted": 1,
+          "independent": 5
+        },
+        "stored": {
+          "count": 6,
+          "correct": 5,
+          "wrong": 1,
+          "assisted": 2,
+          "independent": 4,
+          "students": [
+            "self"
+          ],
+          "units": [
+            "Mathematik · Plus bis 10"
+          ]
+        },
+        "hint_reached": false
+      },
+      "qualification": "Probe reports PASS; its expected assisted/independent counts differ from stored counts. Later displayed totals agree with storage. This is not a failed gate."
+    },
+    "backup": {
+      "status": "PASS",
+      "passed_steps": 8,
+      "restored_native_files": 10,
+      "all_native_file_comparisons_identical": true,
+      "scope": "Real API35 Android SAF round trip",
+      "not_tested": [
+        "restoration of a running native game process",
+        "physical user devices"
+      ]
+    },
+    "update": {
+      "pass_marker": "2026-11-29T19:08:34.0272837Z [LumoUpdate] PASS ",
+      "offline_capture_markers": [
+        "2026-11-29T19:05:04.8688163Z [AndroidCapture] updated-profile-offline-render-candidate-1.png",
+        "2026-11-29T19:07:59.5712113Z [AndroidCapture] restart-profile-offline-render-candidate-1.png"
+      ],
+      "mandatory_evidence_gate": "The succeeding workflow evidence step requires update-result.status == PASS and update-result.offline == true. The full update-result JSON is not printed in the job log."
+    },
+    "artifact": {
+      "id": 15325546502,
+      "name": "LUMO-ANDROID-TOUR-46292922004",
+      "size_in_bytes": 367147914,
+      "url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15325546502",
+      "archive_download_url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15325546502/zip",
+      "expired": false,
+      "created_at": "2026-11-29T19:08:50Z",
+      "expires_at": "2027-02-27T18:02:18Z",
+      "updated_at": "2026-11-29T19:08:50Z",
+      "digest": "sha256:22a278297c01bc3d376c46489fc7dad040184bbda435a15f84e8649df95647ff",
+      "workflow_run": {
+        "id": 46292922004,
+        "repository_id": 1222433959,
+        "head_repository_id": 1222433959,
+        "head_branch": "fix/kart-audio-2105-20261129",
+        "head_sha": "26251284f14943ff6741ab3f7af9ef27f03e3811"
+      }
+    }
+  },
+  "flutter": {
+    "job_id": 141441753124,
+    "conclusion": "success",
+    "passed": 4272,
+    "skipped": 193,
+    "original_marker": "2026-11-29T18:25:48.4504370Z 17:27 +4272 ~193: All tests passed!"
+  },
+  "core_memory": {
+    "job_id": 141441753189,
+    "conclusion": "success",
+    "lumo_run_checks": 511,
+    "tutor_checks": 107,
+    "memory_checks": 73,
+    "holo_lesson_checks": 1336,
+    "holo_lesson_failures": 0,
+    "warning": "ObjectDB instances leaked at exit after HoloLesson. No ERROR, SCRIPT ERROR or ProbeRunner FAIL in the completed core job log."
+  },
+  "racing": {
+    "job_id": 141441753174,
+    "conclusion": "failure",
+    "assertion_marker": "[KartRivalAI] PASS 28 checks on 2 tracks x 3 levels",
+    "exit_error": "2 resources still in use at exit",
+    "resource_owner_unknown": true,
+    "retry_separate": true
+  },
+  "scope": "Original attempt 1 only. No retry result included. Evidence is read from completed CI job logs and artifact metadata; no artifact was downloaded."
+}

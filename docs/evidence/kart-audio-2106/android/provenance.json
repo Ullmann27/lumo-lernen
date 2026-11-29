@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "run": 46292922004,
+  "attempt": 1,
+  "android_job": 141445732452,
+  "host": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+  "native": "b28667005e1db285c69b4142565b11c23b86ad12",
+  "artifact": {
+    "id": 15325546502,
+    "bytes": 367147914,
+    "sha256": "22a278297c01bc3d376c46489fc7dad040184bbda435a15f84e8649df95647ff",
+    "digest_source": "GitHub artifact metadata; full ZIP not rehashed locally",
+    "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15325546502"
+  },
+  "extraction": "Original entries fetched by HTTP range; ZIP CRC validated for every extracted entry; individual SHA-256 measured locally.",
+  "files": [
+    {
+      "path": "tour/21_kart_race_frame_check.json",
+      "bytes": 679,
+      "sha256": "156de4b699c8cf1983ef591067482a9b25080a35599e85cd7d13784a6beac1cc",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/21_race_drive_telemetry.json",
+      "bytes": 454,
+      "sha256": "75218d8ca563b0648dc982d62c3b086be7c30e6190842c2f9aeea5c0159f8cc0",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/NATIVE-GAME-STARTS.json",
+      "bytes": 2977,
+      "sha256": "eeff9699a36bad3188b2af054200b0c96ff36ffbae864c2c2e6329f9a7b1f953",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/SPLIT-APK-IDENTITY.json",
+      "bytes": 1250,
+      "sha256": "e75f62fba4ab46dbc9c65feb39e6035e5e1d1e671c344605270e36de41c327c9",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/local-backup/backup-result.json",
+      "bytes": 14466,
+      "sha256": "5e22d34f3af40227a66766d03427f8d32fbb0e466ad399506a6f04c86b69cd33",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/native-starts.json",
+      "bytes": 117382,
+      "sha256": "04172faf3bd5faf9673b5a04b0693bf545b871f24556eef7491245bcfcf529d7",
+      "archived_in_git": false
+    },
+    {
+      "path": "tour/parent-insight/parent-insight-result.json",
+      "bytes": 11606,
+      "sha256": "e7f16c44d4668ed5d2c0d69c76c789a899db0baf31c6194d3e77f0a2fc92981e",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/tour-result.json",
+      "bytes": 10040,
+      "sha256": "8bd97717876e9e20792c61d9cb6270e9530fcb55e1c723fe61eaf17d7ef19d1e",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/update/21_kart_race_frame_check.json",
+      "bytes": 678,
+      "sha256": "7ed49dd047c161e22e81570bd55e8197ec414545f19871b46c369853604cb242",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/update/21_race_drive_telemetry.json",
+      "bytes": 642,
+      "sha256": "6db8f8f074a2a013e316242d626bf43a8c099df759103f02914aa50bd8eb09dd",
+      "archived_in_git": true
+    },
+    {
+      "path": "tour/update/update-result.json",
+      "bytes": 32951,
+      "sha256": "f2243b88b9188977085fa009126c886f157bb6b4088f3b1f3d0b9f8ece4a912d",
+      "archived_in_git": true
+    }
+  ]
+}

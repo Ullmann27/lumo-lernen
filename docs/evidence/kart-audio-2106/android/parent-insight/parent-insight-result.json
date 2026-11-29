@@ -1,0 +1,467 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "step": "apk-identity",
+      "ok": true,
+      "installed_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116"
+    },
+    {
+      "step": "fictional-profile",
+      "ok": true,
+      "profile_name": "LumoTest",
+      "grade": 1
+    },
+    {
+      "step": "insight-before",
+      "ok": true,
+      "answers": 0,
+      "guidance": {
+        "state": "empty",
+        "total": 0,
+        "independent": 0,
+        "raw": "Noch keine protokollierten Antworten.",
+        "source": "hierarchy"
+      },
+      "captures": [
+        "vorher-kacheln.png",
+        "vorher-auf-einen-blick.png"
+      ]
+    },
+    {
+      "step": "answer-tasks",
+      "ok": true,
+      "submissions": 6,
+      "hint_reached": false,
+      "expected": {
+        "count": 6,
+        "correct": 5,
+        "wrong": 1,
+        "assisted": 1,
+        "independent": 5
+      },
+      "stored": {
+        "count": 6,
+        "correct": 5,
+        "wrong": 1,
+        "assisted": 2,
+        "independent": 4,
+        "students": [
+          "self"
+        ],
+        "units": [
+          "Mathematik · Plus bis 10"
+        ]
+      }
+    },
+    {
+      "step": "insight-after",
+      "ok": true,
+      "answers": 6,
+      "answers_hint": {
+        "kind": "independent",
+        "independent": 4
+      },
+      "streak": 1,
+      "streak_hint": "zuletzt heute",
+      "strengths": "–",
+      "needs": "–",
+      "guidance": {
+        "state": "logged",
+        "total": 6,
+        "independent": 4,
+        "raw": "Grundlage: 6 Antworten auf diesem Gerät, davon 4 ohne Hilfe.",
+        "source": "hierarchy"
+      },
+      "captures": [
+        "nachher-kacheln.png",
+        "nachher-auf-einen-blick.png"
+      ]
+    },
+    {
+      "step": "insight-restart",
+      "ok": true,
+      "answers": 6,
+      "streak": 1,
+      "captures": [
+        "neustart-kacheln.png",
+        "neustart-auf-einen-blick.png"
+      ]
+    }
+  ],
+  "scope": "Echte API35-Oberfläche: Lernaufgaben → Elternbereich → Lumo Insight → Neustart",
+  "not_tested": [
+    "physisches Gerät / Fold-Scharnier",
+    "ältere Zählerstände vor dem Aufgabenprotokoll (nur Flutter-Test)",
+    "Tonausgabe"
+  ],
+  "identity": {
+    "apk_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+    "flutter_source_commit": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+    "godot_revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+    "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+    "versionName": "0.15.23",
+    "versionCode": 2106,
+    "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+    "checks": {
+      "sha256_matches_provenance": true,
+      "sha256_matches_build_sums": true,
+      "flutter_source_is_this_commit": true,
+      "tracked_source_clean": true,
+      "godot_revision_is_pinned": true,
+      "signing_certificate": true,
+      "version_matches_pubspec": true,
+      "x86_64_native_code": true
+    }
+  },
+  "emulator_root_readiness": {
+    "status": "PASS",
+    "attempts": [
+      {
+        "arguments": [
+          "get-serialno"
+        ],
+        "elapsed_seconds": 0.0,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "emulator-5554"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "root"
+        ],
+        "elapsed_seconds": 0.004,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "adbd is already running as root"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "wait-for-device"
+        ],
+        "elapsed_seconds": 0.021,
+        "status": "PASS",
+        "return_code": 0,
+        "output": ""
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "id",
+          "-u"
+        ],
+        "elapsed_seconds": 0.025,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "0"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "getprop",
+          "sys.boot_completed"
+        ],
+        "elapsed_seconds": 0.145,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "1"
+      }
+    ],
+    "root_transport_recovered": false,
+    "initial_offline_recovered": false,
+    "initial_missing_recovered": false,
+    "verification": "actual shell id -u == 0 and sys.boot_completed == 1",
+    "scope": "disposable emulator setup; this does not pass installation or gameplay",
+    "serial": "emulator-5554",
+    "last_shell_uid": "0",
+    "last_boot_completed": "1",
+    "shell_uid": 0,
+    "boot_completed": true,
+    "elapsed_seconds": 0.243
+  },
+  "installed": {
+    "path": "/data/app/~~hlDsbTPGMujYgLhwX3DOHg==/dev.ullmann.lumo.lumo_lernen.coachpreview-tTkRRTUGsKKgUDztwx8Kmg==/base.apk",
+    "sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+    "package": {
+      "userId": "10209",
+      "firstInstallTime": "2026-11-29 18:24:16",
+      "versionCode": "2106 minSdk=24 targetSdk=36",
+      "versionName": "0.15.23"
+    }
+  },
+  "before": {
+    "tiles": {
+      "answers": {
+        "value": "0",
+        "hint": "noch keine",
+        "source": "resource-id"
+      },
+      "streak": {
+        "value": "0",
+        "hint": "noch keine",
+        "source": "resource-id"
+      },
+      "strengths": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      },
+      "needs": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      }
+    },
+    "answers": 0,
+    "answers_hint": {
+      "kind": "none"
+    },
+    "streak": 0,
+    "streak_hint": "noch keine",
+    "strengths": "–",
+    "needs": "–",
+    "stats_basis": {
+      "raw": "Noch keine Antworten in diesem Profil.",
+      "older": 0,
+      "state": "empty",
+      "logged": 0,
+      "independent": 0
+    },
+    "guidance": {
+      "state": "empty",
+      "total": 0,
+      "independent": 0,
+      "raw": "Noch keine protokollierten Antworten.",
+      "source": "hierarchy"
+    },
+    "evidence": {
+      "tiles_hierarchy": "vorher-tiles-0.xml",
+      "captures": [
+        {
+          "file": "vorher-kacheln.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "8b0d0deb19ebe6e47b4ccb21025f239ccaff506bae1407342aea8398a05f2561"
+        },
+        {
+          "file": "vorher-auf-einen-blick.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "8b0d0deb19ebe6e47b4ccb21025f239ccaff506bae1407342aea8398a05f2561"
+        }
+      ],
+      "scroll_captures": []
+    }
+  },
+  "lesson": {
+    "submissions": [
+      {
+        "task": 1,
+        "prompt": "3 + 1 = ?",
+        "given": 4,
+        "correct": true,
+        "assisted": false
+      },
+      {
+        "task": 2,
+        "prompt": "1 + 8 = ?",
+        "given": 7,
+        "correct": false,
+        "assisted": false
+      },
+      {
+        "task": 2,
+        "prompt": "1 + 8 = ?",
+        "given": 9,
+        "correct": true,
+        "assisted": true
+      },
+      {
+        "task": 3,
+        "prompt": "5 + 4 = ?",
+        "given": 9,
+        "correct": true,
+        "assisted": false
+      },
+      {
+        "task": 4,
+        "prompt": "7 + 2 = ?",
+        "given": 9,
+        "correct": true,
+        "assisted": false
+      },
+      {
+        "task": 5,
+        "prompt": "2 + 5 = ?",
+        "given": 7,
+        "correct": true,
+        "assisted": false
+      }
+    ],
+    "hint_reached": false,
+    "expected": {
+      "count": 6,
+      "correct": 5,
+      "wrong": 1,
+      "assisted": 1,
+      "independent": 5
+    },
+    "captures": [
+      "aufgabe-erste.png",
+      "aufgabe-2-nach-falscher-antwort.png",
+      "aufgabe-letzte.png"
+    ]
+  },
+  "attempt_log_delta": {
+    "count": 6,
+    "correct": 5,
+    "wrong": 1,
+    "assisted": 2,
+    "independent": 4,
+    "students": [
+      "self"
+    ],
+    "units": [
+      "Mathematik · Plus bis 10"
+    ]
+  },
+  "after_navigation": "ohne Neustart",
+  "after": {
+    "tiles": {
+      "answers": {
+        "value": "6",
+        "hint": "4 ohne Hilfe",
+        "source": "resource-id"
+      },
+      "streak": {
+        "value": "1",
+        "hint": "zuletzt heute",
+        "source": "resource-id"
+      },
+      "strengths": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      },
+      "needs": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      }
+    },
+    "answers": 6,
+    "answers_hint": {
+      "kind": "independent",
+      "independent": 4
+    },
+    "streak": 1,
+    "streak_hint": "zuletzt heute",
+    "strengths": "–",
+    "needs": "–",
+    "stats_basis": {
+      "raw": "Grundlage wie „Auf einen Blick“: 6 Antworten im Aufgabenprotokoll dieses Profils, davon 4 ohne Hilfe. Stärken und Förderbedarf gibt es ab 5 Antworten ohne Hilfe zu einer Kompetenz.",
+      "older": 0,
+      "state": "logged",
+      "logged": 6,
+      "independent": 4
+    },
+    "guidance": {
+      "state": "logged",
+      "total": 6,
+      "independent": 4,
+      "raw": "Grundlage: 6 Antworten auf diesem Gerät, davon 4 ohne Hilfe.",
+      "source": "hierarchy"
+    },
+    "evidence": {
+      "tiles_hierarchy": "nachher-tiles-0.xml",
+      "captures": [
+        {
+          "file": "nachher-kacheln.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "994cf2d7a2ec5e3c7a2804c4ad393f930186c9de70449606b25e3a04f9020bf2"
+        },
+        {
+          "file": "nachher-auf-einen-blick.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "994cf2d7a2ec5e3c7a2804c4ad393f930186c9de70449606b25e3a04f9020bf2"
+        }
+      ],
+      "scroll_captures": []
+    }
+  },
+  "restart": {
+    "tiles": {
+      "answers": {
+        "value": "6",
+        "hint": "4 ohne Hilfe",
+        "source": "resource-id"
+      },
+      "streak": {
+        "value": "1",
+        "hint": "zuletzt heute",
+        "source": "resource-id"
+      },
+      "strengths": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      },
+      "needs": {
+        "value": "–",
+        "hint": "noch offen",
+        "source": "resource-id"
+      }
+    },
+    "answers": 6,
+    "answers_hint": {
+      "kind": "independent",
+      "independent": 4
+    },
+    "streak": 1,
+    "streak_hint": "zuletzt heute",
+    "strengths": "–",
+    "needs": "–",
+    "stats_basis": {
+      "raw": "Grundlage wie „Auf einen Blick“: 6 Antworten im Aufgabenprotokoll dieses Profils, davon 4 ohne Hilfe. Stärken und Förderbedarf gibt es ab 5 Antworten ohne Hilfe zu einer Kompetenz.",
+      "older": 0,
+      "state": "logged",
+      "logged": 6,
+      "independent": 4
+    },
+    "guidance": {
+      "state": "logged",
+      "total": 6,
+      "independent": 4,
+      "raw": "Grundlage: 6 Antworten auf diesem Gerät, davon 4 ohne Hilfe.",
+      "source": "hierarchy"
+    },
+    "evidence": {
+      "tiles_hierarchy": "neustart-tiles-0.xml",
+      "captures": [
+        {
+          "file": "neustart-kacheln.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "9a02dbeeb649a4a7915ac1c241440b0c13d65904b7ba31a5861a1585dbad5c0f"
+        },
+        {
+          "file": "neustart-auf-einen-blick.png",
+          "width": 1080,
+          "height": 2400,
+          "sha256": "9a02dbeeb649a4a7915ac1c241440b0c13d65904b7ba31a5861a1585dbad5c0f"
+        }
+      ],
+      "scroll_captures": []
+    }
+  }
+}

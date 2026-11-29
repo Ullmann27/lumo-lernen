@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+  "apk_runtime_pin": "b28667005e1db285c69b4142565b11c23b86ad12",
+  "overall_observation": "COMPLETED_SUCCESS",
+  "workflows": {
+    "audio-push": {
+      "run_id": 46299284061,
+      "url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46299284061",
+      "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "checked_out_commit": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "status": "completed",
+      "conclusion": "success",
+      "artifact_id": 15324993277,
+      "artifact_bytes": 14462243,
+      "artifact_sha256": "636c118dbdb7271075f9e3a29bf92d3753cfba79bc5a44b33eaf01cc174f3e5e",
+      "artifact_sha256_verified_locally": true,
+      "pck": [
+        {
+          "name": "kart-audio-checks.pck",
+          "bytes": 15269760,
+          "sha256": "1391e629e7181bcbd3fa38735a7a515bee1126a242e5d49118b10bf2df72fbac"
+        }
+      ],
+      "summary": {
+        "engine": "4.6.3.stable.official.7d41c59c4",
+        "source_files": 152,
+        "production_sources_unchanged": true,
+        "native_mixer": "PASS",
+        "imported_inputs_unchanged": true,
+        "packed_mixer": "PASS",
+        "sample_file_tests": "PASS",
+        "sample_file_test_count": 7,
+        "scope": "Production audio scripts and samples; no full race, Android or subjective listening approval."
+      },
+      "checks": {
+        "native": {
+          "motor_checks": 302,
+          "music_checks": 228,
+          "courses": 18,
+          "parcours": 3,
+          "workshop_engine_loops": 8,
+          "workshop_exhaust_loops": 8,
+          "bounds": {
+            "loops": 80,
+            "valid_loops": 80,
+            "pitch_runs": 240,
+            "completed_pitch_runs": 240,
+            "blocks": 16096,
+            "frames": 65929216,
+            "sampled_frames": 1046240,
+            "observed_wraps": 720,
+            "checks": 82184,
+            "failures": 0,
+            "elapsed_ms": 658,
+            "mix_rate": 44100
+          }
+        },
+        "packed": {
+          "motor_checks": 302,
+          "music_checks": 228,
+          "courses": 18,
+          "parcours": 3,
+          "workshop_engine_loops": 8,
+          "workshop_exhaust_loops": 8,
+          "bounds": {
+            "loops": 80,
+            "valid_loops": 80,
+            "pitch_runs": 240,
+            "completed_pitch_runs": 240,
+            "blocks": 16096,
+            "frames": 65929216,
+            "sampled_frames": 1046240,
+            "observed_wraps": 720,
+            "checks": 82184,
+            "failures": 0,
+            "elapsed_ms": 677,
+            "mix_rate": 44100
+          }
+        }
+      },
+      "original_evidence": "/workspace/scratch/e70162a32a27/delivery_helpers/native-ci-6c500/audio-push"
+    },
+    "audio-pr": {
+      "run_id": 46299288536,
+      "url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46299288536",
+      "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "checked_out_commit": "25b23e63d8c50a5ef477d225f0e497e6604701fe",
+      "status": "completed",
+      "conclusion": "success",
+      "artifact_id": 15325630991,
+      "artifact_bytes": 14462250,
+      "artifact_sha256": "1c8440492539db65abe10a79866e1f9758a6cbef73050b6517e6278b1643e0da",
+      "artifact_sha256_verified_locally": true,
+      "pck": [
+        {
+          "name": "kart-audio-checks.pck",
+          "bytes": 15269760,
+          "sha256": "bd902d19771cc43ddf1dd00bb85e32c8192a34ffc1244a8f9f3d4dfb784926f4"
+        }
+      ],
+      "summary": {
+        "engine": "4.6.3.stable.official.7d41c59c4",
+        "source_files": 152,
+        "production_sources_unchanged": true,
+        "native_mixer": "PASS",
+        "imported_inputs_unchanged": true,
+        "packed_mixer": "PASS",
+        "sample_file_tests": "PASS",
+        "sample_file_test_count": 7,
+        "scope": "Production audio scripts and samples; no full race, Android or subjective listening approval."
+      },
+      "checks": {
+        "native": {
+          "motor_checks": 302,
+          "music_checks": 228,
+          "courses": 18,
+          "parcours": 3,
+          "workshop_engine_loops": 8,
+          "workshop_exhaust_loops": 8,
+          "bounds": {
+            "loops": 80,
+            "valid_loops": 80,
+            "pitch_runs": 240,
+            "completed_pitch_runs": 240,
+            "blocks": 16096,
+            "frames": 65929216,
+            "sampled_frames": 1046240,
+            "observed_wraps": 720,
+            "checks": 82184,
+            "failures": 0,
+            "elapsed_ms": 801,
+            "mix_rate": 44100
+          }
+        },
+        "packed": {
+          "motor_checks": 302,
+          "music_checks": 228,
+          "courses": 18,
+          "parcours": 3,
+          "workshop_engine_loops": 8,
+          "workshop_exhaust_loops": 8,
+          "bounds": {
+            "loops": 80,
+            "valid_loops": 80,
+            "pitch_runs": 240,
+            "completed_pitch_runs": 240,
+            "blocks": 16096,
+            "frames": 65929216,
+            "sampled_frames": 1046240,
+            "observed_wraps": 720,
+            "checks": 82184,
+            "failures": 0,
+            "elapsed_ms": 810,
+            "mix_rate": 44100
+          }
+        }
+      },
+      "original_evidence": "/workspace/scratch/e70162a32a27/delivery_helpers/native-ci-6c500/audio-pr"
+    },
+    "lifecycle": {
+      "run_id": 46299288534,
+      "url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46299288534",
+      "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "status": "completed",
+      "conclusion": "success",
+      "original_logs_verified": true,
+      "jobs": [
+        {
+          "id": 141460259727,
+          "name": "real-native-proof (bauwelt)",
+          "status": "completed",
+          "conclusion": "success",
+          "import_step_seconds": 187.0,
+          "executed_import_timeout_seconds": 480
+        },
+        {
+          "id": 141460259889,
+          "name": "real-native-proof (precision)",
+          "status": "completed",
+          "conclusion": "success",
+          "import_step_seconds": 221.0,
+          "executed_import_timeout_seconds": 480
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15324944129,
+          "name": "lumo-native-bauwelt-46299288534",
+          "zip_bytes": 3968736,
+          "zip_sha256": "b2f69c27cd60bf0353c843b3f21728efb7083bc4457d5072c45746b60e308d2c",
+          "zip_sha_verified": true,
+          "zip_path": "/workspace/scratch/e70162a32a27/delivery_helpers/native-timeout-audit-6c500/artifacts/lumo-native-bauwelt-46299288534.zip",
+          "source_files_verified": [
+            "creative-build/source-sha.txt",
+            "native-proof/source-sha.txt"
+          ]
+        },
+        {
+          "artifact_id": 15324859891,
+          "name": "lumo-native-precision-46299288534",
+          "zip_bytes": 8505366,
+          "zip_sha256": "0c54a6a270c46aa3f60ec657093871500e0711318bda2b5299c61c4fc6298259",
+          "zip_sha_verified": true,
+          "zip_path": "/workspace/scratch/e70162a32a27/delivery_helpers/native-timeout-audit-6c500/artifacts/lumo-native-precision-46299288534.zip",
+          "source_files_verified": [
+            "creative-build/source-sha.txt",
+            "native-proof/source-sha.txt"
+          ]
+        }
+      ],
+      "log_markers": [
+        "[CreativeBuild] PASS: support, collision, crossing, meaningful goals, undo/redo, rejected corrupt save",
+        "[CreativeBuild] PASS: actual world, successful JSON reload, pause, 4 rendered screenshots",
+        "[PrecisionCapture] PASS: 10 frames"
+      ],
+      "warnings": [
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer.",
+        "WARNING: Detected another project.godot at res://tools/lumo_kart_art/review. The folder will be ignored."
+      ],
+      "original_evidence_summary": "/workspace/scratch/e70162a32a27/delivery_helpers/native-timeout-audit-6c500/verified-summary.json"
+    },
+    "stunt": {
+      "run_id": 46299288545,
+      "url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46299288545",
+      "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "status": "completed",
+      "conclusion": "success",
+      "original_logs_verified": true,
+      "jobs": [
+        {
+          "id": 141460259616,
+          "name": "real-godot-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "import_step_seconds": 198.0,
+          "executed_import_timeout_seconds": 480
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 15325477526,
+          "name": "sonnenhafen-stunt-integration-46299288545",
+          "zip_bytes": 8517150,
+          "zip_sha256": "1891ffefaf2a2bb463d50a0fe466aee4d2116a5f4d0832d233c95b0dbc0dbac0",
+          "zip_sha_verified": true,
+          "zip_path": "/workspace/scratch/e70162a32a27/delivery_helpers/native-timeout-audit-6c500/artifacts/sonnenhafen-stunt-integration-46299288545.zip",
+          "source_files_verified": [
+            "source-sha.txt"
+          ]
+        }
+      ],
+      "log_markers": [
+        "[KartActionCourse] PASS: 12 Strecken ohne Überlagerung, Turbo-Feld, Slalom mit Hütchen, Sprungschanze mit Landung, Unterwasser-Tunnel, offene Kante mit fairer Rettung",
+        "[CrystalGorge] PASS: carved depth, open physics gap, tiered batched geology",
+        "[KartSplit] PASS: Wolkenweg raised 2.20 m while main lane stayed at 0.00 m",
+        "[KartPhysics] PASS: rail walls on every course at full turbo, sliding contact, blue/orange/purple drift tiers, wrong-way warning, reverse line and jump-ahead give no lap, GAS/BREMSE pedals with reverse, on-screen pad, forward-facing boost chevrons, and a physical Wolkenweg split route",
+        "[PrecisionJump] PASS: 55 checks",
+        "[KartLapContinuity] PASS: 104 checks, 0 failures",
+        "[KartHandoffLifecycle] PASS: 10 checks, 0 failures",
+        "[KartContinuity] PASS: quality change, save/reopen, next lap, rival states, legacy saves and flight reset",
+        "[KartTests] PASS: 8000 shared Jump questions; no Kart learning state; free steering; real full race; brake/drift; pause; save/resume; one award",
+        "[Darkride] PASS: deterministic mobile geometry, road width, eight checkpoints and zero collision changes",
+        "[SonnenhafenHeroCoast] PASS: 5 unique 3D landmarks, actual low/high LOD, safe road and preserved checkpoints",
+        "[SonnenhafenLong] PASS: real 1.85km curve, bridged tidal inlet and both LODs",
+        "[SonnenhafenStunt] PASS: real loop, boost pad, stars, safe exit and safe failure",
+        "[HarborVisualFinish] PASS: 10 opaque contacts, 4 joints, 288 high-only corrugation ribs, no gameplay changes",
+        "[SonnenhafenWater] PASS: full/low foam, other-track isolation, real waterfall, shared sea height",
+        "[PrecisionCapture] PASS: 10 frames",
+        "[ProgressProfileLifetime] checks=24 failures=0"
+      ],
+      "warnings": [
+        "WARNING: Detected another project.godot at res://tools/lumo_kart_art/review. The folder will be ignored.",
+        "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+        "WARNING: Screen-space AA is only available when using the Forward+ or Mobile renderer."
+      ],
+      "original_evidence_summary": "/workspace/scratch/e70162a32a27/delivery_helpers/native-timeout-audit-6c500/verified-summary.json"
+    },
+    "stage2": {
+      "run_id": 46299288487,
+      "job_id": 141460259445,
+      "head_sha": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "status": "completed",
+      "conclusion": "success",
+      "observed_at": "2026-11-29 19:43:06 UTC",
+      "current_steps": [],
+      "guard_verification": "PASS",
+      "published_workflow_blob": "14105cdec1ac03568b91ecde01d16cc7ffbc2086",
+      "import_step_seconds": 218.0,
+      "import_step_conclusion": "success",
+      "artifact_id": 15326024406,
+      "artifact_bytes": 54618468,
+      "artifact_sha256": "dbc75ee672a63d002543dfeaad1e1317303aecf1eeccd51afd34c9d0e3ec5799",
+      "artifact_sha256_verified_locally": true,
+      "original_zip": "/workspace/scratch/e70162a32a27/delivery_helpers/native-ci-6c500/stage2/original.zip",
+      "run_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46299288487",
+      "reviewed_blobs": {
+        "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+        "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f"
+      },
+      "uid_only_restored": true,
+      "before_only_tracked_change": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "after_tracked_diff_bytes": 0,
+      "untracked_before": 258,
+      "untracked_after": 258,
+      "untracked_status_entries_unchanged": true,
+      "restored_original_sidecar_sha256": "b65cc6c7fd1ae782c4cf3e0e49106734c4656a6fb6a0974eb6f9bea95ebe73d6",
+      "guard_originals_manifest": "/workspace/scratch/e70162a32a27/delivery_helpers/native-ci-6c500/stage2/guard-originals-manifest.json",
+      "guard_originals": "/workspace/scratch/e70162a32a27/delivery_helpers/native-ci-6c500/stage2/guard"
+    }
+  },
+  "updated_utc": "2026-11-29 19:43:42 UTC",
+  "audio_push_and_pr_source_bindings_equal": true,
+  "audio_push_and_pr_pck_equal": false
+}
