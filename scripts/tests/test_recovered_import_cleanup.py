@@ -34,6 +34,7 @@ class RecoveredImportTests(unittest.TestCase):
     NEXTGEN_PINS = (
         'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
         'a67345d72a5c055d56fa4447c964a02deddc564e',
+        '43b0bd36abb80928d12a45c4042250af324e6c53',
     )
 
     def setUp(self):
@@ -132,8 +133,9 @@ class RecoveredImportTests(unittest.TestCase):
                 self.run_cleanup(source={'revision': pin})
 
     def test_nextgen_pin_is_not_a_prefix_or_ancestry_allowance(self):
-        for pin in (self.NEXTGEN_PINS[1][:8], self.NEXTGEN_PINS[1][:-1] + 'f',
-                    '0' * 40, '', None):
+        invalid_pins = tuple(value for pin in self.NEXTGEN_PINS
+                             for value in (pin[:8], pin[:-1] + 'f'))
+        for pin in (*invalid_pins, '0' * 40, '', None):
             with self.subTest(pin=pin):
                 self.run_cleanup(source={'revision': pin})
                 self.assertTrue(all(path.exists() for path in self.outputs))
@@ -201,6 +203,40 @@ class RecoveredImportTests(unittest.TestCase):
         self.assertTrue(self.outputs[0].is_symlink())
         self.assertTrue(self.outputs[1].exists())
         self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
+
+    def test_audio_pin_preserves_pcm_wav_imports(self):
+        audio = self.repo / 'assets/audio/kart/motors'
+        audio.mkdir(parents=True)
+        imports = {}
+        for name, loop_mode in (('blitz_body', 2), ('gear_up', 1)):
+            path = audio / (name + '.wav.import')
+            data = (f'[remap]\nimporter="wav"\ntype="AudioStreamWAV"\n\n'
+                    f'[deps]\nsource_file="res://assets/audio/kart/motors/{name}.wav"\n\n'
+                    f'[params]\ncompress/mode=0\nforce/8_bit=false\n'
+                    f'edit/loop_mode={loop_mode}\n').encode()
+            path.write_bytes(data)
+            imports[path] = data
+        relative = 'assets/audio/kart/motors'
+        subprocess.run(['git', 'add', relative], cwd=self.repo, check=True)
+        subprocess.run(['git', '-c', 'user.name=Fixture',
+                        '-c', 'user.email=fixture@example.invalid',
+                        'commit', '-qm', 'tracked PCM import settings'],
+                       cwd=self.repo, check=True)
+        unexpected = audio / 'unreviewed.wav.import'
+        unexpected.write_bytes(b'[params]\ncompress/mode=0\n')
+        imports[unexpected] = unexpected.read_bytes()
+
+        self.run_cleanup(source={'revision': self.NEXTGEN_PINS[2]})
+
+        self.assertEqual(self.metadata.read_bytes(), META)
+        self.assertFalse(any(path.exists() for path in self.outputs))
+        for path, data in imports.items():
+            with self.subTest(path=path.name):
+                self.assertEqual(path.read_bytes(), data)
+        self.assertEqual(subprocess.check_output(
+            ['git', 'diff', '--', relative], cwd=self.repo), b'')
+        self.assertIn(b'unreviewed.wav.import', subprocess.check_output(
+            ['git', 'status', '--porcelain'], cwd=self.repo))
 
 
 if __name__ == '__main__':

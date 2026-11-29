@@ -7,7 +7,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 # erzeugt genau diese bestehende App-ID), Schlüssel tools/lumo-debug.keystore wie 2078.
 on:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129]
     paths:
       - config/intelligence-2-0-apk-request.json
 
@@ -564,6 +564,38 @@ jobs:
             godot --headless --path "$RUNNER_TEMP/lumo-pck-runtime" \
             --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
             --script "$PWD/.github/probes/lumo_2083_pack_probe.gd" -- --console-world
+          # Verify the new recorded motors and music from the exact ARM64 PCK.
+          # Test scripts remain outside the shipped game; all resource loads
+          # resolve through this extracted package, never the source checkout.
+          for audio_probe in kart_sample_motor_regression kart_music_refresh_regression kart_workshop_motor_voices; do
+            case "$audio_probe" in
+              kart_sample_motor_regression) audio_marker='[KartSampleMotor] PASS' ;;
+              kart_music_refresh_regression) audio_marker='[KartMusicRefresh] PASS' ;;
+              kart_workshop_motor_voices) audio_marker='[WorkshopMotorVoices] PASS' ;;
+            esac
+            python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+              --timeout 120 --required "$audio_marker" --log "build-proof/${audio_probe}-apk-pck.txt" -- \
+              godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
+              --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+              --script "$PWD/build/lumo-godot-qa/scripts/tests/${audio_probe}.gd"
+          done
+          # Exercise the production fleet from the same extracted ARM64 PCK.
+          # The external probe scripts cannot supply missing runtime assets:
+          # their resource paths resolve in the isolated package directory.
+          mkdir -p "$GITHUB_WORKSPACE/build-proof/fleet-pck"
+          python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+            --timeout 420 --required '[ProductionKart] PASS:' \
+            --log build-proof/kart-production-vehicle-apk-pck.txt -- \
+            godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
+            --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+            --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_production_vehicle_regression.gd" \
+            -- --output-dir="$GITHUB_WORKSPACE/build-proof/fleet-pck"
+          python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+            --timeout 600 --required '[KartFleet] PASS:' \
+            --log build-proof/kart-fleet-apk-pck.txt -- \
+            godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
+            --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+            --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_fleet_regression.gd"
           python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > build-proof/APK-VERIFICATION.json
           test -s dist/BUILD-PROVENANCE.json
           VERSION="$(grep '^version:' pubspec.yaml | cut -d' ' -f2)"
@@ -613,6 +645,10 @@ jobs:
               'godot': Path('build/lumo-godot-qa/docs/integration/2026-11-22'),
           }
           proof = sorted(Path('build-proof').glob('*.txt')) + sorted(Path('build-proof').glob('*.json'))
+          fleet_report = Path('build-proof/fleet-pck/runtime_contract.json')
+          if not fleet_report.is_file() or fleet_report.stat().st_size == 0:
+              raise RuntimeError('Missing packaged production-fleet runtime report')
+          proof.append(fleet_report)
           with zipfile.ZipFile('release/LUMO-INTEGRATIONSBELEGE.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
               for path in (Path('docs/handover/BUILD_2081_FLUTTER_COVERAGE_20261124.md'),
                            Path('docs/handover/BUILD_2081_RECOGNITION_VOICE_20261124.md'),
@@ -623,7 +659,7 @@ jobs:
                       if path.is_file() and path.suffix in {'.md', '.json', '.txt', '.log', '.png', '.gz'}:
                           archive.write(path, f'{label}/{path.relative_to(directory)}')
               for path in proof:
-                  archive.write(path, 'build-proof/' + path.name)
+                  archive.write(path, path.as_posix())
               for label, directory in {
                   'room': Path('build-proof/room'),
                   'achievements': Path('.ci-results/achievements'),
@@ -673,6 +709,7 @@ jobs:
             release/
             build-proof/*.txt
             build-proof/*.json
+            build-proof/fleet-pck/*.json
             build-proof/room/*.png
             .ci-results/achievements/*.png
           if-no-files-found: warn
@@ -805,7 +842,7 @@ jobs:
   publish:
     name: Abgenommenen ARM64-Build veröffentlichen
     needs: [intelligence-tests, flutter-full, native-contracts, native-qa, apk, android-tour]
-    if: success() && github.repository == 'Ullmann27/lumo-lernen' && (github.ref_name == 'integration/lumo-final-release-20261126' || github.ref_name == 'refresh/lumo-nextgen-20261129')
+    if: success() && github.repository == 'Ullmann27/lumo-lernen' && (github.ref_name == 'integration/lumo-final-release-20261126' || github.ref_name == 'refresh/lumo-nextgen-20261129' || github.ref_name == 'integration/lumo-fleet-audio-2106-20261129')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
