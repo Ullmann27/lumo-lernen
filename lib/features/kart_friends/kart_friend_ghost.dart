@@ -50,7 +50,13 @@ class KartFriendGhost {
     'desert_drift': 'Desert Dune Drift',
     'learning_lab': 'Funkel-Labor',
     'jungle_emerald_3600': 'Dschungelherz',
+    'riesengarten_2400': 'Riesengarten',
     'windwerk_3000': 'Lumos Windwerk',
+    'vulkanexpress_3100': 'Vulkanexpress',
+    'wolkensturm_3300': 'Wolkensturm',
+    'kristallflut_2800': 'Kristallflut',
+    'apex_lagune': 'Apex-Lagune',
+    'tiefenrausch': 'Tiefenrausch',
   };
 
   String get trackName => trackNames[track] ?? 'eine Kart-Strecke';
