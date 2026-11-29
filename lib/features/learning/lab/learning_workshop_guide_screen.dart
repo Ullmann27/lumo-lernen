@@ -5,6 +5,7 @@ import '../../../core/school_exercise_generator.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../cross_grade_practice_screen.dart';
 import 'learning_workshop_catalog.dart';
+import 'learning_workshop_visuals.dart';
 
 /// Local worked example and self-check. These observations never enter the
 /// assessed answer/reward writers; the next exercise owns its own evidence.
@@ -120,6 +121,12 @@ class _LearningWorkshopGuideScreenState
                               fontWeight: FontWeight.w800)),
                     ],
                     const SizedBox(height: 24),
+                    if (guide.model != null) ...[
+                      WorkshopVisualModel(
+                          key: ValueKey('workshop-visual-${guide.model!.id}'),
+                          definition: guide.model!),
+                      const SizedBox(height: 24),
+                    ],
                     Semantics(
                       label:
                           'Erklärung, Schritt ${_step + 1} von ${guide.steps.length}',

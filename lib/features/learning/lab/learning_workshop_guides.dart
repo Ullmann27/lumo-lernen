@@ -59,6 +59,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g1-ten",
+    model: WorkshopModels.bridge,
     grade: 1,
     subject: "Mathematik",
     unit: "Plus bis 20",
@@ -86,6 +87,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g1-syllables",
+    model: WorkshopModels.syllables,
     grade: 1,
     subject: "Deutsch",
     unit: "Silben",
@@ -307,6 +309,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-times",
+    model: WorkshopModels.times,
     grade: 2,
     subject: "Mathematik",
     unit: "Einmaleins",
@@ -333,6 +336,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-clock",
+    model: WorkshopModels.clock,
     grade: 2,
     subject: "Mathematik",
     unit: "Uhrzeit",
@@ -445,6 +449,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-writing",
+    model: WorkshopModels.sentence,
     grade: 2,
     subject: "Schreiben",
     unit: "Satz abschreiben",
@@ -555,6 +560,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-division",
+    model: WorkshopModels.division,
     grade: 3,
     subject: "Mathematik",
     unit: "Division einstellig",
@@ -749,6 +755,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-water",
+    model: WorkshopModels.water,
     grade: 3,
     subject: "Sachunterricht",
     unit: "Wasserkreislauf",
@@ -832,6 +839,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-fraction",
+    model: WorkshopModels.fraction,
     grade: 4,
     subject: "Mathematik",
     unit: "Bruchrechnen einfach",
