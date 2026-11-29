@@ -1,0 +1,127 @@
+name: Deliver verified audio APK 2105
+
+on:
+  push:
+    branches:
+      - fix/kart-audio-2105-delivery-20261129
+    paths:
+      - .github/workflows/kart-audio-2105-delivery.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare-download:
+    name: Preserve and split the already built APK for file transfer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the immutable successful APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15320591672
+          path: source-artifact
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          repository: Ullmann27/lumo-lernen
+          run-id: 46285443178
+
+      - name: Verify APK identity and prepare byte-identical transfer parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import shutil
+
+          source = Path("source-artifact")
+          name = "Lumo-Lernen-Test-0.15.22-2105.apk"
+          expected_size = 727915738
+          expected_sha256 = "056382fe180f707201ea5bc25cacca0c895d2c98939731ea8cf43ef1430593c3"
+          matches = list(source.rglob(name))
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one original APK; found {len(matches)}")
+          apk = matches[0]
+          with apk.open("rb") as stream:
+              actual = hashlib.file_digest(stream, "sha256").hexdigest()
+          if apk.stat().st_size != expected_size or actual != expected_sha256:
+              raise SystemExit("Original APK identity mismatch")
+          output = Path("delivery")
+          output.mkdir()
+          parts = []
+          with apk.open("rb") as stream:
+              index, offset = 1, 0
+              while block := stream.read(256 * 1024 * 1024):
+                  part_name = f"{name}.part{index:02}"
+                  (output / part_name).write_bytes(block)
+                  parts.append({"name": part_name, "offset": offset, "bytes": len(block),
+                                "sha256": hashlib.sha256(block).hexdigest()})
+                  index += 1
+                  offset += len(block)
+          if len(parts) != 3 or offset != expected_size:
+              raise SystemExit("Unexpected transfer layout")
+          proof = output / "proof"
+          proof.mkdir()
+          proof_bytes = 0
+          for item in source.rglob("*"):
+              if not item.is_file() or item == apk:
+                  continue
+              proof_bytes += item.stat().st_size
+              if item.suffix.lower() == ".apk" or proof_bytes > 32 * 1024 * 1024:
+                  raise SystemExit("Unexpected source artifact payload")
+              target = proof / "original" / item.relative_to(source)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(item, target)
+          manifest = {
+              "apk": {"name": name, "bytes": expected_size, "sha256": actual},
+              "source_run": 46285443178,
+              "source_artifact": 15320591672,
+              "source_artifact_zip_sha256": "88034d01a9df9bb73faeda845117a34764a982c1afe068e842cba3df92b7f5ff",
+              "host_commit": "c7018edbc5c005593c3bfb7c31ed6d242c5d4922",
+              "godot_commit": "43b0bd36abb80928d12a45c4042250af324e6c53",
+              "parts": parts,
+              "note": "Byte transfer only. No rebuild, resigning, or APK modification."
+          }
+          (proof / "delivery-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          (proof / "SHA256SUMS").write_text(
+              f"{actual}  {name}\n" + "".join(f"{part['sha256']}  {part['name']}\n" for part in parts))
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - name: Upload transfer part 1
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-2105-APK-PART-01
+          path: delivery/*.part01
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload transfer part 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-2105-APK-PART-02
+          path: delivery/*.part02
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload transfer part 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-2105-APK-PART-03
+          path: delivery/*.part03
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload original evidence and transfer manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-2105-APK-DELIVERY-PROOF
+          path: delivery/proof/
+          if-no-files-found: error
+          retention-days: 90
