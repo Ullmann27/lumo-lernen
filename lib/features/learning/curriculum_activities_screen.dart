@@ -16,15 +16,20 @@ class CurriculumActivitiesScreen extends StatelessWidget {
     required this.grade,
     required this.subject,
     this.appState,
+    this.activityId,
   });
 
   final int grade;
   final String subject;
   final LumoAppState? appState;
+  /// A selected workshop opens its actual activity without an unrelated list.
+  final String? activityId;
 
   @override
   Widget build(BuildContext context) {
-    final activities = PrimaryActivityCatalog.forGrade(grade, subject: subject);
+    final activities = PrimaryActivityCatalog.forGrade(grade, subject: subject)
+        .where((activity) => activityId == null || activity.id == activityId)
+        .toList(growable: false);
     return Scaffold(
       backgroundColor: LumoVisualTokens.night,
       body: LumoSceneBackground(
