@@ -1,0 +1,221 @@
+[  +28 ms] Unable to locate an Android SDK.
+[   +3 ms] executing: uname -m
+[   +2 ms] Exit code 0 from: uname -m
+[        ] x86_64
+[   +7 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[   +7 ms] Found 1 files which will be executed as Widget Tests.
+[   +3 ms] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[   +1 ms] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[  +28 ms] Artifact Instance of 'MaterialFonts' is not required, skipping update.
+[        ] Artifact Instance of 'GradleWrapper' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidGenSnapshotArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'AndroidInternalBuildArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterWebSdk' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterEngineStamp' is not required, skipping update.
+[        ] Artifact Instance of 'LegacyCanvasKitRemover' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterSdk' is not required, skipping update.
+[        ] Artifact Instance of 'WindowsEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxEngineArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'LinuxFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'MacOSFuchsiaSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerSDKArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FlutterRunnerDebugSymbols' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'IosUsbArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'FontSubsetArtifacts' is not required, skipping update.
+[        ] Artifact Instance of 'PubDependencies' is not required, skipping update.
+[  +69 ms] Building native assets for linux_x64.
+[  +51 ms] input.json contents:
+           {
+             "assets": {},
+             "config": {
+               "build_asset_types": [
+                 "code_assets/code"
+               ],
+               "extensions": {
+                 "code_assets": {
+                   "link_mode_preference": "dynamic",
+                   "target_architecture": "x64",
+                   "target_os": "linux"
+                 }
+               },
+               "linking_enabled": false
+             },
+             "out_dir_shared": "/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/shared/objective_c/build/",
+             "out_file": "/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/objective_c/6b4ebf10e7/output.json",
+             "package_name": "objective_c",
+             "package_root": "/dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/objective_c-9.5.0/",
+             "user_defines": {}
+           }
+[  +13 ms] output.json contents:
+           {
+             "assets_for_linking": {},
+             "status": "success",
+             "timestamp": "2026-11-29 19:19:30.000"
+           }
+[   +3 ms] Rerunning build for objective_c in /dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/objective_c/6b4ebf10e7/. Environment variable changed: https_proxy.
+[   +2 ms] input.json contents:
+           {
+             "assets": {},
+             "config": {
+               "build_asset_types": [
+                 "code_assets/code"
+               ],
+               "extensions": {
+                 "code_assets": {
+                   "link_mode_preference": "dynamic",
+                   "target_architecture": "x64",
+                   "target_os": "linux"
+                 }
+               },
+               "linking_enabled": false
+             },
+             "out_dir_shared": "/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/shared/objective_c/build/",
+             "out_file": "/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/objective_c/6b4ebf10e7/output.json",
+             "package_name": "objective_c",
+             "package_root": "/dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/objective_c-9.5.0/",
+             "user_defines": {}
+           }
+[   +5 ms] Running `(cd /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/objective_c-9.5.0/; no_proxy=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16 HOME=/home/agent TMPDIR=/tmp https_proxy=http://127.0.0.1:33073 NO_PROXY=localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16 HTTPS_PROXY=http://127.0.0.1:33073 HTTP_PROXY=http://127.0.0.1:33073 http_proxy=http://127.0.0.1:33073 PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback /workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart --packages=/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/package_config.json /dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/objective_c/6b4ebf10e7/hook.dill --config=/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/hooks_runner/objective_c/6b4ebf10e7/input.json )`.
+[ +196 ms] output.json contents:
+           {
+             "assets_for_linking": {},
+             "status": "success",
+             "timestamp": "2026-11-29 19:25:28.000"
+           }
+[  +15 ms] Building native assets for linux_x64 done.
+[   +6 ms] Writing native assets json to file:///dev/shm/lumo_nullstand_20261129/lumo-lernen/build/native_assets/linux/native_assets.json.
+[   +1 ms] Writing /dev/shm/lumo_nullstand_20261129/lumo-lernen/build/native_assets/linux/native_assets.json done.
+[ +195 ms] Manifest contained wildcard assets. Inserting missing file into build graph to force rerun. for more information see #56466.
+[  +26 ms] running test package with arguments: [--no-color, -r, expanded, --timeout, 60s, --concurrency=1, --plain-name, practical cards open existing exact practice and protected journal, --chain-stack-traces, --, file:///dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart?]
+00:00 +0: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart
+[ +115 ms] test 0: starting test /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart
+[   +2 ms] Stopping scan for flutter_test_config.dart; found project root at /dev/shm/lumo_nullstand_20261129/lumo-lernen
+[   +2 ms] Compiler will use the following file as its incremental dill file: /tmp/flutter_tools.MDCMJW/flutter_test_compiler.MBNTSW/output.dill
+[        ] Listening to compiler controller...
+[   +5 ms] Compiling file:///tmp/flutter_tools.MDCMJW/flutter_test_listener.CPDZGV/listener.dart
+[  +22 ms] Found plugin url_launcher at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher-6.3.3/
+[   +1 ms] Found plugin url_launcher_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_windows-3.1.6/
+[   +2 ms] Found plugin url_launcher_web at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_web-2.4.3/
+[   +1 ms] Found plugin url_launcher_macos at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_macos-3.2.6/
+[        ] Found plugin url_launcher_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_linux-3.2.3/
+[        ] Found plugin url_launcher_ios at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_ios-6.4.2/
+[        ] Found plugin url_launcher_android at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/url_launcher_android-6.3.33/
+[        ] Found plugin speech_to_text at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/speech_to_text-7.5.0/
+[        ] Found plugin speech_to_text_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/speech_to_text_windows-1.0.1/
+[   +1 ms] Found plugin shared_preferences at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences-2.5.5/
+[        ] Found plugin shared_preferences_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences_windows-2.4.1/
+[        ] Found plugin path_provider_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/path_provider_windows-2.3.0/
+[   +1 ms] Found plugin shared_preferences_web at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences_web-2.4.3/
+[   +1 ms] Found plugin shared_preferences_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences_linux-2.4.1/
+[        ] Found plugin path_provider_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/path_provider_linux-2.2.2/
+[   +1 ms] Found plugin shared_preferences_foundation at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences_foundation-2.5.7/
+[        ] Found plugin shared_preferences_android at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/shared_preferences_android-2.4.28/
+[        ] Found plugin image_picker at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker-1.2.3/
+[   +1 ms] Found plugin image_picker_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_windows-0.2.2/
+[   +1 ms] Found plugin file_selector_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/file_selector_windows-0.9.3+6/
+[   +1 ms] Found plugin image_picker_macos at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_macos-0.2.2+1/
+[        ] Found plugin file_selector_macos at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/file_selector_macos-0.9.5+1/
+[        ] Found plugin image_picker_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_linux-0.2.2/
+[        ] Found plugin file_selector_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/file_selector_linux-0.9.4+1/
+[        ] Found plugin image_picker_ios at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_ios-0.8.13+9/
+[        ] Found plugin image_picker_for_web at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_for_web-3.1.1/
+[        ] Found plugin image_picker_android at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/image_picker_android-0.8.13+25/
+[        ] Found plugin flutter_plugin_android_lifecycle at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.35/
+[        ] Found plugin google_mlkit_text_recognition at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/google_mlkit_text_recognition-0.13.1/
+[        ] Found plugin google_mlkit_commons at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/google_mlkit_commons-0.8.1/
+[   +2 ms] Found plugin audioplayers at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers-6.8.1/
+[   +2 ms] Found plugin path_provider at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/path_provider-2.1.6/
+[        ] Found plugin path_provider_foundation at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/path_provider_foundation-2.6.0/
+[   +4 ms] Found plugin path_provider_android at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/path_provider_android-2.3.1/
+[        ] Found plugin jni_flutter at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/jni_flutter-1.0.3/
+[   +1 ms] Found plugin jni at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/jni-1.1.0/
+[   +2 ms] Found plugin audioplayers_windows at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers_windows-4.4.1/
+[   +1 ms] Found plugin audioplayers_web at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers_web-5.3.0/
+[   +1 ms] Found plugin audioplayers_linux at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers_linux-4.3.0/
+[   +6 ms] Found plugin audioplayers_darwin at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers_darwin-6.5.0/
+[        ] Found plugin audioplayers_android at /dev/shm/lumo_nullstand_20261129/cache/pub/hosted/pub.dev/audioplayers_android-5.3.0/
+[  +14 ms] Skipping generating dart_plugin_registrant.dart because it is up-to-date.
+[   +3 ms] /workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dartaotruntime /workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot --sdk-root /workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/artifacts/engine/common/flutter_patched_sdk/ --incremental --no-print-incremental-dependencies --target=flutter --experimental-emit-debug-metadata -DFLUTTER_VERSION=3.44.9 -DFLUTTER_CHANNEL=stable -DFLUTTER_GIT_URL=https://github.com/flutter/flutter.git -DFLUTTER_FRAMEWORK_REVISION=6b182d2c75 -DFLUTTER_ENGINE_REVISION=5a2a6a42cc -DFLUTTER_DART_VERSION=3.12.2 --output-dill /tmp/flutter_tools.MDCMJW/flutter_test_compiler.MBNTSW/output.dill --packages /dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/package_config.json -Ddart.vm.profile=false -Ddart.vm.product=false --enable-asserts --track-widget-creation --initialize-from-dill /dev/shm/lumo_nullstand_20261129/lumo-lernen/build/test_cache/build/5846cd4b36d3245dd278aabec0ee7e7d.cache.dill.track.dill --verbosity=error --enable-experiment=alternative-invalidation-strategy
+[  +11 ms] <- compile file:///tmp/flutter_tools.MDCMJW/flutter_test_listener.CPDZGV/listener.dart
+[+2457 ms] <- accept
+[        ] <- reset
+[        ] Compiling file:///tmp/flutter_tools.MDCMJW/flutter_test_listener.CPDZGV/listener.dart took 2560ms
+[        ] test 0: starting test device
+[   +2 ms] test 0: awaiting connection to test device
+[        ] test 0: VM Service uri is not available
+[   +2 ms] test 0: test harness socket server is running at port:35053
+[        ] Using this directory for fonts configuration: /tmp/flutter_tools.MDCMJW/flutter_test_fonts.VRBFMZ
+[        ] test 0: Starting flutter_tester process with command=[/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/artifacts/engine/linux-x64/flutter_tester, --disable-vm-service, --enable-checked-mode, --verify-entry-points, --enable-software-rendering, --skia-deterministic-rendering, --enable-dart-profiling, --non-interactive, --use-test-fonts, --disable-asset-fonts, --packages=/dev/shm/lumo_nullstand_20261129/lumo-lernen/.dart_tool/package_config.json, --flutter-assets-dir=/dev/shm/lumo_nullstand_20261129/lumo-lernen/build/unit_test_assets, /tmp/flutter_tools.MDCMJW/flutter_test_listener.CPDZGV/listener.dart.dill], environment={FLUTTER_TEST: true, FONTCONFIG_FILE: /tmp/flutter_tools.MDCMJW/flutter_test_fonts.VRBFMZ/fonts.conf, SERVER_PORT: 35053, APP_NAME: lumo_lernen, UNIT_TEST_ASSETS: /dev/shm/lumo_nullstand_20261129/lumo-lernen/build/unit_test_assets}
+[   +6 ms] test 0: Started flutter_tester process at pid 51
+[ +467 ms] test 0: connected to test device, now awaiting test result
+[        ] test 0: Waiting for test harness or tests to finish
+00:00 +0: practical cards open existing exact practice and protected journal
+[+1519 ms] test 0: Test harness is no longer needed by test process
+[        ] test 0: finished
+[        ] test 0: cleaning up...
+[        ] test 0: ensuring test device is terminated.
+[        ] test 0: Terminating flutter_tester process
+[        ] test 0: Shutting down DevTools server
+[        ] test 0: Test process is no longer needed by test harness
+[        ] test 0: Shutting down test harness socket server
+[   +7 ms] test 0: flutter_tester process at pid 51 exited with code=-9
+[        ] test 0: deleting temporary directory
+[   +3 ms] test 0: finished
+00:01 +1: All tests passed!
+[   +5 ms] Deleting /tmp/flutter_tools.MDCMJW/flutter_test_compiler.MBNTSW...
+[   +3 ms] killing pid 43
+[  +16 ms] Deleting /tmp/flutter_tools.MDCMJW/flutter_test_fonts.VRBFMZ...
+[   +2 ms] test package returned with exit code 0
+[        ] Runtime for phase TestRunner: Wall-clock: 0:00:04.735701; combined: 0:00:04.735714.
+[        ] Runtime for phase Compile: Wall-clock: 0:00:02.560445; combined: 0:00:02.560457.
+[        ] Runtime for phase Run: Wall-clock: 0:00:02.000575; combined: 0:00:02.000579.
+[        ] Runtime for phase CoverageTotal: Wall-clock: 0:00:00.000000; combined: 0:00:00.000000.
+[        ] Runtime for phase CoverageCollect: Wall-clock: 0:00:00.000000; combined: 0:00:00.000000.
+[        ] Runtime for phase CoverageParseJson: Wall-clock: 0:00:00.000000; combined: 0:00:00.000000.
+[        ] Runtime for phase CoverageAddHitmap: Wall-clock: 0:00:00.000000; combined: 0:00:00.000000.
+[        ] Runtime for phase CoverageDataCollect: Wall-clock: 0:00:00.000000; combined: 0:00:00.000000.
+[        ] Runtime for phase WatcherFinishedTest: Wall-clock: 0:00:00.000534; combined: 0:00:00.000536.
+[        ] "flutter test" took 5,357ms.
+[   +6 ms] Running 3 shutdown hooks
+[        ] Shutdown hooks complete
+[        ] exiting with code 0

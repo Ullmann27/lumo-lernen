@@ -23,6 +23,10 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # 2106 fleet/audio: the four original GLB/import blobs still match 2104.
     # See evidence/fleet-2106/import-blob-identity.json; no new cleanup paths.
     'b69baef6e11c05cf33900039786d4e2a92d9248d',
+    # WAV loop bounds: the same four GLB/import blobs remain byte-identical
+    # to 2105; see evidence/audio-2106/import-blob-identity.json in the same
+    # docs/nextgen_refresh_20261129 tree. Preserve every verification below.
+    'b28667005e1db285c69b4142565b11c23b86ad12',
 ))
 WORLD_MODELS = {
     'assets/creative/lumo_world/meshy/market_stall.glb': (

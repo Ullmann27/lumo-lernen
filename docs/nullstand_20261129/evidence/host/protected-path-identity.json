@@ -1,0 +1,68 @@
+{
+  "source_base": "15dd5623ff1ed1152a87f2575af5b612df6fe53f",
+  "current_source": "c535bf9a1489fc19d679d7886107e6ad2e3cf780",
+  "method": "Exact repository blob SHA comparison, including complete file bytes represented by each Git blob.",
+  "rows": [
+    {
+      "path": "lib/features/writing/lumo_writing_coach_screen.dart",
+      "before": "ac6160193759da0b114d6a73aee7ce4f4c740589",
+      "current": "ac6160193759da0b114d6a73aee7ce4f4c740589",
+      "identical": true
+    },
+    {
+      "path": "lib/features/writing/lumo_writing_word_coach_screen.dart",
+      "before": "a7ee2c9fbc3d57de917bfb478bb60431722c00ea",
+      "current": "a7ee2c9fbc3d57de917bfb478bb60431722c00ea",
+      "identical": true
+    },
+    {
+      "path": "lib/features/writing/widgets/lumo_ink_surface.dart",
+      "before": "dc8e5e7e1e254912cf69df6df0489db137d8935a",
+      "current": "dc8e5e7e1e254912cf69df6df0489db137d8935a",
+      "identical": true
+    },
+    {
+      "path": "lib/features/writing/widgets/lumo_letter_practice_board.dart",
+      "before": "2b7f283d826ca09d85e7bec8cb7f51b0f562c466",
+      "current": "2b7f283d826ca09d85e7bec8cb7f51b0f562c466",
+      "identical": true
+    },
+    {
+      "path": "lib/features/writing/writing_engine.dart",
+      "before": "df03b44212d3806bdec0f8583e803a2b9026f321",
+      "current": "df03b44212d3806bdec0f8583e803a2b9026f321",
+      "identical": true
+    },
+    {
+      "path": "lib/features/teacher_mode/letter_writing_screen.dart",
+      "before": "695cda90a1dc632dcbd935aeb59e63b2503592ec",
+      "current": "695cda90a1dc632dcbd935aeb59e63b2503592ec",
+      "identical": true
+    },
+    {
+      "path": "lib/features/journal/lumo_journal_screen.dart",
+      "before": "ea7376f0f509fa83c9d9eb09476082a128f63e85",
+      "current": "ea7376f0f509fa83c9d9eb09476082a128f63e85",
+      "identical": true
+    },
+    {
+      "path": "lib/features/journal/journal_repository.dart",
+      "before": "f897ab66b5f54e44f273b256195c0b866a43142f",
+      "current": "f897ab66b5f54e44f273b256195c0b866a43142f",
+      "identical": true
+    },
+    {
+      "path": "lib/core/local_backup_repository.dart",
+      "before": "83876fd51fdeb6730bd9f034529f1bf71e827fdc",
+      "current": "83876fd51fdeb6730bd9f034529f1bf71e827fdc",
+      "identical": true
+    },
+    {
+      "path": "lib/domain/backup/local_backup.dart",
+      "before": "8ced4f898e32b8f3fedc49a2f3144ac4e6b714d3",
+      "current": "8ced4f898e32b8f3fedc49a2f3144ac4e6b714d3",
+      "identical": true
+    }
+  ],
+  "passed": true
+}

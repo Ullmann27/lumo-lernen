@@ -36,6 +36,7 @@ class RecoveredImportTests(unittest.TestCase):
         'a67345d72a5c055d56fa4447c964a02deddc564e',
         '43b0bd36abb80928d12a45c4042250af324e6c53',
         'b69baef6e11c05cf33900039786d4e2a92d9248d',
+        'b28667005e1db285c69b4142565b11c23b86ad12',
     )
 
     def setUp(self):

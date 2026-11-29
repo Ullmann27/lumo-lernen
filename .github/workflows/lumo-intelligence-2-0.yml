@@ -592,11 +592,12 @@ jobs:
           # Verify the new recorded motors and music from the exact ARM64 PCK.
           # Test scripts remain outside the shipped game; all resource loads
           # resolve through this extracted package, never the source checkout.
-          for audio_probe in kart_sample_motor_regression kart_music_refresh_regression kart_workshop_motor_voices; do
+          for audio_probe in kart_sample_motor_regression kart_music_refresh_regression kart_workshop_motor_voices kart_motor_loop_bounds; do
             case "$audio_probe" in
               kart_sample_motor_regression) audio_marker='[KartSampleMotor] PASS' ;;
               kart_music_refresh_regression) audio_marker='[KartMusicRefresh] PASS' ;;
               kart_workshop_motor_voices) audio_marker='[WorkshopMotorVoices] PASS' ;;
+              kart_motor_loop_bounds) audio_marker='[KartMotorLoopBounds] PASS' ;;
             esac
             python3 build/lumo-godot-qa/tools/run_godot_probe.py \
               --timeout 120 --required "$audio_marker" --log "build-proof/${audio_probe}-apk-pck.txt" -- \

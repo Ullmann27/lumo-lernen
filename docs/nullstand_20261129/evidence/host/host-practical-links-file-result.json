@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "seconds": 7.43,
+  "minimum_observed_available_bytes": 1254371328,
+  "observed_samples": 37,
+  "log": "/dev/shm/lumo_nullstand_20261129/evidence/host/host-practical-links-file-verbose.log",
+  "scope": "Both unchanged tests in their original file order; memory samples do not establish a prior kernel kill cause"
+}

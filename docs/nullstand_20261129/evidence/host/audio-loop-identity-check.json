@@ -1,0 +1,70 @@
+{
+  "source_host": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+  "checks": [
+    {
+      "revision": "43b0bd36abb80928d12a45c4042250af324e6c53",
+      "tree": "43b0bd36abb80928d12a45c4042250af324e6c53",
+      "truncated": false,
+      "files": [
+        {
+          "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+          "sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+          "mode": "100644",
+          "bytes": 3894360
+        },
+        {
+          "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+          "sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+          "mode": "100644",
+          "bytes": 4998144
+        },
+        {
+          "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+          "sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+          "mode": "100644",
+          "bytes": 6012864
+        },
+        {
+          "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+          "sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+          "mode": "100644",
+          "bytes": 1083
+        }
+      ],
+      "notice_sha": "1f6f39b6899b79c232475c9f91107b0aca2260be"
+    },
+    {
+      "revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+      "tree": "b28667005e1db285c69b4142565b11c23b86ad12",
+      "truncated": false,
+      "files": [
+        {
+          "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+          "sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+          "mode": "100644",
+          "bytes": 3894360
+        },
+        {
+          "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+          "sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+          "mode": "100644",
+          "bytes": 4998144
+        },
+        {
+          "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+          "sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+          "mode": "100644",
+          "bytes": 6012864
+        },
+        {
+          "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+          "sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+          "mode": "100644",
+          "bytes": 1083
+        }
+      ],
+      "notice_sha": "1f6f39b6899b79c232475c9f91107b0aca2260be"
+    }
+  ],
+  "scope": "Fresh Git tree identity checks only; no APK or audio-runtime execution claimed"
+}

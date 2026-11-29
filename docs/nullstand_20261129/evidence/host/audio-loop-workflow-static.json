@@ -1,0 +1,9 @@
+{
+  "parsed_bash_blocks": 33,
+  "jobs_preserved": 7,
+  "four_audio_pck_probes": true,
+  "strict_120_second_audio_gate_retained": true,
+  "reference_catalog_record_rival_and_race_pck_gates_retained": true,
+  "version_pin_requests_unchanged": true,
+  "scope": "Host wiring/static validation, not execution of the native WAV or APK-PCK probe"
+}

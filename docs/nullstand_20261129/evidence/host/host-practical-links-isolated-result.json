@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "seconds": 5.61,
+  "minimum_observed_available_bytes": 1392115712,
+  "maximum_observed_available_bytes": 2388324352,
+  "observed_samples": 28,
+  "log": "/dev/shm/lumo_nullstand_20261129/evidence/host/host-practical-links-isolated-verbose.log",
+  "scope": "Observed available-memory samples do not establish a kernel kill cause"
+}

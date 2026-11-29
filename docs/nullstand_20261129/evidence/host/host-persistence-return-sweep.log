@@ -1,0 +1,41 @@
+00:00 +0: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning_lab_progress_test.dart
+00:00 +0: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning_lab_progress_test.dart: accompanied observations cannot claim independent evidence
+00:00 +1: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning_lab_progress_test.dart: explicit support also marks existing school records as assisted
+00:00 +2: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning_lab_progress_test.dart: guided building saves evidence without school answers or rewards
+00:00 +3: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning_lab_progress_test.dart: failed evidence write retries accepted school answer exactly once
+00:00 +4: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/lab_conversation_return_test.dart
+00:00 +4: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/lab_conversation_return_test.dart: visible lab resume rebinds without a resize
+00:01 +5: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/lab_conversation_return_test.dart: own conversation return rebinds visible model (permission interruption: false)
+00:02 +6: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/lab_conversation_return_test.dart: own conversation return rebinds visible model (permission interruption: true)
+00:03 +7: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart
+00:06 +7: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: (setUpAll)
+00:06 +7: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: actual Core header dialog retains current task and permitted help
+00:08 +8: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: actual Core dialog repeats its last help and accepts trying alone
+00:09 +9: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: saved chat achievement keeps the owned dialog with animations enabled
+00:10 +10: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: foreign overlay withdraws even an owned Core conversation
+00:10 +11: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: task replacement retires the old dialog and its entry owner
+00:11 +12: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: actual Core and own dialog survive the shell width breakpoint
+00:11 +13: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: actual Core dock menu keeps its task through the question action
+00:12 +14: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: wide Core companion questions and menu use the current owner
+00:12 +15: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: stop retires a menu selection without an unbound fallback
+00:13 +16: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: task change during menu closing discards its pending action
+00:13 +17: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: pause and resume while menu closes retire its pending action
+00:13 +18: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/core_conversation_route_test.dart: (tearDownAll)
+00:13 +18: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart
+00:14 +18: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: Schulkinder sind getrennt; Gerätejournal bleibt unverändert
+00:14 +19: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: parallele Schreibvorgänge bleiben vollständig und profilgebunden
+00:14 +20: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: veralteter Profilzugriff und beschädigte Bytes werden nicht überschrieben
+00:14 +21: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: wartender Schreibvorgang verliert bei Profilwechsel die Freigabe
+00:14 +22: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: Sicherung erhält beide Journale und lehnt fremden Besitz ab
+00:14 +23: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/journal_profile_isolation_test.dart: Profilwechsel schließt sichtbare Liste und alte Editor-Sitzung
+00:14 +24: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/fremde_klasse_schreiben_test.dart
+00:15 +24: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/fremde_klasse_schreiben_test.dart: Klasse 3 sieht Klasse 1: academy-tool-d1_buchstaben_alle öffnet „Buchstaben nachspuren“
+00:16 +25: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/qa/fremde_klasse_schreiben_test.dart: Klasse 3 sieht Klasse 1: academy-tool-d1_woerter öffnet „Wort schreiben“
+00:16 +26: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart
+00:17 +26: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart: method help records assistance through the real module scope
+00:18 +27: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart: practical cards open existing exact practice and protected journal
+00:22 +27: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart: practical cards open existing exact practice and protected journal - did not complete [E]
+00:22 +27: Some tests failed.
+
+Failing tests:
+  /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/module_frame_practical_links_test.dart: practical cards open existing exact practice and protected journal (did not complete)

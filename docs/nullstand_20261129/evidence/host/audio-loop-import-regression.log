@@ -1,0 +1,61 @@
+test_audio_and_fleet_pins_preserve_pcm_wav_imports (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_audio_and_fleet_pins_preserve_pcm_wav_imports) ... ok
+test_invalid_second_texture_preserves_all_files (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_invalid_second_texture_preserves_all_files) ... ok
+test_material_change_is_not_mistaken_for_uid (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_material_change_is_not_mistaken_for_uid) ... ok
+test_nextgen_metadata_changes_beyond_uid_are_rejected (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_metadata_changes_beyond_uid_are_rejected) ... ok
+test_nextgen_modified_glbs_keep_all_byproducts (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_modified_glbs_keep_all_byproducts) ... ok
+test_nextgen_modified_png_aborts_before_any_cleanup (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_modified_png_aborts_before_any_cleanup) ... ok
+test_nextgen_pin_is_not_a_prefix_or_ancestry_allowance (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_pin_is_not_a_prefix_or_ancestry_allowance) ... ok
+test_nextgen_preserves_preexisting_and_unrecognised_outputs (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_preserves_preexisting_and_unrecognised_outputs) ... ok
+test_nextgen_symlink_output_is_not_deleted (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_nextgen_symlink_output_is_not_deleted) ... ok
+test_padding_only_is_permitted (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_padding_only_is_permitted) ... ok
+test_reviewed_nextgen_pins_restore_exact_tree (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_reviewed_nextgen_pins_restore_exact_tree) ... ok
+test_symlink_output_is_rejected (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_symlink_output_is_rejected) ... ok
+test_tampered_glb_is_rejected (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_tampered_glb_is_rejected) ... ok
+test_unknown_pin_and_existing_outputs_are_preserved (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_unknown_pin_and_existing_outputs_are_preserved) ... ok
+test_verified_cleanup_restores_exact_tree (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_verified_cleanup_restores_exact_tree) ... ok
+test_exact_stable_engine_is_reused (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_exact_stable_engine_is_reused) ... ok
+test_failed_version_command_is_not_accepted (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_failed_version_command_is_not_accepted) ... ok
+test_newer_host_engine_cannot_silently_replace_the_pin (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_newer_host_engine_cannot_silently_replace_the_pin) ... ok
+test_older_host_engine_is_rejected (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_older_host_engine_is_rejected) ... ok
+test_release_candidate_is_not_the_stable_release (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_release_candidate_is_not_the_stable_release) ... ok
+test_similar_patch_number_is_not_the_exact_pin (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_similar_patch_number_is_not_the_exact_pin) ... ok
+test_stable_build_without_metadata_is_accepted (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_stable_build_without_metadata_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.254s
+
+OK
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
