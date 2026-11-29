@@ -69,3 +69,28 @@ PCK extracted from the actual candidate APK, in an isolated resource directory.
 All existing Flutter/native/signature/backup/update/Android-tour gates remain
 mandatory. No successful new APK, physical-device listening test, stable 60 FPS,
 or completed visual acceptance is claimed by this source checkpoint.
+
+## Added repeatable integration gates
+
+The existing integration workflow now recognizes the isolated four-chat branch.
+Its early Flutter job includes both ghost regression files and the new manifest
+validator tests. The existing racing matrix runs strict reference-quality,
+reference-rival, record-revision and runtime-catalog probes.
+
+The APK job runs those same probes against the resource pack extracted from its
+ARM64 APK. It uses a fresh empty resource root and external test scripts; runtime
+resources must therefore resolve from the package. It also drives full
+Apex-Lagune and Tiefenrausch races plus the Tiefenrausch hitch scenario. The exact
+native manifest is compared with the actual Dart invitation map, in both
+directions. Successful machine-readable reports are mandatory in the integration
+archive, and all logs/reports remain available as failure artifacts.
+
+All seven existing jobs and their downstream acceptance dependencies remain.
+The new branch is not enabled for public publication. Version, native pin and
+the build-request contents are deliberately coordinated in the final integration
+commit.
+
+Current verification of this CI addition: YAML parsed; all 33 Bash blocks passed
+`bash -n`; the unchanged Python import/version suites reran successfully
+(22 tests). The new Dart checks and the complete packaged native suite still
+require execution. No new runtime success is inferred from syntax validation.

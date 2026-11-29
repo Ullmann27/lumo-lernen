@@ -7,7 +7,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 # erzeugt genau diese bestehende App-ID), Schlüssel tools/lumo-debug.keystore wie 2078.
 on:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129, integration/lumo-four-chat-zero-20261129]
     paths:
       - config/intelligence-2-0-apk-request.json
 
@@ -59,6 +59,9 @@ jobs:
             test/learning/learning_workshop_catalog_test.dart \
             test/learning/learning_workshop_navigation_test.dart \
             test/learning/learning_workshop_models_test.dart \
+            test/kart_friend_ghost_test.dart \
+            test/kart_friends_ui_test.dart \
+            test/kart_track_catalog_sync_test.dart \
             test/lumo_agent_half_duplex_completion_test.dart \
             test/lumo_animated_fox_motion_test.dart \
             test/lumo_conversation_owner_lifecycle_test.dart \
@@ -439,6 +442,28 @@ jobs:
               godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
               --path build/lumo-godot-qa --script res://scripts/tests/kart_rival_ai_regression.gd \
               -- --tracks=jungle_emerald_3600,jungle_temple
+      - name: Referenzstrecken, Rivalen, Rekordrevisionen und Katalog prüfen
+        if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/build-proof/reference-source"
+          for probe in kart_reference_quality_regression kart_reference_rival_regression \
+            kart_record_revision_regression kart_catalog_manifest; do
+            case "$probe" in
+              kart_reference_quality_regression) marker='[ReferenceQuality] PASS' ;;
+              kart_reference_rival_regression) marker='[ReferenceRivals] PASS' ;;
+              kart_record_revision_regression) marker='[KartRecordRevisions] PASS' ;;
+              kart_catalog_manifest) marker='[KartCatalogManifest] PASS' ;;
+            esac
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-reference-source-$probe" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 900 --required "$marker" \
+                --log "build-proof/reference-source/$probe.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy \
+                --path build/lumo-godot-qa --script "res://scripts/tests/$probe.gd" \
+                -- --report="$GITHUB_WORKSPACE/build-proof/reference-source/$probe.json"
+          done
       - name: Erfolgreiche Prüfung mit exaktem Quellstand bescheinigen
         if: steps.reuse.outputs.valid != 'true'
         env:
@@ -596,6 +621,44 @@ jobs:
             godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
             --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
             --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_fleet_regression.gd"
+          # Reference mechanics, rival planning and old-record isolation must
+          # execute from the package that will actually be installed.
+          # A fresh empty resource root prevents a source-checkout fallback.
+          reference_root="$(mktemp -d "$RUNNER_TEMP/lumo-reference-pck.XXXXXX")"
+          mkdir -p "$GITHUB_WORKSPACE/build-proof/reference-pck"
+          for probe in kart_reference_quality_regression kart_reference_rival_regression \
+            kart_record_revision_regression kart_catalog_manifest; do
+            case "$probe" in
+              kart_reference_quality_regression) marker='[ReferenceQuality] PASS' ;;
+              kart_reference_rival_regression) marker='[ReferenceRivals] PASS' ;;
+              kart_record_revision_regression) marker='[KartRecordRevisions] PASS' ;;
+              kart_catalog_manifest) marker='[KartCatalogManifest] PASS' ;;
+            esac
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-reference-pck-$probe" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 900 --required "$marker" \
+                --log "build-proof/reference-pck/$probe.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy \
+                --path "$reference_root" --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+                --script "$PWD/build/lumo-godot-qa/scripts/tests/$probe.gd" \
+                -- --report="$GITHUB_WORKSPACE/build-proof/reference-pck/$probe.json"
+          done
+          dart run scripts/verify_kart_track_mirror.dart \
+            build-proof/reference-pck/kart_catalog_manifest.json \
+            2>&1 | tee build-proof/KART-TRACK-MIRROR-PCK.txt
+          # Real production scene races driven through the controller. These
+          # headless checks make no screenshot or physical-device FPS claim.
+          for part in apex_lagune tiefenrausch tiefenrausch_hitches; do
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-reference-race-$part" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 1500 --required '[ReferenceRuntime] PASS' \
+                --log "build-proof/reference-pck/runtime-$part.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy \
+                --resolution 1280x720 --path "$reference_root" \
+                --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+                --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_reference_runtime_capture.gd" \
+                -- --part="$part" --capture="$GITHUB_WORKSPACE/build-proof/reference-pck"
+          done
           python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > build-proof/APK-VERIFICATION.json
           test -s dist/BUILD-PROVENANCE.json
           VERSION="$(grep '^version:' pubspec.yaml | cut -d' ' -f2)"
@@ -608,6 +671,7 @@ jobs:
           cp build-proof/SPLIT-APK-IDENTITY.json dist/x86_64/SPLIT-APK-IDENTITY.json
           python3 - <<'PY_EVIDENCE'
           from pathlib import Path
+          import json
           import zipfile
 
           required_documents = [
@@ -649,6 +713,19 @@ jobs:
           if not fleet_report.is_file() or fleet_report.stat().st_size == 0:
               raise RuntimeError('Missing packaged production-fleet runtime report')
           proof.append(fleet_report)
+          reference_dir = Path('build-proof/reference-pck')
+          for report_name in ('kart_catalog_manifest.json',
+                              'kart_reference_quality_regression.json',
+                              'kart_record_revision_regression.json',
+                              'runtime_apex_lagune.json',
+                              'runtime_tiefenrausch.json',
+                              'runtime_tiefenrausch_hitches.json'):
+              report = reference_dir / report_name
+              if not report.is_file() or report.stat().st_size == 0:
+                  raise RuntimeError(f'Missing packaged reference-course report: {report_name}')
+              if json.loads(report.read_text()).get('passed') is not True:
+                  raise RuntimeError(f'Packaged reference-course report failed: {report_name}')
+          proof.extend(path for path in sorted(reference_dir.rglob('*')) if path.is_file())
           with zipfile.ZipFile('release/LUMO-INTEGRATIONSBELEGE.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
               for path in (Path('docs/handover/BUILD_2081_FLUTTER_COVERAGE_20261124.md'),
                            Path('docs/handover/BUILD_2081_RECOGNITION_VOICE_20261124.md'),
@@ -710,6 +787,7 @@ jobs:
             build-proof/*.txt
             build-proof/*.json
             build-proof/fleet-pck/*.json
+            build-proof/reference-pck/
             build-proof/room/*.png
             .ci-results/achievements/*.png
           if-no-files-found: warn

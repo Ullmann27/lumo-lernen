@@ -23,8 +23,10 @@ Uint8List _withName(Uint8List data, List<int> name) {
     ...name,
     ...data.sublist(at + 1 + oldLength, data.length - 8),
   ];
-  return Uint8List.fromList(
-      [...body, ...sha256.convert(body).bytes.sublist(0, 8)]);
+  return Uint8List.fromList([
+    ...body,
+    ...sha256.convert(body).bytes.sublist(0, 8),
+  ]);
 }
 
 /// Changes a header field without touching the recorded driving payload.
@@ -40,8 +42,7 @@ Uint8List _withHeaderText(Uint8List data, int index, String value) {
     ...encoded,
     ...data.sublist(at + 1 + data[at], data.length - 8),
   ];
-  return Uint8List.fromList(
-      [...body, ...sha256.convert(body).bytes.take(8)]);
+  return Uint8List.fromList([...body, ...sha256.convert(body).bytes.take(8)]);
 }
 
 Uint8List _withTime(Uint8List data, int milliseconds) {
@@ -51,8 +52,7 @@ Uint8List _withTime(Uint8List data, int milliseconds) {
   }
   final body = Uint8List.fromList(data.sublist(0, data.length - 8));
   ByteData.sublistView(body).setUint32(at, milliseconds, Endian.little);
-  return Uint8List.fromList(
-      [...body, ...sha256.convert(body).bytes.take(8)]);
+  return Uint8List.fromList([...body, ...sha256.convert(body).bytes.take(8)]);
 }
 
 void main() {
@@ -78,40 +78,50 @@ void main() {
       ...track,
       ...source.sublist(6 + source[5], source.length - 8),
     ];
-    final data =
-        Uint8List.fromList([...body, ...sha256.convert(body).bytes.take(8)]);
+    final data = Uint8List.fromList([
+      ...body,
+      ...sha256.convert(body).bytes.take(8),
+    ]);
     expect(KartFriendGhost.read(data).ghost?.trackName, 'Lumos Windwerk');
   });
 
-  test('Neue Streckennamen und Aufzeichnungsrevision bleiben beim Teilen erhalten',
-      () {
-    const tracks = {
-      'riesengarten_2400': 'Riesengarten',
-      'vulkanexpress_3100': 'Vulkanexpress',
-      'wolkensturm_3300': 'Wolkensturm',
-      'kristallflut_2800': 'Kristallflut',
-      'apex_lagune': 'Apex-Lagune',
-      'tiefenrausch': 'Tiefenrausch',
-    };
-    // Only the host envelope is under test. Godot still validates the complete
-    // driving line and rejects an obsolete course revision before replay.
-    for (final track in tracks.entries) {
-      for (final revision in ['old:road:1', 'refresh:road:2']) {
-        final data = _withHeaderText(
-            _withHeaderText(_fixture(), 0, track.key), 1, revision);
-        final result = KartFriendGhost.read(data);
-        expect(result.message, isNull);
-        final ghost = result.ghost!;
-        expect(ghost.track, track.key);
-        expect(ghost.trackName, track.value);
-        expect(ghost.bytes, orderedEquals(data));
-        final encoded =
-            ghost.launchText.substring(KartFriendGhost.textPrefix.length);
-        expect(base64Url.decode(base64Url.normalize(encoded)),
-            orderedEquals(data));
+  test(
+    'Neue Streckennamen und Aufzeichnungsrevision bleiben beim Teilen erhalten',
+    () {
+      const tracks = {
+        'riesengarten_2400': 'Riesengarten',
+        'vulkanexpress_3100': 'Vulkanexpress',
+        'wolkensturm_3300': 'Wolkensturm',
+        'kristallflut_2800': 'Kristallflut',
+        'apex_lagune': 'Apex-Lagune',
+        'tiefenrausch': 'Tiefenrausch',
+      };
+      // Only the host envelope is under test. Godot still validates the complete
+      // driving line and rejects an obsolete course revision before replay.
+      for (final track in tracks.entries) {
+        for (final revision in ['old:road:1', 'refresh:road:2']) {
+          final data = _withHeaderText(
+            _withHeaderText(_fixture(), 0, track.key),
+            1,
+            revision,
+          );
+          final result = KartFriendGhost.read(data);
+          expect(result.message, isNull);
+          final ghost = result.ghost!;
+          expect(ghost.track, track.key);
+          expect(ghost.trackName, track.value);
+          expect(ghost.bytes, orderedEquals(data));
+          final encoded = ghost.launchText.substring(
+            KartFriendGhost.textPrefix.length,
+          );
+          expect(
+            base64Url.decode(base64Url.normalize(encoded)),
+            orderedEquals(data),
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   test('Gerundete Zehntelsekunden werden in die nächste Minute übernommen', () {
     const cases = {
@@ -124,7 +134,9 @@ void main() {
       1200000: '20:00,0',
     };
     for (final entry in cases.entries) {
-      final ghost = KartFriendGhost.read(_withTime(_fixture(), entry.key)).ghost!;
+      final ghost = KartFriendGhost.read(
+        _withTime(_fixture(), entry.key),
+      ).ghost!;
       expect(ghost.timeText, entry.value);
     }
   });
@@ -134,8 +146,9 @@ void main() {
     expect(KartFriendGhost.read(Uint8List(0)).message, 'Die Datei ist leer.');
     expect(KartFriendGhost.read(Uint8List(65537)).message, contains('zu groß'));
     expect(
-        KartFriendGhost.read(Uint8List.fromList('%PDF-1.7'.codeUnits)).message,
-        'Das ist kein Lumo-Geist.');
+      KartFriendGhost.read(Uint8List.fromList('%PDF-1.7'.codeUnits)).message,
+      'Das ist kein Lumo-Geist.',
+    );
   });
 
   test('jedes gekippte Byte und jede Kürzung wird abgelehnt', () {
@@ -148,11 +161,15 @@ void main() {
     }
     expect(rejected, (data.length + 6) ~/ 7);
     expect(
-        KartFriendGhost.read(Uint8List.sublistView(data, 0, data.length - 1))
-            .ghost,
-        isNull);
+      KartFriendGhost.read(
+        Uint8List.sublistView(data, 0, data.length - 1),
+      ).ghost,
+      isNull,
+    );
     expect(
-        KartFriendGhost.read(Uint8List.fromList([...data, 0])).ghost, isNull);
+      KartFriendGhost.read(Uint8List.fromList([...data, 0])).ghost,
+      isNull,
+    );
   });
 
   test('neueres Format bekommt einen Aktualisieren-Hinweis', () {
@@ -163,12 +180,18 @@ void main() {
 
   test('Name mit Steuerzeichen wird trotz gültiger Prüfsumme abgelehnt', () {
     final data = _fixture();
-    expect(KartFriendGhost.read(_withName(data, 'Mia'.codeUnits)).ghost?.name,
-        'Mia');
     expect(
-        KartFriendGhost.read(_withName(data, 'Mi\na'.codeUnits)).ghost, isNull);
+      KartFriendGhost.read(_withName(data, 'Mia'.codeUnits)).ghost?.name,
+      'Mia',
+    );
     expect(
-        KartFriendGhost.read(_withName(data, '<b>'.codeUnits)).ghost, isNull);
+      KartFriendGhost.read(_withName(data, 'Mi\na'.codeUnits)).ghost,
+      isNull,
+    );
+    expect(
+      KartFriendGhost.read(_withName(data, '<b>'.codeUnits)).ghost,
+      isNull,
+    );
   });
 
   test('Startoption nur in der geprüften Textform', () {
