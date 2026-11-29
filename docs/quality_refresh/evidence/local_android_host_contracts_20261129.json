@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "scripts.tests.test_prepare_android",
+    "scripts.tests.test_export_embedded_game",
+    "scripts.tests.test_recovered_import_cleanup",
+    "scripts.tests.test_verify_test_apk_candidate",
+    "scripts.tests.test_install_godot_version",
+    "-v"
+  ],
+  "source_commit": "f4d2f2834b75dcea2e25d1381de39208c7da2ecf",
+  "exit_code": 0,
+  "wall_seconds": 3.4349002779999864,
+  "log_sha256": "018ac1b9686257c8fe800ca9ffa8277c12982824cde77a623fbf22636a856130",
+  "tracked_changes": "",
+  "scope": "Python host/export contract fixtures, not Android compilation, PCK or actual-device execution"
+}
