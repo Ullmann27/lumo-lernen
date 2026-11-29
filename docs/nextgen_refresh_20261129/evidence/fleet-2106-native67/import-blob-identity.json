@@ -1,0 +1,119 @@
+{
+  "format_version": 2,
+  "purpose": "Exact unchanged import/notice binding for native follow-up67, version2106 requests30/86",
+  "repository": "https://github.com/Ullmann27/lumo-godot",
+  "baseline_native_revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "previous_native_revision": "994ae4750cd2ddb051ee2399b744538df696b631",
+  "candidate_native_revision": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "candidate_native_tree": "c024d3dda9eaa544533066826fdef3d4319f159e",
+  "verification": "Read the actual 67ba1b0e Git commit and complete untruncated recursive tree, verify commit/tree/parent identities and match every exact source path, blob, byte count and mode. The four recovered-import entries and all five notice identities are unchanged from the independently tested994 checkpoint; read the exact UID sidecar and top-level notice again from commit67 and verify their bytes and cryptographic identities locally.",
+  "tree_response_truncated": false,
+  "files": [
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "baseline_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "previous_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "candidate_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "previous_bytes": 3894360,
+      "bytes": 3894360,
+      "type": "blob",
+      "mode": "100644",
+      "identical_to_previous": true
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "baseline_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "previous_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "candidate_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "previous_bytes": 4998144,
+      "bytes": 4998144,
+      "type": "blob",
+      "mode": "100644",
+      "identical_to_previous": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "baseline_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "previous_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "candidate_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "previous_bytes": 6012864,
+      "bytes": 6012864,
+      "type": "blob",
+      "mode": "100644",
+      "identical_to_previous": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "baseline_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "previous_blob_sha": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "candidate_blob_sha": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "previous_bytes": 1109,
+      "bytes": 1109,
+      "type": "blob",
+      "mode": "100644",
+      "identical_to_previous": true,
+      "change": "No change from994: exact previously reviewed UID-bearing sidecar retained.",
+      "sha256": "e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819",
+      "cleanup_policy": "At this exact native pin, original and current metadata must match these reviewed bytes; any metadata mutation fails before cleanup.",
+      "historical_uid_change": "Only the exact previously observed uid=\"uid://doi1ro1mlahsg\" line is now tracked; every other byte is unchanged."
+    }
+  ],
+  "notices": [
+    {
+      "source": "host",
+      "path": "assets/fonts/OFL.txt",
+      "bytes": 4385,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "tree_blob_verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "bytes": 4385,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "tree_blob_verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "bytes": 1640,
+      "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca",
+      "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+      "tree_blob_verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "bytes": 2626,
+      "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85",
+      "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+      "tree_blob_verified": true
+    },
+    {
+      "source": "native",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 4859,
+      "sha256": "eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4",
+      "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+      "tree_blob_verified": true
+    }
+  ],
+  "uid_regression_evidence_manifest_blob": "bdf716291048c78fd8c6481695eed2051f85e9d3",
+  "native_contracts": {
+    "brake_reverse_test_blob": "5871a221549dd554d0c6ceb3ac071c4223b119de",
+    "export_presets_blob": "2bf8963261283d24d3f683e75f56b4198aaa7fd2",
+    "lod_manifest_blob": "fdfec437fd73181994f1663c3ddf924b7e6bc0eb",
+    "feedback_manifest_blob": "85fd6fb16516bdc50f2b374249db72f977c23d95",
+    "fixed_lod_triangle_caps": {
+      "1": 14000,
+      "2": 12500
+    },
+    "feedback_schema_version": 2,
+    "feedback_helper_blob": "c6905e0ee458e3b5db65f6d8f09ba60e56b556a2",
+    "feedback_generator_blob": "a786b48aff550e22dee9b3e59ab611f3f888fd7f",
+    "original_meshy_manifest_blob": "b336e35a861228dc73297dcb0ac98c1ae31460fd"
+  },
+  "scope": "Four unchanged import source entries including the exact UID-bearing sidecar; no general cleanup exceptions. Keep all historical pins and prior89/96 evidence byte-identical. Native runner scheduling, complete product runtime, actual APK/PCK and Android acceptance are separate pending gates."
+}

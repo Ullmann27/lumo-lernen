@@ -1,0 +1,162 @@
+{
+  "format_version": 1,
+  "native_revision": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "files": [
+    {
+      "path": ".github/workflows/lumo-intelligence-2-0.yml",
+      "bytes": 52620,
+      "sha256": "16d6f626ada7135ce92ac89714b1b2d34ca40da37182c33c786d82d9dcf93108",
+      "git_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a"
+    },
+    {
+      "path": "config/godot-source.json",
+      "bytes": 145,
+      "sha256": "adb62edd352aa1f2d0199e03967540e3b89b5b4dd6a07b454a82b6c74588e388",
+      "git_blob": "5bbcac88c9696e58ee745d89a04c7355f0cfa08f"
+    },
+    {
+      "path": "config/intelligence-2-0-apk-request.json",
+      "bytes": 11104,
+      "sha256": "af77cc9c6a92fdeceeb4d5effab566fe0867db99b2aa021deea27467142dca3b",
+      "git_blob": "ebb873c0c1ffb7fb4aa7ff7f963dae5b43232081"
+    },
+    {
+      "path": "config/lumo-notices.json",
+      "bytes": 1313,
+      "sha256": "006fcd5518687ab36a8579e7d453c41425dabb39c5bffbbf350341950a74cc95",
+      "git_blob": "0f0b173aab78a94019b792581a6069e54697e235"
+    },
+    {
+      "path": "config/test-apk-request.json",
+      "bytes": 9781,
+      "sha256": "f78dbba42fdcf94aa0c0dfb2568969a6b11cdf796ff72de2fb593e317ef1b059",
+      "git_blob": "7656a3092ca577946a4c6127fd0a79cb9963174d"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json",
+      "bytes": 3081,
+      "sha256": "9c43ac2e2490701f406b54b997bcd744691c14d53e91383e7c5777ba52ab2fe1",
+      "git_blob": "125dabec3047b422b4398f052b54c9220d496924"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/import-blob-identity.json",
+      "bytes": 3624,
+      "sha256": "31112be380d2740699bd6140983439c58af02ffa842421402453425e43910699",
+      "git_blob": "3dd3407e74473e6c4de9fb41bc0caf9f40365a01"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/initial-ci-outcome.json",
+      "bytes": 2833,
+      "sha256": "075a05306abc1b6bfcaf44d08011c01f1ec2c0436d0cc3ae78dad627da498cc4",
+      "git_blob": "610bd39e47b385f6e6b559274a2b9c1921354510"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106/import-blob-identity.json",
+      "bytes": 2413,
+      "sha256": "9dd30820c2043542f3f076baaccc0922e3111aae43067ef3e9ec22cd092fd8b8",
+      "git_blob": "07c066bc9b9d7ab27598b100b627a214ce654bea"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 2720,
+      "sha256": "265ce94075d770c659c156086125d6c6a20f46187a513cb4ccee648b7e9884d4",
+      "git_blob": "7ab05899333e4690628e3e7193812351ced125a8"
+    },
+    {
+      "path": "scripts/export_embedded_game.py",
+      "bytes": 24643,
+      "sha256": "0e028c58db83c0f1f49110fabf4cdc27f67959168ae1b64b2c2152b6c8808658",
+      "git_blob": "76d162b80b266686a24b263f58fa7321eeb15881"
+    },
+    {
+      "path": "scripts/lumo_recovered_import_cleanup.py",
+      "bytes": 8863,
+      "sha256": "5c8f5934ab9a1516ed5d14ca0d8571e919e4c8aefd7af824a8e7d04b4c1cccb0",
+      "git_blob": "dcfe6f5fcebc9d99ba9c8443955cac3ec65bbf2d"
+    },
+    {
+      "path": "scripts/package_notices.py",
+      "bytes": 6926,
+      "sha256": "2a0a2bc6bd4ccd4f6aedc92b91349aceee0f44f6d5d0f2008f81c105c9c156ce",
+      "git_blob": "e706edf1d87c4222f17498ff8ef67ade30443dfc"
+    },
+    {
+      "path": "scripts/prepare_android.py",
+      "bytes": 14847,
+      "sha256": "47f384399663cce882111e744aab350ba4f38fbd186293603e66773813f259d7",
+      "git_blob": "9cde270bb94cd3d06aeb34c54bf588c5bcb9adc2"
+    },
+    {
+      "path": "scripts/tests/notice_fixtures.py",
+      "bytes": 1622,
+      "sha256": "69a63a367e0bbdd2941b0cb12d03fe40a36b08d9f52afb85898b4a6f00f9cd69",
+      "git_blob": "fc99b36bce1f647ca6134acd37cc2fc6247e527c"
+    },
+    {
+      "path": "scripts/tests/test_export_embedded_game.py",
+      "bytes": 46627,
+      "sha256": "ba0135ecdc420fa8cde7f75c408d2c3a633122c2b59afe390cd67b15eb605361",
+      "git_blob": "f69c54fccae8dee347cd6a41cefb89bd233f13e3"
+    },
+    {
+      "path": "scripts/tests/test_packaged_notices.py",
+      "bytes": 6916,
+      "sha256": "6e3ea629f848e4378ebb1021ac81d2bde7c412726bdcaa3f34442350bccd2ae8",
+      "git_blob": "f6dba61589a15220cea4fe3eb7800d6c58b5f776"
+    },
+    {
+      "path": "scripts/tests/test_recovered_import_cleanup.py",
+      "bytes": 18260,
+      "sha256": "8e752c05779c1746d69592a899d0a04611c2c84d2613423c20b79a02b39745ad",
+      "git_blob": "911efdc9f0ffae79eb8922f7831fb3b6a647bc77"
+    },
+    {
+      "path": "scripts/tests/test_verify_test_apk_candidate.py",
+      "bytes": 7080,
+      "sha256": "40f577813f979511be4803d6b554aabe99521af9f51810e18b660eb69ab29c3b",
+      "git_blob": "50ce72ee1ec5e0906d1864355de03f3883527643"
+    },
+    {
+      "path": "scripts/verify_android_apk.py",
+      "bytes": 3688,
+      "sha256": "1914f1294f618653c23ab54d9bdaf3e69cf74e4050c2a7ade97486345addbbdc",
+      "git_blob": "02b08f5aff49e9dc71c30ff9f37fa686c4d73d64"
+    },
+    {
+      "path": "scripts/verify_play_bundle.py",
+      "bytes": 17151,
+      "sha256": "dc50b5fe6a54e7ed98ed44a08b5cc87018269cb5224fb192782e59040c949dd4",
+      "git_blob": "1a7aac51f55132aac2d607867e3bdee8bf5787ab"
+    },
+    {
+      "path": "scripts/verify_test_apk_candidate.py",
+      "bytes": 8295,
+      "sha256": "1fde40a55e0d45a2b7652c187b4d46132e2277f0f98f2ff7cca0435c3e55f79c",
+      "git_blob": "2a8b436345f57fe62f7de19438f4c11be225c066"
+    },
+    {
+      "path": "scripts/verify_unified_apk.py",
+      "bytes": 13676,
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620",
+      "git_blob": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40"
+    },
+    {
+      "path": "tools/nextgen/build_lumo_dossier.py",
+      "bytes": 17177,
+      "sha256": "3eee2edb95c30f8b98708d023bdfd285fa5a852a50923d462b65a396f0c2bee8",
+      "git_blob": "96199c43922991206b8963a1e77d6bd9d237a4fa"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/evidence/fleet-2106-native67/import-blob-identity.json",
+      "bytes": 5743,
+      "sha256": "5dcc858891e1b56411813442a40143f9793116d97a9e0c141aabe6c903473062",
+      "git_blob": "31e0eab79865e216ad33378ac2cfcb396eaade3b"
+    },
+    {
+      "path": "docs/nextgen_refresh_20261129/FLEET_AUDIO_INTEGRATION_2106.md",
+      "bytes": 13611,
+      "sha256": "5e83a338efbd32085cdb30126d8299d110249dea812e11c1bf693dd31dc3cb4e",
+      "git_blob": "97eef9a2efdc157ba7ac75938ed9bda39fc2c6be"
+    }
+  ]
+}

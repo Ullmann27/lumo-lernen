@@ -36,6 +36,7 @@ class RecoveredImportTests(unittest.TestCase):
         'a67345d72a5c055d56fa4447c964a02deddc564e',
         '43b0bd36abb80928d12a45c4042250af324e6c53',
         'b69baef6e11c05cf33900039786d4e2a92d9248d',
+        '1049f441efac2052da6255b62e3cc64262279a6e',
     )
 
     def setUp(self):
@@ -242,6 +243,113 @@ class RecoveredImportTests(unittest.TestCase):
                     ['git', 'diff', '--', relative], cwd=self.repo), b'')
                 self.assertIn(b'unreviewed.wav.import', subprocess.check_output(
                     ['git', 'status', '--porcelain'], cwd=self.repo))
+
+
+    def prepare_pinned_uid_metadata(self):
+        """Commit the UID-bearing fixture and bind only the actual reviewed pins."""
+        pins = tuple(cleanup.PINNED_ACTOR_IMPORT_IDENTITIES)
+        self.assertTrue(pins, 'The final source must name an exact reviewed UID-bearing pin')
+        self.pinned_metadata = META.replace(
+            b'type="PackedScene"\n',
+            b'type="PackedScene"\nuid="uid://doi1ro1mlahsg"\n')
+        self.metadata.write_bytes(self.pinned_metadata)
+        subprocess.run(['git', 'add', cleanup.ACTOR + '.import'],
+                       cwd=self.repo, check=True)
+        subprocess.run(['git', '-c', 'user.name=Fixture',
+                        '-c', 'user.email=fixture@example.invalid',
+                        'commit', '-qm', 'tracked learning actor UID'],
+                       cwd=self.repo, check=True)
+        patch.object(cleanup, 'PINNED_ACTOR_IMPORT_IDENTITIES',
+                     {pin: identity(self.pinned_metadata) for pin in pins}).start()
+        return pins
+
+    def test_pinned_uid_cleanup_keeps_exact_metadata_and_is_idempotent(self):
+        for pin in self.prepare_pinned_uid_metadata():
+            with self.subTest(pin=pin):
+                for output in self.outputs:
+                    output.write_bytes(PNG)
+                self.run_cleanup(source={'revision': pin})
+                self.assertEqual(self.metadata.read_bytes(), self.pinned_metadata)
+                self.assertFalse(any(path.exists() for path in self.outputs))
+                self.assertEqual(subprocess.check_output(
+                    ['git', 'status', '--porcelain'], cwd=self.repo), b'')
+                self.run_cleanup(source={'revision': pin})
+
+    def test_pinned_uid_changes_abort_before_any_cleanup(self):
+        pins = self.prepare_pinned_uid_metadata()
+        changed_values = (
+            self.pinned_metadata.replace(b'uid://doi1ro1mlahsg', b'uid://different123'),
+            self.pinned_metadata.replace(b'uid="uid://doi1ro1mlahsg"\n', b''),
+            self.pinned_metadata.replace(
+                b'uid="uid://doi1ro1mlahsg"\n',
+                b'uid="uid://doi1ro1mlahsg"\nuid="uid://duplicate123"\n'),
+            self.pinned_metadata.replace(b'tangents=true', b'tangents=false'),
+            self.pinned_metadata.replace(b'res://scene.scn', b'res://different.scn'),
+        )
+        for pin in pins:
+            for changed in changed_values:
+                with self.subTest(pin=pin, metadata=changed):
+                    self.metadata.write_bytes(changed)
+                    with self.assertRaisesRegex(RuntimeError, 'must remain byte-identical'):
+                        self.run_cleanup(source={'revision': pin})
+                    self.assertEqual(self.metadata.read_bytes(), changed)
+                    self.assertTrue(all(path.exists() for path in self.outputs))
+
+    def test_pinned_uid_unreviewed_committed_baseline_is_rejected(self):
+        pin = self.prepare_pinned_uid_metadata()[0]
+        self.metadata.write_bytes(
+            self.pinned_metadata.replace(b'tangents=true', b'tangents=false'))
+        subprocess.run(['git', 'add', cleanup.ACTOR + '.import'],
+                       cwd=self.repo, check=True)
+        subprocess.run(['git', '-c', 'user.name=Fixture',
+                        '-c', 'user.email=fixture@example.invalid',
+                        'commit', '-qm', 'unreviewed metadata baseline'],
+                       cwd=self.repo, check=True)
+        with self.assertRaisesRegex(RuntimeError, 'metadata identity mismatch'):
+            self.run_cleanup(source={'revision': pin})
+        self.assertTrue(all(path.exists() for path in self.outputs))
+
+    def test_pinned_uid_unchanged_metadata_does_not_hide_changed_actor(self):
+        pin = self.prepare_pinned_uid_metadata()[0]
+        actor = self.repo / cleanup.ACTOR
+        actor.write_bytes(actor.read_bytes() + b'changed source')
+        with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
+            self.run_cleanup(source={'revision': pin})
+        self.assertEqual(self.metadata.read_bytes(), self.pinned_metadata)
+        self.assertTrue(all(path.exists() for path in self.outputs))
+
+    def test_pinned_uid_keeps_existing_outputs_and_unrecognised_imports(self):
+        pin = self.prepare_pinned_uid_metadata()[0]
+        unknown = self.repo / 'assets/audio/kart/motors/unreviewed.wav.import'
+        unknown.parent.mkdir(parents=True, exist_ok=True)
+        unknown.write_bytes(b'[params]\ncompress/mode=0\nedit/loop_mode=2\n')
+        self.run_cleanup(source={'revision': pin},
+                         before={str(self.outputs[0].relative_to(self.repo))})
+        self.assertEqual(self.outputs[0].read_bytes(), PNG)
+        self.assertFalse(self.outputs[1].exists())
+        self.assertEqual(unknown.read_bytes(),
+                         b'[params]\ncompress/mode=0\nedit/loop_mode=2\n')
+        self.assertEqual(self.metadata.read_bytes(), self.pinned_metadata)
+
+    def test_pinned_uid_requires_full_exact_reviewed_revision(self):
+        pins = self.prepare_pinned_uid_metadata()
+        invalid = []
+        for pin in pins:
+            different_last = '0' if pin[-1] != '0' else '1'
+            invalid.extend((pin[:8], pin[:-1] + different_last))
+        for pin in (*invalid, '', None):
+            with self.subTest(pin=pin):
+                self.run_cleanup(source={'revision': pin})
+                self.assertTrue(all(path.exists() for path in self.outputs))
+                self.assertEqual(self.metadata.read_bytes(), self.pinned_metadata)
+
+    def test_pinned_uid_wrong_world_png_preserves_metadata_and_all_files(self):
+        pin = self.prepare_pinned_uid_metadata()[0]
+        self.outputs[1].write_bytes(PNG.replace(b'x', b'y'))
+        with self.assertRaisesRegex(RuntimeError, 'differs'):
+            self.run_cleanup(source={'revision': pin})
+        self.assertEqual(self.metadata.read_bytes(), self.pinned_metadata)
+        self.assertTrue(all(path.exists() for path in self.outputs))
 
 
 if __name__ == '__main__':

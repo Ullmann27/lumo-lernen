@@ -28,6 +28,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Host – 96 Export-, Import-, Notice- und APK-Verträge prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p intelligence-proof
+          PYTHONPATH="scripts/tests:scripts" python3 -W error::ResourceWarning -m unittest \
+            test_recovered_import_cleanup test_export_embedded_game \
+            test_packaged_notices test_verify_test_apk_candidate -v \
+            2>&1 | tee intelligence-proof/HOST-PACKAGING-CONTRACTS.txt
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.9'
@@ -401,6 +410,17 @@ jobs:
                 godot --headless --path build/lumo-godot-qa \
                 --script "res://scripts/tests/${probe}.gd"
           done
+      - name: Bremslicht, Rückwärtsfahrt und GAS-Sperre im echten Rennen prüfen
+        if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME="$RUNNER_TEMP/lumo-release-brake-reverse" \
+            python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+              --timeout 180 --required '[KartBrakeReverse] PASS:' \
+              --log build-proof/GODOT-kart_brake_reverse_feedback_regression.txt -- \
+              godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
+              --path build/lumo-godot-qa --script res://scripts/tests/kart_brake_reverse_feedback_regression.gd
       - name: Intelligence 2.0 – neue Strecken, Spiele und Welt (gepinnter Godot-Stand)
         if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
         shell: bash

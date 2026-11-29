@@ -1,0 +1,38 @@
+{
+  "version": "0.15.23+2106",
+  "host_base_revision": "715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4",
+  "native_revision": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "native_tree": "c1b6c1b32f992b1cb178377b4894f4accb016e23",
+  "request": 30,
+  "test_request": 86,
+  "tested": 89,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "warnings_policy": "ResourceWarning becomes an error",
+  "workflow_yaml": "PASS",
+  "workflow_shell_blocks": 33,
+  "workflow_embedded_evidence_python_blocks": 3,
+  "all_seven_workflow_jobs_retained": true,
+  "all_previous_steps_retained": true,
+  "all_publication_dependencies_retained": true,
+  "permissions_and_concurrency_unchanged": true,
+  "new_brake_reverse_runtime_gate": {
+    "native_test_blob": "5871a221549dd554d0c6ceb3ac071c4223b119de",
+    "required_marker": "[KartBrakeReverse] PASS:",
+    "timeout_seconds": 180,
+    "execution": "delegated to the complete host CI, not executed by these local Python tests"
+  },
+  "publication_enabled": false,
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "yaml_version": "6.0.3",
+  "modules": [
+    "test_recovered_import_cleanup",
+    "test_export_embedded_game",
+    "test_packaged_notices",
+    "test_verify_test_apk_candidate"
+  ],
+  "log_sha256": "eb44a6755e582c6f2e1c7207504b85e4edf661bfb81e877d005386b28a7cfb8b",
+  "log_bytes": 55332
+}

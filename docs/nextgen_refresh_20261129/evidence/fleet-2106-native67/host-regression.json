@@ -1,0 +1,48 @@
+{
+  "version": "0.15.23+2106",
+  "host_base_revision": "715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4",
+  "native_revision": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "native_tree": "c024d3dda9eaa544533066826fdef3d4319f159e",
+  "request": 30,
+  "test_request": 86,
+  "tested": 96,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "warnings_policy": "ResourceWarning becomes an error",
+  "workflow_yaml": "PASS",
+  "workflow_shell_blocks": 34,
+  "workflow_embedded_evidence_python_blocks": 3,
+  "all_seven_workflow_jobs_retained": true,
+  "all_previous_steps_retained": true,
+  "early_96_contract_ci_gate_before_flutter": true,
+  "historical_994_96_test_evidence_preserved": true,
+  "native_runtime_and_apk_acceptance": "PENDING; GitHub reports runner start blocked by billing lock",
+  "all_publication_dependencies_retained": true,
+  "permissions_and_concurrency_unchanged": true,
+  "new_brake_reverse_runtime_gate": {
+    "native_test_blob": "5871a221549dd554d0c6ceb3ac071c4223b119de",
+    "required_marker": "[KartBrakeReverse] PASS:",
+    "timeout_seconds": 180,
+    "execution": "delegated to the complete host CI, not executed by these local Python tests"
+  },
+  "publication_enabled": false,
+  "historical_89_test_evidence_preserved": true,
+  "current_uid_metadata_must_remain_byte_identical": true,
+  "notice_policy_exact_final_native_bytes": true,
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "yaml_version": "6.0.3",
+  "modules": [
+    "test_recovered_import_cleanup",
+    "test_export_embedded_game",
+    "test_packaged_notices",
+    "test_verify_test_apk_candidate"
+  ],
+  "existing_pinned_uid_regression_test_methods": 7,
+  "uid_pin_identities_verified": [
+    "994ae4750cd2ddb051ee2399b744538df696b631",
+    "67ba1b0e516bb685dbbb84350f180715a0213077"
+  ],
+  "summary_metadata_clarification": "The seven count denotes existing test methods, not seven duplicated executions per native pin. The raw log is preserved exactly; relevant parameterized methods traverse both pinned identities."
+}

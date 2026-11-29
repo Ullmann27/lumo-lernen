@@ -1,0 +1,100 @@
+{
+  "format_version": 1,
+  "run_id": 46289445127,
+  "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46289445127",
+  "host_revision": "715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4",
+  "native_revision": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "request": 29,
+  "test_request": 85,
+  "version": "0.15.23+2106",
+  "jobs": [
+    {
+      "id": 141429452970,
+      "name": "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141431021934,
+      "name": "Android – Sprach-, Lern- und Sicherungsverträge",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141431021935,
+      "name": "Signierte Test-APK bauen",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Eine signierte Flutter-Godot-APK bauen"
+      ]
+    },
+    {
+      "id": 141431021949,
+      "name": "Godot – racing",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Rivalen, Tunnel und Produktionsfahrzeuge in den reparierten Spielpfaden prüfen"
+      ]
+    },
+    {
+      "id": 141431021953,
+      "name": "Flutter – vollständige Testsuite",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141431021976,
+      "name": "Godot – controls",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141431022005,
+      "name": "Godot – world",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141431022020,
+      "name": "Godot – core-memory",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 141434733030,
+      "name": "Installierte APK im Android-Emulator prüfen",
+      "status": "completed",
+      "conclusion": "skipped",
+      "failed_steps": []
+    },
+    {
+      "id": 141437082648,
+      "name": "Abgenommenen ARM64-Build veröffentlichen",
+      "status": "completed",
+      "conclusion": "skipped",
+      "failed_steps": []
+    }
+  ],
+  "failure": "Both racing and APK-extracted-PCK ProductionKart stopped with 'Brake state reaches the actual imported rear lenses'. Full job logs were read; no independent additional failure was observed.",
+  "passed_extracted_pck_audio": {
+    "motor_checks": 302,
+    "music_checks": 228,
+    "workshop_motor_voices": "PASS"
+  },
+  "not_accepted": [
+    "all-24 fleet PCK gate",
+    "complete APK candidate acceptance",
+    "Android emulator tour",
+    "publication"
+  ],
+  "publication_enabled": false,
+  "source": "GitHub Actions job metadata and full logs for jobs 141431021935 and 141431021949"
+}

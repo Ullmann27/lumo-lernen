@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "native_revision": "67ba1b0e516bb685dbbb84350f180715a0213077",
+  "native_run_url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46318582718",
+  "native_run_annotation": "The job was not started because your account is locked due to a billing issue.",
+  "observation_source": "Root verified the public GitHub run annotation and reported the exact text in this session.",
+  "affected_pr_jobs": 29,
+  "observed_runner_id": 0,
+  "observed_steps": [],
+  "native_runtime_acceptance": "not executed",
+  "host_ref_update": false,
+  "host_workflow_triggered": false,
+  "host_apk_available_for_this_pin": false,
+  "prior_release_blockade": {
+    "run_id": 46280581741,
+    "error": "HTTP 403: Resource not accessible by integration",
+    "scope": "Release creation; separate from the current runner-start billing lock."
+  },
+  "action": "Preserve source and actual local contract evidence; no account, budget, permission, token or signing changes and no blind retries.",
+  "local_renderer": {
+    "observation_source": "Root's actual local follow-up probe",
+    "capture_blob": "d7f3b679580297c5243ca8be2dd79b8750c90cb6",
+    "engine": "4.6.3.stable.official.7d41c59c4",
+    "exit_code": 2,
+    "diagnostic": "[NextGenFleet] A real GL Compatibility renderer is required",
+    "image_output": false,
+    "environment": "Headless provides Dummy; no available display server or working local real renderer.",
+    "acceptance": "No local rendered-image acceptance claimed."
+  }
+}
