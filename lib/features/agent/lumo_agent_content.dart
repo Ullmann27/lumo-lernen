@@ -215,15 +215,20 @@ class _LumoAgentContentState extends State<LumoAgentContent>
       return;
     }
     final settings = widget.appState.state.settings;
-    if (_contextEngine.isAssessment || !settings.microphoneEnabled ||
-        !settings.voiceEnabled || _speechListening || _speech.starting ||
+    if (_contextEngine.isAssessment ||
+        !settings.microphoneEnabled ||
+        !settings.voiceEnabled ||
+        _speechListening ||
+        _speech.starting ||
         _speech.awaitingFinalResult) return;
     setState(() => _continuousConversation = true);
     await _startVoiceQuestion();
   }
 
   Future<void> _startVoiceQuestion() async {
-    if (_speechListening || _speech.starting || _speech.awaitingFinalResult ||
+    if (_speechListening ||
+        _speech.starting ||
+        _speech.awaitingFinalResult ||
         !_canInteract) return;
     final generation = ++_questionGeneration;
     final preparing = _conversation.prepareListening();
@@ -364,8 +369,10 @@ class _LumoAgentContentState extends State<LumoAgentContent>
       _loading = false;
       _liveSpeech = '';
     });
-    final mayContinue = fromMicrophone && _continuousConversation &&
-        !response.blocked && !_contextEngine.isAssessment &&
+    final mayContinue = fromMicrophone &&
+        _continuousConversation &&
+        !response.blocked &&
+        !_contextEngine.isAssessment &&
         response.source != 'local_stopped' &&
         response.source != 'local_try_myself' &&
         response.source != 'local_assessment_no_help';
@@ -379,11 +386,15 @@ class _LumoAgentContentState extends State<LumoAgentContent>
     // A stale/failed/silent response, another speaker, changed task, parent
     // permission, background, or Stop must never start a new capture.
     final completed = await playback;
-    if (!_canInteract || generation != _questionGeneration ||
-        scope != _contextEngine.conversationScope || !_continuousConversation) return;
+    if (!_canInteract ||
+        generation != _questionGeneration ||
+        scope != _contextEngine.conversationScope ||
+        !_continuousConversation) return;
     final settings = widget.appState.state.settings;
-    if (!completed || !_conversation.responseMaySpeak ||
-        !settings.microphoneEnabled || !settings.voiceEnabled ||
+    if (!completed ||
+        !_conversation.responseMaySpeak ||
+        !settings.microphoneEnabled ||
+        !settings.voiceEnabled ||
         _contextEngine.isAssessment) {
       _endContinuous();
       return;
@@ -515,7 +526,8 @@ class _LumoAgentContentState extends State<LumoAgentContent>
                         key: const ValueKey('lumo-continuous-conversation'),
                         onPressed: _continuousConversation ||
                                 (settings.microphoneEnabled &&
-                                    settings.voiceEnabled && !_speechListening)
+                                    settings.voiceEnabled &&
+                                    !_speechListening)
                             ? _toggleContinuous
                             : null,
                         style: OutlinedButton.styleFrom(
@@ -531,8 +543,8 @@ class _LumoAgentContentState extends State<LumoAgentContent>
                         _continuousConversation
                             ? 'Lumo hört nach seiner Antwort wieder zu. Stopp beendet das Gespräch.'
                             : 'Lumo und du sprechen abwechselnd. Das Mikrofon ist nur beim Zuhören aktiv.',
-                        style: LumoTextStyles.caption.copyWith(
-                            color: LumoVisualTokens.muted),
+                        style: LumoTextStyles.caption
+                            .copyWith(color: LumoVisualTokens.muted),
                       ),
                     ],
                     const SizedBox(height: 14),
@@ -617,16 +629,11 @@ class _AgentHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = proxyReady
-        ? 'Lumo-KI mit ChatGPT'
+    final helpStatus = proxyReady
+        ? 'Antwort mit Online-Hilfe'
         : enabled
-            ? 'Lumo-KI ist eingeschaltet'
+            ? 'Online-Hilfe erlaubt'
             : 'Lumo hilft lokal';
-    final subtitle = proxyReady
-        ? 'Die letzte Antwort kam erfolgreich von der Online-KI.'
-        : enabled
-            ? 'Die Online-Verbindung wird bei deiner Frage geprüft. Lokale Lernhilfen stehen dir auch ohne Verbindung zur Verfügung.'
-            : 'Es wird keine Cloud verwendet. Lumo nutzt nur die lokale Lernhilfe.';
     return LumoGlassCard(
       key: const ValueKey('lumo-agent-hologlass-hero'),
       child: LayoutBuilder(builder: (context, bounds) {
@@ -651,17 +658,39 @@ class _AgentHeader extends StatelessWidget {
                     letterSpacing: 1.1,
                     fontSize: 11)),
             const SizedBox(height: 6),
-            Text(title,
-                key: const ValueKey('lumo-agent-title'),
-                style: const TextStyle(
+            const Text('Hallo, ich bin Lumo!',
+                key: ValueKey('lumo-agent-title'),
+                style: TextStyle(
                     color: LumoVisualTokens.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     height: 1.13)),
             const SizedBox(height: 8),
-            Text(subtitle,
-                style: const TextStyle(
+            const Text('Wir entdecken es zusammen.',
+                style: TextStyle(
                     color: LumoVisualTokens.muted, height: 1.38, fontSize: 14)),
+            const SizedBox(height: 10),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(
+                proxyReady
+                    ? Icons.cloud_done_rounded
+                    : enabled
+                        ? Icons.cloud_outlined
+                        : Icons.offline_bolt_outlined,
+                color: LumoVisualTokens.cyanBright,
+                size: 16,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(helpStatus,
+                    key: const ValueKey('lumo-agent-help-status'),
+                    style: const TextStyle(
+                        color: LumoVisualTokens.cyanBright,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3)),
+              ),
+            ]),
             if (onGreet != null)
               TextButton.icon(
                 key: const ValueKey('baby-lumo-greeting'),
@@ -723,20 +752,39 @@ class _SafetyFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
       decoration: lumoCard(color: LumoVisualTokens.navigation),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(proxyReady ? Icons.verified_user_rounded : Icons.shield_rounded,
-            color: LumoVisualTokens.cyanBright),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            'Sicherheitsrahmen: Lumo spricht nur über kindgerechte Themen wie Schule, Freunde, Cartoons, Lesen, Mathe, Deutsch, Englisch, Sachunterricht und Natur. Verbotene Themen werden freundlich umgelenkt.',
-            style: LumoTextStyles.body.copyWith(
-                color: LumoVisualTokens.white, fontWeight: FontWeight.w800),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(32),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            key: const ValueKey('lumo-agent-parent-details'),
+            tilePadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            iconColor: LumoVisualTokens.cyanBright,
+            collapsedIconColor: LumoVisualTokens.cyanBright,
+            leading: const Icon(Icons.info_outline_rounded,
+                color: LumoVisualTokens.cyanBright),
+            title: Text('Hinweise für Eltern',
+                style: LumoTextStyles.body.copyWith(
+                    color: LumoVisualTokens.white,
+                    fontWeight: FontWeight.w700)),
+            children: [
+              Text(
+                '${proxyReady ? 'Die letzte Antwort kam mit Online-Hilfe. ' : ''}'
+                'Lumo verwendet Filter für kindgerechte Lern- und Alltagsthemen. '
+                'Antworten können Fehler enthalten. Bei Unsicherheit gemeinsam nachprüfen. '
+                'Online-Hilfe, Stimme und Mikrofon lassen sich über „Eltern“ steuern.',
+                style: LumoTextStyles.body
+                    .copyWith(color: LumoVisualTokens.muted, height: 1.4),
+              ),
+            ],
           ),
         ),
-      ]),
+      ),
     );
   }
 }

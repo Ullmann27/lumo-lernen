@@ -12,7 +12,12 @@ import '../helpers/lumo_capture.dart';
 /// Real Flutter rasterization. These images are not Android-device captures.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(loadLumoCaptureFonts);
+  setUpAll(() async {
+    await loadLumoCaptureFonts();
+    if (Platform.environment['LUMO_REFRESH_CAPTURES'] != null) {
+      await loadLumoCaptureEmojiFont();
+    }
+  });
   for (final target in <String, Size>{
     'phone': const Size(412, 915),
     'fold': const Size(967, 805),
@@ -30,8 +35,19 @@ void main() {
         reduceAnimations: true,
       ));
       const boundary = ValueKey('refresh-baby-capture');
+      final directory = Platform.environment['LUMO_REFRESH_CAPTURES'];
+      var theme = LumoAppTheme.light();
+      if (directory != null) {
+        // Flutter's Linux test font manager needs an explicit fallback; Android
+        // provides its platform emoji font without this capture-only override.
+        theme = theme.copyWith(
+          textTheme: theme.textTheme.apply(
+            fontFamilyFallback: const ['Noto Color Emoji'],
+          ),
+        );
+      }
       await tester.pumpWidget(MaterialApp(
-        theme: LumoAppTheme.light(),
+        theme: theme,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: true),
           child: RepaintBoundary(key: boundary, child: child!),
@@ -49,7 +65,6 @@ void main() {
       expect(find.byKey(const ValueKey('lumo-agent-question-field')),
           findsOneWidget);
       expect(tester.takeException(), isNull);
-      final directory = Platform.environment['LUMO_REFRESH_CAPTURES'];
       if (directory != null) {
         await captureLumoBoundary(
             tester, boundary, '$directory/baby-${target.key}.png');

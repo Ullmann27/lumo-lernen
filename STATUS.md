@@ -1,3 +1,17 @@
+# LUMO NextGen · Integrationskandidat 2103 · 29.11.2026
+
+Isolierter Arbeitszweig `refresh/lumo-nextgen-20261129`, Draft-PR #558; Version `0.15.20+2103`; Godot `c8c1ed222f73496290fbb4e0a3a24e13689586a4` / Engine 4.6.3. Kein Main-Merge.
+
+Umgesetzt: suchbare Lernwerkstatt mit 40 lokalen Stationen/120 Schritten, sechs echte Modelltypen in acht Stationen, Integration des originalen Baby Lumo, nach tatsächlichem Audioauftrag abgesicherter Sprachabschluss und kindgerechter Header. Native Änderungen: geprüfter Materialadapter, lesbar skalierte Wertebalken und Fahrzeugkarten. Sternenretter ist ein separater produzierter Drei-LOD-Pilot, noch kein auswählbares Rennfahrzeug.
+
+Echte Teilnachweise: Werkstatt 41 Tests, Sprachsuite 96 Tests, finale Baby-UI/Lifecycle-Suite 20 Tests mit Überschneidung; keine Addition als unabhängige Gesamtsumme. Material 90 Checks plus 9 Rendererbilder; komplette Garage 12 Rendererbilder; korrigierterPilot 202 Checks. Vollständiger vorausgehender Kandidat 2102:4.237 Fluttertests bestanden/193 übersprungen, native Gates und signierter Bau erfolgreich; Android-Abschluss beim Schreiben noch offen. Diese Ergebnisse ersetzen NICHT die Abnahme von 2103.
+
+Das neue konsistente Request-Manifest startet die vollständige vorhandene 2103-Build-/Signatur-/Android-Tour-/Backup-/Update-/Publikationskette. Alle Gates bleiben verbindlich. Öffentlichen Download erst nach tatsächlicher Release-, Asset- und Provenienzprüfung nennen.
+
+[Gesamtplan](docs/nextgen_refresh_20261129/MASTERPLAN.md) · [16-Ergebnis-Abdeckung](docs/nextgen_refresh_20261129/DELIVERY_COVERAGE.md) · [Sitzungsübergabe](docs/44_integration/SESSION_HANDOFF.md)
+
+## Vorherige Statusmeldungen (historisch)
+
 # LUMO Intelligence 2.0 · Kandidat 2082 · 25.11.2026
 
 Arbeitszweig: `integration/lumo-intelligence-2082-20261125`; Version `0.14.9+2082`; Godot `62108c0355f860ab9a0a020ecb5f3f941f1032e9`.

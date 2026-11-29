@@ -1,0 +1,7 @@
+Analyzing lumo_agent_content.dart, lumo_agent_hologlass_layout_test.dart, lumo_refresh_baby_capture_test.dart...
+
+   info - lib/features/agent/lumo_agent_content.dart:223:38 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - lib/features/agent/lumo_agent_content.dart:232:24 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - lib/features/agent/lumo_agent_content.dart:392:35 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+
+3 issues found.

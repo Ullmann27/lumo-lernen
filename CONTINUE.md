@@ -1,3 +1,15 @@
+# Fortsetzung · LUMO NextGen 2103 · 29.11.2026
+
+1. Neue 2103-Kette auf `refresh/lumo-nextgen-20261129` bis zu allen verpflichtenden Ergebnissen verfolgen. Quelle muss den neuen Modellen/Audio/UI entsprechen und Godot exakt auf `c8c1ed222f73496290fbb4e0a3a24e13689586a4` pinnen.
+2. Finale Godot-Rendererbilder nach Lenkrad- und Fahrzeugkartenkorrektur öffnen; Quell-SHA und Dateihashes abgleichen. Selbst eine erfolgreiche Geometrieprüfung allein ist keine Sichtabnahme.
+3. Tatsächliche Fehler gezielt reparieren, keine Gates entfernen, keine ältere APK als neuen Stand ausgeben. Bei unveränderlicher bereits veröffentlichter Version neue Versionsnummer verwenden.
+4. PDF-/ZIP-Lieferung mit vollständigen Konzepten, Produktionsaufträgen, Originalbildern, zwei genauen Repository-Diffs, Manifest und SESSION_HANDOFF aktualisieren.
+5. Neue signierte Test-APK erst nach vollständigem Nachweis über ihren unveränderlichen direkten HTTPS-Release-Link ausgeben. Testsignatur, Paket, Version, beide Quellen, Größe und SHA-256 gehören dazu. Physische Fold 7-60 FPS-Abnahme bleibt gesondert offen.
+
+[Zentrale Übergabe](docs/44_integration/SESSION_HANDOFF.md). Alle 16 geforderten Ergebnisarten sind im Abdeckungsbericht zugeordnet; Serienasset-, Vollcurriculum- und Videoproduktion werden als konkrete Produktionspakete statt als fertige Funktionen übergeben.
+
+## Vorherige Fortsetzungen (historisch)
+
 # Fortsetzung · LUMO Intelligence 2082 · 25.11.2026
 
 Arbeitszweig: `integration/lumo-intelligence-2082-20261125`; Native-Pin `62108c0355f860ab9a0a020ecb5f3f941f1032e9`. Main bleibt geschützt.

@@ -1,0 +1,19 @@
+test_malformed_version_is_rejected_before_building (scripts.tests.test_build_version.BuildVersionTests.test_malformed_version_is_rejected_before_building) ... ok
+test_newer_explicit_build_remains_supported (scripts.tests.test_build_version.BuildVersionTests.test_newer_explicit_build_remains_supported) ... ok
+test_pubspec_is_the_default_version_source (scripts.tests.test_build_version.BuildVersionTests.test_pubspec_is_the_default_version_source) ... ok
+test_stale_visual_workflow_cannot_create_a_downgrade (scripts.tests.test_build_version.BuildVersionTests.test_stale_visual_workflow_cannot_create_a_downgrade) ... ok
+test_actual_abi_is_checked_inside_apk (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_actual_abi_is_checked_inside_apk) ... ok
+test_both_packages_must_use_same_verified_signing_certificate (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_both_packages_must_use_same_verified_signing_certificate) ... ok
+test_changed_verification_cannot_be_hidden_by_provenance (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_changed_verification_cannot_be_hidden_by_provenance) ... ok
+test_consistent_but_old_version_is_still_rejected (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_consistent_but_old_version_is_still_rejected) ... ok
+test_different_pck_is_rejected_even_with_internally_consistent_apk_reports (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_different_pck_is_rejected_even_with_internally_consistent_apk_reports) ... ok
+test_mutated_apk_bytes_cannot_reuse_verified_provenance (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_mutated_apk_bytes_cannot_reuse_verified_provenance) ... ok
+test_old_build_request_cannot_label_new_sources (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_old_build_request_cannot_label_new_sources) ... ok
+test_pair_links_distinct_apks_to_one_source_and_extracts_actual_arm64_pck (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_pair_links_distinct_apks_to_one_source_and_extracts_actual_arm64_pck) ... ok
+test_previous_emulator_build_is_not_evidence_for_new_arm64_build (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_previous_emulator_build_is_not_evidence_for_new_arm64_build) ... ok
+test_wrong_checkout_or_modified_sources_fail_before_build (scripts.tests.test_verify_test_apk_candidate.TestApkCandidateTests.test_wrong_checkout_or_modified_sources_fail_before_build) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.138s
+
+OK

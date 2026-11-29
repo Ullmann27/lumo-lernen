@@ -29,9 +29,9 @@ Die dreieckigen Flächen der drei gelesenen Meshy-Hüllen betragen 19.053, 18.62
 
 Die erste Implementierungswelle baut einen gemeinsamen, suchbaren Lernwerkstatt-Einstieg mit Klassen-, Fach- und Angebotsfiltern. Sie ergänzt 40 lokale Erklärstationen, jeweils mit drei konkreten Erklärungsschritten, Beispiel, Fehlhinweis und Selbstcheck. Vorhandene Übungsziele, Module und Praxisaufträge werden über ihre realen Routen geöffnet. Der Schreibtrainer und die vorhandenen Journal-/Fortschrittsschreiber bleiben zuständig.
 
-Baby Lumo wird aus seinem getrennten Zweig in den neueren Gesprächsstand übertragen. Eine weitere Integrationskorrektur verhindert, dass ein beliebiger bereits installierter Godot-Build unbemerkt den vorgegebenen 4.6.3-Build ersetzt.
+Baby Lumo wurde aus seinem getrennten Zweig in den neueren Gesprächsstand übertragen und anhand tatsächlicher Audio-Besitz- und vollständiger Antwortbestätigung abgesichert. Eine weitere Integrationskorrektur verhindert, dass ein beliebiger bereits installierter Godot-Build unbemerkt den vorgegebenen 4.6.3-Build ersetzt.
 
-Der Kart-Materialadapter bleibt bis zum tatsächlichen Rendervergleich ein eigener Entwurf. Er wird nicht allein aufgrund von Logiktests in die APK gepinnt. Die ausführlichen Unterberichte heißen `LEARNING_WORKSHOP.md` und im Godot-Repository `KART_GAMES_PRODUCTION.md`.
+Der Kart-Materialadapter wurde inzwischen mit neun echten Vergleichsbildern und zwölf vollständigen Garagen-/Werkstattaufnahmen geprüft. Ein eigener Sternenretter-Pilot mit drei LODs und Godot-Studiobildern ergänzt die Produktionsplanung. Die zweite Lernwerkstattwelle bringt sechs echte Modelltypen in acht Erklärstationen; 41 zugehörige Prüfungen und 96 relevante Sprachprüfungen sind bestanden. Quell-/APK-Gates werden weiterhin getrennt geführt. Die ausführlichen Unterberichte heißen `LEARNING_WORKSHOP.md` und im Godot-Repository `KART_GAMES_PRODUCTION.md`.
 
 ## 2. Wichtigste Schwächen und Priorität
 

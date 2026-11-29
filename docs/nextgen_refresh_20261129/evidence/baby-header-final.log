@@ -1,0 +1,22 @@
+00:00 +0: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_agent_hologlass_layout_test.dart
+00:00 +0: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_agent_hologlass_layout_test.dart: local helper fits phone, small cover and Fold with parents access
+00:01 +1: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: capture actual Lumo conversation phone
+00:01 +2: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/lumo_refresh_baby_capture_test.dart: capture actual Lumo conversation phone
+00:01 +3: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: complete sprite modes blend and settle instead of snapping
+00:01 +4: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: complete sprite modes blend and settle instead of snapping
+00:02 +5: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +6: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +7: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +8: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +9: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +10: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +11: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +12: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +13: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:02 +14: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: TTS word events animate mouth only during enabled speech
+00:03 +15: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: disposing the old Agent preserves a newer task and transport
+00:03 +16: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+00:03 +17: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+00:03 +18: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+00:05 +19: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/lumo_animated_fox_motion_test.dart: background and inactive routes freeze and safely resume motion
+00:06 +20: All tests passed!
