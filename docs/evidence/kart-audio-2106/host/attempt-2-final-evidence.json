@@ -1,0 +1,122 @@
+{
+  "run": {
+    "id": 46292922004,
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 2,
+    "head_sha": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+    "updated_at": "2026-11-29T19:19:18Z"
+  },
+  "retry_job_id": 141460376811,
+  "original_racing_job_id": 141441753174,
+  "original_attempt_status_preserved_in": "attempt-1-final-evidence.json",
+  "retry_requested_by": "root",
+  "observed_racing_marker": "2026-11-29T19:19:12.6272948Z [KartRivalAI] PASS 28 checks on 2 tracks x 3 levels",
+  "pinned_native_checkout": "2026-11-29T19:11:53.9660979Z HEAD is now at b2866700 fix(kart): keep WAV loop endpoints within stored PCM frames",
+  "original_log_length_chars": 1296783,
+  "actual_error_or_objectdb_warning_lines": [],
+  "leaked_resource_message_lines": [],
+  "interpretation": "Original unchanged Racing regression passed in the single targeted retry, without the observed resource/exit error. This does not identify the two resources reported in attempt 1 or establish a production-code fix.",
+  "jobs": [
+    {
+      "id": 141460376811,
+      "name": "Godot – racing",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460378015,
+      "name": "Godot – world",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460378855,
+      "name": "Installierte APK im Android-Emulator prüfen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460378905,
+      "name": "Godot – core-memory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460408800,
+      "name": "Signierte Test-APK bauen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460410965,
+      "name": "Android – Sprach-, Lern- und Sicherungsverträge",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460413909,
+      "name": "Flutter – vollständige Testsuite",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460424993,
+      "name": "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141460425185,
+      "name": "Godot – controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141463195473,
+      "name": "Abgenommenen ARM64-Build veröffentlichen",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "carried_original_artifacts": [
+    {
+      "id": 15323303135,
+      "name": "LUMO-TEST-APK-46292922004",
+      "same_id": true,
+      "same_size": true,
+      "same_digest": true,
+      "size_in_bytes": 732657606,
+      "digest": "sha256:0ddfb92b24aa4e5d03544fe5b56a77e4df08e99e6f38c5497f906a398403fa1b"
+    },
+    {
+      "id": 15325546502,
+      "name": "LUMO-ANDROID-TOUR-46292922004",
+      "same_id": true,
+      "same_size": true,
+      "same_digest": true,
+      "size_in_bytes": 367147914,
+      "digest": "sha256:22a278297c01bc3d376c46489fc7dad040184bbda435a15f84e8649df95647ff"
+    }
+  ],
+  "retry_artifact": {
+    "id": 15325960893,
+    "name": "LUMO-QA-godot-racing-46292922004",
+    "size_in_bytes": 29164,
+    "url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15325960893",
+    "archive_download_url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15325960893/zip",
+    "expired": false,
+    "created_at": "2026-11-29T19:19:15Z",
+    "expires_at": "2027-02-27T19:09:53Z",
+    "updated_at": "2026-11-29T19:19:15Z",
+    "digest": "sha256:ac536a1c9b7a544f6cff648348b8b7cbd940b3ce55fc378fb18a9e5b28cc9d67",
+    "workflow_run": {
+      "id": 46292922004,
+      "repository_id": 1222433959,
+      "head_repository_id": 1222433959,
+      "head_branch": "fix/kart-audio-2105-20261129",
+      "head_sha": "26251284f14943ff6741ab3f7af9ef27f03e3811"
+    }
+  },
+  "source_job_url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/job/141460376811"
+}

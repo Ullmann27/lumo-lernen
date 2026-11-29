@@ -1,0 +1,12 @@
+diff --git a/assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import b/assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import
+index e43f5d5..9bee187 100644
+--- a/assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import
++++ b/assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import
+@@ -3,6 +3,7 @@
+ importer="scene"
+ importer_version=1
+ type="PackedScene"
++uid="uid://doi1ro1mlahsg"
+ path="res://.godot/imported/Lumo-Learning-Animated.glb-7483b3d58141c68fc2e1f3e9cc4097b3.scn"
+ 
+ [deps]

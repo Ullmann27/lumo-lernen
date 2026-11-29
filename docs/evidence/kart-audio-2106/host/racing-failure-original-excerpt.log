@@ -1,0 +1,14 @@
+2026-11-29T18:14:23.1135870Z [KartRivalAI] jungle_temple pro: Ziel [74.88, 68.68, 63.28, 72.23, 70.95] s (Mittel 70.01), Überholen 8, Items 15, Fehler 0, Windschatten 0, Stillstand 0, max Schritt 1.26 m, max Schub 48.3 m/s²
+2026-11-29T18:14:23.1139020Z [KartRivalAI] SUMME gemuetlich: {"items":38,"mistakes":29,"overtakes":16,"races":2,"slipstreams":0,"yields":0}
+2026-11-29T18:14:23.1141546Z [KartRivalAI] SUMME flott: {"items":27,"mistakes":11,"overtakes":15,"races":2,"slipstreams":3,"yields":0}
+2026-11-29T18:14:23.1141937Z [KartRivalAI] SUMME pro: {"items":38,"mistakes":0,"overtakes":24,"races":2,"slipstreams":1,"yields":0}
+2026-11-29T18:14:23.1142220Z [KartRivalAI] PASS 28 checks on 2 tracks x 3 levels
+2026-11-29T18:14:23.2019299Z WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+2026-11-29T18:14:23.2019602Z    at: cleanup (core/object/object.cpp:2663)
+2026-11-29T18:14:23.2022012Z ERROR: 2 resources still in use at exit (run with --verbose for details).
+2026-11-29T18:14:23.2024811Z    at: clear (core/io/resource.cpp:810)
+2026-11-29T18:14:23.3359306Z [ProbeRunner] FAIL: clean exit and required success marker were not both present
+2026-11-29T18:14:23.3422764Z ##[error]Process completed with exit code 1.
+2026-11-29T18:14:23.3493387Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T18:14:24.3385161Z SHA256 digest of uploaded artifact zip is ee8dcf4ebb42eba2cbcf470cc9f3d9e3890c9a0fa49ab3b1e07292ed79ede47a
+2026-11-29T18:14:24.7075757Z Artifact download URL: https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15322839550

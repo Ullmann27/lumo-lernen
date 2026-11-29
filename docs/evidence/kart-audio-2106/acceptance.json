@@ -1,0 +1,214 @@
+{
+  "version": "0.15.23+2106",
+  "native": {
+    "repository": "Ullmann27/lumo-godot",
+    "branch": "fix/kart-distinct-engine-audio-20261129",
+    "pin": "b28667005e1db285c69b4142565b11c23b86ad12",
+    "tree": "6544b3c2d50b5e86f148d4dd13e04e1728221450",
+    "pr": 235,
+    "pushRun": 46292450673,
+    "pushArtifact": 15323120513,
+    "pushArtifactBytes": 14462236,
+    "pushArtifactSha256": "b2ef6f7daec753820fc4abff7ce93ff96424c7da8e578039ee51a85af330db24",
+    "prRun": 46292455149,
+    "prArtifact": 15323035736,
+    "nativeAudio": "PASS",
+    "packedAudio": "PASS",
+    "sourceFiles": 152,
+    "pythonTests": 7,
+    "motorChecks": 302,
+    "musicChecks": 228,
+    "workshop": "8+8",
+    "bounds": {
+      "loops": 80,
+      "pitchRuns": 240,
+      "nativeFrames": 65929216,
+      "wraps": 720,
+      "checks": 82184,
+      "failures": 0
+    },
+    "reviewHead": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+    "reviewTree": "8b947257708be55b1e3551d509f0191f10a899ef",
+    "testOnlyPostCommit": "Observed rival scene/global audio teardown, expected 35 checks; no production or APK changes",
+    "rivalObservedRun": {
+      "run": 46295685590,
+      "job": 141449002938,
+      "status": "success",
+      "checks": 35,
+      "playbacksObservedReleased": 50,
+      "artifact": 15323963207,
+      "artifactBytes": 49210,
+      "artifactSha256": "829834293fb430f21038d78ba9fea72d71c5335b129279a0d1539e9ff701dc67",
+      "productionFilesUnchanged": true
+    },
+    "stage2": {
+      "run": 46299288487,
+      "result": "SUCCESS",
+      "head": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "artifact": 15326024406,
+      "artifactBytes": 54618468,
+      "artifactSha256": "dbc75ee672a63d002543dfeaad1e1317303aecf1eeccd51afd34c9d0e3ec5799",
+      "localArtifactSha256Verified": true,
+      "guardPassed": true,
+      "trackedAfterDiffBytes": 0,
+      "untrackedEntriesPreserved": 258
+    },
+    "nonRuntimeFollowup": {
+      "testOnly": "331423a8c06a6a9961d552e60c7ce47bf4d1af38",
+      "ciAndEvidence": "f205e5fff2740856d42aa8bf7764a3c5722d9035",
+      "productionRuntimePinUnchanged": true,
+      "guardLocalChecks": 19,
+      "guardNativeCi": "SUCCESS",
+      "twoImportLimitsSeconds": 480,
+      "guardExactCommit": "6c500991b13e0da993d1d496102a9cf1e46aeb92",
+      "guardExactBlob": "14105cdec1ac03568b91ecde01d16cc7ffbc2086",
+      "guardPublishedIntermediateBlob": "e1a0356b65e75b13939acac983cc91c21152f184"
+    },
+    "stage2Original": {
+      "run": 46292455130,
+      "job": 141438891234,
+      "result": "FAIL on git diff --quiet after scene captures",
+      "artifact": 15323248855,
+      "importDiffDiagnosis": "The original failed run did not retain its diff. A later source-identical import reproduced exactly one actor UID addition and no audio changes; the final bound guard passed. The original complete working tree is not reconstructed.",
+      "scope": "Broader native source-cleanliness gate; not a motor-loop or music failure"
+    },
+    "finalReviewCi": "all five workflows completed/success"
+  },
+  "host": {
+    "repository": "Ullmann27/lumo-lernen",
+    "branch": "fix/kart-audio-2105-20261129",
+    "pin": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+    "tree": "685c7d20434f562ef9d59fd7eed33452a056c491",
+    "pr": 559,
+    "run": 46292922004,
+    "status": "completed",
+    "publish": false,
+    "cleanupTests": 15,
+    "apk": {
+      "name": "Lumo-Lernen-Test-0.15.23-2106.apk",
+      "bytes": 727915690,
+      "sha256": "52e804b92db0a8a1e6103d49094f2395e9380013730352120967936220efcc44",
+      "artifact": 15323303135,
+      "artifactBytes": 732657606,
+      "artifactSha256": "0ddfb92b24aa4e5d03544fe5b56a77e4df08e99e6f38c5497f906a398403fa1b",
+      "pckBytes": 468677260,
+      "pckSha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+      "samePck": true,
+      "job": 141441753112,
+      "allFourAudioGates": "PASS"
+    },
+    "racingFirstAttempt": {
+      "job": 141441753174,
+      "gameplayChecks": 28,
+      "result": "FAIL after PASS marker: two resources still in use at exit",
+      "exactVerboseDiagnosticRun": 46294567024,
+      "exactVerboseDiagnosticJob": 141445499138,
+      "exactVerboseDiagnosticResult": "PASS without resource warnings",
+      "diagnosticArtifact": 15323184694,
+      "retry": "One targeted retry completed/success as job 141460376811; original failure retained"
+    },
+    "androidTourJob": 141445732452,
+    "flutter": {
+      "job": 141441753124,
+      "result": "PASS",
+      "passed": 4272,
+      "skipped": 193,
+      "artifact": 15323562268,
+      "artifactSha256": "0a4400003ebc47a1b5d824ab5b342224a0b02cb431b2c54c92f6c10917b6aa66"
+    },
+    "coreMemory": {
+      "job": 141441753189,
+      "result": "PASS",
+      "artifact": 15324280651,
+      "artifactSha256": "db3651eb8b230879073ac07692eaef79da22811dfd3b16489c272963cd42ece2",
+      "note": "Contains a nonblocking ObjectDB warning after HoloLesson; do not claim the entire job was warning-free."
+    },
+    "originalRunConclusion": "failure",
+    "androidTourConclusion": "success",
+    "androidTour": {
+      "job": 141445732452,
+      "conclusion": "success",
+      "artifact": 15325546502,
+      "artifactBytes": 367147914,
+      "artifactSha256": "22a278297c01bc3d376c46489fc7dad040184bbda435a15f84e8649df95647ff",
+      "parentInsight": "PASS",
+      "backup": "PASS",
+      "offlineUpdate": "PASS",
+      "source": "Original JSON files extracted with ZIP CRC verification and per-file SHA-256; complete ZIP digest is artifact metadata, not independently rehashed locally.",
+      "tourSteps": 23,
+      "tourStepsPassed": 23,
+      "fatalCrashes": 0,
+      "nativeScenes": [
+        "run",
+        "quiz",
+        "memory",
+        "chess",
+        "kart",
+        "cards",
+        "world",
+        "stars"
+      ],
+      "offline": true,
+      "updateFatalCrashes": 0,
+      "upgrade": "2082 -> 2106",
+      "backupSteps": 8,
+      "parentSteps": 6,
+      "parentCountingObservation": {
+        "step": "answer-tasks",
+        "ok": true,
+        "submissions": 6,
+        "hint_reached": false,
+        "expected": {
+          "count": 6,
+          "correct": 5,
+          "wrong": 1,
+          "assisted": 1,
+          "independent": 5
+        },
+        "stored": {
+          "count": 6,
+          "correct": 5,
+          "wrong": 1,
+          "assisted": 2,
+          "independent": 4,
+          "students": [
+            "self"
+          ],
+          "units": [
+            "Mathematik · Plus bis 10"
+          ]
+        }
+      },
+      "limits": [
+        "physical Samsung Fold",
+        "device GPU frame times / 60 FPS",
+        "audio output",
+        "complete two-lap race and reward (kart_complete_android_probe)"
+      ],
+      "secondDriveMeters": 146.8
+    },
+    "racingRetryJob": 141460376811,
+    "conclusion": "success",
+    "finalAttempt": 2,
+    "racingRetry": {
+      "job": 141460376811,
+      "conclusion": "success",
+      "gameplayChecks": 28,
+      "artifact": 15325960893,
+      "artifactBytes": 29164,
+      "artifactSha256": "ac536a1c9b7a544f6cff648348b8b7cbd940b3ce55fc378fb18a9e5b28cc9d67",
+      "productionPin": "b28667005e1db285c69b4142565b11c23b86ad12",
+      "apkAndAndroidArtifactUnchanged": true
+    },
+    "reviewReady": true,
+    "finalRunConclusion": "success"
+  },
+  "blockedPredecessor": {
+    "version": "0.15.22+2105",
+    "host": "c7018edbc5c005593c3bfb7c31ed6d242c5d4922",
+    "run": 46285443178,
+    "artifact": 15320591672,
+    "androidArtifact": 15322305113,
+    "reason": "SIGSEGV at PCM frame_count endpoint; backup/update/parent-insight probes not run"
+  }
+}

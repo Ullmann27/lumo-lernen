@@ -1,0 +1,30 @@
+{
+  "flutter_source_commit": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+  "versionName": "0.15.23",
+  "versionCode": 2106,
+  "godot": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+    "engine": "4.6.3"
+  },
+  "packages": {
+    "arm64-v8a": {
+      "abi": "arm64-v8a",
+      "sha256": "52e804b92db0a8a1e6103d49094f2395e9380013730352120967936220efcc44",
+      "bytes": 727915690,
+      "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+      "godot_pck_bytes": 468677260
+    },
+    "x86_64": {
+      "abi": "x86_64",
+      "sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+      "bytes": 731092079,
+      "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+      "godot_pck_bytes": 468677260
+    }
+  },
+  "same_pck": true,
+  "runtime_scope": "The Android tour executes the x86_64 package in an emulator; this identity check is not a physical ARM64 device test."
+}

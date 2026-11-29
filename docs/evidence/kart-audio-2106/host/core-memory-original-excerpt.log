@@ -1,0 +1,19 @@
+2026-11-29T18:08:14.3021902Z [LearningImport] PASS 4 repaired primitives; 1 textured primitives preserved
+2026-11-29T18:12:40.6200641Z [Completeness2094] PASS 29 route, actor, and asset checks
+2026-11-29T18:12:41.6898229Z [WorldMeshy] PASS 28 checks
+2026-11-29T18:16:04.4636533Z [GarageLandscape] PASS: 88 checks
+2026-11-29T18:16:17.5294589Z [KartRaceKinds] PASS: 133 checks; five race kinds and START on 4 displays
+2026-11-29T18:16:55.0736447Z [KartResultReach] PASS: all result actions reachable on 11 display sizes
+2026-11-29T18:16:56.3549789Z [NativeTableBoot] PASS 26 actual boot, resource and authority-context checks
+2026-11-29T18:16:58.3366582Z [NativeLearningBoot] PASS 41 actual boot, plan and task-context checks
+2026-11-29T18:18:43.4282711Z [HoloLesson] checks=1336 failures=0
+2026-11-29T18:18:43.9292126Z WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+2026-11-29T18:18:51.9186328Z [RunRelay] PASS
+2026-11-29T18:19:05.8185693Z [ParcoursMenu] PASS: 8 Prüfungen
+2026-11-29T18:19:20.2991815Z [ParcoursRace] PASS
+2026-11-29T18:31:30.5138202Z [LumoRun] PASS: 511 checks
+2026-11-29T18:31:51.5741293Z [LumoFlow] PASS: 13 checks
+2026-11-29T18:31:56.2362922Z [Tutor] PASS checks=107 failures=0
+2026-11-29T18:31:59.2787232Z MEMORY_COMPACT_PASS checks=73 failures=0
+2026-11-29T18:32:00.8927960Z SHA256 digest of uploaded artifact zip is db3651eb8b230879073ac07692eaef79da22811dfd3b16489c272963cd42ece2
+2026-11-29T18:32:01.2630536Z Artifact download URL: https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15324280651

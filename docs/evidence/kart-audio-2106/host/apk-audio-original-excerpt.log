@@ -1,0 +1,50 @@
+2026-11-29T18:19:13.3869214Z {
+2026-11-29T18:19:13.3870352Z   "flutter_source_commit": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+2026-11-29T18:19:13.3871418Z   "versionName": "0.15.23",
+2026-11-29T18:19:13.3872075Z   "versionCode": 2106,
+2026-11-29T18:19:13.3872529Z   "godot": {
+2026-11-29T18:19:13.3873194Z     "repository": "https://github.com/Ullmann27/lumo-godot.git",
+2026-11-29T18:19:13.3873867Z     "revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+2026-11-29T18:19:13.3874787Z     "engine": "4.6.3"
+2026-11-29T18:19:13.3875196Z   },
+2026-11-29T18:19:13.3875659Z   "packages": {
+2026-11-29T18:19:13.3876203Z     "arm64-v8a": {
+2026-11-29T18:19:13.3876635Z       "abi": "arm64-v8a",
+2026-11-29T18:19:13.3877355Z       "sha256": "52e804b92db0a8a1e6103d49094f2395e9380013730352120967936220efcc44",
+2026-11-29T18:19:13.3877952Z       "bytes": 727915690,
+2026-11-29T18:19:13.3878643Z       "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+2026-11-29T18:19:13.3879583Z       "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:13.3880385Z       "godot_pck_bytes": 468677260
+2026-11-29T18:19:13.3881071Z     },
+2026-11-29T18:19:13.3881574Z     "x86_64": {
+2026-11-29T18:19:13.3881968Z       "abi": "x86_64",
+2026-11-29T18:19:13.3882812Z       "sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+2026-11-29T18:19:13.3883588Z       "bytes": 731092079,
+2026-11-29T18:19:13.3884614Z       "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+2026-11-29T18:19:13.3885604Z       "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+2026-11-29T18:19:13.3886618Z       "godot_pck_bytes": 468677260
+2026-11-29T18:19:13.3887293Z     }
+2026-11-29T18:19:13.3887842Z   },
+2026-11-29T18:19:13.3888521Z   "same_pck": true,
+2026-11-29T18:19:13.3889667Z   "runtime_scope": "The Android tour executes the x86_64 package in an emulator; this identity check is not a physical ARM64 device test."
+2026-11-29T18:19:13.3891297Z }
+2026-11-29T18:19:27.5580383Z [KartSampleMotor] PCM {"background":{"frames":7056,"peak":0.0,"rms":0.0},"coasting":{"frames":7056,"peak":0.0227747317403555,"rms":0.0107599172313203},"effects":{"frames":7056,"peak":0.0,"rms":0.0},"focus":{"frames":7056,"peak":0.0,"rms":0.0},"music_muted":{"frames":7056,"peak":0.0,"rms":0.0},"music_restored":{"frames":7056,"peak":0.026238776743412,"rms":0.0125517367304031},"mute":{"frames":7056,"peak":0.0,"rms":0.0},"pause":{"frames":7056,"peak":0.0,"rms":0.0},"pulling":{"frames":7056,"peak":0.0527448318898678,"rms":0.0199911211078179}}
+2026-11-29T18:19:27.5582485Z [KartSampleMotor] PASS checks=302 failures=0 engine=4.6.3-stable (official)
+2026-11-29T18:19:38.2612843Z [KartMusicRefresh] measurements={"background_resumed":{"frames":7938,"peak":0.0945341363549232,"rms":0.0241297407546182},"background_silent":{"frames":7938,"peak":0.0,"rms":0.0},"both_sliders_zero":{"frames":7938,"peak":0.0,"rms":0.0},"detached":{"frames":7938,"peak":0.0,"rms":0.0},"effect_with_music_zero":{"frames":7938,"peak":0.160664737224579,"rms":0.0289968952932645},"focus_resumed":{"frames":7938,"peak":0.0900976955890656,"rms":0.0186345981354752},"focus_silent":{"frames":7938,"peak":0.0,"rms":0.0},"master_coast":{"frames":7938,"peak":0.0974029824137688,"rms":0.0322333062356833},"master_forest":{"frames":7938,"peak":0.0745580494403839,"rms":0.0299413545097809},"master_menu":{"frames":7938,"peak":0.0722007155418396,"rms":0.0192557042359028},"master_mountain":{"frames":7938,"peak":0.0764928087592125,"rms":0.0238738115910252},"master_neon":{"frames":7938,"peak":0.0827216506004333,"rms":0.0229277987712234},"music_restored_effects_zero":{"frames":7938,"peak":0.0379991494119167,"rms":0.0112021513913893},"mute_resumed":{"frames":7938,"peak":0.0722007155418396,"rms":0.0186569834525279},"mute_silent":{"frames":7938,"peak":0.0,"rms":0.0},"pause_resumed":{"frames":7938,"peak":0.101740568876266,"rms":0.0298327443100467},"pause_silent":{"frames":7938,"peak":0.0,"rms":0.0},"reentered":{"frames":7938,"peak":0.0261337738484144,"rms":0.00643056738411175},"shared_theme":{"frames":7938,"peak":0.0974029824137688,"rms":0.0300976904384595},"zero_during_crossfade":{"frames":7938,"peak":0.0,"rms":0.0}}
+2026-11-29T18:19:38.2617014Z [KartMusicRefresh] PASS checks=228 courses=18 parcours=3 failures=0
+2026-11-29T18:19:38.8416857Z [WorkshopMotorVoices] engine: 8 PCM loops compared
+2026-11-29T18:19:39.0657697Z [WorkshopMotorVoices] exhaust: 8 PCM loops compared
+2026-11-29T18:19:39.0658327Z [WorkshopMotorVoices] PASS
+2026-11-29T18:19:40.1312422Z [KartMotorLoopBounds] PASS loops=80 valid_loops=80 pitch_runs=240 completed_pitch_runs=240 blocks=16096 frames=65929216 sampled_frames=1046240 observed_wraps=720 checks=82184 failures=0 elapsed_ms=809 mix_rate=44100
+2026-11-29T18:19:55.6980422Z SHA256 digest of uploaded artifact zip is 7dec9b81e19a38c271d672d314a4880d98d3f751a61b35f266a3ac6baad58881
+2026-11-29T18:19:56.2194988Z Artifact download URL: https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15323153984
+2026-11-29T18:19:56.4344759Z package: name='dev.ullmann.lumo.lumo_lernen.coachpreview' versionCode='2106' versionName='0.15.23' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+2026-11-29T18:19:57.3373656Z Signer #1 certificate SHA-256 digest: a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702
+2026-11-29T18:19:57.8390159Z package=dev.ullmann.lumo.lumo_lernen.coachpreview
+2026-11-29T18:19:57.8390906Z versionCode=2106
+2026-11-29T18:19:57.8391470Z cert_sha256=a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702
+2026-11-29T18:19:57.8392321Z apk=Lumo-Lernen-Test-0.15.23-2106.apk
+2026-11-29T18:19:57.8392891Z apk_sha256=52e804b92db0a8a1e6103d49094f2395e9380013730352120967936220efcc44
+2026-11-29T18:19:57.8393441Z apk_bytes=727915690
+2026-11-29T18:20:06.7303705Z SHA256 digest of uploaded artifact zip is 0ddfb92b24aa4e5d03544fe5b56a77e4df08e99e6f38c5497f906a398403fa1b
+2026-11-29T18:20:07.2569538Z Artifact download URL: https://github.com/Ullmann27/lumo-lernen/actions/runs/46292922004/artifacts/15323303135

@@ -1,0 +1,43 @@
+{
+  "touches": [
+    {
+      "step": "hub-race",
+      "button": "Rennen",
+      "tap": [
+        1263,
+        522
+      ]
+    }
+  ],
+  "expected_mode": "race",
+  "expected_track": "sonnenhafen",
+  "garage_replaced": {
+    "changed_fraction": 0.89,
+    "mean_channel_delta": 87.78
+  },
+  "rendered_frame": {
+    "size": [
+      2400,
+      1080
+    ],
+    "visible_fractions": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "detail": [
+      {
+        "colour_bins": 468,
+        "bright_fraction": 0.931
+      },
+      {
+        "colour_bins": 316,
+        "bright_fraction": 0.741
+      },
+      {
+        "colour_bins": 798,
+        "bright_fraction": 0.92
+      }
+    ]
+  }
+}

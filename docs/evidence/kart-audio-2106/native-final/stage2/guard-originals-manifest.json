@@ -1,0 +1,27 @@
+{
+  "after-status.txt": {
+    "archive_path": "lumo-godot/lumo-godot/exports/character-review/learning-actor-import/after-status.txt",
+    "bytes": 13144,
+    "sha256": "d992750b8360e048bf4962c0c503b8adcb009fcc2ba7524bf6bdecbef6d607d1"
+  },
+  "after.patch": {
+    "archive_path": "lumo-godot/lumo-godot/exports/character-review/learning-actor-import/after.patch",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before-status.txt": {
+    "archive_path": "lumo-godot/lumo-godot/exports/character-review/learning-actor-import/before-status.txt",
+    "bytes": 13218,
+    "sha256": "9cccc9298def56b865204e9655c3b554c1893abac3c072bf54d01e91d576cb30"
+  },
+  "before.patch": {
+    "archive_path": "lumo-godot/lumo-godot/exports/character-review/learning-actor-import/before.patch",
+    "bytes": 546,
+    "sha256": "184e83b5e9b117777d3285cf7faa356ad6119bfc29e07dd7635d01f36d2935dd"
+  },
+  "verification.json": {
+    "archive_path": "lumo-godot/lumo-godot/exports/character-review/learning-actor-import/verification.json",
+    "bytes": 524,
+    "sha256": "22afdc6c3dd47da081b2cb7318f50c8d67de996f4de26ead21776443152b8826"
+  }
+}

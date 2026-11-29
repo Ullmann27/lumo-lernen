@@ -1,0 +1,416 @@
+{
+  "status": "PASS",
+  "apk_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+  "steps": [
+    {
+      "step": "apk-identity",
+      "ok": true,
+      "apk_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+      "flutter_source_commit": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+      "godot_revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+      "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+      "versionName": "0.15.23",
+      "versionCode": 2106,
+      "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "checks": {
+        "sha256_matches_provenance": true,
+        "sha256_matches_build_sums": true,
+        "flutter_source_is_this_commit": true,
+        "tracked_source_clean": true,
+        "godot_revision_is_pinned": true,
+        "signing_certificate": true,
+        "version_matches_pubspec": true,
+        "x86_64_native_code": true
+      }
+    },
+    {
+      "step": "launch",
+      "ok": true
+    },
+    {
+      "step": "onboarding",
+      "ok": true
+    },
+    {
+      "step": "navigate-start",
+      "ok": true,
+      "label": "Start"
+    },
+    {
+      "step": "atelier-roundtrip",
+      "ok": true,
+      "screen": "Real native-Android Flutter Zehnerbr\u00fccke",
+      "observed": [
+        "Hub",
+        "Worked example",
+        "Interactive ten-frame",
+        "Model check",
+        "Flutter return"
+      ],
+      "screenshots": [
+        "11_atelier_hub.png",
+        "12_atelier_beispiel.png",
+        "13_atelier_zehnerbruecke.png"
+      ]
+    },
+    {
+      "step": "navigate-lernen",
+      "ok": true,
+      "label": "Lernen",
+      "visible_labels": 49
+    },
+    {
+      "step": "navigate-spiele",
+      "ok": true,
+      "label": "Spielen"
+    },
+    {
+      "step": "open-kart",
+      "ok": true,
+      "label": "Lumo Kart. Fahre mit Lumo um die Wette! Spielen"
+    },
+    {
+      "step": "start-kart-race",
+      "ok": true,
+      "touches": [
+        {
+          "step": "hub-race",
+          "button": "Rennen",
+          "tap": [
+            1192,
+            522
+          ]
+        }
+      ],
+      "expected_mode": "race",
+      "expected_track": "sonnenhafen",
+      "garage_replaced": {
+        "changed_fraction": 0.897,
+        "mean_channel_delta": 90.95
+      },
+      "rendered_frame": {
+        "size": [
+          2400,
+          1080
+        ],
+        "visible_fractions": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "detail": [
+          {
+            "colour_bins": 456,
+            "bright_fraction": 0.912
+          },
+          {
+            "colour_bins": 249,
+            "bright_fraction": 0.735
+          },
+          {
+            "colour_bins": 820,
+            "bright_fraction": 0.92
+          }
+        ]
+      }
+    },
+    {
+      "step": "race-running",
+      "ok": true,
+      "state": {
+        "result_id": "980643ea-41a7-4292-9329-912814852ebf-1795976815953-43464746",
+        "countdown": 0.0,
+        "elapsed": 1.0000000000000013,
+        "distance": 3.9689185e-06,
+        "checkpoint_index": 0
+      }
+    },
+    {
+      "step": "race-hud",
+      "ok": true,
+      "capture": "21_race_hud_1",
+      "race_state": null,
+      "rendered_frame": {
+        "size": [
+          2400,
+          1080
+        ],
+        "visible_fractions": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "detail": [
+          {
+            "colour_bins": 718,
+            "bright_fraction": 0.868
+          },
+          {
+            "colour_bins": 821,
+            "bright_fraction": 0.622
+          },
+          {
+            "colour_bins": 854,
+            "bright_fraction": 0.791
+          }
+        ]
+      },
+      "hud_lines": [
+        "Bee RUNDE 1/2",
+        "km/h"
+      ],
+      "focused_hud": null
+    },
+    {
+      "step": "race-drive",
+      "ok": true,
+      "gas_touch": [
+        2288,
+        981
+      ],
+      "hold_ms": 9000,
+      "gas_pulses": 1,
+      "world_moved": {
+        "changed_fraction": 0.602,
+        "mean_channel_delta": 54.72
+      },
+      "rendered_frame": {
+        "size": [
+          2400,
+          1080
+        ],
+        "visible_fractions": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "detail": [
+          {
+            "colour_bins": 715,
+            "bright_fraction": 0.906
+          },
+          {
+            "colour_bins": 533,
+            "bright_fraction": 0.832
+          },
+          {
+            "colour_bins": 743,
+            "bright_fraction": 0.898
+          }
+        ]
+      },
+      "native_progress": {
+        "result_id": "980643ea-41a7-4292-9329-912814852ebf-1795976815953-43464746",
+        "distance_gain": 91.21,
+        "elapsed_gain": 5.02,
+        "checkpoint_index": 0
+      }
+    },
+    {
+      "step": "pause-menu",
+      "ok": true,
+      "frozen_while_paused": {
+        "result_id": "980643ea-41a7-4292-9329-912814852ebf-1795976815953-43464746",
+        "distance": 136.91402725724038,
+        "elapsed": 7.04999999999998,
+        "checkpoint_index": 0,
+        "finished": false
+      },
+      "state": {
+        "previous_road_distance": 136.9129844083509,
+        "lane": 2.951645,
+        "track_id": "sonnenhafen",
+        "completed_race": false,
+        "distance": 136.91402725724038,
+        "player_heading": -1.9669405485275364,
+        "finished": false,
+        "reset_count": 0,
+        "mode": "race",
+        "difficulty": "gemuetlich",
+        "speed": 28.76700000000007,
+        "version": 4,
+        "selected_kart": "comet",
+        "elapsed": 7.04999999999998,
+        "result_id": "980643ea-41a7-4292-9329-912814852ebf-1795976815953-43464746",
+        "selected_driver": "fox",
+        "checkpoint_index": 0,
+        "countdown": 0.0,
+        "result_payload": {}
+      }
+    },
+    {
+      "step": "showroom-after-race",
+      "ok": true,
+      "hauptmenue": {
+        "colour_bins": 226,
+        "local_edges": 1397
+      },
+      "garage": {
+        "colour_bins": 230,
+        "local_edges": 1895
+      },
+      "werkstatt": {
+        "colour_bins": 268,
+        "local_edges": 2081
+      }
+    },
+    {
+      "step": "return-from-kart",
+      "ok": true,
+      "capture": "23_zurueck_in_flutter.png",
+      "foreground_is_flutter": true
+    },
+    {
+      "step": "learning-state-after-kart",
+      "ok": true,
+      "profile": {
+        "id": "1795976694228755",
+        "name": "LumoTest",
+        "age": 7,
+        "grade": 1,
+        "createdAt": "2026-11-29T18:24:54.228755"
+      },
+      "learning_keys_compared": 3,
+      "learning_keys_added": []
+    },
+    {
+      "step": "lernen-usable-after-kart",
+      "ok": true,
+      "labels_before": 38,
+      "labels_after": 38,
+      "kept_fraction": 1.0
+    },
+    {
+      "step": "profile-after-kart",
+      "ok": true,
+      "profile_name_visible": "LumoTest",
+      "observed_after_scrolls": 3,
+      "source": "live Android accessibility tree"
+    },
+    {
+      "step": "restart-keeps-learning-state",
+      "ok": true,
+      "profile": {
+        "id": "1795976694228755",
+        "name": "LumoTest",
+        "age": 7,
+        "grade": 1,
+        "createdAt": "2026-11-29T18:24:54.228755"
+      },
+      "learning_keys_compared": 3,
+      "learning_keys_added": []
+    },
+    {
+      "step": "display-fold_offen",
+      "ok": true,
+      "size": "1812x2176@420"
+    },
+    {
+      "step": "display-fold_aussen",
+      "ok": true,
+      "size": "904x2316@420"
+    },
+    {
+      "step": "display-quer",
+      "ok": true,
+      "size": "2400x1080@420"
+    },
+    {
+      "step": "skypost-roundtrip",
+      "ok": true,
+      "mode": "free",
+      "flight_ms": 45872,
+      "awarded_stars": 1,
+      "result_id": "55e7a0e3-1ff2-430e-abf6-cf1673bb42fc-1795977065153-28426475",
+      "wallet_checked_after_restart": true
+    }
+  ],
+  "not_tested": [
+    "physical Samsung Fold",
+    "device GPU frame times / 60 FPS",
+    "audio output",
+    "complete two-lap race and reward (kart_complete_android_probe)"
+  ],
+  "emulator_root_readiness": {
+    "status": "PASS",
+    "attempts": [
+      {
+        "arguments": [
+          "get-serialno"
+        ],
+        "elapsed_seconds": 0.0,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "emulator-5554"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "root"
+        ],
+        "elapsed_seconds": 0.016,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "restarting adbd as root"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "wait-for-device"
+        ],
+        "elapsed_seconds": 1.342,
+        "status": "PASS",
+        "return_code": 0,
+        "output": ""
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "id",
+          "-u"
+        ],
+        "elapsed_seconds": 1.345,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "0"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "getprop",
+          "sys.boot_completed"
+        ],
+        "elapsed_seconds": 1.372,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "1"
+      }
+    ],
+    "root_transport_recovered": false,
+    "initial_offline_recovered": false,
+    "initial_missing_recovered": false,
+    "verification": "actual shell id -u == 0 and sys.boot_completed == 1",
+    "scope": "disposable emulator setup; this does not pass installation or gameplay",
+    "serial": "emulator-5554",
+    "last_shell_uid": "0",
+    "last_boot_completed": "1",
+    "shell_uid": 0,
+    "boot_completed": true,
+    "elapsed_seconds": 1.419
+  },
+  "android_sdk": "35",
+  "installed_package": {
+    "userId": "10209",
+    "firstInstallTime": "2026-11-29 18:24:16",
+    "versionCode": "2106 minSdk=24 targetSdk=36",
+    "versionName": "0.15.23"
+  },
+  "cold_start_seconds_until_foreground": 8.1,
+  "fatal_crashes": 0
+}

@@ -32,9 +32,9 @@
     {
       "source": "native",
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 1582,
-      "sha256": "5c19d18596a311c336c8d5b8b1e3a225cc18586e32900c8205c7017bd0d6beb6",
-      "git_blob": "ceedc772859dd274b30d4d741a14fca55623e21c"
+      "bytes": 3090,
+      "sha256": "1a1688727475246400aeab9f63697e222943e1b28ee7be02aaf17267bf09be1b",
+      "git_blob": "1f6f39b6899b79c232475c9f91107b0aca2260be"
     }
   ]
 }

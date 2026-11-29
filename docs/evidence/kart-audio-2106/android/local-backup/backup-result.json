@@ -1,0 +1,409 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "step": "apk-identity",
+      "ok": true,
+      "installed_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116"
+    },
+    {
+      "step": "fictional-profile",
+      "ok": true,
+      "profile_name": "LumoTest",
+      "original_reduceAnimations": false
+    },
+    {
+      "step": "saf-export",
+      "ok": true,
+      "picker": {
+        "package": "com.google.android.documentsui",
+        "activity_token": "a862783",
+        "intent": "Intent { act=android.intent.action.CREATE_DOCUMENT cat=[android.intent.category.OPENABLE] typ=application/json cmp=com.google.android.documentsui/com.android.documentsui.picker.PickActivity (has extras) }"
+      },
+      "observed_filename": "Lumo-Sicherung-2026-11-29-1858.json",
+      "remote_path": "/sdcard/Download/Lumo-Sicherung-2026-11-29-1858.json",
+      "bytes": 24462,
+      "sha256": "fd692f6c76d2e2d8b102bab58a224d2ca432a070c7d3493b7d1e5b84c3bf0b3a"
+    },
+    {
+      "step": "export-archive",
+      "ok": true,
+      "format": "lumo-local-backup",
+      "version": 1,
+      "createdAt": "2026-11-29T18:58:21.645392Z",
+      "payload_sha256": "25eae09a3049b490ce790b2908b29ec5ea7e5b24ed3e08bef2cf55b6b3159bde",
+      "profile": {
+        "id": "1795976694228755",
+        "name": "LumoTest",
+        "age": 7,
+        "grade": 1,
+        "createdAt": "2026-11-29T18:24:54.228755",
+        "lastActiveAt": "2026-11-29T18:24:54.228831"
+      },
+      "wallet": {
+        "stars": 6,
+        "xp": 25,
+        "level": 1,
+        "streak": 0,
+        "totalEarnedStars": 6,
+        "lastDailyKey": "",
+        "gameResultIds": [
+          "55e7a0e3-1ff2-430e-abf6-cf1673bb42fc-1795977065153-28426475"
+        ],
+        "lumoCardsWinStreak": 0,
+        "shopRedemptions": [],
+        "roomActions": [],
+        "achievementClaims": [],
+        "earnedStarsByOwner": {
+          "local-8ae086149a6a8eff4f8dd29b906fcd1e": 5
+        }
+      },
+      "preference_count": 22,
+      "native_files": [
+        {
+          "path": "kart_holographic_records.cfg",
+          "bytes": 112,
+          "sha256": "62f61a66b0d21206b4dd4d1abbf299710b7b0cd70d69c1d6727633bb246a77e1",
+          "archive_sha256": "62f61a66b0d21206b4dd4d1abbf299710b7b0cd70d69c1d6727633bb246a77e1",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_preferences.cfg",
+          "bytes": 263,
+          "sha256": "282de21dd3478ca742e2d6371ae62c6144fc7131f573a7509a8ea544ba0a5c2d",
+          "archive_sha256": "282de21dd3478ca742e2d6371ae62c6144fc7131f573a7509a8ea544ba0a5c2d",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_sonnenhafen_session.cfg",
+          "bytes": 2485,
+          "sha256": "48199156bc4646b97e4872737c912520543eb23c2a321e9407aec965e91d3438",
+          "archive_sha256": "48199156bc4646b97e4872737c912520543eb23c2a321e9407aec965e91d3438",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_workshop_p_4ab86f83e8926764a7c237ac31d93f5f.cfg",
+          "bytes": 107,
+          "sha256": "16ccb2b4f7e0d2be0c4ac4e3114e56d3ad4fce266168b0b210f71c2d0504bc86",
+          "archive_sha256": "16ccb2b4f7e0d2be0c4ac4e3114e56d3ad4fce266168b0b210f71c2d0504bc86",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_cards_1d9cda3f48aa23e9391a265d.json",
+          "bytes": 127,
+          "sha256": "bd5ff654f3635d45338e4167ccd2607207073e6396938014ac1c7e93fc7ec7f9",
+          "archive_sha256": "bd5ff654f3635d45338e4167ccd2607207073e6396938014ac1c7e93fc7ec7f9",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_first_run_1d9cda3f48aa23e9391a265de095a051.cfg",
+          "bytes": 471,
+          "sha256": "9b8e9c7c986e7db9fbcc0980958c1d6bccf8cb5231122713ed1882466c151358",
+          "archive_sha256": "9b8e9c7c986e7db9fbcc0980958c1d6bccf8cb5231122713ed1882466c151358",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_first_run_5b565a33b80b75dc462328a68cb5b57d.cfg",
+          "bytes": 49,
+          "sha256": "12d7c246a2033216eb3d1f800e2e330b216d4594e81b1b23d8868bece28bc461",
+          "archive_sha256": "12d7c246a2033216eb3d1f800e2e330b216d4594e81b1b23d8868bece28bc461",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_game_events.json",
+          "bytes": 14,
+          "sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+          "archive_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "progress.cfg",
+          "bytes": 135,
+          "sha256": "77e224eab0ba5599a5f82545bed354ac2b7bcd4b6a65fbf65a76390f072475ca",
+          "archive_sha256": "77e224eab0ba5599a5f82545bed354ac2b7bcd4b6a65fbf65a76390f072475ca",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "skypost_records.cfg",
+          "bytes": 280,
+          "sha256": "21affcadb972a4f15ac0383656d48edfd1ab7357b96bc061af55645a41f8bb45",
+          "archive_sha256": "21affcadb972a4f15ac0383656d48edfd1ab7357b96bc061af55645a41f8bb45",
+          "comparison": "identical-bytes"
+        }
+      ]
+    },
+    {
+      "step": "changed-setting",
+      "ok": true,
+      "before": false,
+      "persisted_after": true
+    },
+    {
+      "step": "saf-review",
+      "ok": true,
+      "picker": {
+        "package": "com.google.android.documentsui",
+        "activity_token": "f9de8d",
+        "intent": "Intent { act=android.intent.action.OPEN_DOCUMENT cat=[android.intent.category.OPENABLE] typ=application/json cmp=com.google.android.documentsui/com.android.documentsui.picker.PickActivity (has extras) }"
+      },
+      "observed_filename": "Lumo-Sicherung-2026-11-29-1858.json",
+      "review": {
+        "observed": [
+          "22 Lerndaten-Einträge und 10 native Spielstandsdateien.",
+          "Geprüfte Sicherung wiederherstellen?",
+          "Profile: LumoTest",
+          "Sicherung vom 29.11.2026 18:58"
+        ],
+        "hierarchy": "restore-review--1-0.xml"
+      },
+      "adult_checkbox_checked": true
+    },
+    {
+      "step": "process-closed",
+      "ok": true,
+      "prior_pid": "12562",
+      "observations": [
+        {
+          "attempt": 0,
+          "host_pid": "",
+          "native_pid": ""
+        }
+      ]
+    },
+    {
+      "step": "restore-and-preservation",
+      "ok": true,
+      "new_host_pid": "14877",
+      "status_message": {
+        "observed": [
+          "Die Sicherung wurde beim App-Start wiederhergestellt."
+        ],
+        "hierarchy": "restore-status-1-1.xml"
+      },
+      "profile": {
+        "id": "1795976694228755",
+        "name": "LumoTest",
+        "age": 7,
+        "grade": 1,
+        "createdAt": "2026-11-29T18:24:54.228755",
+        "lastActiveAt": "2026-11-29T18:24:54.228831"
+      },
+      "wallet": {
+        "stars": 6,
+        "xp": 25,
+        "level": 1,
+        "streak": 0,
+        "totalEarnedStars": 6,
+        "lastDailyKey": "",
+        "gameResultIds": [
+          "55e7a0e3-1ff2-430e-abf6-cf1673bb42fc-1795977065153-28426475"
+        ],
+        "lumoCardsWinStreak": 0,
+        "shopRedemptions": [],
+        "roomActions": [],
+        "achievementClaims": [],
+        "earnedStarsByOwner": {
+          "local-8ae086149a6a8eff4f8dd29b906fcd1e": 5
+        }
+      },
+      "restored_reduceAnimations": false,
+      "native_files": [
+        {
+          "path": "kart_holographic_records.cfg",
+          "bytes": 112,
+          "sha256": "62f61a66b0d21206b4dd4d1abbf299710b7b0cd70d69c1d6727633bb246a77e1",
+          "archive_sha256": "62f61a66b0d21206b4dd4d1abbf299710b7b0cd70d69c1d6727633bb246a77e1",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_preferences.cfg",
+          "bytes": 263,
+          "sha256": "282de21dd3478ca742e2d6371ae62c6144fc7131f573a7509a8ea544ba0a5c2d",
+          "archive_sha256": "282de21dd3478ca742e2d6371ae62c6144fc7131f573a7509a8ea544ba0a5c2d",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_sonnenhafen_session.cfg",
+          "bytes": 2485,
+          "sha256": "48199156bc4646b97e4872737c912520543eb23c2a321e9407aec965e91d3438",
+          "archive_sha256": "48199156bc4646b97e4872737c912520543eb23c2a321e9407aec965e91d3438",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "kart_workshop_p_4ab86f83e8926764a7c237ac31d93f5f.cfg",
+          "bytes": 107,
+          "sha256": "16ccb2b4f7e0d2be0c4ac4e3114e56d3ad4fce266168b0b210f71c2d0504bc86",
+          "archive_sha256": "16ccb2b4f7e0d2be0c4ac4e3114e56d3ad4fce266168b0b210f71c2d0504bc86",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_cards_1d9cda3f48aa23e9391a265d.json",
+          "bytes": 127,
+          "sha256": "bd5ff654f3635d45338e4167ccd2607207073e6396938014ac1c7e93fc7ec7f9",
+          "archive_sha256": "bd5ff654f3635d45338e4167ccd2607207073e6396938014ac1c7e93fc7ec7f9",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_first_run_1d9cda3f48aa23e9391a265de095a051.cfg",
+          "bytes": 471,
+          "sha256": "9b8e9c7c986e7db9fbcc0980958c1d6bccf8cb5231122713ed1882466c151358",
+          "archive_sha256": "9b8e9c7c986e7db9fbcc0980958c1d6bccf8cb5231122713ed1882466c151358",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_first_run_5b565a33b80b75dc462328a68cb5b57d.cfg",
+          "bytes": 49,
+          "sha256": "12d7c246a2033216eb3d1f800e2e330b216d4594e81b1b23d8868bece28bc461",
+          "archive_sha256": "12d7c246a2033216eb3d1f800e2e330b216d4594e81b1b23d8868bece28bc461",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "lumo_game_events.json",
+          "bytes": 14,
+          "sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+          "archive_sha256": "5021e624e752b001ce3e3846e8f158ed4aeb93a4c9a72fdb35a0c5b14a0eea84",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "progress.cfg",
+          "bytes": 135,
+          "sha256": "77e224eab0ba5599a5f82545bed354ac2b7bcd4b6a65fbf65a76390f072475ca",
+          "archive_sha256": "77e224eab0ba5599a5f82545bed354ac2b7bcd4b6a65fbf65a76390f072475ca",
+          "comparison": "identical-bytes"
+        },
+        {
+          "path": "skypost_records.cfg",
+          "bytes": 280,
+          "sha256": "21affcadb972a4f15ac0383656d48edfd1ab7357b96bc061af55645a41f8bb45",
+          "archive_sha256": "21affcadb972a4f15ac0383656d48edfd1ab7357b96bc061af55645a41f8bb45",
+          "comparison": "identical-bytes"
+        }
+      ]
+    }
+  ],
+  "scope": "Real API35 Android SAF round trip",
+  "not_tested": [
+    "restoration of a running native game process",
+    "physical user devices"
+  ],
+  "identity": {
+    "apk_sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+    "flutter_source_commit": "26251284f14943ff6741ab3f7af9ef27f03e3811",
+    "godot_revision": "b28667005e1db285c69b4142565b11c23b86ad12",
+    "godot_pck_sha256": "c8c18ecb3f6c60d413ee2152d2698f58129eada6a4161ebd77c3e5c1e695b52b",
+    "versionName": "0.15.23",
+    "versionCode": 2106,
+    "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+    "checks": {
+      "sha256_matches_provenance": true,
+      "sha256_matches_build_sums": true,
+      "flutter_source_is_this_commit": true,
+      "tracked_source_clean": true,
+      "godot_revision_is_pinned": true,
+      "signing_certificate": true,
+      "version_matches_pubspec": true,
+      "x86_64_native_code": true
+    }
+  },
+  "emulator_root_readiness": {
+    "status": "PASS",
+    "attempts": [
+      {
+        "arguments": [
+          "get-serialno"
+        ],
+        "elapsed_seconds": 0.0,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "emulator-5554"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "root"
+        ],
+        "elapsed_seconds": 0.002,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "adbd is already running as root"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "wait-for-device"
+        ],
+        "elapsed_seconds": 0.005,
+        "status": "PASS",
+        "return_code": 0,
+        "output": ""
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "id",
+          "-u"
+        ],
+        "elapsed_seconds": 0.006,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "0"
+      },
+      {
+        "arguments": [
+          "-s",
+          "emulator-5554",
+          "shell",
+          "getprop",
+          "sys.boot_completed"
+        ],
+        "elapsed_seconds": 0.034,
+        "status": "PASS",
+        "return_code": 0,
+        "output": "1"
+      }
+    ],
+    "root_transport_recovered": false,
+    "initial_offline_recovered": false,
+    "initial_missing_recovered": false,
+    "verification": "actual shell id -u == 0 and sys.boot_completed == 1",
+    "scope": "disposable emulator setup; this does not pass installation or gameplay",
+    "serial": "emulator-5554",
+    "last_shell_uid": "0",
+    "last_boot_completed": "1",
+    "shell_uid": 0,
+    "boot_completed": true,
+    "elapsed_seconds": 0.051
+  },
+  "installed": {
+    "path": "/data/app/~~hlDsbTPGMujYgLhwX3DOHg==/dev.ullmann.lumo.lumo_lernen.coachpreview-tTkRRTUGsKKgUDztwx8Kmg==/base.apk",
+    "sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+    "package": {
+      "userId": "10209",
+      "firstInstallTime": "2026-11-29 18:24:16",
+      "versionCode": "2106 minSdk=24 targetSdk=36",
+      "versionName": "0.15.23"
+    }
+  },
+  "default_settings_initialized_by_two_real_taps": true,
+  "process_close_observations": [
+    {
+      "attempt": 0,
+      "host_pid": "",
+      "native_pid": ""
+    }
+  ],
+  "installed_after": {
+    "path": "/data/app/~~hlDsbTPGMujYgLhwX3DOHg==/dev.ullmann.lumo.lumo_lernen.coachpreview-tTkRRTUGsKKgUDztwx8Kmg==/base.apk",
+    "sha256": "05ba683529aa31c809761928c8a297357a3a6e44394b985af0b9cd3475822116",
+    "package": {
+      "userId": "10209",
+      "firstInstallTime": "2026-11-29 18:24:16",
+      "versionCode": "2106 minSdk=24 targetSdk=36",
+      "versionName": "0.15.23"
+    }
+  }
+}
