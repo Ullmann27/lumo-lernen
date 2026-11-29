@@ -1,4 +1,4 @@
-"""Clean only proven importer byproducts of the reviewed LUMO 2100 native tree."""
+"""Clean proven importer byproducts of explicitly reviewed native source pins."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,6 +8,15 @@ import subprocess
 import difflib
 
 NATIVE_REVISION = '76e9da9c572ddfdb050a7e5f7da3479cf8086515'
+NATIVE_ALLOWED_REVISIONS = frozenset((
+    NATIVE_REVISION,
+    # 2103/2104: the two World GLBs, learning actor GLB and original actor
+    # import metadata were read from each exact Git tree and are byte-identical
+    # to 2100. Retain the GLB, embedded PNG and UID-only checks below. Do not
+    # infer permission from ancestry: CI may use a shallow pinned checkout.
+    'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
+    'a67345d72a5c055d56fa4447c964a02deddc564e',
+))
 WORLD_MODELS = {
     'assets/creative/lumo_world/meshy/market_stall.glb': (
         3894360, '1ae949b50fc26121c44ff3734eb1d3fd7f4ba5877afc77f1562e73f8a7e3e386'),
@@ -83,7 +92,7 @@ def cleanup_recovered_imports(repo: Path, before: set[str], source: dict):
     resources. The immutable model bytes, params and other sources must not
     change. Unknown revisions and unexpected files retain the dirty-tree gate.
     """
-    if source.get('revision') != NATIVE_REVISION:
+    if source.get('revision') not in NATIVE_ALLOWED_REVISIONS:
         return
     tracked = git_paths(repo, 'ls-files')
     generated = git_paths(repo, 'ls-files', '--others', '--exclude-standard') - before

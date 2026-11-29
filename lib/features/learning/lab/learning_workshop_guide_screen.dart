@@ -1,0 +1,339 @@
+import 'package:flutter/material.dart';
+
+import '../../../app/app_state.dart';
+import '../../../core/school_exercise_generator.dart';
+import '../../../theme/lumo_visual_tokens.dart';
+import '../cross_grade_practice_screen.dart';
+import 'learning_workshop_catalog.dart';
+import 'learning_workshop_visuals.dart';
+
+/// Local worked example and self-check. These observations never enter the
+/// assessed answer/reward writers; the next exercise owns its own evidence.
+class LearningWorkshopGuideScreen extends StatefulWidget {
+  const LearningWorkshopGuideScreen({
+    super.key,
+    required this.appState,
+    required this.guide,
+  });
+  final LumoAppState appState;
+  final WorkshopGuide guide;
+
+  @override
+  State<LearningWorkshopGuideScreen> createState() =>
+      _LearningWorkshopGuideScreenState();
+}
+
+class _LearningWorkshopGuideScreenState
+    extends State<LearningWorkshopGuideScreen> {
+  final _answer = TextEditingController();
+  late final int _profileGeneration;
+  int _step = 0;
+  bool _hintShown = false;
+  bool _solutionShown = false;
+  bool _profileChanged = false;
+  bool? _correct;
+
+  @override
+  void initState() {
+    super.initState();
+    _profileGeneration = widget.appState.profileGeneration;
+    widget.appState.addListener(_watchProfile);
+  }
+
+  void _watchProfile() {
+    if (mounted &&
+        !_profileChanged &&
+        widget.appState.profileGeneration != _profileGeneration) {
+      setState(() => _profileChanged = true);
+    }
+  }
+
+  Future<void> _practice() async {
+    if (_profileChanged ||
+        widget.appState.profileGeneration != _profileGeneration) {
+      return;
+    }
+    final guide = widget.guide;
+    final available = Curriculum.unitsForGrade(guide.subject, guide.grade,
+        currentGradeOnly: true);
+    if (!available.contains(guide.unit)) return;
+    await Navigator.of(context).push<void>(MaterialPageRoute(
+      builder: (_) => CrossGradePracticeScreen(
+        profileName: widget.appState.state.childName,
+        enrolledGrade: widget.appState.state.grade,
+        lessonGrade: guide.grade,
+        subject: guide.subject,
+        unit: guide.unit,
+        appState: widget.appState,
+      ),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final guide = widget.guide;
+    final step = guide.steps[_step];
+    const ink = LumoVisualTokens.white;
+    const secondary = Color(0xFFCFDFF1);
+    return Scaffold(
+      backgroundColor: LumoVisualTokens.night,
+      appBar: AppBar(
+        title: Text(guide.title),
+        foregroundColor: ink,
+        backgroundColor: LumoVisualTokens.night,
+      ),
+      body: SafeArea(
+        child: _profileChanged
+            ? const Center(
+                child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                    'Das Kinderprofil wurde gewechselt. '
+                    'Öffne die Lernwerkstatt für das neue Profil erneut.',
+                    style: TextStyle(color: ink, fontSize: 18)),
+              ))
+            : Center(
+                child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 900),
+                child: ListView(
+                  key: const ValueKey('workshop-guide-content'),
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 32),
+                  children: [
+                    Text('${guide.subject} · ${guide.grade}. Klasse',
+                        style: const TextStyle(
+                            color: LumoVisualTokens.cyanBright,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 10),
+                    Text(guide.goal,
+                        style: const TextStyle(
+                            color: ink,
+                            fontSize: 22,
+                            height: 1.3,
+                            fontWeight: FontWeight.w800)),
+                    if (guide.extension) ...[
+                      const SizedBox(height: 12),
+                      const Text('Entdeckerwissen · freiwillige Vertiefung',
+                          key: ValueKey('workshop-extension-label'),
+                          style: TextStyle(
+                              color: Color(0xFFFFD182),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800)),
+                    ],
+                    const SizedBox(height: 24),
+                    if (guide.model != null) ...[
+                      WorkshopVisualModel(
+                          key: ValueKey('workshop-visual-${guide.model!.id}'),
+                          definition: guide.model!),
+                      const SizedBox(height: 24),
+                    ],
+                    Semantics(
+                      label:
+                          'Erklärung, Schritt ${_step + 1} von ${guide.steps.length}',
+                      child: LinearProgressIndicator(
+                        value: (_step + 1) / guide.steps.length,
+                        minHeight: 6,
+                        color: LumoVisualTokens.cyanBright,
+                        backgroundColor: const Color(0xFF1C416A),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF17476E), Color(0xFF102E51)],
+                        ),
+                        border: Border.all(color: const Color(0xFF5BABC6)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Schritt ${_step + 1} · ${step.title}',
+                              key: const ValueKey('workshop-step-title'),
+                              style: const TextStyle(
+                                  color: ink,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w900)),
+                          const SizedBox(height: 14),
+                          Text(step.text,
+                              key: const ValueKey('workshop-step-text'),
+                              style: const TextStyle(
+                                  color: secondary, fontSize: 18, height: 1.5)),
+                          const SizedBox(height: 20),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              for (final part in step.model)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 14),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF082744),
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                        color: const Color(0xFF6ACBE3)),
+                                  ),
+                                  child: Text(part,
+                                      style: const TextStyle(
+                                          color: ink,
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w800)),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          Wrap(spacing: 12, runSpacing: 10, children: [
+                            OutlinedButton.icon(
+                              key: const ValueKey('workshop-step-back'),
+                              style: OutlinedButton.styleFrom(
+                                  minimumSize: const Size(48, 48),
+                                  foregroundColor: ink),
+                              onPressed: _step == 0
+                                  ? null
+                                  : () => setState(() => _step--),
+                              icon: const Icon(Icons.arrow_back_rounded),
+                              label: const Text('Zurück'),
+                            ),
+                            FilledButton.icon(
+                              key: const ValueKey('workshop-step-next'),
+                              style: FilledButton.styleFrom(
+                                  minimumSize: const Size(48, 48)),
+                              onPressed: _step + 1 >= guide.steps.length
+                                  ? null
+                                  : () => setState(() => _step++),
+                              icon: const Icon(Icons.arrow_forward_rounded),
+                              label: const Text('Nächster Schritt'),
+                            ),
+                          ]),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    const Text('Jetzt probierst du es',
+                        style: TextStyle(
+                            color: ink,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 10),
+                    Text(guide.challenge,
+                        style: const TextStyle(
+                            color: secondary, fontSize: 18, height: 1.45)),
+                    const SizedBox(height: 14),
+                    TextField(
+                      key: const ValueKey('workshop-check-answer'),
+                      controller: _answer,
+                      maxLength: 160,
+                      style: const TextStyle(color: ink, fontSize: 19),
+                      decoration: const InputDecoration(
+                          labelText: 'Deine Antwort',
+                          labelStyle: TextStyle(color: secondary),
+                          filled: true,
+                          fillColor: Color(0xFF123653),
+                          border: OutlineInputBorder()),
+                      onChanged: (_) {
+                        if (_correct != null) {
+                          setState(() => _correct = null);
+                        }
+                      },
+                      onSubmitted: (_) => _check(),
+                    ),
+                    Wrap(spacing: 10, runSpacing: 10, children: [
+                      FilledButton.icon(
+                        key: const ValueKey('workshop-check'),
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size(48, 48)),
+                        onPressed: _check,
+                        icon: const Icon(Icons.check_rounded),
+                        label: const Text('Beispiel prüfen'),
+                      ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('workshop-hint'),
+                        style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            foregroundColor: ink),
+                        onPressed: () => setState(() => _hintShown = true),
+                        icon: const Icon(Icons.lightbulb_outline_rounded),
+                        label: const Text('Ein Hinweis'),
+                      ),
+                      TextButton(
+                        key: const ValueKey('workshop-solution'),
+                        style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            foregroundColor: ink),
+                        onPressed: () => setState(() => _solutionShown = true),
+                        child: const Text('Lösung ansehen'),
+                      ),
+                    ]),
+                    if (_hintShown || _correct == false) ...[
+                      const SizedBox(height: 12),
+                      Text(guide.mistake,
+                          style: const TextStyle(
+                              color: Color(0xFFFFD182),
+                              fontSize: 17,
+                              height: 1.45)),
+                    ],
+                    if (_correct != null) ...[
+                      const SizedBox(height: 12),
+                      Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            _correct!
+                                ? 'Das passt für dieses Beispiel.'
+                                : 'Noch nicht erkannt. Vergleiche deine Antwort mit dem Hinweis.',
+                            key: const ValueKey('workshop-check-feedback'),
+                            style: const TextStyle(
+                                color: ink,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800),
+                          )),
+                    ],
+                    if (_solutionShown || _correct == true) ...[
+                      const SizedBox(height: 12),
+                      Text(guide.answerExplanation,
+                          key: const ValueKey('workshop-answer-explanation'),
+                          style: const TextStyle(
+                              color: secondary, fontSize: 17, height: 1.45)),
+                    ],
+                    const SizedBox(height: 20),
+                    const Text(
+                        'Das ist eine Erklärstation. Anschauen und '
+                        'Selbstprüfen verändern deinen Lernstand nicht. '
+                        'In der nächsten Übung kannst du neue Aufgaben lösen.',
+                        style: TextStyle(
+                            color: secondary, fontSize: 14, height: 1.4)),
+                    const SizedBox(height: 14),
+                    FilledButton.icon(
+                      key: const ValueKey('workshop-open-practice'),
+                      style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 56)),
+                      onPressed: _practice,
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(
+                          'Weiter üben: ${Curriculum.prettifyUnit(guide.unit)}',
+                          textAlign: TextAlign.center),
+                    ),
+                  ],
+                ),
+              )),
+      ),
+    );
+  }
+
+  void _check() {
+    if (_profileChanged) return;
+    setState(() => _correct = widget.guide.accepts(_answer.text));
+  }
+
+  @override
+  void dispose() {
+    widget.appState.removeListener(_watchProfile);
+    _answer.dispose();
+    super.dispose();
+  }
+}

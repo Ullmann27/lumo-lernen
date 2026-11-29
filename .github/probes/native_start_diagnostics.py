@@ -41,6 +41,8 @@ ISSUE_PATTERNS = {
 # (Kennung, Szene, Weg, Kachel-Beschriftungen). Die Beschriftungen sind die
 # Semantics-Labels aus lib/features/games/spielwelt/spielwelt_hub.dart
 # ('<semanticTitle>. <tagline> <Status>') bzw. sichtbare Knopftexte.
+# Originale Kampagnen stehen als ListTiles in games_content.dart. Deren
+# tatsächlich beobachtete Labels enthalten Titel und Untertitel mit Zeilenumbruch.
 # Szenen laut Whitelist in tools/auto_install/MainActivity.kt (launch3D):
 # kart jump run puzzle build settlement rhythm treasure learning cards
 # connect_four games memory quiz chess skypost world stars.
@@ -57,11 +59,12 @@ PLAN = (
     ('world', 'world', 'ui', 'Lumo World', 'Dein Dorf, deine Freunde und neue Abenteuer'),
     ('puzzle', 'puzzle', 'ui', 'Puzzle', 'Stück für Stück die Welt entdecken!'),
     ('rhythm', 'rhythm', 'ui', 'Rhythm Party', 'Fühl den Beat!'),
-    ('treasure', 'treasure', 'ui', 'Schatzsuche', 'Rätsel. Hinweise. Schätze!'),
-    ('settlement', 'settlement', 'ui', 'Dorf & Wirtschaft',
-     'Versorge dein Dorf, baue Häuser und hilf deinen Nachbarn!'),
-    ('build', 'build', 'ui', 'Bauwelt',
-     'Bauen. Gestalten. Deiner Fantasie sind keine Grenzen gesetzt!'),
+    ('treasure', 'treasure', 'ui-button',
+     'Schatzsuche\nDas ursprüngliche Inselabenteuer', None),
+    ('settlement', 'settlement', 'ui-button',
+     'Dorf & Wirtschaft\nDein bestehendes Dorf weiterentwickeln', None),
+    ('build', 'build', 'ui-button',
+     'Bauwelt · 12 Kapitel\nDie eigenständige Baukampagne', None),
     ('run-abenteuer', 'run', 'ui-button', 'Auf ins Abenteuer!', None),
     ('games', 'games', 'ui-button', 'Mehr 3D-Spiele · Bauwelt & Schätze', None),
     ('run-intent', 'run', 'intent', None, None),

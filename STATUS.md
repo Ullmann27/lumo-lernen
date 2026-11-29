@@ -1,3 +1,19 @@
+# LUMO NextGen · Integrationskandidat 2104 · 29.11.2026
+
+Isolierter Arbeitszweig `refresh/lumo-nextgen-20261129`, Draft-PR #558; Version `0.15.21+2104`; Godot `a67345d72a5c055d56fa4447c964a02deddc564e` / Engine 4.6.3. Kein Main-Merge.
+
+Umgesetzt: suchbare Lernwerkstatt mit 40 lokalen Stationen/120 Schritten, sechs echten Modelltypen in acht Stationen, originale Baby-Lumo-Integration, vollständige eigene Audioantwort vor freiwilligem erneutem Zuhören und kindgerechter Header. Native Änderungen: geprüfter Materialadapter, lesbar skalierte Wertebalken und Fahrzeugkarten. Sternenretter ist ein eigenständig produzierter Drei-LOD-Pilot, noch kein auswählbares Rennfahrzeug.
+
+Nachweise: Werkstatt 41 Tests; Sprachsuite 96; finale Baby-UI/Lifecycle-Suite 20 mit Überschneidung. Material 90 Checks und neun Rendererbilder; finale vollständige Garage zwölf Bilder; korrigierter Pilot 202 Checks und drei Rendererbilder. Vollständige Flutter-Suite des Kandidaten 2103: 4.272 bestanden, 193 übersprungen. Android-Probe-Korrekturen: 70 Tests ohne Skip, mit Original-XML und echter OCR des unveränderten Original-PNG.
+
+2102 wurde gebaut, seine Android-Tour scheiterte; keine Freigabe. 2103 bestand die vollständige Flutter-Suite, scheiterte aber am engen Import-Cleanup für den neuen Pin und am alten StandardMaterial3D-Testvertrag. 2104 korrigiert die belegten Ursachen und muss die vollständige vorhandene Build-/Signatur-/Android-/Backup-/Update-/Publikationskette erneut bestehen. Keine frühere APK als diesen Stand ausgeben.
+
+Aktive vollständige 2104-Kette: [Lauf 46280581741](https://github.com/Ullmann27/lumo-lernen/actions/runs/46280581741), Quelle `d8411342fe5b3d6127ad7aa606ee94cd04e42210`. Eine fertige APK-Freigabe ist erst nach den tatsächlichen Endergebnissen belegt.
+
+[Gesamtplan](docs/nextgen_refresh_20261129/MASTERPLAN.md) · [16-Ergebnis-Abdeckung](docs/nextgen_refresh_20261129/DELIVERY_COVERAGE.md) · [Prüfbericht](docs/nextgen_refresh_20261129/VALIDATION.md) · [Sitzungsübergabe](docs/44_integration/SESSION_HANDOFF.md)
+
+## Vorherige Statusmeldungen (historisch)
+
 # LUMO Intelligence 2.0 · Kandidat 2082 · 25.11.2026
 
 Arbeitszweig: `integration/lumo-intelligence-2082-20261125`; Version `0.14.9+2082`; Godot `62108c0355f860ab9a0a020ecb5f3f941f1032e9`.

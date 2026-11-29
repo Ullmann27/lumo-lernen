@@ -1,0 +1,8 @@
+Analyzing lumo_voice.dart, lumo_conversation_controller.dart, lumo_agent_content.dart, lumo_conversation_playback_ownership_test.dart, lumo_agent_half_duplex_completion_test.dart, lumo_native_audio_harness.dart...
+
+   info - lib/core/lumo_voice.dart:2:8 - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/services.dart'. Try removing the import directive. - unnecessary_import
+   info - lib/features/agent/lumo_agent_content.dart:220:38 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - lib/features/agent/lumo_agent_content.dart:227:24 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+   info - lib/features/agent/lumo_agent_content.dart:383:80 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+
+4 issues found.

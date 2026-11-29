@@ -1,3 +1,15 @@
+# Fortsetzung · LUMO NextGen 2104 · 29.11.2026
+
+1. Vollständige 2104-Kette auf `refresh/lumo-nextgen-20261129` mit Godot-Pin `a67345d72a5c055d56fa4447c964a02deddc564e` bis zu allen verpflichtenden Ergebnissen verfolgen. Strikter Importvertrag und alle tatsächlichen Android-Aktionen bleiben erforderlich.
+2. Erfolgreiche finale Godot-Bilder und Quellen sind in `evidence/renderer` dokumentiert. Der neue Produktionsfahrzeugtest muss zusätzlich im nativen Workflow und in der gemeinsamen APK-Kette bestehen.
+3. Reale neue Fehler gezielt reparieren; keine Gates entfernen. Eine alte Version oder ein erfolgreiches Teilgate ersetzt keine vollständige Freigabe.
+4. PDF-/ZIP-Lieferung mit vollständigen Konzepten, Produktionsaufträgen, Originalbildern, beiden exakten Repository-Diffs, Manifest und SESSION_HANDOFF aktualisieren. Layoutkorrektur der Pfeilglyphen und Fünfspaltentabellen unabhängig nachprüfen.
+5. Neue signierte Test-APK erst nach tatsächlicher Release-/Asset-/Provenienzprüfung über den unveränderlichen direkten HTTPS-Link ausgeben. Version, Paket, Testsignatur, beide Quellen, Größe und SHA-256 dokumentieren. Physische Fold-7-Performance bleibt gesondert offen.
+
+[Zentrale Übergabe](docs/44_integration/SESSION_HANDOFF.md). Alle 16 geforderten Ergebnisarten sind mit konkreten Aufgaben und Abnahmekriterien zugeordnet. Serienassets, vollständige redaktionelle Inhaltsabnahme und Videos bleiben ausdrücklich beauftragte Produktionspakete.
+
+## Vorherige Fortsetzungen (historisch)
+
 # Fortsetzung · LUMO Intelligence 2082 · 25.11.2026
 
 Arbeitszweig: `integration/lumo-intelligence-2082-20261125`; Native-Pin `62108c0355f860ab9a0a020ecb5f3f941f1032e9`. Main bleibt geschützt.

@@ -33,7 +33,7 @@ import sys
 import time
 import traceback
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creative_android_probe as probe  # noqa: E402  (pinned live helpers)
@@ -177,7 +177,9 @@ def _atelier_roundtrip(out: Path) -> dict:
 
     probe.flutter_tap(out, 'Lumos Lernatelier · gemeinsam bauen',
                       'atelier-home-entry', scroll_attempts=18)
-    must_see('hub', 'Lumos Lernatelier')
+    # The expanded workshop retained the real home entry and Zehnerbrücke,
+    # but its visible hub heading is now Lernwerkstatt (Android run 46272889121).
+    must_see('hub', 'Lumos Lernwerkstatt')
     must_see('topic-list', 'Die Zehnerbrücke')
     probe.capture_flutter_ready(out, '11_atelier_hub')
     probe.flutter_tap(out, 'Die Zehnerbrücke',
@@ -618,19 +620,31 @@ def _read_garage_footer(png: bytes, expected: str, *, min_y: float = .6,
     image = Image.open(io.BytesIO(png)).convert('RGB')
     crop_top = int(image.height * .54)
     lower = image.crop((0, crop_top, image.width, image.height))
+    # Android run 46272889121: grayscale OCR grouped the cyan outline of
+    # "Zur Spielewelt" with its white letters and missed the complete button.
+    # Read neutral bright pixels across the unchanged full frame, as in
+    # creative_android_probe.image_lines; coordinates still come only from OCR.
+    red, green, blue = image.split()
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    lightest = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    bright = darkest.point(lambda value: 255 if value >= 150 else 0)
+    neutral = ImageChops.subtract(lightest, darkest).point(
+        lambda value: 255 if value <= 45 else 0)
+    white_text = ImageChops.invert(ImageChops.multiply(bright, neutral))
     variants = [
         (0, 0, 2, image.convert('L').point(lambda value: 0 if value >= 170 else 255)
-         .resize((image.width * 2, image.height * 2))),
+         .resize((image.width * 2, image.height * 2)), 'deu+eng'),
         (0, 0, 2, image.resize((image.width * 2, image.height * 2), Image.Resampling.LANCZOS)
-         .convert('L').point(lambda value: 0 if value < 140 else 255)),
+         .convert('L').point(lambda value: 0 if value < 140 else 255), 'deu+eng'),
         (0, crop_top, 2, lower.convert('L').resize(
-            (lower.width * 2, lower.height * 2), Image.Resampling.LANCZOS)),
+            (lower.width * 2, lower.height * 2), Image.Resampling.LANCZOS), 'deu+eng'),
+        (0, 0, 1, white_text, 'eng'),
     ]
-    for offset_x, offset_y, scale, transformed in variants:
+    for offset_x, offset_y, scale, transformed, language in variants:
         temp = io.BytesIO()
         transformed.save(temp, format='PNG')
         process = subprocess.run(
-            ['tesseract', 'stdin', 'stdout', '--psm', '11', '-l', 'deu+eng', 'tsv'],
+            ['tesseract', 'stdin', 'stdout', '--psm', '11', '-l', language, 'tsv'],
             input=temp.getvalue(), capture_output=True, timeout=35, check=True,
         )
         rows = csv.DictReader(io.StringIO(process.stdout.decode('utf-8', 'replace')),

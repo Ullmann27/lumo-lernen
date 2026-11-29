@@ -33,7 +33,9 @@ class LumoNativeAudioHarness {
         const MethodChannel('xyz.luan/audioplayers.global'), (_) async => null);
     messenger.setMockStreamHandler(
       const EventChannel('xyz.luan/audioplayers/events/lumo-sulafat'),
-      MockStreamHandler.inline(onListen: (_, sink) => events = sink),
+      MockStreamHandler.inline(onListen: (_, sink) {
+        events = sink;
+      }),
     );
     messenger.setMockStreamHandler(
       const EventChannel('xyz.luan/audioplayers.global/events'),

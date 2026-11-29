@@ -1,0 +1,4325 @@
+{
+  "section": "native-starts",
+  "status": "DONE",
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "wait_seconds": 45,
+  "scenes": [
+    {
+      "id": "run",
+      "scene": "run",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 6763,
+        "resumed": "topResumedActivity=ActivityRecord{2f24c0 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t10}"
+      },
+      "label": "Lumo Lauf. Spring. Laufe. Sei mutig! Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{aff58e6 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t10}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{aff58e6 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t10}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "2:54",
+          "2:54 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 6763,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 6889
+      },
+      "observed_process_pids": [
+        6763,
+        6889
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 6889,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 42,
+      "full_relevant_log_lines": 42,
+      "router_loaded": true,
+      "router_loaded_pid": 6889,
+      "router_loaded_line": "11-29 14:54:08.544  6889  6908 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)",
+      "router_loaded_after_s": 5.2,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:54:08.544  6889  6908 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": [
+          "11-29 14:54:08.544  6889  6908 I godot   : [LumoRun] ready: grade=1 subject=Mathematik courses=3"
+        ]
+      },
+      "seconds": 69.4
+    },
+    {
+      "id": "quiz",
+      "scene": "quiz",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 7067,
+        "resumed": "topResumedActivity=ActivityRecord{93099e5 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t11}"
+      },
+      "label": "Wer wird Lumo-Meister?. 20 Fragen · 3 Joker · bis 5.000 Sterne Spielen",
+      "tapped": true,
+      "native_table_button": "3D-Quizstudio öffnen",
+      "studio_button_tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{97b95ea u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.TableGameActivity t11}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{97b95ea u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.TableGameActivity t11}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "2:56",
+          "2:56 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 7067,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 7223
+      },
+      "observed_process_pids": [
+        7067,
+        7223
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 7223,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 38,
+      "full_relevant_log_lines": 38,
+      "router_loaded": true,
+      "router_loaded_pid": 7223,
+      "router_loaded_line": "11-29 14:55:17.580  7223  7243 I godot   : [Router] loaded:quiz (res://scenes/games/quiz_studio.tscn)",
+      "router_loaded_after_s": 5.3,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:55:17.580  7223  7243 I godot   : [Router] loaded:quiz (res://scenes/games/quiz_studio.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 68.8
+    },
+    {
+      "id": "memory",
+      "scene": "memory",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 7402,
+        "resumed": "topResumedActivity=ActivityRecord{6722a88 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t12}"
+      },
+      "label": "Memory. Finde die Paare! Spielen",
+      "tapped": true,
+      "native_table_button": "3D-Memory-Tisch freiwillig öffnen",
+      "memory_table_button_tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{876f187 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.TableGameActivity t12}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{876f187 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.TableGameActivity t12}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "2:57",
+          "2:57 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone two bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 7402,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 7548
+      },
+      "observed_process_pids": [
+        7402,
+        7548
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 7548,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 38,
+      "full_relevant_log_lines": 38,
+      "router_loaded": true,
+      "router_loaded_pid": 7548,
+      "router_loaded_line": "11-29 14:56:25.751  7548  7568 I godot   : [Router] loaded:memory (res://scenes/games/memory_table.tscn)",
+      "router_loaded_after_s": 5.2,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:56:25.751  7548  7568 I godot   : [Router] loaded:memory (res://scenes/games/memory_table.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 70.8
+    },
+    {
+      "id": "chess",
+      "scene": "chess",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 7715,
+        "resumed": "topResumedActivity=ActivityRecord{77d8f1b u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t13}"
+      },
+      "label": "Lumo Schach. Schach lernen mit Lumo – oder gegen ihn spielen Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{983b67b u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t13}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{983b67b u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t13}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "2:58",
+          "2:58 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 7715,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 7834
+      },
+      "observed_process_pids": [
+        7715,
+        7834
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 7834,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 41,
+      "full_relevant_log_lines": 41,
+      "router_loaded": true,
+      "router_loaded_pid": 7834,
+      "router_loaded_line": "11-29 14:57:33.834  7834  7852 I godot   : [Router] loaded:chess (res://scenes/games/chess_table.tscn)",
+      "router_loaded_after_s": 5.4,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:57:33.834  7834  7852 I godot   : [Router] loaded:chess (res://scenes/games/chess_table.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 69.3
+    },
+    {
+      "id": "kart",
+      "scene": "kart",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 8007,
+        "resumed": "topResumedActivity=ActivityRecord{1a5ace4 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t14}"
+      },
+      "label": "Lumo Kart. Fahre mit Lumo um die Wette! Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{68d4ec4 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t14}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{68d4ec4 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t14}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "2:59",
+          "2:59 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 8007,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 8139
+      },
+      "observed_process_pids": [
+        8007,
+        8139
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 8139,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 48,
+      "full_relevant_log_lines": 48,
+      "router_loaded": true,
+      "router_loaded_pid": 8139,
+      "router_loaded_line": "11-29 14:58:50.234  8139  8158 I godot   : [Router] loaded:kart (res://scenes/games/kart_island.tscn)",
+      "router_loaded_after_s": 10.3,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:58:50.234  8139  8158 I godot   : [Router] loaded:kart (res://scenes/games/kart_island.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 66.2
+    },
+    {
+      "id": "stars",
+      "scene": "stars",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 8313,
+        "resumed": "topResumedActivity=ActivityRecord{249d5ae u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t15}"
+      },
+      "label": "Lumo Sternenjagd. Drei Wellen, Sterne fangen und Bestzeit verbessern Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{b4a4e1 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t15}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{b4a4e1 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t15}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:00",
+          "3:00 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone two bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 8313,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 8444
+      },
+      "observed_process_pids": [
+        8313,
+        8444
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 8444,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 46,
+      "full_relevant_log_lines": 46,
+      "router_loaded": true,
+      "router_loaded_pid": 8444,
+      "router_loaded_line": "11-29 14:59:51.507  8444  8462 I godot   : [Router] loaded:stars (res://scenes/games/star_collect.tscn)",
+      "router_loaded_after_s": 5.5,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 14:59:51.507  8444  8462 I godot   : [Router] loaded:stars (res://scenes/games/star_collect.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 68.4
+    },
+    {
+      "id": "cards",
+      "scene": "cards",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 8631,
+        "resumed": "topResumedActivity=ActivityRecord{6fe6573 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t16}"
+      },
+      "label": "Lumo Karten. Sammeln. Spielen. Staunen! Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{cca9c29 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t16}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{cca9c29 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t16}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:01",
+          "3:01 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 8631,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 8753
+      },
+      "observed_process_pids": [
+        8631,
+        8753
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 8753,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 41,
+      "full_relevant_log_lines": 41,
+      "router_loaded": true,
+      "router_loaded_pid": 8753,
+      "router_loaded_line": "11-29 15:00:57.672  8753  8772 I godot   : [Router] loaded:cards (res://scenes/games/cards_table.tscn)",
+      "router_loaded_after_s": 5.3,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:00:57.672  8753  8772 I godot   : [Router] loaded:cards (res://scenes/games/cards_table.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 66.8
+    },
+    {
+      "id": "world",
+      "scene": "world",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 8925,
+        "resumed": "topResumedActivity=ActivityRecord{88bc40 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t17}"
+      },
+      "label": "Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{487c23e u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t17}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{487c23e u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t17}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:02",
+          "3:02 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone three bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 8925,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 9046
+      },
+      "observed_process_pids": [
+        8925,
+        9046
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 9046,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 43,
+      "full_relevant_log_lines": 43,
+      "router_loaded": true,
+      "router_loaded_pid": 9046,
+      "router_loaded_line": "11-29 15:02:07.789  9046  9064 I godot   : [Router] loaded:world (res://scenes/creative/lumo_world.tscn)",
+      "router_loaded_after_s": 10.5,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:02:07.789  9046  9064 I godot   : [Router] loaded:world (res://scenes/creative/lumo_world.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 67.1
+    },
+    {
+      "id": "puzzle",
+      "scene": "puzzle",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 9221,
+        "resumed": "topResumedActivity=ActivityRecord{993aa49 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t18}"
+      },
+      "label": "Puzzle. Stück für Stück die Welt entdecken! Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{ce6d585 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t18}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{ce6d585 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t18}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:03",
+          "3:03 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 9221,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 9347
+      },
+      "observed_process_pids": [
+        9221,
+        9347
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 9347,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 45,
+      "full_relevant_log_lines": 45,
+      "router_loaded": true,
+      "router_loaded_pid": 9347,
+      "router_loaded_line": "11-29 15:03:13.500  9347  9366 I godot   : [Router] loaded:puzzle (res://scenes/creative/puzzle_world.tscn)",
+      "router_loaded_after_s": 5.4,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:03:13.500  9347  9366 I godot   : [Router] loaded:puzzle (res://scenes/creative/puzzle_world.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 67.6
+    },
+    {
+      "id": "rhythm",
+      "scene": "rhythm",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 9525,
+        "resumed": "topResumedActivity=ActivityRecord{bb5a4b0 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t19}"
+      },
+      "label": "Rhythm Party. Fühl den Beat! Spielen",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{bf505e1 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t19}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{bf505e1 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t19}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:05",
+          "3:05 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 9525,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 9658
+      },
+      "observed_process_pids": [
+        9525,
+        9658
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 9658,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 44,
+      "full_relevant_log_lines": 44,
+      "router_loaded": true,
+      "router_loaded_pid": 9658,
+      "router_loaded_line": "11-29 15:04:22.031  9658  9677 I godot   : [Router] loaded:rhythm (res://scenes/creative/rhythm_world.tscn)",
+      "router_loaded_after_s": 5.4,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:04:22.031  9658  9677 I godot   : [Router] loaded:rhythm (res://scenes/creative/rhythm_world.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 69.0
+    },
+    {
+      "id": "treasure",
+      "scene": "treasure",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 9850,
+        "resumed": "topResumedActivity=ActivityRecord{662c99d u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t20}"
+      },
+      "label": "Schatzsuche. Rätsel. Hinweise. Schätze! Spielen",
+      "tapped": false,
+      "tap_error": "RuntimeError: No enabled live Flutter control: Schatzsuche. Rätsel. Hinweise. Schätze! Spielen",
+      "observed_portal_labels": [],
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{662c99d u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t20}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{662c99d u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t20}",
+      "screen_texts": {
+        "app": [
+          "Lumo Spielewelt",
+          "1 Sterne",
+          "Dein nächstes Abenteuer",
+          "Auf ins Abenteuer!",
+          "Lumo mit blauer Brille und Jacke begrüßt dich in der Spielwelt",
+          "Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen",
+          "Logikspiele. Sudoku, Wörterwerkstatt und Zahlenbrücken Spielen",
+          "Lumo Kart. Fahre mit Lumo um die Wette! Spielen",
+          "Lumos Sternenpost. Fliegen, Briefe liefern, Rätsel lösen Spielen",
+          "Lumo Schach. Schach lernen mit Lumo – oder gegen ihn spielen Spielen",
+          "Lumo Karten. Sammeln. Spielen. Staunen! Spielen",
+          "Hilfe & Ideen",
+          "Frag deinen Lumo",
+          "Lumo, dein Lernfuchs. Hilfe und Ideen öffnen",
+          "Lumo, dein Profilbild\nLumo, dein Profilbild",
+          "Start\nStart",
+          "Lernen\nLernen",
+          "Spielen\nSpielen",
+          "Tests\nTests",
+          "Profil\nProfil",
+          "Mehr\nMehr"
+        ],
+        "system": [
+          "3:06",
+          "3:06 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone two bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 9850
+      },
+      "observed_process_pids": [
+        9850
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": null,
+      "game_processes_at_end": [],
+      "game_process_alive_at_end": false,
+      "app_alive_at_end": true,
+      "log_lines": 0,
+      "full_relevant_log_lines": 0,
+      "router_loaded": false,
+      "router_loaded_pid": null,
+      "router_loaded_line": null,
+      "router_loaded_after_s": null,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 83.2
+    },
+    {
+      "id": "settlement",
+      "scene": "settlement",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 10219,
+        "resumed": "topResumedActivity=ActivityRecord{fed9410 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t21}"
+      },
+      "label": "Dorf & Wirtschaft. Versorge dein Dorf, baue Häuser und hilf deinen Nachbarn! Spielen",
+      "tapped": false,
+      "tap_error": "RuntimeError: No enabled live Flutter control: Dorf & Wirtschaft. Versorge dein Dorf, baue Häuser und hilf deinen Nachbarn! Spielen",
+      "observed_portal_labels": [],
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{fed9410 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t21}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{fed9410 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t21}",
+      "screen_texts": {
+        "app": [
+          "Lumo Spielewelt",
+          "1 Sterne",
+          "Dein nächstes Abenteuer",
+          "Auf ins Abenteuer!",
+          "Lumo mit blauer Brille und Jacke begrüßt dich in der Spielwelt",
+          "Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen",
+          "Logikspiele. Sudoku, Wörterwerkstatt und Zahlenbrücken Spielen",
+          "Lumo Kart. Fahre mit Lumo um die Wette! Spielen",
+          "Lumos Sternenpost. Fliegen, Briefe liefern, Rätsel lösen Spielen",
+          "Lumo Schach. Schach lernen mit Lumo – oder gegen ihn spielen Spielen",
+          "Lumo Karten. Sammeln. Spielen. Staunen! Spielen",
+          "Hilfe & Ideen",
+          "Frag deinen Lumo",
+          "Lumo, dein Lernfuchs. Hilfe und Ideen öffnen",
+          "Lumo, dein Profilbild\nLumo, dein Profilbild",
+          "Start\nStart",
+          "Lernen\nLernen",
+          "Spielen\nSpielen",
+          "Tests\nTests",
+          "Profil\nProfil",
+          "Mehr\nMehr"
+        ],
+        "system": [
+          "3:07",
+          "3:07 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 10219
+      },
+      "observed_process_pids": [
+        10219
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": null,
+      "game_processes_at_end": [],
+      "game_process_alive_at_end": false,
+      "app_alive_at_end": true,
+      "log_lines": 0,
+      "full_relevant_log_lines": 0,
+      "router_loaded": false,
+      "router_loaded_pid": null,
+      "router_loaded_line": null,
+      "router_loaded_after_s": null,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 83.8
+    },
+    {
+      "id": "build",
+      "scene": "build",
+      "path": "ui",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 10716,
+        "resumed": "topResumedActivity=ActivityRecord{b557127 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t22}"
+      },
+      "label": "Bauwelt. Bauen. Gestalten. Deiner Fantasie sind keine Grenzen gesetzt! Spielen",
+      "tapped": false,
+      "tap_error": "RuntimeError: No enabled live Flutter control: Bauwelt. Bauen. Gestalten. Deiner Fantasie sind keine Grenzen gesetzt! Spielen",
+      "observed_portal_labels": [],
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{b557127 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t22}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{b557127 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t22}",
+      "screen_texts": {
+        "app": [
+          "Lumo Spielewelt",
+          "1 Sterne",
+          "Dein nächstes Abenteuer",
+          "Auf ins Abenteuer!",
+          "Lumo mit blauer Brille und Jacke begrüßt dich in der Spielwelt",
+          "Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen",
+          "Logikspiele. Sudoku, Wörterwerkstatt und Zahlenbrücken Spielen",
+          "Lumo Kart. Fahre mit Lumo um die Wette! Spielen",
+          "Lumos Sternenpost. Fliegen, Briefe liefern, Rätsel lösen Spielen",
+          "Lumo Schach. Schach lernen mit Lumo – oder gegen ihn spielen Spielen",
+          "Lumo Karten. Sammeln. Spielen. Staunen! Spielen",
+          "Hilfe & Ideen",
+          "Frag deinen Lumo",
+          "Lumo, dein Lernfuchs. Hilfe und Ideen öffnen",
+          "Lumo, dein Profilbild\nLumo, dein Profilbild",
+          "Start\nStart",
+          "Lernen\nLernen",
+          "Spielen\nSpielen",
+          "Tests\nTests",
+          "Profil\nProfil",
+          "Mehr\nMehr"
+        ],
+        "system": [
+          "3:09",
+          "3:09 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone two bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 10716
+      },
+      "observed_process_pids": [
+        10716
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": null,
+      "game_processes_at_end": [],
+      "game_process_alive_at_end": false,
+      "app_alive_at_end": true,
+      "log_lines": 0,
+      "full_relevant_log_lines": 0,
+      "router_loaded": false,
+      "router_loaded_pid": null,
+      "router_loaded_line": null,
+      "router_loaded_after_s": null,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 83.4
+    },
+    {
+      "id": "run-abenteuer",
+      "scene": "run",
+      "path": "ui-button",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 11086,
+        "resumed": "topResumedActivity=ActivityRecord{2d77b3 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t23}"
+      },
+      "label": "Auf ins Abenteuer!",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{63c1431 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t23}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{63c1431 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t23}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:10",
+          "3:10 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone signal full.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 11086,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 11206
+      },
+      "observed_process_pids": [
+        11086,
+        11206
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 11206,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 42,
+      "full_relevant_log_lines": 42,
+      "router_loaded": true,
+      "router_loaded_pid": 11206,
+      "router_loaded_line": "11-29 15:09:41.768 11206 11226 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)",
+      "router_loaded_after_s": 10.4,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:09:41.768 11206 11226 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": [
+          "11-29 15:09:41.767 11206 11226 I godot   : [LumoRun] ready: grade=1 subject=Mathematik courses=3"
+        ]
+      },
+      "seconds": 68.2
+    },
+    {
+      "id": "games",
+      "scene": "games",
+      "path": "ui-button",
+      "navigated": "Spielen",
+      "flutter_host": {
+        "pid": 11389,
+        "resumed": "topResumedActivity=ActivityRecord{9c9f65 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.MainActivity t24}"
+      },
+      "label": "Mehr 3D-Spiele · Bauwelt & Schätze",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{aecff55 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t24}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{aecff55 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t24}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:11",
+          "3:11 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone three bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview": 11389,
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 11525
+      },
+      "observed_process_pids": [
+        11389,
+        11525
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 11525,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": true,
+      "log_lines": 41,
+      "full_relevant_log_lines": 41,
+      "router_loaded": true,
+      "router_loaded_pid": 11525,
+      "router_loaded_line": "11-29 15:10:49.227 11525 11544 I godot   : [Router] loaded:games (res://scenes/games/game_hub.tscn)",
+      "router_loaded_after_s": 5.3,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:10:49.227 11525 11544 I godot   : [Router] loaded:games (res://scenes/games/game_hub.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": []
+      },
+      "seconds": 71.4
+    },
+    {
+      "id": "run-intent",
+      "scene": "run",
+      "path": "intent",
+      "intent": {
+        "component": "dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity",
+        "lumoLaunchOptions": "{\"game\":\"run\",\"grade\":1,\"subject\":\"Mathematik\",\"sessionId\":\"42cd2aa4-d18b-4bcd-acfe-9ca64e135fe1\",\"stars\":0,\"lifetimeStars\":0,\"childKey\":\"standalone\",\"reduceAnimations\":false}"
+      },
+      "am_start": "Starting: Intent { cmp=dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity\nTotalTime: 2186\nWaitTime: 2215\nComplete\n",
+      "tapped": true,
+      "resumed_after_tap": "topResumedActivity=ActivityRecord{ad59241 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t25}",
+      "resumed_at_end": "topResumedActivity=ActivityRecord{ad59241 u0 dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity t25}",
+      "screen_texts": {
+        "app": [],
+        "system": [
+          "3:12",
+          "3:12 PM",
+          "Android System notification:",
+          "Wifi signal full.",
+          "Phone two bars.",
+          "Battery charging, 100 percent."
+        ]
+      },
+      "process_snapshot_at_end": {
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game": 11698
+      },
+      "observed_process_pids": [
+        11698
+      ],
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid_at_end": 11698,
+      "game_processes_at_end": [
+        "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game"
+      ],
+      "game_process_alive_at_end": true,
+      "app_alive_at_end": false,
+      "log_lines": 42,
+      "full_relevant_log_lines": 42,
+      "router_loaded": true,
+      "router_loaded_pid": 11698,
+      "router_loaded_line": "11-29 15:11:47.648 11698 11720 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)",
+      "router_loaded_after_s": 5.4,
+      "issues": {
+        "script_error": 0,
+        "godot_error": 0,
+        "fatal": 0,
+        "android_runtime": 0,
+        "fatal_signal": 0,
+        "lowmemorykiller": 0,
+        "loading_too_long": 0,
+        "boot_load_error": 0,
+        "process_died": 0
+      },
+      "godot_error_classes": {
+        "gl_shader_link": 0,
+        "other": 0
+      },
+      "markers": {
+        "router_loaded": [
+          "11-29 15:11:47.648 11698 11720 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)"
+        ],
+        "boot_load_error": [],
+        "script_error": [],
+        "fatal": [],
+        "lowmemorykiller": [],
+        "lumo_run_ready": [
+          "11-29 15:11:47.648 11698 11720 I godot   : [LumoRun] ready: grade=1 subject=Mathematik courses=3"
+        ]
+      },
+      "seconds": 56.4
+    },
+    {
+      "id": "jump-intent",
+      "scene": "jump",
+      "skipped": "Zeitbudget erschöpft"
+    }
+  ],
+  "adb_checks": [
+    {
+      "scene": null,
+      "command": "pm path dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 225
+    },
+    {
+      "scene": null,
+      "command": "getprop ro.build.version.sdk",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 107
+    },
+    {
+      "scene": null,
+      "command": "cat /proc/meminfo",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 1396
+    },
+    {
+      "scene": "run",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8400
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8514
+    },
+    {
+      "scene": "run",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 33920
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8522
+    },
+    {
+      "scene": "run",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 33922
+    },
+    {
+      "scene": "run",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40090
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8570
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8576
+    },
+    {
+      "scene": "run",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 176181
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8578
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8566
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8570
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8581
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8581
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8581
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8582
+    },
+    {
+      "scene": "run",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 39661
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8577
+    },
+    {
+      "scene": "run",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 328151
+    },
+    {
+      "scene": "run",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8465
+    },
+    {
+      "scene": "quiz",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8469
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8513
+    },
+    {
+      "scene": "quiz",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34927
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8523
+    },
+    {
+      "scene": "quiz",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34929
+    },
+    {
+      "scene": "quiz",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "quiz",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34930
+    },
+    {
+      "scene": "quiz",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40547
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8580
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8580
+    },
+    {
+      "scene": "quiz",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 82514
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8576
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8580
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8586
+    },
+    {
+      "scene": "quiz",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40262
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "quiz",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 209770
+    },
+    {
+      "scene": "quiz",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "quiz",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8496
+    },
+    {
+      "scene": "memory",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8460
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8523
+    },
+    {
+      "scene": "memory",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34867
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8523
+    },
+    {
+      "scene": "memory",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34870
+    },
+    {
+      "scene": "memory",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "memory",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34870
+    },
+    {
+      "scene": "memory",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40197
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8586
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "memory",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 66500
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8580
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8575
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8495
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8488
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8484
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8449
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8449
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8438
+    },
+    {
+      "scene": "memory",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40202
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8454
+    },
+    {
+      "scene": "memory",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 205060
+    },
+    {
+      "scene": "memory",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "memory",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8355
+    },
+    {
+      "scene": "chess",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8342
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8425
+    },
+    {
+      "scene": "chess",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34868
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8421
+    },
+    {
+      "scene": "chess",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 34868
+    },
+    {
+      "scene": "chess",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "chess",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40993
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8495
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8493
+    },
+    {
+      "scene": "chess",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 190041
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8485
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8489
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8489
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8482
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8482
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8489
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8484
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8489
+    },
+    {
+      "scene": "chess",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 40609
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8463
+    },
+    {
+      "scene": "chess",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 307774
+    },
+    {
+      "scene": "chess",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "chess",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8372
+    },
+    {
+      "scene": "kart",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8318
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8376
+    },
+    {
+      "scene": "kart",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 35859
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8371
+    },
+    {
+      "scene": "kart",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 35858
+    },
+    {
+      "scene": "kart",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "kart",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41738
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8418
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8387
+    },
+    {
+      "scene": "kart",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 170642
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8403
+    },
+    {
+      "scene": "kart",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 240965
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8255
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8255
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8244
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8255
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8255
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8249
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8249
+    },
+    {
+      "scene": "kart",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41626
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8244
+    },
+    {
+      "scene": "kart",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 356010
+    },
+    {
+      "scene": "kart",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "kart",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8139
+    },
+    {
+      "scene": "stars",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8149
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8262
+    },
+    {
+      "scene": "stars",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36828
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8263
+    },
+    {
+      "scene": "stars",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36832
+    },
+    {
+      "scene": "stars",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "stars",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41561
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8309
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8315
+    },
+    {
+      "scene": "stars",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 172762
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8310
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8290
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8290
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8296
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8300
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8301
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8294
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8294
+    },
+    {
+      "scene": "stars",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41567
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8294
+    },
+    {
+      "scene": "stars",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 313424
+    },
+    {
+      "scene": "stars",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "stars",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8200
+    },
+    {
+      "scene": "cards",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8194
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8262
+    },
+    {
+      "scene": "cards",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36873
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8267
+    },
+    {
+      "scene": "cards",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36876
+    },
+    {
+      "scene": "cards",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "cards",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 42060
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8357
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8363
+    },
+    {
+      "scene": "cards",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 175602
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8353
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8352
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8360
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8360
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "cards",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41638
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "cards",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 255028
+    },
+    {
+      "scene": "cards",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "cards",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8238
+    },
+    {
+      "scene": "world",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8254
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8302
+    },
+    {
+      "scene": "world",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36907
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8297
+    },
+    {
+      "scene": "world",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36909
+    },
+    {
+      "scene": "world",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "world",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 42013
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8356
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8355
+    },
+    {
+      "scene": "world",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 226957
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8352
+    },
+    {
+      "scene": "world",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 227879
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8351
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8352
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8307
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8313
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8313
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8279
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8273
+    },
+    {
+      "scene": "world",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41669
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8315
+    },
+    {
+      "scene": "world",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 298912
+    },
+    {
+      "scene": "world",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "world",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8208
+    },
+    {
+      "scene": "puzzle",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8232
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8306
+    },
+    {
+      "scene": "puzzle",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36912
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8304
+    },
+    {
+      "scene": "puzzle",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36915
+    },
+    {
+      "scene": "puzzle",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "puzzle",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 42065
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8354
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8373
+    },
+    {
+      "scene": "puzzle",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 259856
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8358
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8364
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8364
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8362
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8365
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8359
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8364
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8364
+    },
+    {
+      "scene": "puzzle",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41671
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8364
+    },
+    {
+      "scene": "puzzle",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 383456
+    },
+    {
+      "scene": "puzzle",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "puzzle",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "rhythm",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8257
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8306
+    },
+    {
+      "scene": "rhythm",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36856
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8306
+    },
+    {
+      "scene": "rhythm",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36857
+    },
+    {
+      "scene": "rhythm",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "rhythm",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41840
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8344
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8358
+    },
+    {
+      "scene": "rhythm",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 306761
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8359
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8274
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8274
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8207
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8217
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8223
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8223
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8223
+    },
+    {
+      "scene": "rhythm",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41613
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8217
+    },
+    {
+      "scene": "rhythm",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 432552
+    },
+    {
+      "scene": "rhythm",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "rhythm",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8111
+    },
+    {
+      "scene": "treasure",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8116
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8154
+    },
+    {
+      "scene": "treasure",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36834
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8160
+    },
+    {
+      "scene": "treasure",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36837
+    },
+    {
+      "scene": "treasure",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "treasure",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36836
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8151
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8151
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8151
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8085
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8086
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8118
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8118
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8118
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8114
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8112
+    },
+    {
+      "scene": "treasure",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36842
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8150
+    },
+    {
+      "scene": "treasure",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 72512
+    },
+    {
+      "scene": "treasure",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "treasure",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8102
+    },
+    {
+      "scene": "settlement",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8107
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8187
+    },
+    {
+      "scene": "settlement",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36815
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8185
+    },
+    {
+      "scene": "settlement",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36817
+    },
+    {
+      "scene": "settlement",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "settlement",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36818
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8224
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8228
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8225
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8207
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8212
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8212
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8206
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8217
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8219
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8214
+    },
+    {
+      "scene": "settlement",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36825
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8175
+    },
+    {
+      "scene": "settlement",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 676233
+    },
+    {
+      "scene": "settlement",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "settlement",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8131
+    },
+    {
+      "scene": "build",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8161
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8244
+    },
+    {
+      "scene": "build",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36813
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8263
+    },
+    {
+      "scene": "build",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36817
+    },
+    {
+      "scene": "build",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "build",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36819
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8255
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8253
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8253
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8253
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8260
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "build",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36824
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8252
+    },
+    {
+      "scene": "build",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 79651
+    },
+    {
+      "scene": "build",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "build",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8212
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8211
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36810
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8258
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36811
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41780
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8310
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8390
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 173932
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8397
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 189478
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8394
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8386
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8387
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41549
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 325679
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-abenteuer",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8287
+    },
+    {
+      "scene": "games",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8291
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8334
+    },
+    {
+      "scene": "games",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36807
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8332
+    },
+    {
+      "scene": "games",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36811
+    },
+    {
+      "scene": "games",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "games",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 42217
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8391
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8391
+    },
+    {
+      "scene": "games",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 180459
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8397
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8397
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8391
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8381
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8393
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8388
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8382
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8382
+    },
+    {
+      "scene": "games",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 41584
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8392
+    },
+    {
+      "scene": "games",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 326306
+    },
+    {
+      "scene": "games",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "games",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8292
+    },
+    {
+      "scene": "run-intent",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8280
+    },
+    {
+      "scene": "run-intent",
+      "command": "logcat -c",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-intent",
+      "command": "am start -W -n dev.ullmann.lumo.lumo_lernen.coachpreview/dev.ullmann.lumo.lumo_lernen.LumoGameActivity --es lumoLaunchOptions '{\"game\":\"run\",\"grade\":1,\"subject\":\"Mathematik\",\"sessionId\":\"42cd2aa4-d18b-4bcd-acfe-9ca64e135fe1\",\"stars\":0,\"lifetimeStars\":0,\"childKey\":\"standalone\",\"reduceAnimations\":false}'",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 397
+    },
+    {
+      "scene": "run-intent",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36592
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8336
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8293
+    },
+    {
+      "scene": "run-intent",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 208239
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8299
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8304
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8306
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8300
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8311
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8306
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8300
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8295
+    },
+    {
+      "scene": "run-intent",
+      "command": "dumpsys activity activities",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 36343
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8352
+    },
+    {
+      "scene": "run-intent",
+      "command": "logcat -d -v threadtime",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 369462
+    },
+    {
+      "scene": "run-intent",
+      "command": "am force-stop dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 104
+    },
+    {
+      "scene": "run-intent",
+      "command": "ps -A -o PID,NAME",
+      "adb_exit_ok": true,
+      "complete": true,
+      "shell_exit_code": 0,
+      "response_bytes": 8289
+    }
+  ],
+  "not_covered": {
+    "learning": "braucht eine Lernaufgabe aus einem Lernmodul (launch3D learning=…)",
+    "connect_four": "braucht ein Vier-gewinnt-Token aus der Flutter-Runde",
+    "skypost": "eigener Freiflug- und Rückkehrtest im Hauptrundgang"
+  },
+  "note": "Diagnose; beeinflusst tour-result.json und den Exit-Code nicht.",
+  "android_sdk": "35",
+  "memory": "MemTotal:        2019400 kB\nMemFree:          132428 kB\nMemAvailable:     621344 kB\nBuffers:            4408 kB\nCached:           708776 kB\nSwapCached:         9860 kB\nActive:           677348 kB\nInac",
+  "seconds": 1130.5
+}

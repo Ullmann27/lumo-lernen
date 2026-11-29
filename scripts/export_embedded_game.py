@@ -499,7 +499,9 @@ def export(repo: Path, binary: str):
         magic, _, major, minor, patch = struct.unpack('<4s4I', header)
         if magic != b'GDPC' or (major, minor, patch) != (4, 6, 3):
             raise RuntimeError('Export produced an invalid or mismatched Godot PCK')
-        proof = {**source, 'pck_sha256': hashlib.file_digest(pack.open('rb'), 'sha256').hexdigest(), 'bytes': pack.stat().st_size}
+        with pack.open('rb') as handle:
+            pack_sha256 = hashlib.file_digest(handle, 'sha256').hexdigest()
+        proof = {**source, 'pck_sha256': pack_sha256, 'bytes': pack.stat().st_size}
         (assets / 'lumo_game_source.json').write_text(json.dumps(proof, indent=2) + '\n')
         print(json.dumps(proof))
     finally:

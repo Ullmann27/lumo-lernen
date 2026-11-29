@@ -10,6 +10,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
@@ -104,6 +105,38 @@ class PlanTests(unittest.TestCase):
         self.assertIn(f"'stars' => '{stars[4]}'", portal)
         self.assertEqual(diag.portal_label(world[3], world[4]),
                          'Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen')
+
+    def test_original_campaigns_match_actual_2102_enabled_list_tiles(self):
+        fixture = ROOT / 'tools/android_qa/tests/fixtures/nextgen_2102/original_campaigns.xml'
+        nodes = list(ET.parse(fixture).iter('node'))
+        source = (ROOT / 'lib/features/games/games_content.dart').read_text()
+        for ident in ('treasure', 'settlement', 'build'):
+            with self.subTest(scene=ident):
+                entry = next(row for row in diag.PLAN if row[0] == ident)
+                self.assertEqual(entry[1:3], (ident, 'ui-button'))
+                self.assertIsNone(entry[4])
+                label = diag.portal_label(entry[3], entry[4])
+                matches = [node for node in nodes
+                           if node.get('package') == 'dev.ullmann.lumo.lumo_lernen.coachpreview'
+                           and node.get('content-desc') == label
+                           and node.get('clickable') == node.get('enabled') == 'true']
+                self.assertEqual(len(matches), 1,
+                                 'The original campaign needs one actual enabled UI action')
+                bounds = [int(value) for value in re.findall(r'\d+', matches[0].get('bounds'))]
+                self.assertGreaterEqual(bounds[3] - bounds[1], 48)
+                for caption in label.splitlines():
+                    self.assertIn(repr(caption), source)
+
+    def test_retired_original_portal_labels_are_absent_from_recorded_ui(self):
+        fixture = ROOT / 'tools/android_qa/tests/fixtures/nextgen_2102/original_campaigns.xml'
+        observed = {node.get('content-desc') for node in ET.parse(fixture).iter('node')}
+        retired = (
+            ('Schatzsuche', 'Rätsel. Hinweise. Schätze!'),
+            ('Dorf & Wirtschaft', 'Versorge dein Dorf, baue Häuser und hilf deinen Nachbarn!'),
+            ('Bauwelt', 'Bauen. Gestalten. Deiner Fantasie sind keine Grenzen gesetzt!'),
+        )
+        for title, tagline in retired:
+            self.assertNotIn(diag.portal_label(title, tagline), observed)
 
 
 class FakeDevice:
