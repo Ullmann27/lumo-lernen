@@ -1,12 +1,12 @@
-# Fortsetzung · LUMO NextGen 2103 · 29.11.2026
+# Fortsetzung · LUMO NextGen 2104 · 29.11.2026
 
-1. Neue 2103-Kette auf `refresh/lumo-nextgen-20261129` bis zu allen verpflichtenden Ergebnissen verfolgen. Quelle muss den neuen Modellen/Audio/UI entsprechen und Godot exakt auf `c8c1ed222f73496290fbb4e0a3a24e13689586a4` pinnen.
-2. Finale Godot-Rendererbilder nach Lenkrad- und Fahrzeugkartenkorrektur öffnen; Quell-SHA und Dateihashes abgleichen. Selbst eine erfolgreiche Geometrieprüfung allein ist keine Sichtabnahme.
-3. Tatsächliche Fehler gezielt reparieren, keine Gates entfernen, keine ältere APK als neuen Stand ausgeben. Bei unveränderlicher bereits veröffentlichter Version neue Versionsnummer verwenden.
-4. PDF-/ZIP-Lieferung mit vollständigen Konzepten, Produktionsaufträgen, Originalbildern, zwei genauen Repository-Diffs, Manifest und SESSION_HANDOFF aktualisieren.
-5. Neue signierte Test-APK erst nach vollständigem Nachweis über ihren unveränderlichen direkten HTTPS-Release-Link ausgeben. Testsignatur, Paket, Version, beide Quellen, Größe und SHA-256 gehören dazu. Physische Fold 7-60 FPS-Abnahme bleibt gesondert offen.
+1. Vollständige 2104-Kette auf `refresh/lumo-nextgen-20261129` mit Godot-Pin `a67345d72a5c055d56fa4447c964a02deddc564e` bis zu allen verpflichtenden Ergebnissen verfolgen. Strikter Importvertrag und alle tatsächlichen Android-Aktionen bleiben erforderlich.
+2. Erfolgreiche finale Godot-Bilder und Quellen sind in `evidence/renderer` dokumentiert. Der neue Produktionsfahrzeugtest muss zusätzlich im nativen Workflow und in der gemeinsamen APK-Kette bestehen.
+3. Reale neue Fehler gezielt reparieren; keine Gates entfernen. Eine alte Version oder ein erfolgreiches Teilgate ersetzt keine vollständige Freigabe.
+4. PDF-/ZIP-Lieferung mit vollständigen Konzepten, Produktionsaufträgen, Originalbildern, beiden exakten Repository-Diffs, Manifest und SESSION_HANDOFF aktualisieren. Layoutkorrektur der Pfeilglyphen und Fünfspaltentabellen unabhängig nachprüfen.
+5. Neue signierte Test-APK erst nach tatsächlicher Release-/Asset-/Provenienzprüfung über den unveränderlichen direkten HTTPS-Link ausgeben. Version, Paket, Testsignatur, beide Quellen, Größe und SHA-256 dokumentieren. Physische Fold-7-Performance bleibt gesondert offen.
 
-[Zentrale Übergabe](docs/44_integration/SESSION_HANDOFF.md). Alle 16 geforderten Ergebnisarten sind im Abdeckungsbericht zugeordnet; Serienasset-, Vollcurriculum- und Videoproduktion werden als konkrete Produktionspakete statt als fertige Funktionen übergeben.
+[Zentrale Übergabe](docs/44_integration/SESSION_HANDOFF.md). Alle 16 geforderten Ergebnisarten sind mit konkreten Aufgaben und Abnahmekriterien zugeordnet. Serienassets, vollständige redaktionelle Inhaltsabnahme und Videos bleiben ausdrücklich beauftragte Produktionspakete.
 
 ## Vorherige Fortsetzungen (historisch)
 

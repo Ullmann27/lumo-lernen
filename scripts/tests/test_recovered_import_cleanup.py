@@ -31,6 +31,11 @@ def glb(png):
 
 
 class RecoveredImportTests(unittest.TestCase):
+    NEXTGEN_PINS = (
+        'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
+        'a67345d72a5c055d56fa4447c964a02deddc564e',
+    )
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -112,6 +117,90 @@ class RecoveredImportTests(unittest.TestCase):
             self.run_cleanup()
         self.assertTrue(self.outputs[0].is_symlink())
         self.assertTrue(self.outputs[1].exists())
+
+    def test_reviewed_nextgen_pins_restore_exact_tree(self):
+        for pin in self.NEXTGEN_PINS:
+            with self.subTest(pin=pin):
+                self.metadata.write_bytes(self.changed_meta)
+                for output in self.outputs:
+                    output.write_bytes(PNG)
+                self.run_cleanup(source={'revision': pin})
+                self.assertEqual(self.metadata.read_bytes(), META)
+                self.assertFalse(any(path.exists() for path in self.outputs))
+                self.assertEqual(subprocess.check_output(
+                    ['git', 'status', '--porcelain'], cwd=self.repo), b'')
+                self.run_cleanup(source={'revision': pin})
+
+    def test_nextgen_pin_is_not_a_prefix_or_ancestry_allowance(self):
+        for pin in (self.NEXTGEN_PINS[1][:8], self.NEXTGEN_PINS[1][:-1] + 'f',
+                    '0' * 40, '', None):
+            with self.subTest(pin=pin):
+                self.run_cleanup(source={'revision': pin})
+                self.assertTrue(all(path.exists() for path in self.outputs))
+                self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
+
+    def test_nextgen_modified_png_aborts_before_any_cleanup(self):
+        self.outputs[1].write_bytes(PNG.replace(b'x', b'y'))
+        for pin in self.NEXTGEN_PINS:
+            with self.subTest(pin=pin):
+                with self.assertRaisesRegex(RuntimeError, 'differs'):
+                    self.run_cleanup(source={'revision': pin})
+                self.assertTrue(all(path.exists() for path in self.outputs))
+                self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
+
+    def test_nextgen_modified_glbs_keep_all_byproducts(self):
+        for relative in (*self.models, cleanup.ACTOR):
+            with self.subTest(relative=relative):
+                path = self.repo / relative
+                original = path.read_bytes()
+                path.write_bytes(original + b'changed source')
+                try:
+                    with self.assertRaisesRegex(RuntimeError, 'identity mismatch'):
+                        self.run_cleanup(source={'revision': self.NEXTGEN_PINS[1]})
+                    self.assertTrue(all(path.exists() for path in self.outputs))
+                    self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
+                finally:
+                    path.write_bytes(original)
+
+    def test_nextgen_metadata_changes_beyond_uid_are_rejected(self):
+        changes = (
+            self.changed_meta.replace(b'tangents=true', b'tangents=false'),
+            self.changed_meta.replace(b'res://scene.scn', b'res://other.scn'),
+            self.changed_meta.replace(b'PackedScene', b'Resource'),
+            self.changed_meta.replace(b'uid://babc123', b'uid://invalid/path'),
+            self.changed_meta.replace(b'uid="uid://babc123"\n',
+                                      b'uid="uid://babc123"\nuid="uid://second"\n'),
+            META + b'uid="uid://babc123"\n',
+        )
+        for changed in changes:
+            with self.subTest(metadata=changed):
+                self.metadata.write_bytes(changed)
+                with self.assertRaisesRegex(RuntimeError, 'only generated UID'):
+                    self.run_cleanup(source={'revision': self.NEXTGEN_PINS[1]})
+                self.assertTrue(all(path.exists() for path in self.outputs))
+                self.assertEqual(self.metadata.read_bytes(), changed)
+
+    def test_nextgen_preserves_preexisting_and_unrecognised_outputs(self):
+        outsider = self.outputs[0].with_name('unreviewed_0.png')
+        outsider.write_bytes(PNG)
+        self.run_cleanup(
+            source={'revision': self.NEXTGEN_PINS[1]},
+            before={str(self.outputs[0].relative_to(self.repo))})
+        self.assertEqual(self.outputs[0].read_bytes(), PNG)
+        self.assertEqual(outsider.read_bytes(), PNG)
+        self.assertFalse(self.outputs[1].exists())
+        self.assertEqual(self.metadata.read_bytes(), META)
+        self.assertTrue(subprocess.check_output(
+            ['git', 'status', '--porcelain'], cwd=self.repo))
+
+    def test_nextgen_symlink_output_is_not_deleted(self):
+        self.outputs[0].unlink()
+        self.outputs[0].symlink_to(self.outputs[1])
+        with self.assertRaisesRegex(RuntimeError, 'Unsafe'):
+            self.run_cleanup(source={'revision': self.NEXTGEN_PINS[1]})
+        self.assertTrue(self.outputs[0].is_symlink())
+        self.assertTrue(self.outputs[1].exists())
+        self.assertEqual(self.metadata.read_bytes(), self.changed_meta)
 
 
 if __name__ == '__main__':

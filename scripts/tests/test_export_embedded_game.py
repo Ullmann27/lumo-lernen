@@ -78,6 +78,144 @@ class GeneratedSidecarTests(unittest.TestCase):
 
 
 
+@unittest.skipUnless(os.name == 'posix', 'Executable fixture uses a POSIX shebang')
+class RecoveredImportExportGateTests(unittest.TestCase):
+    """Run the real export/cleanup gates against a controlled importer process."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+        self.repo = self.folder / 'source'
+        self.repo.mkdir()
+        self.host = self.folder / 'host'
+        (self.host / 'config').mkdir(parents=True)
+        self.png = b'\x89PNG\r\n\x1a\n' + b'x' * 120 + b'IEND\xaeB\x60\x82'
+        document = {
+            'asset': {'version': '2.0'},
+            'buffers': [{'byteLength': len(self.png)}],
+            'images': [{'mimeType': 'image/png', 'bufferView': 0}],
+            'bufferViews': [{'buffer': 0, 'byteLength': len(self.png)}],
+        }
+        chunk = json.dumps(document).encode()
+        chunk += b' ' * (-len(chunk) % 4)
+        binary = self.png + b'\0' * (-len(self.png) % 4)
+        model = (struct.pack('<4sII', b'glTF', 2, 28 + len(chunk) + len(binary))
+                 + struct.pack('<I4s', len(chunk), b'JSON') + chunk
+                 + struct.pack('<I4s', len(binary), b'BIN\0') + binary)
+        cleanup_globals = MODULE.cleanup_recovered_imports.__globals__
+        self.outputs = []
+        identities = {}
+        for name in cleanup_globals['WORLD_MODELS']:
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(model)
+            identities[name] = (len(model), hashlib.sha256(model).hexdigest())
+            self.outputs.append(str(path.with_name(path.stem + '_0.png').relative_to(self.repo)))
+        actor = self.repo / cleanup_globals['ACTOR']
+        actor.parent.mkdir(parents=True)
+        actor.write_bytes(b'controlled actor fixture')
+        self.metadata = actor.with_name(actor.name + '.import')
+        self.original = (b'[remap]\nimporter="scene"\ntype="PackedScene"\n'
+                         b'path="res://scene.scn"\n[params]\nmeshes/ensure_tangents=true\n')
+        self.metadata.write_bytes(self.original)
+        self.generated = self.original.replace(
+            b'type="PackedScene"\n', b'type="PackedScene"\nuid="uid://babc123"\n')
+        subprocess.run(['git', 'init', '-q'], cwd=self.repo, check=True)
+        subprocess.run(['git', 'add', '.'], cwd=self.repo, check=True)
+        subprocess.run(['git', '-c', 'user.name=Export Fixture',
+                        '-c', 'user.email=fixture@example.invalid',
+                        'commit', '-qm', 'Pinned importer fixture'], cwd=self.repo, check=True)
+        self.revision = subprocess.check_output(
+            ['git', 'rev-parse', 'HEAD'], cwd=self.repo, text=True).strip()
+        (self.host / 'config/godot-source.json').write_text(json.dumps({
+            'repository': 'https://example.invalid/unused',
+            'revision': self.revision, 'engine': '4.6.3',
+        }))
+        # The fixture has a real immutable Git pin. The separate cleanup tests
+        # exercise the literal reviewed 2103/2104 pins with the same validators.
+        contract = patch.dict(cleanup_globals, {
+            'NATIVE_ALLOWED_REVISIONS': frozenset((self.revision,)),
+            'WORLD_MODELS': identities,
+            'ACTOR_IDENTITY': (actor.stat().st_size, hashlib.sha256(actor.read_bytes()).hexdigest()),
+        })
+        contract.start()
+        self.addCleanup(contract.stop)
+        self.mode = self.folder / 'mode'
+        self.mode.write_text('clean')
+        self.engine = self.folder / 'fixture-godot'
+        self.engine.write_text(
+            f'#!{sys.executable}\n'
+            'from pathlib import Path\nimport struct, sys\n'
+            f'mode = Path({str(self.mode)!r}).read_text()\n'
+            "if '--version' in sys.argv:\n"
+            "    print('4.6.4.stable.fixture' if mode == 'wrong-engine' else '4.6.3.stable.fixture')\n"
+            '    sys.exit(0)\n'
+            "repo = Path(sys.argv[sys.argv.index('--path') + 1])\n"
+            f'outputs = {self.outputs!r}\n'
+            f'metadata = repo / {str(self.metadata.relative_to(self.repo))!r}\n'
+            "if '--import' in sys.argv:\n"
+            f'    for name in outputs: (repo / name).write_bytes({self.png!r})\n'
+            f'    metadata.write_bytes({self.generated!r})\n'
+            "    if mode == 'unknown': (repo / 'unreviewed.png').write_bytes(b'keep this file')\n"
+            "    if mode == 'changed-params': metadata.write_bytes(metadata.read_bytes().replace(b'tangents=true', b'tangents=false'))\n"
+            "elif '--export-pack' in sys.argv:\n"
+            '    assert all((repo / name).exists() for name in outputs)\n'
+            "    assert b'uid=' in metadata.read_bytes()\n"
+            "    Path(sys.argv[-1]).write_bytes(struct.pack('<4s4I', b'GDPC', 2, 4, 6, 3))\n"
+            "else: sys.exit(2)\n"
+        )
+        self.engine.chmod(0o755)
+
+    def export(self):
+        with patch.object(MODULE, 'ROOT', self.host), \
+             patch.object(MODULE, 'bundle_notices') as notices, \
+             contextlib.redirect_stdout(io.StringIO()):
+            try:
+                MODULE.export(self.repo, str(self.engine))
+            finally:
+                self.notice_calls = notices.call_count
+
+    def test_verified_outputs_are_packed_before_cleanup_and_second_export_is_clean(self):
+        for attempt in range(2):
+            with self.subTest(attempt=attempt):
+                self.export()
+                self.assertEqual(self.notice_calls, 1)
+                self.assertEqual(self.metadata.read_bytes(), self.original)
+                self.assertFalse(any((self.repo / name).exists() for name in self.outputs))
+                self.assertEqual(subprocess.check_output(
+                    ['git', 'status', '--porcelain'], cwd=self.repo), b'')
+                proof = json.loads((self.host / 'android/app/src/main/assets/lumo_game_source.json').read_text())
+                self.assertEqual(proof['revision'], self.revision)
+                self.assertEqual(proof['engine'], '4.6.3')
+
+    def test_unreviewed_import_output_still_fails_final_dirty_source_gate(self):
+        self.mode.write_text('unknown')
+        with self.assertRaisesRegex(RuntimeError, 'Godot import changed sources'):
+            self.export()
+        self.assertEqual(self.notice_calls, 0)
+        self.assertEqual((self.repo / 'unreviewed.png').read_bytes(), b'keep this file')
+        self.assertEqual(self.metadata.read_bytes(), self.original)
+        self.assertFalse(any((self.repo / name).exists() for name in self.outputs))
+
+    def test_import_parameter_change_aborts_without_removing_any_generated_file(self):
+        self.mode.write_text('changed-params')
+        with self.assertRaisesRegex(RuntimeError, 'only generated UID'):
+            self.export()
+        self.assertEqual(self.notice_calls, 0)
+        self.assertTrue(all((self.repo / name).exists() for name in self.outputs))
+        self.assertIn(b'tangents=false', self.metadata.read_bytes())
+
+    def test_wrong_engine_is_rejected_before_import(self):
+        self.mode.write_text('wrong-engine')
+        with self.assertRaisesRegex(RuntimeError, 'Godot 4.6.3 required'):
+            self.export()
+        self.assertEqual(self.notice_calls, 0)
+        self.assertEqual(self.metadata.read_bytes(), self.original)
+        self.assertFalse(any((self.repo / name).exists() for name in self.outputs))
+        self.assertFalse((self.host / 'android/app/src/main/assets/lumo_game.pck').exists())
+
+
 class GeneratedMeshyGateTexturesTests(unittest.TestCase):
     """Regression for Godot extracting three in-GLB JPEGs beside the model."""
 

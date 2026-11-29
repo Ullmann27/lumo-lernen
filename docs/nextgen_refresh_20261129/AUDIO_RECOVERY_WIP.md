@@ -1,4 +1,4 @@
-# Audio completion recovery — reconstructed WIP
+# Audio-Abschluss – erfolgreiche Wiederaufnahme und historische Rekonstruktion
 
 Date: 2026-11-29.
 
@@ -12,7 +12,11 @@ The fixture defects were resolved without broadening the production speech archi
 
 These are simulated native-method/event tests and Flutter widget tests. They are not evidence of physical Android microphone recognition, audible speaker output or acoustic echo cancellation. The original recovery history and previously failed attempts are retained below for traceability.
 
-## Status and provenance
+## Historischer Wiederherstellungsstand (vor den oben bestandenen Prüfungen)
+
+Die nachfolgenden damaligen Einschränkungen und Fortsetzungsaufträge sind als historische Dokumentation erhalten. Sie beschreiben den isolierten Wiederherstellungscommit, nicht den später geprüften Integrationsstand. Die oben genannten 96 Tests und der separate Baby-Lumo-UI-Bericht bilden den aktuellen Abschluss.
+
+### Status and provenance
 
 This is an isolated recovery candidate based on **af6bdda7eeeb26b54bfaac198298fd033a7640af** (base tree **674b08e95ba68befe88a5f96b35da8f411765f31**). The development executor became unavailable and was recreated with an empty workspace. The additional local changes had not yet reached the previously secured refresh branch.
 

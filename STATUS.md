@@ -1,14 +1,14 @@
-# LUMO NextGen · Integrationskandidat 2103 · 29.11.2026
+# LUMO NextGen · Integrationskandidat 2104 · 29.11.2026
 
-Isolierter Arbeitszweig `refresh/lumo-nextgen-20261129`, Draft-PR #558; Version `0.15.20+2103`; Godot `c8c1ed222f73496290fbb4e0a3a24e13689586a4` / Engine 4.6.3. Kein Main-Merge.
+Isolierter Arbeitszweig `refresh/lumo-nextgen-20261129`, Draft-PR #558; Version `0.15.21+2104`; Godot `a67345d72a5c055d56fa4447c964a02deddc564e` / Engine 4.6.3. Kein Main-Merge.
 
-Umgesetzt: suchbare Lernwerkstatt mit 40 lokalen Stationen/120 Schritten, sechs echte Modelltypen in acht Stationen, Integration des originalen Baby Lumo, nach tatsächlichem Audioauftrag abgesicherter Sprachabschluss und kindgerechter Header. Native Änderungen: geprüfter Materialadapter, lesbar skalierte Wertebalken und Fahrzeugkarten. Sternenretter ist ein separater produzierter Drei-LOD-Pilot, noch kein auswählbares Rennfahrzeug.
+Umgesetzt: suchbare Lernwerkstatt mit 40 lokalen Stationen/120 Schritten, sechs echten Modelltypen in acht Stationen, originale Baby-Lumo-Integration, vollständige eigene Audioantwort vor freiwilligem erneutem Zuhören und kindgerechter Header. Native Änderungen: geprüfter Materialadapter, lesbar skalierte Wertebalken und Fahrzeugkarten. Sternenretter ist ein eigenständig produzierter Drei-LOD-Pilot, noch kein auswählbares Rennfahrzeug.
 
-Echte Teilnachweise: Werkstatt 41 Tests, Sprachsuite 96 Tests, finale Baby-UI/Lifecycle-Suite 20 Tests mit Überschneidung; keine Addition als unabhängige Gesamtsumme. Material 90 Checks plus 9 Rendererbilder; komplette Garage 12 Rendererbilder; korrigierterPilot 202 Checks. Vollständiger vorausgehender Kandidat 2102:4.237 Fluttertests bestanden/193 übersprungen, native Gates und signierter Bau erfolgreich; Android-Abschluss beim Schreiben noch offen. Diese Ergebnisse ersetzen NICHT die Abnahme von 2103.
+Nachweise: Werkstatt 41 Tests; Sprachsuite 96; finale Baby-UI/Lifecycle-Suite 20 mit Überschneidung. Material 90 Checks und neun Rendererbilder; finale vollständige Garage zwölf Bilder; korrigierter Pilot 202 Checks und drei Rendererbilder. Vollständige Flutter-Suite des Kandidaten 2103: 4.272 bestanden, 193 übersprungen. Android-Probe-Korrekturen: 70 Tests ohne Skip, mit Original-XML und echter OCR des unveränderten Original-PNG.
 
-Das neue konsistente Request-Manifest startet die vollständige vorhandene 2103-Build-/Signatur-/Android-Tour-/Backup-/Update-/Publikationskette. Alle Gates bleiben verbindlich. Öffentlichen Download erst nach tatsächlicher Release-, Asset- und Provenienzprüfung nennen.
+2102 wurde gebaut, seine Android-Tour scheiterte; keine Freigabe. 2103 bestand die vollständige Flutter-Suite, scheiterte aber am engen Import-Cleanup für den neuen Pin und am alten StandardMaterial3D-Testvertrag. 2104 korrigiert die belegten Ursachen und muss die vollständige vorhandene Build-/Signatur-/Android-/Backup-/Update-/Publikationskette erneut bestehen. Keine frühere APK als diesen Stand ausgeben.
 
-[Gesamtplan](docs/nextgen_refresh_20261129/MASTERPLAN.md) · [16-Ergebnis-Abdeckung](docs/nextgen_refresh_20261129/DELIVERY_COVERAGE.md) · [Sitzungsübergabe](docs/44_integration/SESSION_HANDOFF.md)
+[Gesamtplan](docs/nextgen_refresh_20261129/MASTERPLAN.md) · [16-Ergebnis-Abdeckung](docs/nextgen_refresh_20261129/DELIVERY_COVERAGE.md) · [Prüfbericht](docs/nextgen_refresh_20261129/VALIDATION.md) · [Sitzungsübergabe](docs/44_integration/SESSION_HANDOFF.md)
 
 ## Vorherige Statusmeldungen (historisch)
 

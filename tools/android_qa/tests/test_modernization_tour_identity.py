@@ -12,6 +12,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 from PIL import Image
 
@@ -105,6 +106,125 @@ class TourLabelTests(unittest.TestCase):
                  {'package': package, 'text': '', 'content-desc': 'Deutsch\nLesen'},
                  {'package': 'com.android.systemui', 'text': '12:00', 'content-desc': ''}]
         self.assertEqual(TOUR_MODULE.labels(nodes), ['Mathematik', 'Deutsch', 'Lesen'])
+
+
+class TourWorkshopRouteTests(unittest.TestCase):
+    """Actual build-2102 XML must remain reachable through the full model gate."""
+
+    def exercise(self, *, missing=None, returned=True):
+        fixture = ROOT / 'tools/android_qa/tests/fixtures/nextgen_2102/workshop_hub.xml'
+        hub = [dict(node.attrib) for node in ET.parse(fixture).iter('node')]
+        package = TOUR_MODULE.PACKAGE
+        state = {'page': 'home'}
+        taps, captures, backs = [], [], []
+
+        def captions(*values):
+            return [{'package': package, 'text': text} for text in values]
+
+        def nodes(*_):
+            visible = {
+                'home': captions('Start', 'Lernen') if returned else [],
+                'hub': hub,
+                'example': captions('Jetzt gemeinsam bauen'),
+                'model': captions('Dein Zehnerfeld', 'Mein Modell prüfen'),
+            }[state['page']]
+            return [node for node in visible if missing not in
+                    (node.get('text', ''), node.get('content-desc', ''))]
+
+        def tap(_out, label, _tag, **_kwargs):
+            taps.append(label)
+            if state['page'] == 'home':
+                self.assertEqual(label, 'Lumos Lernatelier · gemeinsam bauen')
+                state['page'] = 'hub'
+            elif state['page'] == 'hub':
+                matches = [node for node in hub
+                           if label in node.get('content-desc', '').splitlines()
+                           and node.get('clickable') == node.get('enabled') == 'true']
+                self.assertEqual(len(matches), 1, 'Use the recorded enabled model card')
+                state['page'] = 'example'
+            elif state['page'] == 'example':
+                self.assertEqual(label, 'Jetzt gemeinsam bauen')
+                state['page'] = 'model'
+            else:
+                self.fail(f'Unexpected tap on {state["page"]}: {label}')
+
+        def adb(*args):
+            self.assertEqual(args, ('shell', 'input', 'keyevent', '4'))
+            backs.append(state['page'])
+            state['page'] = {'model': 'hub', 'hub': 'home'}[state['page']]
+
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(TOUR_MODULE.live, 'live_nodes', side_effect=nodes), \
+                patch.object(TOUR_MODULE.probe, 'flutter_tap', side_effect=tap), \
+                patch.object(TOUR_MODULE.probe, 'capture_flutter_ready',
+                             side_effect=lambda _out, tag: captures.append(tag)), \
+                patch.object(TOUR_MODULE.base, 'adb', side_effect=adb), \
+                patch.object(TOUR_MODULE, 'alive', return_value=True), \
+                patch.object(TOUR_MODULE.time, 'sleep'):
+            result = TOUR_MODULE._atelier_roundtrip(Path(folder))
+        return result, taps, captures, backs
+
+    def test_recorded_workshop_reaches_example_model_and_flutter_return(self):
+        result, taps, captures, backs = self.exercise()
+        self.assertEqual(taps, ['Lumos Lernatelier · gemeinsam bauen',
+                               'Die Zehnerbrücke', 'Jetzt gemeinsam bauen'])
+        self.assertEqual(captures, ['11_atelier_hub', '12_atelier_beispiel',
+                                    '13_atelier_zehnerbruecke'])
+        self.assertEqual(backs, ['model', 'hub'])
+        self.assertEqual(result['observed'], ['Hub', 'Worked example',
+                         'Interactive ten-frame', 'Model check', 'Flutter return'])
+
+    def test_missing_actual_hub_heading_is_still_a_hard_failure(self):
+        with self.assertRaisesRegex(RuntimeError, 'Lumos Lernwerkstatt'):
+            self.exercise(missing='Lumos Lernwerkstatt')
+
+    def test_missing_model_or_model_check_is_still_a_hard_failure(self):
+        for caption in ('Dein Zehnerfeld', 'Mein Modell prüfen'):
+            with self.subTest(caption=caption), self.assertRaisesRegex(RuntimeError, caption):
+                self.exercise(missing=caption)
+
+    def test_no_flutter_navigation_after_return_is_still_a_hard_failure(self):
+        with self.assertRaisesRegex(RuntimeError, 'navigation unavailable'):
+            self.exercise(returned=False)
+
+    def test_recorded_bridge_card_is_pressed_at_its_actual_live_bounds(self):
+        fixture = ROOT / 'tools/android_qa/tests/fixtures/nextgen_2102/workshop_hub.xml'
+        nodes = [dict(node.attrib) for node in ET.parse(fixture).iter('node')]
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(TOUR_MODULE.probe.live, 'live_nodes', return_value=nodes), \
+                patch.object(TOUR_MODULE.probe, 'recover_launcher_dialog', return_value=False), \
+                patch.object(TOUR_MODULE.base, 'adb') as adb, \
+                patch.object(TOUR_MODULE.probe.time, 'sleep'):
+            TOUR_MODULE.probe.flutter_tap(Path(folder), 'Die Zehnerbrücke',
+                                          'recorded-bridge', scroll_attempts=5)
+        # Actual artifact bounds [42,1802][1038,2337], not guessed screen fractions.
+        adb.assert_called_once_with('shell', 'input', 'swipe',
+                                    '540', '2069', '540', '2069', '120')
+
+
+@unittest.skipUnless(shutil.which('tesseract'), 'tesseract OCR is required')
+class TourSkyPostReturnTests(unittest.TestCase):
+    """Read the unmodified failed-tour screenshot, never an invented caption."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.png = (ROOT / 'tools/android_qa/tests/fixtures/nextgen_2102/skypost_return.png').read_bytes()
+
+    def test_complete_visible_return_caption_is_found_inside_the_actual_button(self):
+        point = TOUR_MODULE._read_garage_footer(
+            self.png, 'Zur Spielewelt', min_y=.04, max_y=.995)
+        self.assertIsNotNone(point)
+        # The recorded PNG's full cyan return button lies within this rectangle.
+        # Production code derives its press from OCR word bounds, never this box.
+        self.assertTrue(74 < point[0] < 1006 and 1674 < point[1] < 1806, point)
+
+    def test_similar_but_absent_caption_cannot_be_used_as_a_return(self):
+        self.assertIsNone(TOUR_MODULE._read_garage_footer(
+            self.png, 'Zur Bauwelt', min_y=.04, max_y=.995))
+
+    def test_new_white_text_read_still_respects_the_requested_vertical_band(self):
+        self.assertIsNone(TOUR_MODULE._read_garage_footer(
+            self.png, 'Zur Spielewelt', min_y=.8, max_y=.995))
 
 
 

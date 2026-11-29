@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_reviewed_nextgen_pins_restore_exact_tree (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_reviewed_nextgen_pins_restore_exact_tree) (pin='c8c1ed222f73496290fbb4e0a3a24e13689586a4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c16c99e76f6/lumo-lernen/scripts/tests/test_recovered_import_cleanup.py", line 128, in test_reviewed_nextgen_pins_restore_exact_tree
+    self.assertEqual(self.metadata.read_bytes(), META)
+AssertionError: b'[re[41 chars]ne"\nuid="uid://babc123"\npath="res://scene.sc[41 chars]ue\n' != b'[re[41 chars]ne"\npath="res://scene.scn"\n\n[params]\nmeshe[20 chars]ue\n'
+
+======================================================================
+FAIL: test_reviewed_nextgen_pins_restore_exact_tree (scripts.tests.test_recovered_import_cleanup.RecoveredImportTests.test_reviewed_nextgen_pins_restore_exact_tree) (pin='a67345d72a5c055d56fa4447c964a02deddc564e')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8c16c99e76f6/lumo-lernen/scripts/tests/test_recovered_import_cleanup.py", line 128, in test_reviewed_nextgen_pins_restore_exact_tree
+    self.assertEqual(self.metadata.read_bytes(), META)
+AssertionError: b'[re[41 chars]ne"\nuid="uid://babc123"\npath="res://scene.sc[41 chars]ue\n' != b'[re[41 chars]ne"\npath="res://scene.scn"\n\n[params]\nmeshe[20 chars]ue\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=2)

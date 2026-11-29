@@ -1,0 +1,34 @@
+2026-11-29T14:46:35.2130144Z [TourEvidence] {"step": "apk-identity", "ok": true, "apk_sha256": "627b9ef9ba5ddce849465461799df3c46bdbb3998e09145c4acc9e812d04e73c", "flutter_source_commit": "0354776482013480e889b52c9f1b00a641ac9b45", "godot_revision": "76e9da9c572ddfdb050a7e5f7da3479cf8086515", "godot_pck_sha256": "aaadd01861974006763262a0bc9c41e7b5ff0b63544d3d6dd9a516f014158854", "versionName": "0.15.19", "versionCode": 2102, "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702", "checks": {"sha256_matches_provenance": true, "sha256_matches_build_sums": true, "flutter_source_is_this_commit": true, "tracked_source_clean": true, "godot_revision_is_pinned": true, "signing_certificate": true, "version_matches_pubspec": true, "x86_64_native_code": true}}
+2026-11-29T14:47:20.5092801Z [TourEvidence] {"step": "launch", "ok": true}
+2026-11-29T14:47:55.1302514Z [TourEvidence] {"step": "onboarding", "ok": true}
+2026-11-29T14:48:02.5588717Z [TourEvidence] {"step": "navigate-start", "ok": true, "label": "Start"}
+2026-11-29T14:48:36.3806217Z [TourEvidence] {"step": "atelier-roundtrip", "ok": false, "error": "RuntimeError: Atelier hub did not show actual Flutter text 'Lumos Lernatelier'"}
+2026-11-29T14:48:45.3591380Z [TourEvidence] {"step": "navigate-lernen", "ok": false, "label": null, "visible_labels": 18}
+2026-11-29T14:49:00.7655135Z [TourEvidence] {"step": "navigate-spiele", "ok": false, "label": null}
+2026-11-29T14:49:58.3667938Z [TourEvidence] {"step": "open-kart", "ok": false, "label": null}
+2026-11-29T14:49:58.4091936Z [TourEvidence] {"step": "learning-state-after-kart", "ok": true, "profile": {"id": "1795963661202693", "name": "LumoTest", "age": 7, "grade": 1, "createdAt": "2026-11-29T14:47:41.202693"}, "learning_keys_compared": 2, "learning_keys_added": []}
+2026-11-29T14:50:04.9681232Z [TourEvidence] {"step": "lernen-usable-after-kart", "ok": false, "error": "RuntimeError: The Lernen tab is not tappable after the Kart"}
+2026-11-29T14:50:17.1969453Z [TourEvidence] {"step": "profile-after-kart", "ok": false, "error": "RuntimeError: The Start tab is not tappable after the Kart"}
+2026-11-29T14:50:28.4950382Z [TourEvidence] {"step": "restart-keeps-learning-state", "ok": true, "profile": {"id": "1795963661202693", "name": "LumoTest", "age": 7, "grade": 1, "createdAt": "2026-11-29T14:47:41.202693"}, "learning_keys_compared": 2, "learning_keys_added": []}
+2026-11-29T14:50:37.6416339Z [TourEvidence] {"step": "display-fold_offen", "ok": true, "size": "1812x2176@420"}
+2026-11-29T14:50:45.8955560Z [TourEvidence] {"step": "display-fold_aussen", "ok": true, "size": "904x2316@420"}
+2026-11-29T14:50:54.0675022Z [TourEvidence] {"step": "display-quer", "ok": true, "size": "2400x1080@420"}
+2026-11-29T14:53:42.9772049Z [TourEvidence] {"step": "skypost-roundtrip", "ok": false, "error": "RuntimeError: Sternenpost-Schaltfläche fehlt: Zur Spielewelt"}
+2026-11-29T14:53:45.1861706Z   "error": "RuntimeError: Hard failure: crashes=0 failed=['atelier-roundtrip', 'navigate-lernen', 'navigate-spiele', 'open-kart', 'lernen-usable-after-kart', 'profile-after-kart', 'skypost-roundtrip'] not_reached=['start-kart-race', 'race-running', 'race-hud', 'race-drive', 'pause-menu', 'return-from-kart', 'showroom-after-race'] alive=True",
+2026-11-29T14:54:55.7518255Z [NativeStart] id=run weg=ui getippt=True geladen=True nach_s=5.2 spielprozess_am_ende=True auffaellig={}
+2026-11-29T14:56:04.5205976Z [NativeStart] id=quiz weg=ui getippt=True geladen=True nach_s=5.3 spielprozess_am_ende=True auffaellig={}
+2026-11-29T14:57:15.3618213Z [NativeStart] id=memory weg=ui getippt=True geladen=True nach_s=5.2 spielprozess_am_ende=True auffaellig={}
+2026-11-29T14:58:24.6610556Z [NativeStart] id=chess weg=ui getippt=True geladen=True nach_s=5.4 spielprozess_am_ende=True auffaellig={}
+2026-11-29T14:59:30.8541730Z [NativeStart] id=kart weg=ui getippt=True geladen=True nach_s=10.3 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:00:39.2407720Z [NativeStart] id=stars weg=ui getippt=True geladen=True nach_s=5.5 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:01:46.0721697Z [NativeStart] id=cards weg=ui getippt=True geladen=True nach_s=5.3 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:02:53.2130700Z [NativeStart] id=world weg=ui getippt=True geladen=True nach_s=10.5 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:04:00.8461873Z [NativeStart] id=puzzle weg=ui getippt=True geladen=True nach_s=5.4 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:05:09.8738055Z [NativeStart] id=rhythm weg=ui getippt=True geladen=True nach_s=5.4 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:06:33.1071937Z [NativeStart] id=treasure weg=ui getippt=False geladen=False nach_s=None spielprozess_am_ende=False auffaellig={} app_text=["Lumo Spielewelt", "1 Sterne", "Dein nächstes Abenteuer"] tippfehler=RuntimeError: No enabled live Flutter control: Schatzsuche. Rätsel. Hinweise. Schätze! Spielen
+2026-11-29T15:07:56.8789683Z [NativeStart] id=settlement weg=ui getippt=False geladen=False nach_s=None spielprozess_am_ende=False auffaellig={} app_text=["Lumo Spielewelt", "1 Sterne", "Dein nächstes Abenteuer"] tippfehler=RuntimeError: No enabled live Flutter control: Dorf & Wirtschaft. Versorge dein Dorf, baue Häuser und hilf deinen Nachba
+2026-11-29T15:09:20.2396065Z [NativeStart] id=build weg=ui getippt=False geladen=False nach_s=None spielprozess_am_ende=False auffaellig={} app_text=["Lumo Spielewelt", "1 Sterne", "Dein nächstes Abenteuer"] tippfehler=RuntimeError: No enabled live Flutter control: Bauwelt. Bauen. Gestalten. Deiner Fantasie sind keine Grenzen gesetzt! Sp
+2026-11-29T15:10:28.4200562Z [NativeStart] id=run-abenteuer weg=ui-button getippt=True geladen=True nach_s=10.4 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:11:39.7993210Z [NativeStart] id=games weg=ui-button getippt=True geladen=True nach_s=5.3 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:12:36.2364583Z [NativeStart] id=run-intent weg=intent getippt=True geladen=True nach_s=5.4 spielprozess_am_ende=True auffaellig={}
+2026-11-29T15:12:36.3072376Z ##[error]The process '/usr/bin/sh' failed with exit code 1

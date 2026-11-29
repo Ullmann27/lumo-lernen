@@ -5,7 +5,7 @@ Stand: 29. November 2026. Aktiver Auftrag: Gesamtrefresh von LUMO Lernen, Kart u
 - Flutter: 15dd5623ff1ed1152a87f2575af5b612df6fe53f, Version 0.15.18+2101; tatsächliche Basis integration/lumo-final-release-20261126.
 - Godot: 76e9da9c572ddfdb050a7e5f7da3479cf8086515; tatsächliche Basis integration/lumo-learning-tangents-20261127; Engine 4.6.3.
 - Isolierte Remotezweige refresh/lumo-nextgen-20261129, Draft-PRs Flutter #558 und Godot #233. Kein Main-Merge.
-- Geprüfter Flutter-Zwischenstand ed442ae1c884c3271743b6a8efab93e2e1521c5c; Godot-Laufzeitänderung c8c1ed222f73496290fbb4e0a3a24e13689586a4.
+- Letzter vollständiger Flutter-Test auf 02e1ccfe32777fc8128068d5a9a1422c55858d95: 4.272 bestanden / 193 übersprungen. Neuer 2104-Godot-Pin: a67345d72a5c055d56fa4447c964a02deddc564e; Produktänderungen stammen aus c8c1ed2, neuer Pin ergänzt den korrigierten Produktionsfahrzeugtest und dessen Workflow.
 - Lokale und Remote-Commits können durch Git-Data-Publikation unterschiedliche Commit-IDs haben; identische vollständige Git-Trees werden vor jedem Ref-Update geprüft. Kein Force-Push.
 
 ## Abgeschlossene Module
@@ -15,13 +15,15 @@ Stand: 29. November 2026. Aktiver Auftrag: Gesamtrefresh von LUMO Lernen, Kart u
 4. **Godot-Buildgate:** Sieben Python-Tests schützen die exakte Godot-Version 4.6.3 vor versehentlicher Verwendung eines vorhandenen anderen Host-Builds.
 5. **Kart-Material:** 90 Prüfungen plus neun echte Godot-Rendererbilder; komplette Garage und Werkstatt mit zwölf Bildern geprüft. Meshy-Produktionsworkflow mit tatsächlichen GLB-Imports erfolgreich. Detailstatus im Rendererbericht.
 6. **Eigener Sternenretter:** Blender-Skript, editierbare Quelle, drei UV-/PBR-GLBs mit 22.790/10.918/3.990 Dreiecken, unabhängige Godot-Studioszene. 202 Import-/Vertragschecks sowie drei echte Godot-Bilder bestanden. Noch keine Fleet-Registrierung oder Renn-/Kollisionsabnahme.
-7. **Kleine Garagenkorrektur:** In echten Telefonbildern nachgewiesene Schrift-Skalierung der Wertebalken korrigiert; erneuter vollständiger Garagen-Rendererlauf 46275693839 wird ausgewertet.
+7. **Kleine Garagenkorrektur:** In echten Telefonbildern nachgewiesene Schrift-Skalierung der Wertebalken korrigiert; finaler vollständiger Garagen-Rendererlauf 46276789328 mit zwölf Bildern erfolgreich und visuell geprüft.
 
 ## Laufende Integration
-- Kandidat 0.15.19+2102 gehört zu Flutter 0354776482013480e889b52c9f1b00a641ac9b45 und altem Godot-Pin 76e9. Er enthält die erste Welle, NICHT die späteren Modelle/gesamte Antwortbestätigung.
-- Workflow 46272889121: Fokus-, native Vertrags-, komplette Flutter-Tests, controls/racing/world und signierter APK-Bau erfolgreich; Android-Tour und restlicher Abschlussstand werden frisch abgefragt. Keine Veröffentlichung behauptet, solange Release/Asset/Provenienz nicht geprüft sind.
-- Der neue Kandidat 0.15.20+2103 paart die neuen Flutter-Quellen exakt mit Godot c8c1ed222f73496290fbb4e0a3a24e13689586a4. Der vollständige Workflow wird über das neue konsistente Request-Manifest gestartet. Gates für Tests, native Spiele, Signatur, Sicherung/Update, Android-Tour und Veröffentlichung bleiben vollständig erhalten.
-- Baby-Lumo-Kopfbereich ist vereinfacht; weitere 20 überlappende Layout-/Capture-/Lifecycle-Tests bestanden. Elternhinweise bleiben aufklappbar, Freigaben unverändert. Der Audio-Kern blieb dabei unverändert.
+- 2102: ursprünglicher Flutter-Stand 0354776482013480e889b52c9f1b00a641ac9b45 / Godot 76e9; 4.237 Flutter-Tests erfolgreich, 193 übersprungen; alle nativen Gruppen und signierter Bau erfolgreich. Android-Tour fehlgeschlagen, Publikation übersprungen.
+- 2103: 02e1ccfe32777fc8128068d5a9a1422c55858d95 / Godot c8c1ed2; 4.272 Flutter-Tests erfolgreich, 193 übersprungen. Exporter und Racing-Test blockierten korrekt, Android-Tour übersprungen. Kein neuer APK-Download behauptet.
+- 2104: 0.15.21+2104, Godot a67345d72a5c055d56fa4447c964a02deddc564e. Exakte Hash-/Importkorrektur, richtige UI-Selektoren und gemessene Sternenpost-OCR sowie strenger Materialvertrag. Enger Import-Cleanup: 71 Regressionen ohne ResourceWarning erfolgreich; exakte drei GLBs und ursprünglicher Import beider freigegebenen Pins bytegleich geprüft. Ein zusätzlicher lokaler Engineversuch wurde vom Betriebssystem beendet und wird nicht als bestanden gezählt. Nächstes Modul: vollständige Build-/Android-Abnahme verfolgen und alle tatsächlich verbleibenden Fehler lösen.
+- Android-Probes: 70 Tests ohne Skip; echte XML/PNG-Fixtures und unveränderte Originalberichte im Diagnosepaket. Keine Wallet-, Rennen-, Start-, Rückkehr-, Backup-, Update- oder Provenienzprüfung entfernt.
+- Baby-Lumo-Kopfbereich vereinfacht; 20 überlappende Layout-/Capture-/Lifecycle-Tests bestanden. Elternhinweise bleiben erreichbar, Freigaben unverändert.
+- Produktionsdossier: Pfeil-Glyphen und unpassende Fünfspaltenbreiten aus unabhängiger Sichtprüfung korrigiert. Neuer Entwurf erneut in visueller Prüfung. Finale Inhalte erst nach tatsächlichem CI-Endstand.
 
 ## Verträge und Zuständigkeit
 Keine neuen CharacterCore-, EquipmentComponent-, melee_core-, Kampf- oder SmartObject-Signale. Diese fremden Projektkomponenten werden nicht erfunden.
@@ -42,3 +44,6 @@ Engine: /tmp/lumo-nextgen-godot-4.6.3/Godot_v4.6.3-stable_linux.x86_64.
 3. Vollständige 16-Ergebnis-Abdeckung, Audits, Produktionsaufträge und Originalbilder zu geprüftem PDF und ZIP zusammenstellen; SHA-256-Manifest und exakte Diffs beider Repositories beilegen.
 4. STATUS.md/CONTINUE.md und PR-Beschreibungen aktualisieren; abgeschlossene Quellen und Dateien sichern.
 Die verbleibende Serienproduktion aller Fahrzeuge, aller Lernhilfen/Videos und physische Fold7-60-FPS-Abnahme bleibt ausdrücklich ein präziser Produktionsauftrag.
+
+## Letzter abgeschlossener nativer Prüfblock
+Godot a67345d7: vollständiger Meshy-Runtime-Workflow 46279416733 erfolgreich, darunter 518 echte Produktionsfahrzeug-Assertions. Originalartefakt heruntergeladen und SHA-256 abgeglichen. Kein neuer Signal- oder Node-Vertrag; Quellen für 2104 unverändert exakt gepinnt.

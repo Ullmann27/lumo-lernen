@@ -1,4 +1,6 @@
-# LUMO NextGen – verified first-wave build
+# Historischer Wiederherstellungscheckpoint – erste Welle 2102
+
+**Historische Momentaufnahme vor dem anschließenden 2103-/2104-Abschluss.** Die darin genannten nächsten Schritte wurden später teilweise umgesetzt und neu geprüft. Maßgeblich für den aktuellen Kandidaten sind `VALIDATION.md` und `docs/44_integration/SESSION_HANDOFF.md`; die folgenden ursprünglichen Angaben bleiben als Wiederherstellungsprotokoll erhalten.
 
 29 November 2026. Environment reset after the first verified checkpoint. The source tree af6bdda7eeeb26b54bfaac198298fd033a7640af remains durable. This build candidate adds only consistent 2102 manifests and the reviewed isolated-branch workflow entry. Main is unchanged.
 
