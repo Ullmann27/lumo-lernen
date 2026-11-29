@@ -1,0 +1,79 @@
+00:00 +0: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart
+00:00 +0: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Godot-Geist wird gelesen: Name, Strecke, Zeit, Textform
+00:00 +1: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Windwerk-Geist zeigt den Namen der neuen Rennstrecke
+00:00 +2: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Neue Streckennamen und Aufzeichnungsrevision bleiben beim Teilen erhalten
+00:00 +3: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Gerundete Zehntelsekunden werden in die nächste Minute übernommen
+00:00 +4: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: leere, zu große und fremde Dateien werden abgelehnt
+00:00 +5: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: jedes gekippte Byte und jede Kürzung wird abgelehnt
+00:00 +6: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: neueres Format bekommt einen Aktualisieren-Hinweis
+00:00 +7: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Name mit Steuerzeichen wird trotz gültiger Prüfsumme abgelehnt
+00:00 +8: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friend_ghost_test.dart: Startoption nur in der geprüften Textform
+00:00 +9: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart
+00:02 +9: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: WLAN-Spiel ist ohne Elternfreigabe aus und bleibt beim Speichern erhalten
+00:02 +10: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: Geister-Duell ist ohne Elternfreigabe aus und unabhängig vom WLAN-Spiel
+00:02 +11: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: Die Einladung kennt alle 20 Kart-Strecken beim Namen
+00:02 +12: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: Elternbereich erklärt, was geteilt wird, und schaltet WLAN frei
+00:03 +13: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: Ohne Elternfreigabe zeigt ein angekommener Geist weder Namen noch Start
+00:03 +14: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_friends_ui_test.dart: Einladung zeigt Freund, Strecke und Zeit; Ablehnung freundlich
+00:03 +15: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_track_catalog_sync_test.dart
+00:04 +15: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_track_catalog_sync_test.dart: Accepts a complete, successful catalog manifest
+00:04 +16: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_track_catalog_sync_test.dart: Rejects missing host tracks and unrecognized native additions
+00:04 +17: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_track_catalog_sync_test.dart: Rejects renamed and duplicated native entries
+00:04 +18: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/kart_track_catalog_sync_test.dart: Rejects failed, truncated or malformed native evidence
+00:04 +19: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart
+00:05 +19: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: forty authored guides have complete local examples and real exercise targets
+00:05 +20: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: all twenty direct module entries target existing builders
+00:05 +21: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: all sixty existing projects remain individually reachable in their own class
+00:05 +22: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: cross-grade browsing cannot launch profile-scoped native modules or locked labs
+00:05 +23: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: search handles case, umlauts, multiple words and explicit empty results
+00:05 +24: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: spelling self-check preserves required capitals and decimals are marked as extension
+00:05 +25: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart
+00:05 +25: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: existing learning model remains reachable through the new hub
+00:07 +26: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: guide self-check does not award mastery and leads to the exact real unit
+00:07 +27: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:08 +28: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:08 +29: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: empty searches recover without changing the selected class
+00:08 +30: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(320.0, 740.0) with text scale 2.0
+00:08 +31: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(840.0, 720.0) with text scale 1.0
+00:08 +32: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(915.0, 412.0) with text scale 1.4
+00:09 +33: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart
+00:09 +33: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: six explicit model types bind eight existing guides without text parsing
+00:09 +34: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock has a moving hour hand and wraps forward and backward at twelve
+00:09 +35: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: invalid token orders and unreachable clock targets fail metadata validation
+00:09 +36: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:10 +37: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: multiplication gives every plate equal real counters
+00:10 +38: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: division rejects neither experimenting nor conservation of twelve
+00:11 +39: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: fraction changes equal partitions of the same whole and shows equivalence
+00:11 +40: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: syllables can be placed incorrectly, undone and rebuilt into Banane
+00:11 +41: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: sentence keeps words and spaces separate
+00:12 +42: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: water follows real phase order and closes its local cycle
+00:12 +43: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock taps update both actual hand values and the displayed time
+00:12 +44: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: ten-bridge-8-5 is usable at 320 dp and text scale 2
+00:12 +45: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three is usable at 320 dp and text scale 2
+00:12 +46: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: three-quarters is usable at 320 dp and text scale 2
+00:12 +47: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: build-banana-syllables is usable at 320 dp and text scale 2
+00:12 +48: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: water-cycle is usable at 320 dp and text scale 2
+00:12 +49: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock-half-past-three is usable at 320 dp and text scale 2
+00:12 +50: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three uses the wide surface without clipping
+00:12 +51: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock-half-past-three uses the wide surface without clipping
+00:13 +52: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:13 +53: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/learning/learning_workshop_models_test.dart: profile switch removes the active ungraded model
+00:13 +54: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart
+00:14 +54: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: (setUpAll)
+00:14 +54: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: a pending reply cannot adopt an older asynchronous native start
+00:14 +55: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: only confirmed own playback drives the avatar across pause and finish
+00:14 +56: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: foreign completion during failed preflight is not answer completion
+00:14 +57: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: pause error rejects a later recorded-source completion
+00:14 +58: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: resume error rejects a later recorded-source completion
+00:14 +59: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: complete answer succeeds only after every own generated segment
+00:14 +60: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: a later segment failure invalidates an earlier completed segment
+00:14 +61: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: learning audio publishes completed only for the whole answer
+00:14 +62: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: stop cannot finish a pending multi-segment answer
+00:14 +63: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: profile change cannot finish a pending multi-segment answer
+00:14 +64: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: mute cannot finish a pending multi-segment answer
+00:14 +65: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: (tearDownAll)
+00:14 +65: loading /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart
+00:15 +65: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: (setUpAll)
+00:15 +65: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:17 +66: /dev/shm/lumo_nullstand_20261129/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: (tearDownAll)
+00:17 +66: All tests passed!

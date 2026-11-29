@@ -1,0 +1,4 @@
+CLI failure-boundary checks only; no native catalog execution claimed.
+PASS: missing argument returns exit 2
+PASS: unreadable manifest returns exit 1
+PASS: malformed JSON returns exit 1

@@ -92,5 +92,47 @@ commit.
 
 Current verification of this CI addition: YAML parsed; all 33 Bash blocks passed
 `bash -n`; the unchanged Python import/version suites reran successfully
-(22 tests). The new Dart checks and the complete packaged native suite still
-require execution. No new runtime success is inferred from syntax validation.
+(22 tests). The complete packaged native suite still requires execution against the final
+combined pin. No native runtime success is inferred from syntax validation.
+
+## Fresh host verification after reconstruction
+
+The reconstructed host and its added validator were then executed again in the
+replacement environment with the same Flutter 3.44.9 / Dart 3.12.2 toolchain.
+`flutter pub get --enforce-lockfile` succeeded and `pubspec.lock` is unchanged.
+
+- 66 focused Flutter tests passed with no failures. This includes all seven
+  previously listed test files plus `test/kart_track_catalog_sync_test.dart`.
+  The run used `--concurrency=1` to avoid competing with native imports.
+- 22 Python import/version regression tests passed again.
+- The five changed/new Dart files were analyzed. A relative-import lint in the
+  new CLI was corrected to the normal package import; final analysis reports
+  no issues.
+- The final CLI was compiled and exercised with no argument, an unreadable
+  manifest and malformed JSON. It returned the required nonzero exit codes
+  (2, 1 and 1). These checks test the failure boundary, not native runtime data.
+- Static workflow verification parsed all 33 Bash blocks, compiled the embedded
+  package-evidence Python, retained all seven jobs and confirmed that the
+  reference checks run after the actual APK PCK extraction.
+
+Fresh unedited logs and the static result are committed under
+`docs/nullstand_20261129/evidence/host/`. These are new execution records;
+they do not reconstruct the inaccessible original logs.
+The actual APK-PCK runs remain separate, mandatory integration gates.
+
+## Actual native catalog comparison
+
+The final Dart CLI also passed against a manifest freshly emitted by the real
+Godot 4.6.3 engine: all 20 native IDs and display names match the host exactly.
+The manifest reports `passed: true`, includes course/record revisions and names
+the production catalog resource.
+
+This particular local native run used a component harness containing the exact
+production catalog, definitions and dependencies from native
+`05cd67d3ec863f49b1f524e536632e5a3bca30c2`. It had no replacement gameplay code
+or autoload stubs. Its scope is catalog integration, not a full-project boot,
+played race, exported PCK or device-performance acceptance. The unedited manifest,
+native log and Dart comparison log are included alongside the host evidence.
+
+The workflow independently repeats the comparison using the PCK extracted from
+the actual ARM64 APK. The component result does not bypass that package gate.

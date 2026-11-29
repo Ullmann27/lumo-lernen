@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../lib/features/kart_friends/kart_friend_ghost.dart';
+import 'package:lumo_lernen/features/kart_friends/kart_friend_ghost.dart';
 
 /// Compare the real engine's catalog with the labels used by invitations.
 List<String> nativeTrackCatalogErrors(Object? document) {

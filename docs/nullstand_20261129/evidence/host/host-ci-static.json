@@ -1,0 +1,17 @@
+{
+  "yaml_parsed": true,
+  "bash_blocks_parsed": 33,
+  "existing_jobs_preserved": [
+    "intelligence-tests",
+    "flutter-full",
+    "native-contracts",
+    "native-qa",
+    "apk",
+    "android-tour",
+    "publish"
+  ],
+  "package_evidence_python_compiles": true,
+  "pck_checks_follow_actual_extraction": true,
+  "new_branch_publication_disabled": true,
+  "scope": "Static CI structure and syntax only; not a native or APK execution result"
+}
