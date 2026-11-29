@@ -16,16 +16,20 @@ Godot-Strecken im Freundesgeist-Dialog.
 
 Die Dart-Änderung ist ein vorbereiteter Integrationsschritt. Ihre zwanzig
 Kennungen und sechs ergänzten Namen wurden gegen die tatsächlichen
-Godot-Kursdefinitionen geprüft. Ein Flutter-Testlauf für diesen neuen
-Checkpoint wurde wegen der nicht verfügbaren Ausführungsumgebung noch
-nicht ausgeführt. Der unveränderte bisherige Pin ist keine Aussage über
+Godot-Kursdefinitionen geprüft. Die anschließende tatsächliche Vorprüfung auf `8505ad23103e44896a3db0d34f7039f70e96c848`
+bestand 81 Flutter- und 151 native/Export-Vertragsprüfungen sowie die Prüfung
+der echten Godot-AAR und des Android-SDK. Der [Vorprüfungsbericht](ANDROID_PREFLIGHT.md)
+enthält die Originaldateien und benennt fünf Analyzer-Warnungen und 306 Hinweise;
+PCK-Export, APK und Android-Laufzeit wurden dabei noch nicht geprüft. Der unveränderte bisherige Pin ist keine Aussage über
 die Integration der neuen Strecken in eine APK.
 
 ## Nächster konkreter Build
 
 Nach Auswahl eines ausreichend geprüften Godot-Commits werden auf diesem
 eigenen Zweig der exakte Pin, die beiden APK-Anforderungsdateien und die
-Version gemeinsam aktualisiert. Die nächste freie Versionsnummer ist
+Version gemeinsam aktualisiert. Bei freigegebenen geänderten Meshy-Hüllen werden zuvor deren exakte GLB-/PNG-
+Manifeste und der gezielt gebundene Manifest-Hash im Exporter aktualisiert;
+unbekannte Importausgaben bleiben blockiert. Die nächste freie Versionsnummer ist
 unmittelbar vorher erneut am tatsächlichen Refresh- und Veröffentlichungsstand
 zu prüfen.
 
