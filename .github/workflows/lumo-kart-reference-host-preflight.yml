@@ -6,6 +6,7 @@ on:
       - .github/workflows/lumo-kart-reference-host-preflight.yml
       - scripts/quality_refresh/verify_kart_android_preflight.py
       - lib/features/kart_friends/kart_friend_ghost.dart
+      - test/kart_friends_ui_test.dart
 permissions:
   contents: read
 concurrency:
