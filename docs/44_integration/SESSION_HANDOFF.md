@@ -47,3 +47,6 @@ Die verbleibende Serienproduktion aller Fahrzeuge, aller Lernhilfen/Videos und p
 
 ## Letzter abgeschlossener nativer Prüfblock
 Godot a67345d7: vollständiger Meshy-Runtime-Workflow 46279416733 erfolgreich, darunter 518 echte Produktionsfahrzeug-Assertions. Originalartefakt heruntergeladen und SHA-256 abgeglichen. Kein neuer Signal- oder Node-Vertrag; Quellen für 2104 unverändert exakt gepinnt.
+
+## Aktiver gemeinsamer Build
+Kandidat 2104 ist als d8411342fe5b3d6127ad7aa606ee94cd04e42210 veröffentlicht, identischer lokaler Tree 38f0798ad0d6a951830d393744ed6a745224a698. Tatsächlicher Gesamtworkflow 46280581741 läuft. Der native Pin a67345d72a5c055d56fa4447c964a02deddc564e bleibt unverändert. Nachfolgende Dokumentations-/Lieferwerkzeug-Commits sind nicht die APK-Quelle.

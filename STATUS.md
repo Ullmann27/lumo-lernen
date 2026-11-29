@@ -8,6 +8,8 @@ Nachweise: Werkstatt 41 Tests; Sprachsuite 96; finale Baby-UI/Lifecycle-Suite 20
 
 2102 wurde gebaut, seine Android-Tour scheiterte; keine Freigabe. 2103 bestand die vollständige Flutter-Suite, scheiterte aber am engen Import-Cleanup für den neuen Pin und am alten StandardMaterial3D-Testvertrag. 2104 korrigiert die belegten Ursachen und muss die vollständige vorhandene Build-/Signatur-/Android-/Backup-/Update-/Publikationskette erneut bestehen. Keine frühere APK als diesen Stand ausgeben.
 
+Aktive vollständige 2104-Kette: [Lauf 46280581741](https://github.com/Ullmann27/lumo-lernen/actions/runs/46280581741), Quelle `d8411342fe5b3d6127ad7aa606ee94cd04e42210`. Eine fertige APK-Freigabe ist erst nach den tatsächlichen Endergebnissen belegt.
+
 [Gesamtplan](docs/nextgen_refresh_20261129/MASTERPLAN.md) · [16-Ergebnis-Abdeckung](docs/nextgen_refresh_20261129/DELIVERY_COVERAGE.md) · [Prüfbericht](docs/nextgen_refresh_20261129/VALIDATION.md) · [Sitzungsübergabe](docs/44_integration/SESSION_HANDOFF.md)
 
 ## Vorherige Statusmeldungen (historisch)

@@ -7,12 +7,21 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import zipfile
 
 BASES = {"lumo-lernen":"15dd5623ff1ed1152a87f2575af5b612df6fe53f",
          "lumo-godot":"76e9da9c572ddfdb050a7e5f7da3479cf8086515"}
+EVIDENCE_ARCHIVES = {
+    "material.zip": "ec99ea682d97304227c24a1ab62d089c557ab9ec6a95ae7520135b713a0b3f6d",
+    "garage.zip": "3f201074f0b7d2ff468e33d00742d4be88bb4624d63015d63f7be3fbd9187cac",
+    "sternenretter.zip": "f6d24030a7da6943e3ee83bd7b645f67d68c6a03364efa7e7d852adc965da53c",
+    "sternenretter-final.zip": "76dec6049943f27cb072cc5b173873659a0c4111e9bdbb16bd60fbe104c155b3",
+    "garage-final.zip": "51897e74d76cb8f2cc82be1fa16abc75e8a700afaed839388555cb80dc971d77",
+    "native-2104.zip": "164929fdc2896bee34d15b1ec35c9b5385d8c4b30fdb851fbeda76202db4f352",
+}
 
 def run(root: Path, *args: str, env: dict | None = None) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), *args], env=env)
@@ -33,10 +42,21 @@ def main() -> None:
     args = p.parse_args()
     workspace = args.workspace.resolve()
     remote = json.loads(args.remote_manifest.read_text())
+    apk = remote["apk"]
+    if apk.get("status") not in ("released", "blocked", "pending"):
+        raise RuntimeError("Build state must explicitly identify the APK outcome")
+    required = ("version", "versionCode", "package", "flutter_source_commit",
+                "godot_revision", "signingCertificateSha256", "sha256", "bytes",
+                "download_url", "release_url", "run_url", "abi")
+    if apk["status"] == "released":
+        if any(not apk.get(key) for key in required):
+            raise RuntimeError("Released APK has incomplete identity/provenance")
+    elif not apk.get("reason") or not apk.get("run_url"):
+        raise RuntimeError("Unreleased APK needs its actual reason and workflow URL")
     with tempfile.TemporaryDirectory(prefix="lumo-delivery-") as temp:
         payload = Path(temp)
         meta = {"repositories":{}, "scope":"Exact deltas; not full clones.",
-                "apk":remote.get("apk",{}),
+                "apk":apk,
                 "excluded":"No credentials, keys, SDK caches, .godot cache or unrelated workspace data."}
         patches = payload/"patches"
         patches.mkdir()
@@ -46,19 +66,19 @@ def main() -> None:
             if dirty:
                 raise RuntimeError(f"Uncommitted data: {name}\n{dirty}")
             head = run(root,"rev-parse","HEAD").decode().strip()
-            tree = run(root,"rev-parse","HEAD^{tree}").decode().strip()
+            tree = run(root,"rev-parse",f"{head}^{{tree}}").decode().strip()
             if tree != remote[name]["tree"]:
                 raise RuntimeError(f"Remote/local tree mismatch: {name}")
-            paths = run(root,"diff","--name-only","--diff-filter=ACMR",base,"HEAD").decode().splitlines()
-            deleted = run(root,"diff","--name-only","--diff-filter=D",base,"HEAD").decode().splitlines()
+            paths = run(root,"diff","--name-only","--diff-filter=ACMR",base,head).decode().splitlines()
+            deleted = run(root,"diff","--name-only","--diff-filter=D",base,head).decode().splitlines()
             for relative in paths:
                 dest = payload/name/relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(run(root,"show",f"HEAD:{relative}"))
-                mode = run(root,"ls-tree","HEAD","--",relative).decode().split()[0]
+                dest.write_bytes(run(root,"show",f"{head}:{relative}"))
+                mode = run(root,"ls-tree",head,"--",relative).decode().split()[0]
                 dest.chmod(0o755 if mode=="100755" else 0o644)
             patch = patches/(name+".patch")
-            patch.write_bytes(run(root,"diff","--binary","--full-index","--no-ext-diff",base,"HEAD"))
+            patch.write_bytes(run(root,"diff","--binary","--full-index","--no-ext-diff",base,head))
             index = payload/(name+".verification-index")
             env = dict(os.environ)
             env["GIT_INDEX_FILE"] = str(index)
@@ -68,6 +88,9 @@ def main() -> None:
             if applied != tree:
                 raise RuntimeError(f"Patch does not reconstruct exact tree: {name}")
             index.unlink()
+            if (run(root,"rev-parse","HEAD").decode().strip() != head
+                    or run(root,"status","--porcelain").decode().strip()):
+                raise RuntimeError(f"Repository changed during packaging: {name}")
             meta["repositories"][name] = {
                 "base":base, "local_head":head, "remote_head":remote[name]["remote"],
                 "expected_tree":tree, "changed_files":len(paths), "deleted_files":deleted,
@@ -76,11 +99,30 @@ def main() -> None:
         report = payload/"reports"
         report.mkdir()
         shutil.copy2(args.pdf,report/args.pdf.name)
-        for name in ("static-source-checks.json","delivery-build-state.json"):
-            source = workspace/"deliverables"/name
-            if source.exists():
-                shutil.copy2(source,report/name)
-        shutil.copytree(workspace/"deliverables/renderer_evidence",payload/"renderer_evidence")
+        shutil.copy2(args.remote_manifest, report/"delivery-build-state.json")
+        static_checks = workspace/"deliverables/static-source-checks.json"
+        if json.loads(static_checks.read_text()).get("result") != "PASS":
+            raise RuntimeError("Missing successful static source check")
+        shutil.copy2(static_checks,report/static_checks.name)
+        evidence = payload/"renderer_evidence"
+        evidence.mkdir()
+        for filename, digest in EVIDENCE_ARCHIVES.items():
+            source = workspace/"deliverables/renderer_evidence"/filename
+            if source.is_symlink() or sha256(source) != digest:
+                raise RuntimeError("Unverified evidence archive: " + filename)
+            shutil.copy2(source,evidence/filename)
+            with zipfile.ZipFile(source) as archive:
+                for member in archive.infolist():
+                    relative = Path(member.filename)
+                    if (relative.is_absolute() or ".." in relative.parts
+                            or stat.S_ISLNK(member.external_attr >> 16)):
+                        raise RuntimeError("Unsafe evidence member: " + member.filename)
+                    if member.is_dir():
+                        continue
+                    target = evidence/source.stem/relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with archive.open(member) as src, target.open("wb") as dest:
+                        shutil.copyfileobj(src,dest)
         tools = payload/"delivery_tools"
         tools.mkdir()
         for name in ("build_lumo_dossier.py","validate_refresh_contracts.py","package_lumo_refresh.py"):
@@ -149,6 +191,7 @@ direkten Release-Link geliefert; das ZIP ersetzt diese APK nicht.
                     raise RuntimeError("ZIP SHA mismatch: "+relative)
         result = {"file":str(args.output),"bytes":args.output.stat().st_size,
                   "sha256":sha256(args.output),"files":len(files)+1,
+                  "apk_status":apk["status"],
                   "repositories":meta["repositories"],"result":"PASS"}
         args.output.with_suffix(".validation.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
         print(json.dumps(result,ensure_ascii=False))

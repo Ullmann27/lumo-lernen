@@ -17,7 +17,7 @@ Die Abdeckungsmatrix ordnet **alle 16 geforderten Ergebnisarten**, sämtliche ve
 | Unveränderte Flutter-Basis | 15dd5623ff1ed1152a87f2575af5b612df6fe53f, 0.15.18+2101 |
 | Unveränderte Godot-Basis | 76e9da9c572ddfdb050a7e5f7da3479cf8086515 |
 | Neuer gemeinsamer Kandidat | 0.15.21+2104 |
-| Flutter-Kandidatquelle | Wird nach dem Quellcheckpoint mit der tatsächlichen Buildquelle festgehalten. |
+| Flutter-Kandidatquelle | d8411342fe5b3d6127ad7aa606ee94cd04e42210 |
 | Godot-Pin des Kandidaten | a67345d72a5c055d56fa4447c964a02deddc564e |
 | Engine | 4.6.3.stable.official.7d41c59c4 |
 | Entwicklungszweige | refresh/lumo-nextgen-20261129 in beiden Repositories |
@@ -85,7 +85,9 @@ Drei Ursachen wurden aus dem unveränderten Original-Artefakt reproduziert: Der 
 
 ### Kandidat 2104 – erneute vollständige Abnahme
 
-`0.15.21+2104` verbindet dieselben NextGen-Produktverbesserungen mit den nachgewiesenen Prüf-/Exportkorrekturen und Godot `a67345d72a5c055d56fa4447c964a02deddc564e`. Der enge Import-Cleanup besteht 71 Regressionen ohne ResourceWarning; die tatsächlichen Original-GLBs und Importmetadaten sind für beide zusätzlich freigegebenen Pins bytegleich nachgewiesen. Alle bestehenden Build-, nativen, Signatur-, Backup-, Update-, Tour- und Publikationsbedingungen bleiben verbindlich. Beim Schreiben dieses Quellcheckpoints wurde noch kein vollständiger 2104-Erfolg behauptet; dieser Abschnitt wird mit dem tatsächlichen Lauf fortgeschrieben.
+`0.15.21+2104` verbindet dieselben NextGen-Produktverbesserungen mit den nachgewiesenen Prüf-/Exportkorrekturen und Godot `a67345d72a5c055d56fa4447c964a02deddc564e`. Der enge Import-Cleanup besteht 71 Regressionen ohne ResourceWarning; die tatsächlichen Original-GLBs und Importmetadaten sind für beide zusätzlich freigegebenen Pins bytegleich nachgewiesen. Alle bestehenden Build-, nativen, Signatur-, Backup-, Update-, Tour- und Publikationsbedingungen bleiben verbindlich. Die vollständige Kette wurde auf dieser exakten Quelle als Lauf 46280581741 tatsächlich gestartet. Beim Schreiben ist sie noch nicht vollständig abgeschlossen; der Endstand wird hier fortgeschrieben.
+
+[2104-Gesamtworkflow](https://github.com/Ullmann27/lumo-lernen/actions/runs/46280581741)
 
 ## 6. Originale Rendererartefakte
 
