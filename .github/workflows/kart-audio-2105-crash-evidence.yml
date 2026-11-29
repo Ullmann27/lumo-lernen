@@ -1,0 +1,56 @@
+name: Inspect audio crash in the exact emulator binary
+on:
+  push:
+    branches: [fix/kart-audio-2105-delivery-20261129]
+    paths: [.github/workflows/kart-audio-2105-crash-evidence.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15321181326
+          run-id: 46285443178
+          repository: Ullmann27/lumo-lernen
+          github-token: ${{ github.token }}
+          path: candidate
+          merge-multiple: true
+      - name: Extract the exact x86_64 Godot binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, shutil, zipfile
+          from pathlib import Path
+          candidates = list(Path("candidate").rglob("*.apk"))
+          assert len(candidates) == 1
+          apk = candidates[0]
+          with apk.open("rb") as stream:
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          assert digest == "624ad13c08c2b93ef33ce585cc42d37a615a167110cfb3fbf60e722598b438a8", digest
+          output = Path("evidence")
+          output.mkdir()
+          with zipfile.ZipFile(apk) as archive:
+              with archive.open("lib/x86_64/libgodot_android.so") as source, (output/"libgodot_android.so").open("wb") as target:
+                  shutil.copyfileobj(source, target)
+          with (output/"libgodot_android.so").open("rb") as stream:
+              native_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          (output/"identity.json").write_text(json.dumps({"source_run":46285443178,"source_artifact":15321181326,"apk_sha256":digest,"library_sha256":native_digest,"crash_build_id":"c5d5c651d938761259626a64eb6fab037ffaa82b","addresses":["0x2cc30eb","0x32831f3","0x326106e","0x325e9f4","0x10939ea"]},indent=2)+"\n")
+          PY
+          readelf -n evidence/libgodot_android.so > evidence/elf-notes.txt
+          grep -F c5d5c651d938761259626a64eb6fab037ffaa82b evidence/elf-notes.txt
+          nm -D -n -C evidence/libgodot_android.so > evidence/dynsym.txt
+          addr2line -f -C -i -e evidence/libgodot_android.so 0x2cc30eb 0x32831f3 0x326106e 0x325e9f4 0x10939ea > evidence/addresses.txt
+          objdump -d -C --start-address=0x2cc3000 --stop-address=0x2cc3200 evidence/libgodot_android.so > evidence/crash-instruction.txt
+          cat evidence/addresses.txt
+          cat evidence/identity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LUMO-2105-EXACT-CRASH-BINARY
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
