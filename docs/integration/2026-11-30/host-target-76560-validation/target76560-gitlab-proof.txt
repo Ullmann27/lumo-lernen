@@ -1,0 +1,12 @@
+test_complete_exact_source_original_job_steps_cover_thirteen_scopes (test_host_proof.GitLabHostProofTest.test_complete_exact_source_original_job_steps_cover_thirteen_scopes) ... ok
+test_failed_native_group_or_step_blocks_proof (test_host_proof.GitLabHostProofTest.test_failed_native_group_or_step_blocks_proof) ... ok
+test_gitlab_archive_record_path_matches_actual_uploaded_directory (test_host_proof.GitLabHostProofTest.test_gitlab_archive_record_path_matches_actual_uploaded_directory) ... ok
+test_missing_original_timestamps_do_not_create_invented_chronology (test_host_proof.GitLabHostProofTest.test_missing_original_timestamps_do_not_create_invented_chronology) ... ok
+test_other_source_tree_pipeline_or_config_commit_never_passes (test_host_proof.GitLabHostProofTest.test_other_source_tree_pipeline_or_config_commit_never_passes) ... ok
+test_success_label_does_not_hide_a_changed_original_shell (test_host_proof.GitLabHostProofTest.test_success_label_does_not_hide_a_changed_original_shell) ... ok
+test_success_label_does_not_hide_a_missing_actual_signer_step (test_host_proof.GitLabHostProofTest.test_success_label_does_not_hide_a_missing_actual_signer_step) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.174s
+
+OK

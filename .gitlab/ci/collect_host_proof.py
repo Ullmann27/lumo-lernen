@@ -72,7 +72,7 @@ def collect(root: Path, env: dict) -> dict:
     policy = gate.read_json(root / 'ci/dual-platform-policy.json')
     plan = gate.read_json(root / 'ci/github-proof-plan.json')
     gate.validate_policy(policy)
-    gate.require(plan.get('schema') == 'game.github-proof-plan/v1', 'Invalid host proof plan')
+    evidence.validate_plan(policy, plan)
     source, inventory = gate.collect_source(root, policy)
     gate.require(source['commit'] == identity['commit'] and source['tree'] == identity['source_tree'],
                  'Complete source inventory differs from the canonical checkout')

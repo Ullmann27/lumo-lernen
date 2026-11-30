@@ -1,3 +1,11 @@
+# Aktueller Konfliktabgleich · Ziel76560 · 30.11.2026
+
+PR565 wird gegen genau `76560d1d3212a1c2eb505922853b53a4ed36272e` mit dem Elternstand `485e0cd2634899e494359b5d9bf22f9e018b1b6f` zusammengeführt. Zusätzliche Abschluss-/Belegschutzregeln sind übernommen; sämtliche13 Pflichtbereiche, Native-Pinfcf, Version2108, Requests32/88 und `publish:false` bleiben erhalten. Nach Auflösung bestanden75 gezielte lokale Regressionen. Produktpfade `lib/`, `android/`, `assets/`, Pubspec und finaler Godot-Pin sind bytegleich zum Elternstand485e.
+
+Die realen Providerläufe des Elternstands sind vor Produktprüfung durch GitHub-Abrechnungssperre und GitLab-Quote blockiert. Der Konfliktmerge wird ohne erneuten CI-Versuch mit `skip ci` gesichert; es gibt keinen neuen APK-/Geräte-PASS. [Auflösung und genaue Prüfungen](docs/integration/2026-11-30/HOST_TARGET_76560_RECONCILIATION.md).
+
+---
+
 # Aktueller Fortsetzungsstand · 2108 · 30.11.2026
 
 Der isolierte Zweig `integration/lumo-pipeline-continuation-20261130` verbindet den eingefrorenen PR562-Stand `e52c014b52d86ef64caa20f8ae911edc419e4d60`, die Veröffentlichungssperren und den bestätigten Exit141-Fix. Der vorherige vollständige Hostcheckpoint ist auf GitHub unter `329e057246b41ac9ac7762aa9e36be433f5b7151` / Tree `7ac87479587313a1360a8f20fcfabdf820d62345` gesichert.

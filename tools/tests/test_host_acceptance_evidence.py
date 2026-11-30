@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -28,7 +29,8 @@ class HostEvidenceTest(unittest.TestCase):
         self.root = Path(work.name)
         self.policy = json.loads((REPO / 'ci/dual-platform-policy.json').read_text())
         self.plan = json.loads((REPO / 'ci/github-proof-plan.json').read_text())
-        self.native = {'revision': 'd' * 40, 'engine': '4.6.3'}
+        self.native = {'repository': 'https://github.com/Ullmann27/lumo-godot.git',
+                       'revision': 'd' * 40, 'engine': '4.6.3'}
         self.inventory = [{'path': 'assets/synthetic.txt', 'mode': '100644', 'git_blob': 'a' * 40,
                            'sha256': 'b' * 64, 'bytes': 10},
                           {'path': 'config/godot-source.json', 'mode': '100644', 'git_blob': 'c' * 40,
@@ -92,7 +94,7 @@ class HostEvidenceTest(unittest.TestCase):
             'flutter_source_commit': self.source['commit'], 'sha256': gate.file_sha256(self.apk),
             'bytes': self.apk.stat().st_size, 'tracked_source_clean': True, 'versionName': '0.15.23',
             'versionCode': 2107, 'package': 'dev.ullmann.lumo.lumo_lernen.coachpreview', 'abis': ['arm64-v8a'],
-            'signingCertificateSha256': self.policy['expected_signing_certificate_sha256'], 'godot': self.native,
+            'signingCertificateSha256': self.policy['expected_signing_certificate_sha256'], 'godot': self.embedded,
         })
         self.environment = {'provider': 'github', 'run_id': '101', 'job_id': '202',
                             'url': 'https://github.com/Ullmann27/lumo-lernen/actions/runs/101',
@@ -111,6 +113,8 @@ class HostEvidenceTest(unittest.TestCase):
         with zipfile.ZipFile(self.apk, 'w') as archive:
             archive.writestr('assets/lumo_game.pck', self.payload)
             archive.writestr('assets/lumo_game_source.json', json.dumps(self.embedded))
+            for library in ('libflutter.so', 'libapp.so', 'libgodot_android.so'):
+                archive.writestr('lib/arm64-v8a/' + library, b'Synthetic library fixture')
 
     def assemble(self):
         # Only the external cryptographic verifier is replaced for synthetic ZIP
@@ -137,7 +141,7 @@ class HostEvidenceTest(unittest.TestCase):
 
     def test_missing_scope_cannot_be_filled_by_successful_other_jobs(self):
         self.plan['checks'].pop()
-        with self.assertRaisesRegex(gate.GateError, 'Job plan differs'):
+        with self.assertRaisesRegex(gate.GateError, 'Mandatory check producers are incomplete'):
             self.assemble()
 
     def test_same_original_evidence_emits_a_gitlab_record_with_honest_config_identity(self):
@@ -149,13 +153,31 @@ class HostEvidenceTest(unittest.TestCase):
         self.assertEqual(record['source']['commit'], 'a' * 40)
         self.assertNotIn('provider_status_verified', record)
 
-    def test_github_collector_extracts_each_original_archive_once_for_all13_scopes(self):
+    def test_complete_collector_uses_real_git_and_one_copy_of_each_deliverable_for_all13_scopes(self):
         executable = self.root / 'synthetic-engine'
         executable.write_text('#!/bin/sh\nprintf "%s\\n" "4.6.3.stable.official.7d41c59c4"\n')
         executable.chmod(0o755)
         self.policy['engine']['binary_sha256'] = gate.file_sha256(executable)
-        evidence.write_json(self.root / 'ci/dual-platform-policy.json', self.policy)
-        evidence.write_json(self.root / 'ci/github-proof-plan.json', self.plan)
+        source_root = self.root / 'source-under-test'
+        evidence.write_json(source_root / 'ci/dual-platform-policy.json', self.policy)
+        evidence.write_json(source_root / 'ci/github-proof-plan.json', self.plan)
+        evidence.write_json(source_root / 'config/godot-source.json', self.native)
+        evidence.write_json(source_root / 'config/intelligence-2-0-apk-request.json',
+                            gate.read_json(self.root / 'config/intelligence-2-0-apk-request.json'))
+        (source_root / 'assets').mkdir()
+        (source_root / 'assets/synthetic.txt').write_text('Synthetic original source resource\n')
+        (source_root / 'pubspec.lock').write_text('Synthetic dependency fixture\n')
+        subprocess.run(['git', 'init', '-q', str(source_root)], check=True)
+        subprocess.run(['git', '-C', str(source_root), 'add', '.'], check=True)
+        subprocess.run(['git', '-C', str(source_root), '-c', 'user.name=Fixture',
+                        '-c', 'user.email=fixture@example.invalid', 'commit', '-qm',
+                        'Immutable synthetic source'], check=True)
+        self.source, self.inventory = gate.collect_source(source_root, self.policy)
+        evidence.write_json(self.roots['intelligence-tests'] / 'source/source.json', self.source)
+        evidence.write_json(self.roots['intelligence-tests'] / 'source/source-files.json', self.inventory)
+        provenance = gate.read_json(self.release / 'BUILD-PROVENANCE.json')
+        provenance['flutter_source_commit'] = self.source['commit']
+        evidence.write_json(self.release / 'BUILD-PROVENANCE.json', provenance)
         jobs_by_name = {}
         for check in self.plan['checks']:
             for name in check['jobs']:
@@ -198,7 +220,6 @@ class HostEvidenceTest(unittest.TestCase):
                                    signature_verifier=lambda apk, expected: expected)
         with patch.dict(os.environ, {'GITHUB_RUN_ID': '101', 'GITHUB_REPOSITORY': self.policy['repository'],
                                      'GITHUB_SHA': self.source['commit']}), \
-             patch.object(github_collector.gate, 'collect_source', return_value=(self.source, self.inventory)), \
              patch.object(github_collector.gate, 'api_get', side_effect=fetch), \
              patch.object(github_collector, 'pages', return_value=jobs), \
              patch.object(github_collector.shutil, 'which', return_value=str(executable)), \
@@ -207,12 +228,17 @@ class HostEvidenceTest(unittest.TestCase):
              patch.object(github_collector, 'download_github_artifact', side_effect=lambda p, m, t:
                           completion.download_github_artifact(p, m, t, download=download)), \
              patch.object(evidence.gate, 'validate_record', side_effect=validate):
-            record = github_collector.collect(self.root, self.root / 'collected')
+            record = github_collector.collect(source_root, self.root / 'collected')
         self.assertEqual(len(downloads), 9)
         self.assertEqual(len(set(downloads)), 9)
         self.assertEqual(len(record['validation']['checks']), 13)
         self.assertEqual(len(list((self.root / 'collected').rglob('*.apk'))), 1)
         self.assertFalse(list((self.root / 'collected').rglob('*.zip')))
+        self.assertEqual(len(list((self.root / 'collected').rglob('*.pck'))), 1)
+        self.assertEqual(record['source'], self.source)
+        self.assertFalse(record['proof_storage']['source_artifact_zips_duplicated'])
+        self.assertEqual(gate.read_json(self.root / 'collected/evidence/original-artifacts.json'), metadata)
+        self.assertEqual((self.root / 'collected/artifacts/lumo_game.pck').read_bytes(), self.payload)
 
     def test_changed_executed_source_inventory_is_rejected(self):
         path = self.roots['intelligence-tests'] / 'source/source.json'
@@ -271,8 +297,14 @@ class HostEvidenceTest(unittest.TestCase):
                 original = dict(self.embedded)
                 self.embedded[key] = value
                 self.write_apk()
-                with self.assertRaisesRegex(gate.GateError, 'PCK bytes or packaged native source'):
-                    evidence.extract_packaged_pck(self.apk, self.native, self.root / (key + '.pck'), self.source['commit'])
+                provenance = gate.read_json(self.release / 'BUILD-PROVENANCE.json')
+                provenance.update(sha256=gate.file_sha256(self.apk), bytes=self.apk.stat().st_size,
+                                  godot=dict(self.embedded))
+                destination = self.root / (key + '.pck')
+                with self.assertRaises(gate.GateError):
+                    evidence.extract_packaged_pck(self.root, self.apk, provenance,
+                                                  self.source['commit'], destination)
+                self.assertFalse(destination.exists())
                 self.embedded = original
 
     def test_apk_identity_mismatch_blocks_before_proof_is_emitted(self):
@@ -283,6 +315,21 @@ class HostEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(gate.GateError, 'APK provenance'):
             self.assemble()
         self.assertFalse((self.root / 'proof/provenance.json').exists())
+
+    def test_proof_budget_failure_never_writes_final_provenance(self):
+        self.policy['proof_bundle_max_bytes'] = 1
+        with self.assertRaisesRegex(gate.GateError, 'Complete proof exceeds'):
+            self.assemble()
+        self.assertFalse((self.root / 'proof/provenance.json').exists())
+
+    def test_oversized_original_reports_fail_before_copy(self):
+        original = self.root / 'oversized'
+        original.mkdir()
+        with (original / 'sparse-report.bin').open('wb') as report:
+            report.truncate(250_000_001)
+        with self.assertRaisesRegex(gate.GateError, 'exceeds 250 MB'):
+            evidence.preserve_reports({'fixture': original}, self.root / 'too-large')
+        self.assertFalse((self.root / 'too-large').exists())
 
     def test_full_engine_version_is_accepted_only_with_exact_binary(self):
         executable = self.root / 'synthetic-engine'

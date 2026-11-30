@@ -27,7 +27,8 @@
     "The aapt output consumer drains the complete producer before signer verification; genuine producer failures and exact package/version/certificate checks are preserved.",
     "Both collectors bind original reports, all20/full-race/menu checks, actual APK-PCK checks and completed Android evidence; original report bytes are included in live archive binding.",
     "The coordinated2108 version/reservation and requests32/88, distinct provider collectors, producer DAG checks, full aapt badging and software-render smoke gate from e52c014b are preserved.",
-    "The exact final native GitHub commit/tree is bound; four original import files and four native notice files were read byte-for-byte from that commit and verified against the previous reviewed binding. No historical proof is promoted to final acceptance."
+    "The exact final native GitHub commit/tree is bound; four original import files and four native notice files were read byte-for-byte from that commit and verified against the previous reviewed binding. No historical proof is promoted to final acceptance.",
+    "Fixed target76560 completion/preflight/ARM64-PCK/byte-budget protections are reconciled with the complete13-scope collectors; both exact original pin permissions remain guarded. No runtime source or candidate version was replaced."
   ],
   "candidate_version": "0.15.23+2108",
   "intelligence_request": 32,
@@ -40,5 +41,13 @@
     "path": "docs/integration/2026-11-30/host-final-native-validation/RESULT.json",
     "passed_contract_tests": 176,
     "scope": "Affected local contracts only; product/provider/runtime acceptance pending"
+  },
+  "fixed_target_reconciliation": {
+    "target_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "continuation_parent": "485e0cd2634899e494359b5d9bf22f9e018b1b6f",
+    "evidence": "docs/integration/2026-11-30/host-target-76560-validation/RESULT.json",
+    "passed_targeted_tests": 75,
+    "all_required_scopes_preserved": 13,
+    "provider_retry": false
   }
 }

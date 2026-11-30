@@ -39,11 +39,16 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     'ef7465c350293509194be4f1f747a4dc7ce2f677',
     # 2108: exact original blobs and UID sidecar, see native-2108-binding.json.
     '72843cbd0a9922a424c57407ebc59f3f58cd5016',
+    # Target76560: independently verified same original resources.
+    # See native-2108-target-76560-binding.json; no new cleanup paths.
+    '8bb33fd06775b6bc00445ed3f3fa9c0c24631140',
     # Final continuation: the exact originals remain byte-identical.
     # See native-2108-continuation-binding.json; no new cleanup paths.
     'fcf371340b027d232197c82fdc7765d93cc39575',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
+    '8bb33fd06775b6bc00445ed3f3fa9c0c24631140': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'fcf371340b027d232197c82fdc7765d93cc39575': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '72843cbd0a9922a424c57407ebc59f3f58cd5016': (

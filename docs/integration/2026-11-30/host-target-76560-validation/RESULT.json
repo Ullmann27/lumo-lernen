@@ -1,0 +1,125 @@
+{
+  "schema": "lumo.host-target-reconciliation-validation/v1",
+  "parents": [
+    "485e0cd2634899e494359b5d9bf22f9e018b1b6f",
+    "76560d1d3212a1c2eb505922853b53a4ed36272e"
+  ],
+  "native_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "native_tree": "8bb17a55e171fc8915f6255cdf30237006b9dc13",
+  "version": "0.15.23+2108",
+  "requests": [
+    32,
+    88
+  ],
+  "publish": false,
+  "passed_tests": 75,
+  "tests": [
+    {
+      "label": "target76560-completion",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_complete_dual_platform_release.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "31",
+          "0.172"
+        ]
+      ],
+      "log": "target76560-completion.txt",
+      "log_sha256": "5fd1e6c01c00cc529bbb08857e7f8f9676d015f880f27d530d64780280d9f400"
+    },
+    {
+      "label": "target76560-host-evidence",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_host_acceptance_evidence.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "15",
+          "0.111"
+        ]
+      ],
+      "log": "target76560-host-evidence.txt",
+      "log_sha256": "fc5195d24a0b19595dd94b0846e93e1fdc54e04ef1350d5698c5d59d16f9df12"
+    },
+    {
+      "label": "target76560-import-cleanup",
+      "command": [
+        "python3",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "scripts.tests.test_recovered_import_cleanup",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "22",
+          "0.567"
+        ]
+      ],
+      "log": "target76560-import-cleanup.txt",
+      "log_sha256": "03391916f69c6e03defc73c68e332878f9df6a2c5b398293af6571ca8a44e89e"
+    },
+    {
+      "label": "target76560-gitlab-proof",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".gitlab/ci/tests",
+        "-p",
+        "test_host_proof.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "7",
+          "0.174"
+        ]
+      ],
+      "log": "target76560-gitlab-proof.txt",
+      "log_sha256": "d8d639933e9d41ae4f810f6a30c414a9b3aa65c15cd01af034827c8d917730f6"
+    }
+  ],
+  "completion_bash_blocks_syntax_checked": 6,
+  "helper_git_blobs": {
+    "tools/collect_github_dual_platform_proof.py": "305841700fea7d2546c2ff680e68377596172f95",
+    "tools/complete_dual_platform_release.py": "7594074a3d163ca8eff32300f8469ed8f2d29355",
+    "tools/host_acceptance_evidence.py": "9d049b69fb29a355f1385576d87807fdeaab9a1e"
+  },
+  "unchanged_product_paths": [
+    "lib/",
+    "android/",
+    "assets/",
+    "pubspec.yaml",
+    "pubspec.lock",
+    "config/godot-source.json",
+    "config/test-apk-request.json"
+  ],
+  "scope": "Targeted local completion/collector/proof/import regressions on the fixed two-parent reconciliation; no new provider/product/APK/device execution. Previous provider blockers belong to parent485e.",
+  "provider_retry": "not_started_confirmed_billing_and_quota_blocks"
+}

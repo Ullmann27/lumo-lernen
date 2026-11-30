@@ -23,6 +23,9 @@ import host_acceptance_evidence as evidence
 from complete_dual_platform_release import pages, github_artifact, download_github_artifact, extract_archive
 
 
+validate_plan = evidence.validate_plan
+
+
 def validate_jobs(jobs: list[dict], plan: dict) -> dict[str, list[dict]]:
     selected = {}
     for check in plan["checks"]:
@@ -48,9 +51,7 @@ def collect(root: Path, output: Path) -> dict:
     policy = gate.read_json(root / "ci/dual-platform-policy.json")
     plan = gate.read_json(root / "ci/github-proof-plan.json")
     gate.validate_policy(policy)
-    gate.require(plan.get("schema") == "game.github-proof-plan/v1", "Invalid job proof plan")
-    gate.require({item["id"] for item in plan["checks"]} == {item["id"] for item in policy["required_checks"]}
-                 and len(plan["checks"]) == len(policy["required_checks"]), "Job plan differs from required checks")
+    validate_plan(policy, plan)
     gate.require(not output.exists(), "Proof output must be a new directory")
     source, inventory = gate.collect_source(root, policy)
     run_id = os.environ.get("GITHUB_RUN_ID", "")
