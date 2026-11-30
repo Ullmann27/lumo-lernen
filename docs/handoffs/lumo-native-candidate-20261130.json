@@ -27,7 +27,8 @@
       "status": "PASS",
       "tests": 58,
       "scope": "Verifier and publication boundaries only; no native or Android acceptance"
-    }
+    },
+    "verifier_source_commit": "4038bb8e3d53d5e823e3016959724150811c075e"
   },
   "protected_gitlab_host_candidate": {
     "project_id": 88341389,
