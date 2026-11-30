@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "scripts/verify_unified_apk.py",
+    "dist/Lumo-Lernen-Neu.apk",
+    "--abi",
+    "arm64-v8a",
+    "--expectations-repository",
+    ".",
+    "--expectations-revision",
+    "a834dc6d143f4890c7716a3dfc3185649a8e9687"
+  ],
+  "started_utc": "2026-11-30T10:50:58.769540+00:00",
+  "finished_utc": "2026-11-30T10:51:04.857032+00:00",
+  "duration_seconds": 6.088,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 300,
+  "stdout": {
+    "file": "verify-unified.stdout.json",
+    "bytes": 4779,
+    "sha256": "d626f0829f0ea1ba27e56d77fcc4931d76d7d7d923544b28b876e6558cdec657"
+  },
+  "stderr": {
+    "file": "verify-unified.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

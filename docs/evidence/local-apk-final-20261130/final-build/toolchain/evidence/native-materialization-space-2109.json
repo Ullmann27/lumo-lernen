@@ -1,0 +1,26 @@
+{
+  "schema": "lumo.owned-source-materialization-change/v1",
+  "time": "2026-11-30T10:29:03.719814+00:00",
+  "repository": "/workspace/library-files/lumo-production-a5882150/native",
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "reason": "The complete native source was already verified against every original file twice by the strict completed host import. Release the reproducible materialized copy while the APK compiles; retain its entire local Git object database, exact commit, verified PCK and original proof. No other workspace is changed.",
+  "restore_before_another_native_import": [
+    "git",
+    "-C",
+    "/workspace/library-files/lumo-production-a5882150/native",
+    "sparse-checkout",
+    "disable"
+  ],
+  "retained_git_objects": true,
+  "pck_preserved": true,
+  "source_content_changed": false,
+  "patterns": [
+    "/*",
+    "!/*/",
+    "/ci/",
+    "/tools/"
+  ],
+  "free_before": 1675882496,
+  "free_after": 3025518592
+}

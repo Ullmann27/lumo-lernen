@@ -1,0 +1,104 @@
+{
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "versionCode": 2109,
+  "versionName": "0.15.23",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "elf16KiBAligned": true,
+  "resourcesArscAligned": true,
+  "bytes": 738343334,
+  "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "godot": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+    "engine": "4.6.3",
+    "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+    "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+    "bytes": 479104212,
+    "acceptance_status": "test-candidate-full-acceptance-blocked",
+    "release_accepted": false
+  },
+  "offlineVoice": {
+    "profile": "lumo-free-supertonic-de-v1",
+    "preset": "F2",
+    "speakerId": 1,
+    "sampleRate": 44100,
+    "onnxruntimeVersion": "1.23.1",
+    "clipCount": 155,
+    "modelSha256": {
+      "duration_predictor.int8.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+      "text_encoder.int8.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+      "vector_estimator.int8.onnx": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+      "vocoder.int8.onnx": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+      "tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "voice.bin": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+      "unicode_indexer.bin": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+    },
+    "modelLicenseSha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+    "scope": "Actual APK package validation, not audible playback acceptance"
+  },
+  "notices": {
+    "status": "verified",
+    "policySha256": "006fcd5518687ab36a8579e7d453c41425dabb39c5bffbbf350341950a74cc95",
+    "nativeRevision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "files": [
+      {
+        "source": "host",
+        "path": "assets/fonts/OFL.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/host/assets/fonts/OFL.txt"
+      },
+      {
+        "source": "native",
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 4859,
+        "sha256": "eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4",
+        "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+        "entry": "assets/lumo_notices/native/THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+        "bytes": 1640,
+        "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca",
+        "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_animated/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+        "bytes": 2626,
+        "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85",
+        "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_facial/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/fonts/Nunito-LICENSE.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/native/assets/fonts/Nunito-LICENSE.txt"
+      }
+    ],
+    "scope": "Exact original outer-package assets; no rights or PCK-content approval"
+  },
+  "expectationsSource": {
+    "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "files": {
+      "pubspec.yaml": "10748249fe74b2ced704b401e9c1a94c374b588d14d3d0cb31f4ee90a0478f80",
+      "config/godot-source.json": "3f8615efaf51b86b45a1be3c96c2d8c5413b2e8acb36b9aa10b25480f44dc5a6",
+      "config/lumo-offline-voice.json": "9d0593c11a9dfa3db5683feedbc692cb5b79db6799b05a49b044c4226849fd12",
+      "assets/audio/voice/lumo_free/catalog.json": "4d2eee9fe4aaada720d029f2c9161c2fb29773bb1bc2bf768d8a66f6b81f428c",
+      "config/lumo-notices.json": "006fcd5518687ab36a8579e7d453c41425dabb39c5bffbbf350341950a74cc95"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "lumo.evidence-github-blobs/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "source_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "source_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+  "verified_apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "verified_apk_bytes": 738343334,
+  "target_path_prefix": "docs/evidence/local-apk-final-20261130/final-apk-2109/",
+  "file_count": 11,
+  "total_bytes": 17765,
+  "byte_exact_remote_readback": true,
+  "original_local_hashes_rechecked": true,
+  "empty_files": [
+    "docs/evidence/local-apk-final-20261130/final-apk-2109/request-gate.stdout.log",
+    "docs/evidence/local-apk-final-20261130/final-apk-2109/verify-unified.stderr.log"
+  ],
+  "secret_scan": {
+    "rules": [
+      "github_token",
+      "gitlab_token",
+      "private_key",
+      "aws_key",
+      "credential_url",
+      "jwt"
+    ],
+    "hits": []
+  },
+  "scope": "Requested immutable evidence blobs only, including zero-byte logs. No APK upload or source, ref, branch, tree or commit mutation.",
+  "entries": [
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/AFTER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e4e3b7d1e111434eb061c86e6e558a127435091",
+      "bytes": 1188,
+      "sha256": "8573d0535c7f95ff5f204c74afd9b83472103e027ac461bff5545bf3ff6fd76e"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/BEFORE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30d67cdf32ff6cd8a008e4966090270b87dbc34c",
+      "bytes": 1395,
+      "sha256": "0987740c075aa99edbde7c5fd2a04e3bde06373d3200e3221eebc355b60909c7"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/SUMMARY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74afefbf2ea7ffbfe7b24d2437c203c68f7fdf60",
+      "bytes": 5859,
+      "sha256": "c78c80b515e58189d8c9752247c4396a9ebf83ae502f27d07e6c4c5f5294fce2"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/request-gate-status.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3a936f18354e87efe045f6567bbfdaa50a59fab",
+      "bytes": 414,
+      "sha256": "629dcdbe1bdcd6022c217a672429cb7dc2214fffc011123b436f503eac21bed4"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/request-gate.execution.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9089df00657ddf9ae0f24c7c9101fa5e00a07300",
+      "bytes": 960,
+      "sha256": "a918db56920670f2f6b1291d8bad1a0cbe4a9c30b91a85b080397c930c1e701a"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/request-gate.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c3480677ac3e44f6ee5c9ae6e0359a5c9db4aa2",
+      "bytes": 1063,
+      "sha256": "c87c428b0cbc011ce096079d198f9e7a4ccbac2bfab6a6396d7403e5a0a85095"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/request-gate.stdout.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/streamed-identity.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b7cd4ce49fc2f0688b802692dfa43c01dc13065",
+      "bytes": 1264,
+      "sha256": "50640df28412d1efdae35e54d7793e25d106681c32ea47dd22f359fe76725858"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/verify-unified.execution.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5d436f445d525b4578e5002b9ae80d85b8f26d3",
+      "bytes": 843,
+      "sha256": "184ced66f3fd2a9ccbe36cf3f367e26b728e2e35171fd7af1e2ee87833ce0cb5"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/verify-unified.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-apk-2109/verify-unified.stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "390815d9ed12e570ffe3c56e7b43c87b2dd96050",
+      "bytes": 4779,
+      "sha256": "d626f0829f0ea1ba27e56d77fcc4931d76d7d7d923544b28b876e6558cdec657"
+    }
+  ]
+}

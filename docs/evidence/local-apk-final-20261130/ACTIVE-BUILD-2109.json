@@ -7,12 +7,37 @@
   "version": "0.15.23+2109",
   "producer": "existing scripts/build_unified_apk.sh with strict native-candidate import",
   "abis": [
-    "arm64-v8a",
-    "x86_64"
+    "arm64-v8a"
   ],
   "workspace": "/workspace/library-files/lumo-production-a5882150/host",
-  "log": "build/local-apk-final-evidence/apk-build-2109.log",
-  "status": "running",
+  "log": "build/local-apk-final-evidence/apk-build-2109-arm64.log",
+  "status": "apk_built_and_independently_verified_delivery_pending",
   "release_accepted": false,
-  "instruction_for_parallel_work": "Check the actual process result and outputs before starting another 2109 binary build. This status file alone is not a live lease or an APK proof."
+  "instruction_for_parallel_work": "Version code 2109 is consumed by the actual APK recorded here. Do not produce different binary bytes with 2109 or restart this completed build. The APK source is a834dc6d143f4890c7716a3dfc3185649a8e9687; the evidence branch is not the APK source. Read final-apk-2109/SUMMARY.json and the delivery handoff.",
+  "updated_at": "2026-11-30T11:02:26.404161+00:00",
+  "network_fix": "Current supplied proxy now applied to both Gradle and Java JVM options; old injected proxy removed from this process only.",
+  "configuration_log": "build/local-apk-final-evidence/gradle-2109-configuration-fixed.log",
+  "checkpoint_evidence_commit": "2c6cd76a977c153145e07a13b278de2681715383",
+  "exit_code": 0,
+  "apk": {
+    "path": "dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "binary_exists": true,
+  "version_code_consumed": 2109,
+  "independent_verification": {
+    "status": "passed",
+    "source_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "summary_sha256": "c78c80b515e58189d8c9752247c4396a9ebf83ae502f27d07e6c4c5f5294fce2",
+    "summary_path": "docs/evidence/local-apk-final-20261130/final-apk-2109/SUMMARY.json",
+    "request_gate": "BLOCKED_STALE_REQUEST"
+  },
+  "delivery": {
+    "status": "pending",
+    "library_upload_attempts": 1,
+    "last_error": "library upload failed: prepare_uploads failed",
+    "public_release": false,
+    "library_file_id": null
+  }
 }

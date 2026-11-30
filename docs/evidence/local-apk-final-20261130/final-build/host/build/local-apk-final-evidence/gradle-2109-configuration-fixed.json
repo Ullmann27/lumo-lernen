@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "finished_at": "2026-11-30T10:19:50.937134+00:00",
+  "log_sha256": "c910d45376b748ae6a9eab619be5d5adac5ab7462b0ef3b69fc11daa1ed11b2a",
+  "gradle": "9.1.0",
+  "network": "Fresh supplied proxy in both JAVA_TOOL_OPTIONS and GRADLE_OPTS; unchanged TLS validation."
+}

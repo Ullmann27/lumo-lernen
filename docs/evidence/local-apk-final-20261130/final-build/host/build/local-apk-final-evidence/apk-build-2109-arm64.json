@@ -1,0 +1,17 @@
+{
+  "schema": "lumo.local-apk-process/v1",
+  "started_at": "2026-11-30T10:36:56.873768+00:00",
+  "finished_at": "2026-11-30T10:42:55.988639+00:00",
+  "exit_code": 0,
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "native_source_checkout_read_only": "/workspace/scratch/a419059a55eb/lumo-native-current",
+  "source_reuse_reason": "Use the already verified complete shared LUMO checkout without changing its files or Git index; bytecode writing and optional Git locks disabled. Own identical native Git objects remain retained in a sparse checkout to reserve APK disk space.",
+  "abi_profile": "existing LUMO_LOCAL_ARM64=1",
+  "log_sha256": "3ff982349bc6540581728c549ea06c436035478fb2bb4464f13a49b305428d37",
+  "resources_sha256": "098b6d1675a0b17bb41f6449a88341c9f3ca7152a092142a476ec605aa049bfa",
+  "peak_observed_own_rss_bytes": 2682867712,
+  "minimum_host_available_bytes": 2818457600,
+  "tracked_source_unchanged": true,
+  "release_accepted": false
+}

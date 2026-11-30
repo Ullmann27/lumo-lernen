@@ -1,0 +1,10 @@
+{
+  "schema": "lumo.local-apk-process/v1",
+  "finished_at": "2026-11-30T10:31:11.695753+00:00",
+  "exit_code": 1,
+  "log_sha256": "3bb6bf3319d548e175c6459846e981e35f0a4499c3c1b8752636f27b42d55f86",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "tracked_source_unchanged": true,
+  "release_accepted": false,
+  "network_change": "Current supplied proxy is consistent in JAVA_TOOL_OPTIONS and GRADLE_OPTS; TLS validation is unchanged."
+}

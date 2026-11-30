@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/verify_test_apk_candidate.py", line 177, in <module>
+    main()
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/verify_test_apk_candidate.py", line 164, in main
+    result = verify_arm64(args.root, args.arm64_directory,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/verify_test_apk_candidate.py", line 123, in verify_arm64
+    expected = source_identity(root, expected_commit)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/verify_test_apk_candidate.py", line 46, in source_identity
+    require(requested.get('version') == f'{version_name}+{version_code}',
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/verify_test_apk_candidate.py", line 27, in require
+    raise ValueError(message)
+ValueError: Test-APK request version differs from pubspec.yaml

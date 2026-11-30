@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-30T10:21:49.291799+00:00",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "generated_file": "android/local.properties",
+  "selected_version": {
+    "flutter.versionName": "0.15.23",
+    "flutter.versionCode": "2109"
+  },
+  "before_sha256": "69e7d5e43c2dce2a3bb9c0c1f7a205992105bc11afa138ada1764e2cd6270372",
+  "after_sha256": "efbe18b728f31724c7683e1c6865b1963ad1c0e78c5731f6e41a5d10f009c920",
+  "reason": "Initialize generated Flutter version properties from the original build_version.py before the existing Gradle ABI-output preflight. Flutter build receives exactly the same explicit version flags."
+}

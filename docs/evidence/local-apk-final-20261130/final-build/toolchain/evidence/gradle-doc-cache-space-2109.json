@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-30T10:30:21.037365+00:00",
+  "reason": "Free space for APK outputs by removing only unpacked third-party documentation/source copies from this task own Gradle all distribution. Exact original all ZIP retained and verified; runtime bin/lib/init.d untouched.",
+  "recovery_archive": "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/gradle-9.1.0-all.zip",
+  "sha256": "b84e04fa845fecba48551f425957641074fcc00a88a84d2aae5808743b35fc85",
+  "directories": [
+    {
+      "directory": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/wrapper/dists/gradle-9.1.0-all/7wzd0jkjit61aq2p43wpjgij9/gradle-9.1.0/docs",
+      "files": 11272,
+      "bytes": 303957551
+    },
+    {
+      "directory": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/wrapper/dists/gradle-9.1.0-all/7wzd0jkjit61aq2p43wpjgij9/gradle-9.1.0/src",
+      "files": 10463,
+      "bytes": 35516639
+    }
+  ]
+}

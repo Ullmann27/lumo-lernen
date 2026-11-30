@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "Actual finished ARM64 APK, original builder reports and original PCK/sidecar byte identity",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+  "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "build_output_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "apk_bytes": 738343334,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "pck_bytes": 479104212,
+  "pck_header": {
+    "magic": "GDPC",
+    "format": 3,
+    "engine": [
+      4,
+      6,
+      3
+    ]
+  },
+  "sidecar_sha256": "975253aaee1eac67d828327e09ba119ed49e2465542f24bbb85ecd2e4dbf82ee",
+  "sidecar_bytes": 553,
+  "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "original_metadata_matches": true,
+  "native_import_receipt_matches": true,
+  "pck_extracted": false,
+  "device_runtime_executed": false,
+  "release_accepted": false,
+  "finished_utc": "2026-11-30T10:51:06.074055+00:00"
+}

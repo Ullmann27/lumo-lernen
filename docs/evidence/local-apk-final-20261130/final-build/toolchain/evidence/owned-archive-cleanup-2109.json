@@ -1,0 +1,26 @@
+{
+  "schema": "lumo.owned-reproducible-cache-cleanup/v1",
+  "time": "2026-11-30T10:25:38.034201+00:00",
+  "reason": "Reserve disk for the two actual APK outputs. Only this task own already-unpacked verified public distribution download archives are removed; installed tools, project sources, original evidence and candidate bytes are retained.",
+  "published_recovery_evidence": "checkpoint/lumo-local-apk-evidence-20261130",
+  "files": [
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "bytes": 193630735,
+      "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+      "installed_tool_retained": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/java"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/gradle-9.1.0-bin.zip",
+      "bytes": 134528013,
+      "sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806",
+      "installed_tool_retained": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0/bin/gradle"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/godot/engine.zip",
+      "bytes": 71806687,
+      "sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+      "installed_tool_retained": "/workspace/library-files/lumo-production-a5882150/godot/Godot_v4.6.3-stable_linux.x86_64"
+    }
+  ]
+}

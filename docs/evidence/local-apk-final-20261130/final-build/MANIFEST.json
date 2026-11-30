@@ -1,0 +1,302 @@
+{
+  "schema": "lumo.final-build-evidence-blobs/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "completed_at_utc": "2026-11-30 10:52:55 UTC",
+  "source_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "kind": "immutable original evidence blobs; no tree, commit or ref changed",
+  "scope": {
+    "original_file_count": 15,
+    "original_total_bytes": 125606,
+    "all_original_bytes_preserved": true,
+    "all_create_blob_shas_match_local_git_hash": true,
+    "all_remote_readbacks_equal": true,
+    "apk_binary_uploaded_as_blob": false,
+    "apk_binary_copied": false,
+    "source_or_build_files_modified": false,
+    "public_release_accepted": false,
+    "android_or_emulator_acceptance_claimed": false
+  },
+  "apk_identity_from_original_verification": {
+    "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+    "version_name": "0.15.23",
+    "version_code": 2109,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+    "signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+    "source": "host/dist/APK-VERIFICATION.json and host/dist/BUILD-PROVENANCE.json; this preservation task did not rehash the APK binary"
+  },
+  "privacy_review": {
+    "provider_token_matches": 0,
+    "pem_private_key_or_certificate_matches": 0,
+    "authorization_header_matches": 0,
+    "credential_url_matches": 0,
+    "presigned_url_matches": 0,
+    "full_process_environment_dump_included": false,
+    "explicitly_permitted_original_jvm_options": {
+      "description": "The task owner explicitly approved unchanged JVM launch-option lines containing loopback proxy address, ephemeral proxy ports, IPv4 switches and truststore path; these are preserved as original evidence, not treated as secret credentials.",
+      "files": [
+        {
+          "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-arm64.log",
+          "line_count": 2
+        },
+        {
+          "relative_path": "host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.log",
+          "line_count": 1
+        },
+        {
+          "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-current-network.log",
+          "line_count": 14
+        }
+      ]
+    },
+    "redacted_derivatives_created": false
+  },
+  "files": [
+    {
+      "relative_path": "host/dist/APK-VERIFICATION.json",
+      "blob_sha": "7acb07738cc89325f3cdae22903d174cc3764aaf",
+      "bytes": 4147,
+      "sha256": "2e5990f207142d51b8551b6287b9895661e41c065dc2ec09415768317a0d624f",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/APK-VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/dist/BUILD-PROVENANCE.json",
+      "blob_sha": "f8147ee17f5f6aa04f90d2c82b04164ed3b4efe0",
+      "bytes": 9957,
+      "sha256": "88d4081094c65c795646d9fa5327d3b5cf234dba05fcea5c71b91f87a23fd293",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/BUILD-PROVENANCE.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/dist/SHA256SUMS.txt",
+      "blob_sha": "cb334a534de8169835d081c67c0b3e0ccb68d268",
+      "bytes": 86,
+      "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/dist/LAUNCHER-RESOURCES.json",
+      "blob_sha": "bf9ef1e44ec95f28a690df0a07d9d7a34d014203",
+      "bytes": 5334,
+      "sha256": "81f394b1d7a1a7b8d4ec844c044ec15672e282fce4a9b143e90fd4ea57aeb160",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/LAUNCHER-RESOURCES.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-arm64.log",
+      "blob_sha": "e9639c07cb7d620bdb0e29e75ebf0341a39694d6",
+      "bytes": 22754,
+      "sha256": "3ff982349bc6540581728c549ea06c436035478fb2bb4464f13a49b305428d37",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64.log",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-arm64.json",
+      "blob_sha": "bee2350037701b75a9929776db4bf561bab6f936",
+      "bytes": 1033,
+      "sha256": "7b64e0d59042cabda7ddca820c21666240ca02db1e62797f1dfee85315179708",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-arm64-resources.jsonl",
+      "blob_sha": "fbe2441a0c0d30f0ba1297e8174e6196fdb0a14d",
+      "bytes": 36072,
+      "sha256": "098b6d1675a0b17bb41f6449a88341c9f3ca7152a092142a476ec605aa049bfa",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64-resources.jsonl",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.log",
+      "blob_sha": "61899de3837583ed5719c47487b3a49acf56f7e4",
+      "bytes": 16045,
+      "sha256": "c910d45376b748ae6a9eab619be5d5adac5ab7462b0ef3b69fc11daa1ed11b2a",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.log",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.json",
+      "blob_sha": "5007cd7031aaaf814ce4d8ba7795e5adbdbcee8e",
+      "bytes": 285,
+      "sha256": "956e54fe1d9ef87705485c84ee9d0f343b684691ddd2050728dfaace9e6dc9d7",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-current-network.log",
+      "blob_sha": "868967a84be214976ace3b4465945468072da2ef",
+      "bytes": 25335,
+      "sha256": "3bb6bf3319d548e175c6459846e981e35f0a4499c3c1b8752636f27b42d55f86",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-current-network.log",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/apk-build-2109-current-network.json",
+      "blob_sha": "9ecec2258ae1c0e358d2c3f38f807e669afc850f",
+      "bytes": 452,
+      "sha256": "ea8b7335120f6f7d8bbc829467bc92d19a8a98d059abe705af302fd7082b5e79",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-current-network.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "host/build/local-apk-final-evidence/android-version-preflight-2109.json",
+      "blob_sha": "69744a0ae7d2ed04988605278bbe3c8e43dad00e",
+      "bytes": 643,
+      "sha256": "bcae0aae8ce9d7dd4313f66824864a6a3bf9d1a910d6d434be7310428d0e1891",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/android-version-preflight-2109.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "toolchain/evidence/owned-archive-cleanup-2109.json",
+      "blob_sha": "9c187cf52780fce71df61b101deae47099e390ae",
+      "bytes": 1496,
+      "sha256": "549c7ca0100551bc65eef54712085ce46082f811e65ed552bde628a67a60f5e5",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/owned-archive-cleanup-2109.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "toolchain/evidence/native-materialization-space-2109.json",
+      "blob_sha": "aac80cae248d7c6b335cd304126246011f0a5143",
+      "bytes": 1021,
+      "sha256": "c5001c03caffbba6ccf782cff907ff7156376d3a5d5be2e34f57bbd414186770",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/native-materialization-space-2109.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "relative_path": "toolchain/evidence/gradle-doc-cache-space-2109.json",
+      "blob_sha": "716e255c8e1502b24804ef787ebd6f0f0f792363",
+      "bytes": 946,
+      "sha256": "c589db09539ecac321882d6d1b4cd3e6ce61570e7c7063fd99bb5c7ce906e99d",
+      "readback_equal": true,
+      "target_path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/gradle-doc-cache-space-2109.json",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "tree_entries": [
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/APK-VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7acb07738cc89325f3cdae22903d174cc3764aaf"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/BUILD-PROVENANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8147ee17f5f6aa04f90d2c82b04164ed3b4efe0"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb334a534de8169835d081c67c0b3e0ccb68d268"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/dist/LAUNCHER-RESOURCES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf9ef1e44ec95f28a690df0a07d9d7a34d014203"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9639c07cb7d620bdb0e29e75ebf0341a39694d6"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bee2350037701b75a9929776db4bf561bab6f936"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-arm64-resources.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbe2441a0c0d30f0ba1297e8174e6196fdb0a14d"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61899de3837583ed5719c47487b3a49acf56f7e4"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/gradle-2109-configuration-fixed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5007cd7031aaaf814ce4d8ba7795e5adbdbcee8e"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-current-network.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "868967a84be214976ace3b4465945468072da2ef"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/apk-build-2109-current-network.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ecec2258ae1c0e358d2c3f38f807e669afc850f"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/host/build/local-apk-final-evidence/android-version-preflight-2109.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69744a0ae7d2ed04988605278bbe3c8e43dad00e"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/owned-archive-cleanup-2109.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c187cf52780fce71df61b101deae47099e390ae"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/native-materialization-space-2109.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aac80cae248d7c6b335cd304126246011f0a5143"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/final-build/toolchain/evidence/gradle-doc-cache-space-2109.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "716e255c8e1502b24804ef787ebd6f0f0f792363"
+    }
+  ]
+}

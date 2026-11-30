@@ -1,0 +1,317 @@
+c2e916a873e72ec168419f50bda024184c692d16c5c1d0406af50e5813685ac6  /workspace/library-files/lumo-production-a5882150/gradle-user-home/init.d/lumo-maven-central-mirror.init.gradle
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0 15  122M   15 19.6M    0     0  1833k      0  0:01:08  0:00:10  0:00:58 4750k 29  122M   29 36.1M    0     0  3080k      0  0:00:40  0:00:12  0:00:28 8658k 44  122M   44 54.5M    0     0  4312k      0  0:00:29  0:00:12  0:00:17 12.9M 68  122M   68 84.1M    0     0  6153k      0  0:00:20  0:00:13  0:00:07 19.7M 89  122M   89  110M    0     0  7538k      0  0:00:16  0:00:14  0:00:02 22.0M100  122M  100  122M    0     0  8161k      0  0:00:15  0:00:15 --:--:-- 23.2M
+{
+  "profile": "lumo-free-supertonic-de-v1",
+  "preset": "F2",
+  "model_sha256": {
+    "duration_predictor.int8.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+    "text_encoder.int8.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+    "vector_estimator.int8.onnx": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+    "vocoder.int8.onnx": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+    "tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+    "voice.bin": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+    "unicode_indexer.bin": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 145295768
+}
+Requirement already satisfied: Pillow==12.3.0 in ./build/lumo-icon-tools/lib/python3.12/site-packages (from -r scripts/requirements-icons.txt (line 2)) (12.3.0)
+test_adaptive_artwork_stays_inside_safe_zone (test_launcher_icons.LauncherTests.test_adaptive_artwork_stays_inside_safe_zone) ... ok
+test_all_densities_correct_dimensions (test_launcher_icons.LauncherTests.test_all_densities_correct_dimensions) ... ok
+test_idempotence_and_source_not_modified (test_launcher_icons.LauncherTests.test_idempotence_and_source_not_modified) ... ok
+test_manifest_links_only_lumo_and_preserves_host (test_launcher_icons.LauncherTests.test_manifest_links_only_lumo_and_preserves_host) ... ok
+test_missing_application_fails_before_resources_created (test_launcher_icons.LauncherTests.test_missing_application_fails_before_resources_created) ... ok
+test_monochrome_is_white_alpha_without_fake_background (test_launcher_icons.LauncherTests.test_monochrome_is_white_alpha_without_fake_background) ... ok
+test_separate_play_report_preserves_existing_family_provenance (test_launcher_icons.LauncherTests.test_separate_play_report_preserves_existing_family_provenance) ... ok
+test_versioned_layers_resolve (test_launcher_icons.LauncherTests.test_versioned_layers_resolve) ... ok
+test_wrong_source_fails_before_manifest_change (test_launcher_icons.LauncherTests.test_wrong_source_fails_before_manifest_change) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.326s
+
+OK
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+{"schema": "game.host-native-candidate-import/v1", "source": {"repository": "Ullmann27/lumo-godot", "commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf", "tree": "878d95dc966481adec9500482b057a6ba2e3e234", "files_sha256": "bd36ca63bd5512930469bcbf68a236cf94fad499bd1663176efc02b420d748e0", "resources_sha256": "18770f7fa1c53210ac025cafe1714f4a24124b88efcc57f880037cd7d1abeb31", "dependencies_sha256": "494ec92b76460e03d2d8542331eca64eedac7bf19e8da19ac73d0f76f5e60ca3"}, "native_candidate_sha256": "8bd99add4defd93b4684da9843f593bfe802ec3f131f33a91e7a9e668e15ae63", "pck": {"kind": "pck", "path": "lumo3d.pck", "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf", "bytes": 479104212, "sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4"}, "source_sidecar": {"path": "lumo_game_source.json", "sha256": "975253aaee1eac67d828327e09ba119ed49e2465542f24bbb85ecd2e4dbf82ee", "bytes": 553}, "source_manifest": {"path": "source-files.json", "sha256": "22b92c3d52ebb483d193b522cf4b6a82d7d2bcfaeec436ea417d699db10f4253", "bytes": 2748603}, "boot_runtime_sha256": "08db22dd79fc7aba70271a50ab74e3e7c42e57680cc1a20a907ce37909219b12", "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc", "method": "original native producer output imported byte-for-byte; no second export", "release_accepted": false, "scope": "Exact native source and test-PCK handoff only; APK signing, Android and full provider acceptance remain separate."}
+Resolving dependencies...
+Downloading packages...
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  file_selector_macos 0.9.5+1 (0.9.5+2 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  google_mlkit_commons 0.8.1 (1.0.3 available)
+  google_mlkit_text_recognition 0.13.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker 1.2.3 (1.2.4 available)
+  image_picker_ios 0.8.13+9 (0.8.13+16 available)
+  image_picker_platform_interface 2.11.1 (2.11.2 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.3 (1.1.0 available)
+  lints 4.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences 2.5.5 (2.5.6 available)
+  shared_preferences_android 2.4.28 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.4.2 (3.6.1+1 available)
+  test_api 0.7.11 (0.7.15 available)
+  url_launcher_android 6.3.33 (6.3.35 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+30 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Picked up JAVA_TOOL_OPTIONS: -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33403 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33403 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/workspace/library-files/lumo-production-a5882150/toolchain/java-network-cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.1.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :gradle
+WARNING: Unsupported Kotlin plugin version.
+The `embedded-kotlin` and `kotlin-dsl` plugins rely on features of Kotlin `2.2.0` that might work differently than in the requested version `2.2.20`.
+[LumoMavenMirror] build=gradle plugins=[LumoMavenCentralMirror, Gradle Central Plugin Repository] settings=[LumoMavenCentralMirror, Google, MavenRepo] root=[]
+
+> Task :gradle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle:compileKotlin UP-TO-DATE
+> Task :gradle:compileJava NO-SOURCE
+> Task :gradle:compileGroovy NO-SOURCE
+> Task :gradle:pluginDescriptors UP-TO-DATE
+> Task :gradle:processResources UP-TO-DATE
+> Task :gradle:classes UP-TO-DATE
+> Task :gradle:jar UP-TO-DATE
+
+> Configure project :app
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :audioplayers_android
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':audioplayers_android' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :flutter_plugin_android_lifecycle
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':flutter_plugin_android_lifecycle' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :google_mlkit_commons
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':google_mlkit_commons' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :google_mlkit_text_recognition
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':google_mlkit_text_recognition' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :image_picker_android
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':image_picker_android' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :jni
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':jni' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :jni_flutter
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':jni_flutter' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :shared_preferences_android
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':shared_preferences_android' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :speech_to_text
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':speech_to_text' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+
+> Configure project :url_launcher_android
+w: [33m[1m⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage[0m[0m
+The 'org.jetbrains.kotlin.android' plugin in project ':url_launcher_android' is no longer required for Kotlin support since AGP 9.0.
+[32m[1mSolution:[0m[0m
+[32m[3mRemove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.[0m[0m
+[36mSee [0m[34mhttps://kotl.in/gradle/agp-built-in-kotlin[0m[36m for more details.[0m
+
+[LumoMavenMirror] build=android plugins=[LumoMavenCentralMirror, Google, MavenRepo, Gradle Central Plugin Repository] settings=[LumoMavenCentralMirror] root=[LumoMavenCentralMirror, Google, MavenRepo, maven, Google2, MavenRepo2, Google3, MavenRepo3, Google4, MavenRepo4, Google5, MavenRepo5, Google6, MavenRepo6, Google7, MavenRepo7]
+
+> Task :app:verifyLumoSplitVersionCodes
+WARNING: API 'ApkVariantOutput.getVersionCodeOverride()' is obsolete and has been replaced with 'VariantOutput.versionCode()'.
+It will be removed in version 8.0 of the Android Gradle plugin.
+Gradle Properties must be used to change Variant information.
+For more information, see https://d.android.com/r/tools/use-properties.
+
+To determine what is calling ApkVariantOutput.getVersionCodeOverride(), use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Lumo split version preflight: arm64-v8a = 2109
+
+[Incubating] Problems report is available at: file:///workspace/library-files/lumo-production-a5882150/host/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.1.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13s
+5 actionable tasks: 1 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.1.0/userguide/configuration_cache_enabling.html
+Running Gradle task 'assembleRelease'...                        
+Picked up JAVA_TOOL_OPTIONS: -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33403 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33403 -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/workspace/library-files/lumo-production-a5882150/toolchain/java-network-cacerts
+[LumoMavenMirror] build=gradle plugins=[LumoMavenCentralMirror, Gradle Central Plugin Repository] settings=[LumoMavenCentralMirror, Google, MavenRepo] root=[]
+[LumoMavenMirror] build=android plugins=[LumoMavenCentralMirror, Google, MavenRepo, Gradle Central Plugin Repository] settings=[LumoMavenCentralMirror] root=[LumoMavenCentralMirror, Google, MavenRepo, maven, Google2, MavenRepo2, Google3, MavenRepo3, Google4, MavenRepo4, Google5, MavenRepo5, Google6, MavenRepo6, Google7, MavenRepo7]
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 66248 bytes (96.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                          274.9s
+✓ Built build/app/outputs/flutter-apk/app-arm64-v8a-release.apk (738.3MB)
+{
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "versionCode": 2109,
+  "versionName": "0.15.23",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "elf16KiBAligned": true,
+  "resourcesArscAligned": true,
+  "bytes": 738343334,
+  "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "godot": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+    "engine": "4.6.3",
+    "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+    "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+    "bytes": 479104212,
+    "acceptance_status": "test-candidate-full-acceptance-blocked",
+    "release_accepted": false
+  },
+  "offlineVoice": {
+    "profile": "lumo-free-supertonic-de-v1",
+    "preset": "F2",
+    "speakerId": 1,
+    "sampleRate": 44100,
+    "onnxruntimeVersion": "1.23.1",
+    "clipCount": 155,
+    "modelSha256": {
+      "duration_predictor.int8.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+      "text_encoder.int8.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+      "vector_estimator.int8.onnx": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+      "vocoder.int8.onnx": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+      "tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "voice.bin": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+      "unicode_indexer.bin": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+    },
+    "modelLicenseSha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+    "scope": "Actual APK package validation, not audible playback acceptance"
+  },
+  "notices": {
+    "status": "verified",
+    "policySha256": "006fcd5518687ab36a8579e7d453c41425dabb39c5bffbbf350341950a74cc95",
+    "nativeRevision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "files": [
+      {
+        "source": "host",
+        "path": "assets/fonts/OFL.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/host/assets/fonts/OFL.txt"
+      },
+      {
+        "source": "native",
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 4859,
+        "sha256": "eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4",
+        "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+        "entry": "assets/lumo_notices/native/THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+        "bytes": 1640,
+        "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca",
+        "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_animated/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+        "bytes": 2626,
+        "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85",
+        "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_facial/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/fonts/Nunito-LICENSE.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/native/assets/fonts/Nunito-LICENSE.txt"
+      }
+    ],
+    "scope": "Exact original outer-package assets; no rights or PCK-content approval"
+  }
+}

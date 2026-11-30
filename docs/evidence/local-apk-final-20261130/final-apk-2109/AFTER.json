@@ -1,0 +1,43 @@
+{
+  "finished_utc": "2026-11-30T10:51:06.149032+00:00",
+  "source": {
+    "head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "tracked_status": ""
+  },
+  "original_metadata": {
+    "dist/APK-VERIFICATION.json": {
+      "bytes": 4147,
+      "sha256": "2e5990f207142d51b8551b6287b9895661e41c065dc2ec09415768317a0d624f"
+    },
+    "dist/BUILD-PROVENANCE.json": {
+      "bytes": 9957,
+      "sha256": "88d4081094c65c795646d9fa5327d3b5cf234dba05fcea5c71b91f87a23fd293"
+    },
+    "dist/SHA256SUMS.txt": {
+      "bytes": 86,
+      "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8"
+    },
+    "build-proof/NATIVE-CANDIDATE-IMPORT.json": {
+      "bytes": 1588,
+      "sha256": "252da972ce8c982df066c70ea5fb5e9cb3657969af45a4564631eb8eb4c2bd98"
+    }
+  },
+  "apk_files": {
+    "dist": {
+      "bytes": 738343334,
+      "mtime_ns": 1796035375477926538,
+      "device": 65056,
+      "inode": 283865,
+      "symlink": false
+    },
+    "build": {
+      "bytes": 738343334,
+      "mtime_ns": 1796035356201826661,
+      "device": 65056,
+      "inode": 798816,
+      "symlink": false
+    }
+  },
+  "unchanged": true
+}
