@@ -1,0 +1,65 @@
+{
+  "schema": "game.dual-ci-policy/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "primary_provider": "github",
+  "independent_provider": "gitlab",
+  "gitlab_projects": [
+    {
+      "id": 88341389,
+      "path": "continuum-devicce-ai-group1/lumo-lernen"
+    }
+  ],
+  "github_workflow_path": ".github/workflows/lumo-intelligence-2-0.yml",
+  "github_proof_artifact": "dual-platform-proof",
+  "gitlab_proof_job": "host:acceptance-proof",
+  "engine": {
+    "version": "4.6.3",
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "required_checks": [
+    {
+      "id": "intelligence-tests",
+      "scope": "Complete intelligence, module, profile, reward and save tests from the host acceptance plan."
+    },
+    {
+      "id": "flutter-full",
+      "scope": "Complete Flutter analysis and test suite; existing writer and journal behavior preserved."
+    },
+    {
+      "id": "native-contracts",
+      "scope": "Complete native speech, learning-dialog and transactional backup JVM contracts from the committed host acceptance workflow."
+    },
+    {
+      "id": "native-qa",
+      "scope": "Full native QA at the pinned PCK source: all games, tracks, vehicles, visible feedback, audio and shared persistence."
+    },
+    {
+      "id": "apk",
+      "scope": "Actual Android ARM64 APK; package/version/ABI, expected original signer, embedded native runtime and PCK bytes."
+    },
+    {
+      "id": "android-tour",
+      "scope": "Actual APK installation/start, native scene transitions, returned profile/reward/save data and restart."
+    }
+  ],
+  "required_artifact_kinds": [
+    "apk"
+  ],
+  "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "resources_prefixes": [
+    "assets/"
+  ],
+  "dependency_globs": [
+    "pubspec.lock",
+    "pubspec.yaml",
+    "config/godot-source.json",
+    "android/**/gradle-wrapper.properties",
+    "android/**/build.gradle*",
+    "android/**/settings.gradle*"
+  ],
+  "require_fresh_import": true,
+  "rejected_native_revisions": [
+    "67ba1b0e516bb685dbbb84350f180715a0213077",
+    "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed"
+  ]
+}

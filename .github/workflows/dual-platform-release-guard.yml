@@ -1,0 +1,49 @@
+name: Dual-platform publication guard
+on:
+  push:
+    branches: ["governance/**", "integration/**", "integrate/**"]
+    paths:
+      - "tools/verify_dual_platform_provenance.py"
+      - "tools/require_dual_platform_release.py"
+      - "tools/complete_dual_platform_release.py"
+      - "tools/collect_github_dual_platform_proof.py"
+      - ".github/workflows/dual-platform-complete-release.yml"
+      - "tools/tests/test_*dual_platform*.py"
+      - "ci/dual-platform-*.json"
+      - ".github/workflows/dual-platform-release-guard.yml"
+      - ".github/workflows/lumo-intelligence-2-0.yml"
+  pull_request:
+    paths:
+      - "tools/verify_dual_platform_provenance.py"
+      - "tools/require_dual_platform_release.py"
+      - "tools/complete_dual_platform_release.py"
+      - "tools/collect_github_dual_platform_proof.py"
+      - ".github/workflows/dual-platform-complete-release.yml"
+      - "tools/tests/test_*dual_platform*.py"
+      - "ci/dual-platform-*.json"
+      - ".github/workflows/dual-platform-release-guard.yml"
+      - ".github/workflows/lumo-intelligence-2-0.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier-regressions:
+    name: Verifier regressions (not game acceptance)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check verifier syntax
+        run: python3 -m py_compile tools/verify_dual_platform_provenance.py tools/require_dual_platform_release.py
+      - name: Reject missing, stale, mismatched and altered provider evidence
+        run: |
+          python3 -m unittest discover -s tools/tests -p 'test_dual_platform_provenance.py' -v
+          python3 -m unittest discover -s tools/tests -p 'test_require_dual_platform_release.py' -v
+          python3 -m unittest discover -s tools/tests -p 'test_complete_dual_platform_release.py' -v
+      - name: Report the scope of this workflow
+        run: |
+          printf '%s\n' 'Verifier tests passed. No game, APK, PCK, GitLab build or release is accepted by this workflow.' >> "$GITHUB_STEP_SUMMARY"

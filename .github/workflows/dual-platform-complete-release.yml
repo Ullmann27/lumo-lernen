@@ -1,0 +1,73 @@
+name: Complete verified dual-platform release
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Exact 40-character product commit tested on both providers
+        required: true
+        type: string
+      github_run_id:
+        description: Successfully completed full GitHub QA run
+        required: true
+        type: string
+      gitlab_project_id:
+        description: Reviewed independent GitLab project ID
+        required: true
+        type: string
+      gitlab_pipeline_id:
+        description: Successfully completed fresh GitLab pipeline
+        required: true
+        type: string
+      publish:
+        description: Publish only when the committed product order also authorizes it
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+jobs:
+  complete:
+    name: Verify completed independent runs and exact APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+      GITHUB_QA_RUN: ${{ inputs.github_run_id }}
+      GITLAB_QA_PROJECT: ${{ inputs.gitlab_project_id }}
+      GITLAB_QA_PIPELINE: ${{ inputs.gitlab_pipeline_id }}
+      REQUEST_PUBLICATION: ${{ inputs.publish }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.source_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;36.0.0'
+      - name: Complete only after both independent QA runs have finished
+        run: |
+          set -euo pipefail
+          export APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          export AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          arguments=()
+          if [ "$REQUEST_PUBLICATION" = true ]; then arguments+=(--publish-lumo); fi
+          python3 tools/complete_dual_platform_release.py \
+            --source-commit "$SOURCE_COMMIT" --github-run-id "$GITHUB_QA_RUN" \
+            --gitlab-project-id "$GITLAB_QA_PROJECT" --gitlab-pipeline-id "$GITLAB_QA_PIPELINE" \
+            --output-directory "$RUNNER_TEMP/verified-dual-release" "${arguments[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-dual-platform-acceptance
+          path: |
+            ${{ runner.temp }}/verified-dual-release/acceptance.json
+            ${{ runner.temp }}/verified-dual-release/native/acceptance.json
+          if-no-files-found: error
