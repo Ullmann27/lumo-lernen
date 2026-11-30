@@ -1,0 +1,19 @@
+{
+  "tests_run": 35,
+  "passed": 35,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "cancelled_count": 0,
+  "todo_count": 0,
+  "group": "node-proxy",
+  "started_utc": "2026-11-30T09:42:57.172927+00:00",
+  "finished_utc": "2026-11-30T09:42:57.690162+00:00",
+  "duration_seconds": 0.517,
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "log": "build/local-apk-final-evidence/full-unit-validation/node-proxy.log",
+  "log_bytes": 13864,
+  "log_sha256": "a844f60d8a8643f05771c626bd5c0aad1fbb50457c85572e42b4d216af144325",
+  "successful": true
+}

@@ -1,0 +1,313 @@
+TAP version 13
+# Subtest: Alte Mini-Konfiguration migriert; ausdrücklich andere Modelle bleiben wählbar
+ok 1 - Alte Mini-Konfiguration migriert; ausdrücklich andere Modelle bleiben wählbar
+  ---
+  duration_ms: 1.210127
+  type: 'test'
+  ...
+# Subtest: Lernsprache bleibt erlaubt, Umlaute und Gefahr werden erkannt
+ok 2 - Lernsprache bleibt erlaubt, Umlaute und Gefahr werden erkannt
+  ---
+  duration_ms: 21.707815
+  type: 'test'
+  ...
+# Subtest: Kriegen bleibt mit beliebigen Subjekten erlaubt; Kriegsnomen und Komposita bleiben gesperrt
+ok 3 - Kriegen bleibt mit beliebigen Subjekten erlaubt; Kriegsnomen und Komposita bleiben gesperrt
+  ---
+  duration_ms: 3.547291
+  type: 'test'
+  ...
+# Subtest: Rechnungen werden unabhängig geprüft, einschließlich drei Schritten und Zahlenraum
+ok 4 - Rechnungen werden unabhängig geprüft, einschließlich drei Schritten und Zahlenraum
+  ---
+  duration_ms: 0.457159
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.450Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=49
+# Subtest: Health unterscheidet Konfiguration und tatsächliche Erreichbarkeit
+ok 5 - Health unterscheidet Konfiguration und tatsächliche Erreichbarkeit
+  ---
+  duration_ms: 51.756693
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.467Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=17
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.473Z
+# [lumo-ai-proxy] /chat failed: network unavailable
+# Subtest: Ein späterer Upstream-Ausfall löscht bestätigte Verfügbarkeit, aber keine Konfigurationsfakten
+ok 6 - Ein späterer Upstream-Ausfall löscht bestätigte Verfügbarkeit, aber keine Konfigurationsfakten
+  ---
+  duration_ms: 19.031476
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.481Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=25
+# Subtest: Aktuelles Modell verwendet passende Parameter und keinen Kindernamen
+ok 7 - Aktuelles Modell verwendet passende Parameter und keinen Kindernamen
+  ---
+  duration_ms: 7.037786
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.491Z
+# [lumo-ai-proxy] OpenAI error status=401 code=invalid_api_key type=absent
+# [lumo-ai-proxy] /chat failed: openai_authentication_failed
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.498Z
+# [lumo-ai-proxy] OpenAI error status=429 code=insufficient_quota type=absent
+# [lumo-ai-proxy] /chat failed: openai_quota_exceeded
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.504Z
+# [lumo-ai-proxy] OpenAI error status=429 code=rate_limit_exceeded type=absent
+# [lumo-ai-proxy] /chat failed: openai_rate_limited
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.509Z
+# [lumo-ai-proxy] OpenAI error status=404 code=model_not_found type=absent
+# [lumo-ai-proxy] /chat failed: openai_model_unavailable
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.514Z
+# [lumo-ai-proxy] OpenAI error status=400 code=unsupported_parameter type=absent
+# [lumo-ai-proxy] /chat failed: openai_configuration_error
+# Subtest: Fehler bei OpenAI enthalten einen brauchbaren Grund, keine Geheimnisse
+ok 8 - Fehler bei OpenAI enthalten einen brauchbaren Grund, keine Geheimnisse
+  ---
+  duration_ms: 32.122074
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.519Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.524Z
+# Subtest: Quota im Provider-Typ wird für Tutor und Aufgaben samt Health erkannt
+ok 9 - Quota im Provider-Typ wird für Tutor und Aufgaben samt Health erkannt
+  ---
+  duration_ms: 12.655805
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.534Z
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.538Z
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.544Z
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.550Z
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.558Z
+# Subtest: Diagnoselogs erlauben nur feste Labels und zeigen den tatsächlichen Limit-Typ
+ok 10 - Diagnoselogs erlauben nur feste Labels und zeigen den tatsächlichen Limit-Typ
+  ---
+  duration_ms: 30.598702
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.562Z
+# [lumo-ai-proxy] OpenAI error status=429 code=absent type=insufficient_quota
+# [lumo-ai-proxy] /chat failed: openai_quota_exceeded
+# Subtest: Quota in provider type is distinguished from a temporary rate limit
+ok 11 - Quota in provider type is distinguished from a temporary rate limit
+  ---
+  duration_ms: 4.692495
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.566Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=40
+# Subtest: Lernkontext nutzt serverseitige Rollen und übermittelt keine beliebige Persona oder Identität
+ok 12 - Lernkontext nutzt serverseitige Rollen und übermittelt keine beliebige Persona oder Identität
+  ---
+  duration_ms: 4.931815
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.571Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=44
+# Subtest: Lumo erklärt App-Navigation ohne behauptete Aktionen und ignoriert unbekannte Kontexte
+ok 13 - Lumo erklärt App-Navigation ohne behauptete Aktionen und ignoriert unbekannte Kontexte
+  ---
+  duration_ms: 3.330374
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.575Z
+# [lumo-ai-proxy] /chat ok: blocked=false replyLength=40
+# Subtest: konkrete Aufgabe und echte Versuche sind begrenzt, private Felder bleiben draußen
+ok 14 - konkrete Aufgabe und echte Versuche sind begrenzt, private Felder bleiben draußen
+  ---
+  duration_ms: 4.820668
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.581Z
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.583Z
+# Subtest: Kein Schlüssel ergibt 503, blockierte Kinderthemen werden lokal umgelenkt
+ok 15 - Kein Schlüssel ergibt 503, blockierte Kinderthemen werden lokal umgelenkt
+  ---
+  duration_ms: 6.503683
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.588Z
+# [lumo-ai-proxy] /chat failed: invalid_json
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.590Z
+# [lumo-ai-proxy] /chat failed: invalid_json
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.591Z
+# [lumo-ai-proxy] /chat failed: invalid_json
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.593Z
+# [lumo-ai-proxy] /chat failed: body_too_large
+# Subtest: Ungültiges JSON und große UTF-8-Requests werden sauber abgelehnt
+ok 16 - Ungültiges JSON und große UTF-8-Requests werden sauber abgelehnt
+  ---
+  duration_ms: 10.129873
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.598Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.600Z
+# [lumo-ai-proxy] /tasks failed: no_valid_tasks
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.601Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.602Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.603Z
+# Subtest: Batch filtert falsche Rechnungen, Duplikate und unsichere Antworten
+ok 17 - Batch filtert falsche Rechnungen, Duplikate und unsichere Antworten
+  ---
+  duration_ms: 8.559667
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.605Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# Subtest: Mathetext und Erklärung stammen aus geprüften Schritten, widersprüchliche Geschichten erscheinen nicht
+ok 18 - Mathetext und Erklärung stammen aus geprüften Schritten, widersprüchliche Geschichten erscheinen nicht
+  ---
+  duration_ms: 2.924544
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.608Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.609Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.612Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# Subtest: Gleichzeitige Batches einer Klasse und eines Fachs teilen Provider-Aufruf und Verlauf
+ok 19 - Gleichzeitige Batches einer Klasse und eines Fachs teilen Provider-Aufruf und Verlauf
+  ---
+  duration_ms: 6.792798
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.615Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.615Z
+# [lumo-ai-proxy] OpenAI error status=429 code=rate_limit_exceeded type=absent
+# [lumo-ai-proxy] /tasks failed: openai_rate_limited
+# [lumo-ai-proxy] /tasks failed: openai_rate_limited
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.617Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# Subtest: Geteilte Batchfehler erreichen alle Wartenden und blockieren keinen neuen Versuch
+ok 20 - Geteilte Batchfehler erreichen alle Wartenden und blockieren keinen neuen Versuch
+  ---
+  duration_ms: 6.633608
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.626Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.626Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.627Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks ok: subject=Deutsch returned=1
+# Subtest: Batches anderer Klassen oder Fächer können unabhängig parallel erzeugt werden
+ok 21 - Batches anderer Klassen oder Fächer können unabhängig parallel erzeugt werden
+  ---
+  duration_ms: 11.8786
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.634Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.635Z
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.635Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.638Z
+# [lumo-ai-proxy] /tasks ok: subject=Mathematik returned=1
+# Subtest: Andere Themen oder Anzahlen erzeugen eigene Chargen und behalten den gemeinsamen Verlauf
+ok 22 - Andere Themen oder Anzahlen erzeugen eigene Chargen und behalten den gemeinsamen Verlauf
+  ---
+  duration_ms: 7.83068
+  type: 'test'
+  ...
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.641Z
+# [lumo-ai-proxy] /chat failed: body_too_large
+# [lumo-ai-proxy] /chat request received at 2026-11-30T09:42:57.643Z
+# [lumo-ai-proxy] /chat failed: body_too_large
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.643Z
+# [lumo-ai-proxy] /tasks failed: body_too_large
+# [lumo-ai-proxy] /tasks request received at 2026-11-30T09:42:57.644Z
+# [lumo-ai-proxy] /tasks failed: body_too_large
+# Subtest: 413 schließt unvollständige Chunked-Requests und übergroße Content-Length sofort
+ok 23 - 413 schließt unvollständige Chunked-Requests und übergroße Content-Length sofort
+  ---
+  duration_ms: 4.569099
+  type: 'test'
+  ...
+# Subtest: Sulafat calls same speaker for dynamic texts and emits playable WAV
+ok 24 - Sulafat calls same speaker for dynamic texts and emits playable WAV
+  ---
+  duration_ms: 20.617443
+  type: 'test'
+  ...
+# Subtest: compressed, missing-format and wrong-rate audio never masquerade as PCM
+ok 25 - compressed, missing-format and wrong-rate audio never masquerade as PCM
+  ---
+  duration_ms: 14.827164
+  type: 'test'
+  ...
+# Subtest: status distinguishes configured Sulafat from an unverified provider without spending
+ok 26 - status distinguishes configured Sulafat from an unverified provider without spending
+  ---
+  duration_ms: 35.9344
+  type: 'test'
+  ...
+# Subtest: Never synthesize invalid, unsafe or oversized child texts
+ok 27 - Never synthesize invalid, unsafe or oversized child texts
+  ---
+  duration_ms: 0.535436
+  type: 'test'
+  ...
+# Subtest: server always refuses dynamic speech without explicit deployment
+ok 28 - server always refuses dynamic speech without explicit deployment
+  ---
+  duration_ms: 10.071564
+  type: 'test'
+  ...
+# Subtest: enabled server responds with exclusively Sulafat audio
+ok 29 - enabled server responds with exclusively Sulafat audio
+  ---
+  duration_ms: 5.748033
+  type: 'test'
+  ...
+# Subtest: flag and provider key alone cannot enable a billable public endpoint
+ok 30 - flag and provider key alone cannot enable a billable public endpoint
+  ---
+  duration_ms: 5.29329
+  type: 'test'
+  ...
+# Subtest: missing, forged and legacy headers never authorize parent speech
+ok 31 - missing, forged and legacy headers never authorize parent speech
+  ---
+  duration_ms: 26.149933
+  type: 'test'
+  ...
+# Subtest: premium status or a verified adult without speech consent is not consent
+ok 32 - premium status or a verified adult without speech consent is not consent
+  ---
+  duration_ms: 7.89041
+  type: 'test'
+  ...
+# Subtest: a boolean verifier result or an unverified identity fails closed
+ok 33 - a boolean verifier result or an unverified identity fails closed
+  ---
+  duration_ms: 15.290382
+  type: 'test'
+  ...
+# Subtest: verifier exceptions do not leak credentials or start synthesis
+ok 34 - verifier exceptions do not leak credentials or start synthesis
+  ---
+  duration_ms: 12.048101
+  type: 'test'
+  ...
+# Subtest: verified parents have distinct budgets and share a bounded process total
+ok 35 - verified parents have distinct budgets and share a bounded process total
+  ---
+  duration_ms: 27.163369
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.84645

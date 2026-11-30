@@ -1,0 +1,1297 @@
+{
+  "schema": "lumo.version-artifact-readonly-audit/v1",
+  "checked_window_utc": {
+    "start": "2026-11-30T09:45:59Z",
+    "end": "2026-11-30T09:49:42Z"
+  },
+  "read_only_scope": {
+    "github_repository": "Ullmann27/lumo-lernen",
+    "gitlab_project": 88341389,
+    "ci_started": false,
+    "refs_changed": false,
+    "artifact_bytes_downloaded": false,
+    "version_reserved": false
+  },
+  "conclusion": {
+    "build_2108": "No uploaded 2108 binary evidence in the scoped live metadata. Already reserved for the consolidated candidate; not a globally unassigned version.",
+    "build_2109": "Explicitly reserved by current PR567 commit 9508a2938cf76ea1dd1e90d1971df30dfedc9266 for the portable native candidate; no uploaded binary evidence in the scoped metadata.",
+    "coordination": "Use the existing coordinated reservation after reviewing the new native pin, rather than independently reassigning 2108/2109.",
+    "release_acceptance": "NOT_ESTABLISHED"
+  },
+  "source_state": {
+    "portable": {
+      "commit": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+      "tree": "32882b0fcb7001450d318f0724eca3719996e0d6",
+      "ref": "integration/lumo-portable-apk-20261130",
+      "pr": 567,
+      "version": "0.15.23+2109",
+      "parent": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+      "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "engine": "4.6.3",
+      "delta_files": [
+        {
+          "path": "config/android-version-reservations.json",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 2
+        },
+        {
+          "path": "config/godot-source.json",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "docs/integration/2026-11-30/PORTABLE_APK_2109_CANDIDATE.md",
+          "status": "added",
+          "additions": 67,
+          "deletions": 0
+        },
+        {
+          "path": "pubspec.yaml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "legacy_requests": {
+        "intelligence_request": 32,
+        "test_apk_request": 88,
+        "version": "0.15.23+2108",
+        "intelligence_native": "fcf371340b027d232197c82fdc7765d93cc39575",
+        "note": "These unchanged request records are distinct from the new direct portable candidate; no successful new CI producer is inferred."
+      }
+    },
+    "consolidated": {
+      "commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+      "ref": "integration/lumo-local-apk-final-20261130",
+      "pr": 568,
+      "version": "0.15.23+2108"
+    },
+    "reservation_file": {
+      "schema_version": 1,
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "checked_at": "2026-11-30T09:38:27Z",
+      "reservations": [
+        {
+          "version": "0.15.23+2106",
+          "status": "binary_exists",
+          "gitlab_job_id": 18474700728,
+          "apk_sha256": "b89c942e50dc78cedb460bd10b9991755a921ab2894cd3270f1eb514360cc645"
+        },
+        {
+          "version": "0.15.23+2107",
+          "status": "other_candidate_artifacts_exist_job_failed",
+          "gitlab_job_id": 18476795563,
+          "gitlab_pipeline_id": 3130873866,
+          "gitlab_config_commit": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+          "native_commit": "a47b73928f46265ba3e365f7da1089c313d4b20c",
+          "archive_bytes": 742288503
+        },
+        {
+          "version": "0.15.23+2108",
+          "status": "reserved_for_consolidated_candidate",
+          "github_branch": "integration/lumo-dual-ci-20261130",
+          "gitlab_branch": "integration/lumo-gitlab-2108-20261130",
+          "binary_exists": false
+        },
+        {
+          "version": "0.15.23+2109",
+          "status": "reserved_for_portable_native_candidate",
+          "github_branch": "integration/lumo-portable-apk-20261130",
+          "github_pr": 567,
+          "host_parent_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+          "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+          "binary_exists": false,
+          "release_accepted": false
+        }
+      ],
+      "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
+      "live_check": {
+        "github_parallel_branch": "integration/lumo-local-apk-final-20261130",
+        "github_parallel_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+        "github_parallel_version": "0.15.23+2108",
+        "github_latest_runs": [
+          46390790443,
+          46390098903
+        ],
+        "gitlab_project_id": 88341389,
+        "gitlab_latest_pipeline": 3131195848,
+        "gitlab_2109_branch_matches": 0,
+        "scope": "Current open pull requests, 47 LUMO integration refs, current GitHub releases and recent workflow/pipeline records; no new APK or overall acceptance implied."
+      }
+    }
+  },
+  "github": {
+    "releases": {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "page_size": 100,
+      "total": 254,
+      "candidate_release_names_found": 0,
+      "highest_recent_release": {
+        "id": 456934148,
+        "version": "0.14.6+2079",
+        "created_at": "2026-11-24T14:34:10Z",
+        "published_at": "2026-11-24T15:11:22Z"
+      }
+    },
+    "branches": {
+      "matching_refs_heads_count": 896,
+      "relevant": [
+        {
+          "ref": "refs/heads/checkpoint/lumo-local-apk-evidence-20261130",
+          "sha": "f90179f48e0c6f7b4077afea84b9cb4202df0739"
+        },
+        {
+          "ref": "refs/heads/evidence/lumo-2108-integration-20261130",
+          "sha": "8e2954a92f5dd59801dfe90a8cf7497fa54565b6"
+        },
+        {
+          "ref": "refs/heads/governance/dual-platform-quality-20261130",
+          "sha": "ee3e0291ab5d1eae87f631f68c8a1aaafce3095c"
+        },
+        {
+          "ref": "refs/heads/handoff/lumo-native-candidate-20261130",
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-dual-ci-20261130",
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-host-adapter-rescue-20261130",
+          "sha": "0377692af24eb5311f2074efc6eb21e39d176006"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-local-apk-final-20261130",
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-local-production-support-20261130",
+          "sha": "d7e73163ff3a2cf453af68f383750269848cbfd9"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-pipeline-continuation-20261130",
+          "sha": "7861021b824f32a08d7e2fecbfb9fea4adf65432"
+        },
+        {
+          "ref": "refs/heads/integration/lumo-portable-apk-20261130",
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266"
+        },
+        {
+          "ref": "refs/heads/ops/github-gitlab-quality-20261130",
+          "sha": "3692d862c922436c3a0c265f83fcf6788dcbbe8d"
+        },
+        {
+          "ref": "refs/heads/review/completed-dual-evidence-20261130",
+          "sha": "e4697512b0d47a5ef7cb5364cded64bf92464937"
+        },
+        {
+          "ref": "refs/heads/review/independent-2108-2-20261130",
+          "sha": "d1e30aac30563e33fd01fb8c392e1d684d0cab10"
+        },
+        {
+          "ref": "refs/heads/review/lumo-2108-source-ci-20261130",
+          "sha": "45204115e4ca92f8e08a3618e28fd97cca4c2d97"
+        }
+      ]
+    },
+    "recent_runs": {
+      "created_since": "2026-11-30T06:57:00Z",
+      "total": 83,
+      "all_completed": true,
+      "conclusions": {
+        "failure": 48,
+        "skipped": 35
+      },
+      "artifact_scan_start": "2026-11-30T09:48:31Z",
+      "artifact_scan_end": "2026-11-30T09:48:39Z",
+      "artifact_total": 0,
+      "artifact_page_size": 100,
+      "per_run": [
+        {
+          "run_id": 46393354944,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655908,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655651,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo 2001 actual 2000 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392656139,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo 2003 actual 2002 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655863,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo Lernen Kart unified integration APK",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655637,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo 2000 actual 1999 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655880,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo 2002 actual 2000 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655676,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo Living workshop responsive and animation proof",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392656116,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo living intelligence core",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655641,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo family draft release pipeline",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655773,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo Astra app-script recovery and exact Python test evidence",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392656025,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392656120,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655653,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392656033,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Cloud checkpoint guard – safe handoff tests",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392655947,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392644220,
+          "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413649,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413623,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "Lumo Astra app-script recovery and exact Python test evidence",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413742,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413635,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413709,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46392413898,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46390790443,
+          "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46390098903,
+          "sha": "63db27f003bc623f5033e1ebfc681d752df582c8",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46376527810,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46376079960,
+          "sha": "485e0cd2634899e494359b5d9bf22f9e018b1b6f",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46376080054,
+          "sha": "485e0cd2634899e494359b5d9bf22f9e018b1b6f",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46376080120,
+          "sha": "485e0cd2634899e494359b5d9bf22f9e018b1b6f",
+          "name": "Lumo Intelligence 2.0 – Integration und Android-Abnahme",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375656531,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375558691,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375558660,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375558655,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375558726,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375558689,
+          "sha": "5cfd5232451bf4304a599c7c28399321b113e2c4",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46375343592,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920486,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo Astra app-script recovery and exact Python test evidence",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920598,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920644,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo Living workshop responsive and animation proof",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920470,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Cloud checkpoint guard – safe handoff tests",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920406,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo 2003 actual 2002 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920478,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo 2000 actual 1999 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920587,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920429,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920447,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920585,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo Lernen Kart unified integration APK",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920558,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo 2002 actual 2000 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920590,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920609,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo 2001 actual 2000 in-place upgrade and native Kart QA",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920521,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo living intelligence core",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920583,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo family draft release pipeline",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373920382,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373915357,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Lumo Intelligence 2.0 – Integration und Android-Abnahme",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373915342,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46373915436,
+          "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372932946,
+          "sha": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372932916,
+          "sha": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372932913,
+          "sha": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372932912,
+          "sha": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372932938,
+          "sha": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372262015,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372234821,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372234815,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372234742,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372234828,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372234752,
+          "sha": "9dc12d744fe7b75b4d6012ee32e9ec9f093c2219",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46372036510,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371855817,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371855805,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371855788,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371855812,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371855769,
+          "sha": "0ac01b645bf82065974427662ef7bba463b51640",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371354149,
+          "sha": "0377692af24eb5311f2074efc6eb21e39d176006",
+          "name": "Dual-platform source provenance",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371246036,
+          "sha": "97bbc4a30a42eef2368d360326efcba4b2c4ee8c",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371245892,
+          "sha": "97bbc4a30a42eef2368d360326efcba4b2c4ee8c",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371245869,
+          "sha": "97bbc4a30a42eef2368d360326efcba4b2c4ee8c",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371245912,
+          "sha": "97bbc4a30a42eef2368d360326efcba4b2c4ee8c",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371245852,
+          "sha": "97bbc4a30a42eef2368d360326efcba4b2c4ee8c",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371134637,
+          "sha": "6d9228a472ecf3edd3521e05b5ab4e54ff71ae20",
+          "name": "LUMO Connect Four 2020 signed test candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371134709,
+          "sha": "6d9228a472ecf3edd3521e05b5ab4e54ff71ae20",
+          "name": "LUMO complete 2021 signed Android candidate",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371134599,
+          "sha": "6d9228a472ecf3edd3521e05b5ab4e54ff71ae20",
+          "name": "Lumo change review",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371134682,
+          "sha": "6d9228a472ecf3edd3521e05b5ab4e54ff71ae20",
+          "name": "Dual-platform publication guard",
+          "total_count": 0,
+          "artifacts": []
+        },
+        {
+          "run_id": 46371134624,
+          "sha": "6d9228a472ecf3edd3521e05b5ab4e54ff71ae20",
+          "name": "LUMO grades 1-4 learning source audit",
+          "total_count": 0,
+          "artifacts": []
+        }
+      ],
+      "new_runs_after_094559": 0
+    },
+    "pulls": [
+      {
+        "number": 562,
+        "title": "LUMO2108: vollständiger nativer Quellstand, GitLab-Reparaturen und verbindliche Dual-CI-Prüfung",
+        "head_ref": "integration/lumo-dual-ci-20261130",
+        "sha": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+        "updated_at": "2026-11-30T07:48:04Z",
+        "url": "https://github.com/Ullmann27/lumo-lernen/pull/562"
+      },
+      {
+        "number": 565,
+        "title": "Continue 2108 with verified native source, exit141 fix and complete provider proof",
+        "head_ref": "integration/lumo-pipeline-continuation-20261130",
+        "sha": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
+        "updated_at": "2026-11-30T08:05:22Z",
+        "url": "https://github.com/Ullmann27/lumo-lernen/pull/565"
+      },
+      {
+        "number": 566,
+        "title": "Lokale LUMO-Produktion: ARM64-Kandidat und exakte Engineprüfung",
+        "head_ref": "integration/lumo-local-production-support-20261130",
+        "sha": "d7e73163ff3a2cf453af68f383750269848cbfd9",
+        "updated_at": "2026-11-30T08:49:24Z",
+        "url": "https://github.com/Ullmann27/lumo-lernen/pull/566"
+      },
+      {
+        "number": 567,
+        "title": "LUMO2109: exact native candidate handoff and shared portable APK build",
+        "head_ref": "integration/lumo-portable-apk-20261130",
+        "sha": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+        "updated_at": "2026-11-30T09:44:11Z",
+        "url": "https://github.com/Ullmann27/lumo-lernen/pull/567"
+      },
+      {
+        "number": 568,
+        "title": "[Draft] Lokalen LUMO-APK-Bau zusammenführen und Flutterstart reparieren",
+        "head_ref": "integration/lumo-local-apk-final-20261130",
+        "sha": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+        "updated_at": "2026-11-30T09:39:45Z",
+        "url": "https://github.com/Ullmann27/lumo-lernen/pull/568"
+      }
+    ]
+  },
+  "gitlab": {
+    "updated_since": "2026-11-30T06:57:00Z",
+    "regular_pipelines": [
+      {
+        "id": 3131195848,
+        "sha": "e08b01099b8ac3be9ce0a85cdc85f1acbeeed720",
+        "ref": "integration/lumo-pipeline-continuation-20261130",
+        "status": "failed",
+        "source": "api",
+        "created_at": "2026-11-30T07:46:26.664Z",
+        "updated_at": "2026-11-30T07:46:27.199Z",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131195848"
+      },
+      {
+        "id": 3131132989,
+        "sha": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+        "ref": "integration/lumo-gitlab-2108-20261130",
+        "status": "failed",
+        "source": "api",
+        "created_at": "2026-11-30T07:30:45.378Z",
+        "updated_at": "2026-11-30T07:30:45.900Z",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989"
+      },
+      {
+        "id": 3131132293,
+        "sha": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+        "ref": "integration/lumo-gitlab-2108-20261130",
+        "status": "skipped",
+        "source": "push",
+        "created_at": "2026-11-30T07:30:29.607Z",
+        "updated_at": "2026-11-30T07:30:29.607Z",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132293"
+      },
+      {
+        "id": 3130873824,
+        "sha": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+        "ref": "integration/lumo-gitlab-2107-20261130",
+        "status": "failed",
+        "source": "push",
+        "created_at": "2026-11-30T06:27:20.514Z",
+        "updated_at": "2026-11-30T07:07:41.057Z",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3130873824"
+      }
+    ],
+    "child_pipelines": [
+      {
+        "id": 3130873866,
+        "sha": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+        "ref": "integration/lumo-gitlab-2107-20261130",
+        "status": "failed",
+        "created_at": "2026-11-30T06:27:21.607Z",
+        "updated_at": "2026-11-30T07:07:40.596Z",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3130873866"
+      }
+    ],
+    "version_branches": [
+      {
+        "name": "integration/lumo-gitlab-2108-20261130",
+        "sha": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+        "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/tree/integration/lumo-gitlab-2108-20261130"
+      }
+    ],
+    "jobs": [
+      {
+        "pipeline_id": 3131195848,
+        "jobs": [
+          {
+            "id": 18478559142,
+            "name": "dual-platform-source-provenance",
+            "status": "failed",
+            "failure_reason": "ci_quota_exceeded",
+            "started_at": null,
+            "finished_at": "2026-11-30T07:46:27.008Z",
+            "artifacts_file": null,
+            "artifacts": [],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478559142"
+          }
+        ]
+      },
+      {
+        "pipeline_id": 3131132989,
+        "jobs": [
+          {
+            "id": 18478194985,
+            "name": "dual-platform-source-provenance",
+            "status": "failed",
+            "failure_reason": "ci_quota_exceeded",
+            "started_at": null,
+            "finished_at": "2026-11-30T07:30:45.632Z",
+            "artifacts_file": null,
+            "artifacts": [],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985"
+          }
+        ]
+      },
+      {
+        "pipeline_id": 3131132293,
+        "jobs": []
+      },
+      {
+        "pipeline_id": 3130873824,
+        "jobs": []
+      },
+      {
+        "pipeline_id": 3130873866,
+        "jobs": [
+          {
+            "id": 18476795565,
+            "name": "publish",
+            "status": "skipped",
+            "started_at": null,
+            "finished_at": null,
+            "artifacts_file": null,
+            "artifacts": [],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795565"
+          },
+          {
+            "id": 18476795564,
+            "name": "android-tour",
+            "status": "skipped",
+            "started_at": null,
+            "finished_at": null,
+            "artifacts_file": null,
+            "artifacts": [],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795564"
+          },
+          {
+            "id": 18476795563,
+            "name": "apk",
+            "status": "failed",
+            "failure_reason": "script_failure",
+            "started_at": "2026-11-30T06:36:57.836Z",
+            "finished_at": "2026-11-30T06:57:01.342Z",
+            "artifacts_file": {
+              "filename": "LUMO-TEST-APK-3130873866-f859e34735216ed70ee181a3f4045a8ca1f4060b.zip",
+              "size": 742288503
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 742288503,
+                "filename": "LUMO-TEST-APK-3130873866-f859e34735216ed70ee181a3f4045a8ca1f4060b.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 1625,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 2606166,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795563"
+          },
+          {
+            "id": 18476795562,
+            "name": "native-qa: [racing]",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.616Z",
+            "finished_at": "2026-11-30T06:49:13.895Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 39497
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 39497,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 898,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 1401207,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795562"
+          },
+          {
+            "id": 18476795561,
+            "name": "native-qa: [world]",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.505Z",
+            "finished_at": "2026-11-30T06:46:53.958Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 19088
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 19088,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 817,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 1374028,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795561"
+          },
+          {
+            "id": 18476795560,
+            "name": "native-qa: [core-memory]",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.476Z",
+            "finished_at": "2026-11-30T07:04:50.776Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 121887
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 121887,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 1493,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 1474706,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795560"
+          },
+          {
+            "id": 18476795559,
+            "name": "native-qa: [controls]",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.409Z",
+            "finished_at": "2026-11-30T06:45:48.735Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 53522
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 53522,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 854,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 1413944,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795559"
+          },
+          {
+            "id": 18476795558,
+            "name": "native-contracts",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.360Z",
+            "finished_at": "2026-11-30T06:39:48.302Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 17880
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 17880,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 461,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 279717,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795558"
+          },
+          {
+            "id": 18476795557,
+            "name": "flutter-full",
+            "status": "success",
+            "started_at": "2026-11-30T06:36:57.291Z",
+            "finished_at": "2026-11-30T07:07:39.227Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 2909524
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 2909524,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 637,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 1138023,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795557"
+          },
+          {
+            "id": 18476795556,
+            "name": "intelligence-tests",
+            "status": "success",
+            "started_at": "2026-11-30T06:27:22.065Z",
+            "finished_at": "2026-11-30T06:36:55.864Z",
+            "artifacts_file": {
+              "filename": "artifacts.zip",
+              "size": 321430
+            },
+            "artifacts": [
+              {
+                "file_type": "archive",
+                "size": 321430,
+                "filename": "artifacts.zip",
+                "file_format": "zip"
+              },
+              {
+                "file_type": "metadata",
+                "size": 514,
+                "filename": "metadata.gz",
+                "file_format": "gzip"
+              },
+              {
+                "file_type": "trace",
+                "size": 461849,
+                "filename": "job.log",
+                "file_format": null
+              }
+            ],
+            "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795556"
+          }
+        ]
+      }
+    ],
+    "old_2107_archive": {
+      "pipeline_id": 3130873866,
+      "job_id": 18476795563,
+      "archive_size_bytes": 742288503,
+      "job_status": "failed",
+      "finished_at": "2026-11-30T06:57:01.342Z",
+      "not_an_2108_or_2109_artifact": true
+    }
+  },
+  "baseline_2082": {
+    "run": {
+      "id": 45569841812,
+      "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/45569841812",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6574b19f92abb4f6421fd3074cec09738dc0974a",
+      "created_at": "2026-11-25T07:39:23Z",
+      "updated_at": "2026-11-25T09:16:49Z"
+    },
+    "artifact": {
+      "id": 15005606309,
+      "name": "LUMO-EMULATOR-APK-45569841812",
+      "size_in_bytes": 656207161,
+      "url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15005606309",
+      "archive_download_url": "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/artifacts/15005606309/zip",
+      "expired": false,
+      "created_at": "2026-11-25T08:37:53Z",
+      "expires_at": "2027-02-23T07:39:23Z",
+      "updated_at": "2026-11-25T08:37:53Z",
+      "digest": "sha256:78f9fefa8dbb2523bc34fd1a645ae38358b25eca222b5a99339b3d50b3fe3d61",
+      "workflow_run": {
+        "id": 45569841812,
+        "repository_id": 1222433959,
+        "head_repository_id": 1222433959,
+        "head_branch": "integration/lumo-intelligence-2082-20261125",
+        "head_sha": "6574b19f92abb4f6421fd3074cec09738dc0974a"
+      }
+    },
+    "availability": "Metadata present and expired=false. Download endpoint listed but not invoked; archive size is not inner APK size or content verification."
+  },
+  "limits": [
+    "Observations are sequential live snapshots, not an atomic lock or reservation.",
+    "GitHub artifact scan covers all 83 workflow runs created since 2026-11-30T06:57:00Z, with every run returning total_count=0; older runs were not globally enumerated except exact baseline2082.",
+    "Repository-wide actions/artifacts collection is not supported by GitHub fetch; supported per-run endpoints were used.",
+    "All254 releases were read in three pages. All896 heads returned by matching-refs were searched by relevant date/version names; unrelated branch file contents were not exhaustively scanned.",
+    "Recent open PR pages and exact PR567/568 were read. Local-only/unuploaded APKs and external artifact stores are outside this metadata check.",
+    "No binary downloaded; no archive contents, APK version/signature or emulator behavior freshly verified.",
+    "No product geometry, Android, physical-device or dual-provider acceptance is established."
+  ],
+  "sources": [
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/releases?per_page=100&page=1",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/releases?per_page=100&page=2",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/releases?per_page=100&page=3",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/runs?created=%3E%3D2026-11-30T06%3A57%3A00Z&per_page=100&page=1",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/git/matching-refs/heads/",
+    "https://github.com/Ullmann27/lumo-lernen/pull/567",
+    "https://github.com/Ullmann27/lumo-lernen/pull/568",
+    "https://github.com/Ullmann27/lumo-lernen/compare/b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1...9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+    "https://github.com/Ullmann27/lumo-lernen/blob/9508a2938cf76ea1dd1e90d1971df30dfedc9266/config/android-version-reservations.json",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/runs/45569841812",
+    "https://api.github.com/repos/Ullmann27/lumo-lernen/actions/runs/45569841812/artifacts?name=LUMO-EMULATOR-APK-45569841812",
+    "https://gitlab.com/api/v4/projects/88341389/pipelines?updated_after=2026-11-30T06%3A57%3A00Z",
+    "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989",
+    "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131195848",
+    "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795563"
+  ]
+}

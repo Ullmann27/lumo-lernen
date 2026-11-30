@@ -1,0 +1,184 @@
+{
+  "schema": "lumo.local-full-unit-validation/v1",
+  "source": {
+    "head": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+    "tree": "14ff4eedbaf8f2e751a323c27855a20189ec99f9",
+    "unchanged_tracked_sources": true
+  },
+  "overall_status": "BLOCKED_ENVIRONMENT",
+  "all_gates_passed": false,
+  "test_accounting": {
+    "unique_cases_discovered": 2873,
+    "unique_cases_with_positive_execution_evidence": 2870,
+    "remaining_environment_blocked_cases": 3,
+    "skips": 0,
+    "initial_python_cases": 1310,
+    "initial_python_passed": 1301,
+    "initial_python_errors": 9,
+    "console_retry_cases": 15,
+    "console_retry_passed": 12,
+    "console_retry_errors": 3,
+    "python_positive_cases_after_targeted_retry": 1307,
+    "node_passed": 35,
+    "android_qa_passed": 1528
+  },
+  "remaining_blocked_tests": [
+    "test_android_console_transport.ConsoleTransportTests.test_original_channel_eof_is_terminal_without_a_reconnect",
+    "test_android_console_transport.ConsoleTransportTests.test_real_unix_channel_preserves_every_byte_and_closes_only_after_request",
+    "test_android_console_transport.ConsoleTransportTests.test_transcript_bound_fails_and_does_not_return_a_trimmed_pass"
+  ],
+  "resolution": {
+    "initial_issue": "The inherited long toolchain TMPDIR exceeded the existing console socket path guard (100 bytes).",
+    "targeted_rerun": "Only the entire unchanged test_android_console_transport.py was repeated with a private short /tmp directory. No guard/test source changed.",
+    "remaining_issue": "Three actual Unix-socket test cases fail immediately in socket(AF_UNIX, SOCK_STREAM) with PermissionError [Errno 1] Operation not permitted in this execution environment.",
+    "restrictions_preserved": "No socket permission bypass, mocked replacement, omitted test, or conversion of the errors to skips/PASS. Existing separate synthetic pipe contract cases passed.",
+    "initial_failures_preserved": true
+  },
+  "execution": {
+    "python": "python3 -u <unittest driver> scripts/tests",
+    "android_qa": "python3 -u <unittest driver> tools/android_qa/tests",
+    "discovery_pattern": "test_*.py",
+    "node": "node --test --test-reporter=tap server/lumo-ai-proxy/test/*.test.js",
+    "python_timeout_seconds": 900,
+    "node_timeout_seconds": 180,
+    "retry_timeout_seconds": 180,
+    "real_gradle_fixture": "Existing isolated Gradle offline --no-daemon help configuration fixture ran; Gradle heap 512 MiB, workers max 1. No skip.",
+    "real_jvm_contracts": "Existing production Java/Kotlin compilation and JVM boundary tests ran with JDK17, Kotlin2.2.0, official Android36/Flutter jars and the pinned org.json dependency. No skip.",
+    "flutter_in_test_path": false,
+    "sparse_checkout_expanded": false
+  },
+  "limitations": [
+    "The full original Python command returned exit 1; its targeted retry also returned exit 1. There is no all-green Python-suite claim.",
+    "These are local unit/contract/fixture results; no real Android device, emulator app tour, physical graphics acceptance, production APK build, or cloud-provider PASS is established.",
+    "Earlier 143 focused tests are covered within the broader suite and are not added again to these totals."
+  ],
+  "groups": {
+    "python-scripts": {
+      "selected_tests": 1310,
+      "tests_run": 1310,
+      "passed": 1301,
+      "successful": false,
+      "group": "python-scripts",
+      "started_utc": "2026-11-30T09:43:38.726103+00:00",
+      "finished_utc": "2026-11-30T09:49:19.079359+00:00",
+      "duration_seconds": 340.353,
+      "timeout_seconds": 900,
+      "timed_out": false,
+      "exit_code": 1,
+      "log": "build/local-apk-final-evidence/full-unit-validation/python-scripts.log",
+      "log_bytes": 64539,
+      "log_sha256": "10d11b90dc0b6276796ddbddbe0cbc922b6aa791ea4473dd9c2b2d494afac155"
+    },
+    "python-scripts-console-short-tmp": {
+      "selected_tests": 15,
+      "tests_run": 15,
+      "passed": 12,
+      "successful": false,
+      "temporary_directory": "/tmp/lumo-b58-ln39an11",
+      "original_failure": "All nine initial errors rejected the inherited overlong private Unix socket path; source and path-length guard unchanged",
+      "group": "python-scripts-console-short-tmp",
+      "started_utc": "2026-11-30T09:49:59.632622+00:00",
+      "finished_utc": "2026-11-30T09:49:59.897938+00:00",
+      "duration_seconds": 0.265,
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 1,
+      "log": "build/local-apk-final-evidence/full-unit-validation/python-scripts-console-short-tmp.log",
+      "log_bytes": 3675,
+      "log_sha256": "ca4965055c012d87c1b8789ac1cdb2726c1bc8bb3e738235340b47a11947a5f5"
+    },
+    "node-proxy": {
+      "tests_run": 35,
+      "passed": 35,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "cancelled_count": 0,
+      "todo_count": 0,
+      "group": "node-proxy",
+      "started_utc": "2026-11-30T09:42:57.172927+00:00",
+      "finished_utc": "2026-11-30T09:42:57.690162+00:00",
+      "duration_seconds": 0.517,
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 0,
+      "log": "build/local-apk-final-evidence/full-unit-validation/node-proxy.log",
+      "log_bytes": 13864,
+      "log_sha256": "a844f60d8a8643f05771c626bd5c0aad1fbb50457c85572e42b4d216af144325",
+      "successful": true
+    },
+    "android-qa": {
+      "selected_tests": 1528,
+      "tests_run": 1528,
+      "passed": 1528,
+      "successful": true,
+      "group": "android-qa",
+      "started_utc": "2026-11-30T09:42:57.189096+00:00",
+      "finished_utc": "2026-11-30T09:45:00.519432+00:00",
+      "duration_seconds": 123.33,
+      "timeout_seconds": 900,
+      "timed_out": false,
+      "exit_code": 0,
+      "log": "build/local-apk-final-evidence/full-unit-validation/android-qa.log",
+      "log_bytes": 16366,
+      "log_sha256": "06685fad4afb2d30871d51ce24960cdf3b58d38f46b1c2afda644e9701c78fd4"
+    }
+  },
+  "artifacts": [
+    {
+      "name": "BEFORE.json",
+      "bytes": 618,
+      "sha256": "e6b1e4ee3df757822f8d3f6523c0fba76e8a0e80cf1793bf5e3260cd14c896cc"
+    },
+    {
+      "name": "AFTER.json",
+      "bytes": 447,
+      "sha256": "f400bd51dde8cb241c5152adc0fd06251b4aa4dc73cee7c34b2646fe031eecc6"
+    },
+    {
+      "name": "json-dependency.json",
+      "bytes": 249,
+      "sha256": "c6ecc130189c69e20b69cfeae17b633de9348733e08b5e04250a355202d9f95a"
+    },
+    {
+      "name": "python-scripts.json",
+      "bytes": 9406,
+      "sha256": "13a42463062d24b28de3da5ad04b6b0af545cd342a20262c655e8d5d426f3a11"
+    },
+    {
+      "name": "python-scripts.log",
+      "bytes": 64539,
+      "sha256": "10d11b90dc0b6276796ddbddbe0cbc922b6aa791ea4473dd9c2b2d494afac155"
+    },
+    {
+      "name": "python-scripts-console-short-tmp.json",
+      "bytes": 3907,
+      "sha256": "6994c8d6fe8a91f0844cd245c338d4d6dd017aedefdb4f9ffe3eff2ca667ce06"
+    },
+    {
+      "name": "python-scripts-console-short-tmp.log",
+      "bytes": 3675,
+      "sha256": "ca4965055c012d87c1b8789ac1cdb2726c1bc8bb3e738235340b47a11947a5f5"
+    },
+    {
+      "name": "node-proxy.json",
+      "bytes": 558,
+      "sha256": "aa0909af47450dc3255b68baf67ea82b6f77441d3f5eca18f9e935cfa21c4977"
+    },
+    {
+      "name": "node-proxy.log",
+      "bytes": 13864,
+      "sha256": "a844f60d8a8643f05771c626bd5c0aad1fbb50457c85572e42b4d216af144325"
+    },
+    {
+      "name": "android-qa.json",
+      "bytes": 611,
+      "sha256": "1db3e2b2db53ff8d90816b98d8b5dfd0dacd48eeff0fbea7fa7d27af4dbd8074"
+    },
+    {
+      "name": "android-qa.log",
+      "bytes": 16366,
+      "sha256": "06685fad4afb2d30871d51ce24960cdf3b58d38f46b1c2afda644e9701c78fd4"
+    }
+  ],
+  "recorded_utc": "2026-11-30T09:51:34.891057+00:00"
+}

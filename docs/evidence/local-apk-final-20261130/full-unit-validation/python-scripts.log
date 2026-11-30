@@ -1,0 +1,725 @@
+Discovered 1310 tests from scripts/tests
+..................{"status": "FAIL", "reason": "actual_cli22_avd_binding_not_verified", "serial": "emulator-5554", "elapsed_seconds": 0.0001826249999794527, "consecutive_ready_samples": 0}
+..................................................E....E..EEEEEEE................................................................................................................................................Compiled complete production Activity SHA256=a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa
+CARDS_LIFECYCLE_HEARTBEAT_PASS authority-lost
+.CARDS_LIFECYCLE_HEARTBEAT_PASS closed-mailbox
+.CARDS_LIFECYCLE_HEARTBEAT_PASS destroy
+.CARDS_LIFECYCLE_HEARTBEAT_PASS return
+.CARDS_LIFECYCLE_HEARTBEAT_PASS missing-authority
+.CARDS_LIFECYCLE_HEARTBEAT_PASS other-game
+.CARDS_LIFECYCLE_HEARTBEAT_PASS pause-and-stale-callback
+.CARDS_LIFECYCLE_HEARTBEAT_PASS render-stall
+.CARDS_LIFECYCLE_HEARTBEAT_PASS render-read-is-read-only
+.CARDS_LIFECYCLE_HEARTBEAT_PASS repeated-resume
+.CARDS_LIFECYCLE_HEARTBEAT_PASS stop-and-late-binding
+............................................................................................CONNECT_FOUR_NATIVE_PASS authority
+.CONNECT_FOUR_NATIVE_PASS bind-timeout
+.CONNECT_FOUR_NATIVE_PASS bridge-intents
+.CONNECT_FOUR_NATIVE_PASS closed-mailbox
+.CONNECT_FOUR_NATIVE_PASS invalid-intents
+.CONNECT_FOUR_NATIVE_PASS pause-stale
+.CONNECT_FOUR_NATIVE_PASS pending-terminal
+.CONNECT_FOUR_NATIVE_PASS plugin-isolation
+.CONNECT_FOUR_NATIVE_PASS render-stall
+.CONNECT_FOUR_NATIVE_PASS return-durable
+.CONNECT_FOUR_NATIVE_PASS return-write-failure
+.CONNECT_FOUR_NATIVE_PASS stop-resume
+.........................................................................................Embedded Godot host prepared; same APK, private activity, durable reward events.
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+.CARDS_WINDOW_CALLS_PASS cards (JVM boundary adapters; no Android pixels or measured insets)
+.CARDS_WINDOW_CALLS_PASS delayed-engine (JVM boundary adapters; no Android pixels or measured insets)
+.CARDS_WINDOW_CALLS_PASS authority (JVM boundary adapters; no Android pixels or measured insets)
+.CARDS_WINDOW_CALLS_PASS non-cards (JVM boundary adapters; no Android pixels or measured insets)
+.CARDS_WINDOW_CALLS_PASS world-return (JVM boundary adapters; no Android pixels or measured insets)
+.Picked up JAVA_TOOL_OPTIONS: -Xmx768m
+
+Compiled complete production Java source bytes SHA256=7bb05c431723549842884a927e5debe298f3710c6e3a4a3c3b7347555f8fbda5
+ENGLISH_LESSON_JAVA_PASS scenario=after-join checks=3 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=before checks=3 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=before-join checks=3 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=between checks=3 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=tags checks=26 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.PASS local voice Java guards: 11
+.ENGLISH_LESSON_JAVA_PASS scenario=thread checks=3 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=join checks=8 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=sequence checks=7 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=malformed checks=32 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.ENGLISH_LESSON_JAVA_PASS scenario=bounds checks=4 boundary=synthetic_ONNX_no_weights_no_Android_no_audio_claim
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+......[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoBaseColor.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoMetallicRoughness.jpg
+[LumoGateImport] removed verified temporary JPEG: assets/kart/gates/lumo_kart_start_finish_gate_mobile_LumoNormal.jpg
+.[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+..[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+..[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+...[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+.[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+.[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+...[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+..[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+.[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_tool_workbench_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/garage/meshy_turntable_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/blitz_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/boru_rally_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/gecko_velo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/glider_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/iva_aurora_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/koloss_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/nala_comet_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/noa_tide_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/phantom_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/stella_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/terra_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/turbo_0.png
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt.glb.import
+[LumoMeshyImport] removed verified temporary import output: assets/kart/production/meshy/zuri_volt_0.png
+.................[LumoGodotImport] Godot 4.6.3 editor SIGSEGV on attempt 1/3; retrying the same pinned source
+[LumoGodotImport] Godot 4.6.3 editor SIGSEGV on attempt 2/3; retrying the same pinned source
+..[LumoGodotImport] Godot 4.6.3 editor SIGSEGV on attempt 1/3; retrying the same pinned source
+...............GAME_RETURN_STORE_PASS legacy-2017
+.GAME_RETURN_STORE_PASS cold-recreated
+.GAME_RETURN_STORE_PASS storage-failure-and-reset
+.GAME_RETURN_STORE_PASS foreign-stale-and-destination
+.GAME_RETURN_STORE_PASS invalid-session
+.GAME_RETURN_STORE_PASS free-writer-lock
+.Picked up JAVA_TOOL_OPTIONS: -Xmx768m
+GAME_RETURN_STORE_PASS busy-writer-lock
+.GAME_RETURN_STORE_PASS new-launch-stale-navigation
+.GAME_RETURN_STORE_PASS result-before-resume
+.GAME_RETURN_STORE_PASS resume-before-result
+.GAME_RETURN_STORE_PASS skypost-replay
+.GAME_RETURN_STORE_PASS stale-ack-and-rewards
+.GAME_RETURN_STORE_PASS start-journal
+.GAME_RETURN_STORE_PASS world-mission-contract
+.GAME_RETURN_STORE_PASS world-reward-replay
+...................................fatal: ambiguous argument '0000000000000000000000000000000000000000^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+...............................................................................................LUMO_NATIVE_DIALOGUE_GATES_PASS checks=81 boundary=synthetic_JVM no_Android_playback_claim=true
+....................................................................LUMO_LOCAL_RECOGNITION_ANDROID36_COMPILE_PASS genuine_sdk=true no_runtime_claim=true
+..LUMO_LOCAL_RECOGNITION_PASS checks=50 platform=synthetic_JVM_boundary no_Android_microphone_claim=true
+............[LumoPublicationPhase] publisher-identity
+[LumoPublicationPhase] publisher-repository
+[LumoPublicationPhase] source-gates
+[LumoPublicationPhase] local-assets
+[LumoPublicationPhase] release-absence
+[LumoPublicationPhase] publisher-identity
+[LumoPublicationPhase] publisher-repository
+[LumoPublicationPhase] source-gates
+[LumoPublicationPhase] local-assets
+[LumoPublicationPhase] release-absence
+[LumoPublicationPhase] tag-absence
+..............[LumoPublicationPhase] publisher-identity
+[LumoPublicationPhase] publisher-repository
+[LumoPublicationPhase] source-gates
+[LumoPublicationPhase] local-assets
+[LumoPublicationPhase] release-absence
+[LumoPublicationPhase] tag-absence
+[LumoPublicationPhase] create-tag
+[LumoPublicationPhase] verify-created-tag
+[LumoPublicationPhase] create-draft
+[LumoPublicationPhase] upload-assets
+[LumoPublicationPhase] verify-draft
+[LumoPublicationPhase] publish-draft
+[LumoPublicationPhase] verify-public-release
+[LumoPublicationPhase] anonymous-download
+[LumoPublicationPhase] complete
+{
+  "status": "PASS",
+  "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "native": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_run": 9,
+  "release_id": 201,
+  "asset_id": 301,
+  "release_url": "https://github.com/Ullmann27/lumo-lernen/releases/tag/lumo-0.14.9-2082-9",
+  "download": {
+    "httpStatus": 200,
+    "entireFileRead": true,
+    "authorizationHeaderSent": false,
+    "sha256": "189d0e78e78cc98072afab9a6983089648189c9940e4a56bb03292afaf80200c",
+    "bytes": 44
+  },
+  "server_immutable_observed": false,
+  "publication_policy": "new-tag-new-release-no-overwrite",
+  "publisher": {
+    "repository": "Ullmann27/lumo-lernen",
+    "publisher_commit": "cccccccccccccccccccccccccccccccccccccccc",
+    "workflow": ".github/workflows/lumo-2082-reviewed-publish.yml",
+    "branch": "support/lumo-2082-reviewed-publication",
+    "publisher_run_id": 1000,
+    "publisher_run_attempt": 1
+  }
+}
+.[LumoPublicationPhase] publisher-identity
+[LumoPublicationPhase] publisher-repository
+[LumoPublicationPhase] source-gates
+[LumoPublicationPhase] local-assets
+[LumoPublicationPhase] release-absence
+[LumoPublicationPhase] tag-absence
+[LumoPublicationPhase] create-tag
+................................................................................................................................................................................Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=play; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=play; 3D bridge connected
+..Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=play; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+.........Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: example.retained.host; distribution=family; 3D bridge connected
+Android host prepared: example.retained.host; distribution=family; 3D bridge connected
+.Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+.Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+.{
+  "profile": "test-fixture",
+  "preset": "F2",
+  "model_sha256": {
+    "model.int8.onnx": "1072ffe453530633ab222bc9b078b5d7b60d9cf0ee1e438f336a4e22ed937747"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 51
+}
+..{
+  "profile": "test-fixture",
+  "preset": "F2",
+  "model_sha256": {
+    "model.int8.onnx": "1072ffe453530633ab222bc9b078b5d7b60d9cf0ee1e438f336a4e22ed937747"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 51
+}
+{
+  "profile": "test-fixture",
+  "preset": "F2",
+  "model_sha256": {
+    "model.int8.onnx": "1072ffe453530633ab222bc9b078b5d7b60d9cf0ee1e438f336a4e22ed937747"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 51
+}
+...PASS local voice Java guards: 11
+.PINNED_INDEXER sha256=8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30 bytes=262144
+LUMO_OFFLINE_TOKENIZER_PASS checks=11 production_normalizer_and_ids=true real_pinned_indexer=true onnx_boundary=synthetic inference=false Android_playback=false
+.............[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+.......[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+..[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+..[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+.[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+.....[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+...[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+.[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/market_stall_0.png
+[LumoRecoveredImport] verified generated PNG removed: assets/creative/lumo_world/meshy/lumo_house_0.png
+[LumoRecoveredImport] restored original metadata after UID-only import change
+...............................LUMO_BUILD_SPEECH_PASS checks=30 platform=synthetic_JVM_boundary no_Android_playback_claim=true
+.LUMO_SPEECH_FAILURE_PASS checks=15 platform=synthetic_JVM_boundary no_Android_playback_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=binding checks=66 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=invalid-descriptor checks=14 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=late-callback checks=3 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=parent-and-default checks=6 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=result-identity checks=6 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.ENGLISH_LESSON_LIFECYCLE_PASS scenario=one-player checks=6 platform=synthetic_JVM_boundary no_inference_or_Android_audio_claim=true
+.LUMO_SETTLEMENT_SPEECH_PASS checks=19 platform=synthetic_JVM_boundary no_Android_playback_claim=true
+.LUMO_SPEECH_LIFECYCLE_PASS checks=17 platform=synthetic_JVM_boundary no_Android_playback_claim=true
+.LUMO_SPEECH_ENVELOPE_PASS checks=23 original_apfel_duration_ms=929 bins=47
+......................................................................................................................Android host prepared: example.studio.learning; distribution=family; 3D bridge connected
+.........TABLE_GAMES_NATIVE_PASS authority memory
+.TABLE_GAMES_NATIVE_PASS bind-timeout memory
+.TABLE_GAMES_NATIVE_PASS closed-mailbox memory
+.TABLE_GAMES_NATIVE_PASS invalid-intents memory
+.TABLE_GAMES_NATIVE_PASS mailbox memory
+.TABLE_GAMES_NATIVE_PASS owner-and-revision memory
+.TABLE_GAMES_NATIVE_PASS pause-stale memory
+.TABLE_GAMES_NATIVE_PASS pending-terminal memory
+.TABLE_GAMES_NATIVE_PASS plugin-isolation memory
+.TABLE_GAMES_NATIVE_PASS publish-write-failure memory
+.TABLE_GAMES_NATIVE_PASS render-stall memory
+.TABLE_GAMES_NATIVE_PASS return-durable memory
+.TABLE_GAMES_NATIVE_PASS return-write-failure memory
+.TABLE_GAMES_NATIVE_PASS stop-resume memory
+.TABLE_GAMES_NATIVE_PASS authority quiz
+.TABLE_GAMES_NATIVE_PASS bind-timeout quiz
+.TABLE_GAMES_NATIVE_PASS closed-mailbox quiz
+.TABLE_GAMES_NATIVE_PASS invalid-intents quiz
+.TABLE_GAMES_NATIVE_PASS mailbox quiz
+.TABLE_GAMES_NATIVE_PASS owner-and-revision quiz
+.TABLE_GAMES_NATIVE_PASS pause-stale quiz
+.TABLE_GAMES_NATIVE_PASS pending-terminal quiz
+.TABLE_GAMES_NATIVE_PASS plugin-isolation quiz
+.TABLE_GAMES_NATIVE_PASS publish-write-failure quiz
+.TABLE_GAMES_NATIVE_PASS render-stall quiz
+.TABLE_GAMES_NATIVE_PASS return-durable quiz
+.TABLE_GAMES_NATIVE_PASS return-write-failure quiz
+.TABLE_GAMES_NATIVE_PASS stop-resume quiz
+...................................................................................................................................
+======================================================================
+ERROR: test_changed_run_cannot_consume_another_prepared_channel (test_android_console_transport.ConsoleTransportTests.test_changed_run_cannot_consume_another_prepared_channel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 101, in test_changed_run_cannot_consume_another_prepared_channel
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_original_channel_eof_is_terminal_without_a_reconnect (test_android_console_transport.ConsoleTransportTests.test_original_channel_eof_is_terminal_without_a_reconnect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 224, in test_original_channel_eof_is_terminal_without_a_reconnect
+    out, response, returns = self.collect_case(close_early=True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_prepare_is_private_and_never_reuses_a_previous_directory (test_android_console_transport.ConsoleTransportTests.test_prepare_is_private_and_never_reuses_a_previous_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 82, in test_prepare_is_private_and_never_reuses_a_previous_directory
+    result = CONSOLE.prepare(self.socket_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_real_unix_channel_preserves_every_byte_and_closes_only_after_request (test_android_console_transport.ConsoleTransportTests.test_real_unix_channel_preserves_every_byte_and_closes_only_after_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 215, in test_real_unix_channel_preserves_every_byte_and_closes_only_after_request
+    out, response, returns = self.collect_case()
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_stale_path_symlink_and_regular_file_are_not_console_channels (test_android_console_transport.ConsoleTransportTests.test_stale_path_symlink_and_regular_file_are_not_console_channels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 89, in test_stale_path_symlink_and_regular_file_are_not_console_channels
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_transcript_bound_fails_and_does_not_return_a_trimmed_pass (test_android_console_transport.ConsoleTransportTests.test_transcript_bound_fails_and_does_not_return_a_trimmed_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 233, in test_transcript_bound_fails_and_does_not_return_a_trimmed_pass
+    out, _, returns = self.collect_case(maximum=1)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_synthetic_pipe_eof_never_reconnects (test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_eof_never_reconnects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 224, in test_original_channel_eof_is_terminal_without_a_reconnect
+    out, response, returns = self.collect_case(close_early=True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 263, in collect_case
+    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_synthetic_pipe_limit_is_failure_not_trimmed_success (test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_limit_is_failure_not_trimmed_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 233, in test_transcript_bound_fails_and_does_not_return_a_trimmed_pass
+    out, _, returns = self.collect_case(maximum=1)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 263, in collect_case
+    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+======================================================================
+ERROR: test_synthetic_pipe_preserves_full_input_and_output (test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_preserves_full_input_and_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 215, in test_real_unix_channel_preserves_every_byte_and_closes_only_after_request
+    out, response, returns = self.collect_case()
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 263, in collect_case
+    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 142, in collect_case
+    CONSOLE.prepare(self.socket_path)
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py", line 100, in prepare
+    raise ValueError("Unexpected or overlong private console socket path")
+ValueError: Unexpected or overlong private console socket path
+
+----------------------------------------------------------------------
+Ran 1310 tests in 339.322s
+
+FAILED (errors=9)

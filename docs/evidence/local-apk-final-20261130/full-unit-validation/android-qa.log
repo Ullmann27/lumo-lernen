@@ -1,0 +1,263 @@
+Discovered 1528 tests from tools/android_qa/tests
+........{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc"
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "ui_tested": false,
+  "final_apk_uploaded": false,
+  "release_published": false
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc"
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 3,
+  "asset_name": "Lumo-Lernen-Neu.apk",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "final-apk",
+  "flutter_source_commit": null,
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc"
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 3,
+  "asset_name": "Lumo-Lernen-Neu.apk",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "final-apk",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "passing_test_sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "final_apk_already_present": false,
+  "release_published": false
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 3,
+  "asset_name": "Lumo-Lernen-Neu.apk",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "final-apk",
+  "flutter_source_commit": null,
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc"
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 3,
+  "asset_name": "Lumo-Lernen-Neu.apk",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "final-apk",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "passing_test_sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "final_apk_already_present": true,
+  "release_published": false
+}
+.{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": null
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": null,
+  "ui_tested": false,
+  "final_apk_uploaded": false,
+  "release_published": false
+}
+.{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": null
+}
+{
+  "repository": "Ullmann27/lumo-lernen",
+  "release_tag": "unified-build-275",
+  "release_id": 42,
+  "draft": true,
+  "asset_id": 1,
+  "asset_name": "Lumo-Lernen-Pruefkandidat.bin",
+  "bytes": 651,
+  "sha256": "434a927e0970f460f7b39214168be155700e6e61a38af8e3083a9899823fb285",
+  "source_kind": "cached-candidate",
+  "flutter_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qa_harness_commit": null,
+  "ui_tested": false,
+  "final_apk_uploaded": false,
+  "release_published": false
+}
+..........................................................................dschungelherz external Pixel Launcher ANR closed using verified current UI bounds
+...dschungelherz external Pixel Launcher ANR closed using verified current UI bounds
+.......dschungelherz-environment-1 anr-logcat diagnostic retry 1 Command '['adb', 'logcat']' returned non-zero exit status 255.
+...dschungelherz external Pixel Launcher ANR closed using verified current UI bounds
+..dschungelherz external Pixel Launcher ANR closed using verified current UI bounds
+.dschungelherz-environment-1 anr-logcat diagnostic retry 1 Command '['adb', 'logcat']' returned non-zero exit status 255.
+dschungelherz-environment-1 anr-logcat diagnostic retry 2 Command '['adb', 'logcat']' returned non-zero exit status 255.
+................zauberwald logcat diagnostic retry 1 Command '['adb', 'logcat', '-b', 'all', '-d']' timed out after 1.0 seconds
+....................{
+  "version": "36.3.10.0",
+  "build_id": "14472402",
+  "binary": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp3wfwf0b8/sdk/emulator/emulator",
+  "expected_qemu": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp3wfwf0b8/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64",
+  "headless": false,
+  "running_qemu": [
+    {
+      "pid": 42,
+      "name": "qemu-system-x86",
+      "executable": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp3wfwf0b8/different-qemu"
+    }
+  ],
+  "library_search_paths": [
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp3wfwf0b8/sdk/emulator/lib64",
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp3wfwf0b8/sdk/emulator/lib64/qt/lib"
+  ],
+  "passed": false
+}
+...{
+  "version": "36.3.10.0",
+  "build_id": "14472402",
+  "binary": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmpacypmldz/sdk/emulator/emulator",
+  "expected_qemu": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmpacypmldz/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64",
+  "headless": false,
+  "running_qemu": [],
+  "library_search_paths": [
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmpacypmldz/sdk/emulator/lib64",
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmpacypmldz/sdk/emulator/lib64/qt/lib"
+  ],
+  "passed": false
+}
+..{
+  "version": "36.3.10.0",
+  "build_id": "14472402",
+  "binary": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp74gn_pbc/sdk/emulator/emulator",
+  "expected_qemu": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp74gn_pbc/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64",
+  "headless": false,
+  "running_qemu": [
+    {
+      "pid": 42,
+      "name": "qemu-system-x86",
+      "executable": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp74gn_pbc/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+    }
+  ],
+  "library_search_paths": [
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp74gn_pbc/sdk/emulator/lib64",
+    "/workspace/library-files/lumo-production-a5882150/toolchain/tmp/tmp74gn_pbc/sdk/emulator/lib64/qt/lib"
+  ],
+  "passed": true
+}
+...............................................................................................................Actual raster api37-host-20: '| RUNDE 1/2 PLATZ6/6 0 km/h'
+..Actual raster update-0: '| RUNDE 1/2 PLATZ5/6 0 km/h'
+..Actual raster update-17: '| RUNDE 1/2 PLATZ6/6 0 km/h'
+..........................................................................................................................................................................................................................................................................................................................................................................................[LocalBackupResult] {"status": "FAIL", "steps": [{"step": "apk-identity", "ok": false, "error": "wrong candidate"}], "scope": "Real API35 Android SAF round trip", "not_tested": ["restoration of a running native game process", "physical user devices"], "error": "RuntimeError: wrong candidate"}
+....................................................[CompleteKartAndroid] FAIL: TEST_STOP_AFTER_VERIFIED_ROOT_BEFORE_INSTALLED_APK_READ
+.................................................................................................................................................................................[NativeStart] id=run-intent weg=intent getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."] fehler=Unverified app shutdown: TimeoutExpired: Command '('adb', 'shell', 'am', 'force-stop', 'dev.example.app')' timed out aft
+[NativeStart] id=jump-intent weg=intent getippt=True geladen=False nach_s=None spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+[NativeStart] id=run-intent weg=intent getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=memory weg=ui getippt=True geladen=False nach_s=None spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Command failed (7): critical ADB command
+[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Command failed (7): critical ADB command
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."] fehler=Unverified app shutdown: RuntimeError: Command failed (7): final stop
+.[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host has no enabled live Spiele/Spielen control
+[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host has no enabled live Spiele/Spielen control
+[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host has no enabled live Spiele/Spielen control
+[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host has no enabled live Spiele/Spielen control
+.[NativeStart] id=run weg=ui getippt=True geladen=False nach_s=None spielprozess_am_ende=True auffaellig={} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run-intent weg=intent getippt=True geladen=False nach_s=None spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=memory weg=ui getippt=True geladen=False nach_s=None spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host not confirmed: processes={'dev.example.app': 5678}; resumed='topResumedActivity=Activit
+[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Fresh Flutter host not confirmed: processes={'dev.example.app': 5678, 'dev.example.app:lumo_game': 1234}; 
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=quiz weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=memory weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=chess weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=kart weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=stars weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=cards weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+[NativeStart] id=world weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={}
+.[NativeStart] id=run weg=ui getippt=None geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: App processes survived force-stop: {'dev.example.app': 5678, 'dev.example.app:lumo_game': 1234}
+.[NativeStart] id=run weg=ui getippt=True geladen=None nach_s=None spielprozess_am_ende=None auffaellig={} fehler=RuntimeError: Incomplete ADB response for 'logcat -d -v threadtime'; 4096 bytes, missing or invalid framing
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=True geladen=False nach_s=None spielprozess_am_ende=False auffaellig={} app_text=["Das Spiel konnte nicht starten."]
+.[NativeStart] id=run weg=ui getippt=True geladen=True nach_s=10 spielprozess_am_ende=True auffaellig={'script_error': 1, 'godot_error': 1} app_text=["Das Spiel konnte nicht starten."]
+..........[AndroidCapture] bounded.png
+.................................................................................{"status": "FAIL", "run_id": "71c3cefc9b05456da855f7278a75e27a", "qa_commit": "1111111111111111111111111111111111111111", "apk_source": "e05a96a52aaf57e466e79831f15aaffd144284ee", "release_eligible": false}
+.......................................................................................................................................................................................................................................................................................................................................................................................[CompleteKartAndroid] FAIL: TEST_STOP_AFTER_VERIFIED_ROOT_BEFORE_INSTALLED_APK_READ
+........................[AndroidCapture] frame.png
+...............................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1528 tests in 121.726s
+
+OK

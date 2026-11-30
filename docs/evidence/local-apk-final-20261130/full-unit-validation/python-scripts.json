@@ -1,0 +1,58 @@
+{
+  "selected_tests": 1310,
+  "tests_run": 1310,
+  "passed": 1301,
+  "failures": [],
+  "errors": [
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_changed_run_cannot_consume_another_prepared_channel",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 101, in test_changed_run_cannot_consume_another_prepared_channel\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_original_channel_eof_is_terminal_without_a_reconnect",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 224, in test_original_channel_eof_is_terminal_without_a_reconnect\n    out, response, returns = self.collect_case(close_early=True)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_prepare_is_private_and_never_reuses_a_previous_directory",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 82, in test_prepare_is_private_and_never_reuses_a_previous_directory\n    result = CONSOLE.prepare(self.socket_path)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_real_unix_channel_preserves_every_byte_and_closes_only_after_request",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 215, in test_real_unix_channel_preserves_every_byte_and_closes_only_after_request\n    out, response, returns = self.collect_case()\n                             ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_stale_path_symlink_and_regular_file_are_not_console_channels",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 89, in test_stale_path_symlink_and_regular_file_are_not_console_channels\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.ConsoleTransportTests.test_transcript_bound_fails_and_does_not_return_a_trimmed_pass",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 233, in test_transcript_bound_fails_and_does_not_return_a_trimmed_pass\n    out, _, returns = self.collect_case(maximum=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_eof_never_reconnects",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 224, in test_original_channel_eof_is_terminal_without_a_reconnect\n    out, response, returns = self.collect_case(close_early=True)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 263, in collect_case\n    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_limit_is_failure_not_trimmed_success",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 233, in test_transcript_bound_fails_and_does_not_return_a_trimmed_pass\n    out, _, returns = self.collect_case(maximum=1)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 263, in collect_case\n    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    },
+    {
+      "test": "test_android_console_transport.SyntheticPipeTransportTests.test_synthetic_pipe_preserves_full_input_and_output",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 215, in test_real_unix_channel_preserves_every_byte_and_closes_only_after_request\n    out, response, returns = self.collect_case()\n                             ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 263, in collect_case\n    return ConsoleTransportTests.collect_case(self, pipe=True, **arguments)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py\", line 142, in collect_case\n    CONSOLE.prepare(self.socket_path)\n  File \"/workspace/library-files/lumo-production-a5882150/host/scripts/android_console_transport.py\", line 100, in prepare\n    raise ValueError(\"Unexpected or overlong private console socket path\")\nValueError: Unexpected or overlong private console socket path\n"
+    }
+  ],
+  "skipped": [],
+  "expected_failures": [],
+  "unexpected_successes": [],
+  "successful": false,
+  "group": "python-scripts",
+  "started_utc": "2026-11-30T09:43:38.726103+00:00",
+  "finished_utc": "2026-11-30T09:49:19.079359+00:00",
+  "duration_seconds": 340.353,
+  "timeout_seconds": 900,
+  "timed_out": false,
+  "exit_code": 1,
+  "log": "build/local-apk-final-evidence/full-unit-validation/python-scripts.log",
+  "log_bytes": 64539,
+  "log_sha256": "10d11b90dc0b6276796ddbddbe0cbc922b6aa791ea4473dd9c2b2d494afac155"
+}

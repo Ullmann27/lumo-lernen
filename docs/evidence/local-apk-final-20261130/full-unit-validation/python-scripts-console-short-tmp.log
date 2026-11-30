@@ -1,0 +1,48 @@
+Discovered 15 tests from scripts/tests
+.....E...E.E...
+======================================================================
+ERROR: test_original_channel_eof_is_terminal_without_a_reconnect (test_android_console_transport.ConsoleTransportTests.test_original_channel_eof_is_terminal_without_a_reconnect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 224, in test_original_channel_eof_is_terminal_without_a_reconnect
+    out, response, returns = self.collect_case(close_early=True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 158, in collect_case
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_unix_channel_preserves_every_byte_and_closes_only_after_request (test_android_console_transport.ConsoleTransportTests.test_real_unix_channel_preserves_every_byte_and_closes_only_after_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 215, in test_real_unix_channel_preserves_every_byte_and_closes_only_after_request
+    out, response, returns = self.collect_case()
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 158, in collect_case
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_transcript_bound_fails_and_does_not_return_a_trimmed_pass (test_android_console_transport.ConsoleTransportTests.test_transcript_bound_fails_and_does_not_return_a_trimmed_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 233, in test_transcript_bound_fails_and_does_not_return_a_trimmed_pass
+    out, _, returns = self.collect_case(maximum=1)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/library-files/lumo-production-a5882150/host/scripts/tests/test_android_console_transport.py", line 158, in collect_case
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.140s
+
+FAILED (errors=3)

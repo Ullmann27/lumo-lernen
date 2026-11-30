@@ -1,0 +1,9 @@
+{
+  "finished_utc": "2026-11-30T09:51:34.883501+00:00",
+  "head": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+  "tree": "14ff4eedbaf8f2e751a323c27855a20189ec99f9",
+  "tracked_git_status": "",
+  "tracked_sources_unchanged": true,
+  "untracked_git_status": "?? visual-evidence/",
+  "untracked_ownership_note": "visual-evidence/ is being produced by the parent concurrent Flutter visual tests; no files were removed or moved by this suite worker."
+}
