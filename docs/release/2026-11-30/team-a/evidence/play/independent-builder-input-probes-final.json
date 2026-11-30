@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "candidate-inside-host-build",
+    "exit": 1,
+    "inputs_unchanged": true,
+    "tools": [],
+    "output_created": false,
+    "stderr": "Play build rejected: native inputs and host checkout must be disjoint"
+  },
+  {
+    "scenario": "host-build-aliases-candidate",
+    "exit": 1,
+    "inputs_unchanged": true,
+    "tools": [],
+    "output_created": false,
+    "stderr": "Play build rejected: generated build paths must not contain symbolic links: build"
+  }
+]

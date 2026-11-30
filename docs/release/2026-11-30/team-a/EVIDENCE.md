@@ -82,6 +82,65 @@ Its successful tool check is not a full build-capacity, renderer or release
 acceptance gate. Original output and receipt are in `evidence/environment/`.
 No build or resources download was triggered by that doctor invocation.
 
+## Play builder and download measurement implementation
+
+The Play builder now uses the established noninteractive Flutter environment
+and accepts `--native-candidate DIRECTORY --godot-source DIRECTORY` together.
+This mode invokes the unchanged strict native importer; all exact source,
+resource, PCK, original-log and probe gates remain. Failed import never falls
+back to a fresh export. The normal fresh-export route retains its private
+temporary checkout. Production signing remains a preflight requirement before
+any preparation or tool download.
+
+Independent review found and reproduced two input-mutation defects during
+development: native inputs nested in host output directories, and a host output
+symlink pointing to otherwise separate native inputs. Both are now rejected
+before preparation. The guard checks resolved input boundaries and walks
+existing generated host trees without following links, including nested and
+dangling links. These findings and the actual before/after reproduction are
+retained in `evidence/play/independent-final-review.json` and its bound logs.
+
+`scripts/measure_play_download.py` runs actual `bundletool get-size total`
+commands against an existing `.apks` when real inputs are supplied, once for
+the base module and once for initial installation. It binds input hashes,
+tool version, optional device filter and original MIN/MAX byte CSV. It does
+not create/sign an APKS. Invalid output, changed inputs, tool failure, unsafe
+ZIP paths and output overwrite are rejected. Its result explicitly marks
+AAB source binding and device coverage as unverified, and signature/store/
+release acceptance false.
+
+The root integrator executed **24 builder + 10 measurement + 29 unchanged
+native-importer tests: 63 passed, no skips**, in 17.183 unittest seconds.
+The independent reviewer executed the same scope separately, plus the two
+original mutation probes. The suites use real Bash/Python and filesystem/Git
+but controlled external tool and candidate fixtures. No actual AAB, original
+release-APKS measurement, signing or Android run is claimed. Root receipts and
+full outputs are in `evidence/play/integrated-play-and-import-tests.*`.
+
+Official command reference: https://developer.android.com/tools/bundletool
+The existing local `bundletool-1.18.0.jar` is a Gradle library without Main-Class,
+not an executable CLI. It was not used as if it could produce real size data.
+
+## Live integration and historical register correction
+
+`evidence/production/production-followup-20261130.json` records the scoped live
+branch/PR/release checks. Team B is actually working in PR578, observed at
+`8046097e3bce3f1fb9852cac851163b7e385e78d`, with PR575 as its base. Its
+handoff remains in progress; its code and store claims need final combined
+verification. No live cross-chat access or completed Team B acceptance is
+implied.
+
+The same investigation binds the incomplete native Kart-film dependency of
+host PR571. Its required film is absent from the complete native checkpoint
+tree; the one-frame CPU render cannot satisfy that dependency. That feature
+remains separate from the current functioning native launch.
+
+Only the historical 2110 row of `config/android-version-reservations.json`
+was corrected using the immutable original APK-VERIFICATION and
+BUILD-PROVENANCE reports at `4231478f1659b253d1cda8d0fe2ef79798cf8bd7`.
+The original top-level live-check timestamp was retained. No new version,
+successful whole-builder run, fresh download or Android acceptance was invented.
+
 ## Existing package, not freshly rebuilt here
 
 Original reports at commit `4231478f1659b253d1cda8d0fe2ef79798cf8bd7`, under

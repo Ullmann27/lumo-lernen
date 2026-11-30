@@ -1,0 +1,174 @@
+test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) ... 
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build', kind='candidate') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build/app', kind='candidate') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android', kind='native') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android/app/src/main/assets', kind='candidate') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android/app/build.gradle.kts', kind='native_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build-proof', kind='native') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build-proof/NATIVE-CANDIDATE-IMPORT.json', kind='candidate_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.dart_tool', kind='candidate') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.dart_tool/package_config.json', kind='native_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.flutter-plugins', kind='native_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.flutter-plugins-dependencies', kind='candidate_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.packages', kind='native_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.metadata', kind='candidate_file') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build/unrelated/broken-link', kind='missing') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android', kind='missing') ... FAIL
+  test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='dist', kind='candidate') ... FAIL
+test_fresh_export_also_rejects_output_aliases_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_fresh_export_also_rejects_output_aliases_before_preflight) ... FAIL
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build', kind='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-ktw1xyo4/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build/app', kind='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-3cnmq3a7/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android', kind='native')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-oe2q1uu6/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android/app/src/main/assets', kind='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-cw99axmb/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android/app/build.gradle.kts', kind='native_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-y0dqpdvy/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build-proof', kind='native')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-8tl_ytrz/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build-proof/NATIVE-CANDIDATE-IMPORT.json', kind='candidate_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-xlrrncgb/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.dart_tool', kind='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-4_h7ssle/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.dart_tool/package_config.json', kind='native_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-5f2jhnwq/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.flutter-plugins', kind='native_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-m3rulsk7/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.flutter-plugins-dependencies', kind='candidate_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-q38qkjqw/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.packages', kind='native_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-rdocspla/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='.metadata', kind='candidate_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-x3_t72_m/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='build/unrelated/broken-link', kind='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 441, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-4u9esrvb/result with spaces
+
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='android', kind='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 442, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertIn('generated build paths must not contain symbolic links',
+AssertionError: 'generated build paths must not contain symbolic links' not found in "cp: cannot overwrite non-directory 'android' with directory '/tmp/lumo-builder-tests-ykaj70mb/private staging/lumo-play-build.0lxWKRsi/scaffold/android'\nPlay build failed; any remaining AAB is unverified.\n"
+
+======================================================================
+FAIL: test_existing_generated_output_aliases_stop_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_existing_generated_output_aliases_stop_before_preflight) (relative='dist', kind='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 442, in test_existing_generated_output_aliases_stop_before_preflight
+    self.assertIn('generated build paths must not contain symbolic links',
+AssertionError: 'generated build paths must not contain symbolic links' not found in 'Play build rejected: dist must not be a symbolic link\n'
+
+======================================================================
+FAIL: test_fresh_export_also_rejects_output_aliases_before_preflight (scripts.tests.test_build_play_bundle.PlayBundleBuilderTest.test_fresh_export_also_rejects_output_aliases_before_preflight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 458, in test_fresh_export_also_rejects_output_aliases_before_preflight
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : Play bundle and verification report: /tmp/lumo-builder-tests-maob44uh/result with spaces
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.954s
+
+FAILED (failures=17)

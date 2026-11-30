@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-30 20:33:36 UTC",
+  "scope": "Read-only follow-up: active version registry, current Team B checkpoint and native dependency of host PR 571. No integrations, versions, builds or uploads.",
+  "version_registry": {
+    "local_host_commit": "6d796183d63adb5c7c414973b1a3a7e6a80b0a81",
+    "local_host_branch": "release/team-a-store-readiness-20261130",
+    "path": "config/android-version-reservations.json",
+    "observed_sha256": "a329b31706661451d8f1770facca457094a4b44554e165e8d49b3bfe3b9cc16e",
+    "registry_checked_at": "2026-11-30T11:02:20.883846+00:00",
+    "maximum_observed_version": "0.15.23+2110",
+    "incorrect_historical_flag": "2110 binary_exists:false predates the recovered original APK evidence",
+    "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+    "actual_apk_source_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+    "actual_apk_bytes": 738346182,
+    "actual_apk_sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+    "higher_reservations_found": [],
+    "search_scope": "Active local registry and immutable Team B registry at 8046097; all 913 current GitHub host branch names; 100 latest-updated open host PRs; ten latest returned GitHub releases. This is not a full scan of every historical branch file.",
+    "release_accepted": false
+  },
+  "team_b": {
+    "pr": 578,
+    "url": "https://github.com/Ullmann27/lumo-lernen/pull/578",
+    "branch": "release/team-b-learning-tutor-store-20261130",
+    "base_product_commit": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+    "base_pr": 575,
+    "earlier_observed_head": "0b8335f730e0ac4d18ad8e778db74c2ff20da658",
+    "latest_observed_head": "8046097e3bce3f1fb9852cac851163b7e385e78d",
+    "moving_branch": true,
+    "handoff": "docs/release/2026-11-30/team-b/HANDOFF.md",
+    "related": [
+      "docs/release/2026-11-30/team-b/SCOPE.md",
+      "docs/release/2026-11-30/team-b/TASKS.md",
+      "docs/release/2026-11-30/team-b/EVIDENCE.md",
+      "docs/release/2026-11-30/team-b/store/FINAL_SOURCE_RECHECK.md",
+      "docs/release/2026-11-30/team-b/store/VALIDATION.json"
+    ],
+    "observed_handoff_status": "laufende Umsetzung, kein Integrations-PASS",
+    "latest_observed_registry_maximum": "0.15.23+2110"
+  },
+  "native_intro": {
+    "host_pr": 571,
+    "host_commit": "3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3",
+    "branch": "checkpoint/lumo-offline-intro-20261130",
+    "head": "a007bbf36393f4bd227e2caf551c19421607ef0a",
+    "tree": "e9043d8790406b74b34fc413f2c0e04efc63973f",
+    "product_base": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "associated_pull_requests": [],
+    "commit_pull_requests_endpoint": "https://api.github.com/repos/Ullmann27/lumo-godot/commits/a007bbf36393f4bd227e2caf551c19421607ef0a/pulls",
+    "complete_tree_entries": 11681,
+    "tree_truncated": false,
+    "required_missing_media": "assets/kart/track_stage/clips/lumo_kart_action_v1.ogv",
+    "media_reference_source": "scripts/games/kart_intro.gd",
+    "sequence_source": "scripts/games/kart_intro_sequence.gd",
+    "required_action_seconds": 18,
+    "declared_frame_seconds": 0.041666666666666664,
+    "skip_after_action_seconds": 6,
+    "host_boolean": "kartOpeningFilm",
+    "latest_frame_evidence": "docs/evidence/kart-intro-20261130/cpu-frame-e6df-denoise-off/FRAME_REVIEW.md",
+    "latest_frame_scope": "One 640x360 CPU frame, 8 samples, denoise off; explicitly not full film, native raster, or Android acceptance.",
+    "rejected_truncated_source_commit": "3833f6537da2ceeba1b60b82cdbde4181f83e9ee",
+    "source_restoration_commit": "c3ab51d875874667649255946badf54094f8dfc4",
+    "source_docs": [
+      "docs/evidence/kart-intro-20261130/WORKING_CHECKPOINT.md",
+      "docs/evidence/kart-intro-20261130/SOURCE_SEQUENCE_STATUS.md"
+    ],
+    "integration_ready": false
+  }
+}

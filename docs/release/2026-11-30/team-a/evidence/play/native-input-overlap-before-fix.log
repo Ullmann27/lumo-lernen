@@ -1,0 +1,78 @@
+test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) ... 
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='android', alias=False) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='android', alias=True) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='build', alias=False) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='build', alias=True) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='android', alias=False) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='android', alias=True) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='build', alias=False) ... FAIL
+  test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='build', alias=True) ... FAIL
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='android', alias=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='android', alias=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='build', alias=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--godot-source', directory='build', alias=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='android', alias=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='android', alias=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='build', alias=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases (test_build_play_bundle.PlayBundleBuilderTest.test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases) (option='--native-candidate', directory='build', alias=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/android-agent/scripts/tests/test_build_play_bundle.py", line 391, in test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 4.877s
+
+FAILED (failures=8)

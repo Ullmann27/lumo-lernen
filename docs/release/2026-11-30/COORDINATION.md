@@ -13,9 +13,12 @@ production documentation on top of product commit
 `9616e292c468cea6022351d0eae527248b30d3bf` / Godot 4.6.3.
 
 The requested separate Team B chat has been given
-[the complete parallel task](TEAM_B_PROMPT.md). Its execution is not assumed
-until a real handoff is available. Teams communicate through exact commits,
-reviewable pull requests, and these documents; no automatic cross-chat link is
+[the complete parallel task](TEAM_B_PROMPT.md). Its work is now observed in
+host PR578, `release/team-b-learning-tutor-store-20261130`, based on PR575.
+The observed snapshot is `8046097e3bce3f1fb9852cac851163b7e385e78d`; its
+handoff still says ongoing implementation, no integration PASS. Team A's
+implementation is in PR579. Teams communicate through exact commits,
+reviewable pull requests and these documents; no automatic cross-chat link is
 claimed. Both teams read the latest counterpart handoff before integration.
 
 | Area | Owner | Current task / boundary |
@@ -43,7 +46,8 @@ does not require Heinz to approve routine reversible implementation choices.
 | Host PR574 | `083b11b39b15cba265f6ccdad4113b974349ef5e` | Output budget changes present in baseline |
 | Host PR577 | `7c2e5b045c1f198fe418792fbb5779237269cc6b` | Production documentation present in baseline |
 | Host PR575 | `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3` | Learning extension: Team B review, not assumed integrated |
-| Host PR571 | `3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3` | Black Kart handoff: review before integration |
+| Host PR571 | `3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3` | Black Kart handoff: matching native film remains absent; not integrated |
+| Host PR578 | `8046097e3bce3f1fb9852cac851163b7e385e78d` | Observed Team B work snapshot on PR575; final handoff/testing still in progress |
 | Host PR573 | `cd0f473ef172707299dfc5d5035892950e0bfe3f` | Continuity delta: review before integration |
 | Native PR248 | `0281237fa0a025ab855e4ccf6c465c582f9727ee` | Seated-root fix, not in current host pin |
 | Native PR247 | `6025663aac908667c3d4c58d0caf6af54eb5130e` | Continuity delta: review before integration |
@@ -52,6 +56,26 @@ does not require Heinz to approve routine reversible implementation choices.
 These are observed snapshots, not permanent branch locks. Re-read remote heads
 and version reservations before a new package. No new APK version is reserved
 by this document. Do not label modified bytes as the existing 2110 artifact.
+The historical 2110 binary record has been corrected from the original reports;
+its whole-builder exit remains 1 and device/release acceptance remains false.
+Before a new family/test package, assign and commit an appropriate unused version
+against the actual integrated source and intended package identity.
+
+## Explicit integration dependencies
+
+- PR248 is independently confirmed for its narrow seated-root regression. A new
+  complete native source/PCK checkpoint and the full relevant gates are still
+  required before changing the host pin.
+- Host PR571 depends on native checkpoint
+  `a007bbf36393f4bd227e2caf551c19421607ef0a`. Its required
+  `assets/kart/track_stage/clips/lumo_kart_action_v1.ogv` is absent from the
+  complete 11681-entry Git tree. The one CPU-frame preview is not a film or
+  Android acceptance. Preserve the existing working launch route until that
+  dependency is complete.
+- Team B's store recheck leaves external chat, generated task batches and
+  alternative cloud speech as unresolved release gates. Default-off preferences
+  alone do not prove an immutable store-candidate network restriction. Team A
+  is checking the actual transport entrypoints before deciding the final gate.
 
 ## Handoff rules
 

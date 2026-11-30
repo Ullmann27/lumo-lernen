@@ -1,0 +1,135 @@
+{
+  "schema": "lumo.independent-review/v1",
+  "reviewer": "/root/games_integration_audit",
+  "reviewed_at_utc": "2026-11-30T20:33:58.682037+00:00",
+  "baseline_commit": "7c2e5b045c1f198fe418792fbb5779237269cc6b",
+  "decision": "pass_for_the_reviewed_source_changes",
+  "release_accepted": false,
+  "integrity": {
+    "hash_algorithm": "SHA-256",
+    "cryptographically_signed": false
+  },
+  "reviewed_files": {
+    "scripts/build_play_bundle.sh": {
+      "sha256": "7e9cbbdb6bba73aae1ef4e429f535edf713733cd6a6296a9cb0a6ad3d7a2a988",
+      "bytes": 13307
+    },
+    "scripts/tests/test_build_play_bundle.py": {
+      "sha256": "ef1f6ee87cea5112006ad09e700eebb06d92f2f80e54c2c976d6df9271f7013c",
+      "bytes": 29903
+    },
+    "scripts/measure_play_download.py": {
+      "sha256": "a3ab3b85faa3e7b9e4e2170e1a9ef04f8b23d08818524129839bc791c3c26f98",
+      "bytes": 8722
+    },
+    "scripts/tests/test_measure_play_download.py": {
+      "sha256": "71ad7e4066f26847cb706378e15735d3f2693633a5f0a244faae3deb30461841",
+      "bytes": 10841
+    }
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "status": "resolved_and_independently_retested",
+      "issue": "Native candidate/source inside host output trees could be mutated.",
+      "resolution": "Canonical host and caller input roots must be disjoint in both directions before preflight.",
+      "before_evidence": "independent-builder-input-overlap.json",
+      "after_evidence": "independent-builder-input-probes-final.json"
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "status": "resolved_and_independently_retested",
+      "issue": "A host build symlink could alias an otherwise disjoint native candidate.",
+      "resolution": "Existing android, build, build-proof and .dart_tool trees are scanned without link traversal; all symlinks, including nested/broken links, are rejected. Flutter metadata and default dist aliases are also rejected before preflight.",
+      "before_evidence": "independent-builder-output-alias.json",
+      "after_evidence": "independent-builder-input-probes-final.json"
+    }
+  ],
+  "code_review": {
+    "mutation_targets": "Checked the real prepare_android, prepare_embedded_games, prepare_offline_voice, launcher icon and native importer output paths against the new guard.",
+    "native_binding": "Unchanged importer binds committed host pin to exact native commit/tree/inventory, PCK and sidecar hashes, original command logs and original boot probe/report. Its 29 boundary tests independently passed.",
+    "private_signing": "The unchanged production signing preflight remains ahead of preparation, downloads and Flutter commands. No credential supplied, created or printed by this review.",
+    "fail_closed": "Candidate import failure has no fresh-export fallback; build/verify failures do not produce a success provenance report.",
+    "size_scope": "Base-module and initial-installation compressed download estimates use the documented bundletool commands. Reports explicitly do not establish AAB binding, full device coverage, signatures or release acceptance.",
+    "csv_cli": "Exact aggregate MIN/MAX integer CSV, positive ordered ranges, tool errors/timeouts, input hash changes, unsafe archives and output overwrite are checked."
+  },
+  "independent_executions": [
+    {
+      "suite": "Play builder orchestration",
+      "tests": 24,
+      "passed": 24,
+      "skipped": 0,
+      "scope": "Real Bash script, real temporary filesystem/Git, fake external build and signing tools. No APK/AAB build.",
+      "log": "independent-test_build_play_bundle-output-alias-fixed.log"
+    },
+    {
+      "suite": "Download size measurement",
+      "tests": 10,
+      "passed": 10,
+      "skipped": 0,
+      "scope": "Actual measurement Python logic, synthetic APKS/JAR and fake bundletool process. No real LUMO download size claim.",
+      "log": "independent-test_measure_play_download-output-alias-fixed.log"
+    },
+    {
+      "suite": "Existing native candidate importer",
+      "tests": 29,
+      "passed": 29,
+      "skipped": 0,
+      "scope": "Actual importer with real temporary Git and filesystem, explicit synthetic PCK and runtime-proof fixtures. No Godot/Android execution claim.",
+      "log": "independent-native-importer-regression.log"
+    },
+    {
+      "suite": "Previously accepted mutation scenarios",
+      "scenarios": 2,
+      "rejected_before_preflight": 2,
+      "inputs_unchanged": true,
+      "evidence": "independent-builder-input-probes-final.json"
+    }
+  ],
+  "additional_root_change_review": {
+    "file": "scripts/tests/test_local_backup_transaction.py",
+    "before_sha256": "6e1350782e03421345735b76ec9b375e741615209d7b65f8e526723b869397a3",
+    "after_sha256": "b212b90d5fac6e430e40ae3a7323cb4876ea9fab2d6588569808ae2b5b7cbe8c",
+    "decision": "pass",
+    "scope": "Read the small compiler-discovery diff. Existing JDK/API36 compilation, fixtures, assertions and strict skip policy are unchanged. New discovery uses explicit Kotlin libraries, GRADLE_HOME/lib, then Gradle on PATH. The integrated 26-test execution is owned by Root, not claimed as this reviewer execution."
+  },
+  "limitations": [
+    "No APK/AAB build, installation or Android lifecycle run.",
+    "No real bundletool measurement of a release APKS.",
+    "No production signing, Play Console submission or Store acceptance established.",
+    "Static review and temporary filesystem tests cover the reviewed local sources; this report is SHA-256 bound, not a cryptographic signature."
+  ],
+  "official_command_reference": "https://developer.android.com/tools/bundletool",
+  "evidence": {
+    "independent-test_build_play_bundle-output-alias-fixed.log": {
+      "sha256": "f9d83aa3834e9938da3872ed503e699f5ee9086fcdfb8a89018b598ac91eebe3",
+      "bytes": 3978
+    },
+    "independent-test_measure_play_download-output-alias-fixed.log": {
+      "sha256": "12098367731de6cdd5b7181c5ac86f90920e1bc4805216d28415a011bd9a802a",
+      "bytes": 1771
+    },
+    "independent-native-importer-regression.log": {
+      "sha256": "66233e8fdb93f947a651e5fd5136c1f168b33fc17a1fa9824ce0b625c4aa51b4",
+      "bytes": 4977
+    },
+    "independent-builder-input-overlap.json": {
+      "sha256": "e92cd46e7ac0be9bac4a9ec998780e1d8b42c04265eec235d9d596a0dd28b3d2",
+      "bytes": 611
+    },
+    "independent-builder-output-alias.json": {
+      "sha256": "7f6faccac80751a7292c4e3b4b4eb578a065dc5473ef622665e16a570158930a",
+      "bytes": 630
+    },
+    "independent-builder-input-probes-final.json": {
+      "sha256": "9d37e299e2935b83010294d138fc6e802c52ca0db04bbecab69704578c9067e0",
+      "bytes": 482
+    },
+    "independent-play-review-execution.json": {
+      "sha256": "ead104435f341169761d6028d380d1fa8c7b312fa4e11d0221616f51aebfd9cb",
+      "bytes": 760
+    }
+  }
+}
