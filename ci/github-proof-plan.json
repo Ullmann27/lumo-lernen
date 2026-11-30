@@ -1,0 +1,73 @@
+{
+  "schema": "game.github-proof-plan/v1",
+  "collector_job": "Assemble original GitHub QA proof",
+  "engine_executable": "godot",
+  "apk_artifact": "LUMO-TEST-APK-{run_id}",
+  "host_provenance_path": "release/BUILD-PROVENANCE.json",
+  "checks": [
+    {
+      "id": "intelligence-tests",
+      "jobs": [
+        "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen"
+      ],
+      "artifacts": [
+        "LUMO-INTELLIGENCE-TESTS-{run_id}"
+      ]
+    },
+    {
+      "id": "flutter-full",
+      "jobs": [
+        "Flutter – vollständige Testsuite"
+      ],
+      "artifacts": [
+        "LUMO-QA-flutter-full-{run_id}"
+      ]
+    },
+    {
+      "id": "native-contracts",
+      "jobs": [
+        "Android – Sprach-, Lern- und Sicherungsverträge"
+      ],
+      "artifacts": [
+        "LUMO-QA-native-contracts-{run_id}"
+      ]
+    },
+    {
+      "id": "native-qa",
+      "jobs": [
+        "Godot – controls",
+        "Godot – core-memory",
+        "Godot – world",
+        "Godot – racing"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-controls-{run_id}",
+        "LUMO-QA-godot-core-memory-{run_id}",
+        "LUMO-QA-godot-world-{run_id}",
+        "LUMO-QA-godot-racing-{run_id}"
+      ]
+    },
+    {
+      "id": "apk",
+      "jobs": [
+        "Signierte Test-APK bauen"
+      ],
+      "artifacts": [
+        "LUMO-TEST-APK-{run_id}"
+      ]
+    },
+    {
+      "id": "android-tour",
+      "jobs": [
+        "Installierte APK im Android-Emulator prüfen"
+      ],
+      "artifacts": [
+        "LUMO-ANDROID-TOUR-{run_id}"
+      ]
+    }
+  ]
+}

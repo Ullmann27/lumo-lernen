@@ -16,7 +16,29 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # infer permission from ancestry: CI may use a shallow pinned checkout.
     'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
     'a67345d72a5c055d56fa4447c964a02deddc564e',
+    # 2105 audio: all four reviewed GLB/import Git blobs are identical to 2104;
+    # see docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json.
+    # Keep the exact source pin and every GLB/PNG/UID verification below.
+    '43b0bd36abb80928d12a45c4042250af324e6c53',
+    # 2106 fleet/audio: the four original GLB/import blobs still match 2104.
+    # See evidence/fleet-2106/import-blob-identity.json; no new cleanup paths.
+    'b69baef6e11c05cf33900039786d4e2a92d9248d',
+    # 2106 corrected brake ownership: same four exact recovered-import blobs.
+    # See evidence/fleet-2106-r30/import-blob-identity.json; all checks stay strict.
+    '1049f441efac2052da6255b62e3cc64262279a6e',
+    # Final 2106: the three original GLBs are unchanged. This revision tracks
+    # the exact reviewed learning-actor UID; no metadata restoration is allowed.
+    '994ae4750cd2ddb051ee2399b744538df696b631',
+    # Reviewed native follow-up: the same three GLBs and exact tracked UID bytes.
+    # See evidence/fleet-2106-native67/import-blob-identity.json; no new paths.
+    '67ba1b0e516bb685dbbb84350f180715a0213077',
 ))
+PINNED_ACTOR_IMPORT_IDENTITIES = {
+    '994ae4750cd2ddb051ee2399b744538df696b631': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    '67ba1b0e516bb685dbbb84350f180715a0213077': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+}
 WORLD_MODELS = {
     'assets/creative/lumo_world/meshy/market_stall.glb': (
         3894360, '1ae949b50fc26121c44ff3734eb1d3fd7f4ba5877afc77f1562e73f8a7e3e386'),
@@ -114,7 +136,21 @@ def cleanup_recovered_imports(repo: Path, before: set[str], source: dict):
     original = subprocess.check_output(['git', 'show', 'HEAD:' + metadata_name], cwd=repo)
     current = metadata.read_bytes()
     restore = current != original
-    if restore:
+    if source.get('revision') in PINNED_ACTOR_IMPORT_IDENTITIES:
+        expected_identity = PINNED_ACTOR_IMPORT_IDENTITIES[source['revision']]
+        if (len(original), hashlib.sha256(original).hexdigest()) != expected_identity:
+            raise RuntimeError('Pinned learning actor import metadata identity mismatch')
+        verified_model(repo, ACTOR, ACTOR_IDENTITY, tracked)
+        if restore:
+            difference = ''.join(difflib.unified_diff(
+                original.decode('utf-8', errors='replace').splitlines(keepends=True),
+                current.decode('utf-8', errors='replace').splitlines(keepends=True),
+                fromfile='pinned UID-bearing import metadata',
+                tofile='observed import metadata'))
+            raise RuntimeError(
+                'Pinned learning actor import metadata must remain byte-identical; '
+                'the tracked UID cannot be regenerated or restored\n' + difference)
+    elif restore:
         verified_model(repo, ACTOR, ACTOR_IDENTITY, tracked)
         # Godot generates the previously absent UID during the import. It must
         # be the only difference, at the exact expected position in [remap].

@@ -143,6 +143,8 @@ def table_widths(headers: list[str]) -> list[float]:
         return [CONTENT_W * value for value in [.06, .18, .18, .29, .29]]
     if count == 5 and headers[-1] == "Priorität nach Abgleich":
         return [CONTENT_W * value for value in [.06, .21, .25, .32, .16]]
+    if count == 5 and headers[0] == "Design-ID":
+        return [CONTENT_W * value for value in [.20, .14, .22, .24, .20]]
     if count == 2: return [CONTENT_W*.28, CONTENT_W*.72]
     if count == 3: return [CONTENT_W*.23, CONTENT_W*.33, CONTENT_W*.44]
     if count == 4: return [CONTENT_W*.12, CONTENT_W*.24, CONTENT_W*.34, CONTENT_W*.30]

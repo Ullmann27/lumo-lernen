@@ -1,0 +1,77 @@
+{
+  "observed_at": "2026-11-29T22:45:53.580826+00:00",
+  "tools_in_PATH": {
+    "flutter": null,
+    "dart": null,
+    "java": "/usr/bin/java",
+    "javac": null,
+    "gradle": null,
+    "sdkmanager": null,
+    "adb": null,
+    "aapt": null,
+    "aapt2": null,
+    "apksigner": null,
+    "zipalign": null,
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "configured_build_paths": {
+    "FLUTTER_ROOT": null,
+    "ANDROID_HOME": null,
+    "ANDROID_SDK_ROOT": null,
+    "JAVA_HOME": null,
+    "GRADLE_USER_HOME": null
+  },
+  "java_version_output": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "free_bytes": {
+    "tmp": 1103704064,
+    "workspace": 34496512
+  },
+  "actual_host_requirements": {
+    "workflow": ".github/workflows/lumo-intelligence-2-0.yml",
+    "flutter": "3.44.9",
+    "java_distribution": "temurin",
+    "java_version": "17",
+    "android_packages": [
+      "platform-tools",
+      "platforms;android-36",
+      "build-tools;36.0.0"
+    ],
+    "build_entrypoint": "scripts/build_unified_apk.sh",
+    "entrypoint_calls": [
+      "flutter create --no-pub when android host is absent",
+      "flutter pub get --enforce-lockfile",
+      "flutter build apk --no-pub --release --target-platform android-arm64,android-x64"
+    ],
+    "mandatory_package_tools": [
+      "aapt",
+      "apksigner"
+    ],
+    "application_id": "dev.ullmann.lumo.lumo_lernen.coachpreview"
+  },
+  "assessment": "The existing unmodified local build command is not currently runnable: its unconditional Flutter calls cannot resolve an executable in PATH, and the pinned JDK/Android build toolchain is not configured. This is an inventory and source analysis, not an attempted APK build. No search outside configured build locations or for credentials was performed.",
+  "apk_build_attempted": false,
+  "toolchain_installed_or_modified": false,
+  "signing_or_permissions_modified": false,
+  "scope": "Current configured executables and the exact held host workflow/build script; not an exhaustive system software search.",
+  "source_bindings": [
+    {
+      "path": ".github/workflows/lumo-intelligence-2-0.yml",
+      "bytes": 52620,
+      "sha256": "16d6f626ada7135ce92ac89714b1b2d34ca40da37182c33c786d82d9dcf93108",
+      "git_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a"
+    },
+    {
+      "path": "scripts/prepare_android.py",
+      "bytes": 14847,
+      "sha256": "47f384399663cce882111e744aab350ba4f38fbd186293603e66773813f259d7",
+      "git_blob": "9cde270bb94cd3d06aeb34c54bf588c5bcb9adc2"
+    },
+    {
+      "path": "scripts/verify_unified_apk.py",
+      "bytes": 13676,
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620",
+      "git_blob": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40"
+    }
+  ],
+  "build_entrypoint_git_blob": "44f6957c904d074e5a0ce2c604b50ad546c1ecf0"
+}
