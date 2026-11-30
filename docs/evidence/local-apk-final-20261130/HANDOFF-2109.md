@@ -1,3 +1,20 @@
+# Fortsetzung: lokaler Bau und Testtransport bereit
+
+Aktualisiert am 2026-11-30 12:36:21 UTC. Die frühere Abschlussnotiz unten bleibt als historischer Stand erhalten.
+
+- Die Arbeitsumgebung ist wieder verfügbar. Die originale signierte 2109-APK ist unverändert vorhanden: 738343334 Bytes, SHA-256 `3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2`, Host a834 / Native bd7.
+- Der nächste gemeinsame Quellstand wurde tatsächlich repariert: [PR572](https://github.com/Ullmann27/lumo-lernen/pull/572) ist in `integration/lumo-portable-apk-20261130` gemergt. Head `2f8c667041303768eedf3cf308c98bc511a7101e`, Tree `c2825b70a8151a597210f31257bacedbb9753edb`. Beide Bauaufträge stimmen jetzt mit der bestehenden Reservierung 2110 und Native9616 überein; die historische2109 bleibt unverändert. Originalfehler und unveränderter Source-Prüfer mit18 bestandenen Regressionen: [Belege](https://github.com/Ullmann27/lumo-lernen/tree/223740d033d06a640f71052c566064a10e3b882c/docs/evidence/build-request-coherence-2110-20261130).
+- Die vollständige Sicherungswiederherstellung ist implementiert und anhand beider echter ZIPs vollständig streamend geprüft. Acht kleine Fehler-/Schreibschutzfälle bestanden zusätzlich. [Code und Originalbelege](recovery/README_RECOVERY_2109.md).
+- Die Größenanalyse ist gesichert. Eine vollständige verlustfreie Reduktion unter512MiB ist nicht belegt. Die originale738MB-APK wird deshalb unverändert übertragen. [Originalbefunde und genaue Beweisgrenzen](size-audit/REPORT.md).
+- Der enge Testtransport ist fertig und unabhängig geprüft: [Anleitung](test-transport/README.md), [Code](test-transport/transport_test_apk.py), [Manifest](test-transport/CHECKPOINT-FILES.json). Code-SHA-256 `e42098e38ea9c0fd2b76cf7308a3e6581ce0e8576b5367ed374aed98d0378da4`;22 gezielte Tests und erneuter echter APK-/PCK-/Signatur-Preflight bestanden. Alle17 gesicherten Dateien wurden exakt aus GitHub zurückgelesen.
+- Zu diesem Zeitpunkt wurde **kein Release-/Asset-Schreibzugriff** ausgeführt. Der reguläre GitHub-CLI-Device-Login wurde gestartet und wartet auf die Bestätigung durch den Inhaber. Einmalcodes und Zugangsdaten werden nicht im Repository gespeichert.
+- Nach bestätigter Anmeldung mit `Ullmann27` wird der vorbereitete Transport ausdrücklich mit `--upload-test` gestartet. Der Auftrag ist ein separater `lumo-test-0.15.23-2109-local-a834dc6`-Download, kein `coachpreview-build-`-Familienupdate. Jeder Upload wird einzeln protokolliert; vollständiger authentifizierter Byte-Readback vor dem öffentlichen Test-Prerelease und danach vollständiger anonymer HTTPS-Readback bleiben zwingend.
+- GitHub verlangt für diesen Zielcommit zusätzlich den OAuth-Scope `workflow`: tatsächlicher Defaultbranch main=`b24474875fe6eb02d4de01030eab9fa4a4aa6007`; der unveränderte APK-Quellstand enthält davon abweichende Workflowdateien. [Offizieller Release-Vertrag](https://docs.github.com/en/rest/releases/releases#create-a-release). Der reguläre CLI-Login erweitert deshalb seine Standardscopes ausschließlich um `workflow`.
+
+**Keine Produktfreigabe:** Die tatsächlichen Android-, Datenübernahme-, Geräte- und vollständigen Providerabnahmen bleiben offen. Weder ein erfolgreicher Bau noch ein Testdownload gelten als deren Ersatz. Main bleibt unverändert.
+
+---
+
 # LUMO 2109 – geprüfte APK und koordinierte Wiederaufnahme
 
 Abschlussnachtrag: 2026-11-30 11:29:49 UTC.
