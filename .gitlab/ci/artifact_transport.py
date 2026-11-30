@@ -18,6 +18,8 @@ import tempfile
 from urllib.parse import quote, urljoin, urlsplit
 import zipfile
 
+from source_identity import source_commit
+
 PROJECT = '88341389'
 API = 'https://gitlab.com/api/v4'
 
@@ -121,7 +123,7 @@ def put_verified(source: Path, url: str) -> dict:
 
 def upload_emulator(root: Path) -> None:
     pipeline = os.environ['CI_PIPELINE_ID']
-    commit = os.environ['CI_COMMIT_SHA']
+    commit = source_commit()
     if not pipeline.isdigit() or not re.fullmatch(r'[0-9a-f]{40}', commit):
         raise RuntimeError('Invalid GitLab candidate identity')
     version_name, version_code = committed_version(root)
@@ -157,7 +159,7 @@ def download_emulator(root: Path) -> None:
     if (manifest.get('schema_version') != 1 or manifest.get('provider') != 'gitlab'
             or manifest.get('project_id') != PROJECT
             or manifest.get('pipeline_id') != os.environ['CI_PIPELINE_ID']
-            or manifest.get('commit') != os.environ['CI_COMMIT_SHA']):
+            or manifest.get('commit') != source_commit()):
         raise RuntimeError('Emulator transport belongs to another pipeline or source')
     names = {'Lumo-Lernen-Neu.apk', 'SHA256SUMS.txt', 'BUILD-PROVENANCE.json',
              'APK-VERIFICATION.json', 'SPLIT-APK-IDENTITY.json'}
@@ -165,7 +167,7 @@ def download_emulator(root: Path) -> None:
     if len(rows) != len(names) or {row['filename'] for row in rows} != names:
         raise RuntimeError('Invalid emulator package file inventory')
     version_name, version_code = committed_version(root)
-    version = f'{version_name}-{version_code}-p{os.environ["CI_PIPELINE_ID"]}-{os.environ["CI_COMMIT_SHA"]}'
+    version = f'{version_name}-{version_code}-p{os.environ["CI_PIPELINE_ID"]}-{source_commit()}'
     if manifest.get('package_version') != version:
         raise RuntimeError('Wrong immutable candidate package version')
     for row in rows:

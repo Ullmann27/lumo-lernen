@@ -14,6 +14,7 @@ default:
   retry: 0
   before_script:
     - bash .gitlab/ci/bootstrap.sh
+    - python3 .gitlab/ci/checkout_canonical.py
   after_script:
     - python3 .gitlab/ci/host_ci.py collect
   artifacts:

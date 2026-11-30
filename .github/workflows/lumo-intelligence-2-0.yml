@@ -7,7 +7,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 # erzeugt genau diese bestehende App-ID), Schlüssel tools/lumo-debug.keystore wie 2078.
 on:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129, integration/lumo-dual-ci-20261130]
     paths:
       - config/intelligence-2-0-apk-request.json
 
@@ -37,6 +37,15 @@ jobs:
             test_recovered_import_cleanup test_export_embedded_game \
             test_packaged_notices test_verify_test_apk_candidate -v \
             2>&1 | tee intelligence-proof/HOST-PACKAGING-CONTRACTS.txt
+          python3 tools/verify_dual_platform_provenance.py check-policy --policy ci/dual-platform-policy.json
+          python3 tools/verify_dual_platform_provenance.py snapshot --policy ci/dual-platform-policy.json \
+            --output-directory intelligence-proof/source
+          python3 -m venv "$RUNNER_TEMP/lumo-ci-contracts"
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m pip install --disable-pip-version-check PyYAML==6.0.3
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m unittest discover -s .gitlab/ci/tests -v \
+            2>&1 | tee intelligence-proof/DUAL-CI-ADAPTER-TESTS.txt
+          python3 -m unittest discover -s tools/tests -p test_dual_platform_provenance.py -v \
+            2>&1 | tee intelligence-proof/DUAL-CI-RELEASE-GATE-TESTS.txt
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.9'
@@ -923,6 +932,15 @@ jobs:
                   if file.is_file():
                       archive.write(file, 'independent-qa/' + str(file.relative_to(evidence)))
           PY
+      - name: Beide Plattformen vor Freigabe verifizieren
+        if: steps.order.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/verify_dual_platform_provenance.py verify \
+            --policy ci/dual-platform-policy.json \
+            --github dual-proof/github/provenance.json \
+            --gitlab dual-proof/gitlab/provenance.json \
+            --output dual-proof/DUAL-PLATFORM-ACCEPTANCE.json
       - name: Unveränderte APK aus diesem Lauf veröffentlichen und öffentlich nachprüfen
         if: steps.order.outputs.publish == 'true'
         run: |

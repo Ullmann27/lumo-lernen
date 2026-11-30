@@ -20,13 +20,15 @@ import sys
 import traceback
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from source_identity import source_commit, verify_checkout
+
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_PATH = Path(__file__).with_name('source-contract.json')
 GROUPS = ('controls', 'core-memory', 'world', 'racing')
 JOBS = ('intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa',
         'apk', 'android-tour', 'publish')
 NATIVE_CANONICAL_URL = 'https://github.com/Ullmann27/lumo-godot.git'
-NATIVE_GITLAB_URL = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-godot.git'
+NATIVE_GITLAB_URL = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130.git'
 
 
 def read_contract() -> dict:
@@ -96,9 +98,14 @@ def verify_host_base(root: Path, contract: dict) -> None:
     available = subprocess.run(['git', '-C', str(root), 'cat-file', '-e', base + '^{commit}'],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if available.returncode:
-        # Fetch only the exact imported host baseline through this project's
-        # existing checkout remote. A missing import is a failure, not a fallback.
-        subprocess.run(['git', '-C', str(root), 'fetch', '--no-tags', '--depth=1', 'origin', base], check=True)
+        # A shallow canonical checkout may lack its reviewed parent. Retrieve
+        # that exact original Git object from the leading public source only.
+        transport = public_native_git_environment(dict(os.environ))
+        subprocess.run(['git', '-C', str(root), 'fetch', '--no-tags', '--depth=1',
+                        'https://github.com/Ullmann27/lumo-lernen.git', base],
+                       env=transport, stdin=subprocess.DEVNULL, check=True)
+    if git('rev-parse', base + '^{tree}', cwd=root) != contract.get('host_base_tree'):
+        raise RuntimeError('Reviewed host baseline tree does not match its exact commit')
     changes = git('diff', '--name-only', base, 'HEAD', cwd=root).splitlines()
     unexpected = [path for path in changes if path != '.gitlab-ci.yml'
                   and not path.startswith('.gitlab/ci/')]
@@ -110,11 +117,8 @@ def verify_source_contract(root: Path, contract: dict, env: dict) -> dict:
     mode = validate_native_transport(contract)
     if env.get('CI_PROJECT_ID') != contract['host_project_id']:
         raise RuntimeError('Wrong GitLab project identity')
-    head = git('rev-parse', 'HEAD', cwd=root)
-    if head != env.get('CI_COMMIT_SHA') or not re.fullmatch(r'[0-9a-f]{40}', head):
-        raise RuntimeError('GitLab checkout does not identify the actual candidate commit')
-    if git('status', '--porcelain', '--untracked-files=no', cwd=root):
-        raise RuntimeError('Tracked host sources have changed')
+    source_identity = verify_checkout(root, env)
+    head = source_identity['source_commit']
     verify_host_base(root, contract)
     native = json.loads((root / 'config/godot-source.json').read_text())
     expected_native = {'repository': contract['native_canonical_url'],
@@ -132,7 +136,7 @@ def verify_source_contract(root: Path, contract: dict, env: dict) -> dict:
             or test_request.get('version') != contract['version']
             or test_request.get('request') != contract['test_request']):
         raise RuntimeError('Version, request or disabled-publication identity changed')
-    return {'provider': 'gitlab', 'project_id': contract['host_project_id'],
+    return {**source_identity, 'provider': 'gitlab', 'project_id': contract['host_project_id'],
             'project_path': contract['host_project_path'], 'pipeline_id': env['CI_PIPELINE_ID'],
             'pipeline_url': env['CI_PIPELINE_URL'], 'job_id': env['CI_JOB_ID'],
             'job_url': env['CI_JOB_URL'], 'commit': head, 'native_commit': native['revision'],
@@ -165,7 +169,7 @@ def environment(root: Path, contract: dict, job: str, group: str) -> dict:
     temporary.mkdir(parents=True, exist_ok=True)
     env.update({'CI': 'true', 'RUNNER_TEMP': str(temporary), 'RUNNER_OS': 'Linux',
                 'RUNNER_ARCH': 'X64', 'GITHUB_WORKSPACE': str(root),
-                'GITHUB_SHA': env['CI_COMMIT_SHA'], 'GITHUB_RUN_ID': env['CI_PIPELINE_ID'],
+                'GITHUB_SHA': source_commit(env), 'GITHUB_RUN_ID': env['CI_PIPELINE_ID'],
                 'GITHUB_REPOSITORY': contract['host_project_path'],
                 'GITHUB_STEP_SUMMARY': str(state / 'SUMMARY.md'),
                 'GITHUB_ENV': str(state / 'environment'), 'GITHUB_PATH': str(state / 'path'),
@@ -245,7 +249,7 @@ def resolve(value: object, env: dict, group: str, outputs: dict) -> str:
     value = str(value)
     replacements = {
         'matrix.group': group, 'github.ref': 'refs/heads/' + env['CI_COMMIT_REF_NAME'],
-        'github.sha': env['CI_COMMIT_SHA'], 'github.run_id': env['CI_PIPELINE_ID'],
+        'github.sha': source_commit(env), 'github.run_id': env['CI_PIPELINE_ID'],
         "hashFiles('.github/workflows/lumo-intelligence-2-0.yml', 'scripts/install_godot_for_build.sh')":
             read_contract()['workflow_sha256'],
         'steps.cached.outputs.cache-hit': 'false',
@@ -325,6 +329,9 @@ def require_native_android_compile(root: Path) -> dict:
 
 def acceptance(root: Path, contract: dict, identity: dict) -> None:
     from artifact_transport import digest, version_identity
+    for field in ('source_tree', 'pipeline_config_commit'):
+        if not re.fullmatch(r'[0-9a-f]{40}', identity.get(field, '')):
+            raise RuntimeError('Missing exact source or pipeline configuration identity')
     keys = ['intelligence-tests', 'flutter-full', 'native-contracts',
             *['native-qa-' + group for group in GROUPS], 'apk', 'android-tour']
     for key in keys:
@@ -333,6 +340,8 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
                 or result.get('provider') != 'gitlab'
                 or result.get('pipeline_id') != identity['pipeline_id']
                 or result.get('commit') != identity['commit']
+                or result.get('source_tree') != identity['source_tree']
+                or result.get('pipeline_config_commit') != identity['pipeline_config_commit']
                 or result.get('native_commit') != contract['native_commit']
                 or result.get('native_tree') != contract['native_tree']
                 or result.get('native_transport_mode') != contract['native_transport_mode']
@@ -370,7 +379,8 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
                 archive.write(path, 'independent-qa/' + str(path.relative_to(root / 'ci-evidence')))
     result = {**identity, 'status': 'PASS', 'scope': 'all seven host groups; real Android emulator, not physical ARM64',
               'required_job_results': keys, 'apk': name, 'apk_sha256': expected['sha256'],
-              'apk_bytes': expected['bytes'], 'publish': False, 'public_release_created': False}
+              'apk_bytes': expected['bytes'], 'publish': False, 'public_release_created': False, 'dual_platform_release_accepted': False,
+              'github_validation_status': 'requires independent same-source evidence'}
     (release / 'GITLAB-HOST-ACCEPTANCE.json').write_text(json.dumps(result, indent=2) + '\n')
 
 
@@ -510,16 +520,27 @@ def collect() -> None:
         source = state / filename
         if source.is_file():
             shutil.copy2(source, destination / filename)
-    for relative in ('intelligence-proof', 'build-proof', 'toolchain-proof', 'tour', '.ci-results/achievements'):
+    for relative in ('intelligence-proof', 'build-proof', 'toolchain-proof', 'tour', '.ci-results/achievements', '.ci-state/source'):
         source = ROOT / relative
         if source.is_dir():
             shutil.copytree(source, destination / relative, dirs_exist_ok=True)
     android = ROOT / 'LUMO-ANDROID-PRUEFBELEGE.zip'
     if android.is_file():
         shutil.copy2(android, destination / android.name)
+    try:
+        actual_head = git('rev-parse', 'HEAD', cwd=ROOT)
+    except (OSError, subprocess.SubprocessError):
+        actual_head = None
+    try:
+        verified_source = verify_checkout(ROOT, dict(os.environ))
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        verified_source = None
     observed = {'provider': 'gitlab', 'job_id': os.environ.get('CI_JOB_ID'),
                 'pipeline_id': os.environ.get('CI_PIPELINE_ID'),
-                'commit': os.environ.get('CI_COMMIT_SHA'),
+                'commit': actual_head,
+                'requested_source_commit': os.environ.get('LUMO_SOURCE_COMMIT'),
+                'canonical_checkout_verified': verified_source is not None,
+                'pipeline_config_commit': os.environ.get('CI_COMMIT_SHA'),
                 'gitlab_job_status_before_artifact_upload': os.environ.get('CI_JOB_STATUS'),
                 'scope': 'partial evidence is not acceptance'}
     (destination / 'COLLECTION.json').write_text(json.dumps(observed, indent=2) + '\n')

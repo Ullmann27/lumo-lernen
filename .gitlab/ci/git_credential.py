@@ -16,7 +16,7 @@ for line in sys.stdin:
 if (os.environ.get('CI_PROJECT_ID') == '88341389'
         and request.get('protocol') == 'https'
         and request.get('host') == 'gitlab.com'
-        and request.get('path') == 'continuum-devicce-ai-group1/lumo-godot.git'
+        and request.get('path') == 'continuum-devicce-ai-group1/lumo-godot-import-20261130.git'
         and os.environ.get('CI_JOB_TOKEN')):
     print('username=gitlab-ci-token')
     print('password=' + os.environ['CI_JOB_TOKEN'])

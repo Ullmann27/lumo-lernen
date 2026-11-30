@@ -231,7 +231,7 @@ class HostPortContracts(unittest.TestCase):
 
     def test_mixed_transport_or_migration_claim_cannot_accept(self):
         contract = host_ci.read_contract()
-        identity = {'pipeline_id': '1', 'commit': 'a' * 40}
+        identity = {'pipeline_id': '1', 'commit': 'a' * 40, 'source_tree': 'b' * 40, 'pipeline_config_commit': 'c' * 40}
         row = {**identity, 'status': 'PASS', 'group': 'intelligence-tests', 'provider': 'gitlab',
                **{key: contract[key] for key in ('native_commit', 'native_tree',
                   'native_transport_mode', 'native_transport_url', 'native_repository_migration_complete')}}
@@ -278,12 +278,12 @@ class HostPortContracts(unittest.TestCase):
             (root / '.gitlab-ci.yml').write_text('stages: [test]\n')
             git('add', '.gitlab-ci.yml')
             git('commit', '-qm', 'fixture CI only')
-            host_ci.verify_host_base(root, {'host_base_commit': base})
+            host_ci.verify_host_base(root, {'host_base_commit': base, 'host_base_tree': git('rev-parse', base + '^{tree}')})
             (root / 'product.txt').write_text('unexpected product change\n')
             git('add', 'product.txt')
             git('commit', '-qm', 'fixture unwanted product delta')
             with self.assertRaisesRegex(RuntimeError, 'Product tree differs'):
-                host_ci.verify_host_base(root, {'host_base_commit': base})
+                host_ci.verify_host_base(root, {'host_base_commit': base, 'host_base_tree': git('rev-parse', base + '^{tree}')})
 
     def test_all_four_native_groups_remain_explicit(self):
         import yaml
@@ -403,7 +403,7 @@ class HostPortContracts(unittest.TestCase):
     def test_credential_helper_only_serves_exact_native_path(self):
         helper = str(CI / 'git_credential.py')
         env = {**os.environ, 'CI_PROJECT_ID': '88341389', 'CI_JOB_TOKEN': 'fixture-only'}
-        positive = 'protocol=https\nhost=gitlab.com\npath=continuum-devicce-ai-group1/lumo-godot.git\n\n'
+        positive = 'protocol=https\nhost=gitlab.com\npath=continuum-devicce-ai-group1/lumo-godot-import-20261130.git\n\n'
         result = subprocess.run([sys.executable, helper, 'get'], input=positive, env=env,
                                 text=True, capture_output=True, check=True)
         self.assertIn('username=gitlab-ci-token', result.stdout)
@@ -503,7 +503,7 @@ class HostPortContracts(unittest.TestCase):
             root = Path(directory)
             contract = host_ci.read_contract()
             contract['version'] = '0.15.23+2107'
-            identity = {'pipeline_id': '123', 'commit': 'c' * 40}
+            identity = {'pipeline_id': '123', 'commit': 'c' * 40, 'source_tree': 'd' * 40, 'pipeline_config_commit': 'e' * 40}
             keys = ['intelligence-tests', 'flutter-full', 'native-contracts',
                     *['native-qa-' + group for group in host_ci.GROUPS], 'apk', 'android-tour']
             for key in keys:
@@ -550,7 +550,9 @@ class HostPortContracts(unittest.TestCase):
     def test_incomplete_final_evidence_cannot_accept_an_apk(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):
-                host_ci.acceptance(Path(directory), host_ci.read_contract(), {'pipeline_id': '1', 'commit': 'a' * 40})
+                host_ci.acceptance(Path(directory), host_ci.read_contract(),
+                                   {'pipeline_id': '1', 'commit': 'a' * 40,
+                                    'source_tree': 'b' * 40, 'pipeline_config_commit': 'c' * 40})
 
 
 if __name__ == '__main__':

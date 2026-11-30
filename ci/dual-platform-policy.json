@@ -1,0 +1,88 @@
+{
+  "schema": "game.dual-ci-policy/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "primary_provider": "github",
+  "independent_provider": "gitlab",
+  "gitlab_projects": [
+    {
+      "id": 88341389,
+      "path": "continuum-devicce-ai-group1/lumo-lernen"
+    }
+  ],
+  "github_workflow_path": ".github/workflows/lumo-intelligence-2-0.yml",
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "required_checks": [
+    {
+      "id": "source-inventory",
+      "scope": "Complete tracked host, native commit/tree, actual assets, licences, locked dependencies and source signatures."
+    },
+    {
+      "id": "flutter-full",
+      "scope": "Full Flutter suite with explicit skip inventory; reached widget routes for every requested game and learning feature."
+    },
+    {
+      "id": "native-contracts",
+      "scope": "Android API36 native bridge compile, learning/speech/profile/save contracts without required-test skips."
+    },
+    {
+      "id": "fresh-import",
+      "scope": "Fresh Godot 4.6.3 import and export from the exact native commit with no reused PCK or import cache."
+    },
+    {
+      "id": "native-controls",
+      "scope": "Full mandatory controls and Flutter/Android/Godot return/lifecycle contracts."
+    },
+    {
+      "id": "native-core-memory",
+      "scope": "Native core, profile, memory, cards, chess and save/reward contracts."
+    },
+    {
+      "id": "native-world",
+      "scope": "World, Bauwelt, original adventures, learning/scene entry and resource checks."
+    },
+    {
+      "id": "native-racing",
+      "scope": "All20 tracks, actual full race laps, Apex/Tiefenrausch loop,24 vehicles, driver contact, garage, menu/intro and audio."
+    },
+    {
+      "id": "apk-pck",
+      "scope": "Single ARM64 APK identity/signature plus engine templates and native/audio/fleet checks against the PCK extracted from that APK."
+    },
+    {
+      "id": "android-tour",
+      "scope": "Actual candidate emulator installation, all mandatory UI starts, audio/lifecycle/return evidence; no passed claim without device."
+    },
+    {
+      "id": "android-update-backup",
+      "scope": "Offline in-place update preserving existing package/signer/profile/native data, actual backup and restore."
+    },
+    {
+      "id": "post-integration-three-sweeps",
+      "scope": "Three independent final reviews of the same candidate: source/routes, resources/runtime, packaged artifact/device evidence."
+    }
+  ],
+  "required_artifact_kinds": [
+    "apk",
+    "pck"
+  ],
+  "require_fresh_import": true,
+  "resources_prefixes": [
+    "assets/",
+    "lib/",
+    "tools/auto_install/"
+  ],
+  "dependency_globs": [
+    "*.lock",
+    "pubspec.yaml",
+    "config/*",
+    ".gitlab/ci/*",
+    "ci/*",
+    ".github/workflows/*",
+    "scripts/install_godot_for_build.sh",
+    "scripts/export_embedded_game.py"
+  ],
+  "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702"
+}
