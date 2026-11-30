@@ -52,10 +52,18 @@ class _ControlledState extends LumoAppState {
   }
 }
 
-Future<BuildContext> _mount(WidgetTester tester) async {
+Future<BuildContext> _mount(
+  WidgetTester tester, {
+  bool disableAnimations = false,
+}) async {
   late BuildContext launchContext;
   await tester.pumpWidget(
     MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(disableAnimations: disableAnimations),
+        child: child!,
+      ),
       home: Scaffold(
         body: Builder(
           builder: (context) {
@@ -67,6 +75,17 @@ Future<BuildContext> _mount(WidgetTester tester) async {
     ),
   );
   return launchContext;
+}
+
+Future<bool> _pumpOpeningFrame(
+  WidgetTester tester,
+  Future<bool> launch,
+) async {
+  // The real Kart bridge waits for a painted frame. Advance actual widget
+  // frames while preserving the native return future and all launch checks.
+  await tester.pump();
+  await tester.pump();
+  return launch;
 }
 
 // Reset test-only platform state before Flutter verifies global invariants.
@@ -182,6 +201,82 @@ void main() {
     await tester.pump();
     expect(await result, isTrue);
   });
+
+  launcherTestWidgets('Kart hands off an actually painted black frame',
+      (tester) async {
+    final returned = Completer<Map<String, Object?>>();
+    var paintedAtNativeCall = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(_bridge, (call) {
+      calls.add(call);
+      final black = find.byKey(const ValueKey('kart-opening-black'));
+      paintedAtNativeCall = black.evaluate().length == 1 &&
+          tester.widget<Material>(black).color == Colors.black;
+      return returned.future;
+    });
+    final context = await _mount(tester);
+    final launch = launchLumo3D(context);
+    await tester.pump();
+    await tester.pump();
+    expect(paintedAtNativeCall, isTrue,
+        reason: 'The bridge must not race ahead of the actual black frame');
+    expect(calls.single.arguments, allOf(
+      containsPair('scene', 'kart'),
+      containsPair('kartOpeningFilm', true),
+      containsPair('reduceAnimations', false),
+    ));
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsOneWidget);
+    returned.complete({'destination': 'games'});
+    await tester.pump();
+    expect(await launch, isTrue);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+  });
+
+  launcherTestWidgets('profile change during black handoff still cancels launch',
+      (tester) async {
+    final state = _ControlledState(() async {});
+    addTearDown(state.dispose);
+    final context = await _mount(tester);
+    var observedBlack = false;
+    tester.binding.addPostFrameCallback((_) {
+      observedBlack = find.byKey(const ValueKey('kart-opening-black'))
+          .evaluate().isNotEmpty;
+      state.generation++;
+    });
+    final launch = launchLumo3D(context, appState: state);
+    await tester.pump();
+    await tester.pump();
+    expect(observedBlack, isTrue);
+    expect(await launch, isFalse);
+    expect(calls, isEmpty);
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+    expect(await _pumpOpeningFrame(
+        tester, launchLumo3D(context, appState: state)), isTrue);
+    expect(calls, hasLength(1));
+  });
+
+  for (final policy in ['reduceAnimations', 'calmMode', 'system']) {
+    launcherTestWidgets('Kart respects $policy without requesting a film',
+        (tester) async {
+      final state = _ControlledState(() async {});
+      addTearDown(state.dispose);
+      state.updateSettings(state.state.settings.copyWith(
+        reduceAnimations: policy == 'reduceAnimations',
+        calmMode: policy == 'calmMode',
+      ));
+      final context = await _mount(
+        tester, disableAnimations: policy == 'system',
+      );
+      expect(await _pumpOpeningFrame(
+          tester, launchLumo3D(context, appState: state)), isTrue);
+      expect(calls.single.arguments, allOf(
+        containsPair('kartOpeningFilm', false),
+        containsPair('reduceAnimations', true),
+      ));
+      expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+    });
+  }
 
   launcherTestWidgets('does not launch from an already removed context', (
     tester,
@@ -327,7 +422,7 @@ void main() {
       expect(notices, contains('Sterne'));
       expect(notices, isNot(contains('schließe Lumo')));
       fail = false;
-      expect(await launchLumo3D(context, appState: state), isTrue);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state)), isTrue);
       expect(calls, hasLength(1));
     },
   );
@@ -340,7 +435,7 @@ void main() {
           throw PlatformException(code: 'game_running');
         });
     final context = await _mount(tester);
-    expect(await launchLumo3D(context), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
     await tester.pump();
     final notices = tester
         .widgetList<Text>(find.byType(Text))
@@ -359,7 +454,7 @@ void main() {
           throw PlatformException(code: 'game_unavailable');
         });
     final context = await _mount(tester);
-    expect(await launchLumo3D(context), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
     await tester.pump();
     final notices = tester
         .widgetList<Text>(find.byType(Text))
@@ -380,9 +475,9 @@ void main() {
           return <String, Object?>{'destination': 'games'};
         });
     final context = await _mount(tester);
-    expect(await launchLumo3D(context), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
     fail = false;
-    expect(await launchLumo3D(context), isTrue);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isTrue);
     expect(calls, hasLength(2));
   });
 
@@ -393,11 +488,11 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_bridge, (_) async => response);
       final context = await _mount(tester);
-      expect(await launchLumo3D(context), isFalse);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
       response = {'destination': 'invalid'};
-      expect(await launchLumo3D(context), isFalse);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
       response = {'destination': 'games'};
-      expect(await launchLumo3D(context), isTrue);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isTrue);
     },
   );
 
@@ -409,14 +504,14 @@ void main() {
             throw MissingPluginException('test missing plugin');
           });
       final context = await _mount(tester);
-      expect(await launchLumo3D(context), isFalse);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isFalse);
       expect(tester.takeException(), isNull);
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
             _bridge,
             (_) async => <String, Object?>{'destination': 'games'},
           );
-      expect(await launchLumo3D(context), isTrue);
+      expect(await _pumpOpeningFrame(tester, launchLumo3D(context)), isTrue);
     },
   );
 
@@ -427,7 +522,7 @@ void main() {
     final state = _ControlledState(() async {});
     addTearDown(state.dispose);
     final context = await _mount(tester);
-    expect(await launchLumo3D(context, appState: state), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state)), isFalse);
     expect(calls, isEmpty);
     expect(state.flushCalls, 0);
     await tester.pump();
@@ -443,20 +538,20 @@ void main() {
     final context = await _mount(tester);
     final ghost = 'LUMOGEIST1:${'A' * 40}';
     // Ein Geist gehört nur ins Kart und nur in geprüfter Form.
-    expect(await launchLumo3D(context, scene: 'jump', appState: state, kartFriendGhost: ghost), isFalse);
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: 'http://x'), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, scene: 'jump', appState: state, kartFriendGhost: ghost)), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state, kartFriendGhost: 'http://x')), isFalse);
     // Ohne Elternfreigabe „Geister-Duell“ startet kein Geist …
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost), isFalse);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state, kartFriendGhost: ghost)), isFalse);
     expect(calls, isEmpty);
     // … und ein normales Kart-Rennen gibt weder Vornamen noch Freigaben mit.
-    expect(await launchLumo3D(context, appState: state), isTrue);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state)), isTrue);
     expect(calls.single.arguments, allOf(
       containsPair('scene', 'kart'), containsPair('playerName', ''),
       containsPair('friendsLan', false), containsPair('friendsGhostShare', false),
       isNot(contains('kartFriendGhost'))));
     calls.clear();
     state.updateSettings(state.state.settings.copyWith(ghostDuelEnabled: true));
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost), isTrue);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state, kartFriendGhost: ghost)), isTrue);
     expect(calls.single.arguments, allOf(
       containsPair('scene', 'kart'), containsPair('playerName', 'Lena'),
       containsPair('friendsLan', false), containsPair('friendsGhostShare', true),
@@ -465,7 +560,7 @@ void main() {
     calls.clear();
     state.updateSettings(state.state.settings
         .copyWith(lanPlayEnabled: true, ghostDuelEnabled: false));
-    expect(await launchLumo3D(context, appState: state), isTrue);
+    expect(await _pumpOpeningFrame(tester, launchLumo3D(context, appState: state)), isTrue);
     expect(calls.single.arguments, allOf(
       containsPair('friendsLan', true), containsPair('playerName', 'Lena'),
       containsPair('friendsGhostShare', false),

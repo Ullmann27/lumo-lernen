@@ -56,6 +56,99 @@ void main() {
     });
   }
 
+  testWidgets('requested Kart film opens on an opaque black frame',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    var underlyingTaps = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Stack(
+        fit: StackFit.expand,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => underlyingTaps++,
+            child: const SizedBox.expand(),
+          ),
+          const LumoGameEntryOverlay(
+            scene: 'kart',
+            phase: LumoGameEntryPhase.opening,
+            kartOpeningFilm: true,
+          ),
+        ],
+      ),
+    ));
+    final black = find.byKey(const ValueKey('kart-opening-black'));
+    expect(tester.widget<Material>(black).color, Colors.black);
+    expect(tester.getSize(black), const Size(360, 800));
+    expect(find.byKey(const ValueKey('game-entry-art')), findsNothing);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.bySemanticsLabel('Lumo Kart wird geöffnet. Bitte warten.'),
+        findsOneWidget);
+    await tester.tapAt(const Offset(180, 400));
+    expect(underlyingTaps, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final (scene, phase, reduced, film) in [
+    ('kart', LumoGameEntryPhase.saving, false, true),
+    ('kart', LumoGameEntryPhase.preparing, false, true),
+    ('kart', LumoGameEntryPhase.opening, true, true),
+    ('kart', LumoGameEntryPhase.opening, false, false),
+    ('puzzle', LumoGameEntryPhase.opening, false, true),
+  ]) {
+    testWidgets('existing entry remains for $scene/$phase/$reduced/$film',
+        (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: LumoGameEntryOverlay(
+          scene: scene,
+          phase: phase,
+          reduceMotion: reduced,
+          kartOpeningFilm: film,
+        ),
+      ));
+      expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+      expect(find.byKey(const ValueKey('game-entry-art')), findsOneWidget);
+      expect(find.byKey(const ValueKey('game-entry-status')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('opening uses the final loaded policy and close restores the page',
+      (tester) async {
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(
+      home: Builder(builder: (value) {
+        context = value;
+        return const Text('Erhaltene Spielewelt');
+      }),
+    ));
+    final handle = LumoGameEntryHandle.show(
+      context, scene: 'kart', reduceMotion: true,
+    )!;
+    await tester.pump();
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+    handle.setPhase(
+      LumoGameEntryPhase.opening,
+      reduceMotion: false,
+      kartOpeningFilm: true,
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsOneWidget);
+    handle.close();
+    handle.close();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('kart-opening-black')), findsNothing);
+    expect(find.text('Erhaltene Spielewelt'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('covering the old page hides animation and lets navigation settle',
       (tester) async {
     late BuildContext launchContext;
