@@ -40,14 +40,19 @@ class InstallGodotVersionTests(unittest.TestCase):
                 check=False,
             )
 
-    def test_exact_stable_engine_is_reused(self):
+    def test_correct_version_text_does_not_authorize_different_binary(self):
         result = self.run_existing_engine("4.6.3.stable.official.7d41c59c4")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "4.6.3.stable.official.7d41c59c4")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("binary SHA-256", result.stderr)
+        self.assertNotIn("UNEXPECTED_DOWNLOAD", result.stderr)
 
-    def test_stable_build_without_metadata_is_accepted(self):
+    def test_stable_build_without_official_revision_is_rejected(self):
         result = self.run_existing_engine("4.6.3.stable")
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_other_stable_build_revision_is_rejected(self):
+        result = self.run_existing_engine("4.6.3.stable.official.000000000")
+        self.assertNotEqual(result.returncode, 0)
 
     def test_newer_host_engine_cannot_silently_replace_the_pin(self):
         result = self.run_existing_engine("4.7.2.stable.official.ed1daf0bf")
