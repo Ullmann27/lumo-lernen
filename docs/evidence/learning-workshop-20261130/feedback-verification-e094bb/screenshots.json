@@ -1,0 +1,17 @@
+{
+  "source_commit": "e094bb93a3e50dfaeb445352f6bdd2c77f0f0ee4",
+  "images": [
+    {
+      "filename": "place-value-interaction.png",
+      "bytes": 1134353,
+      "sha256": "6736929e0e2e89b983ab9285e64dae4120338101f4d37c43795200e26c1db488"
+    },
+    {
+      "filename": "time-alternative-large-text.png",
+      "bytes": 90833,
+      "sha256": "cb858b1d4879a4b12d0ca670415f56e8a1b3706318642dc122507cc7f2a1b10a"
+    }
+  ],
+  "human_device_test": false,
+  "integrator_viewed_actual_images": true
+}
