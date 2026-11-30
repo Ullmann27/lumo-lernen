@@ -78,6 +78,49 @@ class DualPlatformGateTests(unittest.TestCase):
     def validate(self, provider: str = "github") -> dict:
         return gate.validate_record(self.records[provider], self.root / provider, self.policy, provider)
 
+    def test_canonical_transport_binds_both_commits_and_first_run(self):
+        self.policy["gitlab_source_transport"] = "fresh-canonical-checkout"
+        for record in self.records.values():
+            record["validation"]["plan_sha256"] = gate.object_sha256(self.policy)
+        self.records["gitlab"]["environment"].update(source_transport="fresh-canonical-checkout", execution_commit="9" * 40, execution_tree="8" * 40, github_acceptance_run="11")
+        self.validate("gitlab")
+        gate.validate_pair(self.records["github"], self.records["gitlab"], self.policy)
+        def fetch(url, provider):
+            if url.endswith("/variables"):
+                return [{"key": "LUMO_PRODUCT_COMMIT", "value": "1" * 40}, {"key": "LUMO_GITHUB_ACCEPTANCE_RUN", "value": "11"}]
+            value = self.remote_fixture(url, provider)
+            if provider == "gitlab" and "/jobs?" not in url:
+                value["sha"] = "9" * 40
+            return value
+        gate.verify_remote_runs(self.records["github"], self.records["gitlab"], self.policy, fetch)
+        for wrong in ("product", "execution", "first-run"):
+            def bad_fetch(url, provider):
+                value = fetch(url, provider)
+                if url.endswith("/variables"):
+                    value[0 if wrong == "product" else 1]["value"] = "7" * 40
+                if wrong == "execution" and provider == "gitlab" and "/jobs?" not in url and not url.endswith("/variables"):
+                    value["sha"] = "7" * 40
+                return value
+            with self.subTest(wrong=wrong), self.assertRaises(gate.GateError):
+                gate.verify_remote_runs(self.records["github"], self.records["gitlab"], self.policy, bad_fetch)
+
+    def test_installed_dependency_manifest_is_complete_and_equal(self):
+        self.policy["require_build_dependency_manifest"] = True
+        dependencies = {item["id"]: {"platform_packages": "fixture-package 1\n", "python_packages": "fixture==1\n"} for item in self.policy["required_checks"]}
+        for provider, record in self.records.items():
+            path = self.root / provider / "build-dependencies.json"
+            path.write_text(json.dumps(dependencies))
+            record["environment"].update(dependency_manifest=path.name, dependency_manifest_sha256=gate.file_sha256(path))
+            record["validation"]["plan_sha256"] = gate.object_sha256(self.policy)
+            self.validate(provider)
+        gate.validate_pair(self.records["github"], self.records["gitlab"], self.policy)
+        path = self.root / "gitlab/build-dependencies.json"
+        path.write_text("{}")
+        with self.assertRaises(gate.GateError): self.validate("gitlab")
+        self.records["gitlab"]["environment"]["dependency_manifest_sha256"] = gate.file_sha256(path)
+        with self.assertRaises(gate.GateError): self.validate("gitlab")
+        with self.assertRaises(gate.GateError): gate.validate_pair(self.records["github"], self.records["gitlab"], self.policy)
+
     def test_complete_matching_evidence_and_real_bytes_pass(self) -> None:
         self.validate("github")
         self.validate("gitlab")
@@ -238,6 +281,23 @@ class DualPlatformGateTests(unittest.TestCase):
                         "commit", "-qm", "Pointer only"], check=True)
         with self.assertRaises(gate.GateError):
             gate.collect_source(root, self.policy)
+
+    def test_snapshot_rejects_existing_import_cache_even_if_gitignored(self) -> None:
+        root = self.source_repo()
+        (root / ".git/info/exclude").write_text(".godot/\n")
+        (root / ".godot").mkdir()
+        (root / ".godot/imported.ctex").write_bytes(b"reused import")
+        with self.assertRaises(gate.GateError):
+            gate.collect_source(root, self.policy)
+
+    def test_failed_repeat_cannot_leave_old_green_acceptance(self) -> None:
+        output = self.root / "old-acceptance.json"
+        output.write_text('{"status":"passed"}')
+        result = gate.main(["verify", "--policy", str(self.root / "missing-policy.json"),
+                            "--github", str(self.root / "missing-github.json"),
+                            "--gitlab", str(self.root / "missing-gitlab.json"), "--output", str(output)])
+        self.assertEqual(result, 1)
+        self.assertEqual(json.loads(output.read_text())["status"], "blocked")
 
     def original_archive(self, provider: str, prefix: str = "") -> tuple[Path, Path]:
         root = self.root / provider

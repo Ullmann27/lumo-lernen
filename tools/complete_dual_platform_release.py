@@ -117,15 +117,29 @@ def prepare_inputs(policy: dict[str, Any], commit: str, github_run: str,
             "The selected GitHub QA run is not completed successfully for this source and workflow")
     gl_base = f"https://gitlab.com/api/v4/projects/{gitlab_project}"
     gl_run = fetch(f"{gl_base}/pipelines/{gitlab_pipeline}", "gitlab")
-    require(gl_run.get("sha") == commit and gl_run.get("status") == "success",
-            "The selected GitLab pipeline is not successful for the exact GitHub source")
+    transported = policy.get("gitlab_source_transport") == "fresh-canonical-checkout"
+    execution_commit = gl_run.get("sha")
+    require(gl_run.get("status") == "success"
+            and re.fullmatch(r"[0-9a-f]{40}", str(execution_commit)) is not None,
+            "The selected GitLab pipeline is not successful for an exact execution commit")
+    if transported:
+        variables = fetch(f"{gl_base}/pipelines/{gitlab_pipeline}/variables", "gitlab")
+        require(isinstance(variables, list) and all(isinstance(item, dict) for item in variables),
+                "Canonical GitLab source transport has no original pipeline-variable proof")
+        values = {item.get("key"): item.get("value") for item in variables}
+        require(len(values) == len(variables), "Canonical source transport has ambiguous pipeline variables")
+        require(values.get("LUMO_PRODUCT_COMMIT") == commit
+                and values.get("LUMO_GITHUB_ACCEPTANCE_RUN") == github_run,
+                "GitLab transported another product commit or first-provider acceptance run")
+    else:
+        require(execution_commit == commit, "The selected GitLab pipeline is not for the exact GitHub source")
     jobs = pages(f"{gl_base}/pipelines/{gitlab_pipeline}/jobs?include_retried=false", "gitlab", None, fetch)
     matches = [job for job in jobs if job.get("name") == policy.get("gitlab_proof_job", "native:acceptance-proof")]
     require(len(matches) == 1, "Exactly one GitLab proof job is required")
     gl_job = matches[0]
     require(gl_job.get("status") == "success" and not gl_job.get("allow_failure", False)
             and gl_job.get("pipeline", {}).get("id") == int(gitlab_pipeline)
-            and gl_job.get("commit", {}).get("id") == commit and str(gl_job.get("id", "")).isdigit(),
+            and gl_job.get("commit", {}).get("id") == execution_commit and str(gl_job.get("id", "")).isdigit(),
             "GitLab proof job belongs to another source, pipeline or failed execution")
     artifact = github_artifact(policy, github_run, commit, policy.get("github_proof_artifact", "dual-platform-proof"), fetch)
     output.mkdir(parents=True)
@@ -144,6 +158,12 @@ def prepare_inputs(policy: dict[str, Any], commit: str, github_run: str,
                 "Downloaded proof identifies another source, run or provider")
     require(str(gate.read_json(gl_record)["environment"].get("job_id")) == str(gl_job["id"]),
             "Downloaded GitLab proof belongs to another job")
+    if transported:
+        environment = gate.read_json(gl_record)["environment"]
+        require(environment.get("source_transport") == "fresh-canonical-checkout"
+                and environment.get("execution_commit") == execution_commit
+                and str(environment.get("github_acceptance_run")) == github_run,
+                "Downloaded GitLab evidence does not bind the original canonical transport")
     (output / "release-context.json").write_text(json.dumps({
         "repository": policy["repository"], "source_commit": commit, "github_run_id": github_run,
         "github_run_number": gh_run.get("run_number"), "source_branch": gh_run.get("head_branch"),
@@ -158,6 +178,25 @@ def release_apk(record_path: Path) -> Path:
     return gate.contained_file(record_path.parent, matches[0]["path"])
 
 
+def require_committed_native_contract(root: Path) -> dict[str, str]:
+    """Native acceptance inputs must belong to the exact reviewed host commit."""
+    result = {}
+    for relative in ("config/godot-source.json", "config/godot-acceptance.json",
+                     "ci/native-dual-platform-policy.json"):
+        path = root / relative
+        require(path.is_file() and not path.is_symlink(), "Native contract requires a regular committed file: " + relative)
+        try:
+            committed = subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(root), "show", "HEAD:" + relative],
+                stderr=subprocess.PIPE,
+            )
+        except subprocess.CalledProcessError as error:
+            raise gate.GateError("Native contract is absent from the reviewed host commit: " + relative) from error
+        require(path.read_bytes() == committed, "Native contract differs from the reviewed host commit: " + relative)
+        result[relative] = hashlib.sha256(committed).hexdigest()
+    return result
+
+
 def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str, Any]) -> dict[str, Any]:
     """Bind the embedded PCK to a separately completed native dual-provider QA."""
     native_source = gate.read_json(root / "config/godot-source.json")
@@ -166,13 +205,22 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
             "The exact native source revision is missing")
     require(revision not in policy.get("rejected_native_revisions", []),
             "This historical native pin is not the accepted consolidated game")
+    committed_contract = require_committed_native_contract(root)
     handoff = gate.read_json(root / "config/godot-acceptance.json")
     require(handoff.get("schema") == "game.native-handoff/v1" and handoff.get("source_commit") == revision,
             "The committed native acceptance handoff is missing or stale")
     native_policy_path = root / "ci/native-dual-platform-policy.json"
     native_policy = gate.read_json(native_policy_path)
-    require(native_policy.get("repository") == "Ullmann27/lumo-godot"
-            and native_policy.get("engine", {}).get("version") == native_source.get("engine"),
+    native_engine = native_policy.get("engine", {})
+    expected_engine = native_source.get("engine")
+    full_engine = native_engine.get("version", "")
+    compatible_version = isinstance(expected_engine, str) and (
+        full_engine == expected_engine
+        or re.fullmatch(re.escape(expected_engine) + r"\.stable\.official\.[0-9a-f]{7,40}", full_engine) is not None)
+    expected_binary = policy.get("engine", {}).get("binary_sha256", "")
+    require(native_policy.get("repository") == "Ullmann27/lumo-godot" and compatible_version
+            and re.fullmatch(r"[0-9a-f]{64}", expected_binary) is not None
+            and native_engine.get("binary_sha256") == expected_binary,
             "The native acceptance policy does not match the packaged runtime")
     records = prepare_inputs(native_policy, revision, str(handoff.get("github_run_id", "")),
                              str(handoff.get("gitlab_project_id", "")), str(handoff.get("gitlab_pipeline_id", "")),
@@ -205,6 +253,8 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
     require(any(item.get("kind") == "pck" and item.get("source_commit") == revision
                 and item.get("sha256") == pck_digest and item.get("bytes") == pck_bytes for item in artifacts),
             "The APK embeds a PCK that was not accepted by the two native QA runs")
+    require(require_committed_native_contract(root) == committed_contract,
+            "Native acceptance inputs changed during provider verification")
     return {"source_commit": revision, "pck_sha256": pck_digest, "bytes": pck_bytes,
             "github_run": accepted["github_run"], "gitlab_pipeline": accepted["gitlab_pipeline"]}
 

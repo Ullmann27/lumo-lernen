@@ -1,0 +1,174 @@
+{
+  "schema": "game.native-candidate/v1",
+  "status": "EXECUTION_BLOCKED",
+  "release_accepted": false,
+  "recorded_at": "2026-11-30",
+  "source_of_record": "github",
+  "native": {
+    "repository": "Ullmann27/lumo-godot",
+    "source_checkpoint": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+    "source_tree": "3883203f5a779f4bc0a40889582ab24f2a13cbce",
+    "final_accepted_commit": null,
+    "engine_version": "4.6.3",
+    "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "pck": {
+      "file": "lumo_game.pck",
+      "bytes": 479059800,
+      "sha256": "48ee3f1d21f56ba8766b62c03bacb5fa0446608c850eca3a0a76908025727642",
+      "source_commit": "96a1a23f8668c93e38c54cfd34d831c9b3dc17f3",
+      "source_tree": "3883203f5a779f4bc0a40889582ab24f2a13cbce",
+      "status": "CANDIDATE_NOT_RELEASE",
+      "release_accepted": false,
+      "actual_file_rehashed": true,
+      "download_url": null,
+      "delivery_status": "PACKAGED_FOR_PRIVATE_USER_DELIVERY"
+    },
+    "github_acceptance": {
+      "run_id": 46374636426,
+      "name": "Complete native GitHub acceptance",
+      "url": "https://github.com/Ullmann27/lumo-godot/actions/runs/46374636426",
+      "status": "completed",
+      "conclusion": "failure",
+      "classification": "INFRASTRUCTURE_EXECUTION_NOT_STARTED",
+      "detailed_cause": "Not established for this run.",
+      "jobs": [
+        {
+          "id": 141699179676,
+          "name": "plan",
+          "conclusion": "failure",
+          "runner_id": 0,
+          "steps": []
+        },
+        {
+          "id": 141699195141,
+          "name": "native",
+          "conclusion": "skipped",
+          "runner_id": null,
+          "steps": []
+        },
+        {
+          "id": 141699195330,
+          "name": "acceptance-proof",
+          "conclusion": "skipped",
+          "runner_id": null,
+          "steps": []
+        }
+      ]
+    },
+    "gitlab_acceptance": {
+      "project_id": 89650561,
+      "execution_commit": "bfbfdad302079ef0ed7b91c9f86318b75ed81cc0",
+      "merge_request": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130/-/merge_requests/1",
+      "pipeline_started": false,
+      "reason": "No successful complete GitHub first acceptance exists.",
+      "status": "NOT_STARTED",
+      "passed": false
+    },
+    "source_branch": "integration/lumo-dual-platform-20261130",
+    "source_pull_request": "https://github.com/Ullmann27/lumo-godot/pull/242",
+    "previous_source_checkpoint": "45f9d4c81e0ccf8a973050c53dac14437af3f36f",
+    "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+    "local_validation": {
+      "export": {
+        "preset": "Android",
+        "exit_code": 0,
+        "engine_errors": []
+      },
+      "isolated_pck_boot": {
+        "status": "passed",
+        "checks": 28,
+        "failure_count": 0,
+        "exit_code": 0,
+        "boot_elapsed_ms": 535,
+        "bone_count": 65,
+        "required_animation_clips": 9,
+        "tracked_playbacks": 2,
+        "tracked_streams": 3,
+        "shutdown_frames": 8,
+        "shutdown_elapsed_ms": 123,
+        "retained_playbacks": [],
+        "retained_streams": [],
+        "engine_errors": [],
+        "leak_messages": 0,
+        "evidence": "pck-boot-probe-final.json",
+        "evidence_sha256": "ce436e3b326da9e39939bc0c7b7561d48c2b88ee2cbe0af9684bee6a2a2aff19",
+        "probe_source": "tools/ci/native_pck_boot_probe.gd",
+        "scope": "One isolated real pack boot and bounded audio release; not full native, visual, dual-provider or Android acceptance"
+      }
+    },
+    "historical_harness_comparison": {
+      "source_commit": "163efaf251ae962275ad9fa40e7419edb17793fd",
+      "pck_sha256": "9a25df7d0f2520e98a3d30048fe0800aa7fa5789f254631d6a8a577a86b8f678",
+      "evidence": "https://github.com/Ullmann27/lumo-godot/blob/96a1a23f8668c93e38c54cfd34d831c9b3dc17f3/docs/evidence/native-pck-boot-20261130/comparison.json",
+      "scope": "Preserved red/green harness comparison on the predecessor pack; not the final candidate's export identity or timings."
+    },
+    "delivery_package": {
+      "file": "LUMO_NATIVE_CANDIDATE_96a1a23f_20261130_NOT_RELEASE.zip",
+      "bytes": 465258464,
+      "sha256": "fa51e7fa7f475a421331d1233e66ba9d25254bdf0e29c29c5f52d39c248b154d",
+      "crc_checked": true,
+      "public_ci_download": false,
+      "status": "CANDIDATE_NOT_RELEASE",
+      "scope": "Personal user delivery; not an original provider acceptance artifact or a public automated CI input."
+    }
+  },
+  "host": {
+    "repository": "Ullmann27/lumo-lernen",
+    "integration_branch": "integration/lumo-fleet-audio-2106-20261129",
+    "governance_commit": "ee0fb1d3c5c785d6450e21f26b2d81f03dc1dab5",
+    "transport_adapter_commit": "e764a33f14f4d567cd38bed5723ef72de8121267",
+    "active_native_pin_changed": false,
+    "native_acceptance_activated": false,
+    "verifier_core_sha256": "bf20e3f1e7a754c7bcb7fcaa1aa2d54e714472ea049470180e31729d65d89307",
+    "local_gate_regressions": {
+      "status": "PASS",
+      "tests": 58,
+      "scope": "Verifier and publication boundaries only; no native or Android acceptance"
+    },
+    "verifier_source_commit": "4038bb8e3d53d5e823e3016959724150811c075e"
+  },
+  "protected_gitlab_host_candidate": {
+    "project_id": 88341389,
+    "product_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+    "tree": "27d4aa241e74aeb275d2e233cd5c64e3f545eb85",
+    "execution_commit": "354a08661d903cb72ee25de8f7730773581f8458",
+    "status": "RETURN_INTEGRATION_PENDING"
+  },
+  "reported_local_product_failure": {
+    "capture_probe": "scripts/tests/kart_tail_fleet_capture.gd",
+    "capture_samples": 648,
+    "capture_status": "PASS",
+    "verifier": "tools/lumo_kart_art/review/verify_tail_fleet.py",
+    "verifier_status": "FAIL",
+    "affected_samples": 648,
+    "violations": 2457,
+    "designs": 24,
+    "details": "Driver/body and tail/body overlaps; no final visual diagnosis is claimed.",
+    "evidence_status": "CONFIRMED_REMOTE_EVIDENCE",
+    "evidence_commit": "a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a",
+    "evidence_path": "docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json",
+    "contact_max_m": {
+      "hand_error_m": 0.000980441458523273,
+      "foot_error_m": 5.36441802978516e-7,
+      "sole_error_m": 0.00000456583499908441
+    }
+  },
+  "blockers": [
+    "The real PCK is only a candidate. No native release, host-pin activation or Android acceptance is authorized by its isolated boot success.",
+    "GitHub complete acceptance run 46374636426 ended in failure before execution: plan runner_id 0 with no steps, native and acceptance-proof skipped. No product tests ran; the detailed infrastructure cause is unestablished for this run.",
+    "GitLab project 89650561 Draft MR 1 and bootstrap bfbfdad302079ef0ed7b91c9f86318b75ed81cc0 are prepared, but no independent second acceptance was started.",
+    "Full fleet driver/hull verification reports 648/648 affected samples and 2457 individual violations across 24 designs.",
+    "Local rendered fleet-material/raster and intro verification remains blocked by X11 socket EPERM.",
+    "Complete opponent driving runs were aborted; their full results and the termination cause are not established.",
+    "Actual Android integration, physical-device behavior/performance and APK signing provenance have not been accepted.",
+    "The GitLab-only host product candidate 549b9259608bb7b04cacccd65dcbab979bb2467d remains preserved and pending reviewed return integration."
+  ],
+  "required_next_evidence": [
+    "Resolve remaining product findings and determine the final unchanged canonical source for full acceptance.",
+    "Complete successful GitHub full native QA, then fresh GitLab full native QA of exactly the same canonical commit/tree.",
+    "Preserve original provider proof archives, complete source/resource/dependency manifests and executed mandatory checks.",
+    "Produce actual game.native-handoff/v1 acceptance for the PCK that passed both provider gates before any active host pin changes.",
+    "Integrate exactly that accepted PCK into the host and verify the actual APK, original signer and Android device behavior."
+  ],
+  "artifact_status": "CANDIDATE_NOT_RELEASE"
+}
