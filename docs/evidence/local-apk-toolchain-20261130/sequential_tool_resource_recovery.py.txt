@@ -1,0 +1,68 @@
+from pathlib import Path
+import hashlib,json,gzip,os,shutil,stat,subprocess
+base=Path('/tmp/lumo-android-tools-20261130')
+disk=Path('/workspace/scratch/a419059a55eb/android-tools-on-disk')
+ndk=base/'android-sdk/ndk/28.2.13676358'
+checkpoint='8a63dfccfecab89b019578f596ed5f7a18e470b3'
+manifest=Path('/workspace/scratch/a419059a55eb/game-policy/toolchain-checkpoint/ndk28.2-file-manifest.json.gz')
+if hashlib.sha256(manifest.read_bytes()).hexdigest()!='2746094b42c57c3023ed17843c6760c3acebca9962f1374ba1d1d8dde27ff996':
+ raise SystemExit('Remote-verified NDK manifest changed')
+def inventory(root):
+ rows=[]
+ for p in sorted(root.rglob('*')):
+  row={'path':p.relative_to(root).as_posix(),'mode':stat.S_IMODE(p.lstat().st_mode)}
+  if p.is_symlink():
+   if not p.resolve().is_relative_to(root.resolve()): raise RuntimeError('Tool symlink leaves its exact own subtree')
+   row.update(type='symlink',target=os.readlink(p))
+  elif p.is_file():
+   with p.open('rb') as f: h=hashlib.file_digest(f,'sha256').hexdigest()
+   row.update(type='file',bytes=p.stat().st_size,sha256=h)
+  elif p.is_dir(): row['type']='directory'
+  else: raise RuntimeError('Unexpected tool entry')
+  rows.append(row)
+ return rows
+def digest(data):
+ return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def resources():
+ mem={}
+ for l in Path('/proc/meminfo').read_text().splitlines():
+  if l.split(':')[0] in ('MemAvailable','Shmem'): mem[l.split(':')[0]]=int(l.split()[1])*1024
+ return {'memory':mem,'workspace_free':shutil.disk_usage('/workspace').free,'tmp_free':shutil.disk_usage('/tmp').free}
+record={'schema':'lumo.sequential-tool-resource-recovery/v1','verified_remote_checkpoint':checkpoint,'before':resources(),'actions':[]}
+if ndk.is_symlink() or not ndk.is_dir(): raise SystemExit('Exact task-owned installed NDK is absent or replaced')
+expected=json.loads(gzip.decompress(manifest.read_bytes()))
+observed=inventory(ndk)
+if observed!=expected: raise RuntimeError('NDK changed since full verified checkpoint; preserve it')
+record['actions'].append({'action':'temporarily_remove_only_own_reproducible_ndk','path':str(ndk),'manifest_entries':len(observed),'same_as_remote_manifest':True,'archive_sha256':'dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f'})
+shutil.rmtree(ndk)
+print(json.dumps({'phase':'own_ndk_released','resources':resources()}),flush=True)
+for name in ['jdk17','gradle-9.1.0']:
+ source=disk/name
+ target=base/name
+ stage=base/('restore-'+name)
+ if not source.is_dir() or source.is_symlink() or not target.is_symlink() or target.resolve()!=source.resolve() or stage.exists():
+  raise RuntimeError('Unexpected private tool relocation state')
+ before=inventory(source)
+ prior=json.loads((disk/(name+'-file-inventory.json')).read_text())
+ if before!=prior: raise RuntimeError('On-disk tool changed since verified relocation')
+ needed=sum(x.get('bytes',0) for x in before)
+ if shutil.disk_usage(base).free<needed+256*1024**2: raise RuntimeError('Insufficient own temporary filesystem capacity')
+ shutil.copytree(source,stage,symlinks=True)
+ after=inventory(stage)
+ if before!=after: raise RuntimeError('New RAM copy differs; preserve disk source')
+ target.unlink()
+ stage.rename(target)
+ if inventory(target)!=before: raise RuntimeError('Restored path differs; preserve disk source')
+ shutil.rmtree(source)
+ record['actions'].append({'action':'restore_own_tool_to_private_ram_path','package':name,'path':str(target),'file_bytes':needed,'inventory_sha256':digest(before),'after_inventory_sha256':digest(after),'identical':True})
+ print(json.dumps({'phase':'private_tool_restored','package':name,'resources':resources()}),flush=True)
+java=subprocess.run([str(base/'jdk17/bin/java'),'-version'],capture_output=True,text=True,timeout=30)
+if java.returncode: raise RuntimeError('Actual Java fails after verified return to RAM')
+record['java_verification']={'return_code':java.returncode,'stderr':java.stderr.strip()}
+record['after']=resources()
+record['ndk_restore_required_before_apk_build']=True
+record['gradle_executed']=False
+p=Path('/workspace/scratch/a419059a55eb/game-policy/toolchain-checkpoint/sequential-resource-recovery.json')
+p.write_text(json.dumps(record,indent=2)+'\n')
+(base/'evidence/sequential-resource-recovery.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2),flush=True)

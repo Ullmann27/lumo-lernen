@@ -1,0 +1,53 @@
+{
+  "schema": "lumo.sequential-tool-resource-recovery/v1",
+  "verified_remote_checkpoint": "8a63dfccfecab89b019578f596ed5f7a18e470b3",
+  "before": {
+    "memory": {
+      "MemAvailable": 4322332672,
+      "Shmem": 5060775936
+    },
+    "workspace_free": 484757504,
+    "tmp_free": 2623119360
+  },
+  "actions": [
+    {
+      "action": "temporarily_remove_only_own_reproducible_ndk",
+      "path": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358",
+      "manifest_entries": 8995,
+      "same_as_remote_manifest": true,
+      "archive_sha256": "dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f"
+    },
+    {
+      "action": "restore_own_tool_to_private_ram_path",
+      "package": "jdk17",
+      "path": "/tmp/lumo-android-tools-20261130/jdk17",
+      "file_bytes": 332692615,
+      "inventory_sha256": "44aa4b6d3a638d8d07d3d08954b2202555634f420a4bddeb9b0a0b2b996ed2ab",
+      "after_inventory_sha256": "44aa4b6d3a638d8d07d3d08954b2202555634f420a4bddeb9b0a0b2b996ed2ab",
+      "identical": true
+    },
+    {
+      "action": "restore_own_tool_to_private_ram_path",
+      "package": "gradle-9.1.0",
+      "path": "/tmp/lumo-android-tools-20261130/gradle-9.1.0",
+      "file_bytes": 149190038,
+      "inventory_sha256": "9e04576421ac15d34a9c70fb82d36f29b036c6c77edf02b5f3578bb3c551e8c1",
+      "after_inventory_sha256": "9e04576421ac15d34a9c70fb82d36f29b036c6c77edf02b5f3578bb3c551e8c1",
+      "identical": true
+    }
+  ],
+  "java_verification": {
+    "return_code": 0,
+    "stderr": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)"
+  },
+  "after": {
+    "memory": {
+      "MemAvailable": 6124552192,
+      "Shmem": 3230003200
+    },
+    "workspace_free": 968110080,
+    "tmp_free": 4453715968
+  },
+  "ndk_restore_required_before_apk_build": true,
+  "gradle_executed": false
+}
