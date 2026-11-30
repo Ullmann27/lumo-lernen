@@ -1,6 +1,6 @@
 # LUMO Team B – Zuständigkeiten und geprüfte Ausgangspunkte
 
-Stand: 30. November 2026, Europe/Vienna. Umsetzung und abschließende Teilprüfung.
+Stand: 30. November 2026, Europe/Vienna. Abgeschlossene Teillieferung; keine Gesamtfreigabe.
 
 ## Konkrete Zusammenarbeit
 
@@ -17,7 +17,7 @@ behauptet.
   [Workshop-PR #575](https://github.com/Ullmann27/lumo-lernen/pull/575).
 - Zuletzt gelesener Team-A-Stand: [PR #579](https://github.com/Ullmann27/lumo-lernen/pull/579),
   `release/team-a-store-readiness-20261130`,
-  `68aa5a25c08ff8d4b3d4d92d3492f1bc4a82f0d8`.
+  `da4b2b0606c118c1bdeac533ebaaa2d407370b28`.
   Sein PR-Text weist Lerninhalte, Tutor und Storeunterlagen ausdrücklich PR #578 zu.
 - Team As `COORDINATION.md`, `team-a/HANDOFF.md` und `team-a/TASKS.md` wurden an
   dieser exakten Revision gelesen. Der Dateivergleich zeigte keine überlappenden

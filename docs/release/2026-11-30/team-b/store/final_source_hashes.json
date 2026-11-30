@@ -1,17 +1,18 @@
 {
   "audit_date": "2026-11-30",
-  "head_at_read": "0b8335f730e0ac4d18ad8e778db74c2ff20da658",
-  "scope": "Working-tree sources personally reread for store/data-flow changes; uncommitted changes may be included. Rerun after integration.",
+  "captured_at_utc": "2026-11-30T20:55:23.027857+00:00",
+  "head_at_read": "34a9a3eda60d5a807db025509e1305eb6308a82e",
+  "scope": "Frozen working-tree files supporting the described source inspections and independently reported tests. Whole-file byte hashes do not imply exhaustive review of every function. Includes uncommitted changes present at the confirmed product freeze.",
   "files": [
     {
       "path": "lib/core/lumo_visual_aid_service.dart",
-      "bytes": 13042,
-      "sha256": "00a221801c2339553bc370c76f02901646df52f37a1b7ebb65b3ac35d596b546"
+      "bytes": 13162,
+      "sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28"
     },
     {
       "path": "lib/core/lumo_ai_proxy_client.dart",
-      "bytes": 43150,
-      "sha256": "a42ff07a84f7151fd777121dd444271d0b53f41fc3d64123fdd60cb91b497ba0"
+      "bytes": 43473,
+      "sha256": "38d1d8683c8bfa1b4fc6c4d422e661a997119b38ba4221a869b2f914232a242a"
     },
     {
       "path": "lib/core/lumo_learning_narration.dart",
@@ -19,9 +20,14 @@
       "sha256": "7cf3ffe0092db6cf71fd37ea1aa886f02a562cedb81d2dac5b30b4645c9fa10a"
     },
     {
+      "path": "lib/core/lumo_image_generator.dart",
+      "bytes": 16216,
+      "sha256": "0ef4a90b39fe41a6e28f2e3348a3e3e4fabd73ebf32c3c77e11e3f00787178c6"
+    },
+    {
       "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
-      "bytes": 34992,
-      "sha256": "633b80690b909b3f0265d197952fd9cce81d1ea3cc73f9543ddc7d1b210c26ab"
+      "bytes": 37638,
+      "sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d"
     },
     {
       "path": "lib/features/teacher_mode/local_teacher_picture.dart",
@@ -29,14 +35,39 @@
       "sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82"
     },
     {
-      "path": "test/core/lumo_visual_aid_privacy_test.dart",
-      "bytes": 4696,
-      "sha256": "9f8a36f14d23461c10b3b7a8c1319e36cb0c4f1a69d1e4d0cf8374cea5aa07a8"
+      "path": "lib/features/learning/learning_content.dart",
+      "bytes": 229216,
+      "sha256": "61280cf86432758c7ee1eb6100c18b44f231cd22e06c449c0ce6bbbd9c8b847d"
     },
     {
-      "path": "test/ai_transport_regression_test.dart",
-      "bytes": 13854,
-      "sha256": "5287333f1ede82389e8a5a6b41acbd54fb7223126b8fbb0e081c32d24806811f"
+      "path": "lib/features/learning/lab/learning_workshop_science_guides.dart",
+      "bytes": 72215,
+      "sha256": "d9efe38c053ff0f1c6ffae556bacb2f770f14fa78e41cef6bd0eb4b2bb9303b2"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_german_guides.dart",
+      "bytes": 62443,
+      "sha256": "aee0d4b5e6c414dfbd89b3f49be23551466b514cbb3aad94f41bc02974b3b9d4"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_writing_guides.dart",
+      "bytes": 68382,
+      "sha256": "2100b7dfc75bc16a1a380e9e6cd26628c4166e12789537563b29db7d455efdff"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+      "bytes": 13253,
+      "sha256": "c6c10a6c0bf5d681b8501a0b2d2ee49e287092a65861b1c493dfbd4b41363083"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+      "bytes": 24684,
+      "sha256": "01ab90977398dd13fb5340c77cc148074bcd63371dbc5875c7ced9483d933159"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_tutor_card.dart",
+      "bytes": 8585,
+      "sha256": "cd89bb0796bb35ac50922e475d2ec266e5242a9e081d99a3e33796f8cbc5d6a2"
     }
   ]
 }

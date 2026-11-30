@@ -57,7 +57,9 @@
       "external_resource_loads": [],
       "visual_browser_review": "not_performed",
       "publication": "not_performed"
-    }
+    },
+    "frozen_source_files_verified": 13,
+    "source_snapshot_head_at_read": "34a9a3eda60d5a807db025509e1305eb6308a82e"
   },
   "failures": [],
   "status": "passed",

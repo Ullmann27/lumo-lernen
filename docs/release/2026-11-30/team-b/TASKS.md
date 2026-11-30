@@ -5,7 +5,7 @@ werden getrennt bewertet. Die abschließenden Rohprotokolle stehen in `EVIDENCE.
 
 | ID | Priorität | Befund/Aufgabe | Status und konkreter Nachweis |
 | --- | --- | --- | --- |
-| B1-01 | P1 | 145 der 238 vorhandenen Klassen-/Fach-/Einheitskombinationen ohne Workshop-Führung | Neue fachliche Führungen implementiert; abschließende Registrierung und fachliche Gesamtprobe laufen. Alte 93 bleiben als Erhaltungsanforderung bestehen. `LEARNING.md` |
+| B1-01 | P1 | 145 der 238 vorhandenen Klassen-/Fach-/Einheitskombinationen ohne Workshop-Führung | Erledigt: 145 neue Führungen; 238/238 vorhandene Kombinationen ohne Duplikate. Die ursprünglichen 93 und neun Modelle sind nachweislich erhalten. `LEARNING.md` |
 | B1-02 | P1 | Richtige Varianten, falsche Antworten, Großschreibung, Generatorgrenzen und Fehlerrückmeldungen | Unabhängige Antwortfixtures, struktureller Generatorsweep und gezielte Flutterprüfungen; Schlusszahlen siehe `LEARNING.md` und Rohprotokolle |
 | B1-03 | P2 | Interaktive Wort-, Silben- und Satzarbeit | Sieben neue Sprachmodelle mit vorhandenen Bildern; bestehende neun Modelle erhalten |
 | B2-01 | P1 | Latenter VisualAid-Service konnte bei direktem aktiviertem Aufruf Namen/Aufgaben an `/visual-aid` senden und fremde Antwortbilder übernehmen | Entfernt, funktionierende lokale Bildhilfe eingesetzt, Negativnetzwerk- und Arithmetikprüfung bestanden. Der vorhandene `learning_content`-Aufrufer deaktivierte Remote bereits; kein tatsächlicher Kinderupload beobachtet. `TUTOR.md` |
@@ -16,7 +16,7 @@ werden getrennt bewertet. Die abschließenden Rohprotokolle stehen in `EVIDENCE.
 | B2-06 | P1 | Sicherheitsfilter konnte durch lokalen Bild-/Brain-Sofortpfad umgangen werden | Gemeinsame Sicherheitsentscheidung vor beiden Pfaden. Vier neue KI-an/aus-Tests bestanden |
 | B2-07 | P1 | Wartende Onlineantwort blieb nach Freigabeänderung gültig | Aktive Anfrage wird geschlossen und alte Antwort verworfen; drei Widerrufsvarianten geprüft |
 | B2-08 | P1 | Späte Teacher-Antwort konnte neuere fremde Sprache ersetzen | Automatische Sprache greift nur bei unverändertem Transportbesitz und freiem Player; negative und positive Kontrolle bestanden |
-| B2-09 | P2 | Kleine Teacher-Bedienfläche und Profil-/Bewegungsgrenzen | Zurück-/Sendenflächen, Semantik und reduzierte Bewegung verbessert; vier lokale UI-/Profil-/Bild-/Layoutfälle bestanden, Schlusswiederholung auf finaler Quelle vorgesehen |
+| B2-09 | P2 | Kleine Teacher-Bedienfläche und Profil-/Bewegungsgrenzen | Zurück-/Sendenflächen, Semantik und reduzierte Bewegung verbessert; vier lokale UI-/Profil-/Bild-/Layoutfälle bestanden; final zusammen mit neun Guardfällen auf eingefrorener Quelle erneut bestanden |
 | B3-01 | P1 | Alte Datenschutzdatei passt teilweise nicht zu TTS/OCR/Netzwerk | 14 Datenwege mit Quellbelegen und Grenzen dokumentiert; neue vollständige Datenschutzfassung als Entwurf. Die alte `PRIVACY.md` gilt nicht als neue Erklärung |
 | B3-02 | P1 | Medien-/Abhängigkeitenrechte und Storeanforderungen | 677 Hostassets, 3.424 native Assetmetadaten, 1.609 weitere Medien und 103 Lockpakete erfasst; alle 99 Hosted-Archive gegen Lock geprüft. `store/README.md` |
 | B3-03 | P2 | DE/EN-Texte, Prüferinformationen, Formularvorbereitung | Vorbereitet und technisch validiert. Keine erfundenen Kontakte, Rechtsgrundlagen, URLs oder Providerzusagen |
@@ -24,7 +24,7 @@ werden getrennt bewertet. Die abschließenden Rohprotokolle stehen in `EVIDENCE.
 | RELEASE-02 | P0 Freigabevoraussetzung | Wesentliche externe Medienrechte | Fehlende erzeugungsbezogene Meshy-/Input-/Tarifbelege und finale Notices klären oder betroffene Medien begründet ersetzen/ausschließen. `store/LICENSE_REVIEW.md` |
 | RELEASE-03 | P0 Freigabevoraussetzung | Öffentliche Datenschutzseite und endgültige Storeangaben | Bestehendes autorisiertes Hostingziel, öffentliche Kontaktangaben, tatsächliche Betreiber-/Provider-/Speicherangaben fehlen für den Abschluss. Entwurf vollständig vorbereitet |
 | COORD-01 | P1 | Dauerhaft erreichbare Übergabe | PR #578 und mehrere nicht erzwungene Remote-Checkpoints vorhanden; Team A bestätigt Rolle in PR #579. Kein Überschreiben fremder Arbeit |
-| QA-01 | P1 | Echte gezielte Ausführung auf Originalabhängigkeiten | Flutter 3.44.9/Dart 3.12.2 mit unverändertem Lock nutzbar; Originalprotokolle statt früherer Erfolgsbehauptungen. Abschließende Quellenbindung wird erneuert |
+| QA-01 | P1 | Echte gezielte Ausführung auf Originalabhängigkeiten | Abschluss auf 34a9a3e: 140/140 Tests in 21 Dateien, 0 Fehler/Skips; 1.869 gehashte Inputs vor/nach unverändert. Flutter 3.44.9/Dart 3.12.2, unveränderter Lock. `EVIDENCE.md` |
 
 ## Bei Team A verbleibende technische Abnahme
 

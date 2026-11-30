@@ -1,6 +1,6 @@
 # Sachunterricht: 34 zusätzliche lokale Lernführungen
 
-Stand: 30. November 2026. Zusatzauftrag von Team-B-Koordination nach Abschluss des Storepakets. Implementiert in `lib/features/learning/lab/learning_workshop_science_guides.dart`; Registrierung in `learning_workshop_catalog.dart` bleibt bei B1.
+Stand: 30. November 2026, nach Produktfreeze. Zusatzauftrag von Team-B-Koordination nach Abschluss des Storepakets. Implementiert in `lib/features/learning/lab/learning_workshop_science_guides.dart`; B1 hat die Registrierung in `learning_workshop_catalog.dart` übernommen und geprüft.
 
 ## Konkreter Umfang
 
@@ -59,6 +59,10 @@ Alltagssituationen zu Abwechseln, Interessen und Gesprächsregeln sind ausdrück
 
 ## Validierung und unabhängige Prüfung
 
-`dart format lib/features/learning/lab/learning_workshop_science_guides.dart` erfolgreich ausgeführt. Die fachliche Gegenprüfung aller 34 Führungen, unabhängige Antwortpaare und die globale Katalogregistrierung übernimmt B1; Ergebnisse folgen im zentralen Nachweis und werden nicht vorweggenommen. Die Führungen verwenden die vorhandene Antwortprüfung und verändern ihre Regeln nicht.
+`dart format lib/features/learning/lab/learning_workshop_science_guides.dart` wurde erfolgreich ausgeführt. B1 hat alle 34 Führungen fachlich gegengelesen und keine falsche Musterlösung gefunden. Die gemeldeten Präzisierungen wurden eingearbeitet und nochmals gegengelesen: Wörter für Tagesabschnitte statt des grammatisch anderen Begriffs Zeitwörter, verständliche Abgrenzung eines durch Verletzung fehlenden Beins, konkrete Wetterbeobachtung statt unklarer Immer-Formulierung, genaue Vorgabe von Tageszahl und Monatsname, zusätzliche Antwort „das Puppenstadium“, getrennte Nord-/Südamerika-Chips, eindeutige Diagrammfrage und ausdrücklich verlangte Namen/Farbnamen bei begrenzten Antworten.
 
-Die Autorenprüfung hat zusätzlich den Tagesabschnittssatz präzisiert: Auf Abend und Nacht folgt der nächste Morgen. Hinweise zu internen Veröffentlichungsthemen oder medizinischer Prüfung stehen in diesem Bericht, nicht in den Kinderaufgaben.
+Der anschließend von B1 ausgeführte reine Dart-Probelauf ist in [b1-science-catalog-probe.json](evidence/b1-science-catalog-probe.json) festgehalten und wurde von B3 eingesehen: **3.431 Prüfungen bestanden**, darunter 34 unabhängig angelegte Science-Antwortpaare, alle **38 Sachunterrichtskombinationen** und global **238 von 238 vorhandenen Katalogkombinationen**, ohne fehlende oder doppelte Guidekombination. Die 93 ursprünglichen Führungen und neun ursprünglichen Modelle bleiben erhalten; insgesamt sind 16 interaktive Modelle registriert. Der Probelauf ist ausdrücklich kein Androidlauf und kein Lehrplanvollständigkeitsnachweis. Die vorhandene Antwortprüfung wurde durch diese Inhalte nicht verändert.
+
+Die zusätzlichen 35 Deutschführungen sowie die 40 Rechtschreib-/Schreibführungen von B1 wurden im Gegenzug von B3 vollständig gelesen. Geprüft wurden Musterlösungen, Begriffsverwendung, begrenzte Antwortfragen, Groß-/Kleinschreibung und die Grenze zwischen einer Textkontrolle und einer tatsächlichen Handschrift-/Motorikprüfung. Dabei wurde kein weiterer fachlicher Freigabeblocker gefunden; die vorgeschlagene klarere Umlautformulierung hat B1 übernommen.
+
+Die Autorenprüfung hat zusätzlich den Tagesabschnittssatz präzisiert: Auf Abend und Nacht folgt der nächste Morgen. Hinweise zu internen Veröffentlichungsthemen oder medizinischer Prüfung stehen in diesem Bericht, nicht in den Kinderaufgaben. Produktdateien wurden nach dem bestätigten Freeze nicht mehr geändert.

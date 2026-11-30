@@ -138,6 +138,21 @@ def main() -> int:
                                "external_resource_loads": page.external_loads,
                                "visual_browser_review": "not_performed",
                                "publication": "not_performed"}
+    source_snapshot = json.loads((here / "final_source_hashes.json").read_text())
+    verified_sources = 0
+    source_paths = [entry["path"] for entry in source_snapshot["files"]]
+    require(len(source_paths) == len(set(source_paths)), "Duplicate final source paths.")
+    for entry in source_snapshot["files"]:
+        source_file = root / entry["path"]
+        valid = source_file.is_file()
+        if valid:
+            data = source_file.read_bytes()
+            valid = (len(data) == entry["bytes"]
+                     and hashlib.sha256(data).hexdigest() == entry["sha256"])
+        require(valid, f"Frozen source differs: {entry['path']}")
+        verified_sources += int(valid)
+    checked["frozen_source_files_verified"] = verified_sources
+    checked["source_snapshot_head_at_read"] = source_snapshot["head_at_read"]
     report = {"audit_date": "2026-11-30", "checks": checked, "failures": failures,
               "status": "passed" if not failures else "failed",
               "scope": "Document consistency, exact source identities and field lengths only.",
