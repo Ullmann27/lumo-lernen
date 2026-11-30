@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-30T12:01:40.180767+00:00",
+  "commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "command": [
+    "python3",
+    "scripts/verify_test_apk_candidate.py",
+    "source",
+    "--expected-commit",
+    "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+    "--out",
+    "/workspace/scratch/a5882150dbbb/request-coherence-evidence/before-source.json"
+  ],
+  "returncode": 1,
+  "expected_error": "Test-APK request version differs from pubspec.yaml",
+  "error_observed": true
+}

@@ -14,18 +14,24 @@ zum separaten `Ullmann27/lumo-godot` und den erhaltenen GitLab-Projekten88341388
 sowie89650561. Keine fremden Projektdateien, Assets, Zugangsdaten oder Schlüssel.
 
 Die gemeinsame Produktionsquelle ist Host
-`e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13`, Tree
-`b7a986b03b8c5b696ffb0c740879a3ea32a46201`, mit nativem Pin
+`2f8c667041303768eedf3cf308c98bc511a7101e`, Tree
+`c2825b70a8151a597210f31257bacedbb9753edb`, mit nativem Pin
 `9616e292c468cea6022351d0eae527248b30d3bf`. Der neue PCK wurde tatsächlich
 frisch mit Godot4.6.3 exportiert und gebootet:479.107.220Byte,
 SHA256 `4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db`.
 28 Bootprüfungen und die gezielte gepackte Motor-/Stereo-Probe bestanden.
 Diese Teilbelege sind keine Geräte- oder doppelte Anbieterabnahme.
 
-Für Build2110 sind der echte Originalimport, alle5 Original-Lizenzhinweise und
-`flutter pub get --enforce-lockfile` erfolgreich protokolliert. Der Produzent
-steht kontrolliert vor Gradle, solange sein tatsächliches Ressourcenbudget
-nicht erfüllt ist. Keine fertige2110APK behaupten. Die echte ältere2109APK
+Der vorherige e0a3c7e-Vorlauf hat Originalimport, alle5 Original-Lizenzhinweise
+und `flutter pub get --enforce-lockfile` nachgewiesen. Der anschließende erneute
+Remote-Abgleich zeigte jedoch eine echte Quellinkonsistenz: Beide Bauaufträge
+nannten noch2108, einer zusätzlich den alten nativenPin. Der unveränderte
+Quellenprüfer scheitert daran. Die bereits veröffentlichte Korrektur8e126427
+ändert nur diese zwei JSON-Dateien und ist mit18 bestehenden Regressionen im
+neuen gemeinsamen2f8c6670 enthalten. Der alte wartende Vorlauf darf deshalb
+nicht fortgesetzt werden. Ein neuer Originalbau muss den korrigierten2f8-Host
+binden; dasselbe9616-PCK bleibt unverändert gültig. Noch keine fertige2110APK
+und keine auf2f8 ausgeführte Vorstufe behaupten. Die echte ältere2109APK
 (738.343.334Byte, SHA256
 `3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2`)
 enthält noch Host a834dc6d und Godot bd7f66bc. APK-Signatur, Paket/ABI und
