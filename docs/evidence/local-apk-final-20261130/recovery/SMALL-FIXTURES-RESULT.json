@@ -1,0 +1,40 @@
+{
+  "schema": "lumo.recovery-cli-small-fixtures/v1",
+  "started_utc": "2026-11-30T12:00:13.387730+00:00",
+  "finished_utc": "2026-11-30T12:00:13.487596+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/library-files/lumo-production-a5882150/recovery-work/test_restore_apk_2109.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.099874,
+  "scope": "Eight small synthetic cases for recovery/identity/CRC/member ordering/missing parts/no-overwrite/atomic race; no real APK materialization and no product acceptance.",
+  "source_files": [
+    {
+      "name": "restore_apk_2109.py",
+      "bytes": 16979,
+      "sha256": "a5b4243e1e55212b335e1bf970373c02cef57cac220e5305f6488ead2fc3f81c"
+    },
+    {
+      "name": "test_restore_apk_2109.py",
+      "bytes": 7677,
+      "sha256": "9a0971e2ba6e755ebd87b499ca33ea43a74d0778297e188b1434cf8937cc860d"
+    }
+  ],
+  "original_stdout": {
+    "name": "small-fixtures.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_stderr": {
+    "name": "small-fixtures.stderr.log",
+    "bytes": 1226,
+    "sha256": "dd4743800c3351375453403c58cd85edd60cb7ad7a19916ba73974fd6d532e07"
+  },
+  "temporary_fixture_directories_left": [],
+  "tests_run": 8,
+  "tests_passed": 8,
+  "tests_skipped": 0,
+  "tests_failed": 0
+}

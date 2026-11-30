@@ -1,0 +1,63 @@
+{
+  "schema": "lumo.private-recovery-deliverables/v1",
+  "recorded_utc": "2026-11-30T12:01:39.989754+00:00",
+  "real_streaming_check": "PASS",
+  "small_synthetic_cases": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_apk": {
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "full_size_output_materialized": false,
+  "product_or_release_accepted": false,
+  "files": [
+    {
+      "name": "README_RECOVERY_2109.md",
+      "bytes": 5655,
+      "sha256": "babfcb691c2fa20c4c66f55047e2519b40f26021ac943e1f1aade06b4f12fb58"
+    },
+    {
+      "name": "SMALL-FIXTURES-RESULT.json",
+      "bytes": 1393,
+      "sha256": "e84dc1ecf860611f7cd22d3d0474fb94596e1d6eb3f4f2818cb6c64fa548cd78"
+    },
+    {
+      "name": "VERIFY-ONLY-RESULT.json",
+      "bytes": 7200,
+      "sha256": "0f1a7735d7326959b6b3f6a3867f1964795a35e4848ff0390a3157762ebc61ba"
+    },
+    {
+      "name": "restore_apk_2109.py",
+      "bytes": 16979,
+      "sha256": "a5b4243e1e55212b335e1bf970373c02cef57cac220e5305f6488ead2fc3f81c"
+    },
+    {
+      "name": "small-fixtures.stderr.log",
+      "bytes": 1226,
+      "sha256": "dd4743800c3351375453403c58cd85edd60cb7ad7a19916ba73974fd6d532e07"
+    },
+    {
+      "name": "small-fixtures.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test_restore_apk_2109.py",
+      "bytes": 7677,
+      "sha256": "9a0971e2ba6e755ebd87b499ca33ea43a74d0778297e188b1434cf8937cc860d"
+    },
+    {
+      "name": "verify-only.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verify-only.stdout.json",
+      "bytes": 3082,
+      "sha256": "38b028ef89c67b699b8118e364e0bde45bb676bf723253068723763ef38c43e5"
+    }
+  ]
+}

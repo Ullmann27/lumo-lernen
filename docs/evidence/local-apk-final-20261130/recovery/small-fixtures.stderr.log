@@ -1,0 +1,13 @@
+test_bad_zip_crc_rejected_independently_of_outer_fixture_sha (__main__.TinyRecoveryFixtures.test_bad_zip_crc_rejected_independently_of_outer_fixture_sha) ... ok
+test_corrupt_archive_rejected_by_pinned_sha (__main__.TinyRecoveryFixtures.test_corrupt_archive_rejected_by_pinned_sha) ... ok
+test_destination_created_during_atomic_publication_is_not_overwritten (__main__.TinyRecoveryFixtures.test_destination_created_during_atomic_publication_is_not_overwritten) ... ok
+test_missing_archive_rejected (__main__.TinyRecoveryFixtures.test_missing_archive_rejected) ... ok
+test_missing_chunk_member_rejected_even_with_fixture_archive_hash (__main__.TinyRecoveryFixtures.test_missing_chunk_member_rejected_even_with_fixture_archive_hash) ... ok
+test_reversed_parts_rejected (__main__.TinyRecoveryFixtures.test_reversed_parts_rejected) ... ok
+test_same_size_different_output_never_overwritten (__main__.TinyRecoveryFixtures.test_same_size_different_output_never_overwritten) ... ok
+test_small_atomic_restore_identical_reuse_and_verify_only (__main__.TinyRecoveryFixtures.test_small_atomic_restore_identical_reuse_and_verify_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK
