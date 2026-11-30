@@ -17,31 +17,96 @@ void main() {
   tearDown(() {
     narration.dispose();
     voice.status.dispose();
+    voice.clipMouth.dispose();
   });
 
-  test('read replaces an explanation and its late completion stays harmless',
-      () async {
-    final first = narration.read('Zuerst legen wir drei Steine hin.');
-    await _flush();
-    expect(voice.playbacks, hasLength(1));
-    final oldAudio = voice.playbacks.single;
-    final second = narration.read('Jetzt legen wir zwei Steine dazu.');
-    await _flush();
+  test(
+    'slower explanation and repeat retain speed without global reconfiguration',
+    () async {
+      final reading = narration.read(
+        'Wir gehen diesen Schritt langsam durch.',
+        speedFactor: .75,
+      );
+      await _flush();
+      expect(voice.playbacks.single.speedFactor, .75);
+      voice.finishCurrent();
+      await reading;
+      final repeated = narration.repeat();
+      await _flush();
+      expect(voice.playbacks.last.speedFactor, .75);
+      voice.finishCurrent();
+      await repeated;
+    },
+  );
 
-    expect(oldAudio.stopped, isTrue);
-    expect(voice.activeCount, 1);
-    expect(narration.currentText, 'Jetzt legen wir zwei Steine dazu.');
-    expect(voice.playbacks.last.style, VoiceStyle.explain);
-    oldAudio.finished.complete();
-    await first;
-    expect(narration.isActive, isTrue,
-        reason: 'The retired completion must not clear the new explanation.');
+  test(
+    'tutor mouth uses only owned audible finite playback, never foreign audio',
+    () async {
+      final reading = narration.read(
+        'Diese Stimme gehört zu dieser Erklärung.',
+      );
+      await _flush();
+      expect(narration.avatarAudioActive, isFalse);
+      expect(narration.avatarMouth, 0);
 
-    voice.finishCurrent();
-    await second;
-    expect(narration.isActive, isFalse);
-    expect(narration.isPaused, isFalse);
-  });
+      voice.mediaAudible = true;
+      voice.mouthEnvelopeAvailable = true;
+      voice.clipMouth.value = .6;
+      expect(narration.avatarAudioActive, isTrue);
+      expect(narration.avatarMouth, .6);
+      for (final invalid in [double.nan, double.infinity]) {
+        voice.clipMouth.value = invalid;
+        expect(narration.avatarMouth, 0);
+      }
+      voice.clipMouth.value = .6;
+      voice.mouthEnvelopeAvailable = false;
+      expect(narration.avatarMouth, 0);
+      voice.mouthEnvelopeAvailable = true;
+      voice.isEnabled = false;
+      expect(narration.avatarAudioActive, isFalse);
+      expect(narration.avatarMouth, 0);
+      voice.isEnabled = true;
+
+      voice.requestRevision++;
+      expect(
+        narration.avatarAudioActive,
+        isFalse,
+        reason: 'A new owner can still be preparing while old audio plays.',
+      );
+      expect(narration.avatarMouth, 0);
+      voice.finishCurrent();
+      await reading;
+    },
+  );
+
+  test(
+    'read replaces an explanation and its late completion stays harmless',
+    () async {
+      final first = narration.read('Zuerst legen wir drei Steine hin.');
+      await _flush();
+      expect(voice.playbacks, hasLength(1));
+      final oldAudio = voice.playbacks.single;
+      final second = narration.read('Jetzt legen wir zwei Steine dazu.');
+      await _flush();
+
+      expect(oldAudio.stopped, isTrue);
+      expect(voice.activeCount, 1);
+      expect(narration.currentText, 'Jetzt legen wir zwei Steine dazu.');
+      expect(voice.playbacks.last.style, VoiceStyle.explain);
+      oldAudio.finished.complete();
+      await first;
+      expect(
+        narration.isActive,
+        isTrue,
+        reason: 'The retired completion must not clear the new explanation.',
+      );
+
+      voice.finishCurrent();
+      await second;
+      expect(narration.isActive, isFalse);
+      expect(narration.isPaused, isFalse);
+    },
+  );
 
   test('only the latest explicit read survives a slow native stop', () async {
     final gate = Completer<void>();
@@ -51,7 +116,9 @@ void main() {
     await _flush();
     expect(voice.playbacks, hasLength(1));
     expect(
-        voice.playbacks.single.text, 'Diese neue Erklärung möchtest du hören.');
+      voice.playbacks.single.text,
+      'Diese neue Erklärung möchtest du hören.',
+    );
 
     gate.complete();
     await first;
@@ -61,28 +128,30 @@ void main() {
     await second;
   });
 
-  test('pause cancels preparation and repeat restarts the same explanation',
-      () async {
-    final gate = Completer<void>();
-    voice.nextStop = gate;
-    final first = narration.read('Drei plus zwei sind fünf.');
-    expect(narration.isActive, isTrue);
-    await narration.pause();
-    gate.complete();
-    await first;
-    expect(voice.playbacks, isEmpty);
-    expect(narration.isActive, isFalse);
-    expect(narration.isPaused, isTrue);
-    expect(narration.currentText, 'Drei plus zwei sind fünf.');
+  test(
+    'pause cancels preparation and repeat restarts the same explanation',
+    () async {
+      final gate = Completer<void>();
+      voice.nextStop = gate;
+      final first = narration.read('Drei plus zwei sind fünf.');
+      expect(narration.isActive, isTrue);
+      await narration.pause();
+      gate.complete();
+      await first;
+      expect(voice.playbacks, isEmpty);
+      expect(narration.isActive, isFalse);
+      expect(narration.isPaused, isTrue);
+      expect(narration.currentText, 'Drei plus zwei sind fünf.');
 
-    final repeated = narration.repeat();
-    await _flush();
-    expect(voice.playbacks.single.text, 'Drei plus zwei sind fünf.');
-    expect(narration.isPaused, isFalse);
-    expect(narration.isActive, isTrue);
-    voice.finishCurrent();
-    await repeated;
-  });
+      final repeated = narration.repeat();
+      await _flush();
+      expect(voice.playbacks.single.text, 'Drei plus zwei sind fünf.');
+      expect(narration.isPaused, isFalse);
+      expect(narration.isActive, isTrue);
+      voice.finishCurrent();
+      await repeated;
+    },
+  );
 
   test('pause stops audio and ignores its eventual completion', () async {
     final reading = narration.read('Zähle jeden Stein genau einmal.');
@@ -103,15 +172,17 @@ void main() {
     VoiceStatus.speaking,
     VoiceStatus.paused,
   ]) {
-    test('automatic feedback skips central $status audio without queuing',
-        () async {
-      voice.status.value = status;
-      await narration.feedback('Das hast du gut erkannt!');
-      voice.status.value = VoiceStatus.idle;
-      await _flush();
-      expect(voice.playbacks, isEmpty);
-      expect(voice.stops, 0);
-    });
+    test(
+      'automatic feedback skips central $status audio without queuing',
+      () async {
+        voice.status.value = status;
+        await narration.feedback('Das hast du gut erkannt!');
+        voice.status.value = VoiceStatus.idle;
+        await _flush();
+        expect(voice.playbacks, isEmpty);
+        expect(voice.stops, 0);
+      },
+    );
   }
 
   test('automatic feedback skips a paused explanation', () async {
@@ -140,7 +211,9 @@ void main() {
     final repeated = narration.repeat();
     await _flush();
     expect(
-        voice.playbacks.last.text, 'Wir teilen sechs Steine in zwei Gruppen.');
+      voice.playbacks.last.text,
+      'Wir teilen sechs Steine in zwei Gruppen.',
+    );
     voice.finishCurrent();
     await repeated;
   });
@@ -160,18 +233,22 @@ void main() {
     expect(narration.isPaused, isFalse);
   });
 
-  test('profile change cancels preparation instead of starting another voice',
-      () async {
-    final gate = Completer<void>();
-    voice.nextStop = gate;
-    final reading = narration.read('Diese Erklärung gehört zur alten Stimme.');
-    expect(narration.isActive, isTrue);
-    voice.identity = LumoVoiceIdentity.sulafatOriginal;
-    gate.complete();
-    await reading;
-    expect(voice.playbacks, isEmpty);
-    expect(narration.isActive, isFalse);
-  });
+  test(
+    'profile change cancels preparation instead of starting another voice',
+    () async {
+      final gate = Completer<void>();
+      voice.nextStop = gate;
+      final reading = narration.read(
+        'Diese Erklärung gehört zur alten Stimme.',
+      );
+      expect(narration.isActive, isTrue);
+      voice.identity = LumoVoiceIdentity.sulafatOriginal;
+      gate.complete();
+      await reading;
+      expect(voice.playbacks, isEmpty);
+      expect(narration.isActive, isFalse);
+    },
+  );
 
   test('dispose cancels preparation and rejects every later request', () async {
     final gate = Completer<void>();
@@ -190,55 +267,65 @@ void main() {
   });
 
   for (final action in ['pause', 'stop', 'dispose']) {
-    test('old owner $action preserves newer page audio and late completion',
-        () async {
-      final oldReading = narration.read('Dieser Satz gehört zur alten Seite.');
-      await _flush();
-      final oldAudio = voice.playbacks.single;
+    test(
+      'old owner $action preserves newer page audio and late completion',
+      () async {
+        final oldReading = narration.read(
+          'Dieser Satz gehört zur alten Seite.',
+        );
+        await _flush();
+        final oldAudio = voice.playbacks.single;
+        final newer = LumoLearningNarration(voice: voice);
+        final newReading = newer.read('Die aktuelle Seite erklärt weiter.');
+        await _flush();
+        final newAudio = voice.playbacks.last;
+        final stops = voice.stops;
+        switch (action) {
+          case 'pause':
+            await narration.pause();
+          case 'stop':
+            await narration.stop();
+          case 'dispose':
+            narration.dispose();
+        }
+        expect(voice.stops, stops);
+        expect(newAudio.stopped, isFalse);
+        expect(voice.activeCount, 1);
+        oldAudio.finished.complete();
+        await oldReading;
+        expect(voice.stops, stops);
+        expect(newer.isActive, isTrue);
+        voice.finishCurrent();
+        await newReading;
+        newer.dispose();
+      },
+    );
+  }
+
+  test(
+    'a slow stop cannot restart old speech after another owner takes over',
+    () async {
+      final gate = Completer<void>();
+      voice.nextStop = gate;
+      final oldReading = narration.read(
+        'Die alte Seite wartet auf native stop.',
+      );
       final newer = LumoLearningNarration(voice: voice);
-      final newReading = newer.read('Die aktuelle Seite erklärt weiter.');
+      final newReading = newer.read(
+        'Die neue Seite hat die Ausgabe übernommen.',
+      );
       await _flush();
-      final newAudio = voice.playbacks.last;
-      final stops = voice.stops;
-      switch (action) {
-        case 'pause':
-          await narration.pause();
-        case 'stop':
-          await narration.stop();
-        case 'dispose':
-          narration.dispose();
-      }
-      expect(voice.stops, stops);
-      expect(newAudio.stopped, isFalse);
-      expect(voice.activeCount, 1);
-      oldAudio.finished.complete();
+      expect(voice.playbacks, hasLength(1));
+      gate.complete();
       await oldReading;
-      expect(voice.stops, stops);
+      expect(voice.playbacks, hasLength(1));
+      expect(voice.playbacks.single.stopped, isFalse);
       expect(newer.isActive, isTrue);
       voice.finishCurrent();
       await newReading;
       newer.dispose();
-    });
-  }
-
-  test('a slow stop cannot restart old speech after another owner takes over',
-      () async {
-    final gate = Completer<void>();
-    voice.nextStop = gate;
-    final oldReading = narration.read('Die alte Seite wartet auf native stop.');
-    final newer = LumoLearningNarration(voice: voice);
-    final newReading = newer.read('Die neue Seite hat die Ausgabe übernommen.');
-    await _flush();
-    expect(voice.playbacks, hasLength(1));
-    gate.complete();
-    await oldReading;
-    expect(voice.playbacks, hasLength(1));
-    expect(voice.playbacks.single.stopped, isFalse);
-    expect(newer.isActive, isTrue);
-    voice.finishCurrent();
-    await newReading;
-    newer.dispose();
-  });
+    },
+  );
 }
 
 Future<void> _flush() => Future<void>.delayed(Duration.zero);
@@ -255,6 +342,16 @@ class _NarrationVoice implements LumoVoice {
   int stops = 0;
   @override
   int requestRevision = 0;
+  @override
+  int? playbackRequestRevision;
+  @override
+  bool mediaAudible = false;
+  @override
+  bool mouthEnvelopeAvailable = false;
+  @override
+  bool isEnabled = true;
+  @override
+  final clipMouth = ValueNotifier<double?>(null);
 
   int get activeCount => playbacks
       .where((audio) => !audio.stopped && !audio.finished.isCompleted)
@@ -263,6 +360,7 @@ class _NarrationVoice implements LumoVoice {
   @override
   Future<void> stop() async {
     requestRevision++;
+    playbackRequestRevision = null;
     stops++;
     for (final audio in playbacks) {
       audio.stopped = true;
@@ -274,10 +372,14 @@ class _NarrationVoice implements LumoVoice {
   }
 
   @override
-  Future<void> speakAndWait(String text,
-      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) async {
+  Future<void> speakAndWait(
+    String text, {
+    VoiceStyle style = VoiceStyle.warm,
+    double speedFactor = 1,
+  }) async {
     requestRevision++;
-    final audio = _Playback(text, style);
+    playbackRequestRevision = requestRevision;
+    final audio = _Playback(text, style, speedFactor);
     playbacks.add(audio);
     status.value = VoiceStatus.speaking;
     await audio.finished.future;
@@ -293,9 +395,10 @@ class _NarrationVoice implements LumoVoice {
 }
 
 class _Playback {
-  _Playback(this.text, this.style);
+  _Playback(this.text, this.style, this.speedFactor);
   final String text;
   final VoiceStyle style;
+  final double speedFactor;
   final finished = Completer<void>();
   bool stopped = false;
 }
