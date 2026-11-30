@@ -67,19 +67,21 @@ Getrennte Builds benötigen koordinierte temporäre Ausgaben, `GRADLE_USER_HOME`
 
 ## Erreichter Teststand und Wiederaufnahme
 
-Vor dem Ausfall der lokalen Ausführungsumgebung wurden drei gezielte Teilläufe durchgeführt:
+Der gemeinsame gezielte Prüflauf wurde nach der Wiederherstellung am 30. November 2026 um 09:47 Uhr (MEZ) abgeschlossen: **55 Tests bestanden, keine Fehler und keine übersprungenen Tests.**
 
 | Umfang | Ergebnis |
 |---|---|
 | Einzelpaket-/Paarprüfung, falsche Quelle/ABI/PCK, CLI und Extraktion | 18 Tests bestanden |
 | Godot-Version, echte vorhandene Originaldatei, falscher Hash/Download/Extraktion | 12 Tests bestanden |
-| ARM64-Auswahl, bestehende Varianten, Gradle-Abbruch, Bericht und verwandte Verträge | 23 Tests bestanden |
+| ARM64-Auswahl, bestehende Varianten, Bericht, Gradle-Vorbereitung, ABI-Grenzen und PATH-Auswahl | 25 Tests bestanden |
 
-Die Shell-Ablauftests verwenden ausdrücklich Befehlsattrappen und kleine Bytefixtures. Sie sind kein echter Flutter-/Gradle-APK-Build. Der positive Godot-Test verwendete dagegen das tatsächlich vorhandene offizielle Programm; dessen Inhalt wurde dabei nicht verändert.
+Zusätzlich bestanden die Bash-Syntaxprüfungen der drei betroffenen Shellskripte. Der unabhängige Review fand eine mögliche Auswahl eines falschen temporären Godot-Programms nach einer bereits erfolgreichen Prüfung. Diese Lücke wurde behoben; ihre beiden Regressionen sind im abschließenden 55er-Lauf enthalten.
 
-Der anschließende unabhängige Review fand eine zusätzliche Lücke: Ein temporärer Godot-Suchpfad konnte nach einer bereits erfolgreichen Prüfung ein anderes Programm auswählen. Die ergänzte Korrektur und ihre Regression müssen bei Wiederverfügbarkeit der Umgebung noch ausgeführt werden. Die 53 Teilergebnisse sind deshalb keine vollständige Testfreigabe des final zusammengesetzten Standes.
+Für die gezielte Wiederholung wurden 33 benötigte Textdateien aus Commit `01177314ddb2feca1402a6e1b2f6a8d849f804d8` separat materialisiert und ihre tatsächlichen Git-Blob-IDs vollständig nachgerechnet. Die Auswahl ist eine kleine Prüfumgebung und kein vollständiger Produktcheckout. Die originale große Arbeitskopie wurde nach zwei Unterbrechungen der Ausführungsumgebung für diesen Testschritt nicht erneut benötigt. Quellen, Testauswahl und Ergebnisse sind in `docs/evidence/local-production-20261130/support-validation.json` und dem zugehörigen `focused-tests.log` dokumentiert.
 
-Für die Wiederaufnahme zuerst die fokussierten Skripttests des exakten neuen Commits wiederholen, einschließlich des Suchpfad-Negativtests. Danach den gepinnten Geometriestand integrieren, Werkzeuge und tatsächliches Speicherbudget prüfen und den lokalen ARM64-Build aus einer sauberen Arbeitskopie starten.
+Die Shell-Ablauftests verwenden Befehlsattrappen und kleine Bytefixtures; sie belegen keinen echten Flutter-/Gradle-APK-Build. Der positive Engine-Test verwendete dagegen die tatsächliche offizielle Godot-Datei mit korrekt geprüftem Archiv- und Programmhash. Die unveränderten zusätzlichen JVM-/Android-Tests gehören zur nachfolgenden Produktabnahme.
+
+Für den eigentlichen Produktbau als Nächstes den neuen sauberen Geometriestand integrieren, Werkzeuge und tatsächliches Speicherbudget prüfen und den lokalen ARM64-Build aus einer vollständigen sauberen Arbeitskopie starten.
 
 ## Offene Produktabnahme
 

@@ -1,6 +1,6 @@
 {
   "schema": "lumo.local-production-support-validation/v1",
-  "recorded_utc": "2026-11-30 08:34:36 UTC",
+  "recorded_utc": "2026-11-30 08:48:13 UTC",
   "base_host_commit": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
   "base_host_tree": "b1d15113d38e40c6fdea6572bae59ee6ae48846a",
   "unchanged_native_pin": "fcf371340b027d232197c82fdc7765d93cc39575",
@@ -57,13 +57,14 @@
     "arm64_orchestration": "No additional concrete blocker identified in the inspected selection, source checks and stale-emulator handling.",
     "discovered_issue": "ensure_godot could select a different temporary-path executable after the strict PATH engine check.",
     "correction": "Retain an existing selected engine, add the download directory only after installation, clear shell command cache and re-run strict verification on the final PATH selection.",
-    "correction_execution_status": "NOT_EXECUTED_AFTER_RUNTIME_OUTAGE"
+    "correction_execution_status": "PASSED_IN_FINAL_55_TEST_SUITE",
+    "final_review": "Reviewed the actual remote files from commit01177314; no remaining concrete blocker identified within the modified script scope."
   },
   "runtime_blocker": {
-    "status": "unavailable",
-    "observed_error": "exec-server transport disconnected; recovery timed out; environment subsequently reported unavailable"
+    "status": "recovered_for_focused_validation",
+    "history": "Two executor disconnections interrupted the earlier full-checkout attempt; temporary files were lost. Final focused validation completed on explicitly verified selected inputs."
   },
-  "final_aggregate_tests": "NOT_EXECUTED",
+  "final_aggregate_tests": "55 focused script tests passed after recovery, no skips, on33 exact canonical file blobs. This is not full-product acceptance.",
   "actual_gradle_android_configuration": "NOT_EXECUTED",
   "new_apk_build": "NOT_EXECUTED",
   "apk_pck_runtime_tests": "NOT_EXECUTED",
@@ -75,5 +76,101 @@
     "entries_verified": 2714,
     "bytes_verified": 83500717,
     "method": "Full path/type/size/mode/content digest comparison before removing the original owned copy."
-  }
+  },
+  "final_focused_validation": {
+    "started_utc": "2026-11-30T08:46:58.175652+00:00",
+    "finished_utc": "2026-11-30T08:47:01.717356+00:00",
+    "canonical_source_commit": "01177314ddb2feca1402a6e1b2f6a8d849f804d8",
+    "input_scope": "selected exact inputs for focused tests; not a product checkout",
+    "verified_input_blobs": {
+      "scripts/build_unified_apk.sh": "9ee2626bbaada037d944cb8b4e710652f04e4782",
+      "scripts/prepare_embedded_games.py": "000af2c407ee5c5a58c338c6982b9c8e25fa85c5",
+      "scripts/portable-android.sh": "3af984872173c5572c63fdc70bdfdc43b1754ca6",
+      "scripts/tests/test_local_arm64_build.py": "56e4b831290febdeeee50640ef995df7a927df06",
+      "scripts/tests/test_portable_android.py": "73208e1fde3db989981b87961b9c65c2636c758a",
+      "scripts/tests/test_unified_apk_abis.py": "3e1a84a898a7def0fe42231dea74cdefae997caa",
+      "scripts/verify_unified_apk.py": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40",
+      "scripts/install_ndk_for_build.sh": "f42bae26a8e2f630ab978dc44eb1b89d01b4d1ce",
+      "scripts/build_version.py": "f73182ab00069c5b39282d2fb4ba3e58788f5e45",
+      "ci/dual-platform-policy.json": "ef24e2b9c3fbcb43b6747b1457de31539fdbae4b",
+      "config/godot-source.json": "5d6e8dd10d593b4b06cad984c11bcaa8cd31c684",
+      "pubspec.yaml": "211f864ecb78198a6fe34e6041969c604bccafcd",
+      "pubspec.lock": "c88c463b643523ab3b1ce23276b2dc8eaf17d0b1",
+      "tools/auto_install/GameEventStore.kt": "748b49bd0efecc19e214973938559294e475610f",
+      "tools/auto_install/LumoGameActivity.kt": "48f87bf6a4e8c029453491a15f84e460198fb28d",
+      "tools/auto_install/CardsTableBridge.kt": "4433cf840665bfeee3593f7620306ba79f87ad8a",
+      "tools/auto_install/CardsAuthorityService.kt": "85fa1dc9e0eccbf38073e1e5918fc934b8e91e41",
+      "tools/auto_install/CardsAuthorityRegistry.java": "dbc4a5df533828f36a9228f9b12696209ed899ea",
+      "tools/auto_install/ConnectFourBridge.kt": "f6e41ada005cc01f3b75d05370e5098048188d37",
+      "tools/auto_install/ConnectFourAuthorityService.kt": "0b687707c7a1a0627eab8fa8bf47b06ba72aead3",
+      "tools/auto_install/ConnectFourGameActivity.kt": "d49a93cf8588b3fdad7ce1bb693843febc7e7984",
+      "tools/auto_install/TableGamesBridge.kt": "4b25e208043ac9cd939e98eb955ef6a850315461",
+      "tools/auto_install/TableAuthorityService.kt": "7db61b3117a52a9ac93daad2de7d7c1b3ac21e08",
+      "tools/auto_install/TableGameActivity.kt": "74e9f7476cb192e016f5bf42421c89a30f58ee28",
+      "tools/auto_install/TableGameIntent.java": "d14b09e3438164aea359d478d7af11f8c0fb5433",
+      "scripts/tests/test_embedded_android.py": "ff19972e7623e8841f0c9ad42e7889fbe48433b8",
+      "scripts/verify_test_apk_candidate.py": "e5617345e0e2ccd9d3edcde9865dea1e62ea5ebe",
+      "scripts/tests/test_verify_test_apk_candidate.py": "75479dbc4f891989c43d721502e82fa9792b5813",
+      "scripts/install_godot_for_build.sh": "e9f244f2ce6be69e75c7cc9cd14d49fbf996d171",
+      "scripts/tests/test_install_godot_version.py": "4110e4e2d6b90a8d57c2d17e347982d2b436976a",
+      "scripts/tests/test_install_godot_identity.py": "45370207533aa17888e6a737f60f970d8bf89ff2",
+      "scripts/verify_android_apk.py": "02b08f5aff49e9dc71c30ff9f37fa686c4d73d64",
+      "scripts/package_notices.py": "e706edf1d87c4222f17498ff8ef67ade30443dfc"
+    },
+    "test_selectors": [
+      "scripts.tests.test_verify_test_apk_candidate",
+      "scripts.tests.test_install_godot_version",
+      "scripts.tests.test_install_godot_identity",
+      "scripts.tests.test_local_arm64_build",
+      "scripts.tests.test_embedded_android.EmbeddedAndroidTest",
+      "scripts.tests.test_portable_android",
+      "scripts.tests.test_unified_apk_abis"
+    ],
+    "tests_run": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "successful": true,
+    "syntax": [
+      {
+        "command": [
+          "bash",
+          "-n",
+          "scripts/build_unified_apk.sh"
+        ],
+        "exit_code": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "bash",
+          "-n",
+          "scripts/portable-android.sh"
+        ],
+        "exit_code": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "bash",
+          "-n",
+          "scripts/install_godot_for_build.sh"
+        ],
+        "exit_code": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "apk_built": false,
+    "device_tests_run": false
+  },
+  "final_test_log": "docs/evidence/local-production-20261130/focused-tests.log"
 }
