@@ -713,7 +713,8 @@ jobs:
           set -euo pipefail
           BT="$ANDROID_SDK_ROOT/build-tools/36.0.0"
           APK="release/$LUMO_APK_NAME"
-          "$BT/aapt" dump badging "$APK" | head -1 | tee build-proof/APK-BADGING.txt
+          # Consume all aapt output so pipefail preserves its result without SIGPIPE.
+          "$BT/aapt" dump badging "$APK" | sed -n '1p' | tee build-proof/APK-BADGING.txt
           PKG="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" build-proof/APK-BADGING.txt)"
           VC="$(sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" build-proof/APK-BADGING.txt)"
           "$BT/apksigner" verify --print-certs "$APK" | tee build-proof/APK-SIGNER.txt
