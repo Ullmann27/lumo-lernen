@@ -1,0 +1,35 @@
+{
+  "schema": "lumo.verified-incomplete-output-copy/v1",
+  "at": "2026-11-30T13:16:38.683227+00:00",
+  "source_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "original": {
+    "path": "/run/lumo-host-current-20261130/build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+    "resolved": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+    "device": 65040,
+    "inode": 1062965,
+    "bytes": 738346182,
+    "mode": "0o644",
+    "mtime_ns": 1796044298572894302,
+    "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608"
+  },
+  "partial": {
+    "path": "/run/lumo-host-current-20261130/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk",
+    "resolved": "/run/lumo-host-2110-output/flutter-apk/app-arm64-v8a-release.apk",
+    "device": 40,
+    "inode": 40095,
+    "bytes": 499965952,
+    "mode": "0o644",
+    "mtime_ns": 1796044311832965696,
+    "sha256": "7fa1625cd8dadf7f95c71df2c59b51c46122b11250234ac8bc511b7182139bd9"
+  },
+  "prefix_bytes_compared": 499965952,
+  "all_partial_bytes_equal_original_prefix": true,
+  "zip_end_of_central_directory_signature_found_in_last_65557_bytes": false,
+  "zip_parse": {
+    "readable": false,
+    "error": "File is not a zip file"
+  },
+  "deletion_authorized_scope": "Only the incomplete generated copy; original verified APK and delivery hardlink remain.",
+  "original_builder_exit_code": 1,
+  "release_accepted": false
+}

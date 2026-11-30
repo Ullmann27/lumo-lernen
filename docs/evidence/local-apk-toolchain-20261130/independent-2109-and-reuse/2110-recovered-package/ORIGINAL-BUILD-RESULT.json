@@ -1,0 +1,15 @@
+{
+  "schema": "lumo.observed-original-apk-build/v1",
+  "started_at": "2026-11-30T12:56:21.059732+00:00",
+  "finished_at": "2026-11-30T13:11:54.679904+00:00",
+  "exit_code": 1,
+  "infrastructure_block": null,
+  "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "peak_observed_own_rss_bytes": 2735095808,
+  "minimum_mem_available_bytes": 1180286976,
+  "phase_pause_observed": true,
+  "release_accepted": false,
+  "build_log_sha256": "23f75e86b6396ddc9874998c3f700a8eb56e6275794754fe7c7e18b7f68c8f8f",
+  "resources_jsonl_sha256": "a0519073b8f8607dbab85a868afc0b624ee333797aa1398d21eafbf969002e3a"
+}

@@ -1,0 +1,22 @@
+{
+  "flutter_source_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "versionName": "0.15.23",
+  "versionCode": 2110,
+  "godot": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "engine": "4.6.3"
+  },
+  "packages": {
+    "arm64-v8a": {
+      "abi": "arm64-v8a",
+      "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "bytes": 738346182,
+      "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "godot_pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "godot_pck_bytes": 479107220
+    }
+  },
+  "scope": "local_arm64_candidate_identity",
+  "runtime_scope": "Only the ARM64 package identity was checked. No emulator package, APK-PCK runtime probe, Android tour or physical device test is established by this report."
+}

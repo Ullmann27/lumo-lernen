@@ -1,0 +1,110 @@
+{
+  "schema": "lumo.apk-recovery-evidence/v1",
+  "created_at": "2026-11-30T13:17:18.259680+00:00",
+  "source_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "status": "verified_apk_package_candidate_after_failed_builder",
+  "original_builder_exit_code": 1,
+  "release_accepted": false,
+  "artifact": {
+    "path": "Lumo-Lernen-Neu.apk",
+    "bytes": 738346182,
+    "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608"
+  },
+  "evidence": [
+    {
+      "path": "2f8-actual-compilation-start-gate.json",
+      "bytes": 1317,
+      "sha256": "c3b024fc0a947b8360d0b65c81ef6421af2524ce523aa9ff006eecc05ae5b2ee"
+    },
+    {
+      "path": "2f8-consumed-copy-cleanup.json",
+      "bytes": 1895,
+      "sha256": "252a15a7a07e46529db8b5d7f7973e17194bb404312d4922a7b72736a88e85d1"
+    },
+    {
+      "path": "APK-VERIFICATION-EXECUTION.json",
+      "bytes": 922,
+      "sha256": "787505e6b54eafe1d292910da24fe5d87d9f9d199bc5199286d1c5b16cd37e67"
+    },
+    {
+      "path": "APK-VERIFICATION.json",
+      "bytes": 4779,
+      "sha256": "e3d904035ba27feb1d2d0bb90033d45dba34864711a40f8869f5429cc93d28a7"
+    },
+    {
+      "path": "ARM64-CANDIDATE-IDENTITY.json",
+      "bytes": 927,
+      "sha256": "7de8aa96da2628270cce005e94c39366ebe5b2d44a5588f2dff8f5d3edd10582"
+    },
+    {
+      "path": "BUILD-ABORT-DIAGNOSTICS.json",
+      "bytes": 3091,
+      "sha256": "309475eb07fcdee8dd97c1de5cb6929a0ff2cfd0cdb5485a091579309e0f187d"
+    },
+    {
+      "path": "BUILD-PROVENANCE.json",
+      "bytes": 11287,
+      "sha256": "6ca790d78f920521a64a78edf30de68f78f72d96fba4093ca9ed678336a737b9"
+    },
+    {
+      "path": "INCOMPLETE-FLUTTER-COPY.json",
+      "bytes": 1460,
+      "sha256": "8c3141681a3cd2c7420d350c44426606cd7b1e13763fb1beddf510ec64726634"
+    },
+    {
+      "path": "LAUNCHER-RESOURCES.json",
+      "bytes": 5334,
+      "sha256": "81f394b1d7a1a7b8d4ec844c044ec15672e282fce4a9b143e90fd4ea57aeb160"
+    },
+    {
+      "path": "NATIVE-CONSUMED-PHASE.json",
+      "bytes": 5089,
+      "sha256": "2a5a2479d91ac87d0ff0524d963bdc2c42fcebaa33c77b6821817f9ffe9486dc"
+    },
+    {
+      "path": "ORIGINAL-BUILD-RESULT.json",
+      "bytes": 670,
+      "sha256": "3b2c282154ef27fbf556044a9b3063138e37070c90670a065c26b57d46191caa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4257,
+      "sha256": "33cdbf9b2662a2b869b0179793180817832e0695429d09dfc2f28f2b00e028a7"
+    },
+    {
+      "path": "RECOVERY-EXECUTION.json",
+      "bytes": 1079,
+      "sha256": "bfda55fedb4086bbf957863537dac0a2fa99e1659b3150f3a235a000ee087869"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 86,
+      "sha256": "97e6200093da5cb4ec9892eefe6566ad4fd3b2ad6169f956abd418128d800f21"
+    },
+    {
+      "path": "daemon-471.redacted.log",
+      "bytes": 10866,
+      "sha256": "f787fc5e928e787e528808488295eedfea023b3e05bb166a7b191edd14352f53"
+    },
+    {
+      "path": "identity.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "identity.stdout.log",
+      "bytes": 927,
+      "sha256": "7de8aa96da2628270cce005e94c39366ebe5b2d44a5588f2dff8f5d3edd10582"
+    },
+    {
+      "path": "original-build-resources.jsonl",
+      "bytes": 141377,
+      "sha256": "a0519073b8f8607dbab85a868afc0b624ee333797aa1398d21eafbf969002e3a"
+    },
+    {
+      "path": "original-build.redacted.log",
+      "bytes": 24370,
+      "sha256": "3fa7c49a64337d4e423ec3428787fae978eeecd39e3923f8ad892a35e1bdb267"
+    }
+  ]
+}

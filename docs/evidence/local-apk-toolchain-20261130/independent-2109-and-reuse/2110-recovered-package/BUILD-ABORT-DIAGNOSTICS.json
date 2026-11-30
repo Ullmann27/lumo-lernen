@@ -1,0 +1,97 @@
+{
+  "at": "2026-11-30T13:15:12.486580+00:00",
+  "classification": "unexplained_gradle_process_disappearance_after_valid_apk_package_stage",
+  "no_full_builder_success": true,
+  "release_accepted": false,
+  "logs": [
+    {
+      "path": "/run/lumo-host-2110-control/build.log",
+      "bytes": 27245,
+      "sha256": "23f75e86b6396ddc9874998c3f700a8eb56e6275794754fe7c7e18b7f68c8f8f"
+    },
+    {
+      "path": "/run/lumo-host-2110-control/resources.jsonl",
+      "bytes": 141377,
+      "sha256": "a0519073b8f8607dbab85a868afc0b624ee333797aa1398d21eafbf969002e3a"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/daemon/9.1.0/daemon-471.out.log",
+      "bytes": 13367,
+      "sha256": "953567d438dd72b3c97dbd8a013f73f2109146bcb69e9acb2a49e2ae3c26a43e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/run/lumo-host-current-20261130/build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+      "bytes": 738346182,
+      "inode": 1062965,
+      "mtime": "2026-11-30T13:11:38.572894+00:00"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/build/app/outputs/apk/release/output-metadata.json",
+      "bytes": 860,
+      "inode": 1062971,
+      "mtime": "2026-11-30T13:11:38.590902+00:00"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/build/app/outputs/apk/release/baselineProfiles/1/app-arm64-v8a-release.dm",
+      "bytes": 1608,
+      "inode": 1062970,
+      "mtime": "2026-11-30T13:08:22.046312+00:00"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/build/app/outputs/apk/release/baselineProfiles/0/app-arm64-v8a-release.dm",
+      "bytes": 1687,
+      "inode": 1062968,
+      "mtime": "2026-11-30T13:08:22.039833+00:00"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk",
+      "bytes": 499965952,
+      "inode": 40095,
+      "mtime": "2026-11-30T13:11:51.832966+00:00"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/dist/LAUNCHER-RESOURCES.json",
+      "bytes": 5334,
+      "inode": 24913,
+      "mtime": "2026-11-30T12:57:07.243973+00:00"
+    }
+  ],
+  "resources_after_all_owned_build_processes_exited": {
+    "mem_available_bytes": 3996229632,
+    "free_bytes": {
+      "/workspace": 271523840,
+      "/run": 3020906496,
+      "/tmp": 1884479488,
+      "/workspace/library-files/lumo-production-a5882150": 127234048
+    }
+  },
+  "cgroup_files": {
+    "/proc/self/cgroup": {
+      "exists": true,
+      "content": "0::/\n"
+    },
+    "/sys/fs/cgroup/memory.events": {
+      "exists": false,
+      "content": null
+    },
+    "/sys/fs/cgroup/memory.events.local": {
+      "exists": false,
+      "content": null
+    },
+    "/sys/fs/cgroup/memory.max": {
+      "exists": false,
+      "content": null
+    },
+    "/sys/fs/cgroup/memory.peak": {
+      "exists": false,
+      "content": null
+    }
+  },
+  "limitations": [
+    "A two-second process sample cannot establish or exclude an OOM event.",
+    "No cgroup memory events or limit files are exposed.",
+    "No ARM64 device installation or runtime acceptance was performed."
+  ]
+}

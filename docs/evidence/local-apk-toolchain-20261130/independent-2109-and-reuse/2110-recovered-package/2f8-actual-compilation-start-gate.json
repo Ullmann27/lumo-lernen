@@ -1,0 +1,34 @@
+{
+  "schema": "lumo.actual-compilation-start-gate/v1",
+  "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "phase_sha256": "2a5a2479d91ac87d0ff0524d963bdc2c42fcebaa33c77b6821817f9ffe9486dc",
+  "jvm_profile_changed": false,
+  "resources": {
+    "at": "2026-11-30T13:05:34.029466+00:00",
+    "mem_available_bytes": 5305925632,
+    "free_bytes": {
+      "/workspace": 2387529728,
+      "/run": 4364939264,
+      "/tmp": 1884499968,
+      "/workspace/library-files/lumo-production-a5882150": 349409280
+    }
+  },
+  "required_mem_available_bytes": 5286000000,
+  "required_workspace_free_bytes": 2381667904,
+  "production_total_own_cap_bytes": 393000000,
+  "production_already_allocated_own_bytes": 149889024,
+  "production_remaining_own_growth_bytes": 243110976,
+  "production_required_remaining_reserve_bytes": 100000000,
+  "production_required_current_free_bytes": 343110976,
+  "checks": {
+    "workspace_with_250MB_reserve": true,
+    "memory_with_1GB_reserve": true,
+    "production_future_growth_and_100MB_reserve": true,
+    "production_current_within_total_393MB_cap": true,
+    "run_output_filesystem_reserve": true,
+    "temporary_filesystem_reserve": true
+  },
+  "accepted_to_resume_original_builder": true,
+  "release_accepted": false
+}

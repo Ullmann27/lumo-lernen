@@ -1,0 +1,46 @@
+{
+  "schema": "lumo.consumed-own-copy-cleanup/v1",
+  "at": "2026-11-30T13:03:33.282151+00:00",
+  "phase_sha256": "2a5a2479d91ac87d0ff0524d963bdc2c42fcebaa33c77b6821817f9ffe9486dc",
+  "remote_proof_commit": "41bbb0cab4e229d5a127990901539c66e069f1d1",
+  "remote_proof_files_read_back_exact": 15,
+  "only_removed": [
+    "/run/lumo-native-source-9616-20261130",
+    "/workspace/scratch/a419059a55eb/lumo-host-2110-build/lumo-icon-tools"
+  ],
+  "native_verified_paths": 10243,
+  "native_verified_file_bytes": 1326051579,
+  "icon_inventory_sha256": "1f9b09c6d49d10295d4718e4c5c8a820b50444ae5036642f3e10d461d78f6642",
+  "icon_entries_rechecked": 1218,
+  "original_native_before": {
+    "head": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+    "index_sha256": "b19fc9b3f3e1d0e2748067c68a201de9e5c0d0cd2053aacda5e18e81c74df00f"
+  },
+  "original_native_after": {
+    "head": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+    "index_sha256": "b19fc9b3f3e1d0e2748067c68a201de9e5c0d0cd2053aacda5e18e81c74df00f"
+  },
+  "resources_before": {
+    "mem_available_bytes": 3952369664,
+    "free_bytes": {
+      "/workspace": 2352496640,
+      "/run": 3011436544,
+      "/tmp": 1884499968,
+      "/workspace/library-files/lumo-production-a5882150": 349409280
+    }
+  },
+  "resources_after": {
+    "mem_available_bytes": 5310771200,
+    "free_bytes": {
+      "/workspace": 2387587072,
+      "/run": 4364959744,
+      "/tmp": 1884499968,
+      "/workspace/library-files/lumo-production-a5882150": 349409280
+    }
+  },
+  "pck_and_source_metadata_remain": true,
+  "source_history_scope": "Only the new disposable exact-source working copy was removed; original repositories, objects, keys, remote refs and proof manifests remain. No independent full-history backup is claimed.",
+  "release_accepted": false
+}
