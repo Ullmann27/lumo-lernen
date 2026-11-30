@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Bind a test-APK request and both verified ABI packages to one candidate.
+"""Bind a test-APK request and verified ABI packages to one candidate.
 
 The existing verify_unified_apk.py remains responsible for Android signatures,
 manifest, libraries and voice assets. This gate additionally rejects mixed
 builds and extracts the PCK from the actual ARM64 APK for the runtime probe.
+The explicit arm64-package mode verifies one local candidate without claiming
+an emulator package, an Android tour or a comparison between two packages.
 """
 
 import argparse
@@ -104,6 +106,31 @@ def package_identity(directory: Path, abi: str, expected: dict) -> dict:
             'godot_pck_bytes': pck_bytes}
 
 
+def extract_verified_pck(arm64_directory: Path, extract_pck: Path, expected: dict) -> None:
+    require(extract_pck.resolve() != (arm64_directory / APK_NAME).resolve(),
+            'PCK extraction must not overwrite the verified APK')
+    extract_pck.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(arm64_directory / APK_NAME) as archive:
+        with archive.open('assets/lumo_game.pck') as stream, extract_pck.open('wb') as out:
+            shutil.copyfileobj(stream, out)
+    with extract_pck.open('rb') as stream:
+        require(hashlib.file_digest(stream, 'sha256').hexdigest() == expected['godot_pck_sha256'],
+                'Extracted ARM64 PCK digest mismatch')
+
+
+def verify_arm64(root: Path, arm64_directory: Path,
+                 expected_commit: str | None = None, extract_pck: Path | None = None) -> dict:
+    expected = source_identity(root, expected_commit)
+    arm64 = package_identity(arm64_directory, 'arm64-v8a', expected)
+    if extract_pck is not None:
+        extract_verified_pck(arm64_directory, extract_pck, arm64)
+    return {**expected, 'packages': {'arm64-v8a': arm64},
+            'scope': 'local_arm64_candidate_identity',
+            'runtime_scope': 'Only the ARM64 package identity was checked. No emulator package, '
+                             'APK-PCK runtime probe, Android tour or physical device test is '
+                             'established by this report.'}
+
+
 def verify_pair(root: Path, arm64_directory: Path, emulator_directory: Path,
                 expected_commit: str | None = None, extract_pck: Path | None = None) -> dict:
     expected = source_identity(root, expected_commit)
@@ -112,13 +139,7 @@ def verify_pair(root: Path, arm64_directory: Path, emulator_directory: Path,
     for key in ('signingCertificateSha256', 'godot_pck_sha256', 'godot_pck_bytes'):
         require(arm64[key] == emulator[key], f'ARM64/emulator {key} mismatch')
     if extract_pck is not None:
-        extract_pck.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(arm64_directory / APK_NAME) as archive:
-            with archive.open('assets/lumo_game.pck') as stream, extract_pck.open('wb') as out:
-                shutil.copyfileobj(stream, out)
-        with extract_pck.open('rb') as stream:
-            require(hashlib.file_digest(stream, 'sha256').hexdigest() == arm64['godot_pck_sha256'],
-                    'Extracted ARM64 PCK digest mismatch')
+        extract_verified_pck(arm64_directory, extract_pck, arm64)
     return {**expected, 'packages': {'arm64-v8a': arm64, 'x86_64': emulator},
             'same_pck': True,
             'runtime_scope': 'The Android tour executes the x86_64 package in an emulator; '
@@ -127,7 +148,7 @@ def verify_pair(root: Path, arm64_directory: Path, emulator_directory: Path,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('source', 'packages'))
+    parser.add_argument('mode', choices=('source', 'packages', 'arm64-package'))
     parser.add_argument('--root', type=Path, default=Path('.'))
     parser.add_argument('--expected-commit')
     parser.add_argument('--arm64-directory', type=Path, default=Path('dist'))
@@ -137,8 +158,11 @@ def main() -> None:
     args = parser.parse_args()
     if args.mode == 'source':
         if args.extract_pck is not None:
-            parser.error('--extract-pck requires packages mode')
+            parser.error('--extract-pck requires packages or arm64-package mode')
         result = source_identity(args.root, args.expected_commit)
+    elif args.mode == 'arm64-package':
+        result = verify_arm64(args.root, args.arm64_directory,
+                              args.expected_commit, args.extract_pck)
     else:
         result = verify_pair(args.root, args.arm64_directory, args.emulator_directory,
                              args.expected_commit, args.extract_pck)
