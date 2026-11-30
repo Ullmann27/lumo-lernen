@@ -3,6 +3,17 @@ import 'package:lumo_lernen/core/school_exercise_generator.dart';
 import 'package:lumo_lernen/features/learning/lab/learning_workshop_catalog.dart';
 
 void main() {
+  test('the seven-o-clock question explicitly fixes the morning context', () {
+    final guide = WorkshopCatalog.guides.singleWhere(
+      (guide) => guide.id == 'guide-g1-continuity-zeit',
+    );
+    expect(guide.challenge, startsWith('Am Morgen'));
+    expect(guide.accepts('7:00'), isTrue);
+    expect(guide.accepts('07:00'), isTrue);
+    expect(guide.accepts('19:00'), isFalse);
+    expect(guide.answerExplanation, contains('am Abend wäre es 19 Uhr'));
+  });
+
   test('each current mathematics unit has an authored reachable explanation', () {
     var unitsChecked = 0;
     for (var grade = 1; grade <= 4; grade++) {

@@ -416,9 +416,9 @@ const _continuityMathGuides = <WorkshopGuide>[
       ),
     ],
     mistake: "Für die Stunde liest du den kurzen Zeiger. Der lange Zeiger auf 12 zeigt nur, dass es eine volle Stunde ist.",
-    challenge: "Der lange Zeiger steht auf 12, der kurze genau auf 7. Wie spät ist es?",
+    challenge: "Am Morgen steht der lange Zeiger auf 12, der kurze genau auf 7. Wie spät ist es?",
     answers: ["7", "7 Uhr", "7:00", "07:00", "sieben Uhr"],
-    answerExplanation: "Der kurze Zeiger zeigt 7. Der lange Zeiger auf 12 bedeutet null Minuten: Es ist 7 Uhr.",
+    answerExplanation: "Der kurze Zeiger zeigt 7. Der lange Zeiger auf 12 bedeutet null Minuten. Am Morgen ist das 7 Uhr; am Abend wäre es 19 Uhr.",
     responseHints: [
       WorkshopResponseHint(
         answers: ["12", "12 Uhr", "zwölf Uhr"],
