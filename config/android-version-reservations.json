@@ -27,14 +27,21 @@
     },
     {
       "version": "0.15.23+2109",
-      "status": "reserved_for_portable_native_candidate",
+      "status": "binary_exists",
       "github_branch": "integration/lumo-portable-apk-20261130",
       "github_pr": 567,
       "host_parent_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
       "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
       "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
-      "binary_exists": false,
-      "release_accepted": false
+      "binary_exists": true,
+      "release_accepted": false,
+      "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+      "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+      "apk_bytes": 738343334,
+      "abis": [
+        "arm64-v8a"
+      ]
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
