@@ -1,0 +1,92 @@
+{
+  "schema": "lumo.native-original-copy/v1",
+  "time": "2026-11-30T10:05:17.950470+00:00",
+  "original_directory": "/workspace/scratch/a419059a55eb/native-candidate-bd7f66",
+  "verified_copy": "/workspace/library-files/lumo-production-a5882150/native-candidate-bd7f66-verified",
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "source_unchanged_after_copy": true,
+  "files": [
+    {
+      "path": "SHA256SUMS",
+      "bytes": 330,
+      "sha256": "4a9c7f9f3a0e8a90d26b628edf938b791d0ee0fd47280a4010fe125a07ec4f78"
+    },
+    {
+      "path": "build-dependencies.json",
+      "bytes": 563,
+      "sha256": "0c507ba0ff9a458f4c025b5cd276d8a2a82a5da19f6c3bbc5ed1f653bf9bb323"
+    },
+    {
+      "path": "candidate.json",
+      "bytes": 12076,
+      "sha256": "8bd99add4defd93b4684da9843f593bfe802ec3f131f33a91e7a9e668e15ae63"
+    },
+    {
+      "path": "checks/pck-export-boot/boot-runtime.json",
+      "bytes": 3191,
+      "sha256": "08db22dd79fc7aba70271a50ab74e3e7c42e57680cc1a20a907ce37909219b12"
+    },
+    {
+      "path": "checks/pck-export-boot/boot.log",
+      "bytes": 624,
+      "sha256": "0125dae8f0d3a604890f6d1da8d6a657e8f807c99609c475b2d95ced642db122"
+    },
+    {
+      "path": "checks/pck-export-boot/export.log",
+      "bytes": 660311,
+      "sha256": "cdfb1ce2b89a232cfdf08eff46e166b159f40589cb1c5c9a123709372dd51424"
+    },
+    {
+      "path": "checks/pck-export-boot/import-derivatives.json",
+      "bytes": 47888,
+      "sha256": "c49e1eb37d41d7cccd594beb6d56568e210564805485245a64785c5a4dd6cad4"
+    },
+    {
+      "path": "checks/pck-export-boot/import.log",
+      "bytes": 851733,
+      "sha256": "99bb6d8e5aecc8e9ad7875421893609f4fafae8efba9c5129f36be2d077b7ee2"
+    },
+    {
+      "path": "checks/pck-export-boot/native_pck_boot_probe.gd",
+      "bytes": 8208,
+      "sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc"
+    },
+    {
+      "path": "checks/pck-export-boot/result.json",
+      "bytes": 1533,
+      "sha256": "b85f656f6be6c694a6a468accb010d10bd3382f3264b68dd847314f37aeb3057"
+    },
+    {
+      "path": "environment.json",
+      "bytes": 4002,
+      "sha256": "bb722c4fce57bd033951030492eaac700a8224683d0120c4b50167a16ba4773f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 845,
+      "sha256": "a57b68ec5069a4bfc26f7e56c6771b326991ac06fc0138920eace2e4a7685f62"
+    },
+    {
+      "path": "lumo3d.pck",
+      "bytes": 479104212,
+      "sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4"
+    },
+    {
+      "path": "lumo_game_source.json",
+      "bytes": 553,
+      "sha256": "975253aaee1eac67d828327e09ba119ed49e2465542f24bbb85ecd2e4dbf82ee"
+    },
+    {
+      "path": "runtime-proof.zip",
+      "bytes": 929202,
+      "sha256": "68a3a0c75a11871989dfd85645b82c09302b16c64276913bc562e78a8a9e861a"
+    },
+    {
+      "path": "source-files.json",
+      "bytes": 2748603,
+      "sha256": "22b92c3d52ebb483d193b522cf4b6a82d7d2bcfaeec436ea417d699db10f4253"
+    }
+  ],
+  "release_accepted": false
+}

@@ -1,0 +1,118 @@
+c2e916a873e72ec168419f50bda024184c692d16c5c1d0406af50e5813685ac6  /workspace/library-files/lumo-production-a5882150/gradle-user-home/init.d/lumo-maven-central-mirror.init.gradle
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0  122M    0  288k    0     0  30296      0  1:10:50  0:00:09  1:10:41 93474 14  122M   14 18.0M    0     0  1727k      0  0:01:12  0:00:10  0:01:02 4473k 34  122M   34 42.1M    0     0  3676k      0  0:00:34  0:00:11  0:00:23 10.1M 53  122M   53 66.1M    0     0  5322k      0  0:00:23  0:00:12  0:00:11 15.9M 73  122M   73 90.2M    0     0  6735k      0  0:00:18  0:00:13  0:00:05 18.5M 93  122M   93  114M    0     0  7968k      0  0:00:15  0:00:14  0:00:01 22.9M100  122M  100  122M    0     0  8380k      0  0:00:15  0:00:15 --:--:-- 24.4M
+{
+  "profile": "lumo-free-supertonic-de-v1",
+  "preset": "F2",
+  "model_sha256": {
+    "duration_predictor.int8.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+    "text_encoder.int8.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+    "vector_estimator.int8.onnx": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+    "vocoder.int8.onnx": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+    "tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+    "voice.bin": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+    "unicode_indexer.bin": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 145295768
+}
+Requirement already satisfied: Pillow==12.3.0 in ./build/lumo-icon-tools/lib/python3.12/site-packages (from -r scripts/requirements-icons.txt (line 2)) (12.3.0)
+test_adaptive_artwork_stays_inside_safe_zone (test_launcher_icons.LauncherTests.test_adaptive_artwork_stays_inside_safe_zone) ... ok
+test_all_densities_correct_dimensions (test_launcher_icons.LauncherTests.test_all_densities_correct_dimensions) ... ok
+test_idempotence_and_source_not_modified (test_launcher_icons.LauncherTests.test_idempotence_and_source_not_modified) ... ok
+test_manifest_links_only_lumo_and_preserves_host (test_launcher_icons.LauncherTests.test_manifest_links_only_lumo_and_preserves_host) ... ok
+test_missing_application_fails_before_resources_created (test_launcher_icons.LauncherTests.test_missing_application_fails_before_resources_created) ... ok
+test_monochrome_is_white_alpha_without_fake_background (test_launcher_icons.LauncherTests.test_monochrome_is_white_alpha_without_fake_background) ... ok
+test_separate_play_report_preserves_existing_family_provenance (test_launcher_icons.LauncherTests.test_separate_play_report_preserves_existing_family_provenance) ... ok
+test_versioned_layers_resolve (test_launcher_icons.LauncherTests.test_versioned_layers_resolve) ... ok
+test_wrong_source_fails_before_manifest_change (test_launcher_icons.LauncherTests.test_wrong_source_fails_before_manifest_change) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.224s
+
+OK
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+{"schema": "game.host-native-candidate-import/v1", "source": {"repository": "Ullmann27/lumo-godot", "commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf", "tree": "878d95dc966481adec9500482b057a6ba2e3e234", "files_sha256": "bd36ca63bd5512930469bcbf68a236cf94fad499bd1663176efc02b420d748e0", "resources_sha256": "18770f7fa1c53210ac025cafe1714f4a24124b88efcc57f880037cd7d1abeb31", "dependencies_sha256": "494ec92b76460e03d2d8542331eca64eedac7bf19e8da19ac73d0f76f5e60ca3"}, "native_candidate_sha256": "8bd99add4defd93b4684da9843f593bfe802ec3f131f33a91e7a9e668e15ae63", "pck": {"kind": "pck", "path": "lumo3d.pck", "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf", "bytes": 479104212, "sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4"}, "source_sidecar": {"path": "lumo_game_source.json", "sha256": "975253aaee1eac67d828327e09ba119ed49e2465542f24bbb85ecd2e4dbf82ee", "bytes": 553}, "source_manifest": {"path": "source-files.json", "sha256": "22b92c3d52ebb483d193b522cf4b6a82d7d2bcfaeec436ea417d699db10f4253", "bytes": 2748603}, "boot_runtime_sha256": "08db22dd79fc7aba70271a50ab74e3e7c42e57680cc1a20a907ce37909219b12", "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc", "method": "original native producer output imported byte-for-byte; no second export", "release_accepted": false, "scope": "Exact native source and test-PCK handoff only; APK signing, Android and full provider acceptance remain separate."}
+Resolving dependencies...
+Downloading packages...
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  file_selector_macos 0.9.5+1 (0.9.5+2 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  google_mlkit_commons 0.8.1 (1.0.3 available)
+  google_mlkit_text_recognition 0.13.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker 1.2.3 (1.2.4 available)
+  image_picker_ios 0.8.13+9 (0.8.13+16 available)
+  image_picker_platform_interface 2.11.1 (2.11.2 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.3 (1.1.0 available)
+  lints 4.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences 2.5.5 (2.5.6 available)
+  shared_preferences_android 2.4.28 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.4.2 (3.6.1+1 available)
+  test_api 0.7.11 (0.7.15 available)
+  url_launcher_android 6.3.33 (6.3.35 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+30 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true -Djavax.net.ssl.trustStore=/workspace/library-files/lumo-production-a5882150/toolchain/java-network-cacerts -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=37615 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37615 -Dhttp.nonProxyHosts=localhost|127.* -Dhttps.nonProxyHosts=localhost|127.*
+Downloading https://services.gradle.org/distributions/gradle-9.1.0-all.zip
+
+Exception in thread "main" java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:591)
+	at java.base/sun.nio.ch.Net.connect(Net.java:580)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at java.base/java.net.Socket.connect(Socket.java:583)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:183)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:541)
+	at java.base/sun.net.www.http.HttpClient$1.run(HttpClient.java:600)
+	at java.base/sun.net.www.http.HttpClient$1.run(HttpClient.java:598)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at java.base/sun.net.www.http.HttpClient.privilegedOpenServer(HttpClient.java:597)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:641)
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267)
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:205)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1286)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224)
+	at org.gradle.wrapper.Download.downloadInternal(Download.java:58)
+	at org.gradle.wrapper.Download.download(Download.java:44)
+	at org.gradle.wrapper.Install$1.call(Install.java:61)
+	at org.gradle.wrapper.Install$1.call(Install.java:48)
+	at org.gradle.wrapper.ExclusiveFileAccessManager.access(ExclusiveFileAccessManager.java:65)
+	at org.gradle.wrapper.Install.createDist(Install.java:48)
+	at org.gradle.wrapper.WrapperExecutor.execute(WrapperExecutor.java:128)
+	at org.gradle.wrapper.GradleWrapperMain.main(GradleWrapperMain.java:61)

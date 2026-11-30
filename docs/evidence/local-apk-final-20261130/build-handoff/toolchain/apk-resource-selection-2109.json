@@ -1,0 +1,15 @@
+{
+  "schema": "lumo.build-resource-selection/v1",
+  "time": "2026-11-30T10:06:02.471194+00:00",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "reason": "Shared RAM-backed native work remains owned by another active LUMO task. Use one Gradle worker, bounded heap and in-process Kotlin for this sequential APK build. Product gates and dependencies unchanged.",
+  "gradle_properties_sha256": "02cb956225628558e9eb34ca4d435df0a7fd859eae10b367fd42680932425f46",
+  "memory_before": [
+    "MemTotal:       10206472 kB",
+    "MemAvailable:    3538264 kB",
+    "SwapFree:              0 kB",
+    "Shmem:           5487988 kB"
+  ]
+}

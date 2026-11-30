@@ -1,0 +1,19 @@
+{
+  "schema": "game.native-candidate/v1",
+  "status": "blocked",
+  "source": null,
+  "artifact": null,
+  "failure": {
+    "category": "resource",
+    "evidence": [
+      {
+        "category": "resource",
+        "code": "memory_available_bytes_below_reserved_budget",
+        "observed_bytes": 3772973056,
+        "required_bytes": 4294967296
+      }
+    ],
+    "alternative_environment_may_help": true
+  },
+  "release_accepted": false
+}

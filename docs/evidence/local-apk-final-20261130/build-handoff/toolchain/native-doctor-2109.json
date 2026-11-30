@@ -1,0 +1,104 @@
+{
+  "schema": "game.build-environment/v1",
+  "observed_at": "2026-11-30T09:59:30.766457+00:00",
+  "environment": "local-or-other-runner",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "storage_locations": {
+    "tools": {
+      "requested_path": "/workspace/library-files/lumo-production-a5882150/native-tools",
+      "resolved_path": "/workspace/library-files/lumo-production-a5882150/native-tools",
+      "observed_existing_path": "/workspace/library-files/lumo-production-a5882150/native-tools",
+      "device": "65056",
+      "filesystem_type": "ext4",
+      "mountpoint": "/workspace/library-files",
+      "ram_backed": false,
+      "total_bytes": 20957446144,
+      "used_bytes": 10841952256,
+      "free_bytes": 9024974848
+    },
+    "work": {
+      "requested_path": "/workspace/library-files/lumo-production-a5882150/native-work-2109",
+      "resolved_path": "/workspace/library-files/lumo-production-a5882150/native-work-2109",
+      "observed_existing_path": "/workspace/library-files/lumo-production-a5882150",
+      "device": "65056",
+      "filesystem_type": "ext4",
+      "mountpoint": "/workspace/library-files",
+      "ram_backed": false,
+      "total_bytes": 20957446144,
+      "used_bytes": 10841952256,
+      "free_bytes": 9024974848
+    },
+    "output": {
+      "requested_path": "/workspace/library-files/lumo-production-a5882150/native-candidate-2109",
+      "resolved_path": "/workspace/library-files/lumo-production-a5882150/native-candidate-2109",
+      "observed_existing_path": "/workspace/library-files/lumo-production-a5882150",
+      "device": "65056",
+      "filesystem_type": "ext4",
+      "mountpoint": "/workspace/library-files",
+      "ram_backed": false,
+      "total_bytes": 20957446144,
+      "used_bytes": 10841952256,
+      "free_bytes": 9024974848
+    }
+  },
+  "filesystems": [
+    {
+      "device": "65056",
+      "free_bytes": 9024974848,
+      "filesystem_type": "ext4",
+      "ram_backed": false,
+      "roles": [
+        "tools",
+        "work",
+        "output"
+      ],
+      "required_growth_bytes": 7516192768
+    }
+  ],
+  "memory": {
+    "host_total_bytes": 10451427328,
+    "host_available_bytes": 5912084480,
+    "cgroup_limit_bytes": null,
+    "cgroup_current_bytes": null,
+    "effective_available_bytes": 5912084480
+  },
+  "memory_requirement": {
+    "process_reservation_bytes": 4294967296,
+    "ram_backed_growth_bytes": 0,
+    "total_required_available_bytes": 4294967296
+  },
+  "ram_backed_reserved_growth_bytes": 0,
+  "ram_storage_note": "Additional RAM-backed filesystem growth is added once per device to the process reservation; neither budget is a measured minimum or preallocated space.",
+  "tools": {
+    "git": "/usr/local/bin/git",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "java": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/java",
+    "flutter": "/workspace/library-files/lumo-production-a5882150/flutter/bin/flutter",
+    "sdkmanager": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/cmdline-tools/latest/bin/sdkmanager",
+    "apksigner": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/apksigner",
+    "claude": null,
+    "render": null
+  },
+  "prepared_native_tools_present": true,
+  "role_budgets": {
+    "tools": 0,
+    "work": 5368709120,
+    "output": 2147483648
+  },
+  "reservation": {
+    "disk_free_bytes": 8589934592,
+    "memory_available_bytes": 4294967296,
+    "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder.",
+    "override": false,
+    "reason": null,
+    "default_disk_free_bytes": 8589934592,
+    "default_memory_available_bytes": 4294967296
+  },
+  "blockers": [],
+  "resource_preflight_passed": true,
+  "cloud_budget_verified": false,
+  "cost_scope": "This read-only probe cannot inspect subscriptions, remaining provider quotas or spending limits. No remote build is scheduled.",
+  "release_accepted": false
+}

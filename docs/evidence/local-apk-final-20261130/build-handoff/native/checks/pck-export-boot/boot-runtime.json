@@ -1,0 +1,142 @@
+{
+	"checks": [
+		{
+			"detail": "absolute proof output is specified",
+			"passed": true
+		},
+		{
+			"detail": "pack retains the configured production boot scene",
+			"passed": true
+		},
+		{
+			"detail": "production EventBus autoload exists",
+			"passed": true
+		},
+		{
+			"detail": "production SceneRouter autoload exists",
+			"passed": true
+		},
+		{
+			"detail": "configured main scene opens from the actual pack",
+			"passed": true
+		},
+		{
+			"detail": "normal boot reaches the real games hub through SceneRouter",
+			"passed": true
+		},
+		{
+			"detail": "hub contains its original rig adapter",
+			"passed": true
+		},
+		{
+			"detail": "real hub Lumo is usable and present in the visible scene tree",
+			"passed": true
+		},
+		{
+			"detail": "Lumo uses the exported imported model",
+			"passed": true
+		},
+		{
+			"detail": "original Lumo has all 65 bones",
+			"passed": true
+		},
+		{
+			"detail": "Lumo animation is actually playing",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation idle",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation greeting_wave",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation celebrate",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation point_portal",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation agree_nod",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation kart_seated",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation kart_steer_left",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation kart_steer_right",
+			"passed": true
+		},
+		{
+			"detail": "export contains Lumo animation kart_jump",
+			"passed": true
+		},
+		{
+			"detail": "real Lumo mesh surfaces exist in the exported scene",
+			"passed": true
+		},
+		{
+			"detail": "games hub remains the active scene during observation",
+			"passed": true
+		},
+		{
+			"detail": "production soundscape provides its existing release_audio API",
+			"passed": true
+		},
+		{
+			"detail": "actual hub music and ambience are connected",
+			"passed": true
+		},
+		{
+			"detail": "hub music and ambience created actual audio playbacks",
+			"passed": true
+		},
+		{
+			"detail": "production scene was actually released",
+			"passed": true
+		},
+		{
+			"detail": "audio mixer released the observed playbacks",
+			"passed": true
+		},
+		{
+			"detail": "observed audio streams were actually released",
+			"passed": true
+		}
+	],
+	"failure_count": 0,
+	"observations": {
+		"ambience": "playroom",
+		"animation": "idle",
+		"audio_players_before_release": [
+			"/root/GameSoundscape/Ambience0",
+			"/root/GameSoundscape/Music1"
+		],
+		"bone_count": 65,
+		"boot_elapsed_ms": 492,
+		"configured_main_scene": "res://scenes/app/boot.tscn",
+		"hub_scene": "res://scenes/games/game_hub.tscn",
+		"lumo_usable": true,
+		"model_load_kind": "imported_packed_scene",
+		"music": "hub",
+		"retained_playbacks": [],
+		"retained_streams": [],
+		"shutdown_elapsed_ms": 120,
+		"shutdown_frames": 8,
+		"soundscape_route": "games",
+		"tracked_playbacks": 2,
+		"tracked_streams": 3,
+		"visible_meshes": 1
+	},
+	"schema": "game.native-pck-boot/v1",
+	"status": "passed"
+}

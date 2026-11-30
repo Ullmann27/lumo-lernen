@@ -1,0 +1,10 @@
+{
+  "schema": "lumo.local-apk-process/v1",
+  "finished_at": "2026-11-30T10:10:08.263347+00:00",
+  "exit_code": 1,
+  "log_sha256": "50e18cc2291f63e57ada3131eabd946feec9460d19032a6652a745010096f90e",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "tracked_source_unchanged": true,
+  "release_accepted": false,
+  "network_change": "Prefer supported IPv4 transport through the current supplied proxy; TLS and trust validation stay enabled."
+}

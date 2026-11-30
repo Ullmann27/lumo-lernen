@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "executed": true,
+  "return_code": 0,
+  "source_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "source_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+  "fresh_checkout": true,
+  "fresh_import": true,
+  "import": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 190.291271,
+    "log_sha256": "99bb6d8e5aecc8e9ad7875421893609f4fafae8efba9c5129f36be2d077b7ee2"
+  },
+  "export": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 12.258047,
+    "log_sha256": "cdfb1ce2b89a232cfdf08eff46e166b159f40589cb1c5c9a123709372dd51424"
+  },
+  "boot": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 2.92922,
+    "log_sha256": "0125dae8f0d3a604890f6d1da8d6a657e8f807c99609c475b2d95ced642db122"
+  },
+  "source_integrity": {
+    "passed": true,
+    "changes": [],
+    "scope": [
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      "addons",
+      "assets",
+      "ci",
+      "config",
+      "export_presets.cfg",
+      "project.godot",
+      "resources",
+      "scenes",
+      "scripts",
+      "shaders",
+      "themes",
+      "tools",
+      "translations"
+    ]
+  },
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "pck_bytes": 479104212,
+  "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc",
+  "boot_runtime_sha256": "08db22dd79fc7aba70271a50ab74e3e7c42e57680cc1a20a907ce37909219b12",
+  "import_derivatives_sha256": "c49e1eb37d41d7cccd594beb6d56568e210564805485245a64785c5a4dd6cad4"
+}

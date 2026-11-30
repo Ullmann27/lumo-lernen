@@ -1,0 +1,9 @@
+{
+  "schema": "lumo.local-apk-process/v1",
+  "finished_at": "2026-11-30T10:07:12.341263+00:00",
+  "exit_code": 1,
+  "log_sha256": "0f41e15cb0a71698af84a3d135eb9fbc9d7da58f38a191741633ecff2c59b0f8",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "tracked_source_unchanged": true,
+  "release_accepted": false
+}

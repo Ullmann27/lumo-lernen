@@ -1,0 +1,8 @@
+{
+  "download_url": "https://services.gradle.org/distributions/gradle-9.1.0-all.zip",
+  "bytes": 232491070,
+  "sha256": "b84e04fa845fecba48551f425957641074fcc00a88a84d2aae5808743b35fc85",
+  "checksum_url": "https://services.gradle.org/distributions/gradle-9.1.0-all.zip.sha256",
+  "checksum_verified": true,
+  "downloaded_at": "2026-11-30T10:13:01.176214+00:00"
+}
