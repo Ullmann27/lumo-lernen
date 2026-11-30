@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
-  "checked_at": "2026-11-30T06:57:01Z",
+  "checked_at": "2026-11-30T09:38:27Z",
   "reservations": [
     {
       "version": "0.15.23+2106",
@@ -24,7 +24,31 @@
       "github_branch": "integration/lumo-dual-ci-20261130",
       "gitlab_branch": "integration/lumo-gitlab-2108-20261130",
       "binary_exists": false
+    },
+    {
+      "version": "0.15.23+2109",
+      "status": "reserved_for_portable_native_candidate",
+      "github_branch": "integration/lumo-portable-apk-20261130",
+      "github_pr": 567,
+      "host_parent_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+      "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
-  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance."
+  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
+  "live_check": {
+    "github_parallel_branch": "integration/lumo-local-apk-final-20261130",
+    "github_parallel_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+    "github_parallel_version": "0.15.23+2108",
+    "github_latest_runs": [
+      46390790443,
+      46390098903
+    ],
+    "gitlab_project_id": 88341389,
+    "gitlab_latest_pipeline": 3131195848,
+    "gitlab_2109_branch_matches": 0,
+    "scope": "Current open pull requests, 47 LUMO integration refs, current GitHub releases and recent workflow/pipeline records; no new APK or overall acceptance implied."
+  }
 }
