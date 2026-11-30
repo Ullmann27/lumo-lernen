@@ -7,7 +7,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 # erzeugt genau diese bestehende App-ID), Schlüssel tools/lumo-debug.keystore wie 2078.
 on:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129, integration/lumo-dual-ci-20261130]
     paths:
       - config/intelligence-2-0-apk-request.json
 
@@ -37,6 +37,15 @@ jobs:
             test_recovered_import_cleanup test_export_embedded_game \
             test_packaged_notices test_verify_test_apk_candidate -v \
             2>&1 | tee intelligence-proof/HOST-PACKAGING-CONTRACTS.txt
+          python3 tools/verify_dual_platform_provenance.py check-policy --policy ci/dual-platform-policy.json
+          python3 tools/verify_dual_platform_provenance.py snapshot --policy ci/dual-platform-policy.json \
+            --output-directory intelligence-proof/source
+          python3 -m venv "$RUNNER_TEMP/lumo-ci-contracts"
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m pip install --disable-pip-version-check PyYAML==6.0.3
+          "$RUNNER_TEMP/lumo-ci-contracts/bin/python" -m unittest discover -s .gitlab/ci/tests -v \
+            2>&1 | tee intelligence-proof/DUAL-CI-ADAPTER-TESTS.txt
+          python3 -m unittest discover -s tools/tests -p '*dual_platform*.py' -v \
+            2>&1 | tee intelligence-proof/DUAL-CI-RELEASE-GATE-TESTS.txt
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.9'
@@ -432,6 +441,66 @@ jobs:
               godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
               --path build/lumo-godot-qa --script res://scripts/tests/kart_rival_ai_regression.gd \
               -- --tracks=jungle_emerald_3600,jungle_temple
+      - name: Alle 20 Strecken, echtes Hauptmenü und Vorspann prüfen
+        if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/build-proof/kart-2108"
+          python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+            --timeout 120 --required '[KartCatalogManifest] PASS tracks=20' \
+            --log build-proof/GODOT-kart-catalog-20.txt -- \
+            godot --headless --audio-driver Dummy --path build/lumo-godot-qa \
+            --script res://scripts/tests/kart_catalog_manifest.gd \
+            -- --report="$GITHUB_WORKSPACE/build-proof/kart-2108/catalog.json"
+          for entry in \
+            'kart_track_selection_regression:[KartTrackSelection] PASS' \
+            'kart_start_hero_regression:[StartHero] PASS'; do
+            probe="${entry%%:*}"
+            marker="${entry#*:}"
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-2108-$probe" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 900 --required "$marker" --log "build-proof/GODOT-$probe.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
+                --path build/lumo-godot-qa --script "res://scripts/tests/$probe.gd"
+          done
+          XDG_DATA_HOME="$RUNNER_TEMP/lumo-2108-production-menu" \
+            python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+              --timeout 900 --required '[KartProductionMenu] PASS' --log build-proof/GODOT-production-menu.txt -- \
+              godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
+              --path build/lumo-godot-qa --script res://scripts/tests/kart_production_menu_regression.gd \
+              -- "$GITHUB_WORKSPACE/build-proof/kart-2108/menu"
+      - name: Zwei vollständige Rennrunden auf allen 20 Produktionsstrecken
+        if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Production steering/throttle/brake; not Android GPU or FPS evidence.
+          for part in legacy apex_lagune tiefenrausch; do
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-2108-race-$part" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 2400 --required '[ReferenceRuntime] PASS' \
+                --log "build-proof/GODOT-reference-race-$part.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
+                --path build/lumo-godot-qa --script res://scripts/tests/kart_reference_runtime_capture.gd \
+                -- --part="$part" --capture="$GITHUB_WORKSPACE/build-proof/kart-2108/races-$part"
+          done
+      - name: Neue Shader und echte Starts mit Software-Renderer zeichnen
+        if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/install_ubuntu_ci_packages.sh xvfb xauth libgl1-mesa-dri
+          mkdir -p "$GITHUB_WORKSPACE/build-proof/kart-2108/rendered"
+          LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$RUNNER_TEMP/lumo-2108-render" \
+            python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+              --timeout 240 --required '[NativeCandidateRender] PASS' \
+              --log build-proof/GODOT-native-render.txt -- \
+              xvfb-run -a -s '-screen 0 1280x720x24' godot \
+              --path build/lumo-godot-qa --single-threaded-scene --audio-driver Dummy \
+              --rendering-method gl_compatibility \
+              --script res://scripts/tests/native_candidate_render_smoke.gd \
+              -- --report-directory="$GITHUB_WORKSPACE/build-proof/kart-2108/rendered"
       - name: Erfolgreiche Prüfung mit exaktem Quellstand bescheinigen
         if: steps.reuse.outputs.valid != 'true'
         env:
@@ -582,6 +651,27 @@ jobs:
             godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
             --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
             --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_fleet_regression.gd"
+          # All production resources resolve only inside the freshly extracted ARM64 PCK.
+          python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+            --timeout 120 --required '[KartCatalogManifest] PASS tracks=20' \
+            --log build-proof/kart-catalog-20-apk-pck.txt -- \
+            godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
+            --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+            --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_catalog_manifest.gd" \
+            -- --report="$GITHUB_WORKSPACE/build-proof/kart-catalog-20-apk-pck.json"
+          for entry in \
+            'kart_track_selection_regression:[KartTrackSelection] PASS' \
+            'kart_start_hero_regression:[StartHero] PASS'; do
+            probe="${entry%%:*}"
+            marker="${entry#*:}"
+            XDG_DATA_HOME="$RUNNER_TEMP/lumo-2108-pck-$probe" \
+              python3 build/lumo-godot-qa/tools/run_godot_probe.py \
+                --timeout 900 --required "$marker" --log "build-proof/$probe-apk-pck.txt" -- \
+                godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
+                --path "$RUNNER_TEMP/lumo-pck-runtime" \
+                --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \
+                --script "$PWD/build/lumo-godot-qa/scripts/tests/$probe.gd"
+          done
           python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > build-proof/APK-VERIFICATION.json
           test -s dist/BUILD-PROVENANCE.json
           VERSION="$(grep '^version:' pubspec.yaml | cut -d' ' -f2)"
@@ -670,7 +760,8 @@ jobs:
           set -euo pipefail
           BT="$ANDROID_SDK_ROOT/build-tools/36.0.0"
           APK="release/$LUMO_APK_NAME"
-          "$BT/aapt" dump badging "$APK" | head -1 | tee build-proof/APK-BADGING.txt
+          "$BT/aapt" dump badging "$APK" > build-proof/APK-BADGING-FULL.txt
+          sed -n '1p' build-proof/APK-BADGING-FULL.txt | tee build-proof/APK-BADGING.txt
           PKG="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" build-proof/APK-BADGING.txt)"
           VC="$(sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" build-proof/APK-BADGING.txt)"
           "$BT/apksigner" verify --print-certs "$APK" | tee build-proof/APK-SIGNER.txt
@@ -772,7 +863,7 @@ jobs:
           emulator-options: -no-window -accel on -gpu host -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             .probe-venv/bin/python .github/probes/modernization_android_tour.py --apk candidate/x86_64/Lumo-Lernen-Neu.apk --provenance candidate/x86_64/BUILD-PROVENANCE.json --sums candidate/ANDROID-TOUR-SHA256SUMS.txt --out tour
-            .probe-venv/bin/python .github/probes/lumo_parent_insight_android_probe.py --apk candidate/x86_64/Lumo-Lernen-Neu.apk --provenance candidate/x86_64/BUILD-PROVENANCE.json --sums candidate/ANDROID-TOUR-SHA256SUMS.txt --out tour/parent-insight || echo "Elternkennzahlen-Probe nicht bestanden (erste Emulatorausführung, nicht blockierend; siehe tour/parent-insight)"
+            .probe-venv/bin/python .github/probes/lumo_parent_insight_android_probe.py --apk candidate/x86_64/Lumo-Lernen-Neu.apk --provenance candidate/x86_64/BUILD-PROVENANCE.json --sums candidate/ANDROID-TOUR-SHA256SUMS.txt --out tour/parent-insight
             .probe-venv/bin/python .github/probes/lumo_local_backup_android_probe.py --apk candidate/x86_64/Lumo-Lernen-Neu.apk --provenance candidate/x86_64/BUILD-PROVENANCE.json --sums candidate/ANDROID-TOUR-SHA256SUMS.txt --out tour/local-backup
             # This runner holds only fictional profiles made by the preceding probes.
             test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1

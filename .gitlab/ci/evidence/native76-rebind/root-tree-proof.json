@@ -1,0 +1,217 @@
+{
+  "commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+  "tree": "27d4aa241e74aeb275d2e233cd5c64e3f545eb85",
+  "entries": [
+    {
+      "id": "13fe0fa011d3f2dfda8efcca731d1e79ad03fce2",
+      "name": ".ci-results",
+      "type": "tree",
+      "path": ".ci-results",
+      "mode": "040000"
+    },
+    {
+      "id": "0d25e9e1b2525ed047931b4de79978eeee9bbde3",
+      "name": ".github",
+      "type": "tree",
+      "path": ".github",
+      "mode": "040000"
+    },
+    {
+      "id": "15afc69dd5a34e7ef32a6583a12de4a151c71c6e",
+      "name": ".gitignore",
+      "type": "blob",
+      "path": ".gitignore",
+      "mode": "100644"
+    },
+    {
+      "id": "1f364262d15c83cb620461eddce0db075f78483d",
+      "name": ".gitlab-ci.yml",
+      "type": "blob",
+      "path": ".gitlab-ci.yml",
+      "mode": "100644"
+    },
+    {
+      "id": "0486a8f31c15ac97c3e9ea808e243206bab69d2c",
+      "name": ".gitlab",
+      "type": "tree",
+      "path": ".gitlab",
+      "mode": "040000"
+    },
+    {
+      "id": "5e348cde7d38bb0b3ea2d8a1ee606ee59d593591",
+      "name": "AGENTS.md",
+      "type": "blob",
+      "path": "AGENTS.md",
+      "mode": "100644"
+    },
+    {
+      "id": "59711e0837f0207f8b33fed5fb4d37df85b0a761",
+      "name": "CLAUDE.md",
+      "type": "blob",
+      "path": "CLAUDE.md",
+      "mode": "100644"
+    },
+    {
+      "id": "a5c142a3699a72c3bffdf8f8c346f1ab6520e78c",
+      "name": "CODEX_START.md",
+      "type": "blob",
+      "path": "CODEX_START.md",
+      "mode": "100644"
+    },
+    {
+      "id": "c59a452781e7dc7abd532f6b73e6c561d74f6144",
+      "name": "CONTINUE.md",
+      "type": "blob",
+      "path": "CONTINUE.md",
+      "mode": "100644"
+    },
+    {
+      "id": "279a566b4a1f20233792f445629d23c86369246d",
+      "name": "GPT6_WEITERARBEIT_LERNATELIER_2026-10-18.md",
+      "type": "blob",
+      "path": "GPT6_WEITERARBEIT_LERNATELIER_2026-10-18.md",
+      "mode": "100644"
+    },
+    {
+      "id": "e8624ba5313ed11bdf01e41fc2863ad0d93a38c1",
+      "name": "GPT6_WEITERARBEIT_LUMO_1977.md",
+      "type": "blob",
+      "path": "GPT6_WEITERARBEIT_LUMO_1977.md",
+      "mode": "100644"
+    },
+    {
+      "id": "d5bf1a70b505b6252f87944fdb2931386b884c1b",
+      "name": "OPUS_NEXT.md",
+      "type": "blob",
+      "path": "OPUS_NEXT.md",
+      "mode": "100644"
+    },
+    {
+      "id": "beef1032426cd2bc0af356a7a739c926cdbc3719",
+      "name": "PRIVACY.md",
+      "type": "blob",
+      "path": "PRIVACY.md",
+      "mode": "100644"
+    },
+    {
+      "id": "ef5f6322febde4bea0f5df5a9b750fede17bca40",
+      "name": "README.md",
+      "type": "blob",
+      "path": "README.md",
+      "mode": "100644"
+    },
+    {
+      "id": "e636974786f48928fdab0d568ac5f69e78fbab12",
+      "name": "STATUS.md",
+      "type": "blob",
+      "path": "STATUS.md",
+      "mode": "100644"
+    },
+    {
+      "id": "892ab37772a77c9c65b90502b9eaee433ddf0f8e",
+      "name": "TEST_RESULTS.md",
+      "type": "blob",
+      "path": "TEST_RESULTS.md",
+      "mode": "100644"
+    },
+    {
+      "id": "5638b506f7b85e5359d5051db0814842969a3292",
+      "name": "analysis_options.yaml",
+      "type": "blob",
+      "path": "analysis_options.yaml",
+      "mode": "100644"
+    },
+    {
+      "id": "aa08d2ed3a0ac1c6e274addb06fc688f71599806",
+      "name": "assets",
+      "type": "tree",
+      "path": "assets",
+      "mode": "040000"
+    },
+    {
+      "id": "3ffe4bd918c5bc61214317118d7921fec9011cf2",
+      "name": "config",
+      "type": "tree",
+      "path": "config",
+      "mode": "040000"
+    },
+    {
+      "id": "e8ff2243b773ae2db62f5f0736918d06e2ba5c3b",
+      "name": "docs",
+      "type": "tree",
+      "path": "docs",
+      "mode": "040000"
+    },
+    {
+      "id": "d27c9ec2dea816e57ea72417bfe557de713b0819",
+      "name": "lib",
+      "type": "tree",
+      "path": "lib",
+      "mode": "040000"
+    },
+    {
+      "id": "c88c463b643523ab3b1ce23276b2dc8eaf17d0b1",
+      "name": "pubspec.lock",
+      "type": "blob",
+      "path": "pubspec.lock",
+      "mode": "100644"
+    },
+    {
+      "id": "7ab05899333e4690628e3e7193812351ced125a8",
+      "name": "pubspec.yaml",
+      "type": "blob",
+      "path": "pubspec.yaml",
+      "mode": "100644"
+    },
+    {
+      "id": "bf00730dd886e8dfd1d6cad679965c672a01bb01",
+      "name": "qa",
+      "type": "tree",
+      "path": "qa",
+      "mode": "040000"
+    },
+    {
+      "id": "4e4d2d9ef2690f1f3d49e670076e99c2b7201a24",
+      "name": "render.yaml",
+      "type": "blob",
+      "path": "render.yaml",
+      "mode": "100644"
+    },
+    {
+      "id": "b8624a70febcd79cb923da9b5c7f8099609f5cd1",
+      "name": "scripts",
+      "type": "tree",
+      "path": "scripts",
+      "mode": "040000"
+    },
+    {
+      "id": "e43a2789752b5ba6107a0cc1263c96f21e0d9a41",
+      "name": "server",
+      "type": "tree",
+      "path": "server",
+      "mode": "040000"
+    },
+    {
+      "id": "de29d0192c70985649d0cc35914da37f76365c71",
+      "name": "test",
+      "type": "tree",
+      "path": "test",
+      "mode": "040000"
+    },
+    {
+      "id": "5956ed8ad362420335d31ebdf9f13ab6eff91ba9",
+      "name": "tool",
+      "type": "tree",
+      "path": "tool",
+      "mode": "040000"
+    },
+    {
+      "id": "76834d6025b4d31c8ff4834b74e94ede618eacd0",
+      "name": "tools",
+      "type": "tree",
+      "path": "tools",
+      "mode": "040000"
+    }
+  ],
+  "method": "SHA1 of canonical Git root tree from complete nonrecursive GitLab repository-tree response"
+}

@@ -12,15 +12,18 @@
     "tools/complete_dual_platform_release.py"
   ],
   "blockers": [
-    "Both complete provider proof archives for the same final host commit have not yet been executed and verified.",
-    "GitLab host product source 549b9259608bb7b04cacccd65dcbab979bb2467d is absent from GitHub; preserve this candidate and return-integrate its verified work before claiming host migration complete.",
-    "The current 67ba1b0e516bb685dbbb84350f180715a0213077 pin and the earlier 76d7f0ab8996728e294665ef2c9dc3f8b84c6bed pin are explicitly rejected for final consolidated release.",
-    "config/godot-acceptance.json and ci/native-dual-platform-policy.json must be committed from the eventual successful native two-provider acceptance, including its final source and actual PCK checksum. No final native pin or evidence is invented here.",
-    "The independent GitLab host adapter must execute the same six mandatory check scopes in a fresh import and emit the reviewed host:acceptance-proof artifact. Existing GitLab-only host sources remain a protected integration candidate."
+    "Complete successful proof archives for the same final original GitHub and GitLab commit do not yet exist.",
+    "The canonical A / GitLab scheduling B diagnostic checkout is verified separately; exact remote mirroring is not complete.",
+    "The post-integration-three-sweeps proof producer remains absent; collection must report BLOCKED instead of reusing unrelated logs.",
+    "The GitLab host adapter retains its own same-pipeline evidence collector; a complete host:acceptance-proof producer has not been executed.",
+    "Final native dual-provider acceptance and its actual packaged PCK binding remain mandatory.",
+    "The checked free GitLab runners lack /dev/kvm; mandatory Android device/update/backup evidence is blocked there."
   ],
   "completed_connections": [
     "Fresh native QA executes in every GitHub acceptance run; prior successful proof caches are not reused.",
     "A source-bound collector creates the original GitHub proof after every mandatory job succeeds.",
     "A separate workflow_dispatch completion downloads original GitHub/GitLab archives, revalidates live completed runs and publishes only after both host and native acceptance and the committed publication order."
-  ]
+  ],
+  "returned_gitlab_fixes_github_checkpoint": "83be29aee817ebb95f3e6cd08983439a09d79141",
+  "candidate_version": "0.15.23+2108"
 }

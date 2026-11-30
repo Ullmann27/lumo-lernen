@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       source_commit:
-        description: Exact 40-character product commit tested on both providers
+        description: Exact product commit; select the same reviewed workflow revision
         required: true
         type: string
       github_run_id:
@@ -11,63 +11,143 @@ on:
         required: true
         type: string
       gitlab_project_id:
-        description: Reviewed independent GitLab project ID
+        description: Reviewed LUMO host project; must be 88341389
         required: true
+        default: '88341389'
         type: string
       gitlab_pipeline_id:
         description: Successfully completed fresh GitLab pipeline
         required: true
         type: string
       publish:
-        description: Publish only when the committed product order also authorizes it
+        description: Publish only after verification and the committed product order
         required: true
         default: false
         type: boolean
 permissions:
   contents: read
   actions: read
+env:
+  SOURCE_COMMIT: ${{ inputs.source_commit }}
+  GITHUB_QA_RUN: ${{ inputs.github_run_id }}
+  GITLAB_QA_PROJECT: ${{ inputs.gitlab_project_id }}
+  GITLAB_QA_PIPELINE: ${{ inputs.gitlab_pipeline_id }}
+  PYTHONDONTWRITEBYTECODE: "1"
 jobs:
-  complete:
-    name: Verify completed independent runs and exact APK
+  verify:
+    name: Verify completed runs without publication permission
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
-      contents: write
+      contents: read
       actions: read
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-      GH_TOKEN: ${{ github.token }}
-      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-      SOURCE_COMMIT: ${{ inputs.source_commit }}
-      GITHUB_QA_RUN: ${{ inputs.github_run_id }}
-      GITLAB_QA_PROJECT: ${{ inputs.gitlab_project_id }}
-      GITLAB_QA_PIPELINE: ${{ inputs.gitlab_pipeline_id }}
-      REQUEST_PUBLICATION: ${{ inputs.publish }}
-      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ inputs.source_commit }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: 'build-tools;36.0.0'
-      - name: Complete only after both independent QA runs have finished
+      - name: Validate fixed scope before checkout or secret use
+        env:
+          REVIEWED_WORKFLOW_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          export APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
-          export AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
-          arguments=()
-          if [ "$REQUEST_PUBLICATION" = true ]; then arguments+=(--publish-lumo); fi
+          python3 - <<'PY'
+          import os
+          import re
+          checks = [
+              (os.environ["GITHUB_REPOSITORY"] == "Ullmann27/lumo-lernen", "Wrong host repository"),
+              (os.environ["GITLAB_QA_PROJECT"] == "88341389", "Wrong independent host project"),
+              (re.fullmatch(r"[0-9a-f]{40}", os.environ["SOURCE_COMMIT"]) is not None, "Exact source SHA required"),
+              (os.environ["SOURCE_COMMIT"] == os.environ["REVIEWED_WORKFLOW_SHA"], "Select the same reviewed workflow/source revision"),
+              (os.environ["GITHUB_QA_RUN"] != os.environ["GITHUB_RUN_ID"], "A running verifier cannot accept itself"),
+          ]
+          for key in ("GITHUB_QA_RUN", "GITLAB_QA_PIPELINE"):
+              checks.append((re.fullmatch(r"[1-9][0-9]{0,19}", os.environ[key]) is not None, "Invalid " + key))
+          failed = [message for passed, message in checks if not passed]
+          if failed:
+              raise SystemExit("RELEASE SCOPE BLOCKED: " + "; ".join(failed))
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Name missing producers before downloading APKs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLAB_TOKEN: ${{ secrets.LUMO_GITLAB_READ_API_TOKEN }}
+        run: |
+          set -euo pipefail
           python3 tools/complete_dual_platform_release.py \
             --source-commit "$SOURCE_COMMIT" --github-run-id "$GITHUB_QA_RUN" \
             --gitlab-project-id "$GITLAB_QA_PROJECT" --gitlab-pipeline-id "$GITLAB_QA_PIPELINE" \
-            --output-directory "$RUNNER_TEMP/verified-dual-release" "${arguments[@]}"
-      - uses: actions/upload-artifact@v4
+            --output-directory "$RUNNER_TEMP/verified-dual-release" --preflight-only
+      - name: Locate pinned Android verification tools
+        run: |
+          set -euo pipefail
+          LUMO_ANDROID_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$LUMO_ANDROID_ROOT"
+          if ! test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner"; then
+            "$LUMO_ANDROID_ROOT/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          fi
+          test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner"
+          test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/aapt2"
+          printf 'APKSIGNER=%s\nAAPT2=%s\n' \
+            "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner" \
+            "$LUMO_ANDROID_ROOT/build-tools/36.0.0/aapt2" >> "$GITHUB_ENV"
+      - name: Verify original provider evidence and actual APK identity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLAB_TOKEN: ${{ secrets.LUMO_GITLAB_READ_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 tools/complete_dual_platform_release.py \
+            --source-commit "$SOURCE_COMMIT" --github-run-id "$GITHUB_QA_RUN" \
+            --gitlab-project-id "$GITLAB_QA_PROJECT" --gitlab-pipeline-id "$GITLAB_QA_PIPELINE" \
+            --output-directory "$RUNNER_TEMP/verified-dual-release"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-dual-platform-acceptance
           path: |
             ${{ runner.temp }}/verified-dual-release/acceptance.json
             ${{ runner.temp }}/verified-dual-release/native/acceptance.json
           if-no-files-found: error
+          retention-days: 30
+  publish:
+    name: Publish only after completed read-only verification
+    needs: verify
+    if: needs.verify.result == 'success' && inputs.publish && github.repository == 'Ullmann27/lumo-lernen'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          # Immutable workflow SHA was checked before any candidate code in verify.
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Locate pinned Android verification tools
+        run: |
+          set -euo pipefail
+          LUMO_ANDROID_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$LUMO_ANDROID_ROOT"
+          if ! test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner"; then
+            "$LUMO_ANDROID_ROOT/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          fi
+          test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner"
+          test -x "$LUMO_ANDROID_ROOT/build-tools/36.0.0/aapt2"
+          printf 'APKSIGNER=%s\nAAPT2=%s\n' \
+            "$LUMO_ANDROID_ROOT/build-tools/36.0.0/apksigner" \
+            "$LUMO_ANDROID_ROOT/build-tools/36.0.0/aapt2" >> "$GITHUB_ENV"
+      - name: Recheck live evidence before any publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GITLAB_TOKEN: ${{ secrets.LUMO_GITLAB_READ_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Never trust an uploaded PASS JSON alone. Repeat the original archive,
+          # completed-provider, signer, package, PCK and owner-order gates.
+          python3 tools/complete_dual_platform_release.py \
+            --source-commit "$SOURCE_COMMIT" --github-run-id "$GITHUB_QA_RUN" \
+            --gitlab-project-id "$GITLAB_QA_PROJECT" --gitlab-pipeline-id "$GITLAB_QA_PIPELINE" \
+            --output-directory "$RUNNER_TEMP/published-dual-release" --publish-lumo

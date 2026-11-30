@@ -58,3 +58,11 @@ Ausführlicher Ablauf: \`docs/CLOUD_RECOVERY_PROTOCOL_2026-10-20.md\`.
 
 ## Play-Store-Agentennetz (14.11.2026)
 Fuer neue delegierte Aufgaben gelten auch docs/agent-network/LUMO_PLAYSTORE_AGENT_TREE_20261114.md und die Copilot-Rollen in .github/agents/. Die Dateien starten keine Agent-Sessions; echte Agentenausfuehrung und Kosten benoetigen eine autorisierte Laufzeit. Tiefe maximal 3, hoechstens 3 parallele Sessions, main unveraendert. Gefordert sind reale sichtbare Lern-/Spielegewinne, keine Versionsnummer statt Funktion.
+
+## Zusätzlicher Quellen-Vorabcheck
+
+Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`; die Repository-Zuordnung in `config/dual-platform.json`. `tools/ci/source_parity.py` muss seine begrenzte Prüftiefe ausdrücklich ausweisen. Seine Metadatenquittung und lokalen Negativtests ersetzen weder den bestehenden Vertrag `game.dual-ci-provenance/v1` noch die Pflichtprüfungen und die endgültige Provider-/Artefaktabnahme. Vor einer Änderung aktuelle parallele Integrationszweige erneut lesen und erhalten.
+
+Die Host-Anbindung und ihre tatsächlichen Grenzen stehen in `docs/integration/2026-11-30/DUAL_CI_ANDROID_CANDIDATE.md`. `ci/dual-platform-policy.json` legt die Pflichtbereiche fest. Ein Diagnosebau mit originalem GitHub-Checkout muss Produktcommit, Tree und GitLab-Konfigurationscommit getrennt nachweisen; er ersetzt weder Remote-Synchronisierung noch Zweiplattform-, APK- und Gerätefreigabe.
+
+Vor jeder APK-Versionsvergabe `config/android-version-reservations.json` und die aktuellen Läufe/Artefakte beider Plattformen lesen. Laufende fremde Kandidaten nicht mit abweichenden Binärdaten unter derselben Nummer ersetzen. Paketidentität berücksichtigen; eine Reservierung ist kein fertiger Build.

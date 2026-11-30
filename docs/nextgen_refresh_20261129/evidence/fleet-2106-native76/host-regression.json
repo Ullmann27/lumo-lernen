@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "Actual local96 host packaging/import/notice/APK-contract unittests, with synthetic negative/positive resources; no native engine, renderer, real APK build or Android execution",
+  "command": "PYTHONPATH=\"scripts/tests:scripts\" python3 -W error::ResourceWarning -m unittest test_recovered_import_cleanup test_export_embedded_game test_packaged_notices test_verify_test_apk_candidate -v",
+  "working_directory": "/tmp/lumo-gitlab-host-pin76-20261130/source",
+  "exit_code": 0,
+  "tests": 96,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds_reported_by_unittest": 3.294,
+  "test_suites": {
+    "test_recovered_import_cleanup": 22,
+    "test_export_embedded_game": 57,
+    "test_packaged_notices": 7,
+    "test_verify_test_apk_candidate": 10
+  },
+  "python_version": "3.12.14",
+  "host_product_base_commit": "fef39c865515a8e0656e5943487af823a7418e40",
+  "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "native_tree": "71200bffce7a30b10d68324aa4ccd37858854e51",
+  "tested_host_commit": null,
+  "tested_source_bindings": "host-source-bindings.json",
+  "source_bindings_sha256": "f910d815b4047750640038a571461b64dee18070cbfab97b26d5103d77699029",
+  "raw_log": "host-regression.log",
+  "raw_log_identity": {
+    "bytes": 56049,
+    "git_blob": "1cd1fdc5da6969a6aa2f99eb910c6f3e195f0848",
+    "sha256": "7b03751f2c8387c7f55345a9e405da4918038d08218ef61a8c3639f9b7037c01"
+  },
+  "new_native_fleet_and_full_host_ci_acceptance": "pending",
+  "apk_built": false,
+  "android_tour_passed": false
+}

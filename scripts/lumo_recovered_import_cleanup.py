@@ -32,11 +32,28 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # Reviewed native follow-up: the same three GLBs and exact tracked UID bytes.
     # See evidence/fleet-2106-native67/import-blob-identity.json; no new paths.
     '67ba1b0e516bb685dbbb84350f180715a0213077',
+    # Feedback source-binding repair: all four recovered-import blobs are unchanged.
+    # See evidence/fleet-2106-native76/import-blob-identity.json; no new paths.
+    '76d7f0ab8996728e294665ef2c9dc3f8b84c6bed',
+    #2107: four original blob identities checked in docs/integration/2026-11-30/native-2107-binding.json.
+    'ef7465c350293509194be4f1f747a4dc7ce2f677',
+    # 2108: exact original blobs and UID sidecar, see native-2108-binding.json.
+    '72843cbd0a9922a424c57407ebc59f3f58cd5016',
+    # Same original resource bytes; active diagnostic matrix updated only.
+    '8bb33fd06775b6bc00445ed3f3fa9c0c24631140',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
+    '8bb33fd06775b6bc00445ed3f3fa9c0c24631140': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    '72843cbd0a9922a424c57407ebc59f3f58cd5016': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    'ef7465c350293509194be4f1f747a4dc7ce2f677': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '994ae4750cd2ddb051ee2399b744538df696b631': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '67ba1b0e516bb685dbbb84350f180715a0213077': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    '76d7f0ab8996728e294665ef2c9dc3f8b84c6bed': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
 }
 WORLD_MODELS = {

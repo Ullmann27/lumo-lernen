@@ -1,0 +1,12 @@
+{
+  "scope": "local_tool_contract_tests_only",
+  "tests_passed": 24,
+  "game_tests_accepted": false,
+  "apk_accepted": false,
+  "files_sha256": {
+    "tools/ci/source_parity.py": "c2809e0a8a8e6b03e2f26ecb66d35ca50a697b5d626d2d9e45f4424b0c81ae90",
+    "tools/ci/test_source_parity.py": "a2d7ec9e8eb2f5468f733f6250ef5c3e8a5c42e3b26a51782831a993726a6f39",
+    ".github/workflows/dual-platform-provenance.yml": "e1a8703bc14e3a04c6e1413a092b068e06f7556d011f384e5203c26e4751c2e8",
+    ".gitlab/ci/dual-platform-provenance.yml": "c7e7e820ba4a5f06c0182f0ff7340dfbf997361201a64893fca424cae5cc4252"
+  }
+}

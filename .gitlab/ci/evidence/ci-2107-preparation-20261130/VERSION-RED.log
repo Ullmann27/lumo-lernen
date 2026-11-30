@@ -1,0 +1,32 @@
+test_new_candidate_upload_uses_bound_version_and_rejects_stale_apk (test_host_port.HostPortContracts.test_new_candidate_upload_uses_bound_version_and_rejects_stale_apk) ... FAIL
+test_new_candidate_final_acceptance_rejects_stale_2106_provenance (test_host_port.HostPortContracts.test_new_candidate_final_acceptance_rejects_stale_2106_provenance)
+Complete synthetic gate records isolate final version binding only. ... ERROR
+
+======================================================================
+ERROR: test_new_candidate_final_acceptance_rejects_stale_2106_provenance (test_host_port.HostPortContracts.test_new_candidate_final_acceptance_rejects_stale_2106_provenance)
+Complete synthetic gate records isolate final version binding only.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-2107-ci-20261130/port/.gitlab/ci/tests/test_host_port.py", line 533, in test_new_candidate_final_acceptance_rejects_stale_2106_provenance
+    host_ci.acceptance(root, contract, identity)
+  File "/tmp/lumo-gitlab-host-2107-ci-20261130/port/.gitlab/ci/host_ci.py", line 353, in acceptance
+    raise RuntimeError('Final actual ARM64 artifact differs from the verified candidate')
+RuntimeError: Final actual ARM64 artifact differs from the verified candidate
+
+======================================================================
+FAIL: test_new_candidate_upload_uses_bound_version_and_rejects_stale_apk (test_host_port.HostPortContracts.test_new_candidate_upload_uses_bound_version_and_rejects_stale_apk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-2107-ci-20261130/port/.gitlab/ci/tests/test_host_port.py", line 453, in test_new_candidate_upload_uses_bound_version_and_rejects_stale_apk
+    self.assertEqual(manifest['package_version'], expected)
+AssertionError: '0.15.23-2106-p123-cccccccccccccccccccccccccccccccccccccccc' != '0.15.23-2107-p123-cccccccccccccccccccccccccccccccccccccccc'
+- 0.15.23-2106-p123-cccccccccccccccccccccccccccccccccccccccc
+?            ^
++ 0.15.23-2107-p123-cccccccccccccccccccccccccccccccccccccccc
+?            ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=1, errors=1)

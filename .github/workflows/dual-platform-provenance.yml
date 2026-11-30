@@ -1,0 +1,59 @@
+name: Dual-platform source provenance
+on:
+  push:
+    branches: ['integration/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-provenance-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-metadata:
+    name: Source metadata and negative tests (no APK acceptance)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            AGENTS.md
+            config/dual-platform.json
+            config/godot-source.json
+            config/lumo-offline-voice.json
+            config/lumo-notices.json
+            pubspec.lock
+            project.godot
+            export_presets.cfg
+            THIRD_PARTY_NOTICES.md
+            tools/ci/source_parity.py
+            tools/ci/test_source_parity.py
+      - name: Check strict source-provenance regressions
+        run: python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
+      - name: Record exact source metadata
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 tools/ci/source_parity.py \
+            --expected-sha "$EXPECTED_SOURCE_SHA" \
+            --verify-github --metadata-only --provider github \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --output artifacts/source-provenance/github-source.json
+      - name: Retain source record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-source-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/source-provenance/
+          if-no-files-found: ignore
+          retention-days: 30
+

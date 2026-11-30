@@ -1,0 +1,37 @@
+{
+  "status": "ENVIRONMENT_FIX_PREPARED_ACTUAL_FLUTTER_RERUN_PENDING",
+  "project_id": 88341389,
+  "pipeline_id": 3130491190,
+  "parent_pipeline_id": 3130491078,
+  "job_id": 18474700722,
+  "source_commit": "354a08661d903cb72ee25de8f7730773581f8458",
+  "original_test_helper_blob": "439c2a8862effae26907ef655304e0c57f76a56c",
+  "actual_error": "Bad state: Missing Linux Noto Color Emoji test font: /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+  "failing_test": "test/design/nextgen_navigation_capture_test.dart (setUpAll)",
+  "actual_error_time_utc": "2026-11-30T05:03:47.878880Z",
+  "observed_successful_same_image_package_install": {
+    "job_id": 18474700724,
+    "package": "fonts-noto-color-emoji",
+    "version": "2.047-0ubuntu0.24.04.1",
+    "completed_utc": "2026-11-30T04:54:11.519212Z"
+  },
+  "change": "Add the existing Ubuntu fonts-noto-color-emoji dependency to both bootstrap privilege branches and require the exact nonempty font file before tests. No test skip or app asset replacement.",
+  "package_check": {
+    "status": "PASS_PACKAGE_CONTENT_AND_BASH_SYNTAX",
+    "official_package_url": "https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.047-0ubuntu0.24.04.1_all.deb",
+    "observed_package_bytes": 9763994,
+    "observed_package_sha256": "b102b62ce6a7313315223cff5e052bdf8fc0ad162c9e961ce0dc2202bc139ce2",
+    "package_metadata": "Package: fonts-noto-color-emoji\nVersion: 2.047-0ubuntu0.24.04.1\nArchitecture: all\n",
+    "required_font_path": "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+    "actual_extracted_font_bytes": 10788068,
+    "actual_extracted_font_sha256": "93cdc4ee9aa40e2afceecc63da0ca05ec7aab4bec991ece51a6b52389f48a477",
+    "sfnt_header_hex": "00010000",
+    "bash_syntax": "PASS",
+    "scope": "Actual official package downloaded and extracted only in an isolated temporary directory; package not installed into local system. Actual Flutter rerun still pending."
+  },
+  "local_bash_syntax": "PASS",
+  "actual_flutter_rerun_performed": false,
+  "product_files_changed": 0,
+  "running_pipeline_changed": false,
+  "remote_mutations": false
+}

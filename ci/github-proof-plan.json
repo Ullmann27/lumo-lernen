@@ -68,6 +68,116 @@
       "artifacts": [
         "LUMO-ANDROID-TOUR-{run_id}"
       ]
+    },
+    {
+      "id": "source-inventory",
+      "jobs": [
+        "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen"
+      ],
+      "artifacts": [
+        "LUMO-INTELLIGENCE-TESTS-{run_id}"
+      ],
+      "evidence_scope": "The mandatory host contracts step records the complete source snapshot before toolchain/build changes."
+    },
+    {
+      "id": "fresh-import",
+      "jobs": [
+        "Godot – controls",
+        "Godot – core-memory",
+        "Godot – world",
+        "Godot – racing"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-controls-{run_id}",
+        "LUMO-QA-godot-core-memory-{run_id}",
+        "LUMO-QA-godot-world-{run_id}",
+        "LUMO-QA-godot-racing-{run_id}"
+      ],
+      "evidence_scope": "All four groups must execute the explicitly named fresh import steps."
+    },
+    {
+      "id": "native-controls",
+      "jobs": [
+        "Godot – controls"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-controls-{run_id}"
+      ],
+      "evidence_scope": "The original complete mandatory controls job, including newly committed probes."
+    },
+    {
+      "id": "native-core-memory",
+      "jobs": [
+        "Godot – core-memory"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-core-memory-{run_id}"
+      ],
+      "evidence_scope": "The original complete mandatory core-memory job, including newly committed probes."
+    },
+    {
+      "id": "native-world",
+      "jobs": [
+        "Godot – world"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-world-{run_id}"
+      ],
+      "evidence_scope": "The original complete mandatory world job, including newly committed probes."
+    },
+    {
+      "id": "native-racing",
+      "jobs": [
+        "Godot – racing"
+      ],
+      "fresh_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ],
+      "artifacts": [
+        "LUMO-QA-godot-racing-{run_id}"
+      ],
+      "evidence_scope": "The original complete mandatory racing job, including newly committed probes."
+    },
+    {
+      "id": "apk-pck",
+      "jobs": [
+        "Signierte Test-APK bauen"
+      ],
+      "artifacts": [
+        "LUMO-TEST-APK-{run_id}"
+      ],
+      "evidence_scope": "The actual ARM64 APK job extracts its own PCK and runs mandatory audio, fleet, catalogue and menu probes against it."
+    },
+    {
+      "id": "android-update-backup",
+      "jobs": [
+        "Installierte APK im Android-Emulator prüfen"
+      ],
+      "artifacts": [
+        "LUMO-ANDROID-TOUR-{run_id}"
+      ],
+      "evidence_scope": "The same required Android job executes the actual backup and update probes; job success is mandatory."
     }
-  ]
+  ],
+  "blocked_required_producers": [
+    "post-integration-three-sweeps"
+  ],
+  "scope": "Only existing committed executable job scopes are mapped. The missing independent final review producer blocks complete proof collection."
 }

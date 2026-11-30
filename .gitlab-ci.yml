@@ -1,0 +1,26 @@
+include:
+  - local: .gitlab/ci/dual-platform-provenance.yml
+
+workflow:
+  auto_cancel:
+    on_new_commit: none
+  rules:
+    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-gitlab-2108-20261130" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'
+    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-gitlab-2108-20261130" && $CI_PIPELINE_SOURCE == "push"'
+    - when: never
+
+stages: [host]
+
+# The lock covers the complete downstream pipeline, including the Android tour.
+# A subsequent commit never cancels an already running acceptance attempt.
+lumo-host:
+  stage: host
+  needs: [dual-platform-source-provenance]
+  resource_group: 'lumo-host-$CI_COMMIT_REF_SLUG'
+  trigger:
+    include:
+      - local: .gitlab/ci/host.yml
+    strategy: mirror
+    forward:
+      yaml_variables: false
+      pipeline_variables: false

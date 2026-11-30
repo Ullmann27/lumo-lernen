@@ -27,3 +27,14 @@ __pycache__/
 
 # Bildausgaben lokaler Testläufe (z. B. Memory-Bildtest)
 .ci-results/
+
+# Fresh dual-provider build outputs, never source or acceptance inputs.
+.ci-tools/
+.ci-state/
+ci-evidence/
+toolchain-proof/
+intelligence-proof/
+build-proof/
+release/
+
+/artifacts/source-provenance/
