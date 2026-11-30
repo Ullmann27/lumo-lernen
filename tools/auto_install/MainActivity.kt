@@ -507,7 +507,12 @@ class MainActivity : FlutterActivity() {
                         .put("kartFriendStart", call.argument<Boolean>("kartFriendStart") == true)
                 }
             }
-            options.put("reduceAnimations", call.argument<Boolean>("reduceAnimations") ?: false)
+            val reduceAnimations = call.argument<Boolean>("reduceAnimations") ?: false
+            options.put("reduceAnimations", reduceAnimations)
+            if (game == "kart") {
+                options.put("kartOpeningFilm",
+                    call.argument<Boolean>("kartOpeningFilm") == true && !reduceAnimations)
+            }
             options.put("soundEnabled", call.argument<Boolean>("soundEnabled") ?: true)
             val callerSession = options.getString("sessionId")
                 // Der Kartentisch kehrt wie Kart und Lumo Lauf in die Spieleauswahl zurück.

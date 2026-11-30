@@ -195,7 +195,25 @@ Future<bool> launchLumo3D(
     if (learning == null && appState != null && !appState.canPlayToday) {
       return false;
     }
-    entry?.setPhase(LumoGameEntryPhase.opening);
+    final reduceMotion =
+        (appState?.state.settings.reduceAnimations ?? false) ||
+            (appState?.state.settings.calmMode ?? false) ||
+            (MediaQuery.maybeOf(context)?.disableAnimations ?? false);
+    final kartOpeningFilm = scene == 'kart' && !reduceMotion;
+    entry?.setPhase(
+      LumoGameEntryPhase.opening,
+      reduceMotion: reduceMotion,
+      kartOpeningFilm: kartOpeningFilm,
+    );
+    if (kartOpeningFilm && entry != null) {
+      // Hand off an actually painted black frame to the existing Activity.
+      // This waits for rendering, not a simulated loading timer.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!currentOwner() ||
+          (learning == null && appState != null && !appState.canPlayToday)) {
+        return false;
+      }
+    }
     final launchLearningIdentity = learning == null
         ? null
         : LumoCompanionRequests.instance.learningIdentity.value;
@@ -220,9 +238,7 @@ Future<bool> launchLumo3D(
       'soundEnabled': appState?.state.settings.soundEnabled ?? true,
       if (checkedWorldReceipt != null)
         'worldLearningReceipt': checkedWorldReceipt,
-      'reduceAnimations':
-          (appState?.state.settings.reduceAnimations ?? false) ||
-              (appState?.state.settings.calmMode ?? false),
+      'reduceAnimations': reduceMotion,
       if (learning != null) ...{
         'learning': {
           ...learning.toLaunchOptions(),
@@ -251,6 +267,7 @@ Future<bool> launchLumo3D(
                 .clamp(0.70, 1.60),
       },
       if (scene == 'kart') ...{
+        'kartOpeningFilm': kartOpeningFilm,
         // Der Vorname (Namensschild im WLAN-Rennen, verschickter Geist) geht nur mit
         // einer der beiden Elternfreigaben ins Spiel; beide sind als Vorgabe aus.
         'playerName': (appState?.state.settings.lanPlayEnabled == true ||

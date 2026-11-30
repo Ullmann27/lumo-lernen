@@ -71,11 +71,13 @@ class LumoGameEntryOverlay extends StatelessWidget {
     required this.scene,
     required this.phase,
     this.reduceMotion = false,
+    this.kartOpeningFilm = false,
   });
 
   final String scene;
   final LumoGameEntryPhase phase;
   final bool reduceMotion;
+  final bool kartOpeningFilm;
 
   String get _status => switch (phase) {
         LumoGameEntryPhase.saving => 'Deine Sterne werden gespeichert',
@@ -89,6 +91,21 @@ class LumoGameEntryOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (scene == 'kart' &&
+        phase == LumoGameEntryPhase.opening &&
+        kartOpeningFilm &&
+        !reduceMotion) {
+      return Material(
+        key: const ValueKey('kart-opening-black'),
+        color: Colors.black,
+        child: Semantics(
+          container: true,
+          liveRegion: true,
+          label: 'Lumo Kart wird geöffnet. Bitte warten.',
+          child: const AbsorbPointer(child: SizedBox.expand()),
+        ),
+      );
+    }
     final title = LumoGameEntryArt.titleFor(scene);
     final image = LumoGameEntryArt.imageFor(scene);
     return Material(
@@ -318,14 +335,26 @@ class _BrandBar extends StatelessWidget {
       );
 }
 
+class _LumoGameEntryPresentation {
+  const _LumoGameEntryPresentation({
+    required this.phase,
+    required this.reduceMotion,
+    this.kartOpeningFilm = false,
+  });
+
+  final LumoGameEntryPhase phase;
+  final bool reduceMotion;
+  final bool kartOpeningFilm;
+}
+
 /// An OverlayEntry rather than another Navigator route: the existing page,
 /// profile-generation guards, wallet order and Android Activity return are
 /// unchanged. The overlay disappears on every outcome.
 class LumoGameEntryHandle {
-  LumoGameEntryHandle._(this._entry, this._phase);
+  LumoGameEntryHandle._(this._entry, this._presentation);
 
   final OverlayEntry _entry;
-  final ValueNotifier<LumoGameEntryPhase> _phase;
+  final ValueNotifier<_LumoGameEntryPresentation> _presentation;
   bool _closed = false;
 
   static LumoGameEntryHandle? show(
@@ -335,7 +364,10 @@ class LumoGameEntryHandle {
   }) {
     final overlay = Overlay.maybeOf(context);
     if (overlay == null) return null;
-    final phase = ValueNotifier(LumoGameEntryPhase.saving);
+    final presentation = ValueNotifier(_LumoGameEntryPresentation(
+      phase: LumoGameEntryPhase.saving,
+      reduceMotion: reduceMotion,
+    ));
     // A route change must not leave an indeterminate animation in front of
     // the next page. The original route's secondary animation changes when
     // a new route is pushed, so the existing launcher lifecycle can still
@@ -350,23 +382,34 @@ class LumoGameEntryHandle {
           if (originRoute != null && !originRoute.isCurrent) {
             return const SizedBox.shrink();
           }
-          return ValueListenableBuilder<LumoGameEntryPhase>(
-            valueListenable: phase,
+          return ValueListenableBuilder<_LumoGameEntryPresentation>(
+            valueListenable: presentation,
             builder: (_, value, __) => LumoGameEntryOverlay(
               scene: scene,
-              phase: value,
-              reduceMotion: reduceMotion,
+              phase: value.phase,
+              reduceMotion: value.reduceMotion,
+              kartOpeningFilm: value.kartOpeningFilm,
             ),
           );
         },
       ),
     );
     overlay.insert(entry);
-    return LumoGameEntryHandle._(entry, phase);
+    return LumoGameEntryHandle._(entry, presentation);
   }
 
-  void setPhase(LumoGameEntryPhase phase) {
-    if (!_closed) _phase.value = phase;
+  void setPhase(
+    LumoGameEntryPhase phase, {
+    bool? reduceMotion,
+    bool? kartOpeningFilm,
+  }) {
+    if (_closed) return;
+    final previous = _presentation.value;
+    _presentation.value = _LumoGameEntryPresentation(
+      phase: phase,
+      reduceMotion: reduceMotion ?? previous.reduceMotion,
+      kartOpeningFilm: kartOpeningFilm ?? previous.kartOpeningFilm,
+    );
   }
 
   void close() {
@@ -374,6 +417,6 @@ class LumoGameEntryHandle {
     _closed = true;
     _entry.remove();
     _entry.dispose();
-    _phase.dispose();
+    _presentation.dispose();
   }
 }

@@ -50,6 +50,13 @@ class EmbeddedAndroidTest(unittest.TestCase):
             self.assertEqual(engine.get(attr('exported')), 'false')
             self.assertEqual(engine.get(attr('process')), ':lumo_game')
             self.assertEqual(engine.get(attr('resizeableActivity')), 'true')
+            self.assertEqual(engine.get(attr('theme')), '@style/LumoGameTheme')
+            styles = ET.parse(main / 'res/values/lumo_game_styles.xml').getroot()
+            theme = styles.find("style[@name='LumoGameTheme']")
+            self.assertIsNotNone(theme)
+            items = {item.get('name'): item.text for item in theme.findall('item')}
+            self.assertEqual(items['android:windowBackground'], '#000000')
+            self.assertEqual(items['android:windowDisablePreview'], 'true')
             services = doc.findall('application/service')
             self.assertEqual(len(services), 3)
             self.assertEqual(services[0].get(attr('name')), 'dev.ullmann.lumo.lumo_lernen.CardsAuthorityService')

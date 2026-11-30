@@ -207,7 +207,8 @@ def prepare(root: Path):
     <style name="LumoGameTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">#142D42</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowDisablePreview">true</item>
     </style>
 </resources>
 ''')
