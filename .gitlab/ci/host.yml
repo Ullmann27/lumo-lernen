@@ -1,0 +1,130 @@
+workflow:
+  auto_cancel:
+    on_new_commit: none
+  rules:
+    - if: '$CI_PROJECT_ID == "88341389" && $CI_PIPELINE_SOURCE == "parent_pipeline"'
+    - when: never
+
+stages: [learning, verify, package, android, acceptance]
+
+default:
+  image: eclipse-temurin:17.0.21.1_2-jdk-noble
+  tags: [saas-linux-small-amd64]
+  interruptible: false
+  retry: 0
+  before_script:
+    - bash .gitlab/ci/bootstrap.sh
+  after_script:
+    - python3 .gitlab/ci/host_ci.py collect
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [ci-evidence/]
+
+variables:
+  GIT_DEPTH: '1'
+  GIT_STRATEGY: clone
+  GIT_SUBMODULE_STRATEGY: none
+  CI: 'true'
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+  PYTHONUNBUFFERED: '1'
+  FF_USE_FASTZIP: 'true'
+  ARTIFACT_COMPRESSION_LEVEL: fastest
+
+intelligence-tests:
+  stage: learning
+  timeout: 30 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run intelligence-tests
+
+flutter-full:
+  stage: verify
+  needs:
+    - job: intelligence-tests
+      artifacts: false
+  timeout: 45 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run flutter-full
+
+native-contracts:
+  stage: verify
+  needs:
+    - job: intelligence-tests
+      artifacts: false
+  timeout: 30 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run native-contracts
+
+native-qa:
+  stage: verify
+  needs:
+    - job: intelligence-tests
+      artifacts: false
+  parallel:
+    matrix:
+      - QA_GROUP: [controls, core-memory, world, racing]
+  timeout: 90 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run native-qa
+
+apk:
+  stage: package
+  tags: [saas-linux-medium-amd64]
+  needs:
+    - job: intelligence-tests
+      artifacts: false
+  timeout: 150 minutes
+  variables:
+    LUMO_SPLIT_PER_ABI: '1'
+    LUMO_NDK_DISPOSABLE_RUNNER: '1'
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
+  artifacts:
+    when: always
+    name: 'LUMO-TEST-APK-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
+    expire_in: 30 days
+    paths:
+      - release/
+      - ci-evidence/
+
+android-tour:
+  stage: android
+  needs:
+    - job: apk
+      artifacts: true
+  timeout: 120 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run android-tour
+
+# This candidate remains publish:false. This mandatory final job verifies and
+# collects the complete same-pipeline evidence; it creates no public release.
+publish:
+  stage: acceptance
+  needs:
+    - job: intelligence-tests
+      artifacts: true
+    - job: flutter-full
+      artifacts: true
+    - job: native-contracts
+      artifacts: true
+    - job: native-qa
+      artifacts: true
+    - job: apk
+      artifacts: true
+    - job: android-tour
+      artifacts: true
+  timeout: 25 minutes
+  script:
+    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run publish
+  artifacts:
+    when: always
+    name: 'LUMO-HOST-ACCEPTANCE-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
+    expire_in: 30 days
+    paths:
+      - release/GITLAB-HOST-ACCEPTANCE.json
+      - release/BUILD-PROVENANCE.json
+      - release/APK-VERIFICATION.json
+      - release/SPLIT-APK-IDENTITY.json
+      - release/SHA256SUMS.txt
+      - release/LUMO-INTEGRATIONSBELEGE.zip
+      - ci-evidence/publish/

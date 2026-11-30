@@ -1,0 +1,22 @@
+test_flutter_official_metadata_selects_exact_pinned_archive_and_sha256 (test_host_port.HostPortContracts.test_flutter_official_metadata_selects_exact_pinned_archive_and_sha256) ... FAIL
+
+======================================================================
+FAIL: test_flutter_official_metadata_selects_exact_pinned_archive_and_sha256 (test_host_port.HostPortContracts.test_flutter_official_metadata_selects_exact_pinned_archive_and_sha256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-flutter-url-fix-20261130/port/.gitlab/ci/tests/test_host_port.py", line 50, in test_flutter_official_metadata_selects_exact_pinned_archive_and_sha256
+    toolchain.setup_flutter(Path(directory), {}, Path(directory) / 'proof')
+  File "/tmp/lumo-gitlab-host-flutter-url-fix-20261130/port/.gitlab/ci/toolchain.py", line 82, in setup_flutter
+    public_download('https://storage.googleapis.com/flutter_infra_release/flutter/releases/releases_linux.json', metadata_file)
+  File "/tmp/lumo-gitlab-host-flutter-url-fix-20261130/port/.gitlab/ci/tests/test_host_port.py", line 39, in download
+    self.assertEqual(url, fixture['source_url'])
+AssertionError: 'http[23 chars]com/flutter_infra_release/flutter/releases/releases_linux.json' != 'http[23 chars]com/flutter_infra_release/releases/releases_linux.json'
+- https://storage.googleapis.com/flutter_infra_release/flutter/releases/releases_linux.json
+?                                                      --------
++ https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

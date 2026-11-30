@@ -1,0 +1,31 @@
+test_native_contracts_sdk_is_available_to_original_shell_before_tests (test_host_port.HostPortContracts.test_native_contracts_sdk_is_available_to_original_shell_before_tests) ... FAIL
+test_native_contracts_actual_missing_api36_skip_cannot_pass (test_host_port.HostPortContracts.test_native_contracts_actual_missing_api36_skip_cannot_pass) ... FAIL
+
+======================================================================
+FAIL: test_native_contracts_sdk_is_available_to_original_shell_before_tests (test_host_port.HostPortContracts.test_native_contracts_sdk_is_available_to_original_shell_before_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-native-sdk-fix-20261130/port/.gitlab/ci/tests/test_host_port.py", line 66, in test_native_contracts_sdk_is_available_to_original_shell_before_tests
+    self.assertEqual(code, 0, output)
+AssertionError: 1 != 0 : [GitLabHost] native-contracts: step 0
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-native-sdk-fix-20261130/port/.gitlab/ci/host_ci.py", line 402, in run_job
+    subprocess.run(['bash', '-e', '-o', 'pipefail', str(script)], cwd=ROOT, env=step_env, check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', '-e', '-o', 'pipefail', '/tmp/tmpv2ggk2r_/.ci-state/native-contracts/step-00.sh']' returned non-zero exit status 1.
+
+
+======================================================================
+FAIL: test_native_contracts_actual_missing_api36_skip_cannot_pass (test_host_port.HostPortContracts.test_native_contracts_actual_missing_api36_skip_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-gitlab-host-native-sdk-fix-20261130/port/.gitlab/ci/tests/test_host_port.py", line 74, in test_native_contracts_actual_missing_api36_skip_cannot_pass
+    self.assertEqual(code, 1, output)
+AssertionError: 0 != 1 : [GitLabHost] native-contracts: step 0
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+FAILED (failures=2)

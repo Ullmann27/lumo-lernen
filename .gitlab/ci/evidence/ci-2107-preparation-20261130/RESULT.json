@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "CI_PREPARATION_PASS_PENDING_PRODUCT_PIN",
+  "prepared_at_utc": "2026-11-30T05:49:32.490028+00:00",
+  "host_project_id": 88341389,
+  "expected_base_commit": "354a08661d903cb72ee25de8f7730773581f8458",
+  "proposed_branch": "integration/lumo-gitlab-2107-20261130",
+  "requested_next_version": "0.15.23+2107",
+  "requested_next_intelligence_request": 31,
+  "requested_next_test_request": 87,
+  "ready_for_execution": false,
+  "source_contract_changed": false,
+  "current_source_contract_git_blob": "d6e417200bec0be4ef49e94712c2397aa71f2dd9",
+  "current_bound_product_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+  "current_bound_native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "current_bound_version": "0.15.23+2106",
+  "pending": [
+    "Actual accepted native material-fix commit A and tree T",
+    "Actual product5-file update and current96-contract proof",
+    "Actual new host product commit/tree bound in source-contract",
+    "Final source-bound adapter rerun before exactly one actual full build"
+  ],
+  "local_validation": {
+    "old_adapter_red_tests": 2,
+    "old_adapter_red_outcome": "1 failure +1 error; actual wrong2106 package namespace and rejected2107 artifact",
+    "adapter_tests_passed": 31,
+    "adapter_tests_failed": 0,
+    "original_workflow_bash_blocks_checked": 34,
+    "android_action_script_blocks_checked": 1,
+    "embedded_python_blocks_checked": 3,
+    "fixtures": "Synthetic candidate files and mock network only; no actual local APK or acceptance claim"
+  },
+  "native_transport_mode": "github_public_bootstrap",
+  "private_read_probe_http_status": 403,
+  "permissions_changed": false,
+  "tokens_changed": false,
+  "remote_actions_performed": false,
+  "original_workflow_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a",
+  "notice_policy_git_blob": "0f0b173aab78a94019b792581a6069e54697e235"
+}

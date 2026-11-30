@@ -32,11 +32,16 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # Reviewed native follow-up: the same three GLBs and exact tracked UID bytes.
     # See evidence/fleet-2106-native67/import-blob-identity.json; no new paths.
     '67ba1b0e516bb685dbbb84350f180715a0213077',
+    # Feedback source-binding repair: all four recovered-import blobs are unchanged.
+    # See evidence/fleet-2106-native76/import-blob-identity.json; no new paths.
+    '76d7f0ab8996728e294665ef2c9dc3f8b84c6bed',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
     '994ae4750cd2ddb051ee2399b744538df696b631': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '67ba1b0e516bb685dbbb84350f180715a0213077': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    '76d7f0ab8996728e294665ef2c9dc3f8b84c6bed': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
 }
 WORLD_MODELS = {

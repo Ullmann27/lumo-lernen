@@ -1,0 +1,122 @@
+{
+  "status": "BOUNDED_ADAPTER_FIX_PASS_ACTUAL_ANDROID_COMPILE_PENDING",
+  "expected_parent_commit": "354a08661d903cb72ee25de8f7730773581f8458",
+  "host_product_base_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+  "host_product_base_tree": "27d4aa241e74aeb275d2e233cd5c64e3f545eb85",
+  "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "original_job": {
+    "project_id": 88341389,
+    "pipeline_id": 3130491190,
+    "parent_pipeline_id": 3130491078,
+    "job_id": 18474700723,
+    "gitlab_status": "success",
+    "unittest_total": 39,
+    "skips": 1,
+    "unittest_elapsed_seconds": 21.789,
+    "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18474700723"
+  },
+  "original_trace": {
+    "local_path": "/tmp/lumo-gitlab-host-run-3130491078/job-18474700723-complete.trace",
+    "bytes": 85861,
+    "git_blob": "ec1b78449bdf2f876160e143d4e40d7f5b6b7025",
+    "sha256": "f277467884ec097b0b9128c05cea93919ff8cf19073e2248f7fb40dbcc5f2279",
+    "complete_through_terminal_success": true
+  },
+  "actual_test_source_blob": "4235174ca792052cef6d9cd76c5428e030bdcf53",
+  "observed_skip": "test_real_saf_bridge_compiles_against_android_api (scripts.tests.test_local_backup_transaction.LocalBackupAndroidCompileTest.test_real_saf_bridge_compiles_against_android_api) ... skipped 'Android API36/JDK/Kotlin compiler toolchain not provisioned; strict acceptance rejects this skip'\n\nRan 39 tests in 21.789s\n\nOK (skipped=1)\n",
+  "cause": "The existing original JVM/SAF workflow body expects Android API36 in ANDROID_HOME or ANDROID_SDK_ROOT. The container adapter provisioned it only for APK/Tour, so its native-contracts job did not execute the existing SAF compiler test. Its original Gradle/Kotlin setup and Java17 setup remain unchanged.",
+  "changes": [
+    "Provision native-contracts with the existing reviewed setup_android before unchanged original Bash steps.",
+    "Require exactly one success for the existing fully qualified SAF compiler test and a complete unittest OK summary without skips before JOB-RESULT can become PASS.",
+    "Record the original report bytes/SHA256 and test identity in JOB-RESULT.native_android_compile."
+  ],
+  "unchanged": [
+    "All product files",
+    "Native76 and host549 source bindings",
+    "Version0.15.23+2106 and requests30/86",
+    "publish:false",
+    "Existing original workflow bodies and all seven job groups",
+    "Exact Flutter3.44.9 and Java17 checks",
+    "Existing Android command-line tools16.0/API36/build-tools36.0.0",
+    "Existing checksum-pinned Gradle9.1.0/Kotlin distribution",
+    "APK runner/resources/signing/artifact contracts",
+    "Current running pipeline and its job results"
+  ],
+  "red_green": {
+    "old_adapter": {
+      "targeted_tests": 2,
+      "failures": 2,
+      "reason": [
+        "SDK unavailable to actual Bash environment",
+        "Original observed missing-API36 skip was accepted as PASS"
+      ]
+    },
+    "new_adapter": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Synthetic SDK/report fixtures exercise actual adapter and Bash, plus original observed skip rejection; no real local Android compilation."
+    }
+  },
+  "validation": {
+    "status": "PASS",
+    "scope": "local adapter tests and syntax; no Flutter/Godot/Android build or private upload",
+    "source_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+    "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+    "workflow_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a",
+    "python_files": [
+      ".gitlab/ci/artifact_transport.py",
+      ".gitlab/ci/git_credential.py",
+      ".gitlab/ci/host_ci.py",
+      ".gitlab/ci/tests/test_host_port.py",
+      ".gitlab/ci/tests/verify_gradle_limits.py",
+      ".gitlab/ci/tests/verify_port.py",
+      ".gitlab/ci/toolchain.py"
+    ],
+    "yaml_files": [
+      ".gitlab-ci.yml",
+      ".gitlab/ci/host.yml"
+    ],
+    "original_workflow_run_blocks": 34,
+    "android_action_script_blocks": 1,
+    "embedded_python_blocks": 3,
+    "adaptations": [
+      {
+        "job": "native-qa",
+        "index": 5,
+        "changes": [
+          "Exact native depth1 checkout with commit and tree verification"
+        ]
+      },
+      {
+        "job": "apk",
+        "index": 6,
+        "changes": [
+          "Exact native depth1 checkout with commit and tree verification"
+        ]
+      },
+      {
+        "job": "apk",
+        "index": 7,
+        "changes": [
+          "Pass existing clean pinned checkout to supported --repo option"
+        ]
+      }
+    ],
+    "native_transport_mode": "github_public_bootstrap",
+    "native_repository_migration_complete": false,
+    "unexecuted": [
+      "GitLab CI server lint",
+      "Full Flutter/Android toolchain download/install",
+      "Actual native source fetch on GitLab",
+      "Private package upload/download",
+      "Full Flutter/native QA",
+      "APK build/signature verification",
+      "Android emulator tour"
+    ]
+  },
+  "actual_local_android_compilation_performed": false,
+  "actual_followup_gitlab_job_performed": false,
+  "full_apk_acceptance": false,
+  "remote_mutations": false
+}

@@ -1,0 +1,21 @@
+{
+  "source_url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json",
+  "full_source_bytes": 273704,
+  "full_source_sha256": "d148d115bcb472f7eab4890695af2cb28023ebabad23b1559248d11abce96ad7",
+  "scope": "Actual official metadata reduced to the one required3.44.9 stable Linuxx64 release; all selected row fields preserved",
+  "metadata": {
+    "base_url": "https://storage.googleapis.com/flutter_infra_release/releases",
+    "releases": [
+      {
+        "hash": "6b182d2c7585eba26d4edce0f97630effd256c33",
+        "channel": "stable",
+        "version": "3.44.9",
+        "dart_sdk_version": "3.12.2",
+        "dart_sdk_arch": "x64",
+        "release_date": "2026-08-06T17:45:05.228366Z",
+        "archive": "stable/linux/flutter_linux_3.44.9-stable.tar.xz",
+        "sha256": "a9120fa4a01048bdef438ddc3a2d4b7389662ea98a95db86eeaf10382bc4efcb"
+      }
+    ]
+  }
+}
