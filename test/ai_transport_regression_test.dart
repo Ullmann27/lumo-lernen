@@ -7,6 +7,72 @@ import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_ai_proxy_client.dart';
 
 void main() {
+  test('known profile names in current text or context remain local', () async {
+    var requests = 0;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((request) async {
+      requests++;
+      await request.drain<void>();
+      request.response.headers.contentType = ContentType.json;
+      request.response.write(jsonEncode({
+        'reply': 'Wir üben weiter.',
+        'source': 'openai_proxy',
+        'blocked': false,
+      }));
+      await request.response.close();
+    });
+    addTearDown(() => server.close(force: true));
+    final settings = AppSettings(
+      aiProxyEnabled: true,
+      aiLearningMode: AiLearningMode.learningHelp,
+      aiProxyUrl: 'http://127.0.0.1:${server.port}',
+    );
+    const client = LumoAiProxyClient();
+    for (final (profile, message) in [
+      ('Alina', 'Alina hat drei Äpfel.'),
+      ('Alina', 'Erkläre Alinas Aufgabe.'),
+      ('Zoey', "Zoey's Aufgabe ist schwierig."),
+      ('Zoey', 'Zoey’s Aufgabe ist schwierig.'),
+      ('Éva Muster', 'Hilf Éva beim Zählen.'),
+      ('Éva Muster', 'Das ist Musters Aufgabe.'),
+      ('Alina-Maria', 'Kann Maria das lesen?'),
+      ('李明', '李明, möchtest du zählen?'),
+    ]) {
+      final response = await client.ask(
+        settings: settings,
+        state: LumoSessionState(childName: profile),
+        message: message,
+      );
+      expect(response.source, 'local_named_context', reason: message);
+      expect(response.isCloudAnswer, isFalse);
+      expect(response.blocked, isFalse);
+    }
+    for (final key in [
+      'section', 'subject', 'unit', 'topic', 'topic_id', 'mode', 'visual',
+      'taskPrompt', 'lastAnswer', 'previousHelp',
+    ]) {
+      final response = await client.ask(
+        settings: settings,
+        state: LumoSessionState(childName: 'Alina'),
+        message: 'Erkläre die Aufgabe.',
+        context: LumoAiContext.learningTutor,
+        extras: {key: 'Alinas Aufgabe'},
+      );
+      expect(response.source, 'local_named_context', reason: key);
+    }
+    expect(requests, 0);
+    // Word boundaries avoid incorrectly matching a child's short name in an
+    // ordinary longer word. This is limited known-name minimization, not PII
+    // detection for arbitrary names that the child might type.
+    final safe = await client.ask(
+      settings: settings,
+      state: LumoSessionState(childName: 'Ina'),
+      message: 'Erkläre das Finale.',
+    );
+    expect(safe.isCloudAnswer, isTrue);
+    expect(requests, 1);
+  });
+
   test(
     'outgoing history excludes unsafe roles, content and the known profile name',
     () async {

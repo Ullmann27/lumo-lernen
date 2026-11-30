@@ -18,8 +18,8 @@ Map<String, Object> runLanguageWorkshopChecks() {
       .where((guide) => guide.id.contains('-language-'))
       .toList();
   check(additions.length == 36, 'exact 36-guide addition');
-  check(WorkshopCatalog.guides.length == 129, 'exact 129-guide roster');
-  check(WorkshopCatalog.guides.map((guide) => guide.id).toSet().length == 129,
+  check(WorkshopCatalog.guides.length == 164, 'exact 164-guide roster');
+  check(WorkshopCatalog.guides.map((guide) => guide.id).toSet().length == 164,
       'unique guide identifiers');
   var covered = 0;
   for (var grade = 1; grade <= 4; grade++) {
@@ -92,7 +92,7 @@ Map<String, Object> runLanguageWorkshopChecks() {
     ('g1-read-sequence', 'den Apfel waschen', 'den Apfel essen'),
     ('g2-read-words', 'Regenschirm', 'Schirmregen'),
     ('g2-read-sentences', 'auf dem Tisch', 'im Korb'),
-    ('g2-read-meaning', 'Wasser', 'Saft'),
+    ('g2-read-meaning', 'Wasser trinken', 'Saft trinken'),
     ('g2-read-picture', 'Banane', 'Bank'),
     ('g3-read-words', 'Zahnbürste', 'Zahnlücke'),
     ('g3-read-sentences', 'Ali', 'Lea'),
@@ -190,7 +190,7 @@ Map<String, Object> runLanguageWorkshopChecks() {
     check(
         accepted == 1, '${model.id}: exactly one specified target arrangement');
   }
-  check(arrangements == 92, 'all 92 possible arrangements checked');
+  check(arrangements == 74, 'all 74 possible arrangements checked');
 
   // Structural generator audit across the actual catalog. This does not claim
   // a complete human factual review of generated content.

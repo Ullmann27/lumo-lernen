@@ -1,0 +1,42 @@
+{
+  "audit_date": "2026-11-30",
+  "head_at_read": "0b8335f730e0ac4d18ad8e778db74c2ff20da658",
+  "scope": "Working-tree sources personally reread for store/data-flow changes; uncommitted changes may be included. Rerun after integration.",
+  "files": [
+    {
+      "path": "lib/core/lumo_visual_aid_service.dart",
+      "bytes": 13042,
+      "sha256": "00a221801c2339553bc370c76f02901646df52f37a1b7ebb65b3ac35d596b546"
+    },
+    {
+      "path": "lib/core/lumo_ai_proxy_client.dart",
+      "bytes": 43150,
+      "sha256": "a42ff07a84f7151fd777121dd444271d0b53f41fc3d64123fdd60cb91b497ba0"
+    },
+    {
+      "path": "lib/core/lumo_learning_narration.dart",
+      "bytes": 5322,
+      "sha256": "7cf3ffe0092db6cf71fd37ea1aa886f02a562cedb81d2dac5b30b4645c9fa10a"
+    },
+    {
+      "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "bytes": 34992,
+      "sha256": "633b80690b909b3f0265d197952fd9cce81d1ea3cc73f9543ddc7d1b210c26ab"
+    },
+    {
+      "path": "lib/features/teacher_mode/local_teacher_picture.dart",
+      "bytes": 2041,
+      "sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82"
+    },
+    {
+      "path": "test/core/lumo_visual_aid_privacy_test.dart",
+      "bytes": 4696,
+      "sha256": "9f8a36f14d23461c10b3b7a8c1319e36cb0c4f1a69d1e4d0cf8374cea5aa07a8"
+    },
+    {
+      "path": "test/ai_transport_regression_test.dart",
+      "bytes": 13854,
+      "sha256": "5287333f1ede82389e8a5a6b41acbd54fb7223126b8fbb0e081c32d24806811f"
+    }
+  ]
+}

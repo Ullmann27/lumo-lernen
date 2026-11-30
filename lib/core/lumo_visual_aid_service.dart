@@ -303,12 +303,12 @@ class LumoVisualAidService {
           themeKey: theme.key,
           steps: <LumoVisualAidStep>[
             LumoVisualAidStep(
-              caption: '1. Zuerst liegen da $a ${_noun(theme, a)}.',
+              caption: '1. Zuerst siehst du $a ${_noun(theme, a)}.',
               visual: _items(theme, a),
             ),
             LumoVisualAidStep(
               caption:
-                  '2. Plus heißt: $b ${_noun(theme, b)} ${theme.plusVerb}.',
+                  '2. Plus heißt: $b ${_noun(theme, b)} ${b == 1 ? 'kommt dazu' : theme.plusVerb}.',
               visual: '${_items(theme, a)}  +  ${_items(theme, b)}',
             ),
             LumoVisualAidStep(
@@ -331,16 +331,17 @@ class LumoVisualAidService {
           themeKey: theme.key,
           steps: <LumoVisualAidStep>[
             LumoVisualAidStep(
-              caption: '1. Am Anfang sind es $a ${_noun(theme, a)}.',
+              caption: '1. Am Anfang siehst du $a ${_noun(theme, a)}.',
               visual: _items(theme, a),
             ),
             LumoVisualAidStep(
               caption:
-                  '2. Minus heißt: $b ${_noun(theme, b)} ${theme.minusVerb}.',
+                  '2. Minus heißt: $b ${_noun(theme, b)} ${b == 1 ? 'wird weggenommen' : theme.minusVerb}.',
               visual: '${_items(theme, a)}  −  ${_items(theme, b)}',
             ),
             LumoVisualAidStep(
-              caption: '3. Übrig bleiben $left ${_noun(theme, left)}.',
+              caption:
+                  '3. Übrig ${left == 1 ? 'bleibt' : 'bleiben'} $left ${_noun(theme, left)}.',
               visual: _items(theme, left),
             ),
           ],

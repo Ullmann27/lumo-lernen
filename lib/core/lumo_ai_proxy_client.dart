@@ -14,6 +14,18 @@ class LumoAiProxyClient {
   static const Duration _timeout = Duration(seconds: 18);
   static const Duration _coldStartTimeout = Duration(seconds: 45);
   static const Duration _batchTimeout = Duration(seconds: 30);
+  static const _extraTextLimits = <String, int>{
+    'section': 120,
+    'subject': 120,
+    'unit': 120,
+    'topic': 120,
+    'topic_id': 120,
+    'mode': 120,
+    'visual': 120,
+    'taskPrompt': 360,
+    'lastAnswer': 80,
+    'previousHelp': 200,
+  };
 
   bool isConfigured(AppSettings settings) {
     return settings.aiProxyEnabled &&
@@ -73,6 +85,22 @@ class LumoAiProxyClient {
             'Die Lumo-KI ist im Elternbereich noch nicht freigegeben. Ich kann dir lokal bei Mathe, Deutsch und Lesen helfen.',
         blocked: false,
         source: 'local_not_enabled',
+      );
+    }
+
+    // Keep requests containing the locally known child's name on the device.
+    // This covers every transmitted free-text context field as well as the
+    // current question. It is not a general anonymizer for unknown identities.
+    if (_containsProfileName(text, state.childName) ||
+        _extraTextLimits.keys.any((key) {
+          final value = extras?[key];
+          return value is String &&
+              _containsProfileName(value, state.childName);
+        })) {
+      return const LumoAiProxyResponse(
+        reply: 'Diese Frage bearbeiten wir mit der lokalen Lernhilfe.',
+        blocked: false,
+        source: 'local_named_context',
       );
     }
 
@@ -155,28 +183,9 @@ class LumoAiProxyClient {
         'context': context.key,
         if (extras != null && extras.isNotEmpty)
           'extras': <String, Object?>{
-            for (final key in const [
-              'section',
-              'subject',
-              'unit',
-              'topic',
-              'topic_id',
-              'mode',
-              'visual',
-            ])
-              if (extras[key] is String &&
-                  LumoChildSafetyFilter.inspect(extras[key] as String).allowed)
-                key: (extras[key] as String).substring(
-                  0,
-                  (extras[key] as String).length.clamp(0, 120),
-                ),
             if (extras['attempt'] is int)
               'attempt': (extras['attempt'] as int).clamp(0, 10),
-            for (final entry in const {
-              'taskPrompt': 360,
-              'lastAnswer': 80,
-              'previousHelp': 200,
-            }.entries)
+            for (final entry in _extraTextLimits.entries)
               if (extras[entry.key] is String &&
                   LumoChildSafetyFilter.inspect(
                     extras[entry.key] as String,
@@ -298,10 +307,17 @@ class LumoAiProxyClient {
   static bool _containsProfileName(String text, String profileName) {
     final name = profileName.trim();
     if (name.isEmpty) return false;
-    return RegExp(
-      '(^|[^A-Za-zÀ-ÿ])${RegExp.escape(name)}(?=\$|[^A-Za-zÀ-ÿ])',
+    final parts = RegExp(r'[\p{L}\p{M}]+', unicode: true)
+        .allMatches(name)
+        .map((match) => match.group(0)!)
+        .where((part) => part.runes.length > 1);
+    // Include the complete profile label and individual name parts. Handle
+    // common German/English possessives without matching unrelated word parts.
+    return {name, ...parts}.any((part) => RegExp(
+      '(^|[^\\p{L}\\p{M}])${RegExp.escape(part)}(?:[\u0027\u2019]?s)?(?=\$|[^\\p{L}\\p{M}])',
       caseSensitive: false,
-    ).hasMatch(text);
+      unicode: true,
+    ).hasMatch(text));
   }
 
   Uri _chatEndpoint(Uri baseUri) {

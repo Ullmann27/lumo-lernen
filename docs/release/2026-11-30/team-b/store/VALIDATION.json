@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-11-30",
+  "checks": {
+    "host_assets_verified_against_pinned_git_blob": 677,
+    "native_assets_metadata_only": 3424,
+    "outside_assets_media_metadata_only": 1609,
+    "evidence_documents": 86,
+    "cached_hosted_archives_and_license_files_verified": 99,
+    "lock_packages": 103,
+    "hosted_license_expressions": {
+      "BSD-3-Clause": 79,
+      "MIT": 14,
+      "Apache-2.0": 3,
+      "Apache-2.0 AND BSD-3-Clause": 3
+    },
+    "copy_lengths": {
+      "de": {
+        "title": {
+          "characters": 11,
+          "utf8_bytes": 11
+        },
+        "short_description": {
+          "characters": 73,
+          "utf8_bytes": 76
+        },
+        "full_description": {
+          "characters": 1605,
+          "utf8_bytes": 1634
+        },
+        "release_notes": {
+          "characters": 190,
+          "utf8_bytes": 195
+        }
+      },
+      "en": {
+        "title": {
+          "characters": 11,
+          "utf8_bytes": 11
+        },
+        "short_description": {
+          "characters": 70,
+          "utf8_bytes": 70
+        },
+        "full_description": {
+          "characters": 1594,
+          "utf8_bytes": 1594
+        },
+        "release_notes": {
+          "characters": 196,
+          "utf8_bytes": 196
+        }
+      }
+    },
+    "privacy_page": {
+      "language": "de",
+      "scripts": 0,
+      "external_resource_loads": [],
+      "visual_browser_review": "not_performed",
+      "publication": "not_performed"
+    }
+  },
+  "failures": [],
+  "status": "passed",
+  "scope": "Document consistency, exact source identities and field lengths only.",
+  "not_verified": [
+    "Android runtime",
+    "final APK/AAB/PCK inclusion",
+    "native network behavior",
+    "complete rights clearance",
+    "public privacy URL",
+    "store approval"
+  ]
+}

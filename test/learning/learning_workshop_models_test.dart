@@ -39,7 +39,7 @@ void main() {
       WorkshopCatalog.guides.where((guide) => guide.model != null).length,
       16,
     );
-    expect(WorkshopCatalog.guides.length, 129);
+    expect(WorkshopCatalog.guides.length, 164);
     expect(WorkshopModels.fraction.hasSameShare(6, 8), isTrue);
     expect(WorkshopModels.fraction.hasSameShare(3, 8), isFalse);
     expect(WorkshopModels.fraction.hasSameShare(0, 0), isFalse);

@@ -49,9 +49,9 @@ void main() {
     native.install();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('lumo_lernen/diagnostics'),
-          (call) async => call.method == 'mediaAudible',
-        );
+      const MethodChannel('lumo_lernen/diagnostics'),
+      (call) async => call.method == 'mediaAudible',
+    );
   });
 
   Future<void> mount(
@@ -118,13 +118,31 @@ void main() {
     );
     await workshopFrames(tester);
     addTearDown(() async {
+      debugPrint('B2 diagnostic: before teardown unmount');
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
-      await tester.runAsync(() => voice.stop());
+      debugPrint('B2 diagnostic: before teardown voice stop');
+      final stopping = voice.stop();
+      await workshopFrames(tester);
+      await stopping;
+      debugPrint('B2 diagnostic: after teardown voice stop');
       LumoVoiceClips.debugSetFreeCatalog(null);
       app.dispose();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     });
+  }
+
+  Future<void> tutorTap(WidgetTester tester, String key) async {
+    await workshopShow(tester, key);
+    final finder = find.byKey(ValueKey(key));
+    final size = tester.getSize(finder);
+    expect(size.width, greaterThanOrEqualTo(48));
+    expect(size.height, greaterThanOrEqualTo(48));
+    expect(finder.hitTestable(), findsOneWidget);
+    // Native plugin Futures must originate in the real async zone. The
+    // central singleton retains a short startup queue between widget tests.
+    await tester.runAsync(() => tester.tap(finder));
+    await workshopFrames(tester);
   }
 
   Future<void> speaking(WidgetTester tester) async {
@@ -140,7 +158,7 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets(
+  _workshopTest(
     'opening is silent, original Baby is visible and calm mode is static',
     (tester) async {
       await mount(tester, enabled: false);
@@ -160,32 +178,42 @@ void main() {
     },
   );
 
-  testWidgets('read, pause, repeat and a new step retire only page audio', (
+  _workshopTest('read, pause, repeat and a new step retire only page audio', (
     tester,
   ) async {
+    debugPrint('B2 diagnostic: before mount');
     await mount(tester);
+    debugPrint('B2 diagnostic: after mount');
     final starts = voice.startedPlaybackCount;
-    await workshopTap(tester, 'workshop-tutor-slower');
+    await tutorTap(tester, 'workshop-tutor-slower');
+    debugPrint('B2 diagnostic: after slower tap');
     await speaking(tester);
+    debugPrint('B2 diagnostic: speaking');
     expect(voice.startedPlaybackCount, starts + 1);
-    await workshopTap(tester, 'workshop-tutor-pause');
+    await tutorTap(tester, 'workshop-tutor-pause');
+    debugPrint('B2 diagnostic: paused');
     expect(voice.status.value, VoiceStatus.idle);
-    await workshopTap(tester, 'workshop-tutor-repeat');
+    await tutorTap(tester, 'workshop-tutor-repeat');
+    debugPrint('B2 diagnostic: repeat tapped');
     await speaking(tester);
+    debugPrint('B2 diagnostic: repeat speaking');
     expect(voice.startedPlaybackCount, starts + 2);
-    await workshopTap(tester, 'workshop-step-next');
+    await tutorTap(tester, 'workshop-step-next');
+    debugPrint('B2 diagnostic: next tapped');
     expect(voice.status.value, VoiceStatus.idle);
     await workshopShow(tester, 'workshop-tutor-card');
     expect(find.text('Schritt 2 von 2'), findsOneWidget);
     expect(find.byKey(const ValueKey('workshop-tutor-repeat')), findsNothing);
     expect(tester.takeException(), isNull);
+    debugPrint('B2 diagnostic: test completed');
   });
 
-  testWidgets('background and covering route pause without automatic replay', (
+  _workshopTest('background and covering route pause without automatic replay',
+      (
     tester,
   ) async {
     await mount(tester);
-    await workshopTap(tester, 'workshop-tutor-read');
+    await tutorTap(tester, 'workshop-tutor-read');
     await speaking(tester);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await workshopFrames(tester);
@@ -194,7 +222,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await workshopFrames(tester);
     expect(voice.startedPlaybackCount, afterPause);
-    await workshopTap(tester, 'workshop-tutor-repeat');
+    await tutorTap(tester, 'workshop-tutor-repeat');
     await speaking(tester);
     unawaited(
       navigatorKey.currentState!.push<void>(
@@ -212,11 +240,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
+  _workshopTest(
     'profile retirement stops owned audio and removes tutor actions',
     (tester) async {
       await mount(tester);
-      await workshopTap(tester, 'workshop-tutor-read');
+      await tutorTap(tester, 'workshop-tutor-read');
       await speaking(tester);
       await tester.runAsync(() => app.school.setActiveStudent('tutor-child-b'));
       await workshopFrames(tester);
@@ -230,13 +258,15 @@ void main() {
     },
   );
 
-  testWidgets('closing old guide preserves a newer audio owner', (
+  _workshopTest('closing old guide preserves a newer audio owner', (
     tester,
   ) async {
     await mount(tester);
-    await workshopTap(tester, 'workshop-tutor-read');
+    await tutorTap(tester, 'workshop-tutor-read');
     await speaking(tester);
-    await tester.runAsync(() => voice.speak(foreignText));
+    final foreign = voice.speak(foreignText);
+    await workshopFrames(tester);
+    await foreign;
     await speaking(tester);
     final foreignRevision = voice.requestRevision;
     await tester.pumpWidget(const SizedBox.shrink());
@@ -251,7 +281,7 @@ void main() {
     (const Size(840, 720), 1.0),
     (const Size(915, 412), 1.4),
   ]) {
-    testWidgets('tutor controls fit ${config.$1}, text scale ${config.$2}', (
+    _workshopTest('tutor controls fit ${config.$1}, text scale ${config.$2}', (
       tester,
     ) async {
       await mount(tester, size: config.$1, scale: config.$2, enabled: false);
@@ -264,4 +294,8 @@ void main() {
       }
     });
   }
+}
+
+void _workshopTest(String description, WidgetTesterCallback body) {
+  testWidgets(description, body, timeout: const Timeout(Duration(seconds: 25)));
 }
