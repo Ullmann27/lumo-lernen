@@ -33,6 +33,9 @@ class StudioLearningHostTest(unittest.TestCase):
             root = Path(directory)
             main = root / "android/app/src/main"
             main.mkdir(parents=True)
+            wrapper = root / 'android/gradle/wrapper/gradle-wrapper.properties'
+            wrapper.parent.mkdir(parents=True)
+            wrapper.write_text('distributionUrl=https\\://services.gradle.org/distributions/gradle-9.1.0-all.zip\n')
             (main / "AndroidManifest.xml").write_text(
                 '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
                 '<application><activity android:name=".MainActivity"/></application></manifest>'

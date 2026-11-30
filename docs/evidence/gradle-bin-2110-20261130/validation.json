@@ -1,0 +1,40 @@
+{
+  "schema": "lumo.host-focused-regression/v1",
+  "observed_at": "2026-11-30T11:03:31.890191+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "scripts.tests.test_gradle_distribution",
+    "scripts.tests.test_prepare_android",
+    "scripts.tests.test_play_distribution_prepare",
+    "scripts.tests.test_studio_learning_contract",
+    "scripts.tests.test_local_arm64_build",
+    "scripts.tests.test_native_candidate_build_handoff",
+    "scripts.tests.test_lumo_native_candidate",
+    "scripts.tests.test_portable_android",
+    "-v"
+  ],
+  "return_code": 0,
+  "log_sha256": "efdc77a8200e153359cf8694fc59e7a14be87216053261ee8e9558ad4abe9aa2",
+  "host_parent_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "native_pin": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "version": "0.15.23+2110",
+  "engine_or_apk_executed": false,
+  "release_accepted": false,
+  "tests_passed": 74,
+  "tested_sources": {
+    "scripts/prepare_android.py": "6dfa0e6226e3d1e935fff0ac14b9513c90870c8076c02edd8a641351e4b2bc6d",
+    "scripts/build_unified_apk.sh": "3f9de05c485b32e931370a9ff2403b6056c71d5802609c69fdd323168dffff03",
+    "scripts/export_embedded_game.py": "eb4b2928ca7b2d253f51f16cc32a37679c1baddd76b95b8952c872aa56faf281",
+    "scripts/lumo_native_candidate.py": "d83e0d2974ff2e16bc69207b7e2a7bfffe66edad747b8ca4fd5bb8fa05d1728d",
+    "scripts/tests/test_gradle_distribution.py": "a08bafc9f7c499ddc90153ce1acdce0900e9afd64c8761f4a9417f66ce16180c",
+    "scripts/tests/test_prepare_android.py": "61f7b8da44f69a818e01c4c69df6286a5928b5d14dcbd89e220e461e3414a645",
+    "scripts/tests/test_play_distribution_prepare.py": "a68fbc41761ec09e744267a9c80dc6e2dea6e567ac61c233b109cb66ba172383",
+    "scripts/tests/test_studio_learning_contract.py": "28623b7161b83fa3f7628c0a0ff9d575f09770b9b277ec0377342e8560f320e2",
+    "scripts/tests/test_local_arm64_build.py": "beb2811012910094fec4176c18bfdcbed3af47ebab12c1331e2ce2592005e83f",
+    "scripts/tests/test_native_candidate_build_handoff.py": "7496d75bc8b347107c82344d77287ca8cc0440d023f3dcbe938fe53194aac76d",
+    "scripts/tests/test_lumo_native_candidate.py": "e48e58c930c59078d98315e2f60173ed7778edeb38083d982b5b2682329d946c",
+    "scripts/tests/test_portable_android.py": "0ec03c452083e78d0136cd0539b898e746d9091fe7e46087736e05396f871e0c"
+  }
+}

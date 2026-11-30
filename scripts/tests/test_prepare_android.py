@@ -8,6 +8,11 @@ import xml.etree.ElementTree as ET
 spec = importlib.util.spec_from_file_location('prepare_android', Path(__file__).resolve().parents[1] / 'prepare_android.py')
 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 
+def generated_wrapper(root):
+    path = root / 'android/gradle/wrapper/gradle-wrapper.properties'
+    path.parent.mkdir(parents=True)
+    path.write_text('distributionUrl=https\\://services.gradle.org/distributions/gradle-9.1.0-all.zip\n')
+
 class AndroidHostTest(unittest.TestCase):
     def test_actual_local_voice_templates_preserve_host_namespace_and_user_files(self):
         """Real new source templates; fixtures do not prove Android compilation."""
@@ -18,6 +23,7 @@ class AndroidHostTest(unittest.TestCase):
                 root = Path(tmp)
                 main = root / 'android/app/src/main'
                 main.mkdir(parents=True)
+                generated_wrapper(root)
                 (main / 'AndroidManifest.xml').write_text(
                     '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
                     '<application><activity android:name=".MainActivity"/>'
@@ -63,6 +69,7 @@ class AndroidHostTest(unittest.TestCase):
     def test_namespace_permissions_signing_and_idempotence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); main=root/'android/app/src/main'; main.mkdir(parents=True)
+            generated_wrapper(root)
             (main/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name=".MainActivity" android:exported="true"/></application></manifest>')
             (root/'android/app/build.gradle.kts').write_text('android { namespace = "dev.ullmann.lumo.lumo_lernen"\n defaultConfig { applicationId = "dev.ullmann.lumo.lumo_lernen" } }')
             (root/'tools/auto_install').mkdir(parents=True)
@@ -70,6 +77,9 @@ class AndroidHostTest(unittest.TestCase):
             (root/'tools/auto_install/lumo_file_paths.xml').write_text('<paths/>')
             (root/'tools/lumo-debug.keystore').write_bytes(b'test-fixture')
             for _ in range(2): module.prepare(root,root/'keystore')
+            wrapper = (root / 'android/gradle/wrapper/gradle-wrapper.properties').read_text()
+            self.assertIn('gradle-9.1.0-bin.zip', wrapper)
+            self.assertIn('distributionSha256Sum=' + module.GRADLE_DISTRIBUTION_SHA256['bin'], wrapper)
             proguard = (root/'android/app/proguard-rules.pro').read_text()
             expected_rules = {
                 f'-dontwarn com.google.mlkit.vision.text.{language}.**'
@@ -118,6 +128,7 @@ class AndroidHostTest(unittest.TestCase):
                 root = Path(tmp)
                 main = root/'android/app/src/main'
                 main.mkdir(parents=True)
+                generated_wrapper(root)
                 (main/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="old"><activity android:name=".MainActivity"/></application></manifest>')
                 gradle = root/'android/app'/gradle_name
                 gradle.write_text(template)
