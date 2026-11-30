@@ -26,10 +26,18 @@ keine allein grün werdende Ersatzpipeline einsetzen. Der Include allein
 Die verantwortliche Integrationsänderung bindet die Prüfung ausdrücklich an die
 vorhandenen nachgelagerten Build-/Freigabejobs.
 
-Die Prüfung auf GitLab erwartet, dass `CI_COMMIT_SHA` als derselbe kanonische
+Die endgültige Freigabe erwartet, dass `CI_COMMIT_SHA` als derselbe kanonische
 Commit auf GitHub existiert. Ein noch nicht zurückgeführter GitLab-Migrations-
-oder Reparaturcommit fällt deshalb durch den Quellenvergleich. Diesen Fehler
-durch korrekte Synchronisierung beheben, nicht durch einen anderen Soll-Hash.
+oder Reparaturcommit erfüllt diese gemeinsame Commit-Provenienz nicht.
+Für einen ausdrücklich gekennzeichneten Diagnosebau kann der vorhandene
+`checkout_canonical.py` zuerst die originalen GitHub-Gitobjekte des exakt
+gebundenen Produktcommits auschecken. Der Quellenprüfer verifiziert danach
+diesen tatsächlich vorhandenen HEAD gegen GitHub. Das zusätzliche
+`SOURCE-CHECKOUT.json` dokumentiert den anderen Konfigurationscommit,
+Pipeline, Job und Tree. Es handelt sich um eine echte Checkout-Prüfung,
+nicht um eine Umbenennung des GitLab-Commits. Der strenge abschließende
+Providerprüfer bleibt für solche A/B-Läufe gesperrt, bis die originale
+Revision im GitLab-Remote synchronisiert und dort erneut geprüft wurde.
 
 ## Vollständig materialisierte Build-Eingänge
 

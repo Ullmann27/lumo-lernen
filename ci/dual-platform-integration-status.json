@@ -1,0 +1,29 @@
+{
+  "schema": "game.dual-ci-adoption/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "status": "publication-enforced-acceptance-blocked",
+  "source_of_record": "github",
+  "independent_provider": "gitlab",
+  "gitlab_projects": [
+    88341389
+  ],
+  "publication_entrypoints": [
+    ".github/workflows/dual-platform-complete-release.yml",
+    "tools/complete_dual_platform_release.py"
+  ],
+  "blockers": [
+    "Complete successful proof archives for the same final original GitHub and GitLab commit do not yet exist.",
+    "The canonical A / GitLab scheduling B diagnostic checkout is verified separately; exact remote mirroring is not complete.",
+    "The post-integration-three-sweeps proof producer remains absent; collection must report BLOCKED instead of reusing unrelated logs.",
+    "The GitLab host adapter retains its own same-pipeline evidence collector; a complete host:acceptance-proof producer has not been executed.",
+    "Final native dual-provider acceptance and its actual packaged PCK binding remain mandatory.",
+    "The checked free GitLab runners lack /dev/kvm; mandatory Android device/update/backup evidence is blocked there."
+  ],
+  "completed_connections": [
+    "Fresh native QA executes in every GitHub acceptance run; prior successful proof caches are not reused.",
+    "A source-bound collector creates the original GitHub proof after every mandatory job succeeds.",
+    "A separate workflow_dispatch completion downloads original GitHub/GitLab archives, revalidates live completed runs and publishes only after both host and native acceptance and the committed publication order."
+  ],
+  "returned_gitlab_fixes_github_checkpoint": "83be29aee817ebb95f3e6cd08983439a09d79141",
+  "candidate_version": "0.15.23+2108"
+}

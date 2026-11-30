@@ -36,3 +36,5 @@ toolchain-proof/
 intelligence-proof/
 build-proof/
 release/
+
+/artifacts/source-provenance/

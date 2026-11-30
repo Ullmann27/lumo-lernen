@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "checked_at": "2026-11-30T06:57:01Z",
+  "reservations": [
+    {
+      "version": "0.15.23+2106",
+      "status": "binary_exists",
+      "gitlab_job_id": 18474700728,
+      "apk_sha256": "b89c942e50dc78cedb460bd10b9991755a921ab2894cd3270f1eb514360cc645"
+    },
+    {
+      "version": "0.15.23+2107",
+      "status": "other_candidate_artifacts_exist_job_failed",
+      "gitlab_job_id": 18476795563,
+      "gitlab_pipeline_id": 3130873866,
+      "gitlab_config_commit": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+      "native_commit": "a47b73928f46265ba3e365f7da1089c313d4b20c",
+      "archive_bytes": 742288503
+    },
+    {
+      "version": "0.15.23+2108",
+      "status": "reserved_for_consolidated_candidate",
+      "github_branch": "integration/lumo-dual-ci-20261130",
+      "gitlab_branch": "integration/lumo-gitlab-2108-20261130",
+      "binary_exists": false
+    }
+  ],
+  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance."
+}

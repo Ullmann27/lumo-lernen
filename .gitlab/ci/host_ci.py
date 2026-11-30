@@ -25,8 +25,10 @@ from source_identity import source_commit, verify_checkout
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_PATH = Path(__file__).with_name('source-contract.json')
 GROUPS = ('controls', 'core-memory', 'world', 'racing')
-JOBS = ('intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa',
-        'apk', 'android-tour', 'publish')
+PRODUCER_JOBS = ('intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa',
+                 'apk', 'android-tour')
+JOBS = (*PRODUCER_JOBS, 'publish')
+GITHUB_JOBS = (*PRODUCER_JOBS, 'acceptance-proof')
 NATIVE_CANONICAL_URL = 'https://github.com/Ullmann27/lumo-godot.git'
 NATIVE_GITLAB_URL = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130.git'
 
@@ -86,8 +88,28 @@ def load_workflow(root: Path, contract: dict) -> dict:
             or hashlib.sha256(content).hexdigest() != contract['workflow_sha256']):
         raise RuntimeError('Host workflow changed; review and rebind the GitLab adapter before running it')
     workflow = yaml.safe_load(content)
-    if tuple(workflow['jobs']) != JOBS:
-        raise RuntimeError('The reviewed seven host job groups are incomplete')
+    if (not isinstance(workflow, dict) or not isinstance(workflow.get('jobs'), dict)
+            or tuple(workflow['jobs']) != GITHUB_JOBS):
+        raise RuntimeError('The reviewed GitHub producer jobs and acceptance-proof collector are incomplete')
+    dependencies = {
+        'intelligence-tests': (),
+        'flutter-full': ('intelligence-tests',),
+        'native-contracts': ('intelligence-tests',),
+        'native-qa': ('intelligence-tests',),
+        'apk': ('intelligence-tests',),
+        'android-tour': ('apk',),
+        'acceptance-proof': PRODUCER_JOBS,
+    }
+    for name, required in dependencies.items():
+        job = workflow['jobs'][name]
+        if not isinstance(job, dict):
+            raise RuntimeError('Invalid reviewed GitHub job definition: ' + name)
+        needs = job.get('needs', [])
+        if isinstance(needs, str):
+            needs = [needs]
+        if (not isinstance(needs, list) or any(not isinstance(item, str) for item in needs)
+                or len(needs) != len(set(needs)) or set(needs) != set(required)):
+            raise RuntimeError('The reviewed GitHub producer DAG changed: ' + name)
     return workflow
 
 
@@ -377,7 +399,7 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
         for path in sorted((root / 'ci-evidence').rglob('*')):
             if path.is_file():
                 archive.write(path, 'independent-qa/' + str(path.relative_to(root / 'ci-evidence')))
-    result = {**identity, 'status': 'PASS', 'scope': 'all seven host groups; real Android emulator, not physical ARM64',
+    result = {**identity, 'status': 'PASS', 'scope': 'six GitLab producer groups and GitLab collector; Android emulator, not physical ARM64',
               'required_job_results': keys, 'apk': name, 'apk_sha256': expected['sha256'],
               'apk_bytes': expected['bytes'], 'publish': False, 'public_release_created': False, 'dual_platform_release_accepted': False,
               'github_validation_status': 'requires independent same-source evidence'}
@@ -395,6 +417,8 @@ def run_job(job: str) -> int:
     proof = ROOT / 'toolchain-proof'
     proof.mkdir(exist_ok=True)
     result = {'status': 'FAIL', 'group': key, 'steps': []}
+    if job == 'publish':
+        result.update(dual_platform_release_accepted=False, public_release_created=False)
     emulator = None
     try:
         identity = verify_source_contract(ROOT, contract, env)
@@ -404,6 +428,9 @@ def run_job(job: str) -> int:
         if job == 'apk':
             toolchain.configure_gradle_resources(ROOT, env, proof)
         if job == 'publish':
+            # GitHub's acceptance-proof collects GitHub API evidence only. GitLab
+            # independently requires its own original same-source producers;
+            # neither collector can substitute for the other platform's gates.
             acceptance(ROOT, contract, identity)
             result['status'] = 'PASS'
             return 0

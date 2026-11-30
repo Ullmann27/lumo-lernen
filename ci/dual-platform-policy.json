@@ -62,6 +62,18 @@
     {
       "id": "post-integration-three-sweeps",
       "scope": "Three independent final reviews of the same candidate: source/routes, resources/runtime, packaged artifact/device evidence."
+    },
+    {
+      "id": "intelligence-tests",
+      "scope": "Complete intelligence, module, profile, reward and save tests from the host acceptance plan."
+    },
+    {
+      "id": "native-qa",
+      "scope": "Full native QA at the pinned PCK source: all games, tracks, vehicles, visible feedback, audio and shared persistence."
+    },
+    {
+      "id": "apk",
+      "scope": "Actual Android ARM64 APK; package/version/ABI, expected original signer, embedded native runtime and PCK bytes."
     }
   ],
   "required_artifact_kinds": [
@@ -82,7 +94,18 @@
     "ci/*",
     ".github/workflows/*",
     "scripts/install_godot_for_build.sh",
-    "scripts/export_embedded_game.py"
+    "scripts/export_embedded_game.py",
+    "pubspec.lock",
+    "config/godot-source.json",
+    "android/**/gradle-wrapper.properties",
+    "android/**/build.gradle*",
+    "android/**/settings.gradle*"
   ],
-  "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702"
+  "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "github_proof_artifact": "dual-platform-proof",
+  "gitlab_proof_job": "host:acceptance-proof",
+  "rejected_native_revisions": [
+    "67ba1b0e516bb685dbbb84350f180715a0213077",
+    "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed"
+  ]
 }

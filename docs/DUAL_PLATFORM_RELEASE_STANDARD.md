@@ -83,6 +83,27 @@ Dieser Standard verlangt die technische Verankerung und die reale doppelte Produ
 - LUMO Kart, World, Bauwelt und die vorhandenen Garden-Module fallen darunter. Ein eigenständiges Garden-Repository ist im abgefragten Bestand vom 30.11.2026 nicht bestätigt; keines wird erfunden.
 - Schreibtrainer, Journal, Profile, Belohnungen und bestehende Kinderdaten bleiben erhalten. Der neue Standard ändert weder Produktversion noch Native-Pin automatisch.
 
+
+## Technische Durchsetzung ab 30. November 2026
+
+`tools/require_dual_platform_release.py` wird vor dem ersten Release-Schreibzugriff des angeschlossenen Publishers ausgeführt. Es ruft `tools/verify_dual_platform_provenance.py verify` erneut auf und prüft die tatsächlichen APK-/PCK-Bytes gegen die frisch verifizierten Artefakte. Eine vorhandene lokale PASS-Datei genügt nicht. Die ursprünglichen Besitzer-, Signatur-, Versions- und Laufzeitprüfungen bleiben zusätzliche Voraussetzungen.
+
+Die Belegpfade müssen als `DUAL_PLATFORM_GITHUB_EVIDENCE` und `DUAL_PLATFORM_GITLAB_EVIDENCE` auf die beiden heruntergeladenen `provenance.json` zeigen. Der zentrale Verifikator liest die tatsächlichen Provider-Läufe erneut, lädt die ursprünglichen Proof-ZIP-Dateien aus genau diesen Läufen und vergleicht deren Inhalte. Er prüft Quelle, Tree, Dateiinventar, Ressourcen, Abhängigkeiten, vollständigen Prüfplan und tatsächliche APK-/PCK-Bytes. Infrastruktur- oder Berechtigungsfehler sperren die Veröffentlichung.
+
+Die neue Workflowdatei `.github/workflows/dual-platform-release-guard.yml` testet ausschließlich diese Sperrlogik mit ausdrücklich synthetischen Fixtures. Ihr Erfolg ist keine Produktabnahme. Sie ersetzt keinen der beiden vollständigen Produktläufe. Der Kern stammt aus dem geprüften Governance-Commit `Ullmann27/lumo-godot@49d500acdaf05142217b469821408772bca1cc96`; die lokale Erweiterung bindet die Dateien unmittelbar an den Veröffentlichungszugriff.
+
+Der aktuelle Anschlussstatus und konkret fehlende Nachweise stehen in `ci/dual-platform-integration-status.json`. Fehlt die verbindliche Policy oder einer der Provider-Nachweise, bleibt der Publisher gesperrt. Fehlende Engine- oder Signiererprüfsummen dürfen nicht durch angenommene Werte ersetzt werden.
+
+## Getrennte LUMO-Abschlussausführung
+
+Der vollständige GitHub-QA-Workflow führt sämtliche vorhandenen Pflichtjobs aus und erzeugt danach `dual-platform-proof` aus deren originalen Artefakten. Native Ergebnis-Caches werden in dieser Abnahme nicht übernommen. Er veröffentlicht keine APK. Damit kann der GitHub-Lauf erfolgreich abgeschlossen werden, bevor die zweite frische GitLab-Ausführung beginnt.
+
+`.github/workflows/dual-platform-complete-release.yml` wird anschließend mit der vollständigen Source-SHA und den beiden abgeschlossenen Lauf-IDs gestartet. Er lädt die ursprünglichen, serverseitig gebundenen Proofarchive und führt die Live-Verifikation erneut durch. Der Publish-Schalter allein genügt nicht: der versionierte APK-Auftrag muss ebenfalls `publish: true` verlangen. Quellstand, APK-Bytes, Paket, Version, ARM64-ABI und Originalsignierer werden erneut geprüft. Bestehende Releases werden nicht überschrieben.
+
+Zusätzlich ist eine versionierte native Übergabe erforderlich: `config/godot-acceptance.json` mit Schema `game.native-handoff/v1`, `source_commit`, `github_run_id`, `gitlab_project_id`, `gitlab_pipeline_id` und `pck_sha256`; die tatsächlich geprüfte native Policy liegt in `ci/native-dual-platform-policy.json`. Diese Dateien werden erst aus der vollständigen nativen Doppelprüfung erstellt. Die Abschlussausführung lädt auch diese nativen Proofarchive erneut und vergleicht das aus der echten APK gelesene `assets/lumo_game.pck` mit dem dort angenommenen PCK. Die früheren unvollständigen Pins 67ba1b0 und 76d7f0a werden ausdrücklich verworfen. Ein noch nicht abgeschlossener nativer Gesamtstand wird nicht mit einer erfundenen finalen SHA versehen.
+
+Die GitLab-only Hostquelle `549b9259608bb7b04cacccd65dcbab979bb2467d` bleibt ein gesicherter Rückführungskandidat. Diese Änderung nimmt ihre Produktintegration nicht vorweg. Die GitLab-Hostadapter müssen die sechs in der Policy beschriebenen vollständigen Prüfbereiche mit frischem Import tatsächlich ausführen; der Abschlussworkflow akzeptiert keine leeren, reduzierten oder übersprungenen Belege.
+
 ## Ergänzender Quellen-Vorabcheck
 
 [Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.
