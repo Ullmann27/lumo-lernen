@@ -1,0 +1,29 @@
+test_changed_sha_tree_inventory_and_dependency_input_cannot_pass (test_source_parity.SourceParityTests.test_changed_sha_tree_inventory_and_dependency_input_cannot_pass) ... ok
+test_cli_metadata_record_has_explicit_limits (test_source_parity.SourceParityTests.test_cli_metadata_record_has_explicit_limits) ... ok
+test_cross_platform_resource_digest_mismatch_cannot_pass (test_source_parity.SourceParityTests.test_cross_platform_resource_digest_mismatch_cannot_pass) ... ok
+test_different_commit_is_rejected_even_with_same_tree (test_source_parity.SourceParityTests.test_different_commit_is_rejected_even_with_same_tree) ... ok
+test_different_expected_tree_is_rejected (test_source_parity.SourceParityTests.test_different_expected_tree_is_rejected) ... ok
+test_dirty_tracked_source_is_rejected (test_source_parity.SourceParityTests.test_dirty_tracked_source_is_rejected) ... ok
+test_empty_resource_list_requires_explicit_scope (test_source_parity.SourceParityTests.test_empty_resource_list_requires_explicit_scope) ... ok
+test_exact_git_identity_and_materialization (test_source_parity.SourceParityTests.test_exact_git_identity_and_materialization) ... ok
+test_executable_mode_is_preserved (test_source_parity.SourceParityTests.test_executable_mode_is_preserved) ... ok
+test_github_lookup_requires_exact_returned_commit (test_source_parity.SourceParityTests.test_github_lookup_requires_exact_returned_commit) ... ok
+test_materialized_binary_changed_after_snapshot_is_rejected (test_source_parity.SourceParityTests.test_materialized_binary_changed_after_snapshot_is_rejected) ... ok
+test_metadata_is_not_materialized_input_acceptance (test_source_parity.SourceParityTests.test_metadata_is_not_materialized_input_acceptance) ... ok
+test_missing_and_wrong_submodule_commits_are_rejected (test_source_parity.SourceParityTests.test_missing_and_wrong_submodule_commits_are_rejected) ... ok
+test_missing_materialized_file_is_rejected (test_source_parity.SourceParityTests.test_missing_materialized_file_is_rejected) ... ok
+test_missing_provenance_inventory_is_rejected (test_source_parity.SourceParityTests.test_missing_provenance_inventory_is_rejected) ... ok
+test_missing_resource_and_duplicate_resource_are_rejected (test_source_parity.SourceParityTests.test_missing_resource_and_duplicate_resource_are_rejected) ... ok
+test_resource_bytes_and_source_binding (test_source_parity.SourceParityTests.test_resource_bytes_and_source_binding) ... ok
+test_resource_hash_and_size_mismatch (test_source_parity.SourceParityTests.test_resource_hash_and_size_mismatch) ... ok
+test_resource_symlink_escape_is_rejected (test_source_parity.SourceParityTests.test_resource_symlink_escape_is_rejected) ... ok
+test_run_url_cannot_refer_to_a_different_recorded_run (test_source_parity.SourceParityTests.test_run_url_cannot_refer_to_a_different_recorded_run) ... ok
+test_two_distinct_platforms_with_equal_source_and_inputs_pass (test_source_parity.SourceParityTests.test_two_distinct_platforms_with_equal_source_and_inputs_pass) ... ok
+test_unmaterialized_lfs_pointer_is_rejected_then_exact_payload_passes (test_source_parity.SourceParityTests.test_unmaterialized_lfs_pointer_is_rejected_then_exact_payload_passes) ... ok
+test_unsafe_paths_are_rejected (test_source_parity.SourceParityTests.test_unsafe_paths_are_rejected) ... ok
+test_unverified_or_same_provider_evidence_is_rejected (test_source_parity.SourceParityTests.test_unverified_or_same_provider_evidence_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.719s
+
+OK

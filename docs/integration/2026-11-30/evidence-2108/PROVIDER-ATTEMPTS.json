@@ -1,0 +1,51 @@
+{
+  "schema": "lumo.provider-attempt-evidence/v1",
+  "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+  "source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+  "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "version": "0.15.23+2108",
+  "gitlab": {
+    "configuration_commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+    "pipeline": 3131132989,
+    "pipeline_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989",
+    "job": 18478194985,
+    "job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985",
+    "status": "failed",
+    "failure_reason": "ci_quota_exceeded",
+    "started_at": null,
+    "runner": null,
+    "artifacts": [],
+    "bridge_status": "skipped",
+    "downstream_pipeline": null,
+    "source_readback": {
+      "source": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "config": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "source_entries": 10843,
+      "gitlab_entries": 10850,
+      "only_differences": [
+        ".gitlab-ci.yml",
+        ".gitlab/ci/host.yml"
+      ]
+    }
+  },
+  "github": {
+    "run_id": 46373915357,
+    "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46373915357",
+    "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "status": "completed",
+    "conclusion": "failure",
+    "first_job": 141696884704,
+    "recorded_steps": null,
+    "apk_job": 141696899410,
+    "apk_job_conclusion": "skipped",
+    "first_job_log": "404 BlobNotFound",
+    "underlying_failure_cause": "Not established by available provider evidence; no billing or quota claim"
+  },
+  "apk": {
+    "created": false,
+    "bytes": null,
+    "sha256": null,
+    "download_url": null
+  },
+  "release_accepted": false
+}

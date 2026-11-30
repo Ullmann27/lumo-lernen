@@ -1,0 +1,496 @@
+{
+  "schema": "lumo.integration-delivery-status/v1",
+  "version": "0.15.23+2108",
+  "status": "IMPLEMENTED_SOURCE_WITH_DOCUMENTED_DELIVERY_BLOCKERS",
+  "host_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+  "host_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+  "gitlab_configuration_commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+  "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "native_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "expected_signer_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "apk": {
+    "created": false,
+    "bytes": null,
+    "sha256": null,
+    "download_url": null
+  },
+  "independent_reviews": [
+    {
+      "number": 1,
+      "scope": "source, CI, permissions and version occupancy",
+      "repository": "Ullmann27/lumo-lernen",
+      "commit": "45204115e4ca92f8e08a3618e28fd97cca4c2d97",
+      "path": "docs/integration/2026-11-30/independent-review-1-source-ci.json"
+    },
+    {
+      "number": 2,
+      "scope": "UI, profiles, storage and release gates",
+      "repository": "Ullmann27/lumo-lernen",
+      "commit": "d1e30aac30563e33fd01fb8c392e1d684d0cab10",
+      "path": "docs/integration/2026-11-30/reviews/review-2-76560d1.md"
+    },
+    {
+      "number": 3,
+      "scope": "native resources, export and host packaging binding",
+      "repository": "Ullmann27/lumo-godot",
+      "commit": "801b337dd47aa8921ea3066d9264d95462e9459d",
+      "path": "docs/quality_refresh/evidence/native-source-8bb33fd-20261130/independent-review-3-native-export.json"
+    }
+  ],
+  "native_content": {
+    "track_catalog": [
+      {
+        "course_revision": "20261129-r2",
+        "id": "sonnenhafen",
+        "name": "Sonnenhafen",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "",
+        "id": "zauberwald",
+        "name": "Zauberwald",
+        "record_revision": "p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "bergwelt",
+        "name": "Himmelsinseln",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "holo_city",
+        "name": "Holo City",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "crystal_canyon",
+        "name": "Kristall-Canyon",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "jungle_temple",
+        "name": "Dschungel-Tempel",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "candy_cloud",
+        "name": "Candy Cloud Circuit",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "volcano_night",
+        "name": "Volcano Night Run",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "winter_sprint",
+        "name": "Winter-Sprint",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "galaxy_ringway",
+        "name": "Galaxy Ringway",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "desert_drift",
+        "name": "Desert Dune Drift",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "learning_lab",
+        "name": "Funkel-Labor",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "jungle_emerald_3600",
+        "name": "Dschungelherz",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "",
+        "id": "riesengarten_2400",
+        "name": "Riesengarten",
+        "record_revision": "p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "windwerk_3000",
+        "name": "Lumos Windwerk",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "vulkanexpress_3100",
+        "name": "Vulkanexpress",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "wolkensturm_3300",
+        "name": "Wolkensturm",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "kristallflut_2800",
+        "name": "Kristallflut",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r3",
+        "id": "apex_lagune",
+        "name": "Apex-Lagune",
+        "record_revision": "c20261129-r3_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "tiefenrausch",
+        "name": "Tiefenrausch",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      }
+    ],
+    "fleet24": [
+      {
+        "id": "comet",
+        "name": "Comet"
+      },
+      {
+        "id": "gecko_velo",
+        "name": "Gecko Velo"
+      },
+      {
+        "id": "boru_rally",
+        "name": "Boru Rally"
+      },
+      {
+        "id": "glider",
+        "name": "Glider"
+      },
+      {
+        "id": "nala_comet",
+        "name": "Nala Comet"
+      },
+      {
+        "id": "noa_tide",
+        "name": "Noa Tide"
+      },
+      {
+        "id": "iva_aurora",
+        "name": "Iva Aurora"
+      },
+      {
+        "id": "turbo",
+        "name": "Aurora GT"
+      },
+      {
+        "id": "zuri_volt",
+        "name": "Zuri Volt"
+      },
+      {
+        "id": "blitz",
+        "name": "Blitz"
+      },
+      {
+        "id": "terra",
+        "name": "Terra"
+      },
+      {
+        "id": "koloss",
+        "name": "Koloss"
+      },
+      {
+        "id": "phantom",
+        "name": "Phantom"
+      },
+      {
+        "id": "stella",
+        "name": "Stella"
+      },
+      {
+        "id": "kupferpfeil",
+        "name": "Kupferpfeil"
+      },
+      {
+        "id": "duenenspur",
+        "name": "Dünenspur"
+      },
+      {
+        "id": "schneewacht",
+        "name": "Schneewacht"
+      },
+      {
+        "id": "kristallfalter",
+        "name": "Kristallfalter"
+      },
+      {
+        "id": "hafenflitzer",
+        "name": "Hafenflitzer"
+      },
+      {
+        "id": "glutstrom",
+        "name": "Glutstrom"
+      },
+      {
+        "id": "wolkenkurier",
+        "name": "Wolkenkurier"
+      },
+      {
+        "id": "mooslaeufer",
+        "name": "Moosläufer"
+      },
+      {
+        "id": "mondsprint",
+        "name": "Mondsprint"
+      },
+      {
+        "id": "werkmeister",
+        "name": "Werkmeister"
+      }
+    ],
+    "retained_unchanged_from_previous_host_pin": [
+      {
+        "path": "scripts/games/kart_fleet.gd",
+        "baseline_blob": "aea8088b26b1cb4fa3098f5f210d6d3822356bd4",
+        "final_blob": "aea8088b26b1cb4fa3098f5f210d6d3822356bd4",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_fleet_dressing.gd",
+        "baseline_blob": "7d6cc82d984919fe328dd8f54f6f396d23bdc00d",
+        "final_blob": "7d6cc82d984919fe328dd8f54f6f396d23bdc00d",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_menu.gd",
+        "baseline_blob": "5ce30db6019562a55f89fa7f26039a0762397481",
+        "final_blob": "5ce30db6019562a55f89fa7f26039a0762397481",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_showroom.gd",
+        "baseline_blob": "5122dbb4acc42ad1172d937518db7f7ca669d8c1",
+        "final_blob": "5122dbb4acc42ad1172d937518db7f7ca669d8c1",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_interior.gd",
+        "baseline_blob": "bf694c3f20116869a26117fef0a913c24e865479",
+        "final_blob": "bf694c3f20116869a26117fef0a913c24e865479",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_intro.gd",
+        "baseline_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da",
+        "final_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_reference_landing.gd",
+        "baseline_blob": "e38f07a4aea0873ce2c12b2c89391b79e62e43ce",
+        "final_blob": "e38f07a4aea0873ce2c12b2c89391b79e62e43ce",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_spatial_menu.gd",
+        "baseline_blob": "b38fd221d7cf02738e22055b719b06aa4f867257",
+        "final_blob": "b38fd221d7cf02738e22055b719b06aa4f867257",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_spatial_landing.gd",
+        "baseline_blob": "976b35e945d8214a0a00f4698a98b2d244e4e975",
+        "final_blob": "976b35e945d8214a0a00f4698a98b2d244e4e975",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/star_collect_game.gd",
+        "baseline_blob": "b213f2c22925953cbde632eaa40e372d2f4c9fb5",
+        "final_blob": "b213f2c22925953cbde632eaa40e372d2f4c9fb5",
+        "unchanged": true
+      }
+    ],
+    "retained_audio": "24 motor profiles with 50 prepared WAV sample files; five licensed music slots. Motor/music manifest blobs are identical to the previous host pin 67ba. Their production integration is retained and tested, not newly created in this task.",
+    "new_vs_previous_host_pin": [
+      "Apex-Lagune 20261129-r3 and Tiefenrausch 20261129-r2 merged with the previous 18-course/fleet/audio lineage.",
+      "Reference course geometry, architecture, water/loop/shark/drift runtime, camera/minimap/compass integration and measured path/time speed windows.",
+      "Revised course/physics record namespaces preserve previous saves and records.",
+      "Confirmed brake-feedback/material ownership/LOD repairs from the independent native line, with original resource bindings preserved.",
+      "NextGen learning exit guard, and bounded actual audio teardown in Sternenjagd/Jump tests.",
+      "Durable GitHub/GitLab instructions, source/release provenance policies and verifiers, plus actual-source QA and a bounded real-renderer smoke test."
+    ],
+    "no_claim_of_new_creation": [
+      "Existing 24 vehicle designs, garage, racing menu/intro, music and motor sample collection were preserved from earlier development.",
+      "Existing World/building/Stars/Jump/Quiz/Rhythm/chess/cards/logic/Learning resources were retained; this review is not a device approval for every scene."
+    ],
+    "coordination": "Reviewed and integrated remote development handoffs/commits from PR #234, #235, #238 and #239. No claim of a directly sent message to another development chat."
+  },
+  "local_validation": {
+    "schema": "lumo.local-validation-record/v1",
+    "recorded_at": "2026-11-30T07:37:10.037637+00:00",
+    "host_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "host_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "scope": "Local source, packaging and CI regression tests; no new APK or Android device acceptance",
+    "tracked_clean": true,
+    "tests": [
+      {
+        "scope": "source parity",
+        "passed": 24,
+        "log": "host-source-parity-24.log",
+        "source": "final A"
+      },
+      {
+        "scope": "shared completion and provenance gates",
+        "passed": 68,
+        "log": "host-shared-gates-68.log",
+        "source": "final A"
+      },
+      {
+        "scope": "GitLab adapter",
+        "passed": 62,
+        "log": "host-adapter-62.log",
+        "source": "final A"
+      },
+      {
+        "scope": "packaging",
+        "passed": 96,
+        "log": "host-packaging-96.log",
+        "source": "final A"
+      }
+    ],
+    "report_field_note": "The original verify_port RESULT source_commit field records host_base_commit fca481f76bddcd1512cd18c3aac609b752b47bba, not the actual tested HEAD. Actual tested HEAD is recorded above; original output is preserved without rewriting.",
+    "android_device_acceptance": false,
+    "apk_created": false,
+    "dual_platform_release_accepted": false
+  },
+  "provider_attempts": {
+    "schema": "lumo.provider-attempt-evidence/v1",
+    "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "version": "0.15.23+2108",
+    "gitlab": {
+      "configuration_commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "pipeline": 3131132989,
+      "pipeline_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989",
+      "job": 18478194985,
+      "job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985",
+      "status": "failed",
+      "failure_reason": "ci_quota_exceeded",
+      "started_at": null,
+      "runner": null,
+      "artifacts": [],
+      "bridge_status": "skipped",
+      "downstream_pipeline": null,
+      "source_readback": {
+        "source": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+        "config": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+        "source_entries": 10843,
+        "gitlab_entries": 10850,
+        "only_differences": [
+          ".gitlab-ci.yml",
+          ".gitlab/ci/host.yml"
+        ]
+      }
+    },
+    "github": {
+      "run_id": 46373915357,
+      "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46373915357",
+      "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "status": "completed",
+      "conclusion": "failure",
+      "first_job": 141696884704,
+      "recorded_steps": null,
+      "apk_job": 141696899410,
+      "apk_job_conclusion": "skipped",
+      "first_job_log": "404 BlobNotFound",
+      "underlying_failure_cause": "Not established by available provider evidence; no billing or quota claim"
+    },
+    "apk": {
+      "created": false,
+      "bytes": null,
+      "sha256": null,
+      "download_url": null
+    },
+    "release_accepted": false
+  },
+  "blocking_categories": {
+    "infrastructure": [
+      "GitLab ci_quota_exceeded before runner start",
+      "GitHub first producer failed before recorded steps; root cause unavailable",
+      "Checked GitLab hosted runners lack KVM; local environment lacks Android/Flutter SDK and adequate currently available persistent build storage"
+    ],
+    "permissions_and_mirroring": [
+      "Private native inbound CI_JOB_TOKEN allowlist not readable/writable through available connector",
+      "Original final host and native Git objects not mirrored to both GitLab remotes; scheduling commit B is not A"
+    ],
+    "remaining_proof_implementation": [
+      "post-integration-three-sweeps mandatory machine-evidence producer is not wired; the three saved source reviews do not satisfy it automatically",
+      "Full GitLab host:acceptance-proof archive producer required by final policy remains incomplete",
+      "Provider-specific proof transport size must be bounded below GitLab compressed archive limit; no new final ZIP exists"
+    ],
+    "unexecuted_candidate_acceptance": [
+      "Fresh Android library/export resolution and actual new PCK in ARM64 APK",
+      "Installation and update on target ARM64 device",
+      "All game starts, full laps, audible sound, learning UI, saving, backup/restore and offline on installed candidate",
+      "Flutter-Godot return and Android lifecycle on installed candidate"
+    ]
+  },
+  "final_functional_acceptance": false,
+  "public_release_created": false,
+  "standard_projects": [
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "github_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "github_pr": "https://github.com/Ullmann27/lumo-lernen/pull/562",
+      "gitlab_project_id": 88341389,
+      "gitlab_commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "status": "Connected; actual candidate attempt blocked by ci_quota_exceeded; exact original remote commit identity not complete"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "github_product_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+      "github_governance_commit": "eed41afc48e429a344e3a5d91b5ad5224f6a1988",
+      "github_pr": "https://github.com/Ullmann27/lumo-godot/pull/245",
+      "gitlab_project_id": 89650561,
+      "gitlab_commit": "781f9b04c99b0f273967bb8e0f0011a3c6949e47",
+      "gitlab_branch": "governance/source-standard-20261130",
+      "gitlab_merge_request": 2,
+      "new_files": 15,
+      "source_files_overwritten": false,
+      "tests_passed": 52,
+      "skipped_pipelines": [
+        3131188779,
+        3131190614
+      ],
+      "executed_jobs": 0,
+      "status": "Additive standard connected and read back; original complete native commit not yet mirrored"
+    },
+    {
+      "repository": "Ullmann27/Imperathen",
+      "github_commit": "77ef53d2dc084677d4dd77216ad4f0d0dfbcb0be",
+      "github_pr": "https://github.com/Ullmann27/Imperathen/pull/226",
+      "gitlab_project_id": 89577832,
+      "gitlab_commit": "5770b64c5abc0105d11a464d79683e23da5d889f",
+      "gitlab_branch": "ci/source-standard-migration-20261130",
+      "tests_passed": 10,
+      "skipped_pipelines": [
+        3131083932
+      ],
+      "executed_jobs": 0,
+      "status": "Additive root include connected; four existing nullstand jobs preserved; common original commit not yet mirrored"
+    }
+  ]
+}

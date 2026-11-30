@@ -1,0 +1,890 @@
+{
+  "schema": "lumo.integration-review/v1",
+  "review_id": "3-native-source-resource-export",
+  "reviewed_at_utc": "2026-11-30T07:38:03Z",
+  "reviewer_scope": "Independent review of frozen host packaging/source contract; native integration and its actual local execution evidence were produced by this native task. No claim of three separate device executions.",
+  "outcome": "REVIEW_COMPLETED_WITH_DELIVERY_BLOCKERS",
+  "new_confirmed_product_defects": [],
+  "source": {
+    "host_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "host_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "native_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+    "previous_host_native_pin": "67ba1b0e516bb685dbbb84350f180715a0213077",
+    "version": "0.15.23+2108",
+    "gitlab_configuration_commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9"
+  },
+  "reviewed_contracts": {
+    "exact_pins": "Host config, source-contract and candidate request identify the same native revision. GitLab native checkout independently verifies the exact Git commit/tree and a clean checkout; no moving branch fallback.",
+    "source_identity": "Canonical source commit/tree remain separate from the GitLab scheduling/configuration commit. The final dual-provider gate is not relaxed by this review.",
+    "engine": {
+      "version": "4.6.3.stable.official.7d41c59c4",
+      "local_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+      "official_zip_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3"
+    },
+    "android_engine": "Host prepare_embedded_games.py declares org.godotengine:godot:4.6.3.stable. The unified application uses the Godot Android library plus --export-pack Android; it does not ship the standalone native Android template APK. Resolved AAR/library checksums and actual Android execution are pending a real build.",
+    "pck_export": "export_embedded_game.py requires the exact native source revision, rejects dirty source work, imports from source, runs --export-pack Android, checks GDPC header and engine 4.6.3, records actual PCK SHA256/size, then rejects any unexplained tracked/import changes.",
+    "pck_expectations": "Android preset exports all production resources and explicitly includes relevant JSON manifests, attribution, music/motor manifests and OGV clips. It excludes tools, tests, docs, art and historical evidence. Source counts below are NOT claims about an exported PCK.",
+    "actual_apk_gate": "verify_test_apk_candidate.py reads the PCK and source JSON from the built APK, compares the actual SHA256/size and source identity across ARM64 and internal x86_64 test builds. PCK runtime probes execute with --main-pack in a separate empty directory; catalog20, selection, StartHero, fleet, vehicle and audio gates exercise packaged production resources.",
+    "signing_identity": {
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "exported_candidate_abis": [
+        "arm64-v8a"
+      ],
+      "actual_apk_verified": false
+    },
+    "save_compatibility": "No profile identity/package/signing migration introduced by native integration. New per-course/physics record namespaces preserve old keys rather than overwriting them. A real Android upgrade/backup/restore test is still required.",
+    "sternenjagd": "Intentional no-learning-currency behavior preserved. star_collect_game.gd:10 documents no learning stars; durchspiel test:162 requires rewards.is_empty(). Best time is scoped to childKey SHA256 section of user://lumo_sternenjagd.cfg."
+  },
+  "source_asset_inventory": {
+    "scope": "Counts are canonical tracked Git blobs, including source reference assets that the export preset intentionally excludes. Runtime/tool checkout bytes were checked against Git blobs before fresh import. The 8bb follow-up modifies only a diagnostic matrix; all asset blobs are identical to the inspected 72843 tree.",
+    "counts": {
+      "all_tracked_files": {
+        "count": 10109,
+        "bytes": 1321731742
+      },
+      "assets_files": {
+        "count": 3424,
+        "bytes": 586366663
+      },
+      "tracked_glb": {
+        "count": 918,
+        "bytes": 471530284
+      },
+      "assets_glb": {
+        "count": 903,
+        "bytes": 402160948
+      },
+      "shader_files": {
+        "count": 110,
+        "bytes": 204542
+      },
+      "asset_textures_raster": {
+        "count": 853,
+        "bytes": 114960474
+      },
+      "asset_images_vector": {
+        "count": 22,
+        "bytes": 16006
+      },
+      "asset_audio": {
+        "count": 361,
+        "bytes": 50259353
+      },
+      "asset_video": {
+        "count": 3,
+        "bytes": 5012342
+      },
+      "asset_manifest_json": {
+        "count": 47,
+        "bytes": 850298
+      },
+      "feedback_resources": {
+        "count": 42,
+        "bytes": 2081871
+      },
+      "lod_glb": {
+        "count": 28,
+        "bytes": 14317124
+      },
+      "original_meshy_glb": {
+        "count": 14,
+        "bytes": 55479512
+      },
+      "driver_glb": {
+        "count": 27,
+        "bytes": 63988772
+      }
+    },
+    "audio_formats": {
+      "ogg": 259,
+      "wav": 102
+    },
+    "shader_files": {
+      "shader": 107,
+      "includes": 3
+    },
+    "critical_manifests": [
+      {
+        "path": "assets/kart/production/meshy/manifest.json",
+        "bytes": 3493,
+        "sha256": "763df5822780b995ceff8b87d927341374141fb3aa8b3a3d6dda4add49c25f31",
+        "vehicles": 14
+      },
+      {
+        "path": "assets/kart/production/meshy_lods/manifest.json",
+        "bytes": 147650,
+        "sha256": "2cd522fcab5a298e7524fc67a97ffab13ff7a9f42bd4c29a6b7236b6a221cdd3",
+        "vehicles": 14
+      },
+      {
+        "path": "assets/kart/production/meshy_feedback/manifest.json",
+        "bytes": 26916,
+        "sha256": "9e2581a67ab7c14bb7282c94a96fd3170911e968c9c58e412f0bbacc5b195c0e",
+        "vehicles": 14
+      },
+      {
+        "path": "assets/audio/kart/motors/manifest.json",
+        "bytes": 82680,
+        "sha256": "9c63e4e14c745e3ee5c71c03dfb0edddf15aa3e0dd70e44d33a578b73c6ca65d",
+        "profiles": 24,
+        "sample_files": 50
+      },
+      {
+        "path": "assets/audio/kart/music_refresh/manifest.json",
+        "bytes": 10731,
+        "sha256": "ceedc95225fa6886ef2e46a5b7e73bdd96b114beb03b7bd284613ba29b930e80",
+        "tracks": [
+          {
+            "slot": "menu",
+            "title": "Sunny City",
+            "output_file": "menu.ogg",
+            "output_sha256": "297dce96faeabc2d2623665310ececc0a1182bb34c1b5e079e8bb90355b70c12"
+          },
+          {
+            "slot": "coast",
+            "title": "Cool Highway [Remake]",
+            "output_file": "coast.ogg",
+            "output_sha256": "b8b0b2fcb96d00b5dc1c1aea6ff4d1d5cc303b48f05a9f642319a2ef00dd8ac1"
+          },
+          {
+            "slot": "forest",
+            "title": "Joyful Jungle",
+            "output_file": "forest.ogg",
+            "output_sha256": "800ec4f1e017ebd30d7d7056408dead2ab45f7e3e28b536911167f721cef2a0a"
+          },
+          {
+            "slot": "mountain",
+            "title": "Hot Roadway [Remake]",
+            "output_file": "mountain.ogg",
+            "output_sha256": "6b6caeeff15704e638670f0c7f0fc5e3e1082658d8cd2391537cda7ad0783637"
+          },
+          {
+            "slot": "neon",
+            "title": "Pure Raceway",
+            "output_file": "neon.ogg",
+            "output_sha256": "b00b724f77e0ba319a9b97380e8e501a0b15d7b4b12d92c8ada8983e286e2ff9"
+          }
+        ]
+      },
+      {
+        "path": "assets/kart/production/drivers/manifest.json",
+        "bytes": 68436,
+        "sha256": "7bed0f0ab2a29301c8671cae84e006458e0d1650d9ded2fcc9d915779d7b8276",
+        "drivers": 9
+      }
+    ],
+    "feedback_binding": {
+      "families": 14,
+      "prepared_resources": 42,
+      "verified_generator_and_output_hashes": 45,
+      "runtime_sha256": "ea57e6099ec32cfe2b58b027ab7654e392119baa0974ef5aef6a812105bde711",
+      "geometry_material_mount_uid_bytes_preserved": true
+    },
+    "exported_pck_bytes": null,
+    "exported_pck_sha256": null,
+    "apk_bytes": null,
+    "apk_sha256": null
+  },
+  "included_content": {
+    "track_catalog": [
+      {
+        "course_revision": "20261129-r2",
+        "id": "sonnenhafen",
+        "name": "Sonnenhafen",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "",
+        "id": "zauberwald",
+        "name": "Zauberwald",
+        "record_revision": "p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "bergwelt",
+        "name": "Himmelsinseln",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "holo_city",
+        "name": "Holo City",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "crystal_canyon",
+        "name": "Kristall-Canyon",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "jungle_temple",
+        "name": "Dschungel-Tempel",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "candy_cloud",
+        "name": "Candy Cloud Circuit",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "volcano_night",
+        "name": "Volcano Night Run",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "winter_sprint",
+        "name": "Winter-Sprint",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "galaxy_ringway",
+        "name": "Galaxy Ringway",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "desert_drift",
+        "name": "Desert Dune Drift",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "learning_lab",
+        "name": "Funkel-Labor",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "jungle_emerald_3600",
+        "name": "Dschungelherz",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "",
+        "id": "riesengarten_2400",
+        "name": "Riesengarten",
+        "record_revision": "p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "windwerk_3000",
+        "name": "Lumos Windwerk",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "vulkanexpress_3100",
+        "name": "Vulkanexpress",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "wolkensturm_3300",
+        "name": "Wolkensturm",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "kristallflut_2800",
+        "name": "Kristallflut",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r3",
+        "id": "apex_lagune",
+        "name": "Apex-Lagune",
+        "record_revision": "c20261129-r3_p20261129-r2"
+      },
+      {
+        "course_revision": "20261129-r2",
+        "id": "tiefenrausch",
+        "name": "Tiefenrausch",
+        "record_revision": "c20261129-r2_p20261129-r2"
+      }
+    ],
+    "fleet24": [
+      {
+        "id": "comet",
+        "name": "Comet"
+      },
+      {
+        "id": "gecko_velo",
+        "name": "Gecko Velo"
+      },
+      {
+        "id": "boru_rally",
+        "name": "Boru Rally"
+      },
+      {
+        "id": "glider",
+        "name": "Glider"
+      },
+      {
+        "id": "nala_comet",
+        "name": "Nala Comet"
+      },
+      {
+        "id": "noa_tide",
+        "name": "Noa Tide"
+      },
+      {
+        "id": "iva_aurora",
+        "name": "Iva Aurora"
+      },
+      {
+        "id": "turbo",
+        "name": "Aurora GT"
+      },
+      {
+        "id": "zuri_volt",
+        "name": "Zuri Volt"
+      },
+      {
+        "id": "blitz",
+        "name": "Blitz"
+      },
+      {
+        "id": "terra",
+        "name": "Terra"
+      },
+      {
+        "id": "koloss",
+        "name": "Koloss"
+      },
+      {
+        "id": "phantom",
+        "name": "Phantom"
+      },
+      {
+        "id": "stella",
+        "name": "Stella"
+      },
+      {
+        "id": "kupferpfeil",
+        "name": "Kupferpfeil"
+      },
+      {
+        "id": "duenenspur",
+        "name": "Dünenspur"
+      },
+      {
+        "id": "schneewacht",
+        "name": "Schneewacht"
+      },
+      {
+        "id": "kristallfalter",
+        "name": "Kristallfalter"
+      },
+      {
+        "id": "hafenflitzer",
+        "name": "Hafenflitzer"
+      },
+      {
+        "id": "glutstrom",
+        "name": "Glutstrom"
+      },
+      {
+        "id": "wolkenkurier",
+        "name": "Wolkenkurier"
+      },
+      {
+        "id": "mooslaeufer",
+        "name": "Moosläufer"
+      },
+      {
+        "id": "mondsprint",
+        "name": "Mondsprint"
+      },
+      {
+        "id": "werkmeister",
+        "name": "Werkmeister"
+      }
+    ],
+    "retained_unchanged_from_previous_host_pin": [
+      {
+        "path": "scripts/games/kart_fleet.gd",
+        "baseline_blob": "aea8088b26b1cb4fa3098f5f210d6d3822356bd4",
+        "final_blob": "aea8088b26b1cb4fa3098f5f210d6d3822356bd4",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_fleet_dressing.gd",
+        "baseline_blob": "7d6cc82d984919fe328dd8f54f6f396d23bdc00d",
+        "final_blob": "7d6cc82d984919fe328dd8f54f6f396d23bdc00d",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_menu.gd",
+        "baseline_blob": "5ce30db6019562a55f89fa7f26039a0762397481",
+        "final_blob": "5ce30db6019562a55f89fa7f26039a0762397481",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_showroom.gd",
+        "baseline_blob": "5122dbb4acc42ad1172d937518db7f7ca669d8c1",
+        "final_blob": "5122dbb4acc42ad1172d937518db7f7ca669d8c1",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_garage_interior.gd",
+        "baseline_blob": "bf694c3f20116869a26117fef0a913c24e865479",
+        "final_blob": "bf694c3f20116869a26117fef0a913c24e865479",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_intro.gd",
+        "baseline_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da",
+        "final_blob": "07ed75f248b4bcb695a110f070c0b48c4e64d9da",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_reference_landing.gd",
+        "baseline_blob": "e38f07a4aea0873ce2c12b2c89391b79e62e43ce",
+        "final_blob": "e38f07a4aea0873ce2c12b2c89391b79e62e43ce",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_spatial_menu.gd",
+        "baseline_blob": "b38fd221d7cf02738e22055b719b06aa4f867257",
+        "final_blob": "b38fd221d7cf02738e22055b719b06aa4f867257",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/kart_spatial_landing.gd",
+        "baseline_blob": "976b35e945d8214a0a00f4698a98b2d244e4e975",
+        "final_blob": "976b35e945d8214a0a00f4698a98b2d244e4e975",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/games/star_collect_game.gd",
+        "baseline_blob": "b213f2c22925953cbde632eaa40e372d2f4c9fb5",
+        "final_blob": "b213f2c22925953cbde632eaa40e372d2f4c9fb5",
+        "unchanged": true
+      }
+    ],
+    "retained_audio": "24 motor profiles with 50 prepared WAV sample files; five licensed music slots. Motor/music manifest blobs are identical to the previous host pin 67ba. Their production integration is retained and tested, not newly created in this task.",
+    "new_vs_previous_host_pin": [
+      "Apex-Lagune 20261129-r3 and Tiefenrausch 20261129-r2 merged with the previous 18-course/fleet/audio lineage.",
+      "Reference course geometry, architecture, water/loop/shark/drift runtime, camera/minimap/compass integration and measured path/time speed windows.",
+      "Revised course/physics record namespaces preserve previous saves and records.",
+      "Confirmed brake-feedback/material ownership/LOD repairs from the independent native line, with original resource bindings preserved.",
+      "NextGen learning exit guard, and bounded actual audio teardown in Sternenjagd/Jump tests.",
+      "Durable GitHub/GitLab instructions, source/release provenance policies and verifiers, plus actual-source QA and a bounded real-renderer smoke test."
+    ],
+    "no_claim_of_new_creation": [
+      "Existing 24 vehicle designs, garage, racing menu/intro, music and motor sample collection were preserved from earlier development.",
+      "Existing World/building/Stars/Jump/Quiz/Rhythm/chess/cards/logic/Learning resources were retained; this review is not a device approval for every scene."
+    ],
+    "coordination": "Reviewed and integrated remote development handoffs/commits from PR #234, #235, #238 and #239. No claim of a directly sent message to another development chat."
+  },
+  "actual_local_execution": {
+    "evidence_commit": "8dd5f2a8da32f2e7a255f82c6066e5c6a6c112ec",
+    "evidence_url": "https://github.com/Ullmann27/lumo-godot/blob/8dd5f2a8da32f2e7a255f82c6066e5c6a6c112ec/docs/quality_refresh/evidence/native-source-8bb33fd-20261130/local-source-validation.json",
+    "runtime_tool_blobs_verified": 6174,
+    "fresh_import_passed": true,
+    "static_passes": 120,
+    "static_warnings": 0,
+    "static_failures": 0,
+    "python_regressions_passed": 64,
+    "integration_suites": [
+      {
+        "test": "kart_catalog_manifest",
+        "exit_code": 0,
+        "seconds": 0.491
+      },
+      {
+        "test": "kart_reference_speed_measurement_regression",
+        "exit_code": 0,
+        "seconds": 0.508
+      },
+      {
+        "test": "kart_speed_measurement_regression",
+        "exit_code": 0,
+        "seconds": 0.3
+      },
+      {
+        "test": "kart_meshy_assets_regression",
+        "exit_code": 0,
+        "seconds": 7.749
+      },
+      {
+        "test": "kart_cinema_kart_regression",
+        "exit_code": 0,
+        "seconds": 3.893
+      },
+      {
+        "test": "star_collect_durchspiel_regression",
+        "exit_code": 0,
+        "seconds": 12.842
+      },
+      {
+        "test": "jump_regression",
+        "exit_code": 0,
+        "seconds": 4.826
+      },
+      {
+        "test": "host_bridge_regression",
+        "exit_code": 0,
+        "seconds": 8.749
+      },
+      {
+        "test": "kart_production_menu_regression",
+        "exit_code": 0,
+        "seconds": 18.921
+      },
+      {
+        "test": "kart_start_hero_regression",
+        "exit_code": 0,
+        "seconds": 20.558
+      },
+      {
+        "test": "kart_fleet_regression",
+        "exit_code": 0,
+        "seconds": 45.574
+      },
+      {
+        "test": "kart_track_selection_regression",
+        "exit_code": 0,
+        "seconds": 121.334
+      }
+    ],
+    "track_selection": {
+      "checks": 192,
+      "actual_starts": 36,
+      "courses": 20
+    },
+    "full_races": {
+      "count": 20,
+      "laps_each": 2,
+      "checkpoints_each": 16,
+      "resets_each": 0,
+      "wall_contacts_each": 0,
+      "driver": "Deterministic input-only steering/throttle/brake through actual production physics; no transform teleport or finish injection.",
+      "races": [
+        {
+          "track": "sonnenhafen",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 77.0499999999969,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "zauberwald",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 81.73333333333,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "bergwelt",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 84.2333333333298,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "holo_city",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 80.7666666666634,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "crystal_canyon",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 79.4666666666634,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "jungle_temple",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 83.4166666666632,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "candy_cloud",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 79.5499999999968,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "volcano_night",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 81.1999999999967,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "winter_sprint",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 82.9666666666632,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "galaxy_ringway",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 81.1166666666633,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "desert_drift",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 82.9499999999966,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "learning_lab",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 80.4499999999967,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "jungle_emerald_3600",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 149.966666666678,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "riesengarten_2400",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 105.616666666662,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "windwerk_3000",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 124.949999999994,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "vulkanexpress_3100",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 129.999999999996,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "wolkensturm_3300",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 138.783333333336,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "kristallflut_2800",
+          "track_revision": "not_reference_course",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 116.949999999995,
+          "loops_completed": 0,
+          "measured_peak_ratio": null,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "apex_lagune",
+          "track_revision": "20261129-r3",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 156.500000000017,
+          "loops_completed": 0,
+          "measured_peak_ratio": 0,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        },
+        {
+          "track": "tiefenrausch",
+          "track_revision": "20261129-r2",
+          "finished": true,
+          "checkpoints": 16,
+          "resets": 0,
+          "simulated_seconds": 205.283333333375,
+          "loops_completed": 2,
+          "measured_peak_ratio": 4.99772997651584,
+          "wall_contacts": 0,
+          "kind": "whole_race_input_only"
+        }
+      ]
+    },
+    "tiefenrausch": {
+      "physical_loops": 2,
+      "measured_peak_ratio": 4.99772997651584
+    },
+    "winter": {
+      "actual_ice_capture_metres": 948.766885149758,
+      "required_ice_range_metres": [
+        940,
+        980
+      ],
+      "player_ice_grip": 0.18,
+      "rival_ice_grip": 0.18,
+      "dry_grip": 1
+    },
+    "limitations": [
+      "Headless physics and actual UI signal/scene tests, not screenshots or subjective graphical approval.",
+      "Real renderer smoke is implemented but not run because local display/socket access is unavailable and the provider run did not start.",
+      "No Android installation/update/round/lifecycle/offline/audio/backup/restore acceptance for candidate 2108."
+    ]
+  },
+  "actual_provider_attempts": {
+    "github": {
+      "run": 46373915357,
+      "url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46373915357",
+      "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "conclusion": "failure",
+      "first_job": 141696884704,
+      "first_job_steps": null,
+      "first_job_logs_url": null,
+      "apk_job": 141696899410,
+      "apk_job_conclusion": "skipped",
+      "cause": "No executed steps are exposed. This review cannot establish a precise GitHub billing/quota cause."
+    },
+    "gitlab": {
+      "pipeline": 3131132989,
+      "job": 18478194985,
+      "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985",
+      "failure_reason": "ci_quota_exceeded",
+      "started_at": null,
+      "runner": null,
+      "artifacts": []
+    },
+    "native_gitlab_at_review": {
+      "project": 89650561,
+      "visibility": "private",
+      "jobs_enabled": true,
+      "pipeline_count": 0,
+      "final_native_commit_available": false,
+      "exact_pin_read_result": "404 Commit Not Found",
+      "latest_inspected_repair_branch": "integration/lumo-brake-material-20261130",
+      "latest_inspected_repair_commit": "d54b6bb4ffe796032ebcb5b7be4f1ff454c2893f",
+      "root_ci_at_repair_commit": "404 File Not Found",
+      "standard_activation": "Separate additive source-standard activation requested after this review; its later commit must be reported independently. It does not establish complete native mirroring."
+    }
+  },
+  "release_accepted": false,
+  "dual_platform_accepted": false,
+  "new_apk_download_available": false,
+  "remaining_blockers": [
+    {
+      "type": "infrastructure",
+      "detail": "GitLab CI quota prevents all runner execution for the exact candidate."
+    },
+    {
+      "type": "infrastructure_unresolved",
+      "detail": "GitHub exact-source run fails before exposed work steps; actual product tests and APK job are skipped."
+    },
+    {
+      "type": "source_migration",
+      "detail": "Final native 8bb Git object is not present on the private GitLab import; public canonical checkout is a disclosed bootstrap, not completed mirroring."
+    },
+    {
+      "type": "validation",
+      "detail": "Actual PCK/APK byte size/hash/signature, new renderer result and Android install/update/full gameplay/offline/backup/restore/lifecycle evidence remain unavailable."
+    }
+  ]
+}

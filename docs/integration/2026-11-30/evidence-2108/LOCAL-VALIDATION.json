@@ -1,0 +1,39 @@
+{
+  "schema": "lumo.local-validation-record/v1",
+  "recorded_at": "2026-11-30T07:37:10.037637+00:00",
+  "host_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+  "host_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+  "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "scope": "Local source, packaging and CI regression tests; no new APK or Android device acceptance",
+  "tracked_clean": true,
+  "tests": [
+    {
+      "scope": "source parity",
+      "passed": 24,
+      "log": "host-source-parity-24.log",
+      "source": "final A"
+    },
+    {
+      "scope": "shared completion and provenance gates",
+      "passed": 68,
+      "log": "host-shared-gates-68.log",
+      "source": "final A"
+    },
+    {
+      "scope": "GitLab adapter",
+      "passed": 62,
+      "log": "host-adapter-62.log",
+      "source": "final A"
+    },
+    {
+      "scope": "packaging",
+      "passed": 96,
+      "log": "host-packaging-96.log",
+      "source": "final A"
+    }
+  ],
+  "report_field_note": "The original verify_port RESULT source_commit field records host_base_commit fca481f76bddcd1512cd18c3aac609b752b47bba, not the actual tested HEAD. Actual tested HEAD is recorded above; original output is preserved without rewriting.",
+  "android_device_acceptance": false,
+  "apk_created": false,
+  "dual_platform_release_accepted": false
+}

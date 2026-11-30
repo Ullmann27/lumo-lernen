@@ -1,0 +1,91 @@
+{
+  "schema": "lumo.report-files/v1",
+  "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+  "scope": "Integration reports and original local test logs; no APK payload",
+  "files": [
+    {
+      "name": "INTEGRATION-STATUS.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/INTEGRATION-STATUS.json",
+      "bytes": 17594,
+      "sha256": "db2751b251cb319478eaae3db9419fc688b1ac38e0697a8937d06d14b9cb40ab"
+    },
+    {
+      "name": "LOCAL-VALIDATION.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/LOCAL-VALIDATION.json",
+      "bytes": 1338,
+      "sha256": "1315fb86f95dfd51658f8f7cf8f492e1fc19560b13781de8a5535487ace500af"
+    },
+    {
+      "name": "LUMO_2108_Integrationsbericht.md",
+      "path": "docs/integration/2026-11-30/DELIVERY_STATUS_2108.md",
+      "bytes": 20496,
+      "sha256": "e97aefd532a7656155a44a196beffe11c9686612b1d0d2017fcca890b801ef65"
+    },
+    {
+      "name": "PROVIDER-ATTEMPTS.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/PROVIDER-ATTEMPTS.json",
+      "bytes": 1766,
+      "sha256": "790aec23deac2d462ab980e9cc825a6ef8d7528ad780d15d64940c2ce0abc2d0"
+    },
+    {
+      "name": "host-adapter-62.log",
+      "path": "docs/integration/2026-11-30/evidence-2108/host-adapter-62.log",
+      "bytes": 11056,
+      "sha256": "265abb7f24bf8361190df7c22749ca242676651860659885cb3286131b334292"
+    },
+    {
+      "name": "host-adapter-syntax-original.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/host-adapter-syntax-original.json",
+      "bytes": 1916,
+      "sha256": "fd1737dfb91b9c98608070567a33072d7c24bd861c167eacb704fcaef010ce88"
+    },
+    {
+      "name": "host-packaging-96.log",
+      "path": "docs/integration/2026-11-30/evidence-2108/host-packaging-96.log",
+      "bytes": 56679,
+      "sha256": "751bcb04920837235d7cb23d9504440bdada2c44ecbff8678b3f23c20c8b312a"
+    },
+    {
+      "name": "host-shared-gates-68.log",
+      "path": "docs/integration/2026-11-30/evidence-2108/host-shared-gates-68.log",
+      "bytes": 12573,
+      "sha256": "06ed1c4df895a27e20d28ac41c750ff0146f92ba41493c60ad9b2cec447465d0"
+    },
+    {
+      "name": "host-source-parity-24.log",
+      "path": "docs/integration/2026-11-30/evidence-2108/host-source-parity-24.log",
+      "bytes": 3557,
+      "sha256": "4a6c914de468e70254e68207695380ccae587e90bdf94307099ea89abac2ab55"
+    },
+    {
+      "name": "independent-review-1-source-ci.json",
+      "path": "docs/integration/2026-11-30/independent-review-1-source-ci.json",
+      "bytes": 8179,
+      "sha256": "9b045dda7530d4e4dc48e3d91e1a9595f10c2fa7b5fd5a933c14a07c0bc510d7"
+    },
+    {
+      "name": "independent-review-3-native-export.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/independent-review-3-native-export.json",
+      "bytes": 30656,
+      "sha256": "264c94ed86e0837eac0569e39b466de9186ccf749534fb35a00afa4bb52c7802"
+    },
+    {
+      "name": "native-local-source-validation.json",
+      "path": "docs/integration/2026-11-30/evidence-2108/native-local-source-validation.json",
+      "bytes": 12330,
+      "sha256": "a5d98e2b6d997444d40547ab6242facf8096dc5109a081802da1ef3e0adca66e"
+    },
+    {
+      "name": "review-2-76560d1-evidence.json",
+      "path": "docs/integration/2026-11-30/reviews/review-2-76560d1-evidence.json",
+      "bytes": 19289,
+      "sha256": "30fab73b3476f0ded72cb65a619e4d5debae81d0e0dda937130285052db43fcd"
+    },
+    {
+      "name": "review-2-76560d1.md",
+      "path": "docs/integration/2026-11-30/reviews/review-2-76560d1.md",
+      "bytes": 13109,
+      "sha256": "4d1d42741f24f050400a4aa203b1f2483610e89fbe22eeecdd6f23da0be379bc"
+    }
+  ]
+}

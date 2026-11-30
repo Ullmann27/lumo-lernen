@@ -1,0 +1,429 @@
+{
+  "source_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "source_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+  "archived_product_commit": "72843cbd0a9922a424c57407ebc59f3f58cd5016",
+  "scope": "local desktop source; runtime/tool files verified against remote Git blobs; matrix-only followup applied",
+  "runtime_tool_blobs_verified": 6174,
+  "fresh_import_passed": true,
+  "static_passes": 120,
+  "static_warnings": 0,
+  "static_failures": 0,
+  "python_regressions_passed": 64,
+  "feedback_bindings_verified": 45,
+  "release_accepted": false,
+  "android_device_acceptance": false,
+  "renderer_acceptance": false,
+  "checks": [
+    {
+      "test": "kart_catalog_manifest",
+      "exit_code": 0,
+      "seconds": 0.491
+    },
+    {
+      "test": "kart_reference_speed_measurement_regression",
+      "exit_code": 0,
+      "seconds": 0.508
+    },
+    {
+      "test": "kart_speed_measurement_regression",
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "test": "kart_meshy_assets_regression",
+      "exit_code": 0,
+      "seconds": 7.749
+    },
+    {
+      "test": "kart_cinema_kart_regression",
+      "exit_code": 0,
+      "seconds": 3.893
+    },
+    {
+      "test": "star_collect_durchspiel_regression",
+      "exit_code": 0,
+      "seconds": 12.842
+    },
+    {
+      "test": "jump_regression",
+      "exit_code": 0,
+      "seconds": 4.826
+    },
+    {
+      "test": "host_bridge_regression",
+      "exit_code": 0,
+      "seconds": 8.749
+    },
+    {
+      "test": "kart_production_menu_regression",
+      "exit_code": 0,
+      "seconds": 18.921
+    },
+    {
+      "test": "kart_start_hero_regression",
+      "exit_code": 0,
+      "seconds": 20.558
+    },
+    {
+      "test": "kart_fleet_regression",
+      "exit_code": 0,
+      "seconds": 45.574
+    },
+    {
+      "test": "kart_track_selection_regression",
+      "exit_code": 0,
+      "seconds": 121.334
+    }
+  ],
+  "logs": {
+    "release-guard-tests.log": {
+      "bytes": 888,
+      "sha256": "175f8b6eb429017edb7f4b554d333813aea385ea3d509dfa355d0c674187eeda"
+    },
+    "dual-platform-tests.log": {
+      "bytes": 4090,
+      "sha256": "5080bdcd3960cf68e8261fe6988a4058e8bc408dfd632e0e0796c6dc8a8dca8c"
+    },
+    "feedback-provenance-tests.log": {
+      "bytes": 1188,
+      "sha256": "41f81ee53f85cd085a4ddf669399395aaf3d194dceed9e9b22c64f5da2fd6adc"
+    },
+    "kart_track_selection_regression.log": {
+      "bytes": 16017,
+      "sha256": "22c105cce93e72a9665069e1221a5be2936e82a2c369761b96dbcc990a0eaef5"
+    },
+    "kart_fleet_regression.log": {
+      "bytes": 8031,
+      "sha256": "1ac7a265a159f240122df1c6e44aef0a772fcdbf42e4f47514e661372f87f986"
+    },
+    "kart_start_hero_regression.log": {
+      "bytes": 2164,
+      "sha256": "7bdbd896dc3c7e4f1482b3f60ee3ab6a5a90c218e66dcaf160278725870750f7"
+    },
+    "kart_production_menu_regression.log": {
+      "bytes": 1720,
+      "sha256": "1cbb1993b9ec1772b179ee17101ca573f8b854482bd5412b52d79a0643ded7a8"
+    },
+    "host_bridge_regression.log": {
+      "bytes": 10989,
+      "sha256": "6cdd8cc6978b6c5fb852c01526c5b4b1d022bce68d68bdb7b8be1d34908e73c2"
+    },
+    "jump_regression.log": {
+      "bytes": 1553,
+      "sha256": "766a1c11d881cd48c4cc184440d538bf073bcacece520b6c67a32eaeede1507b"
+    },
+    "star_collect_durchspiel_regression.log": {
+      "bytes": 2360,
+      "sha256": "ab1dc820a0005d8491ff879cf033fecf48c470139029433b3bb90fd2f40f73ff"
+    },
+    "kart_cinema_kart_regression.log": {
+      "bytes": 608,
+      "sha256": "8fc02d46da17e813de58a4d69b1345ba4332fc947b539216d7ba16f63b1a755f"
+    },
+    "raster-verifier-tests.log": {
+      "bytes": 1218,
+      "sha256": "622ade8c063eec072c626c2229278c56ab77c7182e4d4a61043ee34d2b8cd1c4"
+    },
+    "source-parity-tests.log": {
+      "bytes": 3557,
+      "sha256": "694f60a1c9741d96fc18c9970eda00ec86bcce430c3d8cbb77ec70a130c73f17"
+    },
+    "kart_meshy_assets_regression.log": {
+      "bytes": 4840,
+      "sha256": "43ad7c61eb23b0143b941be6ef860bb10749bb5a2f243bb455d89e5858f33b5b"
+    },
+    "kart_speed_measurement_regression.log": {
+      "bytes": 561,
+      "sha256": "0f6fdabd2c172c080b7872ab15c37b638c7bf5be67e505c9952fe0c79fd678bc"
+    },
+    "kart_reference_speed_measurement_regression.log": {
+      "bytes": 543,
+      "sha256": "9c77e14cbd0c71ca646a07aad57a5902e862f28b1fd39b813a82c13586b1c184"
+    },
+    "kart_catalog_manifest.log": {
+      "bytes": 525,
+      "sha256": "58492504db1d08e023824ff81efc9cab9084f8bf9169823b2c21d6cbb131fb6d"
+    },
+    "static-validation.log": {
+      "bytes": 5621,
+      "sha256": "59a288e446f734c866ef3fe414f74c02a5cb364d978c71ac2af3b38ce8cb8cfb"
+    },
+    "import.log": {
+      "bytes": 790729,
+      "sha256": "353a8e73e4d94e7835308a0edaf89c90daeb59abb68614efb813422407711c95"
+    },
+    "races/tiefenrausch.log": {
+      "bytes": 1290,
+      "sha256": "929f4aceb8240487d1b8019ea8f5a827e5dc7863151db8fdab47ff6b13f47971"
+    },
+    "races/apex_lagune.log": {
+      "bytes": 1206,
+      "sha256": "aba7619bc1f8d4f6ff1d9dce4819b8bb2dbd26f05888df1ace05e6b462c40e5a"
+    },
+    "races/legacy.log": {
+      "bytes": 13253,
+      "sha256": "c8e1e2ef1252d70dc7fa3043f2000c1d55cac0924c241b612f1aa21f085e8737"
+    }
+  },
+  "timestamp_utc": "2026-11-30T07:24:33.038237+00:00",
+  "races": [
+    {
+      "track": "sonnenhafen",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 77.0499999999969,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "zauberwald",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 81.73333333333,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "bergwelt",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 84.2333333333298,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "holo_city",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 80.7666666666634,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "crystal_canyon",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 79.4666666666634,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "jungle_temple",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 83.4166666666632,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "candy_cloud",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 79.5499999999968,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "volcano_night",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 81.1999999999967,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "winter_sprint",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 82.9666666666632,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "galaxy_ringway",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 81.1166666666633,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "desert_drift",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 82.9499999999966,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "learning_lab",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 80.4499999999967,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "jungle_emerald_3600",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 149.966666666678,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "riesengarten_2400",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 105.616666666662,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "windwerk_3000",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 124.949999999994,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "vulkanexpress_3100",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 129.999999999996,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "wolkensturm_3300",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 138.783333333336,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "kristallflut_2800",
+      "track_revision": "not_reference_course",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 116.949999999995,
+      "loops_completed": 0,
+      "measured_peak_ratio": null,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "apex_lagune",
+      "track_revision": "20261129-r3",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 156.500000000017,
+      "loops_completed": 0,
+      "measured_peak_ratio": 0.0,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    },
+    {
+      "track": "tiefenrausch",
+      "track_revision": "20261129-r2",
+      "finished": true,
+      "checkpoints": 16,
+      "resets": 0,
+      "simulated_seconds": 205.283333333375,
+      "loops_completed": 2,
+      "measured_peak_ratio": 4.99772997651584,
+      "wall_contacts": 0,
+      "kind": "whole_race_input_only"
+    }
+  ],
+  "race_processes": [
+    {
+      "test": "legacy",
+      "exit_code": 0,
+      "seconds": 289.077
+    },
+    {
+      "test": "apex_lagune",
+      "exit_code": 0,
+      "seconds": 33.884
+    },
+    {
+      "test": "tiefenrausch",
+      "exit_code": 0,
+      "seconds": 45.533
+    }
+  ],
+  "headless_scope": "Actual production physics and UI signal tests; no screenshots, subjective visual pass or Android device/lifecycle acceptance."
+}
