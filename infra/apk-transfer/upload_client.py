@@ -9,6 +9,7 @@ environment proxy is respected; TLS certificate verification remains enabled.
 from __future__ import annotations
 
 import argparse
+from email.message import Message
 import hashlib
 import http.client
 import json
@@ -23,6 +24,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import httpx
 
 
 EXPECTED_BYTES = 738346182
@@ -111,21 +114,63 @@ class BoundedHTTPSHandler(urllib.request.HTTPSHandler):
         return self.do_open(BoundedHTTPSConnection, request, context=self._context)
 
 
+class StreamResponse:
+    """Bounded raw-body adapter; closing returns the connection to the pool."""
+    def __init__(self, response):
+        self.response = response
+        self.status = response.status_code
+        self.headers = Message()
+        for key, value in response.headers.items():
+            self.headers[key] = value
+        self.blocks = iter(response.iter_raw(chunk_size=READ_BYTES))
+        self.pending = bytearray()
+        self.finished = False
+
+    def read(self, amount):
+        require(type(amount) is int and 0 < amount <= CONTROL_LIMIT + 1, "bounded_read_required")
+        try:
+            while len(self.pending) < amount and not self.finished:
+                block = next(self.blocks, None)
+                if block is None:
+                    self.finished = True
+                else:
+                    self.pending.extend(block)
+        except httpx.HTTPError:
+            raise TransferError("network_failure", retryable=True) from None
+        result = bytes(self.pending[:amount])
+        del self.pending[:amount]
+        return result
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.response.close()
+
+
 class Transport:
     def __init__(self, origin, upload_token, *, _local_fixture=False):
         if _local_fixture:
             p = urllib.parse.urlsplit(origin)
             require(p.scheme == "http" and p.hostname == "127.0.0.1" and p.port and not p.username
                     and p.path == "" and not p.query and not p.fragment, "fixture_origin_invalid")
-            proxy = urllib.request.ProxyHandler({})
+            proxy_url = None
         else:
             p = urllib.parse.urlsplit(origin)
             require(p.scheme == "https" and p.hostname and ORIGIN_HOST.fullmatch(p.hostname)
                     and p.netloc == p.hostname and p.path == "" and not p.query and not p.fragment,
                     "render_origin_required")
-            proxy = urllib.request.ProxyHandler()
+            # Explicitly select the environment's HTTPS proxy. This avoids
+            # constructing an unused SOCKS mount from ALL_PROXY when its
+            # optional dependency is absent. The destination is HTTPS-only.
+            proxy_url = urllib.request.getproxies().get("https")
         self.origin, self.upload_token = origin, upload_token
-        self.opener = urllib.request.build_opener(proxy, NoRedirect(), BoundedHTTPSHandler(context=ssl.create_default_context()))
+        self.session = httpx.Client(
+            proxy=proxy_url, trust_env=not _local_fixture, verify=True,
+            follow_redirects=False, http2=False,
+            timeout=httpx.Timeout(SOCKET_TIMEOUT, connect=CONNECT_TIMEOUT, pool=CONNECT_TIMEOUT),
+            limits=httpx.Limits(max_connections=1, max_keepalive_connections=1, keepalive_expiry=90),
+        )
 
     def open(self, method, path, *, data=None, headers=None, upload_auth=True):
         require(path.startswith("/") and not path.startswith("//") and "\r" not in path and "\n" not in path, "path_invalid")
@@ -138,14 +183,15 @@ class Transport:
         fields.update(headers or {})
         if data is not None:
             fields["Content-Length"] = str(len(data))
-        request = urllib.request.Request(self.origin + path, data=data, headers=fields, method=method)
         try:
-            return self.opener.open(request, timeout=CONNECT_TIMEOUT)
-        except urllib.error.HTTPError as error:
-            code = error.code
-            error.close()
-            raise TransferError("http_response", status=code, retryable=code in {409, 423, 429, 500, 502, 503, 504}) from None
-        except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException):
+            request = self.session.build_request(method, self.origin + path, content=data, headers=fields)
+            response = self.session.send(request, stream=True, follow_redirects=False)
+            code = response.status_code
+            if code >= 300:
+                response.close()
+                raise TransferError("http_response", status=code, retryable=code in {409, 423, 429, 500, 502, 503, 504})
+            return StreamResponse(response)
+        except (httpx.HTTPError, OSError, TimeoutError, http.client.HTTPException):
             raise TransferError("network_failure", retryable=True) from None
 
     def json(self, method, path, *, data=None, headers=None):
@@ -233,9 +279,14 @@ class Transfer:
                 try:
                     ack = self.transport.json("POST", "/api/upload", data=chunk,
                                               headers={"Content-Type": "application/octet-stream", "X-Offset": str(offset), "X-Chunk-SHA256": digest})
-                    require(ack.get("nextOffset") == end, "chunk_ack_offset_mismatch")
-                    observed = self.status()["offset"]
-                    require(observed == end, "chunk_not_committed")
+                    # The server returns its full status only after durable
+                    # receipt persistence, temporary cleanup, and writer unlock.
+                    # This authenticated ACK is the committed-state readback;
+                    # uncertain responses still require a separate status GET.
+                    committed = self.validate_status(ack)
+                    require(committed["offset"] == committed["nextOffset"] == end,
+                            "chunk_ack_offset_mismatch")
+                    require(committed["busy"] is False, "chunk_ack_writer_busy")
                     confirmed = True
                     break
                 except TransferError as error:
@@ -345,6 +396,7 @@ def main(argv=None):
     finally:
         if transfer is not None:
             transfer.source.close()
+            transfer.transport.session.close()
 
 
 if __name__ == "__main__":

@@ -100,7 +100,7 @@ def fixture(model):
                     self.connection.shutdown(socket.SHUT_RDWR)
                     self.connection.close()
                     return
-                return self.reply(200, {"offset": offset, "nextOffset": len(model.body), "replayed": False})
+                return self.reply(200, {**model.status(), "replayed": False})
             if self.path == "/api/complete":
                 if bytes(model.body) != DATA:
                     return self.reply(422, {})
@@ -136,6 +136,7 @@ class ClientTests(unittest.TestCase):
                     return result
                 finally:
                     transfer.source.close()
+                    transfer.transport.session.close()
 
     def test_success_streams_exact_download(self):
         model = Model()
