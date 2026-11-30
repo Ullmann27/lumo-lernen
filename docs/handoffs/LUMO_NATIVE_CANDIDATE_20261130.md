@@ -12,7 +12,7 @@ Das lokale PCK war zum Zeitpunkt dieser Übergabe noch nicht fertiggestellt. Dah
 
 ## Konkreter offener Produktbefund
 
-Der [dauerhaft gesicherte BVH-Beleg](https://github.com/Ullmann27/lumo-godot/blob/861b5f0c2557409391fc39dd6844bc1e3a808b04/docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json) und die [zugehörige Erläuterung](https://github.com/Ullmann27/lumo-godot/blob/861b5f0c2557409391fc39dd6844bc1e3a808b04/docs/evidence/kart-driver-clearance-20261130/README.md) wurden über GitHub gelesen. Sie belegen folgenden lokalen Prüfablauf:
+Der [dauerhaft gesicherte BVH-Beleg](https://github.com/Ullmann27/lumo-godot/blob/a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a/docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json) und die [zugehörige Erläuterung](https://github.com/Ullmann27/lumo-godot/blob/a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a/docs/evidence/kart-driver-clearance-20261130/README.md) wurden über GitHub gelesen. Sie belegen folgenden lokalen Prüfablauf:
 
 | Prüfung | Ergebnis |
 | --- | --- |
@@ -31,7 +31,7 @@ Die gesicherte R03-Werkzeugarbeit ist ausdrücklich ein unterbrochener, inaktive
 
 Der zusätzliche Hostadapter `e764a33f14f4d567cd38bed5723ef72de8121267` erhält den bisherigen Modus identischer Pipeline- und Produktcommits. Nur eine ausdrücklich aktivierte native Transportpolicy darf einen separaten GitLab-Ausführungscommit verwenden; dann sind der kanonische Produktcommit, der erste GitHub-Lauf und die originalen Pipelinevariablen Pflicht. Die vollständige native Godot-Versionskennung darf mit dem semantischen Host-Pin `4.6.3` übereinstimmen, wenn zusätzlich **derselbe gepinnte ausführbare Engine-Hash** vorliegt: `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
 
-Für diesen Adapter wurden 16 lokale Abschluss-/Archiv-/Übergaberegressionen tatsächlich ausgeführt und bestanden. Sie prüfen unter anderem fremde Läufe, falsche Quellen, veränderte Originalarchive, unbelegte Transportbehauptungen, falsche Engine-Binaries und eine abweichende PCK im tatsächlichen APK. Diese Regressionen sind keine Godot-, Android- oder Spieleabnahme.
+Für diesen Adapter wurden 17 lokale Abschluss-/Archiv-/Übergaberegressionen tatsächlich ausgeführt und bestanden. Sie prüfen unter anderem fremde Läufe, falsche Quellen, veränderte Originalarchive, unbelegte Transportbehauptungen, falsche Engine-Binaries und eine abweichende PCK im tatsächlichen APK. Zusätzlich müssen alle drei nativen Vertragsdateien reguläre Dateien aus dem tatsächlichen Host-HEAD sein; unversionierte, veränderte oder verlinkte Dateien werden vor und nach der Anbieterprüfung abgewiesen. Diese Regressionen sind keine Godot-, Android- oder Spieleabnahme.
 
 Die Hostdatei `config/godot-source.json`, Versionsnummer und Veröffentlichungsfreigabe bleiben unverändert. Die historischen Pins `67ba1b0e516bb685dbbb84350f180715a0213077` und `76d7f0ab8996728e294665ef2c9dc3f8b84c6bed` sind für die endgültige konsolidierte Freigabe weiterhin ausdrücklich gesperrt.
 

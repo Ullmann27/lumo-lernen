@@ -41,7 +41,7 @@
     "designs": 24,
     "details": "Driver/body and tail/body overlaps; no final visual diagnosis is claimed.",
     "evidence_status": "CONFIRMED_REMOTE_EVIDENCE",
-    "evidence_commit": "861b5f0c2557409391fc39dd6844bc1e3a808b04",
+    "evidence_commit": "a62236a4483ee7d919ff8ca8cdf1be1b9020cf2a",
     "evidence_path": "docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json",
     "contact_max_m": {
       "hand_error_m": 0.000980441458523273,

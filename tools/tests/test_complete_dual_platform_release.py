@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -212,6 +213,41 @@ class ArchiveBoundaryTest(unittest.TestCase):
 
 
 class NativeAndCollectorBoundaryTest(unittest.TestCase):
+    @staticmethod
+    def commit_contract(root):
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "config", "ci"], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=Synthetic Test", "-c",
+                        "user.email=synthetic@example.invalid", "commit", "-qm", "Synthetic native contract"], check=True)
+
+    def test_native_contract_must_be_committed_unchanged_regular_files(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            (root / "config").mkdir()
+            (root / "ci").mkdir()
+            paths = ("config/godot-source.json", "config/godot-acceptance.json", "ci/native-dual-platform-policy.json")
+            for path in paths:
+                (root / path).write_text('{"synthetic":true}')
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            with self.assertRaisesRegex(gate.GateError, "absent from the reviewed host commit"):
+                completion.require_committed_native_contract(root)
+            self.commit_contract(root)
+            self.assertEqual(set(completion.require_committed_native_contract(root)), set(paths))
+            altered = root / paths[-1]
+            original = altered.read_bytes()
+            altered.write_text('{"synthetic":"changed"}')
+            with self.assertRaisesRegex(gate.GateError, "differs from the reviewed host commit"):
+                completion.require_committed_native_contract(root)
+            altered.unlink()
+            outside = root.parent / (root.name + "-synthetic-policy")
+            try:
+                outside.write_bytes(original)
+                altered.symlink_to(outside)
+                with self.assertRaisesRegex(gate.GateError, "regular committed file"):
+                    completion.require_committed_native_contract(root)
+            finally:
+                outside.unlink(missing_ok=True)
+
     def test_native_handoff_binds_the_actual_pck_inside_the_final_apk(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
@@ -230,6 +266,7 @@ class NativeAndCollectorBoundaryTest(unittest.TestCase):
                 "repository": "Ullmann27/lumo-godot", "engine": {
                     "version": "4.6.3.stable.official.7d41c59c4", "binary_sha256": "b" * 64},
             }))
+            self.commit_contract(root)
             packaged = {"revision": revision, "engine": "4.6.3", "pck_sha256": digest, "bytes": len(payload)}
             apk = root / "synthetic.apk"
             apk.write_bytes(zipped({"assets/lumo_game.pck": payload, "assets/lumo_game_source.json": json.dumps(packaged)}))
@@ -240,7 +277,10 @@ class NativeAndCollectorBoundaryTest(unittest.TestCase):
                 destination = arguments[-1]
                 destination.mkdir()
                 return {"github": destination / "github.json", "gitlab": destination / "gitlab.json"}
+            real_run = subprocess.run
             def verify(command, **kwargs):
+                if command[0] == "git":
+                    return real_run(command, **kwargs)
                 Path(command[command.index("--output") + 1]).write_text(json.dumps(accepted))
                 return completion.subprocess.CompletedProcess(command, 0)
             with mock.patch.object(completion, "prepare_inputs", side_effect=prepare), \

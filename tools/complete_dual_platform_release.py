@@ -178,6 +178,25 @@ def release_apk(record_path: Path) -> Path:
     return gate.contained_file(record_path.parent, matches[0]["path"])
 
 
+def require_committed_native_contract(root: Path) -> dict[str, str]:
+    """Native acceptance inputs must belong to the exact reviewed host commit."""
+    result = {}
+    for relative in ("config/godot-source.json", "config/godot-acceptance.json",
+                     "ci/native-dual-platform-policy.json"):
+        path = root / relative
+        require(path.is_file() and not path.is_symlink(), "Native contract requires a regular committed file: " + relative)
+        try:
+            committed = subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(root), "show", "HEAD:" + relative],
+                stderr=subprocess.PIPE,
+            )
+        except subprocess.CalledProcessError as error:
+            raise gate.GateError("Native contract is absent from the reviewed host commit: " + relative) from error
+        require(path.read_bytes() == committed, "Native contract differs from the reviewed host commit: " + relative)
+        result[relative] = hashlib.sha256(committed).hexdigest()
+    return result
+
+
 def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str, Any]) -> dict[str, Any]:
     """Bind the embedded PCK to a separately completed native dual-provider QA."""
     native_source = gate.read_json(root / "config/godot-source.json")
@@ -186,6 +205,7 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
             "The exact native source revision is missing")
     require(revision not in policy.get("rejected_native_revisions", []),
             "This historical native pin is not the accepted consolidated game")
+    committed_contract = require_committed_native_contract(root)
     handoff = gate.read_json(root / "config/godot-acceptance.json")
     require(handoff.get("schema") == "game.native-handoff/v1" and handoff.get("source_commit") == revision,
             "The committed native acceptance handoff is missing or stale")
@@ -233,6 +253,8 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
     require(any(item.get("kind") == "pck" and item.get("source_commit") == revision
                 and item.get("sha256") == pck_digest and item.get("bytes") == pck_bytes for item in artifacts),
             "The APK embeds a PCK that was not accepted by the two native QA runs")
+    require(require_committed_native_contract(root) == committed_contract,
+            "Native acceptance inputs changed during provider verification")
     return {"source_commit": revision, "pck_sha256": pck_digest, "bytes": pck_bytes,
             "github_run": accepted["github_run"], "gitlab_pipeline": accepted["gitlab_pipeline"]}
 
