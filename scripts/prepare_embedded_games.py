@@ -10,6 +10,19 @@ ET.register_namespace('tools', TOOLS)
 START = '// BEGIN LUMO EMBEDDED GODOT'
 END = '// END LUMO EMBEDDED GODOT'
 BLOCK = '''// BEGIN LUMO EMBEDDED GODOT
+val lumoLocalArm64Value = project.findProperty("lumoLocalArm64")?.toString() ?: "false"
+check(lumoLocalArm64Value == "true" || lumoLocalArm64Value == "false") {
+    "lumoLocalArm64 must be true or false"
+}
+val lumoLocalArm64 = lumoLocalArm64Value == "true"
+if (lumoLocalArm64) {
+    check(project.findProperty("split-per-abi") == "true") {
+        "Local ARM64 candidates require split-per-abi=true"
+    }
+    check(project.findProperty("target-platform") == "android-arm64") {
+        "Local ARM64 candidates require exactly target-platform=android-arm64"
+    }
+}
 android {
     defaultConfig {
         minSdk = 24
@@ -48,11 +61,15 @@ if (project.findProperty("split-per-abi") == "true") {
     tasks.register("verifyLumoSplitVersionCodes") {
         doLast {
             val expected = flutter.versionCode
+            val expectedAbis = if (lumoLocalArm64) setOf("arm64-v8a")
+                               else setOf("arm64-v8a", "x86_64")
             val observedAbis = mutableSetOf<String>()
             val releaseOutputs = android.applicationVariants
                 .filter { it.buildType.name == "release" }
                 .flatMap { it.outputs }
-            check(releaseOutputs.size == 2) { "Expected exactly two release APK outputs" }
+            check(releaseOutputs.size == expectedAbis.size) {
+                "Wrong release APK output count for $expectedAbis"
+            }
             releaseOutputs.forEach { output ->
                 @Suppress("DEPRECATION")
                 val apkOutput = output as com.android.build.gradle.api.ApkVariantOutput
@@ -65,7 +82,7 @@ if (project.findProperty("split-per-abi") == "true") {
                 }
                 println("Lumo split version preflight: $abi = $expected")
             }
-            check(observedAbis == setOf("arm64-v8a", "x86_64")) { "Wrong release APK ABI set" }
+            check(observedAbis == expectedAbis) { "Wrong release APK ABI set" }
         }
     }
 }

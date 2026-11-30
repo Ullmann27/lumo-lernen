@@ -1,0 +1,79 @@
+{
+  "schema": "lumo.local-production-support-validation/v1",
+  "recorded_utc": "2026-11-30 08:34:36 UTC",
+  "base_host_commit": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
+  "base_host_tree": "b1d15113d38e40c6fdea6572bae59ee6ae48846a",
+  "unchanged_native_pin": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "source_state_during_tests": "Changes in an isolated worktree on the base commit; no final aggregate checkout was tested.",
+  "evidence_kind": "Captured tool results and delegated-agent test reports; not CI job evidence.",
+  "test_groups": [
+    {
+      "name": "candidate_identity",
+      "passed": 18,
+      "skipped": 0,
+      "files": [
+        "scripts/tests/test_verify_test_apk_candidate.py"
+      ],
+      "command": "python3 -m unittest discover -s scripts/tests -p test_verify_test_apk_candidate.py -v",
+      "production_blob": "e5617345e0e2ccd9d3edcde9865dea1e62ea5ebe",
+      "test_blob": "75479dbc4f891989c43d721502e82fa9792b5813",
+      "scope": "Source/ABI/version/PCK consistency, pair compatibility, explicit ARM64 CLI and extraction using synthetic APK fixtures."
+    },
+    {
+      "name": "official_godot_identity",
+      "passed": 12,
+      "skipped": 0,
+      "files": [
+        "scripts/tests/test_install_godot_version.py",
+        "scripts/tests/test_install_godot_identity.py"
+      ],
+      "production_sha256": "8fb5827bbbc0ddd4b590dfd944b8d45269352debf8e5f86a2452ca8c501c8a9e",
+      "scope": "Eight version tests and four identity tests. Existing official engine reused read-only; official archive reused for simulated faulty extraction. No download."
+    },
+    {
+      "name": "arm64_build_selection_and_evidence",
+      "passed": 23,
+      "skipped": 0,
+      "files": [
+        "scripts/tests/test_local_arm64_build.py",
+        "scripts/tests/test_embedded_android.py",
+        "scripts/tests/test_portable_android.py",
+        "scripts/tests/test_unified_apk_abis.py"
+      ],
+      "scope": "Real shell/evidence code with command stubs and byte fixtures; no Gradle/Flutter APK compilation.",
+      "pre_outage_sha256": {
+        "scripts/build_unified_apk.sh": "6f9a3100daa7540a9a5a83d00dbd7904506daab71e5409aa0b8dc7451317d7e8",
+        "scripts/prepare_embedded_games.py": "1834bd140cde938b1d10b1f5724f057fc4b287496bc798cebfdb3ff1d7fc4525",
+        "scripts/portable-android.sh": "246f6e8d1b99741619573573e8cc01fd4ab947581071d045e000dcb0612b35b8",
+        "scripts/tests/test_embedded_android.py": "105137b5dc3295a895d00f3976bd1ef4779b590074a9534dccabb1bba87c7410",
+        "scripts/tests/test_portable_android.py": "0ec03c452083e78d0136cd0539b898e746d9091fe7e46087736e05396f871e0c",
+        "scripts/tests/test_local_arm64_build.py": "69e9186eed44f7f265e4050cf32179e2c6c4ef92c675a4d029a436b75a957dd8"
+      }
+    }
+  ],
+  "total_reported_pre_outage_test_passes": 53,
+  "pre_outage_shell_syntax_and_diff_checks": "passed in the delegated task scopes",
+  "independent_review": {
+    "arm64_orchestration": "No additional concrete blocker identified in the inspected selection, source checks and stale-emulator handling.",
+    "discovered_issue": "ensure_godot could select a different temporary-path executable after the strict PATH engine check.",
+    "correction": "Retain an existing selected engine, add the download directory only after installation, clear shell command cache and re-run strict verification on the final PATH selection.",
+    "correction_execution_status": "NOT_EXECUTED_AFTER_RUNTIME_OUTAGE"
+  },
+  "runtime_blocker": {
+    "status": "unavailable",
+    "observed_error": "exec-server transport disconnected; recovery timed out; environment subsequently reported unavailable"
+  },
+  "final_aggregate_tests": "NOT_EXECUTED",
+  "actual_gradle_android_configuration": "NOT_EXECUTED",
+  "new_apk_build": "NOT_EXECUTED",
+  "apk_pck_runtime_tests": "NOT_EXECUTED",
+  "android_tour_and_update_preservation": "NOT_EXECUTED",
+  "github_and_gitlab_release_acceptance": "NOT_ESTABLISHED",
+  "full_acceptance": false,
+  "parallel_worktree_modified": false,
+  "own_worktree_relocation": {
+    "entries_verified": 2714,
+    "bytes_verified": 83500717,
+    "method": "Full path/type/size/mode/content digest comparison before removing the original owned copy."
+  }
+}

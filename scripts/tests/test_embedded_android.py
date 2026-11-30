@@ -107,6 +107,13 @@ class EmbeddedAndroidTest(unittest.TestCase):
             self.assertNotIn('androidComponents {', gradle.read_text())
             self.assertIn('tasks.register("verifyLumoSplitVersionCodes")', gradle.read_text())
             self.assertIn('apkOutput.versionCodeOverride == expected', gradle.read_text())
+            self.assertIn('project.findProperty("lumoLocalArm64")?.toString() ?: "false"', gradle.read_text())
+            self.assertIn('lumoLocalArm64Value == "true" || lumoLocalArm64Value == "false"', gradle.read_text())
+            self.assertIn('check(project.findProperty("target-platform") == "android-arm64")', gradle.read_text())
+            self.assertIn('val expectedAbis = if (lumoLocalArm64) setOf("arm64-v8a")', gradle.read_text())
+            self.assertIn('else setOf("arm64-v8a", "x86_64")', gradle.read_text())
+            self.assertIn('check(releaseOutputs.size == expectedAbis.size)', gradle.read_text())
+            self.assertIn('check(observedAbis == expectedAbis)', gradle.read_text())
 
 
 # Compile the real embedded Activity against small observable JVM adapters.
