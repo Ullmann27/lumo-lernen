@@ -1,0 +1,16 @@
+test_failed_real_pub_never_creates_a_consumed_phase (test_flutter_phase_adapter.PhaseAdapterTests.test_failed_real_pub_never_creates_a_consumed_phase) ... ok
+test_final_stdout_evidence_binds_the_complete_observed_prefix (test_flutter_phase_adapter.PhaseAdapterTests.test_final_stdout_evidence_binds_the_complete_observed_prefix) ... ok
+test_final_stdout_receipt_must_exist_once_and_match (test_flutter_phase_adapter.PhaseAdapterTests.test_final_stdout_receipt_must_exist_once_and_match) ... ok
+test_non_pub_invocation_preserves_every_argument_and_exit_status (test_flutter_phase_adapter.PhaseAdapterTests.test_non_pub_invocation_preserves_every_argument_and_exit_status) ... ok
+test_resume_accepts_only_the_exact_explicit_acknowledgment (test_flutter_phase_adapter.PhaseAdapterTests.test_resume_accepts_only_the_exact_explicit_acknowledgment) ... ok
+test_resume_rejects_a_changed_phase_file (test_flutter_phase_adapter.PhaseAdapterTests.test_resume_rejects_a_changed_phase_file) ... ok
+test_resume_rejects_other_phase_or_nonce (test_flutter_phase_adapter.PhaseAdapterTests.test_resume_rejects_other_phase_or_nonce) ... ok
+test_resumed_byte_recheck_needs_no_deleted_native_checkout_and_allows_log_append (test_flutter_phase_adapter.PhaseAdapterTests.test_resumed_byte_recheck_needs_no_deleted_native_checkout_and_allows_log_append) ... ok
+test_resumed_byte_recheck_rejects_changed_original_notice_validation (test_flutter_phase_adapter.PhaseAdapterTests.test_resumed_byte_recheck_rejects_changed_original_notice_validation) ... ok
+test_resumed_byte_recheck_rejects_every_changed_original_input (test_flutter_phase_adapter.PhaseAdapterTests.test_resumed_byte_recheck_rejects_every_changed_original_input) ... ok
+test_successful_pub_without_source_proof_cannot_create_a_phase (test_flutter_phase_adapter.PhaseAdapterTests.test_successful_pub_without_source_proof_cannot_create_a_phase) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.173s
+
+OK
