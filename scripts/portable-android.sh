@@ -4,6 +4,8 @@
 set -Eeuo pipefail
 umask 077
 export PYTHONDONTWRITEBYTECODE=1
+# This is an automated build. Skip Flutter's cloud-metadata bot autodetection.
+export BOT=true FLUTTER_SUPPRESS_ANALYTICS=true
 
 # Toolchain pinned by the existing GitHub build (lumo-runtime-apk.yml) and
 # scripts/install_ndk_for_build.sh. A portable host must match it.
@@ -19,6 +21,30 @@ usage() {
 [[ "$#" -eq 1 ]] || usage
 mode="$1"
 case "$mode" in doctor|tests|godot-tests|preview-apk) ;; *) usage ;; esac
+local_arm64="${LUMO_LOCAL_ARM64-0}"
+case "$local_arm64" in
+  0|1) ;;
+  *) echo 'LUMO_LOCAL_ARM64 must be 0 or 1' >&2; exit 2 ;;
+esac
+split_apks="${LUMO_SPLIT_PER_ABI-0}"
+case "$split_apks" in
+  0|1) ;;
+  *) echo 'LUMO_SPLIT_PER_ABI must be 0 or 1' >&2; exit 2 ;;
+esac
+if [[ "$local_arm64" == 1 ]]; then
+  if [[ "${LUMO_SPLIT_PER_ABI+x}" == x && "$split_apks" == 0 ]]; then
+    echo 'LUMO_LOCAL_ARM64=1 conflicts with LUMO_SPLIT_PER_ABI=0' >&2
+    exit 2
+  fi
+  split_apks=1
+fi
+export LUMO_LOCAL_ARM64="$local_arm64" LUMO_SPLIT_PER_ABI="$split_apks"
+current_output_directories=(dist)
+if [[ "$split_apks" == 1 && "$local_arm64" == 0 ]]; then
+  current_output_directories+=(dist/x86_64)
+fi
+android_qa_status=not_executed
+godot_renderer_status=not_executed
 command -v git >/dev/null || { echo 'Git is missing' >&2; exit 3; }
 root="$(git rev-parse --show-toplevel)" || { echo 'Trusted Git checkout required' >&2; exit 3; }
 cd "$root"
@@ -162,10 +188,16 @@ source_unchanged() {
 }
 
 ensure_godot() {
+  local godot_was_available=0
+  if command -v godot >/dev/null; then godot_was_available=1; fi
   bash scripts/install_godot_for_build.sh
-  export PATH="${RUNNER_TEMP:-/tmp}/lumo-godot-engine-4.6.3:$PATH"
+  if [[ "$godot_was_available" == 0 ]]; then
+    export PATH="${RUNNER_TEMP:-/tmp}/lumo-godot-engine-4.6.3:$PATH"
+  fi
+  hash -r
   command -v godot >/dev/null || { echo 'Godot binary missing after setup' >&2; exit 3; }
-  [[ "$(godot --version)" == 4.6.3* ]] || { echo 'STOP: Wrong Godot engine for pinned Lumo source' >&2; exit 3; }
+  # Recheck the exact binary selected after PATH setup; a version prefix is insufficient.
+  bash scripts/install_godot_for_build.sh
 }
 
 run_tests() {
@@ -175,7 +207,9 @@ run_tests() {
   logged script-tests python3 -m unittest discover -s scripts/tests -p 'test_*.py'
   if command -v tesseract >/dev/null && python3 -c 'import PIL' 2>/dev/null; then
     logged android-qa-tests python3 -m unittest discover -s tools/android_qa/tests -p 'test_*.py'
+    android_qa_status=passed
   else
+    android_qa_status=skipped_missing_tesseract_or_pillow
     echo 'SKIPPED: tools/android_qa unit tests need tesseract and Pillow' | tee "$evidence_dir/android-qa-tests.log"
   fi
   logged content-audit dart scripts/audit_content.dart
@@ -196,8 +230,13 @@ run_godot_tests() {
   git -C "$checkout" checkout -q --detach FETCH_HEAD
   [[ "$(git -C "$checkout" rev-parse HEAD)" == "$revision" ]] || { echo 'STOP: Godot checkout is not the pin' >&2; exit 3; }
   [[ -f "$checkout/tools/validate_project.sh" ]] || { echo 'STOP: pinned Godot source has no validate_project.sh' >&2; exit 3; }
-  command -v xvfb-run >/dev/null ||
+  if command -v xvfb-run >/dev/null; then
+    # The validator owns its renderer subtests; this runner has no separate result.
+    godot_renderer_status=not_separately_verified
+  else
+    godot_renderer_status=skipped_missing_xvfb
     echo 'WARN: xvfb-run missing; validate_project.sh skips its renderer regressions' | tee "$evidence_dir/godot-renderer-skipped.txt"
+  fi
   (cd "$checkout" && logged godot-validate env GODOT_BIN="$(command -v godot)" bash tools/validate_project.sh)
   [[ -z "$(git -C "$checkout" status --porcelain --untracked-files=no)" ]] || {
     echo 'STOP: Godot regressions changed tracked game source' >&2
@@ -208,7 +247,8 @@ run_godot_tests() {
 }
 
 write_evidence() {
-  python3 - "$evidence_dir" "$original_head" "$started_at" <<'PY'
+  python3 - "$evidence_dir" "$original_head" "$started_at" "$local_arm64" "$split_apks" \
+    "$android_qa_status" "$godot_renderer_status" "${current_output_directories[@]}" <<'PY'
 import hashlib
 import json
 import os
@@ -220,6 +260,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 evidence, head, started = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+local_arm64, split_apks = sys.argv[4] == '1', sys.argv[5] == '1'
+android_qa_status, godot_renderer_status = sys.argv[6:8]
+directories = [Path(value) for value in sys.argv[8:]]
 
 
 def output(*command):
@@ -237,17 +280,33 @@ def sha256(path):
 
 flutter = json.loads(subprocess.check_output(['flutter', '--version', '--machine'], text=True,
                                              stderr=subprocess.DEVNULL))
+source = json.loads(Path('config/godot-source.json').read_text())
+tree = output('git', 'rev-parse', 'HEAD^{tree}').strip()
+candidate_identity = None
+if local_arm64:
+    receipt = evidence / 'candidate-identity.json'
+    # The preview command must have completed the source-bound single-APK gate.
+    json.loads(receipt.read_text())
+    candidate_identity = {'file': str(receipt), 'sha256': sha256(receipt)}
 candidates = Path('dist/candidates')
 candidates.mkdir(parents=True, exist_ok=True)
 apks = []
-for folder in (Path('dist'), Path('dist/x86_64')):
+for folder in directories:
     apk, provenance_path = folder / 'Lumo-Lernen-Neu.apk', folder / 'BUILD-PROVENANCE.json'
     if not apk.is_file():
-        continue
+        raise SystemExit(f'Missing APK from this build: {apk}')
     provenance = json.loads(provenance_path.read_text())
     digest = sha256(apk)
-    if provenance.get('sha256', digest) != digest:
+    if provenance.get('sha256') != digest or provenance.get('bytes') != apk.stat().st_size:
         raise SystemExit(f'{apk} does not match its BUILD-PROVENANCE.json')
+    if provenance.get('flutter_source_commit') != head or provenance.get('tracked_source_clean') is not True:
+        raise SystemExit(f'{apk} does not identify the current clean host commit')
+    expected_abis = (['x86_64'] if folder == Path('dist/x86_64') else
+                     ['arm64-v8a'] if split_apks else ['arm64-v8a', 'x86_64'])
+    if provenance.get('abis') != expected_abis:
+        raise SystemExit(f'{apk} does not have the requested ABI set')
+    if any(provenance.get('godot', {}).get(key) != value for key, value in source.items()):
+        raise SystemExit(f'{apk} does not identify the configured Godot source')
     abi = '-'.join(provenance['abis'])
     # Immutable name: a later build never overwrites an earlier candidate.
     name = f"Lumo-Lernen-{provenance['versionName']}+{provenance['versionCode']}-{head[:12]}-{abi}.apk"
@@ -268,6 +327,8 @@ if not apks:
 report = {
     'kind': 'Lumo portable Android preview build (not a Play Store release)',
     'flutter_source_commit': head,
+    'flutter_source_tree': tree,
+    'build_profile': 'local_arm64' if local_arm64 else 'dual_split' if split_apks else 'dual_universal',
     'started_utc': started,
     'finished_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
     'toolchain': {
@@ -280,7 +341,16 @@ report = {
     },
     'host': {'platform': platform.platform(), 'cpus': os.cpu_count()},
     'apks': apks,
-    'tests': 'scripts/portable-android.sh tests passed in this run (logs beside this file)',
+    'tests': {
+        'host_suite': {'status': 'passed', 'scope': 'run_tests commands; optional Android QA status below'},
+        'android_qa_unit_tests': {'status': android_qa_status, 'log': 'android-qa-tests.log'},
+        'native_source_suite': {'status': 'passed', 'scope': 'tools/validate_project.sh',
+                                'revision': source['revision'], 'log': 'godot-validate.log'},
+        'godot_renderer_tests': {'status': godot_renderer_status, 'log': 'godot-validate.log'},
+        'apk_pck_runtime': {'status': 'not_executed', 'scope': 'Packaged-runtime probes are separate'},
+    },
+    'candidate_identity': candidate_identity,
+    'cloud_acceptance': {'github': 'not_verified', 'gitlab': 'not_verified'},
     'device_test': 'NOT EXECUTED - install and play-test on an emulator or phone separately',
     'signing': 'public Lumo test key tools/lumo-debug.keystore; side-by-side package, no Play upload',
 }
@@ -316,7 +386,11 @@ case "$mode" in
     # the test APK certificate. This is NOT a Play-Store AAB signing pipeline.
     logged build bash scripts/build_unified_apk.sh
     [[ -s dist/Lumo-Lernen-Neu.apk ]] || { echo 'No APK candidate produced' >&2; exit 3; }
-    if [[ "${LUMO_SPLIT_PER_ABI:-0}" == 1 ]]; then
+    if [[ "$local_arm64" == 1 ]]; then
+      python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > "$evidence_dir/verification.json"
+      python3 scripts/verify_test_apk_candidate.py arm64-package --expected-commit "$original_head" \
+        --out "$evidence_dir/candidate-identity.json"
+    elif [[ "$split_apks" == 1 ]]; then
       python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > "$evidence_dir/verification.json"
       python3 scripts/verify_unified_apk.py dist/x86_64/Lumo-Lernen-Neu.apk --abi x86_64 > "$evidence_dir/verification-x86_64.json"
     else

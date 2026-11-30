@@ -22,6 +22,9 @@ class PlayDistributionPreparationTest(unittest.TestCase):
         self.root = self.directory / 'source'
         self.main = self.root / 'android/app/src/main'
         self.main.mkdir(parents=True)
+        wrapper = self.root / 'android/gradle/wrapper/gradle-wrapper.properties'
+        wrapper.parent.mkdir(parents=True)
+        wrapper.write_text('distributionUrl=https\\://services.gradle.org/distributions/gradle-9.1.0-all.zip\n')
         self.manifest = self.main / 'AndroidManifest.xml'
         self.manifest.write_text(
             '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'

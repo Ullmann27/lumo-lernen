@@ -16,3 +16,10 @@ Die auf dem Gerät installierte Familien-App (`dev.ullmann.lumo.lumo_lernen.coac
 Aktuell veröffentlicht: [coachpreview-build-2004](https://github.com/Ullmann27/lumo-lernen/releases/tag/coachpreview-build-2004) (0.12.92+2004). Direktlink: [Lumo-Lernen-Neu.apk](https://github.com/Ullmann27/lumo-lernen/releases/download/coachpreview-build-2004/Lumo-Lernen-Neu.apk), Prüfziffer: [Lumo-Lernen-Neu.apk.sha256](https://github.com/Ullmann27/lumo-lernen/releases/download/coachpreview-build-2004/Lumo-Lernen-Neu.apk.sha256).
 
 Die nächste Version 0.13.0+2012 ist noch nicht veröffentlicht. Ablauf: [`docs/releases/LUMO_FAMILIEN_UPDATEKANAL.md`](docs/releases/LUMO_FAMILIEN_UPDATEKANAL.md). Wiederverwendbare Pipeline: `.github/workflows/lumo-family-draft-release.yml`.
+
+## Gemeinsamer lokaler und Cloud-Bau
+
+Der bestehende Android-Bau kann exakt gebundene native Test-PCKs übernehmen:
+[Gemeinsamer LUMO-Cloud-/APK-Bauweg](docs/architecture/LUMO_CLOUD_APK_BUILD.md).
+Kandidatenstatus, ursprüngliche Signatur, Versionsreservierung und vollständige
+Veröffentlichungsabnahme bleiben getrennt nachvollziehbar.

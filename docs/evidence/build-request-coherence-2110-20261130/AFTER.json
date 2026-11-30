@@ -1,0 +1,42 @@
+{
+  "source_commit": "1e33fb7517dc710ec614f99c0e5368a99a725c5f",
+  "source_tree": "0d5cadfd1ac71b8f52b86f9a2b57fa7a2c0b796b",
+  "status": "SOURCE_METADATA_VERIFIED",
+  "checks": [
+    {
+      "name": "source",
+      "command": [
+        "python3",
+        "scripts/verify_test_apk_candidate.py",
+        "source",
+        "--expected-commit",
+        "1e33fb7517dc710ec614f99c0e5368a99a725c5f",
+        "--out",
+        "/workspace/scratch/a5882150dbbb/request-coherence-evidence/after-source.json"
+      ],
+      "started_at": "2026-11-30T12:03:11.756048+00:00",
+      "elapsed_seconds": 0.07065013200008252,
+      "returncode": 0
+    },
+    {
+      "name": "regressions",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_verify_test_apk_candidate.py",
+        "-v"
+      ],
+      "started_at": "2026-11-30T12:03:11.826717+00:00",
+      "elapsed_seconds": 0.37023237500034156,
+      "returncode": 0
+    }
+  ],
+  "binary_built": false,
+  "release_accepted": false,
+  "scope": "Unchanged source identity gate and existing synthetic package-identity regression tests; no APK build or Android/dual-provider acceptance."
+}

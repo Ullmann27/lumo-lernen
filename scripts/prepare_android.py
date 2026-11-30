@@ -5,6 +5,8 @@ import hashlib
 import os
 import re
 import shutil
+import stat
+import tempfile
 import xml.etree.ElementTree as ET
 
 ANDROID = 'http://schemas.android.com/apk/res/android'
@@ -12,6 +14,11 @@ TOOLS = 'http://schemas.android.com/tools'
 ET.register_namespace('android', ANDROID)
 ET.register_namespace('tools', TOOLS)
 DISTRIBUTION_METADATA = 'dev.ullmann.lumo.DISTRIBUTION'
+GRADLE_VERSION = '9.1.0'
+GRADLE_DISTRIBUTION_SHA256 = {
+    'all': 'b84e04fa845fecba48551f425957641074fcc00a88a84d2aae5808743b35fc85',
+    'bin': 'a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806',
+}
 
 SIGNING_START = '// BEGIN LUMO STABLE SIGNING'
 SIGNING_END = '// END LUMO STABLE SIGNING'
@@ -98,9 +105,84 @@ def attr(name):
     return f'{{{ANDROID}}}{name}'
 
 
+def pin_gradle_distribution(root: Path):
+    """Keep the generated original wrapper and pin its complete binary archive.
+
+    Flutter 3.44.9 generates Gradle 9.1.0-all. The APK build needs the identical
+    Gradle runtime in -bin, without the extra sources and documentation. Both
+    digests are published on the official gradle/gradle-distributions release.
+    The wrapper itself performs the archive verification; no cache markers or
+    simulated installations are created here.
+    """
+    root = root.resolve()
+    path = root / 'android/gradle/wrapper/gradle-wrapper.properties'
+    if not path.is_file():
+        raise ValueError('The generated Gradle wrapper properties are missing')
+    for part in (path, *path.parents):
+        if part == root:
+            break
+        if part.is_symlink():
+            raise ValueError('Generated Gradle wrapper must stay inside the host')
+    original = path.read_bytes()
+    text = original.decode('utf-8')
+    lines = text.splitlines(keepends=True)
+    values = {}
+    indexes = {}
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith(('#', '!')):
+            continue
+        # This is Flutter's generated key=value format. Refuse escaped keys or
+        # continuations that could hide a second Java-properties assignment.
+        match = re.fullmatch(r'([A-Za-z][A-Za-z0-9._-]*)[ \t]*=[ \t]*(.*)', stripped)
+        if match is None or stripped.endswith('\\'):
+            raise ValueError('Unsupported generated Gradle wrapper property syntax')
+        key, value = match.groups()
+        if key in values:
+            raise ValueError('Duplicate generated Gradle wrapper property: ' + key)
+        values[key] = value
+        indexes[key] = index
+    if 'distributionUrl' not in values:
+        raise ValueError('The generated Gradle distribution URL is missing')
+    old_url = values['distributionUrl'].replace(r'\:', ':')
+    prefix = f'https://services.gradle.org/distributions/gradle-{GRADLE_VERSION}-'
+    expected_urls = {prefix + kind + '.zip': kind for kind in ('all', 'bin')}
+    if old_url not in expected_urls:
+        raise ValueError('Expected the official Gradle 9.1.0 all or bin distribution')
+    old_kind = expected_urls[old_url]
+    old_digest = values.get('distributionSha256Sum')
+    if old_digest is not None and old_digest != GRADLE_DISTRIBUTION_SHA256[old_kind]:
+        raise ValueError('Existing Gradle archive checksum contradicts its distribution')
+    newline = '\r\n' if b'\r\n' in original else '\n'
+    new_url = (prefix + 'bin.zip').replace(':', r'\:')
+    lines[indexes['distributionUrl']] = 'distributionUrl=' + new_url + newline
+    checksum_line = 'distributionSha256Sum=' + GRADLE_DISTRIBUTION_SHA256['bin'] + newline
+    if 'distributionSha256Sum' in indexes:
+        lines[indexes['distributionSha256Sum']] = checksum_line
+    else:
+        lines.insert(indexes['distributionUrl'] + 1, checksum_line)
+    updated = ''.join(lines).encode('utf-8')
+    if updated == original:
+        return
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.lumo-gradle-',
+                                         delete=False) as output:
+            temporary = Path(output.name)
+            os.fchmod(output.fileno(), stat.S_IMODE(path.stat().st_mode))
+            output.write(updated)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
             distribution: str = 'family'):
     validate_distribution(root, distribution, side_by_side)
+    pin_gradle_distribution(root)
     main = root / 'android/app/src/main'
     manifest = main / 'AndroidManifest.xml'
     tree = ET.parse(manifest)

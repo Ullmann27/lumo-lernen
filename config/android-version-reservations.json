@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
-  "checked_at": "2026-11-30T06:57:01Z",
+  "checked_at": "2026-11-30T11:02:20.883846+00:00",
   "reservations": [
     {
       "version": "0.15.23+2106",
@@ -24,7 +24,63 @@
       "github_branch": "integration/lumo-dual-ci-20261130",
       "gitlab_branch": "integration/lumo-gitlab-2108-20261130",
       "binary_exists": false
+    },
+    {
+      "version": "0.15.23+2109",
+      "status": "binary_exists_candidate_not_release",
+      "github_branch": "integration/lumo-portable-apk-20261130",
+      "github_pr": 567,
+      "host_parent_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+      "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "binary_exists": true,
+      "release_accepted": false,
+      "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+      "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+      "apk_bytes": 738343334,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+      "pck_bytes": 479104212,
+      "independent_verification_commit": "ce7d9c862d4c95f302b268724c3c1242aeb8f8bd",
+      "android_runtime_accepted": false
+    },
+    {
+      "version": "0.15.23+2110",
+      "status": "reserved_for_next_exact_native_candidate",
+      "github_branch": "integration/lumo-portable-apk-20261130",
+      "github_pr": 567,
+      "host_parent_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
-  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance."
+  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
+  "live_check": {
+    "github_parallel_branch": "integration/lumo-local-apk-final-20261130",
+    "github_parallel_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "github_parallel_version": "0.15.23+2109",
+    "github_parallel_apk_independently_verified": true,
+    "github_branch_refs_read": 897,
+    "github_2110_branch_matches": 0,
+    "github_latest_runs": [
+      46401951620,
+      46396618101,
+      46396617854,
+      46396617663
+    ],
+    "gitlab_project_id": 88341389,
+    "gitlab_latest_pipeline": 3131195848,
+    "gitlab_2110_branch_matches": 0,
+    "gitlab_recent_branch_count": 11,
+    "gitlab_latest_configuration_commit": "c94eefab771a4790856856213d74744a352cc219",
+    "gitlab_canonical_host_commit": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
+    "gitlab_canonical_host_version": "0.15.23+2108",
+    "gitlab_configuration_pubspec_version": "0.15.23+2107",
+    "scope": "All GitHub branch refs, current open pull requests and active host pubspec files, current releases and workflow runs, all eleven GitLab branches dated 20261130, latest pipelines and explicit 2110 branch search. Independent local 2109 binary verification is recorded separately. This is a package-specific reservation, not Android runtime or full release acceptance."
+  }
 }
