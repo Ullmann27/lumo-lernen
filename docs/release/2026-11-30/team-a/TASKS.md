@@ -1,32 +1,43 @@
-# Team A release work register
+# Team A – laufendes Release-Register
 
-Working status, 30 November 2026. This is not a complete product audit yet.
+Stand: 30. November 2026. **Quellreparaturen und begrenzte Tests sind erfolgt;
+der Gesamtauftrag ist nicht abgeschlossen.** P0 kennzeichnet auch zwingende
+Veröffentlichungsgates und behauptet nicht automatisch einen belegten Exploit.
+„Implementiert“ bedeutet ohne Paketbeleg nicht „ausgeliefert“.
 
-| ID | Priority | Finding / task | Status and next evidence |
+| ID | Priorität | Aufgabe / Befund | Tatsächlicher Stand und verbleibender Nachweis |
 | --- | --- | --- | --- |
-| A-001 | P1 | Native full reset misses newer run/skypost/chess/cards/settlement/first-run/star/ghost saves | Source fix integrated; identical 11-case regression: original 7 failures, fix 0. Combined reset/backup/API36 compile: 26 passed, no skips. Final APK/runtime still pending |
-| A-002 | P1 | Play builder lacks proven BOT/analytics environment and verified native-candidate reuse | Source implemented and independently reviewed; integrated 24 builder + 10 measurement + 29 unchanged importer tests pass. Both input/output path defects reproduced and repaired. Actual AAB build remains open |
-| A-003 | P0 release gate | Actual Play compressed device download size absent | Strict existing-APKS measurement helper implemented/tested; no actual release APKS or executable bundletool CLI available in this runtime. No size estimate claimed |
-| A-004 | P1 | Native seated driver celebration moves root out of bound seat | PR248 independently reproduced with actual 4.6.3 and original GLB: original 63 checks/6 failures, corrected 63/63; identical-import crosscheck also 63/63. Pin/PCK/vehicles/Android integration pending |
-| A-005 | P1 | Exact 2110 host/native commits unavailable in connected GitLab projects | Direct get_commit returned 404; Git transport credentials unavailable locally; exact synchronization pending |
-| A-006 | P0 release gate | Intended Play upload signing unavailable in this execution environment | Original signing preflight fails on four missing LUMO_PLAY_* inputs; existing global signing status unknown |
-| A-007 | P0 release gate | Final APK/AAB-derived Android installation, update, offline, fold and 16K runtime tests | Not executed; local emulator/AVD/KVM unavailable at initial inspection |
-| A-008 | P1 | Relevant open PRs remain separate | PR575 prerequisite merged without conflicts and source-bound; new Flutter rerun blocked before launch by shared RAM. Other deltas remain scoped separately |
-| A-009 | P0 release gate | Complete integrated source and final package with Team B work | PR578 observed at 8046097 on PR575; handoff still in progress. Re-read frozen handoff before integration; no whole-product completion claimed |
-| A-010 | P1 | Recover exact existing native candidate and engine | Exact 4.6.3 engine and original native proof archive recovered and hashed. Large PCK not yet rematerialized; complete source/import validation still required before reuse |
-| A-011 | P1 | Previous temporary Render delivery currently not ready | Live health returned ready=false; restore only verified original bytes, do not rebuild merely for transfer |
-| A-012 | P2 | Fold7 and weaker-device performance, thermals and battery | No physical-device measurements from this session |
-| A-013 | P0 release gate | Independent GitHub and GitLab full gates | Historical results are not current candidate results; provider quota/transport constraints remain distinct |
-| A-014 | P0 release gate | Child safety, data-flow, rights and store documents | Allocated to Team B; not complete by assignment alone |
-| A-015 | P0 release gate | Three final independent acceptance rounds | Not started: first complete release readiness has not been reached |
-| A-016 | P0 build gate | Current shared execution host lacks capacity for the full release build | At 20:29 UTC: roughly 150 MiB free on workspace and 597 MiB on /tmp; no unrelated work removed. Existing doctor passes tool checks with capacity/NDK/renderer warnings, not build readiness |
-| A-017 | P1 verification | API36 backup compile test skips despite Gradle being present on PATH | Original skip reproduced; discovery repaired using existing project convention. Actual compile then passes with dedicated compiler variables unset; strict skip rejection unchanged |
-| A-018 | P1 integration | Optional new Kart opening depends on absent action film | Native a007bbf3 requires missing lumo_kart_action_v1.ogv. Host571 not activated; existing launch preserved. Complete media and native/Android tests required |
-| A-019 | P1 provenance | Historical version register still calls 2110 an unbuilt reservation | Corrected from immutable original package/provenance reports at4231478; no new version or fresh binary/device verification claimed |
-| A-020 | P0 release gate | Team B leaves external AI/task/speech transport suitability or candidate blocking open | Entrypoint audit in progress against exact source; no provider approval or effective release lock inferred from default-off preferences |
-| A-021 | P1 | Native games hub can enter World without the host's World learning-mission return flow | Actual unchanged JVM/plugin path reproduces rejection; bounded Hub-to-host regular World-entry fix in progress. Existing mission checks must remain strict |
-| A-022 | P1 verification | Confirm microphone input does not silently choose an online recognizer | Existing on-device-only code confirmed; 4 existing tests pass with actual API36/Flutter-JAR compile and 50+81 JVM boundary checks. Real device/OS service remains untested |
+| A-001 | P1 | Native Vollrücksetzung übersah neuere Spielstände | Repariert. Identische elf Regressionen: vorher sieben Fehler, danach null. Gemeinsam mit Backups26 PASS/0 Skip; neuer APK-Reset-/Migrationslauf offen |
+| A-002 | P1 | Play-Bauer und sichere Wiederverwendung des nativen Kandidaten | Implementiert, zwei Eingabe-/Ausgabe-Aliasfehler reproduziert und behoben.24+10+29 begrenzte Tests bestanden; tatsächlicher AAB-Bau offen |
+| A-003 | P0 Gate | Tatsächliche Play-Downloadgröße | APKS-Messwerkzeug implementiert/getestet; kein echtes finales APKS und keine echte Bundletool-Messung vorhanden |
+| A-004 | P1 | Sitzwurzel springt beim Jubeln | Native PR248/PR251 integriert. Originalmodell/Engine: sechs Fehler vorher,63/63 nachher, identischer Import ebenfalls63/63. Vollständiger neuer PCK und Android-Rennen offen |
+| A-005 | P1 | Identische Commit-/Tree-Übertragung nach GitLab | Neue geschützte Git-Helfer integriert; bisherige exakte Commits nicht im verbundenen Projekt nachgewiesen. Autorisierter tatsächlicher Git-Transport fehlt |
+| A-006 | P0 Gate | Produktionssignierung | Vier erforderliche Play-Signierungswerte fehlen lokal; globaler Schlüssel-/Storestatus unbekannt. Vorhandenen vorgesehenen Upload-Schlüssel sicher anbinden |
+| A-007 | P0 Gate | Endgültige Android-Abnahme | Keine neue APK/AAB, kein verfügbarer Emulator/AVD/KVM oder Testgerät beobachtet. Paketinstallation,16K, Update, Offline und Lifecycle vollständig offen |
+| A-008 | P1 | Offene Quellzweige sicher integrieren | PR575, finalerPR578, PR573 und eigene Quellen im Host; PR248/PR247 plus Hub im Nativezweig. Optionaler Filmzweig getrennt; Version/Pin nicht voreilig ersetzt |
+| A-009 | P0 Gate | Vollständig integriertes Produktpaket | Gemeinsamer Hostproduktstandf4e5fa75 gesichert; Quellintegration beendet, gemeinsame Flutter-/PCK-/Paketabnahme offen |
+| A-010 | P1 | Exakte native Engine und Ressourcen | Original4.6.3-Engine und ursprüngliche native Belege gehasht wiederhergestellt. Vollständige aktuelle native Assets/Import/Export nicht ausgeführt |
+| A-011 | P1 | Render-Produktion/-Auslieferung | Pipeline-Minutenblockade vor Kompilierung beobachtet; Lieferdienst ready=false. Vor erneutem Versuch tatsächlichen Stand prüfen; alte fertige APK nicht wegen Transfer erneut bauen |
+| A-012 | P2 | Fold7-/Tablet-/schwächere-Geräte-Leistung | Messprotokoll und ausdrücklich ungemessene Ziele in ANDROID_ACCEPTANCE.md; keine physischen FPS-/Wärme-/Akkuwerte |
+| A-013 | P0 Gate | Unabhängige vollständige Providerprüfungen | Lokale Helpertests und Quellmetadaten ersetzen keine GitHub-/GitLab-Produktläufe. Quote/Transport/Runner separat lösen |
+| A-014 | P0 Gate | Kindersicherheit, Datenwege, Rechte | B-Inventare und A-Kandidatensperre vorhanden; vollständiger Paketnetzverkehr und wesentliche native Medienrechte noch offen |
+| A-015 | P0 Gate | Drei unabhängige Abschlussdurchgänge | Noch nicht begonnen, weil erstmalige vollständige Releasefähigkeit fehlt. Bisherige begrenzte Gegenreviews sind keine drei Gesamtabnahmen |
+| A-016 | P0 Build | Kapazität der aktuellen Runtime | Workspace nahezu voll, shared tmpfs verbraucht RAM; wiederholter Compiler-SIGKILL. Nur eigene bytegleich gesicherte Duplikate bereinigt; fremde Arbeit erhalten |
+| A-017 | P1 Testinfra | API 36-Test übersprang vorhandenen Kotlincompiler | Discovery nach Projektkonvention repariert. Tatsächlicher Compile ohne spezielle Compilerverzeichniseinstellungen bestanden; Skip-Gate nicht abgesenkt |
+| A-018 | P1 Abhängigkeit | Optionaler Kartauftakt verlangt fehlenden Film | In kompletter Gitbaumprüfung fehlt lumo_kart_action_v1.ogv am referenzierten nativen Commit; HostPR571 nicht aktiviert, bestehender Einstieg erhalten |
+| A-019 | P1 Herkunft | Veraltetes2110-Register | Ursprüngliche Paket-/Herkunftsbelege eingearbeitet. Historischer Gesamtbau-Exit 1 und fehlende Gerätefreigabe bleiben; kein frischer Rückdownload behauptet |
+| A-020 | P0 Gate | Ungeklärte externe KI-/Aufgaben-/Sprachdienste | Feste technische Sperre implementiert, fünf Dart-Modusproben PASS, begrenzte Transportfälle beobachtet. Volle Widget-/Altdaten-/Android-/Netzwerkprüfung offen |
+| A-021 | P1 | Hub→World verwendet falsche Ausgangssitzung | Host und Native repariert;37 JVM-Fälle PASS, echte native Methode RED→GREEN. Sechs Flutterfälle im insgesamt fehlgeschlagenen Lauf; finale Flutter-/PCK-/Android-Abnahme offen |
+| A-022 | P1 Prüfung | Mikrofon wählt keinen Online-Fallback | Bestehender on-device-only Quellvertrag bestätigt; vier API 36/JVM-Tests PASS. Tatsächlicher OS-Dienst, Modelle und Berechtigungsfehler am Gerät offen |
+| A-023 | P0 Testgate | Integrierte Flutter-Abnahme endet am Compiler | Sieben Versuche: sechs ausgeführt, einer vorab blockiert, keiner insgesamt bestanden. SIGKILL(-9) beobachtet; Verursacher/OOM nicht belegt. Bei geänderten Ressourcen erneut prüfen |
+| A-024 | P1 Continuity | Schutzgerechte Quellübergabe und aktuelle Vorranghinweise | Host/Nativ integriert, unabhängiger Merge-Review,39 Host-Helpertests PASS/0 Skip. Historische Nachweise erhalten; keine tatsächliche GitLab-/Code-Studio-Parität |
+| A-025 | P0 Gate | Datenschutzseite, Kontakt und Storeformulare | Vollständiger neuer HTML-Entwurf und DE/EN-Prüfertext quellengebunden;31 statische HTML-Prüfungen PASS. Betreiberangaben, öffentliches Hosting und finale Formularantworten offen |
+| A-026 | P1/P2 | Vollständige fachliche/pädagogische Endabnahme |238 bestehende Katalogkombinationen erreichbar, B-Schlusslauf140 PASS. Generatorstichproben strukturell; nicht alle Inhalte/Lehrplanstufen manuell fachlich vollständig abgenommen |
+| A-027 | P1/P2 | Alle Spiele im tatsächlichen Androidpaket |18 native Eintritts-IDs plus13 Flutterportale aus Quellen abgeglichen. Nicht18 behauptete Spiele: Hub/Lernen enthalten. Jedes reale Spiel am finalen Paket einzeln und wiederholt prüfen |
+| A-028 | P0 Gate | A–E-Auslieferungsartefakte | Quell-/Belegpaket und Entwürfe gesichert. Neue APK, Play-AAB, Samsung-Paket, vollständige Storeunterlagen und unabhängiger Binärrückdownload fehlen |
+| A-029 | P1 Betrieb | Fünf neueste verifizierte APKs und Sicherung | Vorhandene Originale erhalten; keine Altbestände ohne Sicherungsnachweis gelöscht. Fünf vollständige neue/alte geprüfte Dateien und Code-Studio-Identität nicht neu nachgewiesen |
+| A-030 | P2/P3 | Vollständiger visueller Feinschliff/Storegrafiken | Drei tatsächliche B-Flutter-Raster gelesen. Gesamte Android-UI, alle 3D-Szenen, native Screenshotfamilien, finale Icons/Featuregrafik am Produkt noch abnehmen |
 
-Severity distinguishes an implementation defect from a required release gate.
-Missing runtime evidence does not itself prove a runtime defect. Missing local
-signing configuration does not prove that the owner lacks a production key.
+Siehe[RELEASE_READINESS.md](RELEASE_READINESS.md) für konkrete nächste Schritte,
+[EVIDENCE.md](EVIDENCE.md) für Grenzen der Nachweise und
+[HANDOFF.md](HANDOFF.md) für die verlustfreie Fortsetzung.

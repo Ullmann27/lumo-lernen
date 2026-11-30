@@ -1,3 +1,23 @@
+# Aktuelle Wiederaufnahme: LUMO Final Release, 30.11.2026
+
+Zuerst die aktuelle [Team-A-Übergabe](docs/release/2026-11-30/team-a/HANDOFF.md),
+den [Release-Status](docs/release/2026-11-30/team-a/RELEASE_READINESS.md)
+und das [Aufgabenregister](docs/release/2026-11-30/team-a/TASKS.md) lesen.
+Host-PR579 und Native-PR251 sind die gesicherten Integrationszweige. Finales
+Team B ist bereits übernommen; keinen älteren Stand darüberkopieren.
+
+Gemeinsame Produktquelle: `f4e5fa752a4d7b5a203338e17d4aed5c56003ce7`.
+Native Quelle: `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`.
+Noch kein neuer PCK-/APK-/AAB-/Gerätenachweis. Erst in einer geeigneten
+verfügbaren Umgebung die gescheiterten integrierten Prüfungen und den
+vorhandenen Produktionsweg abschließen. Render ist bevorzugt; beobachtete
+Quotenblockade erlaubt den vorhandenen nachgewiesenen Alternativweg.
+Keine kostenpflichtige Änderung, neue Produktionssignatur, Main-Änderung oder
+Absenkung bestehender Prüfungen. Alte2110-Pakete nicht als neuen Stand ausgeben.
+Alle folgenden älteren Abschnitte bleiben historische Originalbelege.
+
+---
+
 # Fortsetzung nach Konfliktabgleich · Ziel76560 · 30.11.2026
 
 Der neue zweielterige Quellstand enthält den eingefrorenen Fortsetzungscommit485e und Zielcommit76560 einschließlich aller nützlichen Abschluss-/Belegschutzregeln. Die genaue Auflösung und75 bestandene lokale Regressionen stehen in [HOST_TARGET_76560_RECONCILIATION.md](docs/integration/2026-11-30/HOST_TARGET_76560_RECONCILIATION.md).

@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-30T12:03:46.444695+00:00",
+  "scope": "own temporary reproduced GitHub checkout only; no remote repository or branch deletion",
+  "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+  "tracked_files": 10243,
+  "tracked_bytes": 1326051579,
+  "every_file_git_blob_sha256_mode_verified": true,
+  "uncommitted_or_untracked_work": false,
+  "github_ref_and_commit_tree_reread": true,
+  "github_repository_preserved": "https://github.com/Ullmann27/lumo-godot",
+  "pck_and_proofs_preserved": "/run/lumo-native-candidate-9616e292",
+  "host_import_and_notices_complete": true,
+  "history_shallow": true,
+  "full_history_backup_claimed": false,
+  "action": "remove own disposable clean checkout after byte-level source inventory; original production and all remote refs preserved"
+}

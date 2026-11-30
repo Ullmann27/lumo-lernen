@@ -1,0 +1,1445 @@
+{
+  "schema": "lumo.release-evidence-copy/v1",
+  "product_source": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "copy_method": "Exact bytes compared on copy; no historical report edited",
+  "files": [
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/README.md",
+      "path": "docs/release/2026-11-30-external-service-candidate/README.md",
+      "bytes": 9426,
+      "sha256": "af73070fd0efc6cb4f3c4ce0cd77da717be9d814144c7d387367844e6c459662"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/assertions-disabled.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/assertions-disabled.log",
+      "bytes": 65,
+      "sha256": "95f72579bd6075d3c7e7320c652a7fa3ca2372816b76b3a83519ff53cd45697e"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/assertions-enabled.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/assertions-enabled.log",
+      "bytes": 66,
+      "sha256": "2c510a9de5d95266a79ad85275b905df6130a8d83b0bf3234a58487f55ab66c3"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/dart-parse.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/dart-parse.json",
+      "bytes": 3476,
+      "sha256": "f867572be3b7fd48f0c3c860a5f69b32ec4701107b7307a87b2e088f50adc747"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/dart-parse.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/dart-parse.log",
+      "bytes": 978,
+      "sha256": "c932e6c046d6ddf62d126cfab60f4fed5c5b7c0cd79bca772a8d1a2f900c9474"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-01/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-01/flutter-machine.jsonl",
+      "bytes": 9554,
+      "sha256": "87c5859b0a8ec04b85db8fa0aaa6c4e09644f50250a258f2b2494c51f62806a5"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-01/result.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-01/result.json",
+      "bytes": 16556,
+      "sha256": "cbec442de5105e33bdeb2f208fdc35cb82e841264a372d176b2eba300fefb0f6"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/flutter-machine.jsonl",
+      "bytes": 599,
+      "sha256": "9b6dc3f347b3d77ddb3ca7d519e0b99c235ea9cf1f46c351b21f828b29b42988"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/resources.jsonl",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/resources.jsonl",
+      "bytes": 1304,
+      "sha256": "e3ee1c47306e07fbbb3e797bb919ae806e8672d6afe84a3f38b4d6caaead0776"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/result.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/result.json",
+      "bytes": 9931,
+      "sha256": "e26dd5c4e4b0f322e479c293770feda0db595b2216f88323a63a09f1332e3704"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/start.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-02/start.json",
+      "bytes": 5668,
+      "sha256": "e67dffb50ad87a3854422cbf688e86963282bf740c6676a1b638e8154dce12d6"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/resources.jsonl",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/resources.jsonl",
+      "bytes": 3129,
+      "sha256": "5629196e9da84b60dd450a6aa7c33b1c69d336deb9b003e6db97ccd9afedb092"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/result.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/result.json",
+      "bytes": 10151,
+      "sha256": "945abf684943e5be79554ced7309462233f441682d401ca8998d705574e1de25"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/start.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-03/start.json",
+      "bytes": 5668,
+      "sha256": "e67dffb50ad87a3854422cbf688e86963282bf740c6676a1b638e8154dce12d6"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/resources.jsonl",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/resources.jsonl",
+      "bytes": 1247,
+      "sha256": "def2f3f1055823726fc0139e61627f837b023933035c34101d3c44dbe04c8d9b"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/result.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/result.json",
+      "bytes": 9646,
+      "sha256": "1e9d0b56b911fa330794da6ee804c8935f1182eb8358e8a0cbb94405b37cbe8b"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/start.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/flutter-attempt-04/start.json",
+      "bytes": 5668,
+      "sha256": "e67dffb50ad87a3854422cbf688e86963282bf740c6676a1b638e8154dce12d6"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/generated-cache-discard.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/generated-cache-discard.json",
+      "bytes": 411,
+      "sha256": "d5dd7d17530af26b0f91130036cf00ffc3ae4e3aa39d06e9169db9213e28e59d"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/generated-cache-relocation.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/generated-cache-relocation.json",
+      "bytes": 113588,
+      "sha256": "ca7e9811b181ab86c5bcc2bdb9e364cc916f0d1f7c88c4de137cd93c069aada3"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/policy-build-modes.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/policy-build-modes.json",
+      "bytes": 2369,
+      "sha256": "a94c421a1ee606986cd8e0293ff678cbea781d52a37bdb40c0a3b40d1ad5ecb3"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/product-mode.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/product-mode.log",
+      "bytes": 65,
+      "sha256": "95f72579bd6075d3c7e7320c652a7fa3ca2372816b76b3a83519ff53cd45697e"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/profile-mode.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/profile-mode.log",
+      "bytes": 65,
+      "sha256": "95f72579bd6075d3c7e7320c652a7fa3ca2372816b76b3a83519ff53cd45697e"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence/unrecognized-user-define.log",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence/unrecognized-user-define.log",
+      "bytes": 66,
+      "sha256": "2c510a9de5d95266a79ad85275b905df6130a8d83b0bf3234a58487f55ab66c3"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/evidence-file-manifest.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/evidence-file-manifest.json",
+      "bytes": 3417,
+      "sha256": "841952ad2dde1fbb30025fd05a279f1adc3b3b9f9f2d8e7d49910620ab5862d6"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/runner/run_focused.py",
+      "path": "docs/release/2026-11-30-external-service-candidate/runner/run_focused.py",
+      "bytes": 8988,
+      "sha256": "4f93c558296e383e6ed6c93925fe49367b180cdaf59cf24ddd97278a6c8ffcbb"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/host/docs/release/2026-11-30-external-service-candidate/source-manifest.json",
+      "path": "docs/release/2026-11-30-external-service-candidate/source-manifest.json",
+      "bytes": 5550,
+      "sha256": "bb455283b4a979fddb17b94c7358f639a69ab9e751708f3e674123866672b0cc"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/ADDENDUM_VALIDATION.json",
+      "path": "docs/release/2026-11-30/team-a/store/ADDENDUM_VALIDATION.json",
+      "bytes": 9335,
+      "sha256": "c177f1a9a3509188a408e4a534ab75021493365e5e0b2a0e3e8d79b9a04f0699"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/REVIEWER_CANDIDATE_DE_EN.md",
+      "path": "docs/release/2026-11-30/team-a/store/REVIEWER_CANDIDATE_DE_EN.md",
+      "bytes": 9480,
+      "sha256": "364f77ad91e774d7d4196576418202266f21ba3c4fe3a785d17f5ea49241980c"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/TEAM_A_EXTERNAL_SERVICE_ADDENDUM.md",
+      "path": "docs/release/2026-11-30/team-a/store/TEAM_A_EXTERNAL_SERVICE_ADDENDUM.md",
+      "bytes": 16351,
+      "sha256": "f88d254f9f1b4ec091c6700068caca94ad011d7c3573be945b59d32df675cd09"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/artifact-manifest.json",
+      "path": "docs/release/2026-11-30/team-a/store/artifact-manifest.json",
+      "bytes": 1005,
+      "sha256": "6a28aa15fb932013cf6aa469661ad9665879aec2340dfb648ed5e806856f5533"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/integrated-source-hashes.json",
+      "path": "docs/release/2026-11-30/team-a/store/integrated-source-hashes.json",
+      "bytes": 16268,
+      "sha256": "18e1eb36f30beccae8975f2a4dc6a12e7d65fe27c6f19f72e6b7a4d07e71482e"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/privacy-candidate-artifact-manifest.json",
+      "path": "docs/release/2026-11-30/team-a/store/privacy-candidate-artifact-manifest.json",
+      "bytes": 1782,
+      "sha256": "504e546d64260560cbe4b26da871c066f03426607433ab79eca20bcadf4e9664"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/privacy-candidate-de.diff",
+      "path": "docs/release/2026-11-30/team-a/store/privacy-candidate-de.diff",
+      "bytes": 16969,
+      "sha256": "ec913e56b46ce7b9f24e443ef843fe3f1405752e97db4deda8250e3a90c47b53"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/privacy-candidate-de.html",
+      "path": "docs/release/2026-11-30/team-a/store/privacy-candidate-de.html",
+      "bytes": 16952,
+      "sha256": "97d47fba191a33318b3c9d190eb3d563d5d52b577b0675e150f8da6d1d4511d0"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/privacy-candidate-validation.json",
+      "path": "docs/release/2026-11-30/team-a/store/privacy-candidate-validation.json",
+      "bytes": 2932,
+      "sha256": "fc9420d240ff5526085451491c7d60f999b27a0b1581f172d0ede067a5ca9903"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-original-manifest.json",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-original-manifest.json",
+      "bytes": 1609,
+      "sha256": "39e2f8acb6a7edde87d6317dfbf009b6985f861cf537a0a3fb73e24f1aada0a0"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-original-source-binding.json",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-original-source-binding.json",
+      "bytes": 3863,
+      "sha256": "4e71512af385f123a713131d144bb3ac2cfed9e8f41b2ddf3ef2761ca0142c6a"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/PRIVACY.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/PRIVACY.md",
+      "bytes": 5269,
+      "sha256": "fd0afdaa408ea4099b9fd91195770a6d9c2bd7fbd9cc3a6f9eaa710a45c100f9"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/DATA_FLOWS.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/DATA_FLOWS.md",
+      "bytes": 12397,
+      "sha256": "0ce1f33aad5e2701131dd4c28fa890fafa70386b5937521c4bb4bed43752fe1a"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/FINAL_SOURCE_RECHECK.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/FINAL_SOURCE_RECHECK.md",
+      "bytes": 7236,
+      "sha256": "14177c3c6a83e9f2e50064409f5c66ce9d2fb5ca875fd6898fc862b7c50dd958"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/README.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/README.md",
+      "bytes": 4366,
+      "sha256": "4c725df32cabe9d3ad093be6a11d356d1117bdf09978a0e3c092c3f7f771264d"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/STORE_COPY.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/STORE_COPY.md",
+      "bytes": 5287,
+      "sha256": "a16323ada800d9fb0df3a20590aef4ec37359cf6026226dbe5ab6e4968c85593"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/STORE_FORMS.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/STORE_FORMS.md",
+      "bytes": 8996,
+      "sha256": "553e3a9e2df9a09c72490bfd6dc2b76ccf0d427533d0b9edcf45e782fee2ef93"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/SUPPORT_REVIEWER.md",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/SUPPORT_REVIEWER.md",
+      "bytes": 6921,
+      "sha256": "52e87d4d2b60f06115ec2b87088ef18b8e881b1da45cc8ec502b56bc0190809c"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/final_source_hashes.json",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/final_source_hashes.json",
+      "bytes": 2847,
+      "sha256": "7fd14b19970d5baf067d73998bd7fe72dffaf5a02b49052974881161a7fcd0cf"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-originals/docs/release/2026-11-30/team-b/store/privacy-draft-de.html",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-originals/docs/release/2026-11-30/team-b/store/privacy-draft-de.html",
+      "bytes": 14108,
+      "sha256": "a376575a840d11d3d50f8be4cd4ecec293a07686ecd8c5c901dda8247090cdcb"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/team-b-to-integrated-source-delta.json",
+      "path": "docs/release/2026-11-30/team-a/store/team-b-to-integrated-source-delta.json",
+      "bytes": 3988,
+      "sha256": "c66dec4447671801302456345c590b4683b000d99e22325c87cfe2634c4952af"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/store-policy-addon/validate_candidate_privacy.py",
+      "path": "docs/release/2026-11-30/team-a/store/validate_candidate_privacy.py",
+      "bytes": 9269,
+      "sha256": "673334c73267adc9bc8d941065b6b046330b584dbb34f350f2aa0a4db7449f01"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/STOP",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/STOP",
+      "bytes": 105,
+      "sha256": "3864e7f7440a8b2219c5ff7bae50f2390cb51668a1b0ae1b695f7c51e4ff31f7"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/execution.json",
+      "bytes": 7550,
+      "sha256": "af3aab43f796ec6d428b7fca003c9035c090d7f981d2ece251a2f0060454d164"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/flutter-machine.jsonl",
+      "bytes": 6382,
+      "sha256": "cda059c61b1129cf3359b0cef23d00d1992168339604edfc0e55f30af9986d60"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/resources.jsonl",
+      "bytes": 23072,
+      "sha256": "4eec3279f1f95a3d4691517572424233814d655be53a4d858b1cc261d8d0e99c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/runner.py",
+      "bytes": 8742,
+      "sha256": "1f60119851882d1f461c06fac2862138aa4578fcfdf70bccaeff7f7b2d4eb5f2"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-1/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/STOP",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/STOP",
+      "bytes": 102,
+      "sha256": "06387bed273f7b4764e6661a02bd3be44106ae72c09a3d32e307b1e7efef1bd6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/execution.json",
+      "bytes": 6873,
+      "sha256": "4f3f55c040924afeffdf6357d975680484f497701d8adde6d07ea1212d8bc302"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/flutter-machine.jsonl",
+      "bytes": 9967,
+      "sha256": "b8e2dbd510f6c10fc07bdd8376478225e7a96a98f3429eeb1265db25dc94606a"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/frontend/frontend-67-KZYUAC/events.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/frontend/frontend-67-KZYUAC/events.jsonl",
+      "bytes": 866,
+      "sha256": "e850f62e353c6fbc4cdd27f8999225afe967a1e6a688446dc09139879a11c2ce"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/resources.jsonl",
+      "bytes": 17877,
+      "sha256": "ce1ac560c536dcd09e560cd340786ac3481fc613fca31213fb346b921ba6f244"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/runner.py",
+      "bytes": 10531,
+      "sha256": "036017526d6ed62c93b70036da218b747591e427ad8b58e8bdeb097b73fcaadb"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-2/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-2/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-3-ui/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-3-ui/execution.json",
+      "bytes": 2079,
+      "sha256": "037785e330bec54a1e6dd337401cb3fb4d5e597e91fbd719b1ed3358966d6f0e"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-3-ui/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-3-ui/resources.jsonl",
+      "bytes": 4842,
+      "sha256": "cd9287a3742e772f9be7512d7e5bfbf3e73a5719335474c6f31830f829b1f0e6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-3-ui/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-3-ui/runner.py",
+      "bytes": 11545,
+      "sha256": "8898d274f19a1d800b2c5235bbf41d0f43d8cd763539530af0b2e2fb338c3f05"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-3-ui/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-3-ui/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/execution.json",
+      "bytes": 3934,
+      "sha256": "a9fd9c0496479180d5ce59c9752ed619df3ada33e98536fe72583ac36809dfc4"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/flutter-machine.jsonl",
+      "bytes": 4153,
+      "sha256": "0eefaee90a048fa658f37f34e4307b621dc2301789f22be71e14ed7290ae8b27"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/frontend/frontend-64-URWBSS/events.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/frontend/frontend-64-URWBSS/events.jsonl",
+      "bytes": 900,
+      "sha256": "636045bc130abfe2110c78a5f5862de4fd9bac342c3c59a119bc28626566f635"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/resources.jsonl",
+      "bytes": 4719,
+      "sha256": "f53f5238a55fc497f98b595ec9e3271ef08f3f2eaeb842e63cdc9bf48dc38364"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/runner.py",
+      "bytes": 11545,
+      "sha256": "8898d274f19a1d800b2c5235bbf41d0f43d8cd763539530af0b2e2fb338c3f05"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-4-ui/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-4-ui/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/execution.json",
+      "bytes": 3967,
+      "sha256": "448bb21041c5a29e275957183f30435154d5fdf0e35c7c5f6bbd53bf5eba3e11"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/flutter-machine.jsonl",
+      "bytes": 141688,
+      "sha256": "a5cd2aa0204c1308144cc67d0b62073c733aa2f719c02d1843779dee0321fc21"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/frontend/frontend-65-WYDYSC/events.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/frontend/frontend-65-WYDYSC/events.jsonl",
+      "bytes": 900,
+      "sha256": "319a04328fa98b7d039e2d41deeb1ab6cea67cec9ebf022455247e3a73bbf284"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/resources.jsonl",
+      "bytes": 2349,
+      "sha256": "6e8a47817c376a714bbbac175bde70bc755cb9fdf28748ea5871f50ac78d4278"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/runner.py",
+      "bytes": 12012,
+      "sha256": "a301d5f802ee16eb635624c5095f1c19449d4417e013dfa7741cc9bdcdf5af2c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-5-ui-bounded/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-5-ui-bounded/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/execution.json",
+      "bytes": 4097,
+      "sha256": "6999d52c9b92886e914ad86af2b0389aef2241444a19b2faab2293f8a13dfb44"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/flutter-machine.jsonl",
+      "bytes": 6001,
+      "sha256": "708fcf2544245fb761ba5f3b1627dd3771b96b530d18c64da0b7dda3cca79e26"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/frontend/frontend-66-WVYBYS/events.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/frontend/frontend-66-WVYBYS/events.jsonl",
+      "bytes": 900,
+      "sha256": "70bd12ed9ae751c89f6f84c1aab6fed08c5d728fa014f290df0a9144907c31ae"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/resources.jsonl",
+      "bytes": 5587,
+      "sha256": "5d28365b17f50575ceb6cfedb7d683b6ed983aa667f1ee8a40fa64e763c21ef0"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/runner.py",
+      "bytes": 12012,
+      "sha256": "a301d5f802ee16eb635624c5095f1c19449d4417e013dfa7741cc9bdcdf5af2c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-6-launchers/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-6-launchers/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/execution.json",
+      "bytes": 3939,
+      "sha256": "3589ee77374f705e1f36924bdd4f8be948871d3b20324df7e464b7197195a562"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/flutter-machine.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/flutter-machine.jsonl",
+      "bytes": 5162,
+      "sha256": "e2a3edf6bd2016e06ddb28984f386dce7ed9fe338974b0616bdd9e340458d9d9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/frontend/frontend-66-RGOOIR/events.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/frontend/frontend-66-RGOOIR/events.jsonl",
+      "bytes": 900,
+      "sha256": "ebdf50a7b4dcbe024968f4dd2071f385a5a8333d16e9c4386a6b14c57b007640"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/resources.jsonl",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/resources.jsonl",
+      "bytes": 11089,
+      "sha256": "d44869abe6fcb96d3aba4df0500d6439f287e0c8b487cef164a80e98d2e3bdd3"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/runner.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/runner.py",
+      "bytes": 12012,
+      "sha256": "a301d5f802ee16eb635624c5095f1c19449d4417e013dfa7741cc9bdcdf5af2c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-7-hub-only/source-before.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-run-7-hub-only/source-before.json",
+      "bytes": 227063,
+      "sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-test-files.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-flutter-test-files.json",
+      "bytes": 2292,
+      "sha256": "8e5d3afed36e449cffb7e2e043b036b504d2ed98ea573b1e263d3e3967fe4cfc"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-hub-launcher-tests.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/integrated-hub-launcher-tests.json",
+      "bytes": 151,
+      "sha256": "a03ee9b2a2708393f2045c9909115395ff6008b4599318f634528a3b14008856"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/single-candidate-widget-test.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/single-candidate-widget-test.json",
+      "bytes": 53,
+      "sha256": "7d1da498c5313fb1a643611c59a2abeda72cfa0e16f6a6f3b19c6419bf4d9419"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/single-hub-launcher-test.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/single-hub-launcher-test.json",
+      "bytes": 52,
+      "sha256": "e796d83ca563c7747eda5b36a65dd7174b29635e760476210dcd4075f8750afd"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/run_integrated_flutter.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/run_integrated_flutter.py",
+      "bytes": 12012,
+      "sha256": "a301d5f802ee16eb635624c5095f1c19449d4417e013dfa7741cc9bdcdf5af2c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/dart-aot-runtime-help.txt",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/dart-aot-runtime-help.txt",
+      "bytes": 14794,
+      "sha256": "79e3946bb544a8c090588dbbe25bb9a89d36fdcab9b69cfad11d93170229f560"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/dart-aot-runtime-512-help.txt",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/dart-aot-runtime-512-help.txt",
+      "bytes": 14794,
+      "sha256": "79e3946bb544a8c090588dbbe25bb9a89d36fdcab9b69cfad11d93170229f560"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/dart-effective-heap-probe.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/dart-effective-heap-probe.json",
+      "bytes": 698,
+      "sha256": "d85375c86e0ffa3a4ba36412a630c663516de854ebe2d01965d0617dea721d0d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/dart-effective-heap-probe.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/dart-effective-heap-probe.log",
+      "bytes": 20227,
+      "sha256": "e53d0d15f2a97c5b7f89b3a0f67d67c245a198fe952dc839b8b23d31c0dc42f1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integrated-policy-modes/execution.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-policy-modes/execution.json",
+      "bytes": 2504,
+      "sha256": "ab21e3735fb5d9126c75379e571965f3d8f2e83c448aff6459283d1e3988d606"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/hub-host-import.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integration/hub-host-import.json",
+      "bytes": 310,
+      "sha256": "5e7a09e810d3892fcf680e8de05a5a07cce80578455cddcd6a357b1f0c833e6b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integration-format.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integration/integration-format.json",
+      "bytes": 11382,
+      "sha256": "f4b28cc7f305976c7276befa9142aac3a9c5361000f7bf24dced09287c90f2e8"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/integration-format.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/integration/integration-format.log",
+      "bytes": 1134,
+      "sha256": "084e0ad123a72b2e134a6c043b459c6a2c78c93fd3d112ebf16e4354c80ce75c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/test-cache-relocation.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/environment/test-cache-relocation.json",
+      "bytes": 132375,
+      "sha256": "720008f1a74b0a32398607ba9b734203b2be59e25b667fab131bad717621d7d4"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/test-cache-link-removal.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/environment/test-cache-link-removal.json",
+      "bytes": 550,
+      "sha256": "edd49d2b630e6f882c5e9c217f10937f06d2523dcd2f5e0e3f4053e386599d8f"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/tool-archive-cache-retirement.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/environment/tool-archive-cache-retirement.json",
+      "bytes": 729,
+      "sha256": "a681330abfaa3c0d690f8e53d21539155582cc70753304cbecaa779232a52498"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/isolated-ai-assets-retirement.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/environment/isolated-ai-assets-retirement.json",
+      "bytes": 108483,
+      "sha256": "6f8ea70caf227d76f94a7f586042b1693f03b5c3d5006270ee2888014b147f25"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/team-b-integration/team-b-source-identity.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/team-b-integration/team-b-source-identity.json",
+      "bytes": 263,
+      "sha256": "a27f7d0843543139c49e61e7442aca7662631e7ede1110006c6f11e41e101354"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/team-b-integration/store-validator-inherited.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/team-b-integration/store-validator-inherited.json",
+      "bytes": 1921,
+      "sha256": "cc37ae43c2069088164e917d814655f9a601889b09200fa76be1d6d8b70ef8c8"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/root-evidence/team-b-integration/store-validator-inherited.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/team-b-integration/store-validator-inherited.log",
+      "bytes": 1613,
+      "sha256": "9c3e2dd6f25e63b3fd9917166c997113def32f25d671128afdf0b841b528d9f5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/integration-review/independent-integration-review.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integration-review/independent-integration-review.json",
+      "bytes": 22798,
+      "sha256": "5154047fc588f13991600dbd7669dd494da3b083b6a8b61e5b69845c3d04708b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/integration-review/independent-integration-review.sha256",
+      "path": "docs/release/2026-11-30/team-a/evidence/integration-review/independent-integration-review.sha256",
+      "bytes": 102,
+      "sha256": "9ec5fae97eb8855146d6e308a9b6ce74ec2bfdd34e93cedf6335a6e81c05f5dc"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/flutter-compiler-exit-diagnosis.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/flutter-compiler-exit-diagnosis.json",
+      "bytes": 8106,
+      "sha256": "daee17d86cc71a662b22f02287ed874c6f1f9da0f52570a4849b96590888afb6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend-exit-probe-smoke.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend-exit-probe-smoke.json",
+      "bytes": 6502,
+      "sha256": "74b8a75822b6d8f7f67bb0767052a659ca67d9a245b7923d948141c64422625a"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend-exit-probe-v2-smoke.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend-exit-probe-v2-smoke.json",
+      "bytes": 8179,
+      "sha256": "30450230651b793440ecdd2569c9461a9f051f4fa59ea90e28af1d111b09e429"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe.dart",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend_exit_probe.dart",
+      "bytes": 4099,
+      "sha256": "b12c5222f07ac33e40bdc76e741c36241a8728aed6bc3373a77b5170e33ef742"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe_v2.dart",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend_exit_probe_v2.dart",
+      "bytes": 4785,
+      "sha256": "69724dce7b25415fd184d00daa4d85339f25a6d636e7ec43dd5570afdd33833e"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/strace-self-child-probe.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/strace-self-child-probe.json",
+      "bytes": 715,
+      "sha256": "e00192af5abefe5dacdf99d3806d3211223e93b46a8f47625cc76129e6b06f6d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/strace-self-child-probe.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/strace-self-child-probe.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/test_frontend_exit_probe.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/test_frontend_exit_probe.py",
+      "bytes": 5632,
+      "sha256": "e461cbe5c4766013721133f5282a021a1a8b02c0ee6972d71229a6e9e29e1d4a"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/test_frontend_exit_probe_v2.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/test_frontend_exit_probe_v2.py",
+      "bytes": 4731,
+      "sha256": "bd8f553a10ced54c8e76521b9f7693af632c7a9920c640ccadb0f6087b23ea9c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/checkpoint-temporary-fetch-cleanup.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/checkpoint-temporary-fetch-cleanup.json",
+      "bytes": 406,
+      "sha256": "4d4a27ea24c2ee4ffbe05ceee612c62be8071a0cb4a2f1131ca731e55d82f78d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/game-route-source-audit.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/game-route-source-audit.json",
+      "bytes": 10939,
+      "sha256": "ffaf9a71d37cee928f9733cd6ea1f92f159409be6bab4d55d7c00bb9be07438f"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/host-repair-baseline.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/host-repair-baseline.json",
+      "bytes": 1084,
+      "sha256": "47a2fac2c309f0f95e22635250cdb4308b1ea408d522f6639e0081a9011b1a02"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-green-first.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-android-green-first.log",
+      "bytes": 22566,
+      "sha256": "1f6af838427d7cff67c7bd09890a6fb1694c2336fddaf9f1a5d58a37fe4157d7"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-green.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-android-green.log",
+      "bytes": 9356,
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-red-final.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-android-red-final.log",
+      "bytes": 13569,
+      "sha256": "206ac8e98273b134d08f5a6f065e4f313fdb24518128b75678c3d5d23a0ddf06"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-red.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-android-red.log",
+      "bytes": 8440,
+      "sha256": "34699307c6b638934f15cb976fd150d620938eabbe5e204057da4bb553d0f822"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-handoff-review.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-handoff-review.json",
+      "bytes": 6002,
+      "sha256": "cfbdf2f0992a1311e48ac3051f255c1ecc34a99a30176cb083298bae5e413cac"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-handoff.sha256",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-handoff.sha256",
+      "bytes": 2506,
+      "sha256": "e94a53a90b2285682e672025e3677ea38f0b042925923129068235b97dd0f483"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.patch",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-host.patch",
+      "bytes": 44880,
+      "sha256": "38a8dbb0e4a133ae223d46b91ec3761d0fc8d1ef4e165ae8d80df4bf3b10989c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.v2.patch",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-host.v2.patch",
+      "bytes": 44901,
+      "sha256": "c43e8086e2b946a062368b890c5b0391505a76036ccb50795ff7a70bf7cd4189"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-green.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native-green.json",
+      "bytes": 1981,
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-green.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native-green.log",
+      "bytes": 761,
+      "sha256": "f57d1c4cbc63483f4c5f49140c495ee2c21ed1282f407f4394e000d64679f014"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-red.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native-red.json",
+      "bytes": 1578,
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-red.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native-red.log",
+      "bytes": 364,
+      "sha256": "ecff3a75671be11f2e9daea68dcb973d9c1a67038c1827fe3e06966f9374be2e"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.patch",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native.patch",
+      "bytes": 9738,
+      "sha256": "da082a0dab4d34c6f89dac0be1d497b406e5d352b90946ae5702e3eae70467c8"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.v2.patch",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-native.v2.patch",
+      "bytes": 9759,
+      "sha256": "7bd7f3dbe6fe0e8f591305655584541b04619363c98f26cea0a295d609fe11ea"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-original-reproduction.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-original-reproduction.json",
+      "bytes": 1028,
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-patches-v2.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-patches-v2.json",
+      "bytes": 4007,
+      "sha256": "59b3106028b29e06c61007d49e21dcac0f7edb8e98032cc99a81d743afddfa0d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-pr248-parent-identity.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-pr248-parent-identity.json",
+      "bytes": 1670,
+      "sha256": "5532f4cd7724c742f8585171aaa8aadb05df722c31cbaed0b7b20c528bcc4ca3"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-remote-blob-readback.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-remote-blob-readback.json",
+      "bytes": 3378,
+      "sha256": "22337640f0011f8292558b4f303b4915add653d36de638c3533fc699ee953f75"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-remote-checkpoint.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-remote-checkpoint.json",
+      "bytes": 4265,
+      "sha256": "c3df4416cbf053169a6128c3746d56b2928478f1d302fb9942f48f5507ec9b30"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-remote-checkpoint.sha256",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/hub-world-remote-checkpoint.sha256",
+      "bytes": 1950,
+      "sha256": "d9a2e516f886ec18a26a2c74d8f2ac3756c515622cdb16385c99325e576801e2"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/native-tree-summary.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-tree-summary.json",
+      "bytes": 6406,
+      "sha256": "d2e7160c555f344dbe70fac7e24b22cd6490aa3e36eb44e0ae8d01d521aba9cb"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/reproduce_hub_world_return.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/reproduce_hub_world_return.py",
+      "bytes": 3420,
+      "sha256": "1ec2887e044a746b662cde662606c9c8c3052f4506f7e6025f8a636a13fd528d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/run_hub_world_native.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/run_hub_world_native.py",
+      "bytes": 4677,
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "bytes": 4494,
+      "sha256": "73d5c8c09839cae0c65012cfe6805b8b2b137f9e7a7d04b77fc19d3de17cf286"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "bytes": 9356,
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "bytes": 1028,
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "bytes": 1981,
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "bytes": 1578,
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "bytes": 4677,
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "bytes": 1670,
+      "sha256": "5532f4cd7724c742f8585171aaa8aadb05df722c31cbaed0b7b20c528bcc4ca3"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/route-audit/remote-checkpoint/docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/hub-world/native-remote-docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "bytes": 5028,
+      "sha256": "c4bd8f592749fe412511ecc3ea781d159a2ab41432fa2b3c6c7f3e11516a0410"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/expected-trees.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/expected-trees.json",
+      "bytes": 77703,
+      "sha256": "b7029abb4dc97810ba3ad5c0f95cba5d5cd09384127f2342a9b10247332bed2d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/finalize_evidence.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/finalize_evidence.py",
+      "bytes": 5061,
+      "sha256": "c3dec96f1c19897aafcee08162caeb310b7f35080f188cbd8a60f32be405e839"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/independent-native-review.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/independent-native-review.json",
+      "bytes": 6179,
+      "sha256": "f006c63ff103b54fddbeef74a3634e399fb537fb5778b6d0c50996f857961fa1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/native-continuity-integration-proof.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/native-continuity-integration-proof.json",
+      "bytes": 27538,
+      "sha256": "ed4bf764da6d30db27881e34a29d096b1274f04e2aff48a28bf09daf70d19c52"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/native-continuity-integration-summary.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/native-continuity-integration-summary.md",
+      "bytes": 2000,
+      "sha256": "bcf0862a24a3ad534da048b2a196f937b51ba098d58745ecef6fabe6f8101cf2"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/native-continuity-integration.sha256",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/native-continuity-integration.sha256",
+      "bytes": 8788,
+      "sha256": "410bc82d6c2f74656f397c5de185a9390e6e42a749d3060f82898965560aa85e"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/AGENTS.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/AGENTS.md",
+      "bytes": 11062,
+      "sha256": "224965567e72d78b5ca79c7fbd03d91e9b7f32068b5b19f8f1aef3332bddc5a1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/CLAUDE.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/CLAUDE.md",
+      "bytes": 6206,
+      "sha256": "abfd1ff829208f189f5ab34266f9e1efb08736511703a9598d14dec344d78167"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "bytes": 2975,
+      "sha256": "97e5060abf670be197833b3d52e9c16924e203fff03d723420077570a00ac5b7"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "bytes": 2373,
+      "sha256": "c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "bytes": 3992,
+      "sha256": "6d73ef6a0c2541f9421b4ee19a4fec1a7fe83af9fd682fa7a3f914f6a547d5e5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "bytes": 2365,
+      "sha256": "ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/new-files/docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "bytes": 881,
+      "sha256": "516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/pr251-body.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/pr251-body.md",
+      "bytes": 4911,
+      "sha256": "1d236730aace6bf0617fc3730fbc01fdb02b39bc7a30864d334e9dc75077e173"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/prepare_merge.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/prepare_merge.py",
+      "bytes": 10900,
+      "sha256": "43a19c9999d45e7f62d744f8627ec28076c6a577bf1943e35e803bf7ae23dcee"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/prepared-merge.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/prepared-merge.json",
+      "bytes": 45869,
+      "sha256": "a542efbf1648554ac7f7758517d7f8e88969a9d5f4ab18fb4b27544edea27ea4"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/prepublication-readback-proof.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/prepublication-readback-proof.json",
+      "bytes": 25083,
+      "sha256": "636f15e4f3e0417d5b96c77270e123d314c1ba281d34c009b22b76c6cf4380eb"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/publication-api-readbacks.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/publication-api-readbacks.json",
+      "bytes": 11511,
+      "sha256": "9820e0d9915c06f7f87d6fb9c8a54b904ae55ea5362c967f56b023c6e90067ee"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/readback-text-files.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/readback-text-files.json",
+      "bytes": 15396,
+      "sha256": "ea55733bd5d09988861268c4953425a4429997800fe645033a3e549ac23051c9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/.github/workflows/dual-platform-contract.yml",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/.github/workflows/dual-platform-contract.yml",
+      "bytes": 3491,
+      "sha256": "6495420d71745aa697fcaf2a05745929c2b83ebb8216a749637a6f7f3159af5a"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/.gitlab/ci/dual-native.yml",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/.gitlab/ci/dual-native.yml",
+      "bytes": 4053,
+      "sha256": "002e8e6165377376c303a5c2023ec2b61aac036fffb13bed96bf3facb853a11d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/AGENTS.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/AGENTS.md",
+      "bytes": 11062,
+      "sha256": "224965567e72d78b5ca79c7fbd03d91e9b7f32068b5b19f8f1aef3332bddc5a1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/ARCHITEKTUR_INDEX.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/ARCHITEKTUR_INDEX.md",
+      "bytes": 2857,
+      "sha256": "e8f84a02dd03ad3fd24dceb40f09cb4b132b7309303e96ad0a7434f4d6b67fb0"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/CLAUDE.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/CLAUDE.md",
+      "bytes": 6206,
+      "sha256": "abfd1ff829208f189f5ab34266f9e1efb08736511703a9598d14dec344d78167"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/config/lumo-continuity.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/config/lumo-continuity.json",
+      "bytes": 11238,
+      "sha256": "37ced18f60f71d5458d78b8051bd571b109406d2e18d1807256806161aa3459b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/CONTINUITY_ZERO_STAND.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/CONTINUITY_ZERO_STAND.md",
+      "bytes": 16020,
+      "sha256": "26053877fde97385a9c3a0b8d91c6c0417b1f94547e5bf8d528e97fdb36fffb9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "bytes": 4494,
+      "sha256": "73d5c8c09839cae0c65012cfe6805b8b2b137f9e7a7d04b77fc19d3de17cf286"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/engineering/KART_SEATED_ROOT_BINDING.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/engineering/KART_SEATED_ROOT_BINDING.md",
+      "bytes": 4374,
+      "sha256": "c79f34aa5d498cc380f886ef1d108e547d0711e560c51756eaad12ddeeebea00"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "bytes": 2975,
+      "sha256": "97e5060abf670be197833b3d52e9c16924e203fff03d723420077570a00ac5b7"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-result.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-result.json",
+      "bytes": 369,
+      "sha256": "858eb49ce8cd83b36e9f90a14b6fcf310bcfafba6fcc0cd475d9f11dc7b2f68d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-stderr.txt",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-stderr.txt",
+      "bytes": 77,
+      "sha256": "d84aaa3222b49c6dfc6c07666347890c6ad2ff255b911fa83525c5814e54963c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-stdout.txt",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/adb-stdout.txt",
+      "bytes": 26,
+      "sha256": "36f15c2fe32964a6fbe902e914a47739d4e6304b0d3e812bf08096ff0419b7ae"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/evidence-manifest.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/evidence-manifest.json",
+      "bytes": 3642,
+      "sha256": "e16f7ac6557ed652ccb61552a40d2390f5023e6955f9b1fa9c48e7456610bd42"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/exact-tool-reuse.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/exact-tool-reuse.json",
+      "bytes": 718,
+      "sha256": "3463a0e0cd66ceb9ce3c272bbbec452fedf49c0d64d5656f4df484a991d69091"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/host-import-receipt.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/host-import-receipt.json",
+      "bytes": 5103,
+      "sha256": "c4d4e00be4bfac94d8e7bd449f7af530c2b68e103209e5b0f7674e1d0ded8176"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor-probe.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor-probe.gd",
+      "bytes": 10709,
+      "sha256": "44e5029e52ea0382ce7586ba4dc5c69c5270387412188bd38dbce3235e4a36f3"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor-result.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor-result.json",
+      "bytes": 551,
+      "sha256": "c31b314743e21c54f783efb8d70355b4b30083d3fa632b3313b0abad2b68e089"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/motor.log",
+      "bytes": 4037,
+      "sha256": "1c6dbaf0a78e3dbef619b5fa9fd51f4a7442598b35e350419297ab901e98156f"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-boot-runtime.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-boot-runtime.json",
+      "bytes": 3191,
+      "sha256": "4b1c03d4a72887eb8b03542dcc18d32bd49d6680dfbd3d8d227ec88169ea7a69"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-candidate.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-candidate.json",
+      "bytes": 11937,
+      "sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-producer-result.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-producer-result.json",
+      "bytes": 287,
+      "sha256": "1a076e43d2ab8be03b22fcf156d28228b4d5fb9bf2ce32c328e9f1b52c038ea7"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-producer-running.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-producer-running.json",
+      "bytes": 715,
+      "sha256": "acc35f5104b817e6accd9c8094c9e66bd6928b6e0b17eda79e653fe76b81864b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-source-sidecar.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/native-source-sidecar.json",
+      "bytes": 553,
+      "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/own-checkout-cleanup.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/own-checkout-cleanup.json",
+      "bytes": 412,
+      "sha256": "74a3e31374b43ce9feb596983582c9675e1a741d9c5122bcba72dc4e3cf4ef18"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/own-checkout-inventory-verification.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/own-checkout-inventory-verification.json",
+      "bytes": 856,
+      "sha256": "5d0d46690751a0d0e0ce2ef58223d7608fc77a46b0b1dfef89d7bbe18a58c8f1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/review-test-receipt.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/review-test-receipt.json",
+      "bytes": 1458,
+      "sha256": "d6d4990930ac851d04488985f148406267048d15590540909ab51d2adc74a54c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/review-tests.stderr.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/review-tests.stderr.log",
+      "bytes": 4639,
+      "sha256": "73bc40ef7c3ab5e353c106a898435bb3a3f274ba462932a8db2957411ab2b2b1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/vendor-test-result.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/vendor-test-result.json",
+      "bytes": 300,
+      "sha256": "105ee67b5d6aeab499379bfb3f2726672170a511f6355afab4b0b37c3cad7e81"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/vendor-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/continuity-20261130/vendor-tests.log",
+      "bytes": 881,
+      "sha256": "2fe564ce986f1ecfd08d2869deb8b6f17009ca1f7afd41032fefeb381f363139"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "bytes": 9356,
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "bytes": 1028,
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "bytes": 1981,
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "bytes": 1578,
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "bytes": 4677,
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "bytes": 1670,
+      "sha256": "5532f4cd7724c742f8585171aaa8aadb05df722c31cbaed0b7b20c528bcc4ca3"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "bytes": 5028,
+      "sha256": "c4bd8f592749fe412511ecc3ea781d159a2ab41432fa2b3c6c7f3e11516a0410"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "bytes": 2373,
+      "sha256": "c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "bytes": 3992,
+      "sha256": "6d73ef6a0c2541f9421b4ee19a4fec1a7fe83af9fd682fa7a3f914f6a547d5e5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "bytes": 2365,
+      "sha256": "ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "bytes": 881,
+      "sha256": "516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/history/CLAUDE_pre_continuity_20261130.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/history/CLAUDE_pre_continuity_20261130.md",
+      "bytes": 25157,
+      "sha256": "09fd4eb80f1c66c1c5c344787f858c3a5301706af8107443dcad3089edb94578"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/docs/quality/lumo-defects-20261130.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/docs/quality/lumo-defects-20261130.json",
+      "bytes": 17183,
+      "sha256": "fd8c1421f9f4238f1db149da340016011e42cfe87e492c25b290bd57f9d373a1"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "bytes": 15785,
+      "sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/games/game_hub.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/games/game_hub.gd",
+      "bytes": 16379,
+      "sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/systems/host_bridge.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/systems/host_bridge.gd",
+      "bytes": 8041,
+      "sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/tests/fixtures/lumo_seated_root_reference.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/tests/fixtures/lumo_seated_root_reference.json",
+      "bytes": 1183,
+      "sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "bytes": 6133,
+      "sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/tests/host_bridge_regression.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/tests/host_bridge_regression.gd",
+      "bytes": 12445,
+      "sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/scripts/tests/kart_seated_root_regression.gd",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/scripts/tests/kart_seated_root_regression.gd",
+      "bytes": 9737,
+      "sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/git_identity_guard.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/git_identity_guard.py",
+      "bytes": 4745,
+      "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/git_transport.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/git_transport.py",
+      "bytes": 14371,
+      "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/README.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/README.md",
+      "bytes": 990,
+      "sha256": "26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/git_bridge.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/git_bridge.py",
+      "bytes": 10957,
+      "sha256": "1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/test_git_bridge.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/local_first_bridge/test_git_bridge.py",
+      "bytes": 5114,
+      "sha256": "0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/local_first_handoff.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/local_first_handoff.py",
+      "bytes": 7181,
+      "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/test_git_transport.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/test_git_transport.py",
+      "bytes": 9503,
+      "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/remote-readback/tools/ci/test_local_first_handoff.py",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/remote-readback/tools/ci/test_local_first_handoff.py",
+      "bytes": 9935,
+      "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/tree-inputs.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/native-continuity-merge/tree-inputs.json",
+      "bytes": 507006,
+      "sha256": "000813adac9e076a26a1c2750d7291894a42a107f581573f24dc7053a154acf6"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/continuity-merge-review/REVIEW.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/continuity-merge-review/REVIEW.md",
+      "bytes": 2493,
+      "sha256": "befbdcd5f68c0497bcc741ff6aacec68c24bcad68977eacc8eabc4102a6ad7a4"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/continuity-merge-review/SHA256SUMS",
+      "path": "docs/release/2026-11-30/team-a/evidence/continuity-merge-review/SHA256SUMS",
+      "bytes": 244,
+      "sha256": "cc0f0f9c5c7d2ea5a7a73ff1a2be5a3ab1bbc49872629bb8c5754a6114051554"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/continuity-merge-review/host-review.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/continuity-merge-review/host-review.json",
+      "bytes": 9154,
+      "sha256": "2aacc3b2b17d2256336e291f75d4643e713f404c0cdeb8029b2bec124b585957"
+    },
+    {
+      "source": "/tmp/lumo-release-a-20261130/android-agent/continuity-merge-review/native-review.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/continuity-merge-review/native-review.json",
+      "bytes": 6179,
+      "sha256": "f006c63ff103b54fddbeef74a3634e399fb537fb5778b6d0c50996f857961fa1"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/evidence-summary/EVIDENCE_SUMMARY.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/review/EVIDENCE_SUMMARY.json",
+      "bytes": 28624,
+      "sha256": "67f4105f4a267f2b127df9cc914a3b4c2d879eb9a909d9d6b0d23d8996886bdb"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/evidence-summary/EVIDENCE_SUMMARY.md",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/review/EVIDENCE_SUMMARY.md",
+      "bytes": 6278,
+      "sha256": "9a6de7b18c3b7fc5b351920e85720e2ba8d8b3bc3b769fe569cdb4532a61c0f4"
+    },
+    {
+      "source": "/dev/shm/lumo-ai-release-gate-20261130/evidence-summary/EVIDENCE_SUMMARY_SHA256.json",
+      "path": "docs/release/2026-11-30/team-a/evidence/integrated-flutter/review/EVIDENCE_SUMMARY_SHA256.json",
+      "bytes": 366,
+      "sha256": "6a3be020fd703283c3378356d47afaa5cf021c8f001d7ef655c5f3d56a2dd215"
+    }
+  ],
+  "file_count": 239,
+  "bytes": 4152286,
+  "not_copied": "Redundant ZIP archives, API upload payloads, generated __pycache__, temporary full path listing; canonical source and source-bound records retained",
+  "release_accepted": false
+}

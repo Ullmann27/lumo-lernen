@@ -1,0 +1,69 @@
+{
+  "scope": "pure Dart policy only; not a Flutter or Android build",
+  "base": "8046097e3bce3f1fb9852cac851163b7e385e78d",
+  "policy_sha256": "f58e64bf8d5e7dcc42c608005e2475fab864bd18f6e6d62d686d6d01f41fe3ee",
+  "cases": [
+    {
+      "name": "assertions-enabled",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+        "--enable-asserts",
+        "test/policy/external_service_build_probe.dart",
+        "allow-test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.266,
+      "output": "PASS: allow-test; candidate remains locked outside the test zone."
+    },
+    {
+      "name": "assertions-disabled",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+        "test/policy/external_service_build_probe.dart",
+        "deny-test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.125,
+      "output": "PASS: deny-test; candidate remains locked outside the test zone."
+    },
+    {
+      "name": "product-mode",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+        "--enable-asserts",
+        "-Ddart.vm.product=true",
+        "test/policy/external_service_build_probe.dart",
+        "deny-test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.144,
+      "output": "PASS: deny-test; candidate remains locked outside the test zone."
+    },
+    {
+      "name": "profile-mode",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+        "--enable-asserts",
+        "-Ddart.vm.profile=true",
+        "test/policy/external_service_build_probe.dart",
+        "deny-test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.193,
+      "output": "PASS: deny-test; candidate remains locked outside the test zone."
+    },
+    {
+      "name": "unrecognized-user-define",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+        "--enable-asserts",
+        "-DLUMO_ALLOW_EXTERNAL_AI=true",
+        "test/policy/external_service_build_probe.dart",
+        "allow-test"
+      ],
+      "exit_code": 0,
+      "seconds": 0.134,
+      "output": "PASS: allow-test; candidate remains locked outside the test zone."
+    }
+  ]
+}

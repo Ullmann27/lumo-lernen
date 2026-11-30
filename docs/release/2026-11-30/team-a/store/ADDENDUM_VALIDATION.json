@@ -1,0 +1,325 @@
+{
+  "captured_at_utc": "2026-11-30T21:24:55.415615+00:00",
+  "status": "PASS_SOURCE_AND_DOCUMENT_BYTE_BINDING",
+  "integrated_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "team_b_commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "checks": [
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/ai_tutor_service.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/app_settings.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_ai_learning_policy_bridge.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_ai_proxy_client.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_external_service_policy.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_speech_readiness.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_sulafat_client.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_voice.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/agent/lumo_agent_content.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/learning/learning_content.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/parents/lumo_insight_dashboard.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/settings/local_lumo_help_notice.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/settings/parent_report_card.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/settings/settings_content.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/ai_task_cache.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/core/lumo_visual_aid_service.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "lib/features/teacher_mode/local_teacher_picture.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/ai_health_regression_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/ai_transport_regression_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/external_service_candidate_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/external_service_candidate_widget_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/external_service_transport_confinement_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_context_conversation_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_conversation_playback_ownership_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_learning_dialogue_contract_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_speech_readiness_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_sulafat_client_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/lumo_voice_clips_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/parents/learning_dna_dashboard_evidence_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/parents/lumo_insight_kennzahlen_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/parents/parent_report_request_privacy_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/policy/external_service_build_probe.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/support/authorized_loopback_transport.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/tutoring/learning_profile_boundaries_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "integrated_source",
+      "path": "test/learning/teacher_request_guards_test.dart",
+      "sha256_match": true,
+      "bytes_match": true,
+      "working_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/DATA_FLOWS.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/STORE_FORMS.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/privacy-draft-de.html",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/FINAL_SOURCE_RECHECK.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/README.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/SUPPORT_REVIEWER.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/STORE_COPY.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "docs/release/2026-11-30/team-b/store/final_source_hashes.json",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    },
+    {
+      "scope": "team_b_original",
+      "path": "PRIVACY.md",
+      "sha256_match": true,
+      "bytes_match": true,
+      "preserved_copy_match": true
+    }
+  ],
+  "check_count": 45,
+  "scope": "Git bytes and working files only. No compiler, runtime, device, store or legal verification was performed by this addendum."
+}

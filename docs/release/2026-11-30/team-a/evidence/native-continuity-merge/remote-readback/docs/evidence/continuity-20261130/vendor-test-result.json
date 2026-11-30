@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/ci/local_first_bridge",
+    "-p",
+    "test_git_bridge.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.7660102099998767,
+  "test_count": 9,
+  "scope": "unchanged supplied Git bridge fixtures only"
+}

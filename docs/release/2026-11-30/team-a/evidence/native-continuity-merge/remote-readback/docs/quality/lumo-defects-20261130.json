@@ -1,0 +1,322 @@
+{
+  "schema": "lumo.defect-register/v1",
+  "observed_date": "2026-11-30",
+  "scope": "LUMO host and native runtime only",
+  "release_accepted": false,
+  "nullstand": false,
+  "entries": [
+    {
+      "id": "LUMO-GEO-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "24 designs x 3 LOD x 9 poses; full original driver body and tail clearance",
+      "evidence": "Historical full original 34,320 triangle check: 648/648 affected samples, 2,457 violations; hand/foot/sole passes do not waive these findings.",
+      "repair": "Root-only seated animation fix 0281237fa0a025ab855e4ccf6c465c582f9727ee has actual identical-test original RED 6/63 and candidate GREEN 63/63; 42.405844 mm root drift becomes zero.",
+      "proof_commit": "1cff820b11f395725cca19ef67f8854629c45fe3",
+      "remaining": [
+        "review narrow source correction",
+        "run full strict fleet geometry with corrected source",
+        "actual seat/body/tail visual review",
+        "renew both required provider checks"
+      ],
+      "thresholds_relaxed": false,
+      "production_model_replaced": false,
+      "repair_pull_request": "https://github.com/Ullmann27/lumo-godot/pull/248"
+    },
+    {
+      "id": "LUMO-GEO-002",
+      "category": "product",
+      "status": "open",
+      "requirement": "Do not activate visually rejected Kupferpfeil; genuine closed original geometry",
+      "evidence": "Earlier geometry-only candidate was visually rejected; V6 seat geometry remains a separate unaccepted candidate.",
+      "remaining": [
+        "full intended seat geometry and contact proof",
+        "original appearance and material review"
+      ],
+      "candidate_activated": false
+    },
+    {
+      "id": "LUMO-LOD-001",
+      "category": "product",
+      "status": "narrow_fix_verified",
+      "requirement": "Restore missing original closed rear reed geometry in affected LOD2",
+      "repair_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "proof_commit": "ec7ee0dd43fffc6f594d23733bd195816bec9c72",
+      "evidence": "Seven original LOD1 closed reeds restored in LOD2; 6 negative, 13 raw geometry and 76 actual Godot array checks passed with two fresh 4.6.3 imports.",
+      "remaining": [
+        "complete fleet visual acceptance",
+        "both complete provider runs"
+      ],
+      "whole_fleet_accepted": false
+    },
+    {
+      "id": "LUMO-MAT-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "Visible brake/neon mounts, materials and LOD consistency for all 24 designs",
+      "evidence": "Previously executed feedback matrix reported 2,479 passes; original missing-mount diagnosis and repair remain preserved.",
+      "remaining": [
+        "actual complete 288-view visual matrix",
+        "current-source material/lighting/device review"
+      ],
+      "source_test_is_visual_acceptance": false
+    },
+    {
+      "id": "LUMO-AUD-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "24 distinguishable motor voices, RPM/gears/load/idle/braking/drift/surface/collision/spatial rivals and balanced music",
+      "evidence": "Corrected rival PCM test settling at ba6fd0dc9ab1e70015a8d240246ebee80f4caf2e; original RED, corrected GREEN and negative control preserved. Fresh9616 PCK motor/stereo probe passes.",
+      "proof_commit": "6e651c9f9a77bc45b19d2208418a8058b5f444c8",
+      "remaining": [
+        "actual listening review of all24 voices and transitions",
+        "near/far opponents on device",
+        "complete dynamic music and effect review"
+      ],
+      "dummy_audio_is_listening_review": false
+    },
+    {
+      "id": "LUMO-INTRO-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "Black opening, animated logo, three-second black, original action film, skip after six action seconds, seamless offline menu image/audio",
+      "evidence": "Historical film6s/720p24fps has no audio; old fallback4.4s and immediate skip do not meet assignment.",
+      "repair_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+      "host_candidate_commit": "3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3",
+      "actual_narrow_tests": "At 4f8e06, 33 native source/sequence/lifecycle checks passed; subsequent snapshot had 9 TextMesh errors and strictly failed despite engine exit 0. The later a427db transfer repair has 10 Python tests and 3 syntax checks; Godot execution remains open. Subsequent e6df TextServer/translation/font corrections were checked against the actual4.6.3API; engine/render execution remains pending.",
+      "remaining": [
+        "faithful original shader/texture/custom-instance transfer",
+        "render action film and audio",
+        "actual full Flutter start path",
+        "visual/audio crossfade acceptance"
+      ],
+      "new_film_rendered": false
+    },
+    {
+      "id": "LUMO-TRACK-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "All20 tracks at individually developed quality; preserve ApexR3 and Tiefenrausch physical loop",
+      "evidence": "Historical20-course two-pass/two-lap evidence is retained; it does not certify later Mine/material/outer-world candidates.",
+      "remaining": [
+        "inventory and compare all later track branches",
+        "review and integrate validated Mine/outer-world/cave/water/material improvements",
+        "all20 current-source gameplay and visual proof"
+      ]
+    },
+    {
+      "id": "LUMO-GARAGE-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "High-quality menu and 3D garage, car platform, cameras, lighting, tuning, rewards and touch transitions",
+      "evidence": "Existing implementations preserved; final graphic acceptance not executed in this continuation.",
+      "remaining": [
+        "inspect actual loaded garage/menu paths",
+        "render and inspect original production models/materials",
+        "target-device touch and transition review"
+      ]
+    },
+    {
+      "id": "LUMO-LEARN-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "Complete Austrian primary school grades 1–4 workshop beyond 40 stations/120 steps",
+      "evidence": "Actual pure-Dart inventory of host2f8:40 guides,120 authored steps,8 connected models;198 of238 existing grade/subject/unit combinations have no authored guide. This is code coverage, not an official complete curriculum assessment. Source-only checkpointd079 adds original place-value-model integration, alternative-method UI and answer-specific explanations. New53 Math guides are in progress and not in APK2110.",
+      "remaining": [
+        "compare original topic specifications with actual lesson content",
+        "complete missing explanations, alternative methods and error feedback",
+        "offline visual/video content and progress",
+        "subject-matter verification of all added lessons"
+      ],
+      "repair_commit": "d079573df7c4b25fe2483c765596c943a852ac3e",
+      "content_review_commit": "c01a5e70ea2b4e04ce60f1905a5f8bbf8b99ddb8"
+    },
+    {
+      "id": "LUMO-TUTOR-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "Original Baby Lumo, speech-dependent mouth motion and correct natural tutor support",
+      "evidence": "Actual host2f8 source comparison confirms original PR557 BabyLumo avatar/2D rig and two motion/lifecycle tests retained. Current voice ownership and complete-answer handling are preserved. This is an audio-envelope-controlled2D rig; no3D skeletal or phoneme-viseme acceptance is claimed.",
+      "remaining": [
+        "actual loaded original Baby Lumo verification",
+        "speech/viseme timing and natural reactions",
+        "age/subject appropriate offline explanations"
+      ]
+    },
+    {
+      "id": "LUMO-WORLD-001",
+      "category": "product",
+      "status": "open",
+      "requirement": "All World, Bauwelt and other native learning/game improvements connected",
+      "evidence": "Existing runtime modules preserved; all later branches and routes have not received complete end-to-end acceptance.",
+      "remaining": [
+        "compare unmerged relevant branches",
+        "verify route entry/exit and shared profile/reward/save paths",
+        "actual full host integration runs"
+      ]
+    },
+    {
+      "id": "LUMO-APK-001",
+      "category": "integration",
+      "status": "open",
+      "requirement": "Current exact-source signed APK with actual embedded PCK verification",
+      "evidence": "Actual2110 complete original APK:738346182 bytes, SHA2561ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608; original verify_unified_apk.py and arm64-package checks exit0. Actual extracted PCK matches native9616/4437edc5. Original overall builder exit1 after Gradle disappeared; no Android installation/start performed. Historical2109 remains unchanged.",
+      "remaining": [
+        "resolve and rerun the complete original producer under a verified resource plan",
+        "actual Android installation/start/save compatibility",
+        "complete product/provider acceptance"
+      ],
+      "production_signature_changed": false,
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7"
+    },
+    {
+      "id": "LUMO-DEVICE-001",
+      "category": "verification_access",
+      "status": "blocked",
+      "requirement": "Installation, application start, principal games, saves and Android compatibility",
+      "evidence": "Actual original adb devices -l on2026-11-30T12:43:42Z exited0 and reported no connected devices. No installation/start/device proof exists.",
+      "remaining": [
+        "authorized target device or emulator",
+        "install and capture logs",
+        "play core journeys and test compatible save preservation"
+      ],
+      "compile_is_runtime_acceptance": false
+    },
+    {
+      "id": "LUMO-DOWNLOAD-001",
+      "category": "infrastructure",
+      "status": "open",
+      "requirement": "Working downloadable APK with observed size and SHA-256",
+      "evidence": "Actual entire2110 APK reconstructed through production browser-stream core and independent full-file SHA256:89 parts,738346182 bytes, matching digest, observedextraRSS35065856bytes. All47 existing protocol tests passed on unchanged core. Site full Git push failedHTTP413; smaller ordinary Git transmissions are in progress with remote-ref readback. Owner-private Site still not published; no verified HTTPS download yet.",
+      "remaining": [
+        "complete authorized single-file delivery route",
+        "read back download bytes/size/hash"
+      ],
+      "verified_apk_download_url": null
+    },
+    {
+      "id": "LUMO-SYNC-001",
+      "category": "authentication",
+      "status": "blocked",
+      "requirement": "Local/GitHub/GitLab exact full commit and tree after checkpoint",
+      "evidence": "Regular GitLab Git probes failed authentication for both native repos and host. No new exact-parity receipt exists.",
+      "remaining": [
+        "restore existing authorized project-specific Git transport",
+        "preserve and verify all destination refs",
+        "fast-forward isolated integration branch",
+        "read back allthree commits/trees"
+      ],
+      "filewise_api_copy_accepted": false
+    },
+    {
+      "id": "LUMO-BACKUP-001",
+      "category": "source_availability",
+      "status": "blocked",
+      "requirement": "Private full/incremental Git backups and separate assets/toolchains inventories",
+      "evidence": "Native export correctly rejected shallow history at bd7. Temporary source files were all verified; no complete-history bundle was claimed.",
+      "remaining": [
+        "obtain original complete Git history through authorized transport",
+        "verify full or prerequisite-bound incremental bundle",
+        "inventory LFS/untracked production assets/toolchains",
+        "persist private independent backups"
+      ],
+      "historical_repositories_deleted": false
+    },
+    {
+      "id": "LUMO-CI-001",
+      "category": "infrastructure",
+      "status": "blocked",
+      "requirement": "49 complete native provider checks on exact source, firstGitHub then freshGitLab",
+      "evidence": "GitHub46404343555 native steps did not execute; exact current cause unavailable. HostGitLab3131195848 job18478559142 reported ci_quota_exceeded before start.",
+      "remaining": [
+        "actualGitHub complete native run",
+        "identicalGit commit toGitLab",
+        "fresh independentGitLab run",
+        "repeat both after corrections"
+      ],
+      "product_failures_waived": false
+    },
+    {
+      "id": "LUMO-RENDER-001",
+      "category": "capacity_and_cost",
+      "status": "blocked",
+      "requirement": "Additional Render build feasibility inside verified free resource and spending limits",
+      "evidence": "Blueprint exists; account remaining quota and zero-spend cap not established. No build started.",
+      "remaining": [
+        "read actual project-specific account capacity/cost controls",
+        "validate toolchain and output limits",
+        "execute only within authorized free resources"
+      ],
+      "paid_service_created": false
+    },
+    {
+      "id": "LUMO-AGENT-001",
+      "category": "capability",
+      "status": "open",
+      "requirement": "Provider-independent exact-base Git and scoped code handoff; optional existing Claude RemoteControl",
+      "evidence": "Project-bound bridge and three-way transport independently reviewed; hidden-index and replace/graft/identity-environment cases fixed.30 actual integration/negative tests plus9 unchanged vendor tests passed. No local Claude session or RemoteControl connection is established. Both repositories now have isolated published procedure/helper branches and draft PRs; no main modification.",
+      "remaining": [
+        "merge and rerun reviewed procedure/helper PRs 247 and 573 through the existing integration gates",
+        "actual authorized agent connection if available"
+      ],
+      "paid_subscription_created": false
+    },
+    {
+      "id": "LUMO-PROTECT-001",
+      "category": "permission",
+      "status": "blocked",
+      "requirement": "Server-enforced branch protection and required checks",
+      "evidence": "Protection configuration prepared, but observed admin403 prevented activation; documentation is not server enforcement.",
+      "remaining": [
+        "existing authorized administration capability",
+        "apply and read back repository protection without main modification"
+      ]
+    },
+    {
+      "id": "LUMO-ZERO-001",
+      "category": "acceptance",
+      "status": "open",
+      "requirement": "Three additional complete final passes after all required corrections",
+      "evidence": "No complete requirements, integration or visual/gameplay final pass is completed.",
+      "remaining": [
+        "all original requirements pass",
+        "integration/resources/regressions pass",
+        "actual visual and functional game pass",
+        "fix newly found defects and repeat affected checks"
+      ],
+      "nullstand_allowed": false
+    },
+    {
+      "id": "LUMO-HOST-REQUEST-001",
+      "category": "product_source_contract",
+      "status": "narrow_fix_verified",
+      "requirement": "Buildrequest versions and native reference must match actual reserved2110 source",
+      "evidence": "Original source gate on e0a actually failed Test-APK request version differs from pubspec.yaml. Two existing request JSONs stillnamed2108 and one old native pin. Independently repaired8e1264 is merged in2f8; actual regular Git FF and unchanged source gate+18 existing regressions passed. Subsequent original2110 package and extractedPCK checks passed on2f8; overall producer still exited1.",
+      "repair_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "remaining": [
+        "overall producer completion after verified APK packaging",
+        "device and independent provider checks"
+      ],
+      "old_pre_gradle_run_stopped": true,
+      "gradle_had_started": false,
+      "old_artifacts_relabelled": false
+    },
+    {
+      "id": "LUMO-BUILD-OUTPUT-001",
+      "category": "infrastructure_unresolved_cause",
+      "status": "open",
+      "requirement": "Complete original local APK producer, including all output copies, inside verified resource limits",
+      "evidence": "Actual Gradle disappeared after363.1s; original APK738346182bytes passed all original package checks; subsequent Flutter copy stopped at499965952bytes. Every incomplete byte matched the original prefix; ZIP end directory absent. Own incomplete copy removed only after complete hash/inode/prefix evidence. No cgroupOOM counters or JVM crash report available; an OOM cause is not proven.",
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+      "remaining": [
+        "review actual original Flutter doLast output-copy overlap",
+        "correct existing resource plan for measured process/file peaks and enforce reserve",
+        "perform a later uniquely versioned full original build when resources allow"
+      ],
+      "compiler_error_proven": false,
+      "complete_package_verification_passed": true,
+      "overall_builder_passed": false,
+      "product_failure_waived": false
+    }
+  ]
+}

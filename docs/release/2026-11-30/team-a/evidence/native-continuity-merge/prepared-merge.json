@@ -1,0 +1,507 @@
+{
+  "repository": "Ullmann27/lumo-godot",
+  "branch": "release/team-a-world-handoff-20261130",
+  "parents": [
+    "54b775611e300e3b07b62a0815da434aa6c0aff0",
+    "6025663aac908667c3d4c58d0caf6af54eb5130e"
+  ],
+  "base_tree": "0bddcef2dce2445dad7d605fd2afa7cb06f46190",
+  "expected_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "input_trees_independently_reproduced": 47,
+  "incoming_paths": 40,
+  "preserved_parent_paths": [
+    {
+      "path": "docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "sha": "c602133a36af5bc148401cb25a5269107a1ae395",
+      "status": "added"
+    },
+    {
+      "path": "docs/engineering/KART_SEATED_ROOT_BINDING.md",
+      "sha": "8f31396a836bfb0cd0b58e2c592733531b5dcef0",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "sha": "f72b22b92bd3513d2becdca0bb160c7761489a21",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "sha": "7951fa5191ea0171f91a20dad69ffab7ab7db19a",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "sha": "2537c8242e896a1b7c2bbc9502f3b81852c575ee",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "sha": "3659212e2f6266431a0c8b8f7a31ee7218958ad3",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "sha": "64dd4db36cadabd41179659b6302631335bda5c9",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "sha": "46a89415ff957792453e12d9ecbd676cc23ac342",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "sha": "98993ad0c71753e61b59de49d8f16cc0368e28ad",
+      "status": "added"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "sha": "c8c8a0a8596bfa5252a4300ef0dab3c9075dfb10",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/games/game_hub.gd",
+      "sha": "00d79411590fa2ebec1051912d409ea7af0821eb",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/systems/host_bridge.gd",
+      "sha": "3d51a1113ab86a728d55f695b4e63cbfc1b96119",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/fixtures/lumo_seated_root_reference.json",
+      "sha": "e1d3ebf31a2a8b8ee6b955b018f52cda7d5fd263",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "sha": "cc966d88f4b2f5c66fdb1c502264dc6209911ef1",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/host_bridge_regression.gd",
+      "sha": "1e9d9f21f388d8ad944d4a2a486d33f023528c7c",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/kart_seated_root_regression.gd",
+      "sha": "61f725917ec5ed31064c9ad432ca78f7056ff1e8",
+      "status": "added"
+    }
+  ],
+  "protected_entries": [
+    {
+      "path": "assets",
+      "entry": {
+        "path": "assets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e64c64543037272283eb55e0f35e0de8327722b7"
+      }
+    },
+    {
+      "path": "scenes",
+      "entry": {
+        "path": "scenes",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bffa87aefcc4bdc73d36dc5c018a372ed239a376"
+      }
+    },
+    {
+      "path": "scripts",
+      "entry": {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dc8d3bfc939a2a121615c171b825b37255991d24"
+      }
+    },
+    {
+      "path": "ci",
+      "entry": {
+        "path": "ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5505a15602056a40ad678a31fd99a76d5ec8e63e"
+      }
+    },
+    {
+      "path": "project.godot",
+      "entry": {
+        "path": "project.godot",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af44a1d48b5167b9743b70db943f1e5c42c98a19"
+      }
+    },
+    {
+      "path": "export_presets.cfg",
+      "entry": {
+        "path": "export_presets.cfg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bf8963261283d24d3f683e75f56b4198aaa7fd2"
+      }
+    },
+    {
+      "path": "tools/cloud",
+      "entry": {
+        "path": "cloud",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "740100adb5855e2a5739155659e630edbcbe1917"
+      }
+    },
+    {
+      "path": "config/dual-platform.json",
+      "entry": {
+        "path": "dual-platform.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3de31fd2da276af9e8c4fd14c2bb9a9c1139392f"
+      }
+    },
+    {
+      "path": "tools/verify_dual_platform_provenance.py",
+      "entry": {
+        "path": "verify_dual_platform_provenance.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa41cb0d9f82e5bb080cac554d640b794330b425"
+      }
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": ".github/workflows/dual-platform-contract.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aa8020d406b8c0b1c981a5755f7df4e5a4edf7e"
+    },
+    {
+      "path": ".gitlab/ci/dual-native.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84d9970c79c947037a9c9547e014591123ec40d4"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "370c841fa581323b0eb110576f293ec40688e304"
+    },
+    {
+      "path": "ARCHITEKTUR_INDEX.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66ab83b6a4c6bac7762d6dfa83d009ad16f62468"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d858044304efca648adca94cc9f77005fb56a9a"
+    },
+    {
+      "path": "config/lumo-continuity.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "120bf2ec62d7cb1da2a3df36289fd475eba45a1f"
+    },
+    {
+      "path": "docs/CONTINUITY_ZERO_STAND.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f409b3a3bdacd6a1287c663c35c39511275b46e"
+    },
+    {
+      "path": "docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee6ff8d456b2f0dc7491f3c56e730f0697c6369"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/adb-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6d81bdeae2dc5da2abb83c0c6096754053a65bc"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/adb-stderr.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eddb8321eb1df2b57fdde0dc73f4943f52481b0a"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/adb-stdout.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8213a914203d971770166c2b15c022f2887de4c7"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/evidence-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaa0a6aa35bbaf39bdfdec31de0c51e42ed7cefb"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/exact-tool-reuse.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6594fa9e52bd8fee81b7f4cbc6e88e530a8677a"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/host-import-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1efecfef1f3d2de90812f750175c785210c14f96"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/motor-capture.wav.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e4bd90e0139e1104b3fd0df0ad78f265e0f1bbf"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/motor-probe.gd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3a049be6f751ef1dd5cc1622ec71ef26d2e1f59"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/motor-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b33764999032fc4e2af9af603566a55d50dd3c6"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/motor.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "785148e2b93f3d0b6ead9f88954361e9e1e15bdb"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-boot-runtime.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "759612a16ddbe0f9a56adf3ec00b5d749e5307f0"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-candidate.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8ff2cb14660be439fbff2fd4ac306eb2d7c4ade"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-producer-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "762b0bebc2bef71337d55046ce8db4dc409adcd6"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-producer-running.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "225994a4b2029bcd6c6944ab2c3b99f2f35fcaeb"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-producer.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af76ca3ed4d9a05f8dc0567f595aa19373ae9ba6"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/native-source-sidecar.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d16060df8d075aa5f43d593c82bd2a42eb9f1c71"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/own-checkout-cleanup.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbb6c130db3d85095437b7d9b144c3a0ce3b8235"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/own-checkout-inventory-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c147025cdc2c0fe8e02f5a26dd6e5a2e763e4e"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/review-test-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45ea5c46601d669ebe34cc22c36936f9f3572bdf"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/review-tests.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "742960e71aa6f87406518624c6f568baa2f7e01b"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/source-files.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84606d14fcf4219dbb5428b32e71a1d0d882cd6e"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/vendor-test-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5702180b2b02d87363edc6c5a4e80fa2b15313f"
+    },
+    {
+      "path": "docs/evidence/continuity-20261130/vendor-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "effca800fa5890fe5497ef018c5da94e277bbb4d"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86618c2ab64e69987472468d201154e9919fb710"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ac84bd86e57594a87400b688ea82af0f8d3aa50"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f5ac6af8e8272b30798b7e6e36925f1c993b457"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a51fe492d3f79ff271210e16aa86c015f20f307c"
+    },
+    {
+      "path": "docs/history/CLAUDE_pre_continuity_20261130.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "948e93a2b668350cd5e7700c79b4b53a4d929fa3"
+    },
+    {
+      "path": "docs/quality/lumo-defects-20261130.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd8981d81144d1f101e2b0ac5e0a3c22a7e7d638"
+    },
+    {
+      "path": "tools/ci/git_identity_guard.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e658a52bcf4c8b638cdd3059073db47c81e0b07b"
+    },
+    {
+      "path": "tools/ci/git_transport.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2"
+    },
+    {
+      "path": "tools/ci/local_first_bridge/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d3d6438cf61364729839873c9514ed73a9cb128"
+    },
+    {
+      "path": "tools/ci/local_first_bridge/git_bridge.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "508af90d00a21340e8d9e9de815a76df02ff6b42"
+    },
+    {
+      "path": "tools/ci/local_first_bridge/test_git_bridge.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "035e5eaabbf60d72b870049715fa3ff571e25139"
+    },
+    {
+      "path": "tools/ci/local_first_handoff.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4"
+    },
+    {
+      "path": "tools/ci/test_git_transport.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "843415074146d4fa7ada66e1a6da369da1b957da"
+    },
+    {
+      "path": "tools/ci/test_local_first_handoff.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6317ec0fc470cceef0cec66594b77d93ec049019"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "370c841fa581323b0eb110576f293ec40688e304",
+      "mode": "100644",
+      "sha256": "224965567e72d78b5ca79c7fbd03d91e9b7f32068b5b19f8f1aef3332bddc5a1",
+      "bytes": 11062,
+      "content": "# Repository instructions\n\n## Aktueller Integrationshinweis: Team A\n\nVor der Fortsetzung den [aktuellen Integrationshinweis](docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md) lesen. Er ordnet die historischen Continuity-Statuswerte ein und hält die für diesen Auftrag geltende Produktionsreihenfolge fest. Bestehende Qualitäts- und Veröffentlichungsschranken bleiben erhalten.\n\n## Continuity und Local-First: verbindliche Fortsetzung\n\nVor Änderungen `docs/CONTINUITY_ZERO_STAND.md`, `config/lumo-continuity.json` und\n`docs/quality/lumo-defects-20261130.json` lesen. Ihre Commit- und Testergebnisse\nsind datierte Kontrollpunkte; aktuelle Remote-Identitäten vor Integration erneut\nlesen. Ein installierbarer Zwischenkandidat schließt den Auftrag nicht ab.\n\nDen vorhandenen lokalen Produktionsweg und laufende gültige Builds erhalten.\nGitHub bleibt die veröffentlichte Quellautorität. Regulärer Git-Transport mit\n`tools/ci/git_transport.py --local-repository ...` kann lokalen Checkout und\nbeide Remote-Commits vergleichen. Der Host `Ullmann27/lumo-lernen` gehört zu\nGitLab-Projekt 88341389, die native Laufzeit zu 88341388 beziehungsweise 89650561.\nKeine dateiweise API-Kopie als identischen Originalcommit ausweisen.\n\nFür private Git-Bundles das projektgebundene `tools/ci/local_first_handoff.py`\nverwenden; der unveränderte beigefügte Fallback liegt unter\n`tools/ci/local_first_bridge/`. Shallow-Historie bleibt ein Backupblocker.\nGit-Bundles schließen LFS-Inhalte, unversionierte Ressourcen, Toolchains und\nSignaturmaterial nicht automatisch ein. Keine Löschfreigabe aus einem Bundle\nableiten. Vollständige Blobdaten statt gekürzter Werkzeugausgaben bearbeiten.\n\nKI-Aufträge erhalten ID, Projekt, Ausgangscommit, erlaubte Pfade, Abhängigkeiten,\neigenen Zweig, Pflichtprüfungen und überprüfbaren Rückgabestand. Schwere Engine-,\nBlender- und Gradle-Prozesse anhand tatsächlicher Ressourcen koordinieren.\nAPK-PCK-Hash und Signatur am fertigen Artefakt prüfen. Keine kostenpflichtigen\nDienste, neuen Produktionsschlüssel oder vorzeitigen Nullstand-Freigaben.\nBestehende strengere Produkt- und Veröffentlichungsschranken gelten unverändert.\n\n## Verbindlicher Entwicklungs- und Prüfstandard\n\nGitHub `Ullmann27/lumo-godot` führt die Entwicklung. GitLab ist eine zusätzliche unabhängige Prüf- und Build-Umgebung. Die dort entdeckten bestätigten Produktkorrekturen werden geprüft nach GitHub zurückgeführt; GitLab ersetzt den GitHub-Quellstand nicht.\n\nVor Arbeiten aktuelle Remote-Zweige, Commit-SHAs, Ressourcen und laufende Arbeiten vergleichen. Existierende Repositories und Zweige bleiben erhalten. Kein Force-Push, keine Neuinitialisierung, keine Löschung und kein Überschreiben fremder Arbeit. Änderungen in einem neuen Integrationszweig beginnen. Produktives `main` darf nur über geprüfte Pull Requests geändert werden. Den tatsächlichen Anbieterschutz vor einer Integration prüfen; diese Anweisung ist kein Beleg für aktivierte Repository-Einstellungen.\n\n## Gleicher überprüfter Inhalt auf beiden Plattformen\n\n1. Quellen, Assets, LFS-Inhalte, Importprofile, Abhängigkeiten und Engine-Version am vollständigen GitHub-Commit prüfen.\n2. Die vollständigen nativen Prüfungen auf GitHub tatsächlich ausführen. Ein Billing-/Runner-/Berechtigungsfehler ist ein Infrastrukturblocker, niemals ein bestandenes Produktgate.\n3. Exakt denselben Git-Commit samt Tree, Assets und Abhängigkeiten verlustfrei nach GitLab übertragen. Keine Änderung zwischen erster und zweiter Abnahme. Kein Zurücksetzen auf einen älteren Pin.\n4. Auf GitLab aus frischem Checkout ohne übernommene `.godot`-Importcaches unabhängig erneut prüfen. Abweichungen durch Engine, Renderer, Betriebssystempakete oder Importbedingungen gesondert dokumentieren.\n5. Jede Produktkorrektur erzeugt einen neuen führenden GitHub-Commit und erfordert beide Prüfungen erneut. Isolierte Teilprüfungen ergeben keine Gesamtfreigabe.\n\nDiagnoseläufe sind auch bei einem blockierten ersten Anbieter sinnvoll, ergeben dann aber keine doppelte Abnahme. Keine kostenpflichtigen Dienste, zusätzlichen Abonnements oder Änderungen an Abrechnung/Kontorechten ohne gesonderten Auftrag.\n\n## Umfang und Auslieferung\n\nDer Pflichtumfang steht in `ci/dual-platform-policy.json`. Er umfasst 24 Fahrzeuge mit Material-/LOD-/Kontaktprüfungen, alle 20 Strecken einschließlich Apex und Tiefenrausch, Fahrphysik, Gegner, 24 Motorstimmen, Schaltgeräusche, Musik, Menü/Vorspann, World/Bauwelt/Lernmodule sowie gemeinsame Profile, Spielstände, Belohnungen und Rekorde. Bestehende Freigabekriterien dürfen nicht reduziert werden, um einen grünen Status zu erzeugen. Journal und Schreibtrainer werden modular angebunden und nicht nebenbei ersetzt.\n\nEin exportierbarer PCK bekommt die vollständige native Quell-SHA und eine aus seinen tatsächlichen Bytes berechnete SHA256. Vor Übergabe zur Android-Auslieferung muss `tools/verify_dual_platform_provenance.py verify` beide vollständigen Anbieterbelege einschließlich Live-Laufstatus, Quellen-/Ressourcen-/Abhängigkeitsidentität und PCK prüfen. Ein Host-APK muss zusätzlich seine tatsächliche Signatur und den vereinbarten Zertifikatsfingerprint nachweisen. Ein Hash oder erfolgreicher Export allein ist keine Laufzeitabnahme.\n\nDer LUMO-Lernen-Host erhält einen maschinenlesbaren Übergabebeleg mit Commit, PCK-Hash, beiden Anbieterläufen und verbleibenden Grenzen. Build und interne Testkandidaten dürfen vor der Gesamtfreigabe entstehen, müssen aber als ungeprüft/unvollständig gekennzeichnet bleiben; keine Auslieferungs- oder Veröffentlichungsfreigabe daraus ableiten.\n\nDetails: `docs/DUAL_PLATFORM_STANDARD.md`.\n\n## Gemeinsame Cloud-Entwicklung und portable APK-Produktion\n\nDer Architektur-Einstieg ist `ARCHITEKTUR_INDEX.md`; die ausführbare Plattformstrategie steht in `docs/CLOUD_DEVELOPMENT_AND_APK.md`. Dieser Arbeitsumfang gehört ausschließlich zu `Ullmann27/lumo-godot` und dem zugehörigen Host `Ullmann27/lumo-lernen`. Keine Dateien, Modelle, Zugangsdaten oder Signaturschlüssel anderer Projekte übernehmen.\n\n`integration/lumo-geometry-cloud-20261130` führt den aktuellen Konsolidierungsauftrag fort. Auftragsspezifische Zweige basieren auf einem vorab gelesenen vollständigen GitHub-Commit; parallele Integrationen bleiben erhalten. Der Hostpin darf erst nach tatsächlicher Übernahme des neuen nativen Commits aktualisiert werden. Ein API-Dateiport nach GitLab hat eine eigene Ausführungs-SHA und darf niemals als identischer Produktcommit bezeichnet werden.\n\n`tools/ci/git_transport.py` synchronisiert einen expliziten Integrationszweig über reguläres Git. Vor dem einzigen Fast-Forward-Push sichert und verifiziert es alle sichtbaren GitLab-Heads und Tags als Git-Bundle. Bestehende abweichende Zweige blockieren den Push. Das Git-Bundle deckt keine externen Archive oder LFS-Daten ab und erteilt keine Löschfreigabe. Keine bidirektionalen Spiegel oder automatischen Rückschreibschleifen einrichten.\n\nGitHub ist die erste Qualitätsinstanz, GitLab die unabhängige zweite. Render und eine geeignete lokale oder Cloud-Linux-Umgebung dürfen zusätzlich unverändert gebundene Testkandidaten erzeugen. Dafür denselben Kandidatenadapter unter `tools/cloud/` und anschließend den vorhandenen Hostbauer `scripts/build_unified_apk.sh` verwenden. Bestehende vollständige Qualitäts- und Signaturprüfungen bleiben verbindlich. Ein ausgefallener Runner erlaubt keine Umdeutung eines Produktfehlers zu einem Infrastrukturproblem.\n\nVor Cloud-Ausführung tatsächliche Ressourcen, Kontingente und Kostenbegrenzung prüfen. Ein kostenloser Dienst ist kein Nachweis kostenloser unbeschränkter Buildzeit. Keine bezahlten Render-Workflows, neuen Server oder kostenpflichtigen KI-Aufrufe starten. Der vorhandene LUMO-AI-Proxy ist kein APK-Bauer und wird nicht dafür umgewidmet. Claude Code oder andere Entwicklungs-KIs können die identischen Git-/CLI-Einstiege in einer bereits verfügbaren Umgebung nutzen; eine Dokumentation allein bedeutet keine hergestellte Verbindung.\n\nDie Hauptzweig-Regeln stehen in `ci/github-repository-rules.json`. `tools/ci/repository_rules.py` prüft sie standardmäßig lesend und kann mit bereits autorisierten Administrationsrechten fehlende Regeln ergänzen. Abweichende vorhandene Regeln werden nicht ersetzt. Der Required Check `acceptance-gate` muss auch bei übersprungenen oder fehlgeschlagenen Vorgängern tatsächlich fehlschlagen; ein Kandidatenjob darf diesen Kontext nicht bedienen.\n\nDie Freigabe umfasst die unveränderte Geometrieprüfung aller 24 Designs × 3 LODs × 9 Posen mit sämtlichen Original-Fahrerdreiecken. Bestandene Kontaktprüfungen ersetzen keine bestandenen Karosserie- und Schweifprüfungen. Ein Kandidaten-GLB erhält Herkunfts-, Generator-, Topologie-, Material- und Geometriebelege, bevor Produktionsressourcen ersetzt werden. Zusätzlich Architektur, kritische Fehleranalyse und Integration getrennt prüfen und danach drei vollständige Kontrolldurchgänge am gemeinsamen Quellstand dokumentieren. Nicht ausführbare Punkte bleiben offen; daraus keinen Nullstand ableiten.\n\nFür jede APK den tatsächlichen Hostcommit, nativen Commit, PCK-Hash, ARM64-Inhalt, Paketkennung, Versions-/Buildnummer, bisherigen Signierer und die Bytes der APK nachweisen. Installierbarkeit, Start, Kernfunktionen und Spielstanderhalt benötigen eigene Belege. Die bisherige autorisierte Signaturidentität bleibt erhalten. Ein fertig erzeugter, entsprechend gekennzeichneter Testkandidat darf auf ausdrücklichen Nutzerauftrag herunterladbar bereitgestellt werden; eine vollständige Produktfreigabe folgt daraus nicht.\n\n\n## Zusätzlicher Quellen-Vorabcheck\n\nDie technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md`; die Repository-Zuordnung in `config/dual-platform.json`. `tools/ci/source_parity.py` muss seine begrenzte Prüftiefe ausdrücklich ausweisen. Seine Metadatenquittung und lokalen Negativtests ersetzen weder den bestehenden Vertrag `game.dual-ci-provenance/v1` noch die Pflichtprüfungen und die endgültige Provider-/Artefaktabnahme. Vor einer Änderung aktuelle parallele Integrationszweige erneut lesen und erhalten.\n\n## Positionsgetreue Geometrieaufnahme\n\nDie quantitative Prüfung der tatsächlich sichtbaren Karosserieflächen verwendet `scripts/tests/helpers/kart_visible_mesh_probe.gd`: ursprüngliche Rendervertices und Indices jeder Oberfläche, einschließlich aller ursprünglichen Dreiecke. `Mesh.get_faces()` erzeugt in der gebundenen Godot-Version gerundete TriangleMesh-Hilfsdaten und darf diese Aufnahme nicht ersetzen. Die 16 echten Engine-Regressionsprüfungen laufen im bestehenden Fleet-Gate vor den Fahrzeugprüfungen. Der strenge BVH-/Komponentenprüfer bleibt unverändert. Ein geometrisch bestandener Modellversuch benötigt zusätzlich eine bestandene visuelle Prüfung und einen tatsächlichen Produktionsanschluss. Der bisherige V2-Kupferpfeil ist trotz 27 bestandener Geometriesamples wegen sichtbarer Sitz-/Haubenverluste nicht zur Produktion zugelassen.\n"
+    },
+    {
+      "path": "CLAUDE.md",
+      "git_blob": "7d858044304efca648adca94cc9f77005fb56a9a",
+      "mode": "100644",
+      "sha256": "abfd1ff829208f189f5ab34266f9e1efb08736511703a9598d14dec344d78167",
+      "bytes": 6206,
+      "content": "# LUMO: gemeinsame native Laufzeit und lokale Produktion\n\n## Aktueller Integrationshinweis: Team A\n\nVor der Fortsetzung den [aktuellen Integrationshinweis](docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md) lesen. Er ordnet die historischen Continuity-Statuswerte ein und hält die für diesen Auftrag geltende Produktionsreihenfolge fest. Bestehende Qualitäts- und Veröffentlichungsschranken bleiben erhalten.\n\nVor Änderungen `AGENTS.md`, `ARCHITEKTUR_INDEX.md`,\n`docs/CONTINUITY_ZERO_STAND.md` und das datierte Mängelregister\n`docs/quality/lumo-defects-20261130.json` lesen. Remote-Stände vor einer Integration\nerneut prüfen; historische Hashes und Tests sind keine aktuelle Gesamtfreigabe.\n\n## Projekt und vorhandene Systeme\n\n`Ullmann27/lumo-godot` liefert die gemeinsame native Laufzeit und das PCK für\nden Flutter-Host `Ullmann27/lumo-lernen`. Die Android-Activity, Kanäle, Profile,\nSpielstände, Belohnungen, Rekorde, Offline-Inhalte und vorhandenen Spielrouten\nerhalten. Hoständerungen gehören in einen ausdrücklichen Hostauftrag und eigenen\nHostzweig. Keine Dateien, Modelle, Zugangsdaten oder Schlüssel anderer Projekte\nübernehmen.\n\nOriginal-Lumo, Baby Lumo, Produktionsmodelle und bestehende Controller weiterverwenden.\nKeine geprüften Charaktere durch primitive Ersatzmodelle austauschen. Vor einer\nAnimation-/Mund-/Sitzänderung die tatsächlich geladene Szene und aktuelle API prüfen.\nJournal und Schreibtrainer modular anbinden; keine Nebenbei-Neuschreibung.\nTouch-Ziele in der Hostoberfläche bleiben mindestens 48 logische dp groß.\n\nDie frühere Standalone-Dokumentation mit alten PASS-Tabellen, primitiven\nCharakterbeschreibungen und Containerpfaden liegt unverändert unter\n`docs/history/CLAUDE_pre_continuity_20261130.md`. Sie ist historisches Material,\nkeine aktuelle Produktions- oder Signieranweisung.\n\n## Gemeinsame Quellen und bestehender Buildweg\n\nGitHub ist die führende veröffentlichte Quelle. Eigene Aufgaben beginnen auf\neinem isolierten Zweig von einem gelesenen vollständigen Commit. Kein Main-Update,\nForce-Push, Löschen wertvoller Zweige oder Überschreiben paralleler Arbeit.\nKontrollpunkte stehen in `config/lumo-continuity.json`; sie ersetzen nicht das\nZurücklesen aktueller Remote-Refs.\n\nDen bestehenden `tools/cloud/lumo_candidate.py` und im Host den bestehenden\n`scripts/build_unified_apk.sh` mit ihren Ressourcen-/Signaturprüfern verwenden.\nEin laufender gültiger Build wird nicht unterbrochen. Der geprüfte Enginepin\ndieses Kontrollpunkts ist Godot 4.6.3 stable. Verifizierte Flutter-, Java-,\nSDK-/NDK- und Gradle-Installationen wiederverwenden; PATH allein beweist keine\nVersion. Schwere Prozesse anhand tatsächlicher Platten- und Speicherreserven\nkoordinieren, einschließlich tmpfs, Importen, Zwischenständen und beiden APK-Kopien.\n\nJeder Kandidat bindet beide vollständigen Commits und Trees, Ressourcen und\nAbhängigkeiten, PCK und APK mit Bytezahl und SHA-256, Paketkennung, Version,\nBuildnummer, Signaturzertifikat, Logs und ausgeführte Tests. Das PCK aus der\nfertigen APK extrahieren und tatsächlich vergleichen. Ein vorhandenes PCK nur\nbei unveränderter vollständiger Quellbindung wiederverwenden. Reguläre Updates\nbehalten den autorisierten Signaturschlüssel. Keine neue Produktionssignatur\nerzeugen. Eine separate Preview-Paketkennung ist kein Update der regulären App.\n\n## Git und Übergaben an andere KIs\n\n`tools/ci/git_transport.py` sichert sichtbare Zielrefs vor einem regulären\nFast-Forward. `--local-repository` prüft zusätzlich den expliziten lokalen Stand\nvor und nach dem Vorgang gegen beide Remote-Commits. Native Ziele: 88341388 und\n89650561; Hostziel: 88341389. Git-Authentifizierung und CI-Verfügbarkeit getrennt\nprüfen. Eine dateiweise API-Kopie ist kein identischer Git-Commit.\n\n`tools/ci/local_first_handoff.py` bindet den beigefügten Git-Bridge-Fallback an\ndie versionierte LUMO-Projektidentität. Shallow-Historie blockiert einen\nVollbackupanspruch. Auch Git-Alternates oder `--is-shallow-repository=false`\nbeweisen allein keine unabhängige Historie: Bundle und Voraussetzungen wirklich\nprüfen. LFS-Daten, unversionierte Assets, Toolchains und Signaturmaterial bleiben\nseparate Sicherungsaufgaben. Kein Bundle erlaubt Repository-Löschungen.\n\nJeder KI-Auftrag braucht ID, Projekt, vollständigen Ausgangscommit, eigenen\nZweig, erlaubte Pfade, Umfang, Schnittstellen, Abhängigkeiten, Pflichtprüfungen\nund Rückgabecommit beziehungsweise überprüfbares Patch. Vollständige Blobdaten\nverwenden; eine gekürzte Werkzeugausgabe ist keine Quelldatei. Hochgeladene\nBlobs gegen unabhängig berechnete Git-Blob-IDs prüfen und den Diff auf entfernte\nFunktionen und Ressourcen untersuchen.\n\nNormalen autorisierten Git-Zugriff bevorzugen. Claude Remote Control benötigt\neine echte lokale Claude-Code-Sitzung und passende vorhandene Kontoberechtigung;\nbeides ist hier nicht als eingerichtet nachgewiesen. Das dokumentierte\nClaude-Cloud-Bundlelimit beträgt 100 MB. Große LUMO-Repositories nicht mit\n`CCR_FORCE_BUNDLE=1` erzwingen. Unterstützte Repository-Anbindung oder ein klar\nbegrenztes, vollständig beschriebenes Codepaket verwenden. Keine neuen Abos,\nbezahlten API-Aufrufe oder kostenpflichtigen Cloud-Ressourcen.\n\n## Qualitätsgrenzen\n\nDie vorhandenen vollständigen Prüfungen in `ci/dual_native/` und\n`ci/dual-platform-policy.json` bleiben verbindlich. Historische Geometriebefunde\nund strenge Grenzwerte erhalten. Bestehende Hand-/Fußkontakt-Pässe heben Körper-\noder Schweifdurchdringungen nicht auf. Den grafisch abgelehnten Kupferpfeil nicht\nungeprüft aktivieren. Grafische Qualität anhand tatsächlich gerenderter Ergebnisse\nprüfen; Headless-Geometrie allein belegt keine Darstellung.\n\nProduktfehler, Authentifizierung, Netzwerk, Ressourcenmangel und Runner-/Billingfehler\ngetrennt dokumentieren. Eine lokale APK, ein Renderexport oder ein einzelner\nRegressionstest ersetzt weder beide vollständigen Anbieterprüfungen noch die\nAndroid-Geräteabnahme. Jede neue Korrektur verlangt erneute betroffene Prüfungen\ndes gemeinsamen Stands. Alle drei abschließenden Kontrolldurchgänge bleiben\noffen, bis ihre tatsächlichen Nachweise existieren. Kein vorzeitiger Nullstand.\n"
+    },
+    {
+      "path": "docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+      "git_blob": "aee6ff8d456b2f0dc7491f3c56e730f0697c6369",
+      "mode": "100644",
+      "sha256": "97e5060abf670be197833b3d52e9c16924e203fff03d723420077570a00ac5b7",
+      "bytes": 2975,
+      "content": "# Team A: nativer Integrationscheckpoint vom 30. November 2026\n\nDieser Quellcheckpoint führt den gesicherten Sitz-/Hub-Stand\n54b775611e300e3b07b62a0815da434aa6c0aff0 mit dem geprüften Verfahrensstand aus\nPR247, 6025663aac908667c3d4c58d0caf6af54eb5130e, zusammen. Die bestehenden\nSitz- und Hub-Produktänderungen bleiben unverändert erhalten. Der passende\nFlutter-/Android-Host ist weiterhin erforderlich.\n\n## Historische Angaben und aktueller Status\n\nDie Dateien [CONTINUITY_ZERO_STAND.md](../CONTINUITY_ZERO_STAND.md),\n[config/lumo-continuity.json](../../config/lumo-continuity.json) und das datierte\n[Mängelregister](../quality/lumo-defects-20261130.json) beschreiben ihre dort\ngebundenen früheren Commit- und Artefaktstände. Ihre Statuswerte sind keine\njetzige Produktfreigabe. Frühere 2110-, PCK-, Geräte- oder Testangaben dürfen\nnicht auf diesen gemeinsamen Quellstand übertragen werden. Die Originalbelege\nbleiben unverändert; aktuelle Arbeit und offene Gates gehören in das aktuelle\nRelease-Register. Neue Kandidaten benötigen ihre eigene vollständige\nSource-/Tree-, Ressourcen-, PCK-/Paket- und Testbindung.\n\n## Geltende Produktionsreihenfolge\n\nFür den aktiven Masterauftrag ist Render der bevorzugte externe Produktions-\nund Auslieferungsweg. Bei einem technischen Blocker wird der bereits\nnachgewiesene vorhandene Alternativweg verwendet. Bestehende Produzenten,\nverifizierte Werkzeuge und gültige laufende Builds weiterverwenden. Vorhandene\nQualitäts-, Anbieter-, Kosten-, Ressourcen- und Signaturgrenzen bleiben erhalten;\ndieser Hinweis aktiviert keinen Dienst und erteilt keine öffentliche Freigabe.\n\n## Git-Helfer und Zweiggrenzen\n\nAlle acht gemeinsamen Helper-/README-/Testdateien aus PR247 werden gemeinsam\nübernommen. git_transport.py akzeptiert weiterhin ausschließlich\nintegration/lumo-*; auch der beigefügte Bundle-Helfer unterstützt keinen\nrelease/*-Quellzweig. Diese Schutzregeln bleiben unverändert. Für einen späteren\nTransport einen ausdrücklich autorisierten passenden Integrationsref am selben\nkanonischen Commit oder den vorhandenen regulären Git-/Reviewweg verwenden.\nKein Force-Push, Main-Update, Mirror oder Überschreiben paralleler Arbeit.\n\n## Nachweise und noch offene Abnahme\n\nDie unveränderten Helperdateien aus 6025663 wurden unabhängig in temporären\nlokalen Git-Repositories geprüft: 15 Transport-, 15 Handoff- und 9 Vendor-Tests\nbestanden, insgesamt 39 ohne Skip. [Testbindung und Rohlogs](../evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json)\ndokumentieren den tatsächlichen engen Umfang. Die vorhandenen\n[Hub-Nachweise](HUB_WORLD_HANDOFF_20261130.md) und\n[Sitz-Nachweise](KART_SEATED_ROOT_BINDING.md) bleiben separat erhalten.\n\nDamit sind weder die vollständigen nativen Prüfungen, die Anbieterabnahme,\nein neuer PCK-/Android-Bau noch Geräte-, Grafik- oder Storefreigaben bestanden.\nDieser Merge ändert keinen Hostpin und erzeugt kein neues Veröffentlichungspaket.\n"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/transport-independent-tests.log",
+      "git_blob": "3f5ac6af8e8272b30798b7e6e36925f1c993b457",
+      "mode": "100644",
+      "sha256": "ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1",
+      "bytes": 2365,
+      "content": "test_actual_fast_forward_and_idempotent_equal_ref (test_git_transport.RealGitTransportTests.test_actual_fast_forward_and_idempotent_equal_ref) ... ok\ntest_actual_new_branch_preserves_identity_and_main_with_bundle (test_git_transport.RealGitTransportTests.test_actual_new_branch_preserves_identity_and_main_with_bundle) ... ok\ntest_actual_three_way_cli_receipt_and_unchanged_main (test_git_transport.RealGitTransportTests.test_actual_three_way_cli_receipt_and_unchanged_main) ... ok\ntest_authentication_environment_is_preserved (test_git_transport.RealGitTransportTests.test_authentication_environment_is_preserved) ... ok\ntest_divergent_target_survives_rejected_sync (test_git_transport.RealGitTransportTests.test_divergent_target_survives_rejected_sync) ... ok\ntest_host_target_has_its_own_canonical_source (test_git_transport.RealGitTransportTests.test_host_target_has_its_own_canonical_source) ... ok\ntest_identity_overrides_are_rejected_without_exposing_values (test_git_transport.RealGitTransportTests.test_identity_overrides_are_rejected_without_exposing_values) ... ok\ntest_injected_repository_config_is_rejected (test_git_transport.RealGitTransportTests.test_injected_repository_config_is_rejected) ... ok\ntest_local_identity_rejects_actual_graft_file (test_git_transport.RealGitTransportTests.test_local_identity_rejects_actual_graft_file) ... ok\ntest_local_identity_rejects_dirty_and_stale_sources (test_git_transport.RealGitTransportTests.test_local_identity_rejects_dirty_and_stale_sources) ... ok\ntest_local_identity_rejects_hidden_index_flags (test_git_transport.RealGitTransportTests.test_local_identity_rejects_hidden_index_flags) ... ok\ntest_local_identity_rejects_real_replace_ref_with_changed_tree (test_git_transport.RealGitTransportTests.test_local_identity_rejects_real_replace_ref_with_changed_tree) ... ok\ntest_main_other_project_and_ref_injection_are_rejected (test_git_transport.RealGitTransportTests.test_main_other_project_and_ref_injection_are_rejected) ... ok\ntest_stale_source_rejected_before_backup_or_write (test_git_transport.RealGitTransportTests.test_stale_source_rejected_before_backup_or_write) ... ok\ntest_unmaterialized_lfs_prevents_push (test_git_transport.RealGitTransportTests.test_unmaterialized_lfs_prevents_push) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.132s\n\nOK\n"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/handoff-independent-tests.log",
+      "git_blob": "86618c2ab64e69987472468d201154e9919fb710",
+      "mode": "100644",
+      "sha256": "c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62",
+      "bytes": 2373,
+      "content": "test_actual_hidden_worktree_changes_block_export (test_local_first_handoff.ProjectHandoffTests.test_actual_hidden_worktree_changes_block_export) ... ok\ntest_existing_transfer_branch_is_preserved (test_local_first_handoff.ProjectHandoffTests.test_existing_transfer_branch_is_preserved) ... ok\ntest_full_transfer_preserves_original_commit_without_checkout (test_local_first_handoff.ProjectHandoffTests.test_full_transfer_preserves_original_commit_without_checkout) ... ok\ntest_identity_environment_blocks_export_and_import (test_local_first_handoff.ProjectHandoffTests.test_identity_environment_blocks_export_and_import) ... ok\ntest_import_preserves_hidden_dirty_index_and_worktree (test_local_first_handoff.ProjectHandoffTests.test_import_preserves_hidden_dirty_index_and_worktree) ... ok\ntest_import_rejects_replace_refs_without_touching_existing_work (test_local_first_handoff.ProjectHandoffTests.test_import_rejects_replace_refs_without_touching_existing_work) ... ok\ntest_incremental_transfer_preserves_base_and_tree (test_local_first_handoff.ProjectHandoffTests.test_incremental_transfer_preserves_base_and_tree) ... ok\ntest_modified_manifest_is_rejected (test_local_first_handoff.ProjectHandoffTests.test_modified_manifest_is_rejected) ... ok\ntest_real_graft_blocks_export_before_output (test_local_first_handoff.ProjectHandoffTests.test_real_graft_blocks_export_before_output) ... ok\ntest_real_replace_ref_blocks_project_identity_and_export (test_local_first_handoff.ProjectHandoffTests.test_real_replace_ref_blocks_project_identity_and_export) ... ok\ntest_shallow_source_remains_rejected (test_local_first_handoff.ProjectHandoffTests.test_shallow_source_remains_rejected) ... ok\ntest_shared_source_full_bundle_is_independently_reconstructed (test_local_first_handoff.ProjectHandoffTests.test_shared_source_full_bundle_is_independently_reconstructed) ... ok\ntest_stale_source_export_rejected (test_local_first_handoff.ProjectHandoffTests.test_stale_source_export_rejected) ... ok\ntest_wrong_project_export_rejected_before_writing (test_local_first_handoff.ProjectHandoffTests.test_wrong_project_export_rejected_before_writing) ... ok\ntest_wrong_requested_commit_is_rejected (test_local_first_handoff.ProjectHandoffTests.test_wrong_requested_commit_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.241s\n\nOK\n"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/vendor-independent-tests.log",
+      "git_blob": "a51fe492d3f79ff271210e16aa86c015f20f307c",
+      "mode": "100644",
+      "sha256": "516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944",
+      "bytes": 881,
+      "content": "test_ambiguous_push_destination (test_git_bridge.BridgeTests.test_ambiguous_push_destination) ... ok\ntest_dirty_and_main_rejected (test_git_bridge.BridgeTests.test_dirty_and_main_rejected) ... ok\ntest_divergence_no_push (test_git_bridge.BridgeTests.test_divergence_no_push) ... ok\ntest_export_inside_checkout_rejected (test_git_bridge.BridgeTests.test_export_inside_checkout_rejected) ... ok\ntest_full_transfer (test_git_bridge.BridgeTests.test_full_transfer) ... ok\ntest_incremental_transfer (test_git_bridge.BridgeTests.test_incremental_transfer) ... ok\ntest_partial_sync_report (test_git_bridge.BridgeTests.test_partial_sync_report) ... ok\ntest_tamper (test_git_bridge.BridgeTests.test_tamper) ... ok\ntest_two_remote_sync (test_git_bridge.BridgeTests.test_two_remote_sync) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.731s\n\nOK\n"
+    },
+    {
+      "path": "docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json",
+      "git_blob": "5ac84bd86e57594a87400b688ea82af0f8d3aa50",
+      "mode": "100644",
+      "sha256": "6d73ef6a0c2541f9421b4ee19a4fec1a7fe83af9fd682fa7a3f914f6a547d5e5",
+      "bytes": 3992,
+      "content": "{\n  \"schema\": \"lumo.independent-git-helper-tests/v1\",\n  \"reviewer\": \"/root/games_integration_audit\",\n  \"source_commit\": \"6025663aac908667c3d4c58d0caf6af54eb5130e\",\n  \"source_tree\": \"eefa9da61f05600140c449936a819763eaa3f9dc\",\n  \"integration_parents\": [\n    \"54b775611e300e3b07b62a0815da434aa6c0aff0\",\n    \"6025663aac908667c3d4c58d0caf6af54eb5130e\"\n  ],\n  \"execution_scope\": \"Complete unchanged helper files materialized from the source commit; temporary local Git fixtures; no full repository runtime/build test.\",\n  \"helper_files\": [\n    {\n      \"path\": \"tools/ci/git_identity_guard.py\",\n      \"git_blob\": \"e658a52bcf4c8b638cdd3059073db47c81e0b07b\",\n      \"sha256\": \"23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42\",\n      \"bytes\": 4745\n    },\n    {\n      \"path\": \"tools/ci/git_transport.py\",\n      \"git_blob\": \"9ea88736ca93ee7bdaced80a8d56ef682a2faef2\",\n      \"sha256\": \"46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d\",\n      \"bytes\": 14371\n    },\n    {\n      \"path\": \"tools/ci/local_first_bridge/README.md\",\n      \"git_blob\": \"4d3d6438cf61364729839873c9514ed73a9cb128\",\n      \"sha256\": \"26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507\",\n      \"bytes\": 990\n    },\n    {\n      \"path\": \"tools/ci/local_first_bridge/git_bridge.py\",\n      \"git_blob\": \"508af90d00a21340e8d9e9de815a76df02ff6b42\",\n      \"sha256\": \"1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148\",\n      \"bytes\": 10957\n    },\n    {\n      \"path\": \"tools/ci/local_first_bridge/test_git_bridge.py\",\n      \"git_blob\": \"035e5eaabbf60d72b870049715fa3ff571e25139\",\n      \"sha256\": \"0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c\",\n      \"bytes\": 5114\n    },\n    {\n      \"path\": \"tools/ci/local_first_handoff.py\",\n      \"git_blob\": \"9c5508880f0cad49984fbf859d8ce38b6c2ef4a4\",\n      \"sha256\": \"280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de\",\n      \"bytes\": 7181\n    },\n    {\n      \"path\": \"tools/ci/test_git_transport.py\",\n      \"git_blob\": \"843415074146d4fa7ada66e1a6da369da1b957da\",\n      \"sha256\": \"7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e\",\n      \"bytes\": 9503\n    },\n    {\n      \"path\": \"tools/ci/test_local_first_handoff.py\",\n      \"git_blob\": \"6317ec0fc470cceef0cec66594b77d93ec049019\",\n      \"sha256\": \"01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127\",\n      \"bytes\": 9935\n    }\n  ],\n  \"suites\": [\n    {\n      \"suite\": \"transport\",\n      \"command\": [\n        \"python3\",\n        \"-m\",\n        \"unittest\",\n        \"discover\",\n        \"-s\",\n        \"tools/ci\",\n        \"-p\",\n        \"test_git_transport.py\",\n        \"-v\"\n      ],\n      \"tests_passed\": 15,\n      \"exit_code\": 0,\n      \"wall_seconds\": 1.225,\n      \"raw_log\": \"transport-independent-tests.log\",\n      \"raw_log_sha256\": \"ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1\"\n    },\n    {\n      \"suite\": \"handoff\",\n      \"command\": [\n        \"python3\",\n        \"-m\",\n        \"unittest\",\n        \"discover\",\n        \"-s\",\n        \"tools/ci\",\n        \"-p\",\n        \"test_local_first_handoff.py\",\n        \"-v\"\n      ],\n      \"tests_passed\": 15,\n      \"exit_code\": 0,\n      \"wall_seconds\": 1.311,\n      \"raw_log\": \"handoff-independent-tests.log\",\n      \"raw_log_sha256\": \"c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62\"\n    },\n    {\n      \"suite\": \"vendor\",\n      \"command\": [\n        \"python3\",\n        \"-m\",\n        \"unittest\",\n        \"discover\",\n        \"-s\",\n        \"tools/ci/local_first_bridge\",\n        \"-p\",\n        \"test_git_bridge.py\",\n        \"-v\"\n      ],\n      \"tests_passed\": 9,\n      \"exit_code\": 0,\n      \"wall_seconds\": 0.774,\n      \"raw_log\": \"vendor-independent-tests.log\",\n      \"raw_log_sha256\": \"516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944\"\n    }\n  ],\n  \"tests_passed\": 39,\n  \"tests_skipped\": 0,\n  \"historical_product_artifacts_revalidated\": false,\n  \"full_merged_native_suite_executed\": false,\n  \"android_acceptance\": false,\n  \"release_accepted\": false\n}\n"
+    }
+  ]
+}

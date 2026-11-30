@@ -1,0 +1,100 @@
+--- team-b-original/privacy-draft-de.html
++++ privacy-candidate-de.html
+@@ -4,7 +4,9 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex,nofollow">
+-  <title>LUMO Lernen – Datenschutzentwurf</title>
++  <meta name="description" content="Datenschutzentwurf für LUMO Lernen: lokale Lerndaten, gesperrte externe KI-Dienste und getrennt geprüfte Zusatzfunktionen.">
++  <meta name="lumo-source-commit" content="f4e5fa752a4d7b5a203338e17d4aed5c56003ce7">
++  <title>LUMO Lernen – Datenschutzentwurf des Veröffentlichungskandidaten</title>
+   <style>
+     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17243b; background: #f4f7fb; }
+     body { margin: 0; line-height: 1.65; }
+@@ -26,41 +28,42 @@
+ <body>
+ <main>
+   <header>
+-    <p class="meta">LUMO Lernen · Redaktioneller Stand 30. November 2026</p>
++    <p class="meta">LUMO Lernen · Kandidatenentwurf · Redaktioneller Stand 30. November 2026</p>
+     <h1>Datenschutz bei LUMO Lernen</h1>
+-    <p>Informationen über lokale Lerndaten, freiwillige Zusatzfunktionen und Ihre Möglichkeiten.</p>
++    <p>Informationen über lokale Lerndaten, die festen Sperren externer KI-Dienste, getrennte Zusatzfunktionen und Ihre Möglichkeiten.</p>
+   </header>
+ 
+   <aside class="note" aria-labelledby="draft-title">
+     <h2 id="draft-title">Vollständiger Seitenentwurf – noch nicht veröffentlicht</h2>
+-    <p>Diese Fassung beschreibt den geprüften Quellstand und benennt die noch fehlenden Angaben ausdrücklich. Sie ist noch keine abschließende Datenschutzerklärung für ein öffentlich angebotenes Android-Paket. Vor Veröffentlichung müssen die endgültig verfügbaren Netzwerkfunktionen, die dazugehörigen Empfänger und Speicherfristen, die Rechtsgrundlagen sowie die öffentliche Kontakt- und Hostingadresse feststehen. Eine bestehende autorisierte Zielseite wurde für diesen Auftrag nicht benannt.</p>
++    <p>Diese Fassung beschreibt den eingefrorenen Quellstand des Veröffentlichungskandidaten. Externer Chat, externe Aufgabengenerierung und die alternative externe Sprachsynthese sind darin fest gesperrt. Die Prüfung des endgültigen Android-Pakets und seiner übrigen Datenwege ist noch nicht abgeschlossen. Dies ist deshalb noch keine abschließende Datenschutzerklärung für ein öffentlich angebotenes Paket. Vor Veröffentlichung müssen die rechtlich verantwortliche Betreiberrolle, die zur Veröffentlichung bestimmten Kontaktdaten, die tatsächlichen übrigen Empfänger und Speicherfristen sowie die Rechtsgrundlagen feststehen. Auch die öffentliche Datenschutzadresse und ein autorisiertes Hostingziel sind noch offen.</p>
+   </aside>
+ 
+   <section class="children" aria-labelledby="kids-title">
+     <h2 id="kids-title">Für Kinder erklärt</h2>
+     <p>Lumo merkt sich auf deinem Gerät, wo du beim Lernen aufgehört hast. Dazu gehören dein Profil und deine Fortschritte. Du kannst einen Rufnamen verwenden. Teile in einer Frage keine Adresse, Telefonnummer oder andere privaten Dinge mit.</p>
++    <p>In dieser Version helfen dir die eingebauten Übungen und lokalen Erklärungen. Online-Chat, neue KI-Aufgaben aus dem Internet und die alternative Online-Stimme lassen sich in dieser Version nicht einschalten. Das gilt auch, wenn sie in einer älteren Version erlaubt waren.</p>
+     <p>Mikrofon und Scanner sind zusätzliche Hilfen. Schau dir ihre Einstellungen gemeinsam mit einem Erwachsenen an. Wenn du nicht sprechen oder kein Foto verwenden möchtest, kannst du die vorhandenen Übungen über die anderen Eingabemöglichkeiten nutzen. Frage einen Erwachsenen, bevor du Sicherungen oder Spielinformationen mit anderen teilst.</p>
+   </section>
+ 
+   <section aria-labelledby="controller-title">
+     <h2 id="controller-title">1. Verantwortlichkeit und Kontakt</h2>
+-    <p>Der im Projekt dokumentierte Eigentümer und für diesen Entwurf vorgesehene Ansprechpartner ist:</p>
+-    <address>Heinz Ullmann<br>Leo-Porsch-Gasse 1/1/7<br>2230 Gänserndorf<br>Österreich</address>
+-    <p>Eine gesonderte öffentliche E-Mail-Adresse für Datenschutz und App-Support wurde noch nicht bestätigt. Sie wird hier nicht durch eine erfundene Adresse ersetzt. Die endgültige Betreiberrolle für App und etwaige Server ist vor Veröffentlichung zu bestätigen.</p>
++    <p>Der im Projekt dokumentierte Eigentümer heißt Heinz Ullmann. Die rechtlich verantwortliche Betreiberrolle für die veröffentlichte App und etwaige tatsächlich genutzte Server ist vor Veröffentlichung zu bestätigen.</p>
++    <p>Die zur Veröffentlichung bestimmte Anschrift sowie eine öffentliche E-Mail-Adresse für Datenschutz und App-Support sind noch nicht bestätigt. Diese Angaben müssen vor der Veröffentlichung ergänzt werden. Diese Entwurfsseite nimmt keine Anfragen entgegen.</p>
+   </section>
+ 
+   <section aria-labelledby="local-title">
+     <h2 id="local-title">2. Was auf dem Gerät gespeichert wird</h2>
+     <p>Der geprüfte Appcode speichert lokale Profilangaben wie Name, Alter, Klasse und eine Profilkennung. Hinzu kommen Zeitpunkte der Profilnutzung, Lernversuche und Fortschritte, Lesefortschritt, Schreibübungen, Journaltexte und Zeichnungen sowie gesammelte Sterne und Spielstände. Diese Angaben ermöglichen, Aktivitäten fortzusetzen und Lernbereiche dem richtigen Profil zuzuordnen.</p>
+     <p>Aus dem lokalen Speicherweg allein erhält der Betreiber keine Kopie dieser Inhalte. Die unten beschriebenen Zusatzfunktionen sind davon getrennt zu betrachten. Das Verhalten nativer Spielspeicher und der Android-Gerätesicherung muss im endgültigen Paket ebenfalls berücksichtigt werden.</p>
++    <p>Bei einer Aktualisierung können bereits gespeicherte KI-Aufgaben und frühere Einstellungen weiterhin auf dem Gerät vorhanden sein. Dazu können die damalige Aufgabe, ihre Lösung, Antwortmöglichkeiten und Erklärung sowie die Zuordnung zum lokalen Lernprofil gehören. Diese Fassung verwendet solche KI-Aufgaben nicht als Lernaufgaben und lädt über die gesperrten KI-Dienste keine neuen Aufgaben nach. Die gespeicherten Inhalte werden durch diese Sperre nicht automatisch gelöscht. Bereits exportierte Kopien oder Daten, die mit einer früheren Fassung an einen Empfänger gelangt sind, sind davon getrennt zu betrachten.</p>
+     <p>Der Quellstand enthält keine feste automatische Ablauffrist für alle lokalen Lern- und Profildaten. Sie bleiben zur Fortsetzung erhalten, bis sie über die vorgesehenen Funktionen zurückgesetzt oder die betreffenden Appdaten entfernt werden. Exportierte Kopien haben einen eigenen Speicherort.</p>
+   </section>
+ 
+   <section aria-labelledby="permissions-title">
+     <h2 id="permissions-title">3. Mikrofon, Bilder und Stimme</h2>
+     <h3>Spracheingabe</h3>
+-    <p>Der Mikrofonzugriff ist im Ausgangszustand deaktiviert und wird nur für aktiv gestartete Spracheingabe benötigt. Die App fordert gerätelokale Erkennung an und prüft deren Verfügbarkeit. Das verwendete Android-Plugin besitzt zusätzlich einen Standard-Erkenner-Fallback. Vor Veröffentlichung ist deshalb im tatsächlichen Paket zu bestätigen, dass der vorgesehene lokale Weg auch bei Fehlern und fehlenden Sprachmodellen eingehalten wird.</p>
+-    <p>Ein erkanntes Transkript ist Text. Wenn anschließend eine Onlinefunktion verwendet wird, ist deren Textübertragung gesondert zu beachten. Aus einer lokalen Spracherkennung folgt nicht, dass auch jeder spätere Verarbeitungsschritt lokal bleibt.</p>
++    <p>Der Mikrofonzugriff ist im Ausgangszustand deaktiviert und wird nur für aktiv gestartete Spracheingabe benötigt. Die App fordert gerätelokale Erkennung an und prüft deren Verfügbarkeit. Die tatsächliche Erkennerauswahl, der verwendete Android-Systemdienst und das Verhalten bei Fehlern oder fehlenden Sprachmodellen werden getrennt am endgültigen Paket geprüft. Die feste Sperre der externen KI-Dienste ist kein Ersatz für diese Prüfung und keine allgemeine Zusicherung über sämtliche Betriebssystemdienste.</p>
++    <p>Ein erkanntes Transkript ist Text. In dieser Fassung sind die nachfolgend beschriebenen externen Chat-, Aufgaben- und alternativen Sprachdienste fest gesperrt. Eine vorhandene oder früher erteilte KI-Freigabe kann diese Dienste nicht aktivieren. Die Hinweise zur Mikrofonfunktion, zum Android-Systemdienst, zum Scanner und zu anderen ausdrücklich gewählten Zusatzfunktionen gelten unabhängig davon.</p>
+     <h3>Scanner</h3>
+     <p>Der Scanner übernimmt ein aufgenommenes oder ausgewähltes Bild zur Texterkennung auf dem Gerät. Der geprüfte Scanner überträgt das Bild nicht selbst an einen Lernserver. Google ML Kit beschreibt jedoch eigene technische Diagnostik- und Nutzungsdaten, unter anderem App-/Geräteinformationen, Installationskennungen und Fehler- oder Leistungsereignisse. Die endgültige native SDK-Version, tatsächliche Übertragung und Aufbewahrung müssen vor Veröffentlichung abschließend zugeordnet werden. Die Lebensdauer vorübergehender Bilddateien ist noch nicht vollständig gemessen.</p>
+     <h3>Sprachausgabe</h3>
+@@ -71,13 +74,13 @@
+     <h2 id="network-title">4. Zusätzliche Verbindungen und Empfänger</h2>
+     <p>Die App besitzt lokale Übungen und ausgearbeitete lokale Lernhilfen. Daraus folgt keine allgemeine Aussage, dass niemals eine Netzwerkverbindung entsteht. Der geprüfte Bestand enthält folgende getrennte Wege:</p>
+     <ul>
+-      <li><strong>Optionale Lern-KI:</strong> Ein konfigurierbarer Proxy kann eingegebenen Text, begrenzten Chatverlauf, Klassenstufe und Aufgabeninformationen verarbeiten. Die Standardkonfiguration verweist auf einen Render-Dienst; der vorhandene Servercode nennt OpenAI als KI-Anbieter. Ein eigenes Namensfeld im Chatpayload fehlt. Fragen und freie Kontextfelder mit erkanntem lokalem Profilnamen werden auf den lokalen Hilfeweg begrenzt; entsprechende Verlaufseinträge werden nicht übertragen. Andere persönliche Angaben werden dadurch nicht vollständig erkannt oder anonymisiert. Der endgültige Freigabe- oder Sperrstatus des Kandidaten ist vor Veröffentlichung einzutragen.</li>
++      <li><strong>Lokale Lernhilfe und gesperrte externe KI-Dienste:</strong> Diese Fassung nutzt die eingebauten lokalen Übungen und Lernhilfen. Der externe Chat und die externe Aufgabengenerierung sind durch eine feste Richtlinie der App gesperrt. Sie lassen sich auch mit früher gespeicherten Einstellungen nicht einschalten. Die App sendet über diese beiden Wege keine Fragen, Chatverläufe oder Aufgabeninformationen an den dafür früher vorgesehenen Proxy oder KI-Anbieter. Auch Serverprüfungen, Testantworten und das Aufwecken dieser KI-Dienste sind gesperrt. Andere Verbindungen, beispielsweise ausdrücklich gewählte Sicherungs- oder Spielwege und Updates, werden getrennt beschrieben.</li>
+       <li><strong>Bildhilfe:</strong> Die überarbeitete Aufgabenbildhilfe verwendet lokale Beispiele und enthält keinen externen Bildabruf. Auch die geprüfte Lehreransicht wählt ihre Lernbilder aus mitgelieferten Appdateien; bei unbekannten Motiven erscheint eine lokale Rückmeldung. Für diese beiden Wege wird keine externe Bildgenerierung aufgerufen.</li>
+-      <li><strong>Alternative Online-Stimme:</strong> Im Bestand existiert ein gesonderter Pfad für Textsynthese über einen Proxy und einen vorgesehenen Gemini-Sprachdienst. Er ist nicht die Standardstimme. Die produktive Autorisierung und Anbieterfreigabe sind nicht nachgewiesen; Verfügbarkeit und Angaben müssen vor Veröffentlichung geklärt sein.</li>
++      <li><strong>Gesperrte alternative Online-Stimme:</strong> Der gesonderte externe Sprachsyntheseweg ist in dieser Fassung fest gesperrt. Über ihn wird kein vorzulesender Text an den früher vorgesehenen Sprachproxy oder KI-Sprachdienst gesendet; auch dessen Statusabfrage und die Anforderung einer Elternautorisierung für diesen Weg sind gesperrt. Die mitgelieferten Sprachaufnahmen und der vorhandene lokale Lumo-Frei-Weg bleiben davon getrennt. Ihre tatsächliche Verfügbarkeit richtet sich nach dem installierten Paket und den angezeigten Modellbedingungen.</li>
+       <li><strong>Updates:</strong> Der Familienkanal kann nach aktivem Aufruf GitHub nach einem Update fragen und ein Paket laden. Der Playkanal verwendet einen Storeweg. Der Samsungkanal und seine tatsächlichen Verbindungen werden am endgültigen Paket festgelegt. Bei einem Verbindungsaufbau erhält das Ziel technische Verbindungsdaten wie die IP-Adresse.</li>
+       <li><strong>Freunde und Spielen:</strong> Lokales WLAN, geteilte Geistdaten und Online-Spielserver sind getrennte, im Ausgangszustand deaktivierte Optionen. Laut Hostoberfläche können Name, Kart und Fahrlinie übertragen werden. Die genauen nativen Datenfelder, Empfänger und Speicherfristen sind noch zu bestätigen.</li>
+     </ul>
+-    <p>Für externe Verarbeitung sind genaue Betreiber, Dienstleister, Verarbeitungsorte, Speicherfristen, Löschwege und gegebenenfalls Schutzmaßnahmen bei Drittlandübermittlungen noch nicht vollständig belegt. Dieser Entwurf ersetzt diese Angaben nicht durch Annahmen. Solche Wege dürfen erst mit passender technischer Konfiguration und zutreffender Information Teil der veröffentlichten Fassung sein.</p>
++    <p>Die feste Sperre der genannten KI-Wege ist keine Aussage, dass die gesamte App ohne Netzwerkverbindungen arbeitet. Für andere tatsächlich nutzbare externe Funktionen sind genaue Betreiber, Dienstleister, Verarbeitungsorte, Speicherfristen, Löschwege und gegebenenfalls Schutzmaßnahmen bei Drittlandübermittlungen noch nicht vollständig belegt. Diese Angaben müssen anhand der endgültigen Fassung vervollständigt werden. Der Entwurf ersetzt sie nicht durch Annahmen. Solche anderen Wege dürfen erst mit passender technischer Konfiguration und zutreffender Information Teil der veröffentlichten Fassung sein. Die Sperre der KI-Dienste löscht keine Daten, die mit früheren Appfassungen bereits an einen externen Empfänger gelangt sind.</p>
+   </section>
+ 
+   <section aria-labelledby="backup-title">
+@@ -95,7 +98,8 @@
+   <section aria-labelledby="rights-title">
+     <h2 id="rights-title">7. Löschen und Ihre Rechte</h2>
+     <p>Die App bietet einen ausdrücklich zu bestätigenden Profilreset. Der geprüfte Host leert dabei Einstellungen und mehrere Profil-/Lernspeicher. Die vollständige Entfernung von nativen Spielständen und temporären Dateien wird am Paket geprüft. Schon exportierte Sicherungsdateien müssen am gewählten Speicherort separat gelöscht werden. Ein lokaler Reset löscht nicht automatisch Daten, die zuvor bei einem externen Empfänger angekommen sind.</p>
+-    <p>Nach den jeweiligen gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Eine erteilte Einwilligung kann mit Wirkung für die Zukunft widerrufen werden. Für Fragen oder ein Betroffenenbegehren können Sie den oben genannten Kontakt verwenden. Es besteht außerdem ein Beschwerderecht bei der österreichischen Datenschutzbehörde. Für allein auf Ihrem Gerät liegende Inhalte kann der Betreiber keine nicht vorhandene Serverkopie herausgeben.</p>
++    <p>Das Abschalten oder feste Sperren eines Dienstes ist keine automatische Löschung seiner früher lokal gespeicherten Inhalte oder von Daten beim damaligen Empfänger. Ein lokaler Reset und die Löschung bereits exportierter oder extern gespeicherter Daten sind getrennte Vorgänge.</p>
++    <p>Nach den jeweiligen gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Eine erteilte Einwilligung kann mit Wirkung für die Zukunft widerrufen werden. Ein bestätigter öffentlicher Kontakt für Fragen und Betroffenenbegehren ist vor Veröffentlichung zu ergänzen. Es besteht außerdem ein Beschwerderecht bei der österreichischen Datenschutzbehörde. Für allein auf Ihrem Gerät liegende Inhalte kann der Betreiber keine nicht vorhandene Serverkopie herausgeben.</p>
+   </section>
+ 
+   <section aria-labelledby="changes-title">
+@@ -112,7 +116,7 @@
+       <li><a href="https://dsb.gv.at/faqs/faq">Datenschutzbehörde: Rechte und häufige Fragen</a></li>
+       <li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit: technische Datenoffenlegung</a></li>
+     </ul>
+-    <p class="meta">Prüfgrundlage und verbleibende Grenzen sind im begleitenden Datenflussregister dokumentiert. Abruf der Grundlagen: 30. November 2026.</p>
++    <p class="meta">Die rechtlichen und technischen Grundlagen wurden aus dem Team-B-Dokumentationsstand vom 30. November 2026 übernommen. Die Kandidatensperren sind in einem ergänzenden Quellnachweis von Team A dokumentiert. Die Prüfung des endgültigen Android-Pakets, der übrigen Datenwege und der noch offenen Veröffentlichungsangaben ist davon getrennt.</p>
+   </footer>
+ </main>
+ </body>

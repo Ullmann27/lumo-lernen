@@ -1,0 +1,226 @@
+{
+  "schema": "lumo.frontend-starter-smoke/v2",
+  "scope": "Small external starter and harmless newly created own children; no Flutter compiler",
+  "sdk_modified": false,
+  "product_modified": false,
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "arguments_and_stdio",
+      "passed": true,
+      "seconds": 0.644,
+      "process_exit_code": 0,
+      "stdout_base64": "WyItLXNkay1yb290IiwgIi9saXRlcmFsIHBhdGgvw7wiLCAiIiwgIiQoKSBgbGl0ZXJhbGAiLCAibGluZVxuYnJlYWsiXQpjb21waWxlci1wcm90b2NvbAD/CmFjY2VwdApyZXNldAo=",
+      "stderr_base64": "ZGlhZ25vc3RpYy1zdGRlcnIACg==",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.023792Z",
+          "wrapper_pid": 5,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 5,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "complete_environment_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.042548Z",
+          "wrapper_pid": 5,
+          "event": "child_started",
+          "child_pid": 13
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.065716Z",
+          "wrapper_pid": 5,
+          "event": "child_exited",
+          "child_pid": 13,
+          "child_exit_code": 0,
+          "child_signal": null,
+          "wrapper_exit_code": 0,
+          "diagnostic_write_failed": false,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "nonzero_exit",
+      "passed": true,
+      "seconds": 0.194,
+      "process_exit_code": 7,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.230507Z",
+          "wrapper_pid": 15,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "complete_environment_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.251678Z",
+          "wrapper_pid": 15,
+          "event": "child_started",
+          "child_pid": 23
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.260580Z",
+          "wrapper_pid": 15,
+          "event": "child_exited",
+          "child_pid": 23,
+          "child_exit_code": 7,
+          "child_signal": null,
+          "wrapper_exit_code": 7,
+          "diagnostic_write_failed": false,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "child_signal",
+      "passed": true,
+      "seconds": 0.183,
+      "process_exit_code": 143,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.417602Z",
+          "wrapper_pid": 25,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "complete_environment_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.434525Z",
+          "wrapper_pid": 25,
+          "event": "child_started",
+          "child_pid": 33
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.445434Z",
+          "wrapper_pid": 25,
+          "event": "child_exited",
+          "child_pid": 33,
+          "child_exit_code": -15,
+          "child_signal": 15,
+          "wrapper_exit_code": 143,
+          "diagnostic_write_failed": false,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "wrapper_signal",
+      "passed": true,
+      "seconds": 0.317,
+      "process_exit_code": 143,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.732218Z",
+          "wrapper_pid": 35,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "complete_environment_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.751178Z",
+          "wrapper_pid": 35,
+          "event": "child_started",
+          "child_pid": 43
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.758658Z",
+          "wrapper_pid": 35,
+          "event": "wrapper_signal",
+          "signal": 15,
+          "child_pid": 43,
+          "forwarded": true
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.760282Z",
+          "wrapper_pid": 35,
+          "event": "child_exited",
+          "child_pid": 43,
+          "child_exit_code": -15,
+          "child_signal": 15,
+          "wrapper_exit_code": 143,
+          "diagnostic_write_failed": false,
+          "wrapper_received_signals": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "case": "signal_callback_log_write_failure",
+      "passed": true,
+      "injected_error": "EISDIR at owned signal log path",
+      "process_exit_code": 70,
+      "owned_child_terminated_and_reaped": true,
+      "pre_failure_events": [
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.919325Z",
+          "wrapper_pid": 45,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "complete_environment_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v2",
+          "utc": "2026-11-30T21:37:42.937247Z",
+          "wrapper_pid": 45,
+          "event": "child_started",
+          "child_pid": 53
+        }
+      ],
+      "stderr": "LUMO diagnostic starter: diagnostic log write failed.\n",
+      "seconds": 0.192
+    }
+  ],
+  "sources": {
+    "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe_v2.dart": "69724dce7b25415fd184d00daa4d85339f25a6d636e7ec43dd5570afdd33833e",
+    "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/test_frontend_exit_probe_v2.py": "bd8f553a10ced54c8e76521b9f7693af632c7a9920c640ccadb0f6087b23ea9c",
+    "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/test_frontend_exit_probe.py": "e461cbe5c4766013721133f5282a021a1a8b02c0ee6972d71229a6e9e29e1d4a"
+  },
+  "v1_preserved_sha256": "b12c5222f07ac33e40bdc76e741c36241a8728aed6bc3373a77b5170e33ef742"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "lumo.hub-world-parent-identity/v1",
+  "parent_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "parent_tree": "3ea072c38c44327f58da0ddd8de7d8040266a3e1",
+  "pr248_branch": "fix/lumo-kart-seated-root-binding-20261130",
+  "pr248_head_at_read": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "four_path_identity_verified": true,
+  "files": {
+    "scripts/games/game_hub.gd": {
+      "base_git_blob": "ce9698d701e46ba96a3fa4cf31dcc21ec17391eb",
+      "base_sha256": "7ae63d6453eacc72ee199bd6701a7cb3b2f674aaa56e4e0f799c0af84faa4795",
+      "new_sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d"
+    },
+    "scripts/systems/host_bridge.gd": {
+      "base_git_blob": "c41b1462590b53d944394637350c86a001fb40e1",
+      "base_sha256": "b48850100f279c6de881f87793f91a566293f6af5de0d160c9ee6990779e6820",
+      "new_sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657"
+    },
+    "scripts/tests/host_bridge_regression.gd": {
+      "base_git_blob": "93c0547b3ef4ab5721f5244c1610d495103d1b43",
+      "base_sha256": "10d1460a5f0033f7c80622f78f9e2b78154771d52d623d5ed58de1b98bc08ba2",
+      "new_sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6"
+    },
+    "scripts/tests/helpers/hub_world_handoff_checks.gd": {
+      "absent_in_base": true,
+      "new_sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+    }
+  },
+  "diff_from_original_base": "A\tdocs/engineering/KART_SEATED_ROOT_BINDING.md\nM\tscripts/characters/lumo/lumo_kart_animation_adapter.gd\nA\tscripts/tests/fixtures/lumo_seated_root_reference.json\nA\tscripts/tests/kart_seated_root_regression.gd\n"
+}

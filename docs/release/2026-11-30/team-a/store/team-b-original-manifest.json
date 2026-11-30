@@ -1,0 +1,41 @@
+{
+  "commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "files": {
+    "docs/release/2026-11-30/team-b/store/DATA_FLOWS.md": {
+      "sha256": "0ce1f33aad5e2701131dd4c28fa890fafa70386b5937521c4bb4bed43752fe1a",
+      "bytes": 12397
+    },
+    "docs/release/2026-11-30/team-b/store/STORE_FORMS.md": {
+      "sha256": "553e3a9e2df9a09c72490bfd6dc2b76ccf0d427533d0b9edcf45e782fee2ef93",
+      "bytes": 8996
+    },
+    "docs/release/2026-11-30/team-b/store/privacy-draft-de.html": {
+      "sha256": "a376575a840d11d3d50f8be4cd4ecec293a07686ecd8c5c901dda8247090cdcb",
+      "bytes": 14108
+    },
+    "docs/release/2026-11-30/team-b/store/FINAL_SOURCE_RECHECK.md": {
+      "sha256": "14177c3c6a83e9f2e50064409f5c66ce9d2fb5ca875fd6898fc862b7c50dd958",
+      "bytes": 7236
+    },
+    "docs/release/2026-11-30/team-b/store/README.md": {
+      "sha256": "4c725df32cabe9d3ad093be6a11d356d1117bdf09978a0e3c092c3f7f771264d",
+      "bytes": 4366
+    },
+    "docs/release/2026-11-30/team-b/store/SUPPORT_REVIEWER.md": {
+      "sha256": "52e87d4d2b60f06115ec2b87088ef18b8e881b1da45cc8ec502b56bc0190809c",
+      "bytes": 6921
+    },
+    "docs/release/2026-11-30/team-b/store/STORE_COPY.md": {
+      "sha256": "a16323ada800d9fb0df3a20590aef4ec37359cf6026226dbe5ab6e4968c85593",
+      "bytes": 5287
+    },
+    "docs/release/2026-11-30/team-b/store/final_source_hashes.json": {
+      "sha256": "7fd14b19970d5baf067d73998bd7fe72dffaf5a02b49052974881161a7fcd0cf",
+      "bytes": 2847
+    },
+    "PRIVACY.md": {
+      "sha256": "fd0afdaa408ea4099b9fd91195770a6d9c2bd7fbd9cc3a6f9eaa710a45c100f9",
+      "bytes": 5269
+    }
+  }
+}

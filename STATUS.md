@@ -1,3 +1,21 @@
+# Aktuell: LUMO Final Release – integrierte Teillieferung, 30.11.2026
+
+Host-PR579 enthält die gemeinsame Lern-/Tutor-/Sicherheits-/Worldquelle
+`f4e5fa752a4d7b5a203338e17d4aed5c56003ce7` und die nachfolgende
+Continuity-Zusammenführung `852e00b624536a0047e48f07ae83f50e23d2b1ef`.
+Native-PR251 steht auf `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`.
+Der Hostpin bleibt bis zum neuen vollständig geprüften nativen PCK unverändert.
+
+**Keine neue APK/AAB, keine Storefreigabe.** Begrenzte JVM-, Godot-,
+Git-Helfer-, Lern- und Policyprüfungen sind gesichert. Die integrierte
+Flutter-Abnahme endet am dokumentierten Compiler-SIGKILL; einzelne erfolgreiche
+Fälle sind kein Gesamt-PASS. Quellen und alle fehlgeschlagenen Versuche bleiben
+erhalten. [Aktueller vollständiger Status](docs/release/2026-11-30/team-a/RELEASE_READINESS.md)
+und [Wiederaufnahme](docs/release/2026-11-30/team-a/HANDOFF.md).
+Die folgenden älteren Abschnitte sind historische Stände, keine Freigabe dieses Kandidaten.
+
+---
+
 # Aktueller Konfliktabgleich · Ziel76560 · 30.11.2026
 
 PR565 wird gegen genau `76560d1d3212a1c2eb505922853b53a4ed36272e` mit dem Elternstand `485e0cd2634899e494359b5d9bf22f9e018b1b6f` zusammengeführt. Zusätzliche Abschluss-/Belegschutzregeln sind übernommen; sämtliche13 Pflichtbereiche, Native-Pinfcf, Version2108, Requests32/88 und `publish:false` bleiben erhalten. Nach Auflösung bestanden75 gezielte lokale Regressionen. Produktpfade `lib/`, `android/`, `assets/`, Pubspec und finaler Godot-Pin sind bytegleich zum Elternstand485e.

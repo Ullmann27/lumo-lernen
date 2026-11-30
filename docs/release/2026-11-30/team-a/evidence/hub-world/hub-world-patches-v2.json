@@ -1,0 +1,114 @@
+{
+  "schema": "lumo.hub-world-patch-transport/v2",
+  "content_changed": false,
+  "original_review_manifest_sha256": "cfbdf2f0992a1311e48ac3051f255c1ecc34a99a30176cb083298bae5e413cac",
+  "reason": "Original new-file diffs omitted new file mode; reverse check did not establish forward applicability. Original patches retained.",
+  "patches": {
+    "host": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.v2.patch",
+      "sha256": "c43e8086e2b946a062368b890c5b0391505a76036ccb50795ff7a70bf7cd4189",
+      "forward_import_commands": [
+        {
+          "arguments": [
+            "git",
+            "apply",
+            "--check",
+            "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.v2.patch"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "git",
+            "apply",
+            "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.v2.patch"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "verified_outputs": [
+        {
+          "path": "lib/features/games/games_content.dart",
+          "sha256": "b8482cf8dd3bcda45f3f97dc0a0156e247c67a0826cb6534d84424bf61573743"
+        },
+        {
+          "path": "lib/features/lumo3d/lumo3d_launcher.dart",
+          "sha256": "b35ae6efea476ef847aea2204344a1588eccbb9de6c2a6e060cd0c04984dfdf7"
+        },
+        {
+          "path": "tools/auto_install/MainActivity.kt",
+          "sha256": "c1748e11edf1eec33ee55c051120e1313b60bdcbbd599e3ed73af93e635e1df7"
+        },
+        {
+          "path": "tools/auto_install/LumoGameActivity.kt",
+          "sha256": "44b314f7f2967a487e8026e290fd676ab516ba788a7768b4ba3366c9c0369f68"
+        },
+        {
+          "path": "scripts/tests/test_embedded_android.py",
+          "sha256": "f59d6df4dca71fd488037c85d7717e20997a3b9a2dbd44361c16d2e604e52f27"
+        },
+        {
+          "path": "scripts/tests/test_game_return_contract.py",
+          "sha256": "ee82388c4af71e9aec346e9c0b5be8c6aa865640860ae77d9ad0c4dc40d1e46a"
+        },
+        {
+          "path": "test/games/native_3d_hub_entry_test.dart",
+          "sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf"
+        },
+        {
+          "path": "test/lumo_hub_world_launcher_contract_test.dart",
+          "sha256": "578b341bbae19b02a1c5ff626b8076a0201700d6af837d910133a829e044f636"
+        }
+      ]
+    },
+    "native": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.v2.patch",
+      "sha256": "7bd7f3dbe6fe0e8f591305655584541b04619363c98f26cea0a295d609fe11ea",
+      "forward_import_commands": [
+        {
+          "arguments": [
+            "git",
+            "apply",
+            "--check",
+            "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.v2.patch"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "arguments": [
+            "git",
+            "apply",
+            "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.v2.patch"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "verified_outputs": [
+        {
+          "path": "scripts/games/game_hub.gd",
+          "sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d"
+        },
+        {
+          "path": "scripts/systems/host_bridge.gd",
+          "sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657"
+        },
+        {
+          "path": "scripts/tests/host_bridge_regression.gd",
+          "sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6"
+        },
+        {
+          "path": "scripts/tests/helpers/hub_world_handoff_checks.gd",
+          "sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+        }
+      ]
+    }
+  }
+}

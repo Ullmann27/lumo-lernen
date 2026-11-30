@@ -1,0 +1,8 @@
+{
+  "status": "DISCARDED_OWN_REPRODUCIBLE_TEST_BUILD_CACHE",
+  "hash_verified_again_before_removal": true,
+  "target": "/tmp/lumo-release-a-20261130/production-agent/ai-policy-test-cache",
+  "bytes": 137950815,
+  "files": 617,
+  "reason": "Both locations were tmpfs; moving this cache had no memory benefit. Root will run the final integrated checkout once. All source, assets and failure evidence retained."
+}

@@ -1,0 +1,253 @@
+{
+  "schema": "lumo.final-document-and-product-binding/v1",
+  "product_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "protected_product_paths": [
+    "lib",
+    "test",
+    "assets",
+    "scripts",
+    "tools/auto_install",
+    "ci",
+    "pubspec.yaml",
+    "pubspec.lock",
+    "config/android-version-reservations.json"
+  ],
+  "product_paths_unchanged": true,
+  "copied_original_files_verified": 239,
+  "copied_original_bytes": 4152286,
+  "relative_links_checked": [
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "team-a/RELEASE_READINESS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "TEAM_B_PROMPT.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "team-a/HANDOFF.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "team-b/HANDOFF.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "team-a/EVIDENCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/COORDINATION.md",
+      "target": "team-a/TASKS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/TASKS.md",
+      "target": "RELEASE_READINESS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/TASKS.md",
+      "target": "EVIDENCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/TASKS.md",
+      "target": "HANDOFF.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "RELEASE_READINESS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "../COORDINATION.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "TASKS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "EVIDENCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "CONTINUITY_INTEGRATION.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "store/README.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/HANDOFF.md",
+      "target": "ANDROID_ACCEPTANCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/RELEASE_READINESS.md",
+      "target": "../TEAM_B_PROMPT.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/RELEASE_READINESS.md",
+      "target": "EVIDENCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/ANDROID_ACCEPTANCE.md",
+      "target": "evidence/hub-world/game-route-source-audit.json",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "privacy-candidate-de.html",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "REVIEWER_CANDIDATE_DE_EN.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "TEAM_A_EXTERNAL_SERVICE_ADDENDUM.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "privacy-candidate-validation.json",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "integrated-source-hashes.json",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "../../team-b/store/STORE_COPY.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "../../team-b/store/STORE_FORMS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/store/README.md",
+      "target": "../../team-b/store/README.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+      "target": "HANDOFF.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+      "target": "TASKS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+      "target": "EVIDENCE.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+      "target": "evidence/continuity/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "RELEASE_READINESS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "TASKS.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/integrated-flutter/review/EVIDENCE_SUMMARY.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/integrated-flutter/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/flutter-diagnosis/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/integrated-policy-modes/execution.json",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/integration-review/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/hub-world/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/native-continuity-merge/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/continuity-merge-review/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/continuity/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/team-b-integration/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "store/README.md",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "evidence/environment/",
+      "resolves": true
+    },
+    {
+      "document": "docs/release/2026-11-30/team-a/EVIDENCE.md",
+      "target": "../../2026-11-30-external-service-candidate/README.md",
+      "resolves": true
+    }
+  ],
+  "compiler_test_executed": false,
+  "release_accepted": false,
+  "scope": "Exact-byte preservation and local reference checks only; does not execute or approve the product."
+}

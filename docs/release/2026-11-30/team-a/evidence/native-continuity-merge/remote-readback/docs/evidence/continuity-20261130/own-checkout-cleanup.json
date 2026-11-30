@@ -1,0 +1,11 @@
+{
+  "removed_at": "2026-11-30T12:04:31.768441+00:00",
+  "own_disposable_checkout_removed": true,
+  "remote_refs_changed": false,
+  "source_inventory_preserved": "/workspace/scratch/a419059a55eb/recovery-proofs/own-native-checkout-cleanup/source-files.json",
+  "workspace_free": 2958512128,
+  "run_free": 4408094720,
+  "mem_available_kib": 5780668,
+  "original_apk_preserved": true,
+  "new_pck_preserved": true
+}

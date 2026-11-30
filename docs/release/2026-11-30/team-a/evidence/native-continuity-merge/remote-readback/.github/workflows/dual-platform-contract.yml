@@ -1,0 +1,85 @@
+name: Dual-platform provenance contract
+
+on:
+  push:
+    paths:
+      - 'ci/dual-platform-policy.json'
+      - 'ci/dual_native/**'
+      - 'ci/cloud/**'
+      - 'tools/cloud/**'
+      - 'render.yaml'
+      - 'ci/github-repository-rules.json'
+      - 'tools/ci/repository_rules.py'
+      - 'tools/ci/test_repository_rules.py'
+      - 'tools/ci/git_transport.py'
+      - 'tools/ci/test_git_transport.py'
+      - 'tools/ci/git_identity_guard.py'
+      - 'tools/ci/local_first_handoff.py'
+      - 'tools/ci/test_local_first_handoff.py'
+      - 'tools/ci/local_first_bridge/**'
+      - 'config/lumo-continuity.json'
+      - 'docs/quality/lumo-defects-*.json'
+      - '.gitlab/ci/dual-native.yml'
+      - '.github/workflows/dual-platform-acceptance.yml'
+      - '.github/workflows/dual-platform-publish.yml'
+      - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/require_native_release.py'
+      - 'tools/tests/test_dual_platform_provenance.py'
+      - 'tools/tests/test_native_release_guard.py'
+      - '.github/workflows/dual-platform-contract.yml'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'ci/dual-platform-policy.json'
+      - 'ci/dual_native/**'
+      - 'ci/cloud/**'
+      - 'tools/cloud/**'
+      - 'render.yaml'
+      - 'ci/github-repository-rules.json'
+      - 'tools/ci/repository_rules.py'
+      - 'tools/ci/test_repository_rules.py'
+      - 'tools/ci/git_transport.py'
+      - 'tools/ci/test_git_transport.py'
+      - 'tools/ci/git_identity_guard.py'
+      - 'tools/ci/local_first_handoff.py'
+      - 'tools/ci/test_local_first_handoff.py'
+      - 'tools/ci/local_first_bridge/**'
+      - 'config/lumo-continuity.json'
+      - 'docs/quality/lumo-defects-*.json'
+      - '.gitlab/ci/dual-native.yml'
+      - '.github/workflows/dual-platform-acceptance.yml'
+      - '.github/workflows/dual-platform-publish.yml'
+      - 'tools/verify_dual_platform_provenance.py'
+      - 'tools/require_native_release.py'
+      - 'tools/tests/test_dual_platform_provenance.py'
+      - 'tools/tests/test_native_release_guard.py'
+      - '.github/workflows/dual-platform-contract.yml'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate mandatory policy and negative release-gate fixtures
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python3 tools/verify_dual_platform_provenance.py check-policy --policy ci/dual-platform-policy.json
+          python3 -m unittest discover -s tools/tests -p test_dual_platform_provenance.py -v
+          python3 -m unittest discover -s tools/tests -p test_native_release_guard.py -v
+          python3 -m unittest discover -s ci/dual_native -p test_contract.py -v
+          python3 -m unittest discover -s tools/cloud -p test_candidate.py -v
+          python3 -m unittest discover -s tools/ci -p test_repository_rules.py -v
+          python3 -m unittest discover -s tools/ci -p test_git_transport.py -v
+          python3 -m unittest discover -s tools/ci -p test_local_first_handoff.py -v
+          python3 -m unittest discover -s tools/ci/local_first_bridge -p test_git_bridge.py -v
+      - name: State scope explicitly
+        run: echo 'Contract tests are not native Godot, Android, or dual-platform release acceptance.'

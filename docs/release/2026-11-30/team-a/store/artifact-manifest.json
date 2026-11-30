@@ -1,0 +1,29 @@
+{
+  "integrated_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "files": {
+    "TEAM_A_EXTERNAL_SERVICE_ADDENDUM.md": {
+      "bytes": 16351,
+      "sha256": "f88d254f9f1b4ec091c6700068caca94ad011d7c3573be945b59d32df675cd09"
+    },
+    "integrated-source-hashes.json": {
+      "bytes": 16268,
+      "sha256": "18e1eb36f30beccae8975f2a4dc6a12e7d65fe27c6f19f72e6b7a4d07e71482e"
+    },
+    "team-b-original-manifest.json": {
+      "bytes": 1609,
+      "sha256": "39e2f8acb6a7edde87d6317dfbf009b6985f861cf537a0a3fb73e24f1aada0a0"
+    },
+    "team-b-original-source-binding.json": {
+      "bytes": 3863,
+      "sha256": "4e71512af385f123a713131d144bb3ac2cfed9e8f41b2ddf3ef2761ca0142c6a"
+    },
+    "team-b-to-integrated-source-delta.json": {
+      "bytes": 3988,
+      "sha256": "c66dec4447671801302456345c590b4683b000d99e22325c87cfe2634c4952af"
+    },
+    "ADDENDUM_VALIDATION.json": {
+      "bytes": 9335,
+      "sha256": "c177f1a9a3509188a408e4a534ab75021493365e5e0b2a0e3e8d79b9a04f0699"
+    }
+  }
+}

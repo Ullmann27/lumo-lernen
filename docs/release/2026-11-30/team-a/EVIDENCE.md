@@ -1,6 +1,72 @@
+# Aktuelle Belege des integrierten Entwicklungsstands
+
+**Keine Gesamtfreigabe.** Der [vollständige Status](RELEASE_READINESS.md)
+und das[Aufgabenregister](TASKS.md) unterscheiden Implementierung, begrenzte
+Prüfungen und noch offene Paket-/Geräte-/Storepflichten. Die ursprünglichen
+Belege im unteren Abschnitt bleiben als datierte Zwischenstände erhalten;
+insbesondere ist die damalige Team-B-Arbeit inzwischen vollständig übergeben
+und auf Quellebene integriert.
+
+## Exakte aktuelle Produktbindung
+
+Hostprodukt/Teststand: `f4e5fa752a4d7b5a203338e17d4aed5c56003ce7`, Tree
+`062d96219625317f54464036ee1ac578948e3b73`. Die nachfolgende
+Continuity-Zusammenführung852e00b6 und dieser Belegstand ändern die
+Produktdateien nicht. Finaler nativer Merge: `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`,
+Tree `160d98d121087a8d193ca628890f404bc6d27fb4`. Der Hostpin bleibt9616e292,
+weil noch kein neuer vollständig geprüfter nativer PCK vorliegt.
+
+## Neue vollständige Nachweissätze
+
+| Verzeichnis / Datei | Tatsächlicher Inhalt und Grenze |
+| --- | --- |
+|[evidence/integrated-flutter/review/EVIDENCE_SUMMARY.md](evidence/integrated-flutter/review/EVIDENCE_SUMMARY.md)|Unabhängige Auswertung aller sieben integrierten Versuche und fünf Policy-Modusproben;22 verschiedene erfolgreiche Fälle, kein bestandener Flutter-Gesamtlauf |
+|[evidence/integrated-flutter/](evidence/integrated-flutter/)|Alle ursprünglichen Ausführungsquittungen, sieben1.928-Dateien-Manifeste, Rohlogs, Ressourcenproben, Frontend-Signalbelege und Runner; keine Fehlversuche entfernt |
+|[evidence/flutter-diagnosis/](evidence/flutter-diagnosis/)|Unveränderter Compiler über bestehenden Flutterhook; SIGKILL beobachtet. StarterV1/V2 und tatsächlich ausgeführte harmlose Selbsttests; kein OOM-Verursacher nachgewiesen |
+|[evidence/integrated-policy-modes/execution.json](evidence/integrated-policy-modes/execution.json)|Fünf echte Dart-Modusproben mit Exit0; Policy-/Probehash an f4 gebunden; keine Android-Releasekompilierung |
+|[evidence/integration-review/](evidence/integration-review/)|Unabhängiger Quellreview der festen externen KI-Grenze und Worldübergabe; behobene Header-/Testintegrationsbefunde, offene Laufzeitgates |
+|[evidence/hub-world/](evidence/hub-world/)|Originalreproduktion,37 bestandene JVM-Fälle, native Methode RED→GREEN,18-Route-Quelleninventar, ursprüngliche/transportkorrigierte Patches und Remotequellenbindung |
+|[evidence/native-continuity-merge/](evidence/native-continuity-merge/)|Exakter Zwei-Eltern-Merge,47 nachgehashte Eingangs-Trees,58 vollständige Text-Readbacks,70 finale Dateihashes; historische gzip-Dateien nur blobidentisch erhalten |
+|[evidence/continuity-merge-review/](evidence/continuity-merge-review/)|Unabhängiger Host-/Native-Mergereview; P3-Formulierung der Host-Helperpräfixe anschließend präzisiert, keine Codegrenze verändert |
+|[evidence/continuity/](evidence/continuity/)|39 erfolgreiche Host-Helpertests ohne Skip plus unabhängige Vorprüfung. Initialer sparse-Checkout-ImportError erhalten; kein GitLab-Provider-PASS |
+|[evidence/team-b-integration/](evidence/team-b-integration/)|Unmittelbar nach B-Übernahme1.869/1.869 Dateien identisch und ursprünglicher Storevalidator erfolgreich; spätere A-Datenflussergänzung getrennt |
+|[store/](store/README.md)|Vollständiger neuer Kandidaten-Datenschutztext, DE/EN-Prüfertexte,36 Quellhashes,45 statische Addendumprüfungen und31 HTML-/Provenienzprüfungen; öffentliche Angaben und Paketabnahme offen |
+|[evidence/environment/](evidence/environment/)|Doctorwarnungen, genaue ausschließlich eigene Duplikatbereinigung, Cacheverschiebung und Entfernen des temporären build-Symlinks unter Erhaltung des Caches |
+
+Die vorherigen isolierten AI-Agentversuche bleiben außerdem vollständig in
+[2026-11-30-external-service-candidate](../../2026-11-30-external-service-candidate/README.md)
+erhalten. Dortige Aussagen „Root-Integration ausständig“ betreffen jenen
+historischen Agentstand. Die spätere f4-Integration samt fehlgeschlagenen
+Gesamttests wird in den obigen neuen Belegen separat dokumentiert.
+
+`evidence/EVIDENCE_COPY_MANIFEST.json` bindet die bytegleich übernommenen
+Agent-/Rootbelege an ihre ursprünglichen Pfade. Das ist Inhaltsprovenienz und
+keine persönliche kryptografische Signatur. Originalberichte und frühere
+Quellhashes werden nicht umgeschrieben, um neue Quellen künstlich grün zu
+machen. Drei B-Flutter-Raster sind echte Widgetaufnahmen und wurden visuell
+geprüft; keine endgültigen Android- oder3D-Screenshots werden behauptet.
+
+## Aussage der integrierten Flutterversuche
+
+Lauf1: acht erfolgreiche Fälle, Compilerfehler und späterer Stopp. Lauf2:
+16 erfolgreiche Fälle einschließlich derselben acht, Compilerchild-Exit-9,
+späterer Stopp. Lauf3: vor Flutter durch Startreserve blockiert. Lauf4/5:
+Compilerchild-Exit-9 und kein erfolgreicher Fall. Lauf6: gleicher Compilerfehler,
+sechs erfolglose Fallereignisse. Lauf7: sechs erfolgreiche Hubfälle, aber
+Gesamt-Exit1 und`done.success=false`. Kein vollständiger Lauf bestanden.
+
+Die unabhängige Nachprüfung findet30 erfolgreiche Fallereignisse aus22
+verschiedenen Tests und bestätigt alle1.928 Dateihashes in jedem Manifest
+gegen den exakten Produktcommit. Die Anzahl einzelner Assertion-Aufrufe lässt
+sich aus diesen Ereignissen nicht bestimmen. Eine heuristische Prüfung von39
+Rohdateien findet keinen verdächtigen Geheimnistreffer; sie ersetzt keine
+universelle Geheimnisgarantie. Vollständiger Scope im Reviewbericht.
+
+## Historische Umsetzungsbelege dieser Sitzung
+
 # Implementation evidence and its limits
 
-## Current source
+## Initial source snapshot
 
 GitHub PR577 was read directly. Its product parent is
 `083b11b39b15cba265f6ccdad4113b974349ef5e`; the checkout at
@@ -121,7 +187,7 @@ Official command reference: https://developer.android.com/tools/bundletool
 The existing local `bundletool-1.18.0.jar` is a Gradle library without Main-Class,
 not an executable CLI. It was not used as if it could produce real size data.
 
-## Live integration and historical register correction
+## Earlier integration snapshot and historical register correction
 
 `evidence/production/production-followup-20261130.json` records the scoped live
 branch/PR/release checks. Team B is actually working in PR578, observed at

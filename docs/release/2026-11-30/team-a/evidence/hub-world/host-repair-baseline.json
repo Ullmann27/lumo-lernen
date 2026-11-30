@@ -1,0 +1,14 @@
+{
+  "host_head": "da4b2b0606c118c1bdeac533ebaaa2d407370b28",
+  "source_files": {
+    "lib/features/games/games_content.dart": "fd6da3a66ead7c64ad80c5662d1a369866319379bd8316d4b863095ce85289cb",
+    "lib/features/lumo3d/lumo3d_launcher.dart": "60bf16362904d75a17db2e03c3d250bdf5736eecae526aa7b1fbc36e63a9c7b6",
+    "tools/auto_install/MainActivity.kt": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+    "tools/auto_install/LumoGameActivity.kt": "a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa",
+    "tools/auto_install/GameEventStore.kt": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286",
+    "scripts/tests/test_embedded_android.py": "105137b5dc3295a895d00f3976bd1ef4779b590074a9534dccabb1bba87c7410",
+    "test/games/native_3d_hub_entry_test.dart": "acb5236fdbce38cd312d8cd454a1e68a91709165118a30ff9bc4ccb1b18221e0",
+    "test/lumo_world_launcher_contract_test.dart": "5fc59e1799cebaf8447f340c8a936ea4dd8941aab9231abed0d06246264d95a0"
+  },
+  "assets": "Read-only reuse of materialized original host assets; no asset edits"
+}

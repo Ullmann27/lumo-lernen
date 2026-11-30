@@ -1,0 +1,470 @@
+{
+  "schema": "lumo.independent-integration-review/v1",
+  "reviewer": "android_release_audit",
+  "created_utc": "2026-11-30T21:23:45.552682+00:00",
+  "review_mode": "independent source review and evidence/hash inspection; no compiler or device execution in this review",
+  "verdict": "No further concrete P0/P1 found in the reviewed AI candidate policy and Hub-to-World changes; accepted for integrated verification, not release acceptance",
+  "root": {
+    "commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+    "tree": "062d96219625317f54464036ee1ac578948e3b73",
+    "comparison_base": "a59dc153920baa6ed35ca04ff12a9c21f70b4913",
+    "clean_tracked_worktree_at_capture": true,
+    "files": [
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/ai_tutor_service.dart",
+        "bytes": 5573,
+        "sha256": "80a22f10d392ed21c4a41c5714ef0bd290b398f40a6be68b154d2ab92051ec02"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/app_settings.dart",
+        "bytes": 14512,
+        "sha256": "289c42d3ea9364088dbfcf3919ea2cff353ea6e5335db41bf92eb2a2c273b5d6"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_ai_learning_policy_bridge.dart",
+        "bytes": 1509,
+        "sha256": "3eba08956d904fab9ecf5c4f07ace62a72c9d5801db116052ae05b989f441c3c"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_ai_proxy_client.dart",
+        "bytes": 44952,
+        "sha256": "760fa8fa6d40034073620dad14f590d5a6404c74085ab17fe5ba41bafec0ef90"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_external_service_policy.dart",
+        "bytes": 2482,
+        "sha256": "f58e64bf8d5e7dcc42c608005e2475fab864bd18f6e6d62d686d6d01f41fe3ee"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_speech_readiness.dart",
+        "bytes": 3441,
+        "sha256": "ed879fccc486b09d18cb0a55d214700f008c0f3a0c656ef17456c4ad6c8f2fa6"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_sulafat_client.dart",
+        "bytes": 7388,
+        "sha256": "e8ac3a3a2bae2cec775d4f342f08a102b81718d39c8e57db2a4c66d85bd18c85"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_voice.dart",
+        "bytes": 30658,
+        "sha256": "c7ccaab1d57b06dbd21d7f4af699ce7928528ad12099eb1d0791b176d96abd33"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/agent/lumo_agent_content.dart",
+        "bytes": 39332,
+        "sha256": "35de15cb412760375ca55ec448de86238c3eccc9da36f51bc4dfe2a9c48923b8"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/games/games_content.dart",
+        "bytes": 67138,
+        "sha256": "c916bbe62955d9c6ad0ef18578414643050106caceaa1299d9cdf4c82ebc65fb"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/learning/learning_content.dart",
+        "bytes": 229713,
+        "sha256": "ec9340f41b690a71df5569a32cb0a895d91ca91da73a3670de8f83547b15e3ac"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/lumo3d/lumo3d_launcher.dart",
+        "bytes": 20490,
+        "sha256": "b35ae6efea476ef847aea2204344a1588eccbb9de6c2a6e060cd0c04984dfdf7"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/parents/lumo_insight_dashboard.dart",
+        "bytes": 35950,
+        "sha256": "a571b907ab94940f7482764091667fcfca2475335794a4daf66f26fd1ac62f3e"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/settings/local_lumo_help_notice.dart",
+        "bytes": 1608,
+        "sha256": "55d2db345c9db8f15a8ea26f7934bdf339c524dec577f759ddffe9cea24392cf"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/settings/parent_report_card.dart",
+        "bytes": 22888,
+        "sha256": "c824e0ffef566f1a313159a4d7835a8a5bb8c3eaa84115e05bcb8d9e514eb018"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/lib/features/settings/settings_content.dart",
+        "bytes": 107825,
+        "sha256": "febbbc1c0d78cf4b1c8a00f529adf27639ae096919f438e780b86e881ce99d1e"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/scripts/tests/test_embedded_android.py",
+        "bytes": 42982,
+        "sha256": "f59d6df4dca71fd488037c85d7717e20997a3b9a2dbd44361c16d2e604e52f27"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/scripts/tests/test_game_return_contract.py",
+        "bytes": 36785,
+        "sha256": "ee82388c4af71e9aec346e9c0b5be8c6aa865640860ae77d9ad0c4dc40d1e46a"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/ai_health_regression_test.dart",
+        "bytes": 1540,
+        "sha256": "fcf36b1da5261e291d0b91f699c1bccf717a9321a883536e4ef8b00938cc4474"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/ai_transport_regression_test.dart",
+        "bytes": 16661,
+        "sha256": "4c8eb90b907df8b2a1d8c9522118452bde0bd404199efb17541c16e54ebc1b33"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart",
+        "bytes": 9185,
+        "sha256": "0d7af0a6389b388e1c1bdd7e581cb67326e92f51501e50f8e67fbfad68784f39"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/external_service_candidate_widget_test.dart",
+        "bytes": 9383,
+        "sha256": "e7fe676e5c7e544ad303a70b41babae44ce45b4206a171abc1df128f5c8cdc7e"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart",
+        "bytes": 6290,
+        "sha256": "6a020441650b22556657f3aef8ce4dadb06958fa944d009e60a0a248384106ca"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/games/native_3d_hub_entry_test.dart",
+        "bytes": 5911,
+        "sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/learning/teacher_request_guards_test.dart",
+        "bytes": 11798,
+        "sha256": "4cb4641868dc00c650f3554e3dbcfe744b82633345350c2a38a1174fdff233f7"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_context_conversation_test.dart",
+        "bytes": 11836,
+        "sha256": "5b6cb083eaa8903bb5915cfc664519b62f86bc2c12b3806bb8ee578a3b944e4d"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_conversation_playback_ownership_test.dart",
+        "bytes": 17175,
+        "sha256": "ccc160103a3490889a217cd5261ebe2c67bf9492770fd37d3a46749928eab390"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_hub_world_launcher_contract_test.dart",
+        "bytes": 6448,
+        "sha256": "578b341bbae19b02a1c5ff626b8076a0201700d6af837d910133a829e044f636"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_learning_dialogue_contract_test.dart",
+        "bytes": 21649,
+        "sha256": "e34c719ca1f3c1eeb0e3bf03dd6bba05a90df3cc1d3b294660fc48438734c106"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_speech_readiness_test.dart",
+        "bytes": 2374,
+        "sha256": "b2c61da6e229663216759786bcba743cd7440d02141536b87c3a5e3a69894596"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_sulafat_client_test.dart",
+        "bytes": 7575,
+        "sha256": "2f42e123461fdd451d89be9e3e38f4e5ad0e1df036fffc58481b921b04fa6b50"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/lumo_voice_clips_test.dart",
+        "bytes": 27580,
+        "sha256": "d96ba5b84532ce577bc1f1084d037acc4b0cc1551f0dfef6a55a066cd117c815"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/parents/learning_dna_dashboard_evidence_test.dart",
+        "bytes": 6479,
+        "sha256": "13fcfea9ae113e0de5581159b49d1c088be49b5b52acd5048aac4f0eba06528b"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/parents/lumo_insight_kennzahlen_test.dart",
+        "bytes": 15961,
+        "sha256": "0e80e6cfa1f868edbdc82a1455aeebc07f2c5360cd83ab6441b1b6b3bffe30b4"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/parents/parent_report_request_privacy_test.dart",
+        "bytes": 12445,
+        "sha256": "98714ec95fc5e02b17f5b9c3f6d4627746685c261b071b4b2959ee4e5ef4353b"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/policy/external_service_build_probe.dart",
+        "bytes": 876,
+        "sha256": "e21eb1215f15be6ccd079849fcc034bceeacb2279a442993a5a7e1f234f4c239"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart",
+        "bytes": 743,
+        "sha256": "28da975c38e5f7b65efb4f038edcbedf3b179e645b75899a852ff0626cac9cec"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/test/tutoring/learning_profile_boundaries_test.dart",
+        "bytes": 18580,
+        "sha256": "fd44907b2270f35cfb107ca060f877525a8532b6822e1dce88fdc634ee55db97"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/tools/auto_install/LumoGameActivity.kt",
+        "bytes": 18188,
+        "sha256": "44b314f7f2967a487e8026e290fd676ab516ba788a7768b4ba3366c9c0369f68"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/host/tools/auto_install/MainActivity.kt",
+        "bytes": 35930,
+        "sha256": "c1748e11edf1eec33ee55c051120e1313b60bdcbbd599e3ed73af93e635e1df7"
+      }
+    ]
+  },
+  "additional_reviewed_boundaries": [
+    {
+      "path": "/tmp/lumo-release-a-20261130/host/tools/auto_install/GameEventStore.kt",
+      "bytes": 15105,
+      "sha256": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/host/lib/core/lumo_visual_aid_service.dart",
+      "bytes": 13162,
+      "sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/host/lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "bytes": 37638,
+      "sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/host/lib/core/ai_task_cache.dart",
+      "bytes": 6902,
+      "sha256": "257dda1a5aa74d2d44ee4b64e3f317add3fa094a81188e59c487ef69d38b45b6"
+    }
+  ],
+  "native": {
+    "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "base_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+    "files": [
+      {
+        "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/games/game_hub.gd",
+        "bytes": 16379,
+        "sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/systems/host_bridge.gd",
+        "bytes": 8041,
+        "sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/tests/host_bridge_regression.gd",
+        "bytes": 12445,
+        "sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/tests/helpers/hub_world_handoff_checks.gd",
+        "bytes": 6133,
+        "sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+      }
+    ],
+    "router": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/app/scene_router.gd",
+      "bytes": 5275,
+      "sha256": "eb597e095a07d4c0a1ffb642293716df4986165dbfe4576c6b84a47b1b3df9b1"
+    }
+  },
+  "independently_executed_checks": [
+    {
+      "command": "sha256sum --check route-audit/hub-world-handoff.sha256",
+      "cwd": "/tmp/lumo-release-a-20261130/games-agent",
+      "exit_code": 0,
+      "verified": 22,
+      "failed": 0
+    },
+    {
+      "check": "canonical Root HEAD, tree and clean worktree binding",
+      "passed": true
+    },
+    {
+      "check": "same 22 frozen files rehashed while writing this review manifest",
+      "verified": 22,
+      "failed": 0
+    }
+  ],
+  "verified_frozen_handoff": [
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-handoff-review.json",
+      "bytes": 6002,
+      "sha256": "cfbdf2f0992a1311e48ac3051f255c1ecc34a99a30176cb083298bae5e413cac"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.patch",
+      "bytes": 44880,
+      "sha256": "38a8dbb0e4a133ae223d46b91ec3761d0fc8d1ef4e165ae8d80df4bf3b10989c"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.patch",
+      "bytes": 9738,
+      "sha256": "da082a0dab4d34c6f89dac0be1d497b406e5d352b90946ae5702e3eae70467c8"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/host-repair-baseline.json",
+      "bytes": 1084,
+      "sha256": "47a2fac2c309f0f95e22635250cdb4308b1ea408d522f6639e0081a9011b1a02"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-red-final.log",
+      "bytes": 13569,
+      "sha256": "206ac8e98273b134d08f5a6f065e4f313fdb24518128b75678c3d5d23a0ddf06"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-green.log",
+      "bytes": 9356,
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-red.json",
+      "bytes": 1578,
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-green.json",
+      "bytes": 1981,
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-original-reproduction.json",
+      "bytes": 1028,
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/run_hub_world_native.py",
+      "bytes": 4677,
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/lib/features/games/games_content.dart",
+      "bytes": 66855,
+      "sha256": "b8482cf8dd3bcda45f3f97dc0a0156e247c67a0826cb6534d84424bf61573743"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/lib/features/lumo3d/lumo3d_launcher.dart",
+      "bytes": 20490,
+      "sha256": "b35ae6efea476ef847aea2204344a1588eccbb9de6c2a6e060cd0c04984dfdf7"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/tools/auto_install/MainActivity.kt",
+      "bytes": 35930,
+      "sha256": "c1748e11edf1eec33ee55c051120e1313b60bdcbbd599e3ed73af93e635e1df7"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/tools/auto_install/LumoGameActivity.kt",
+      "bytes": 18188,
+      "sha256": "44b314f7f2967a487e8026e290fd676ab516ba788a7768b4ba3366c9c0369f68"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py",
+      "bytes": 42982,
+      "sha256": "f59d6df4dca71fd488037c85d7717e20997a3b9a2dbd44361c16d2e604e52f27"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_game_return_contract.py",
+      "bytes": 36785,
+      "sha256": "ee82388c4af71e9aec346e9c0b5be8c6aa865640860ae77d9ad0c4dc40d1e46a"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/test/games/native_3d_hub_entry_test.dart",
+      "bytes": 5911,
+      "sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/test/lumo_hub_world_launcher_contract_test.dart",
+      "bytes": 6448,
+      "sha256": "578b341bbae19b02a1c5ff626b8076a0201700d6af837d910133a829e044f636"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/games/game_hub.gd",
+      "bytes": 16379,
+      "sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/systems/host_bridge.gd",
+      "bytes": 8041,
+      "sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/tests/host_bridge_regression.gd",
+      "bytes": 12445,
+      "sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "bytes": 6133,
+      "sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+    }
+  ],
+  "additional_transport_evidence": {
+    "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-patches-v2.json",
+    "bytes": 4007,
+    "sha256": "59b3106028b29e06c61007d49e21dcac0f7edb8e98032cc99a81d743afddfa0d"
+  },
+  "ai_review": {
+    "default_candidate": "Immutable closed policy independent of restored settings, provider URL/token, distribution or server health; all seven HTTP construction paths inspected.",
+    "test_exception": "Private-zone policy only in assertion-enabled non-product, non-profile runtime; literal HTTP 127.0.0.1/::1 only; DIRECT and no redirects at each real transport path.",
+    "speech": "LumoVoice policy guard precedes parent-authorization callback; direct speech/status entry points also guarded; original local recordings and local model code remain available.",
+    "cached_drafts": "Default policy rejects refill, takeNext, queue hydration and next-task selection while preserving persisted draft bytes; post-await scope/current-policy checks present.",
+    "ui": "Effective availability drives agent header/cloudVoice getter; candidate notice replaces online enablement/diagnostics in affected parent surfaces.",
+    "final_team_b_preserved": "Reviewed final B local visual-aid/Teacher-picture implementation and proxy choices type-guard plus c.toString; merge warmup includes followRedirects=false.",
+    "resolved_findings": [
+      {
+        "id": "AI-HEADER-P2",
+        "problem": "Restored aiProxyEnabled could still label the header as online allowed",
+        "resolution": "Author uses isConfigured for enabled/proxyReady; candidate widget assertion added."
+      },
+      {
+        "id": "AI-TEACHER-TEST-INTEGRATION",
+        "problem": "Five newer B positive teacher tests had no explicit test approval, an HTTPS invalid endpoint and throwing missing proxy/redirect setters",
+        "resolution": "Root uses authorizedLoopbackWidgetTest only for those five positives, literal HTTP 127.0.0.1:48321, DIRECT/false assertions and forwarded original timeouts. Four urgent-safety negatives retain default candidate policy."
+      }
+    ],
+    "meaningful_new_tests_reviewed": [
+      "zero HttpClient constructions across proxy contexts and entry points",
+      "direct speech and pre-authorization negative boundary",
+      "legacy cache preserved and real LearningContent next-task navigation remains local",
+      "default parent/agent widgets report local policy",
+      "real loopback redirect attempts do not reach target and each client sets DIRECT",
+      "production/profile/assertion build probe provided but not executed by reviewer"
+    ],
+    "test_result": "Not claimed passed; earlier author attempts failed before test completion or were resource-blocked. Root integrated suite pending."
+  },
+  "hub_world_review": {
+    "source_count": 12,
+    "ownership": "Original immutable game=games and exact valid caller session required; dedicated navigation-only plugin method cannot submit school mission or reward.",
+    "durability": "Pending rewards flush and durable native ACK precede handoff; Activity shares synchronization with ordinary return and commits durable return before result/finish.",
+    "native_host": "MainActivity requires originating games scene, successful caller return commit and stopped engine before forwarding exact openGame=world.",
+    "flutter": "Exact two-field navigation result and mounted/current route/current captured lease are required; original lease survives awaited return callback and is checked before existing World caller resumes.",
+    "recreation": "No persisted auto-World hint; lost/recreated caller retains generic games fallback. Wrong/stale/missing sessions and ordinary prior returns cannot gain handoff authority.",
+    "other_routes": "Actual SceneRouter sends embedded games/home exits to host; no alternate same-engine Hub creation found under another original scene.",
+    "unchanged_world_contract_sha256": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286",
+    "author_test_evidence_inspected": {
+      "jvm_original": {
+        "tests": 15,
+        "failures": 7,
+        "skips": 0,
+        "scope": "Production Activity/WorldMissionContract plus observable JVM boundaries"
+      },
+      "jvm_fixed": {
+        "tests": 37,
+        "failures": 0,
+        "skips": 0,
+        "seconds": 14.621,
+        "scope": "Production Activity and extracted complete MainActivity.onActivityResult with boundary adapters, plus actual GameEventStore filesystem tests"
+      },
+      "native_method_original_exit": 1,
+      "native_method_fixed_exit": 0,
+      "native_method_scope": "Godot 4.6.3 complete HostBridge, exact Hub click body and checked-in helper; router/host adapters, no game assets",
+      "executed_by_this_reviewer": false
+    }
+  },
+  "open_verification": [
+    "Root integrated Flutter suite of 44 files; no result asserted here",
+    "Explicit Dart build probe under assertions-on, assertions-off, product and profile modes",
+    "Full native asset import/producer tests and new source/PCK provenance before changing pinned native source",
+    "Actual Android AAR/APK/AAB build, package/signature verification and update compatibility",
+    "Actual device lifecycle, process recreation and Hub-to-World school round; microphone OS-service/audio/network behavior remains untested",
+    "Overall store, licensing, data-flow and production access gates remain outside this source-review acceptance"
+  ],
+  "mutations_by_reviewer": "Only this review artifact under android-agent; no product/test source changes and no external operations"
+}

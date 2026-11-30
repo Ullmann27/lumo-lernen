@@ -47,9 +47,10 @@ Produktionsschlüssel und keine kostenpflichtige Infrastrukturänderung werden
 durch diese Integration eingeführt. Die beobachtete Render-Kontingentgrenze
 und die aktuelle lokale Compiler-/Speichergrenze sind getrennte Hindernisse.
 
-Die neuen Git-Helfer erlauben ausschließlich `integration/lumo-*`-Refs.
-`release/team-a-*` darf ihnen nicht ungeprüft übergeben werden. Ihre
-Branchschutzgrenzen bleiben unverändert. Eine spätere konkrete Übertragung
+`git_transport.py` erlaubt ausschließlich `integration/lumo-*`-Refs.
+Der Bundle-Export erlaubt weitere geschützte Präfixe; sein Sync bleibt auf
+Integrationsrefs begrenzt. `release/team-a-*` wird von diesen Wegen nicht
+akzeptiert. Ihre Branchschutzgrenzen bleiben unverändert. Eine spätere konkrete Übertragung
 braucht einen zulässigen ausdrücklich autorisierten Integrationsref am
 identischen kanonischen Commit oder den vorhandenen regulären Git-/Reviewweg.
 Ein lokaler Helfertest stellt keine echte GitLab-Synchronisierung dar.

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>LUMO Lernen – Datenschutzentwurf</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17243b; background: #f4f7fb; }
+    body { margin: 0; line-height: 1.65; }
+    main { max-width: 76ch; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; margin-bottom: .65rem; }
+    h2 { margin-top: 2rem; line-height: 1.3; }
+    h3 { margin-top: 1.4rem; }
+    a { color: #074c91; text-underline-offset: .15em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #b34100; outline-offset: 4px; }
+    .note, .children { padding: 1rem 1.2rem; border-radius: .6rem; background: #fff; border: 1px solid #b5c3d6; }
+    .note { border-left: .35rem solid #a34a08; }
+    .children { background: #e6f4f0; border-color: #80aea2; }
+    .meta { color: #44546a; }
+    address { font-style: normal; }
+    li { margin-block: .45rem; }
+    @media print { body { background: white; } main { max-width: none; padding: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">LUMO Lernen · Redaktioneller Stand 30. November 2026</p>
+    <h1>Datenschutz bei LUMO Lernen</h1>
+    <p>Informationen über lokale Lerndaten, freiwillige Zusatzfunktionen und Ihre Möglichkeiten.</p>
+  </header>
+
+  <aside class="note" aria-labelledby="draft-title">
+    <h2 id="draft-title">Vollständiger Seitenentwurf – noch nicht veröffentlicht</h2>
+    <p>Diese Fassung beschreibt den geprüften Quellstand und benennt die noch fehlenden Angaben ausdrücklich. Sie ist noch keine abschließende Datenschutzerklärung für ein öffentlich angebotenes Android-Paket. Vor Veröffentlichung müssen die endgültig verfügbaren Netzwerkfunktionen, die dazugehörigen Empfänger und Speicherfristen, die Rechtsgrundlagen sowie die öffentliche Kontakt- und Hostingadresse feststehen. Eine bestehende autorisierte Zielseite wurde für diesen Auftrag nicht benannt.</p>
+  </aside>
+
+  <section class="children" aria-labelledby="kids-title">
+    <h2 id="kids-title">Für Kinder erklärt</h2>
+    <p>Lumo merkt sich auf deinem Gerät, wo du beim Lernen aufgehört hast. Dazu gehören dein Profil und deine Fortschritte. Du kannst einen Rufnamen verwenden. Teile in einer Frage keine Adresse, Telefonnummer oder andere privaten Dinge mit.</p>
+    <p>Mikrofon und Scanner sind zusätzliche Hilfen. Schau dir ihre Einstellungen gemeinsam mit einem Erwachsenen an. Wenn du nicht sprechen oder kein Foto verwenden möchtest, kannst du die vorhandenen Übungen über die anderen Eingabemöglichkeiten nutzen. Frage einen Erwachsenen, bevor du Sicherungen oder Spielinformationen mit anderen teilst.</p>
+  </section>
+
+  <section aria-labelledby="controller-title">
+    <h2 id="controller-title">1. Verantwortlichkeit und Kontakt</h2>
+    <p>Der im Projekt dokumentierte Eigentümer und für diesen Entwurf vorgesehene Ansprechpartner ist:</p>
+    <address>Heinz Ullmann<br>Leo-Porsch-Gasse 1/1/7<br>2230 Gänserndorf<br>Österreich</address>
+    <p>Eine gesonderte öffentliche E-Mail-Adresse für Datenschutz und App-Support wurde noch nicht bestätigt. Sie wird hier nicht durch eine erfundene Adresse ersetzt. Die endgültige Betreiberrolle für App und etwaige Server ist vor Veröffentlichung zu bestätigen.</p>
+  </section>
+
+  <section aria-labelledby="local-title">
+    <h2 id="local-title">2. Was auf dem Gerät gespeichert wird</h2>
+    <p>Der geprüfte Appcode speichert lokale Profilangaben wie Name, Alter, Klasse und eine Profilkennung. Hinzu kommen Zeitpunkte der Profilnutzung, Lernversuche und Fortschritte, Lesefortschritt, Schreibübungen, Journaltexte und Zeichnungen sowie gesammelte Sterne und Spielstände. Diese Angaben ermöglichen, Aktivitäten fortzusetzen und Lernbereiche dem richtigen Profil zuzuordnen.</p>
+    <p>Aus dem lokalen Speicherweg allein erhält der Betreiber keine Kopie dieser Inhalte. Die unten beschriebenen Zusatzfunktionen sind davon getrennt zu betrachten. Das Verhalten nativer Spielspeicher und der Android-Gerätesicherung muss im endgültigen Paket ebenfalls berücksichtigt werden.</p>
+    <p>Der Quellstand enthält keine feste automatische Ablauffrist für alle lokalen Lern- und Profildaten. Sie bleiben zur Fortsetzung erhalten, bis sie über die vorgesehenen Funktionen zurückgesetzt oder die betreffenden Appdaten entfernt werden. Exportierte Kopien haben einen eigenen Speicherort.</p>
+  </section>
+
+  <section aria-labelledby="permissions-title">
+    <h2 id="permissions-title">3. Mikrofon, Bilder und Stimme</h2>
+    <h3>Spracheingabe</h3>
+    <p>Der Mikrofonzugriff ist im Ausgangszustand deaktiviert und wird nur für aktiv gestartete Spracheingabe benötigt. Die App fordert gerätelokale Erkennung an und prüft deren Verfügbarkeit. Das verwendete Android-Plugin besitzt zusätzlich einen Standard-Erkenner-Fallback. Vor Veröffentlichung ist deshalb im tatsächlichen Paket zu bestätigen, dass der vorgesehene lokale Weg auch bei Fehlern und fehlenden Sprachmodellen eingehalten wird.</p>
+    <p>Ein erkanntes Transkript ist Text. Wenn anschließend eine Onlinefunktion verwendet wird, ist deren Textübertragung gesondert zu beachten. Aus einer lokalen Spracherkennung folgt nicht, dass auch jeder spätere Verarbeitungsschritt lokal bleibt.</p>
+    <h3>Scanner</h3>
+    <p>Der Scanner übernimmt ein aufgenommenes oder ausgewähltes Bild zur Texterkennung auf dem Gerät. Der geprüfte Scanner überträgt das Bild nicht selbst an einen Lernserver. Google ML Kit beschreibt jedoch eigene technische Diagnostik- und Nutzungsdaten, unter anderem App-/Geräteinformationen, Installationskennungen und Fehler- oder Leistungsereignisse. Die endgültige native SDK-Version, tatsächliche Übertragung und Aufbewahrung müssen vor Veröffentlichung abschließend zugeordnet werden. Die Lebensdauer vorübergehender Bilddateien ist noch nicht vollständig gemessen.</p>
+    <h3>Sprachausgabe</h3>
+    <p>Die Standardstimme „Lumo Frei“ ist als lokale Stimme mit mitgelieferten Audiodateien beziehungsweise einem lokalen Sprachmodell vorgesehen. Die Modellbedingungen werden gesondert angezeigt. Ihre Annahme ist keine verifizierte Elternidentität. Ob das vollständige Modell im jeweiligen Paket enthalten ist, wird durch den Paketnachweis bestimmt.</p>
+  </section>
+
+  <section aria-labelledby="network-title">
+    <h2 id="network-title">4. Zusätzliche Verbindungen und Empfänger</h2>
+    <p>Die App besitzt lokale Übungen und ausgearbeitete lokale Lernhilfen. Daraus folgt keine allgemeine Aussage, dass niemals eine Netzwerkverbindung entsteht. Der geprüfte Bestand enthält folgende getrennte Wege:</p>
+    <ul>
+      <li><strong>Optionale Lern-KI:</strong> Ein konfigurierbarer Proxy kann eingegebenen Text, begrenzten Chatverlauf, Klassenstufe und Aufgabeninformationen verarbeiten. Die Standardkonfiguration verweist auf einen Render-Dienst; der vorhandene Servercode nennt OpenAI als KI-Anbieter. Ein eigenes Namensfeld im Chatpayload fehlt. Fragen und freie Kontextfelder mit erkanntem lokalem Profilnamen werden auf den lokalen Hilfeweg begrenzt; entsprechende Verlaufseinträge werden nicht übertragen. Andere persönliche Angaben werden dadurch nicht vollständig erkannt oder anonymisiert. Der endgültige Freigabe- oder Sperrstatus des Kandidaten ist vor Veröffentlichung einzutragen.</li>
+      <li><strong>Bildhilfe:</strong> Die überarbeitete Aufgabenbildhilfe verwendet lokale Beispiele und enthält keinen externen Bildabruf. Auch die geprüfte Lehreransicht wählt ihre Lernbilder aus mitgelieferten Appdateien; bei unbekannten Motiven erscheint eine lokale Rückmeldung. Für diese beiden Wege wird keine externe Bildgenerierung aufgerufen.</li>
+      <li><strong>Alternative Online-Stimme:</strong> Im Bestand existiert ein gesonderter Pfad für Textsynthese über einen Proxy und einen vorgesehenen Gemini-Sprachdienst. Er ist nicht die Standardstimme. Die produktive Autorisierung und Anbieterfreigabe sind nicht nachgewiesen; Verfügbarkeit und Angaben müssen vor Veröffentlichung geklärt sein.</li>
+      <li><strong>Updates:</strong> Der Familienkanal kann nach aktivem Aufruf GitHub nach einem Update fragen und ein Paket laden. Der Playkanal verwendet einen Storeweg. Der Samsungkanal und seine tatsächlichen Verbindungen werden am endgültigen Paket festgelegt. Bei einem Verbindungsaufbau erhält das Ziel technische Verbindungsdaten wie die IP-Adresse.</li>
+      <li><strong>Freunde und Spielen:</strong> Lokales WLAN, geteilte Geistdaten und Online-Spielserver sind getrennte, im Ausgangszustand deaktivierte Optionen. Laut Hostoberfläche können Name, Kart und Fahrlinie übertragen werden. Die genauen nativen Datenfelder, Empfänger und Speicherfristen sind noch zu bestätigen.</li>
+    </ul>
+    <p>Für externe Verarbeitung sind genaue Betreiber, Dienstleister, Verarbeitungsorte, Speicherfristen, Löschwege und gegebenenfalls Schutzmaßnahmen bei Drittlandübermittlungen noch nicht vollständig belegt. Dieser Entwurf ersetzt diese Angaben nicht durch Annahmen. Solche Wege dürfen erst mit passender technischer Konfiguration und zutreffender Information Teil der veröffentlichten Fassung sein.</p>
+  </section>
+
+  <section aria-labelledby="backup-title">
+    <h2 id="backup-title">5. Sicherungen und Fehlerprotokolle</h2>
+    <p>Eine Sicherung wird nur durch einen ausdrücklichen Export erstellt. Sie kann Profil-, Lern-, Journal- und Spieldaten enthalten. Der Erwachsene wählt den Speicherort über den Android-Dokumentanbieter; dieser kann auch ein selbst verwendeter Cloudspeicher sein. Das geprüfte Sicherungsformat bietet eine Integritätsprüfung. Eine Inhaltsverschlüsselung ist damit nicht nachgewiesen. Gerätefreigaben, Tokens und bestimmte private Einstellungen werden nicht unverändert in eine Sicherung übernommen.</p>
+    <p>Das lokale Fehlerprotokoll hält höchstens 20 Einträge mit Zeitpunkt, Fehlermeldung, Kontext und begrenztem Stacktrace. Es kann manuell kopiert und gelöscht werden. Fehlertexte werden nicht vollständig von personenbezogenen Angaben bereinigt. Prüfen Sie den Inhalt vor einer Weitergabe. Im geprüften Host ist kein automatischer Versand dieses Protokolls eingerichtet.</p>
+  </section>
+
+  <section aria-labelledby="basis-title">
+    <h2 id="basis-title">6. Zwecke, Rechtsgrundlagen und Kinder</h2>
+    <p>Die Zwecke sind die Bereitstellung und Fortsetzung der gewählten Lernfunktionen, ausdrücklich angeforderte Zusatzfunktionen, Sicherung und Fehlerbehebung. Die rechtliche Grundlage ist je Verarbeitung gesondert festzulegen. Ein technischer Schalter oder eine Android-Berechtigung ersetzt diese Festlegung nicht. Für die endgültige öffentliche Fassung fehlen noch die bestätigte Betreiber-/Vertragskonstellation und die Zuordnung der Rechtsgrundlagen zu den jeweiligen Zwecken.</p>
+    <p>Soweit bei einem direkt an Kinder gerichteten Dienst die Einwilligung nach Artikel 8 DSGVO maßgeblich ist, setzt das österreichische Datenschutzgesetz die dort geregelte Altersgrenze auf 14 Jahre. Das bedeutet nicht, dass jede rein lokale Übung automatisch dieselbe Einwilligungsvoraussetzung hat. Erforderliche Zustimmung der Obsorgeberechtigten und ihre angemessene Prüfung sind vom konkreten Angebot abhängig.</p>
+  </section>
+
+  <section aria-labelledby="rights-title">
+    <h2 id="rights-title">7. Löschen und Ihre Rechte</h2>
+    <p>Die App bietet einen ausdrücklich zu bestätigenden Profilreset. Der geprüfte Host leert dabei Einstellungen und mehrere Profil-/Lernspeicher. Die vollständige Entfernung von nativen Spielständen und temporären Dateien wird am Paket geprüft. Schon exportierte Sicherungsdateien müssen am gewählten Speicherort separat gelöscht werden. Ein lokaler Reset löscht nicht automatisch Daten, die zuvor bei einem externen Empfänger angekommen sind.</p>
+    <p>Nach den jeweiligen gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Eine erteilte Einwilligung kann mit Wirkung für die Zukunft widerrufen werden. Für Fragen oder ein Betroffenenbegehren können Sie den oben genannten Kontakt verwenden. Es besteht außerdem ein Beschwerderecht bei der österreichischen Datenschutzbehörde. Für allein auf Ihrem Gerät liegende Inhalte kann der Betreiber keine nicht vorhandene Serverkopie herausgeben.</p>
+  </section>
+
+  <section aria-labelledby="changes-title">
+    <h2 id="changes-title">8. Änderungen und Webfassung</h2>
+    <p>Eine veröffentlichte Fassung erhält ein eindeutiges Datum und muss mit dem tatsächlich verteilten Appstand übereinstimmen. Änderungen an Datenwegen müssen vor ihrer Nutzung erklärt werden. Die konkrete in-App-Benachrichtigung und dauerhafte öffentliche URL sind noch zu integrieren. Diese HTML-Datei enthält keine externen Schriftarten, Skripte oder Analysewerkzeuge; die Protokollierung eines späteren Webhosts ist damit noch nicht bestimmt.</p>
+  </section>
+
+  <footer>
+    <h2>Amtliche und technische Grundlagen</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679">Datenschutz-Grundverordnung auf EUR-Lex</a></li>
+      <li><a href="https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006">Österreichisches DSG, § 4, im RIS</a></li>
+      <li><a href="https://dsb.gv.at/ueber-die-datenschutzbehoerde/teens-kids">Datenschutzbehörde: Informationen für Kinder und Jugendliche</a></li>
+      <li><a href="https://dsb.gv.at/faqs/faq">Datenschutzbehörde: Rechte und häufige Fragen</a></li>
+      <li><a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit: technische Datenoffenlegung</a></li>
+    </ul>
+    <p class="meta">Prüfgrundlage und verbleibende Grenzen sind im begleitenden Datenflussregister dokumentiert. Abruf der Grundlagen: 30. November 2026.</p>
+  </footer>
+</main>
+</body>
+</html>

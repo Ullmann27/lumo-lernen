@@ -1,0 +1,6 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":27,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/dev/shm/lumo-ai-release-gate-20261130/host/test/external_service_candidate_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /dev/shm/lumo-ai-release-gate-20261130/host/test/external_service_candidate_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":20,"time":5,"type":"allSuites"}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]

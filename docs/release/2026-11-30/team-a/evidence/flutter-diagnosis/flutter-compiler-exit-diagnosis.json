@@ -1,0 +1,146 @@
+{
+  "schema": "lumo.flutter-compiler-exit-diagnosis/v1",
+  "created_utc": "2026-11-30T21:35:02.067122+00:00",
+  "verdict": "Resident frontend process exited nonzero; actual exit status and cause were not recorded. OOM, compiler defect and external termination are not distinguished by run 1.",
+  "run_1": {
+    "inputs": [
+      {
+        "path": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/execution.json",
+        "bytes": 7550,
+        "sha256": "af3aab43f796ec6d428b7fca003c9035c090d7f981d2ece251a2f0060454d164"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/resources.jsonl",
+        "bytes": 23072,
+        "sha256": "4eec3279f1f95a3d4691517572424233814d655be53a4d858b1cc261d8d0e99c"
+      },
+      {
+        "path": "/tmp/lumo-release-a-20261130/root-evidence/integrated-flutter-run-1/flutter-machine.jsonl",
+        "bytes": 6382,
+        "sha256": "cda059c61b1129cf3359b0cef23d00d1992168339604edfc0e55f30af9986d60"
+      }
+    ],
+    "first_compiler_error_ms": 14425,
+    "visible_successes": 8,
+    "visible_successes_time_ms": [
+      14589,
+      14600,
+      14605,
+      14615,
+      14628,
+      14636,
+      14641,
+      14643
+    ],
+    "ordering": "The error event precedes the eight successful case completions, not the other way around.",
+    "next_file_loading_ms": 14655,
+    "min_sampled_mem_available_bytes": 1151021056,
+    "min_sampled_tmp_free_bytes": 227770368,
+    "resource_reserve_crossed": false,
+    "explicit_parent_stop": true,
+    "final_test_done_event": null,
+    "overall_result": "not_passed"
+  },
+  "local_flutter_evidence": {
+    "compile_source": {
+      "path": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/packages/flutter_tools/lib/src/compile.dart",
+      "bytes": 41192,
+      "sha256": "25483f204e9d8bf042ba1829fed4cbd5ef80f895adcab940d8968380b7faa8af"
+    },
+    "test_command_source": {
+      "path": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/packages/flutter_tools/lib/src/commands/test.dart",
+      "bytes": 34227,
+      "sha256": "03ad1620037987dd095a53bc22ab2a6d83c00a078fccb144b6399b33555168ae"
+    },
+    "test_compiler_source": {
+      "path": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/packages/flutter_tools/lib/src/test/test_compiler.dart",
+      "bytes": 10349,
+      "sha256": "2c1049d20c8148788d6fcbf4a3f8dffdbaeb7c4ebe79088b83f7421f93c6f02f"
+    },
+    "stack_origin": "compile.dart:1009 is the _server.exitCode callback throwing when code != 0 and not shutting down; it does not print that code.",
+    "stderr_behavior": "The same source forwards frontend stderr to the logger; run 1 contains no substantive compiler stderr explanation.",
+    "cache_behavior": "TestCompiler initializes from its existing build/test_cache dill, compiles current requested files, updates cache and uses a resident compiler across files.",
+    "original_aot_runtime": {
+      "path": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dartaotruntime",
+      "bytes": 5884680,
+      "sha256": "297f6b68adf22140d0bfc92cf974dc0e22bd54be6e15d730b911ad5b661d6a89"
+    },
+    "original_frontend_snapshot": {
+      "path": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot",
+      "bytes": 16461496,
+      "sha256": "c538f3be137067d674993c36255e6b56ffcdf49a7cc867a6a7e850a2da46f045"
+    }
+  },
+  "team_b_comparison": {
+    "receipt": {
+      "path": "/tmp/lumo-release-a-20261130/host/docs/release/2026-11-30/team-b/evidence/final-flutter-receipt.json",
+      "bytes": 2528,
+      "sha256": "12d51d773e2ce969126806c50f51e19b5237e03c7499c5fd9f5912a212455547"
+    },
+    "same_flutter_binary_path": true,
+    "same_pub_cache_path": true,
+    "package_configuration_byte_equal_to_original_B_worktree": true,
+    "package_configuration": {
+      "path": "/tmp/lumo-release-a-20261130/host/.dart_tool/package_config.json",
+      "bytes": 23079,
+      "sha256": "620e54cf0cd87b131e3b822ac68ef3f53336404bcb2c53e7341973dbc4f3acbd"
+    },
+    "differences": [
+      "different integrated source and project location",
+      "44 versus 21 test files",
+      "machine versus expanded reporter",
+      "Root additionally sets CI=true, suppress-analytics and timeout=60s",
+      "Root uses its own test cache"
+    ],
+    "proven_cause_in_differences": null
+  },
+  "trace_probe": {
+    "path": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/strace-self-child-probe.json",
+    "bytes": 715,
+    "sha256": "e00192af5abefe5dacdf99d3806d3211223e93b46a8f47625cc76129e6b06f6d"
+  },
+  "trace_limit": "strace /bin/true was rejected by the kernel with PTRACE_TRACEME Operation not permitted; no foreign process was attached and no escalation attempted.",
+  "diagnostic_starter": {
+    "source": {
+      "path": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe.dart",
+      "bytes": 4099,
+      "sha256": "b12c5222f07ac33e40bdc76e741c36241a8728aed6bc3373a77b5170e33ef742"
+    },
+    "tests": {
+      "path": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/test_frontend_exit_probe.py",
+      "bytes": 5632,
+      "sha256": "e461cbe5c4766013721133f5282a021a1a8b02c0ee6972d71229a6e9e29e1d4a"
+    },
+    "actual_smoke_receipt": {
+      "path": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend-exit-probe-smoke.json",
+      "bytes": 6502,
+      "sha256": "74b8a75822b6d8f7f67bb0767052a659ca67d9a245b7923d948141c64422625a"
+    },
+    "smoke_cases_passed": 4,
+    "smoke_cases_failed": 0,
+    "flutter_compiler_started_by_reviewer": false,
+    "sdk_or_product_modified": false,
+    "capability": "Existing Flutter test option frontend-server-starter-path launches external Dart starter; same AOT runtime/snapshot and all original frontend arguments remain in the owned child.",
+    "protocol": "ProcessStartMode.inheritStdio; binary stdin/stdout/stderr plus exact arguments checked with owned harmless children.",
+    "exit": "Normal exit is preserved; negative signal exit is recorded separately and surfaced as 128+signal. Received wrapper signals are logged and forwarded to its own child.",
+    "logging": "Separate fresh per-wrapper directory; no compiler argument values or complete environment logged.",
+    "limits": [
+      "Additional small Dart VM affects timing/memory; the run is explicitly diagnostic.",
+      "A SIGKILL records the termination signal if only the child is killed; it does not identify who sent it or prove OOM.",
+      "Killing the wrapper itself with SIGKILL cannot produce a final wrapper event."
+    ]
+  },
+  "recommended_next_step": {
+    "owner": "Root",
+    "scope": "One diagnostic repeat of the original full 44-file suite, existing cache and unchanged source/tests/thresholds, with external starter option.",
+    "required_option": "--frontend-server-starter-path=/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe.dart",
+    "selected_environment": {
+      "LUMO_DIAG_FRONTEND_EXECUTABLE": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dartaotruntime",
+      "LUMO_DIAG_FRONTEND_PREFIX_JSON": "[\"/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot\"]",
+      "LUMO_DIAG_FRONTEND_LOG_DIR": "Root must set an absolute existing directory inside its new run receipt directory."
+    },
+    "cache": "Retain own cache under normal Flutter invalidation. Do not copy stale precompiled test outputs or use --no-test-assets as a bypass.",
+    "temporary_build_symlink": "Root separately reports a hash-verified move of its build cache to own /dev/shm for filesystem space. This creates no additional RAM. Restore a real build directory before the strict production builder.",
+    "acceptance": "Require successful final done event, zero errors/skips, normal completion and unchanged bound sources; partial successes and a killed process never qualify."
+  }
+}

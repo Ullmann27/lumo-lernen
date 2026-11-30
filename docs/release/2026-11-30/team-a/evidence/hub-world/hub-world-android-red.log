@@ -1,0 +1,92 @@
+test_cards_initializes_real_start_flags_and_resume_window_calls (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_initializes_real_start_flags_and_resume_window_calls) ... ok
+test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread) ... ok
+test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards) ... ok
+test_hub_cannot_submit_school_missions_under_its_original_session (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_cannot_submit_school_missions_under_its_original_session) ... ok
+test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request) ... FAIL
+test_hub_world_handoff_keeps_storage_failure_retryable (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_keeps_storage_failure_retryable) ... FAIL
+test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games) ... FAIL
+test_hub_world_handoff_returns_once_to_the_original_caller (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_returns_once_to_the_original_caller) ... FAIL
+test_other_games_keep_their_original_arguments_and_window_lifecycle (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_other_games_keep_their_original_arguments_and_window_lifecycle) ... ok
+test_world_plugin_rejects_foreign_and_unearned_school_returns (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_world_plugin_rejects_foreign_and_unearned_school_returns) ... ok
+
+======================================================================
+FAIL: test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 208, in test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request
+    self.scenario('hub-world-after-exit')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 178, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 174, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:84)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_keeps_storage_failure_retryable (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_keeps_storage_failure_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 205, in test_hub_world_handoff_keeps_storage_failure_retryable
+    self.scenario('hub-world-storage')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 178, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 174, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:74)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 202, in test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games
+    self.scenario('hub-world-guards')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 178, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 174, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:66)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_returns_once_to_the_original_caller (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_returns_once_to_the_original_caller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 199, in test_hub_world_handoff_returns_once_to_the_original_caller
+    self.scenario('hub-world-handoff')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 178, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 174, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:42)
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.005s
+
+FAILED (failures=4)
+CARDS_WINDOW_CALLS_PASS cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS delayed-engine (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS authority (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-mission-rejected (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS non-cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS world-return (JVM boundary adapters; no Android pixels or measured insets)

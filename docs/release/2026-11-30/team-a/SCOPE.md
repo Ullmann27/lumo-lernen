@@ -22,3 +22,13 @@ Main and existing working branches remain unchanged. The current checkout was
 created separately; older dirty local checkouts and original assets were not
 modified. The source checkout starts sparse to avoid downloading large binary
 assets for code-only checks. It is not a complete build-resource snapshot.
+
+## Actual later integration scope
+
+The full final Team-B handoff is now merged. Team A additionally owns the
+immutable external-service release policy and its consumer/UI boundaries,
+the host and native Hub-to-World handoff, the additive reviewed continuity
+helpers, source-bound candidate privacy addendum and full failure evidence.
+These changes are in isolated PR579/PR251; main, production keys and existing
+package identities remain unchanged. See HANDOFF.md for the current identities
+and open native-pin, integrated Flutter, production and device gates.
