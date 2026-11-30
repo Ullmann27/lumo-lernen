@@ -1,10 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
-split_apks="${LUMO_SPLIT_PER_ABI:-0}"
+local_arm64="${LUMO_LOCAL_ARM64-0}"
+case "$local_arm64" in
+  0|1) ;;
+  *) echo 'LUMO_LOCAL_ARM64 must be 0 or 1' >&2; exit 1 ;;
+esac
+split_apks="${LUMO_SPLIT_PER_ABI-0}"
 case "$split_apks" in
   0|1) ;;
   *) echo 'LUMO_SPLIT_PER_ABI must be 0 or 1' >&2; exit 1 ;;
 esac
+target_platforms=android-arm64,android-x64
+release_abis=(arm64-v8a x86_64)
+gradle_local_arm64=false
+if [ "$local_arm64" = 1 ]; then
+  if [ "${LUMO_SPLIT_PER_ABI+x}" = x ] && [ "$split_apks" = 0 ]; then
+    echo 'LUMO_LOCAL_ARM64=1 conflicts with LUMO_SPLIT_PER_ABI=0' >&2
+    exit 1
+  fi
+  split_apks=1
+  target_platforms=android-arm64
+  release_abis=(arm64-v8a)
+  gradle_local_arm64=true
+fi
+if [ "${ORG_GRADLE_PROJECT_lumoLocalArm64+x}" = x ] &&
+   [ "$ORG_GRADLE_PROJECT_lumoLocalArm64" != "$gradle_local_arm64" ]; then
+  echo 'Gradle lumoLocalArm64 property conflicts with LUMO_LOCAL_ARM64' >&2
+  exit 1
+fi
+# The preflight and Flutter's real Gradle invocation must use the same profile.
+export ORG_GRADLE_PROJECT_lumoLocalArm64="$gradle_local_arm64"
 require_clean_sources() {
   if ! git diff --quiet HEAD --; then
     echo 'Build rejected: tracked source differs from the candidate commit.' >&2
@@ -53,9 +78,10 @@ if [ "$split_apks" = 1 ]; then
   # Validate the actual fully configured Gradle outputs before compiling.
   # This is a configuration-only task: no second Flutter/native APK build.
   (cd android && ./gradlew :app:verifyLumoSplitVersionCodes \
-    -Psplit-per-abi=true -Ptarget-platform=android-arm64,android-x64)
+    -Psplit-per-abi=true "-Ptarget-platform=$target_platforms" \
+    "-PlumoLocalArm64=$gradle_local_arm64")
 fi
-flutter build apk --no-pub --release --target-platform android-arm64,android-x64 \
+flutter build apk --no-pub --release --target-platform "$target_platforms" \
   "${split_options[@]}" \
   --build-number "$lumo_build_number" --build-name "$lumo_version_name" \
   --dart-define=LUMO_BUILD_NUMBER="$lumo_build_number" \
@@ -80,7 +106,7 @@ info['launcher'] = json.loads(Path('dist/LAUNCHER-RESOURCES.json').read_text())
 PY
 }
 if [ "$split_apks" = 1 ]; then
-  for abi in arm64-v8a x86_64; do
+  for abi in "${release_abis[@]}"; do
     destination=dist
     if [ "$abi" = x86_64 ]; then destination=dist/x86_64; fi
     mkdir -p "$destination"

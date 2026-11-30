@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -132,6 +133,80 @@ class TestApkCandidateTests(unittest.TestCase):
         self.change_report(self.emulator, 'signingCertificateSha256', '2' * 64, both=True)
         with self.assertRaisesRegex(ValueError, 'ARM64/emulator signingCertificateSha256 mismatch'):
             self.verify()
+
+    def test_local_arm64_ignores_stale_emulator_and_extracts_actual_pck(self):
+        self.change_report(self.emulator, 'flutter_source_commit', 'b' * 40)
+        extracted = self.root / 'local-probe/game.pck'
+        report = candidate.verify_arm64(
+            self.root, self.arm64, self.expected['flutter_source_commit'], extracted)
+        self.assertEqual(set(report['packages']), {'arm64-v8a'})
+        self.assertEqual(report['scope'], 'local_arm64_candidate_identity')
+        self.assertNotIn('same_pck', report)
+        self.assertIn('No emulator package', report['runtime_scope'])
+        self.assertEqual(extracted.read_bytes(), b'GDPC candidate test payload')
+
+    def test_local_arm64_requires_requested_source_and_current_provenance(self):
+        with self.assertRaisesRegex(ValueError, 'requested Flutter commit'):
+            candidate.verify_arm64(self.root, self.arm64, 'b' * 40)
+        self.change_report(self.arm64, 'flutter_source_commit', 'b' * 40)
+        with self.assertRaisesRegex(ValueError, 'candidate flutter_source_commit mismatch'):
+            candidate.verify_arm64(self.root, self.arm64)
+
+    def test_local_arm64_rejects_actual_emulator_libraries(self):
+        self.make_package(self.arm64, 'arm64-v8a', actual_abi='x86_64')
+        with self.assertRaisesRegex(ValueError, 'actual APK native architectures mismatch'):
+            candidate.verify_arm64(self.root, self.arm64)
+
+    def test_local_arm64_rejects_changed_native_source(self):
+        self.pin['revision'] = 'b' * 40
+        self.make_package(self.arm64, 'arm64-v8a')
+        with self.assertRaisesRegex(ValueError, 'Godot revision mismatch'):
+            candidate.verify_arm64(self.root, self.arm64)
+
+    def test_local_arm64_rejects_mismatched_packaged_pck_hash(self):
+        apk = self.arm64 / candidate.APK_NAME
+        with zipfile.ZipFile(apk) as archive:
+            entries = {name: archive.read(name) for name in archive.namelist()}
+        godot = json.loads(entries['assets/lumo_game_source.json'])
+        godot['pck_sha256'] = 'b' * 64
+        entries['assets/lumo_game_source.json'] = json.dumps(godot).encode()
+        with zipfile.ZipFile(apk, 'w') as archive:
+            for name, content in entries.items():
+                archive.writestr(name, content)
+        digest = hashlib.sha256(apk.read_bytes()).hexdigest()
+        for key, value in {'godot': godot, 'sha256': digest,
+                           'bytes': apk.stat().st_size}.items():
+            self.change_report(self.arm64, key, value, both=True)
+        (self.arm64 / 'SHA256SUMS.txt').write_text(f'{digest}  {candidate.APK_NAME}\n')
+        with self.assertRaisesRegex(ValueError, 'packaged PCK digest mismatch'):
+            candidate.verify_arm64(self.root, self.arm64)
+
+    def test_pck_extraction_does_not_overwrite_verified_apk(self):
+        apk = self.arm64 / candidate.APK_NAME
+        original = apk.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'must not overwrite'):
+            candidate.verify_arm64(self.root, self.arm64, extract_pck=apk)
+        self.assertEqual(apk.read_bytes(), original)
+
+    def test_local_arm64_cli_saves_only_explicit_package(self):
+        self.change_report(self.emulator, 'flutter_source_commit', 'b' * 40)
+        report_path = self.root / 'evidence/local.json'
+        result = subprocess.run(
+            [sys.executable, str(Path(candidate.__file__)), 'arm64-package',
+             '--root', str(self.root), '--arm64-directory', str(self.arm64),
+             '--expected-commit', self.expected['flutter_source_commit'],
+             '--out', str(report_path)], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(report_path.read_text())
+        self.assertEqual(report, json.loads(result.stdout))
+        self.assertEqual(set(report['packages']), {'arm64-v8a'})
+
+    def test_candidate_cli_rejects_unknown_mode(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(candidate.__file__)), 'accept-all'],
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('invalid choice', result.stderr)
 
 
 if __name__ == '__main__':

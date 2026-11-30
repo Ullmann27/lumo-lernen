@@ -128,3 +128,68 @@ Diese Tests benutzen kleine ausdrücklich synthetische Git-/PCK-Fixtures. Sie
 prüfen insbesondere Quellbindung, ursprüngliche Startprüfer, unveränderte
 Übernahme und negative Manipulationsfälle. Sie erzeugen keine echte Spiel-,
 Grafik-, Android- oder Providerabnahme.
+
+## Gemeinsamer Hoststand aus PR566 und PR567
+
+Der unveränderte Supportzweig aus [PR566](https://github.com/Ullmann27/lumo-lernen/pull/566)
+wird mit seinem exakten Kopf
+`d7e73163ff3a2cf453af68f383750269848cbfd9` als zweiter Elterncommit in
+[PR567](https://github.com/Ullmann27/lumo-lernen/pull/567) übernommen. Der erste
+Elterncommit ist `ebf0862bdbcd232392276565204bab69b4c1b48e`. Beide beruhen auf
+`7861021b824f32a08d7e2fecbfb9fea4adf65432`. Der Supportzweig selbst und der
+aktive PR565-Zweig werden dadurch nicht verändert.
+
+Der gemeinsame Builder unterstützt weiterhin eine Universal-APK mit ARM64 und
+x86_64. Für den vorhandenen nativen Kandidaten ist der konkrete Anschluss:
+
+```bash
+LUMO_LOCAL_ARM64=0 LUMO_SPLIT_PER_ABI=0 \
+  bash scripts/build_unified_apk.sh \
+  --repo "$LUMO_NATIVE_REPO" \
+  --native-candidate "$LUMO_NATIVE_CANDIDATE"
+```
+
+Die beiden LUMO-Pfadvariablen benennen den sauberen exakten nativen Checkout und
+dessen vollständigen Kandidatenordner. Der Import akzeptiert nur den bereits
+committeten nativen Pin im Host. Ein ARM64-Handykandidat lässt sich über
+`LUMO_LOCAL_ARM64=1` auswählen; zwei getrennte Pakete über
+`LUMO_LOCAL_ARM64=0 LUMO_SPLIT_PER_ABI=1`. Die bestehende echte Prüfung von
+Signatur, Paketkennung, Version, ABI, PCK, Ressourcen und ELF-Ausrichtung bleibt
+vor dem zusätzlichen Kandidatenbeleg erhalten.
+
+Der übergeordnete Befehl `scripts/portable-android.sh preview-apk` nimmt in
+diesem Stand genau seinen Modus an. Er führt seine bisherigen Prüfungen und
+einen erneuten Export aus; der hier dokumentierte Kandidatenimport ist über
+`scripts/build_unified_apk.sh` angeschlossen. Es wird keine Weiterleitung des
+Kandidatenordners durch den übergeordneten Wrapper behauptet. Das einzelne
+Builder-Ergebnis ersetzt dessen Tests oder die vollständige Freigabe nicht.
+
+Die kombinierte gezielte Prüfung bestand am 30. November 2026 mit **86 Tests,
+0 Fehlern und 0 übersprungenen Fällen**. Sie umfasst die 55 Supporttests,
+29 Importgrenzen und zwei tatsächliche Shell-Weiterleitungstests mit
+Befehlsattrappen für ARM64 und Universal. Die vorhandene offizielle
+Godot-Datei wurde für den Motoridentitätstest tatsächlich nachgehasht und
+unverändert verwendet. Auswahl und Originalprotokolle liegen unter
+`docs/evidence/portable-native-handoff-20261130/`. Die kleine Prüfumgebung
+ist ausdrücklich kein vollständiger Produktcheckout.
+
+### Übergabe an LUMO Lernen
+
+Der gemeinsame Ausgangspunkt ist PR567 einschließlich beider oben genannten
+Eltern. Vor einem neuen Produktbau werden der endgültige korrigierte native
+Commit, dessen PCK-/Quellbelege und die dann aktuell freie Buildnummer gemeinsam
+festgelegt. In diesem Merge bleiben `fcf371340b027d232197c82fdc7765d93cc39575`
+und `0.15.23+2108` erhalten. Die historische Quelle `96a1a23f` wird nicht
+reaktiviert. Originalsignatur, bestehende Paketkennung, Ressourcen und
+Spielstandverarbeitung werden durch diese Zusammenführung nicht geändert.
+
+Am Prüfzeitpunkt war adb37.0.1 ausführbar, seine Geräteliste jedoch leer;
+`/dev/kvm`, Emulator, AVD und Systemimage waren nicht vorhanden. Die
+GitLab-Androidtour des historischen Builds2106 scheiterte vor dem Start am
+fehlenden KVM-Gerät, die Androidtour2107 wurde nicht ausgeführt. Es liegt damit
+aus diesen Läufen kein neuer Androidstart- oder Spielstand-Updatebeleg vor.
+
+Ein späterer x86_64-Emulatorlauf kann Installation, Start und Kernfunktionen der
+Universal-APK untersuchen. Er weist weder ARM64-Geräteperformance noch eine
+vollständige Gerätefreigabe nach. Ein neuer APK-Bau und diese Laufzeitprüfung
+sind in diesem Merge **nicht ausgeführt**; die Gesamtfreigabe bleibt offen.

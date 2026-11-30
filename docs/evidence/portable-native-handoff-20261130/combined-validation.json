@@ -1,0 +1,326 @@
+{
+  "schema": "lumo.portable-native-handoff-validation/v1",
+  "recorded_utc": "2026-11-30 09:06:51 UTC",
+  "first_parent": "ebf0862bdbcd232392276565204bab69b4c1b48e",
+  "second_parent": "d7e73163ff3a2cf453af68f383750269848cbfd9",
+  "common_base": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
+  "source_prs": [
+    566,
+    567
+  ],
+  "scope": "Selected exact text inputs for focused importer, shell orchestration and verifier tests; not a full product checkout or CI acceptance.",
+  "original_native_pin": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "original_host_version": "0.15.23+2108",
+  "selection": [
+    {
+      "path": "scripts/build_unified_apk.sh",
+      "bytes": 5485,
+      "git_blob": "9ee2626bbaada037d944cb8b4e710652f04e4782",
+      "sha256": "6f9a3100daa7540a9a5a83d00dbd7904506daab71e5409aa0b8dc7451317d7e8"
+    },
+    {
+      "path": "scripts/prepare_embedded_games.py",
+      "bytes": 12430,
+      "git_blob": "000af2c407ee5c5a58c338c6982b9c8e25fa85c5",
+      "sha256": "1834bd140cde938b1d10b1f5724f057fc4b287496bc798cebfdb3ff1d7fc4525"
+    },
+    {
+      "path": "scripts/portable-android.sh",
+      "bytes": 19147,
+      "git_blob": "3af984872173c5572c63fdc70bdfdc43b1754ca6",
+      "sha256": "664e7377f3126eca2caca8b39611254da14f14e8f73641a6bb037c64f36b57f9"
+    },
+    {
+      "path": "scripts/tests/test_local_arm64_build.py",
+      "bytes": 17205,
+      "git_blob": "56e4b831290febdeeee50640ef995df7a927df06",
+      "sha256": "beb2811012910094fec4176c18bfdcbed3af47ebab12c1331e2ce2592005e83f"
+    },
+    {
+      "path": "scripts/tests/test_portable_android.py",
+      "bytes": 3690,
+      "git_blob": "73208e1fde3db989981b87961b9c65c2636c758a",
+      "sha256": "0ec03c452083e78d0136cd0539b898e746d9091fe7e46087736e05396f871e0c"
+    },
+    {
+      "path": "scripts/tests/test_unified_apk_abis.py",
+      "bytes": 1448,
+      "git_blob": "3e1a84a898a7def0fe42231dea74cdefae997caa",
+      "sha256": "cf9a7c1a713295ef2abc228dde9483c4d4bf20bbe0673cd7489e67133f2de424"
+    },
+    {
+      "path": "scripts/verify_unified_apk.py",
+      "bytes": 13676,
+      "git_blob": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40",
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620"
+    },
+    {
+      "path": "scripts/install_ndk_for_build.sh",
+      "bytes": 6299,
+      "git_blob": "f42bae26a8e2f630ab978dc44eb1b89d01b4d1ce",
+      "sha256": "1a7ead97b724237ade1ce938822240a482c1c5dbc8190e340c53cdf140725fe0"
+    },
+    {
+      "path": "scripts/build_version.py",
+      "bytes": 1099,
+      "git_blob": "f73182ab00069c5b39282d2fb4ba3e58788f5e45",
+      "sha256": "fda7fd32c7a61de047702dd9b59a63bd7dde79ba584a457e63467a777cfc0a31"
+    },
+    {
+      "path": "ci/dual-platform-policy.json",
+      "bytes": 3767,
+      "git_blob": "ef24e2b9c3fbcb43b6747b1457de31539fdbae4b",
+      "sha256": "a5b7eb9ee42f7ad392c280d1d3c1c4d5c456a29128253ca5f06c066043726697"
+    },
+    {
+      "path": "config/godot-source.json",
+      "bytes": 145,
+      "git_blob": "5d6e8dd10d593b4b06cad984c11bcaa8cd31c684",
+      "sha256": "56aa5c03580802ce63ea7f910b47efa5176fe2e660a7cc63b21626bab2fe0dd9"
+    },
+    {
+      "path": "pubspec.yaml",
+      "bytes": 2720,
+      "git_blob": "211f864ecb78198a6fe34e6041969c604bccafcd",
+      "sha256": "d96a5a5bb3ec53fd6d4f14d98b37f80e875bc8c6734bdf6ad898c54aa7cd696e"
+    },
+    {
+      "path": "pubspec.lock",
+      "bytes": 24469,
+      "git_blob": "c88c463b643523ab3b1ce23276b2dc8eaf17d0b1",
+      "sha256": "4c612feb2e36fa91b798da5d032b73148ece9897a66197c125013e7f7b0764ea"
+    },
+    {
+      "path": "tools/auto_install/GameEventStore.kt",
+      "bytes": 15105,
+      "git_blob": "748b49bd0efecc19e214973938559294e475610f",
+      "sha256": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286"
+    },
+    {
+      "path": "tools/auto_install/LumoGameActivity.kt",
+      "bytes": 17055,
+      "git_blob": "48f87bf6a4e8c029453491a15f84e460198fb28d",
+      "sha256": "a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa"
+    },
+    {
+      "path": "tools/auto_install/CardsTableBridge.kt",
+      "bytes": 7302,
+      "git_blob": "4433cf840665bfeee3593f7620306ba79f87ad8a",
+      "sha256": "ef5f702ecf6f89aae1b8cc8e4cc640b3b481a01d24a510ff393de100d800e572"
+    },
+    {
+      "path": "tools/auto_install/CardsAuthorityService.kt",
+      "bytes": 2121,
+      "git_blob": "85fa1dc9e0eccbf38073e1e5918fc934b8e91e41",
+      "sha256": "271cd63897272579a362d520741779be97d1d2f38e88615184f5e45cc19f37cc"
+    },
+    {
+      "path": "tools/auto_install/CardsAuthorityRegistry.java",
+      "bytes": 1157,
+      "git_blob": "dbc4a5df533828f36a9228f9b12696209ed899ea",
+      "sha256": "e7076a168a9f3c8b19dda22af6311a28d0a170899f9092b6c2bb65c8174a6e4a"
+    },
+    {
+      "path": "tools/auto_install/ConnectFourBridge.kt",
+      "bytes": 7788,
+      "git_blob": "f6e41ada005cc01f3b75d05370e5098048188d37",
+      "sha256": "02ce58b8863197c9d4395b192f238d52a4e2b049ce59d01e451a0189088433cd"
+    },
+    {
+      "path": "tools/auto_install/ConnectFourAuthorityService.kt",
+      "bytes": 1708,
+      "git_blob": "0b687707c7a1a0627eab8fa8bf47b06ba72aead3",
+      "sha256": "7fb5ecdfd6e0b8c64f678258d3722483220d3e1574cc300916da6da50ccd2289"
+    },
+    {
+      "path": "tools/auto_install/ConnectFourGameActivity.kt",
+      "bytes": 7355,
+      "git_blob": "d49a93cf8588b3fdad7ce1bb693843febc7e7984",
+      "sha256": "02ea7fb0f3909da8013e6a97b52901dd8e2981ae13e5c1a74ac1e03979364fe5"
+    },
+    {
+      "path": "tools/auto_install/TableGamesBridge.kt",
+      "bytes": 8236,
+      "git_blob": "4b25e208043ac9cd939e98eb955ef6a850315461",
+      "sha256": "40ec31c127830d948fd847a88518a07cb30329273ff4b8ff2cfdee97e00e2a60"
+    },
+    {
+      "path": "tools/auto_install/TableAuthorityService.kt",
+      "bytes": 1945,
+      "git_blob": "7db61b3117a52a9ac93daad2de7d7c1b3ac21e08",
+      "sha256": "06a8b6323a6f76820e452b276649d262f245102d041c4b9207eaf0c2b0695ea0"
+    },
+    {
+      "path": "tools/auto_install/TableGameActivity.kt",
+      "bytes": 6633,
+      "git_blob": "74e9f7476cb192e016f5bf42421c89a30f58ee28",
+      "sha256": "e15923d2f0878733b41a4eae32eb5ea56cc5f067fa481c503bfee72c77440b2e"
+    },
+    {
+      "path": "tools/auto_install/TableGameIntent.java",
+      "bytes": 3205,
+      "git_blob": "d14b09e3438164aea359d478d7af11f8c0fb5433",
+      "sha256": "6d2af8dd20002c93311f0a823ea24eec3113bac13c10857e6bc3d2b701f3c77f"
+    },
+    {
+      "path": "scripts/tests/test_embedded_android.py",
+      "bytes": 27547,
+      "git_blob": "ff19972e7623e8841f0c9ad42e7889fbe48433b8",
+      "sha256": "105137b5dc3295a895d00f3976bd1ef4779b590074a9534dccabb1bba87c7410"
+    },
+    {
+      "path": "scripts/verify_test_apk_candidate.py",
+      "bytes": 9663,
+      "git_blob": "e5617345e0e2ccd9d3edcde9865dea1e62ea5ebe",
+      "sha256": "d4e332104c0bfc18179be7d19fcd2086accb51ed1cdf1c01c2a1345bd049c80b"
+    },
+    {
+      "path": "scripts/tests/test_verify_test_apk_candidate.py",
+      "bytes": 11308,
+      "git_blob": "75479dbc4f891989c43d721502e82fa9792b5813",
+      "sha256": "15473ff94db81dc6e837308b3e3905dbbfbd5d4d1cb0248dc87c26120964fd2d"
+    },
+    {
+      "path": "scripts/install_godot_for_build.sh",
+      "bytes": 2177,
+      "git_blob": "e9f244f2ce6be69e75c7cc9cd14d49fbf996d171",
+      "sha256": "8fb5827bbbc0ddd4b590dfd944b8d45269352debf8e5f86a2452ca8c501c8a9e"
+    },
+    {
+      "path": "scripts/tests/test_install_godot_version.py",
+      "bytes": 3138,
+      "git_blob": "4110e4e2d6b90a8d57c2d17e347982d2b436976a",
+      "sha256": "27c6a441025ac1a50b90639cc32380d0257dae9499f2a67fe6cc9d0e197f6e56"
+    },
+    {
+      "path": "scripts/tests/test_install_godot_identity.py",
+      "bytes": 5956,
+      "git_blob": "45370207533aa17888e6a737f60f970d8bf89ff2",
+      "sha256": "360d52927fc6dca23c43b32a0f12cf35ab3f20a3dd143af8b6e88a7931dfc4c5"
+    },
+    {
+      "path": "scripts/verify_android_apk.py",
+      "bytes": 3688,
+      "git_blob": "02b08f5aff49e9dc71c30ff9f37fa686c4d73d64",
+      "sha256": "1914f1294f618653c23ab54d9bdaf3e69cf74e4050c2a7ade97486345addbbdc"
+    },
+    {
+      "path": "scripts/package_notices.py",
+      "bytes": 6926,
+      "git_blob": "e706edf1d87c4222f17498ff8ef67ade30443dfc",
+      "sha256": "2a0a2bc6bd4ccd4f6aedc92b91349aceee0f44f6d5d0f2008f81c105c9c156ce"
+    },
+    {
+      "path": "scripts/lumo_native_candidate.py",
+      "bytes": 15334,
+      "git_blob": "16a39b853ddd3f909dda0256df3c750fa5f1732e",
+      "sha256": "d83e0d2974ff2e16bc69207b7e2a7bfffe66edad747b8ca4fd5bb8fa05d1728d"
+    },
+    {
+      "path": "scripts/tests/test_lumo_native_candidate.py",
+      "bytes": 17467,
+      "git_blob": "6225d8960d45ece49e40389b97b3f4a5f6bbed75",
+      "sha256": "e48e58c930c59078d98315e2f60173ed7778edeb38083d982b5b2682329d946c"
+    },
+    {
+      "path": "tools/verify_dual_platform_provenance.py",
+      "bytes": 36727,
+      "git_blob": "e54dc6513d2f8c5c1349927ef91d8471162606b3",
+      "sha256": "0b3fb76cfb5d11b46c0cb96127c34883696f85590923bfc9715470600c5ff850"
+    },
+    {
+      "path": "scripts/export_embedded_game.py",
+      "bytes": 25075,
+      "git_blob": "04fcc4828f8c909cd27db58dba2331d3b9c13a6c",
+      "sha256": "eb4b2928ca7b2d253f51f16cc32a37679c1baddd76b95b8952c872aa56faf281"
+    }
+  ],
+  "added_test": {
+    "path": "scripts/tests/test_native_candidate_build_handoff.py",
+    "sha256": "7496d75bc8b347107c82344d77287ca8cc0440d023f3dcbe938fe53194aac76d",
+    "git_blob": "5f3d80cfe35528776b02f0c6cdec1a667a6f8d45"
+  },
+  "selectors": [
+    "scripts.tests.test_verify_test_apk_candidate",
+    "scripts.tests.test_install_godot_version",
+    "scripts.tests.test_install_godot_identity",
+    "scripts.tests.test_local_arm64_build",
+    "scripts.tests.test_embedded_android.EmbeddedAndroidTest",
+    "scripts.tests.test_portable_android",
+    "scripts.tests.test_unified_apk_abis",
+    "scripts.tests.test_lumo_native_candidate",
+    "scripts.tests.test_native_candidate_build_handoff"
+  ],
+  "test_result": {
+    "executed": true,
+    "tests": 86,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "return_code": 0,
+    "duration_seconds": 5.614,
+    "log": "combined-tests.log"
+  },
+  "earlier_fixture_failure": {
+    "tests": 84,
+    "failures": 1,
+    "cause": "Selected-input fixture did not yet contain a Git repository, so portable doctor rejected it before checking the deliberately missing SDK.",
+    "correction": "Initialized only the synthetic selected-input fixture as Git; no product code or test assertion was changed.",
+    "log": "initial-fixture-tests.log"
+  },
+  "syntax": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/build_unified_apk.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/portable-android.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/install_godot_for_build.sh"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "independent_review": {
+    "reviewer": "parallel CI audit agent",
+    "closed_findings": [
+      "Bind all original command log SHA-256 values",
+      "Require complete exact outstanding policy roster",
+      "Recheck evidence after transfer",
+      "Confine output ancestors without symlinks",
+      "Preserve original actual APK signature verifier and ABI/version/PCK checks"
+    ],
+    "limit": "Static review and focused regression tests; real Gradle, APK and Android execution remain separate."
+  },
+  "capabilities": {
+    "actual_adb_version": "37.0.1-15733141",
+    "adb_devices_exit_code": 0,
+    "connected_devices": [],
+    "dev_kvm": false,
+    "emulator_installed": false,
+    "avd_available": false,
+    "system_images_present": false
+  },
+  "actual_gradle_android_configuration": "NOT_EXECUTED",
+  "new_apk_build": "NOT_EXECUTED",
+  "android_install_and_start": "NOT_EXECUTED",
+  "hardware_arm64_performance": "NOT_EXECUTED",
+  "dual_provider_acceptance": "NOT_ESTABLISHED",
+  "release_accepted": false
+}
