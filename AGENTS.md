@@ -66,3 +66,32 @@ Die technische Ergänzung steht in `docs/engineering/SOURCE_PROVENANCE_CHECKS.md
 Die Host-Anbindung und ihre tatsächlichen Grenzen stehen in `docs/integration/2026-11-30/DUAL_CI_ANDROID_CANDIDATE.md`. `ci/dual-platform-policy.json` legt die Pflichtbereiche fest. Ein Diagnosebau mit originalem GitHub-Checkout muss Produktcommit, Tree und GitLab-Konfigurationscommit getrennt nachweisen; er ersetzt weder Remote-Synchronisierung noch Zweiplattform-, APK- und Gerätefreigabe.
 
 Vor jeder APK-Versionsvergabe `config/android-version-reservations.json` und die aktuellen Läufe/Artefakte beider Plattformen lesen. Laufende fremde Kandidaten nicht mit abweichenden Binärdaten unter derselben Nummer ersetzen. Paketidentität berücksichtigen; eine Reservierung ist kein fertiger Build.
+
+
+## Gemeinsamer nativer Kandidaten- und APK-Bauweg – 30.11.2026
+
+Für beauftragte LUMO-Arbeiten gilt ergänzend
+[docs/architecture/LUMO_CLOUD_APK_BUILD.md](docs/architecture/LUMO_CLOUD_APK_BUILD.md).
+Geeignete lokale und bereits autorisierte Cloud-Umgebungen dürfen denselben
+Bauweg ausführen; verfügbare Ressourcen, reale Kontingente und erlaubte Kosten
+vorher prüfen. RAM-Dateisysteme sind kein zusätzlicher unabhängiger RAM.
+
+- Nativer Kandidat ausschließlich über den vorhandenen nativen Produzenten
+  `tools/cloud/lumo_candidate.py`; Host-APK weiterhin über
+  `scripts/build_unified_apk.sh`. Keine zweite Spiel- oder APK-Pipeline.
+- Ein explizites `--native-candidate` übernimmt das tatsächlich geprüfte PCK
+  nach vollständiger Commit-/Tree-/Ressourcen-/Manifest-/Engine-/Hashprüfung.
+  Der normale Export bleibt der Standard. Der aktive Pin wird nur mit dem
+  gemeinsam festgelegten aktuellen nativen Quellstand geändert.
+- Ein Kandidat bleibt ausdrücklich ohne Gesamtfreigabe. Alle vorhandenen
+  GitHub-/GitLab-, Signatur-, Android-, Speicher-/Upgrade- und
+  Veröffentlichungsprüfungen gelten weiter.
+- Den ursprünglichen Familien-/Testsignierer, die bestehende Paketkennung und
+  kompatible Daten behalten. Keine neue Produktionssignatur. Vor der nächsten
+  Buildnummer Remotezweige, Reservierungen und echte Artefakte erneut lesen.
+- Große Imports und Kompilierungen bei engem Speicher seriell koordinieren.
+  Nur eigene reproduzierbare temporäre Dateien nach Herkunftsprüfung bereinigen;
+  historische Originale erst nach tatsächlich bestätigter Sicherung.
+- Jede arbeitsfähige Stufe sofort auf einem isolierten GitHub-Zweig sichern.
+  Bei Runtimeverlust ausschließlich gesicherte Originalbytes rekonstruieren;
+  kein alter Lauf und keine alte APK gelten als Prüfung des neuen Commits.
