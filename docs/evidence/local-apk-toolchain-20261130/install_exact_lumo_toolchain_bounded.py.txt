@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Install the exact public LUMO Android tools into this task's new temporary area."""
+from pathlib import Path, PurePosixPath
+from urllib.request import Request, urlopen
+import argparse, hashlib, json, os, shutil, subprocess, tarfile, time, zipfile
+
+BASE = Path("/tmp/lumo-android-tools-20261130")
+RESERVE = 2_147_483_648
+PACKAGES = {
+ "jdk17": {"url":"https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz","bytes":193630735,"sha256":"0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4","format":"tar","root":"jdk-17.0.21.1+2","destination":"jdk17","unpacked":332692615},
+ "build-tools": {"url":"https://dl.google.com/android/repository/build-tools_r36_linux.zip","bytes":63737259,"sha256":"5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b","format":"zip","root":"android-16","destination":"android-sdk/build-tools/36.0.0","unpacked":153141817},
+ "ndk": {"url":"https://dl.google.com/android/repository/android-ndk-r28c-linux.zip","bytes":722261334,"sha256":"dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f","format":"zip","root":"android-ndk-r28c","destination":"android-sdk/ndk/28.2.13676358","unpacked":2294132951},
+ "gradle": {"url":"https://github.com/gradle/gradle-distributions/releases/download/v9.1.0/gradle-9.1.0-bin.zip","bytes":134528013,"sha256":"a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806","format":"zip","root":"gradle-9.1.0","destination":"gradle-9.1.0","unpacked":149190038},
+}
+def emit(**data):
+ print(json.dumps(data, sort_keys=True), flush=True)
+
+def memory():
+ for line in Path("/proc/meminfo").read_text().splitlines():
+  if line.startswith("MemAvailable:"):
+   return int(line.split()[1]) * 1024
+ raise RuntimeError("Cannot measure available memory")
+
+def capacity(required, context):
+ free = shutil.disk_usage(BASE).free
+ available = memory()
+ if free < required + 64 * 1024**2 or available < required + RESERVE:
+  raise RuntimeError(f"Bounded install stopped at {context}: required={required}, free={free}, MemAvailable={available}, reserve={RESERVE}")
+ return {"free_bytes":free, "mem_available_bytes":available, "reserve_bytes":RESERVE}
+
+def validate_member(name, expected_root):
+ path = PurePosixPath(name)
+ if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != expected_root:
+  raise RuntimeError("Unexpected public archive path")
+ return path
+
+def checked(command, destination, environment=None):
+ result = subprocess.run(command, capture_output=True, text=True, timeout=45, env=environment)
+ if result.returncode:
+  raise RuntimeError(f"Installed tool failed {command[0]}: {result.returncode}: {result.stderr[:2000]}")
+ return {"command":command,"return_code":result.returncode,"stdout":result.stdout.strip(),"stderr":result.stderr.strip()}
+
+def install(name):
+ p=PACKAGES[name]
+ BASE.mkdir(parents=True, exist_ok=True)
+ if BASE.is_symlink(): raise RuntimeError("Tool root must be an own real directory")
+ target=BASE/p["destination"]
+ if target.exists() or target.is_symlink(): raise RuntimeError("Refusing to overwrite existing tool")
+ downloads=BASE/"downloads"
+ downloads.mkdir(exist_ok=True)
+ archive=downloads/(name+(".tar.gz" if p["format"]=="tar" else ".zip"))
+ stage=BASE/("extract-"+name)
+ if archive.exists() or stage.exists(): raise RuntimeError("Prior partial package needs explicit inspection")
+ observations=[{"phase":"before_download",**capacity(p["bytes"]+p["unpacked"]+32*1024**2,"before download")}]
+ digest=hashlib.sha256()
+ written=0
+ progress=64*1024**2
+ with urlopen(Request(p["url"],headers={"User-Agent":"LUMO-exact-build-toolchain"}),timeout=45) as response, archive.open("xb") as output:
+  while block:=response.read(1024**2):
+   output.write(block)
+   written+=len(block)
+   digest.update(block)
+   if written>=progress:
+    observations.append({"phase":"download","bytes":written,**capacity(p["bytes"]-written+p["unpacked"]+32*1024**2,"during download")})
+    emit(package=name,phase="download",bytes=written,mem_available_bytes=memory())
+    progress+=64*1024**2
+ if written!=p["bytes"] or digest.hexdigest()!=p["sha256"]:
+  raise RuntimeError("Official archive size/SHA-256 mismatch; original retained")
+ if p["format"]=="zip":
+  with zipfile.ZipFile(archive) as z:
+   members=z.infolist()
+   for member in members: validate_member(member.filename,p["root"])
+   unpacked=sum(member.file_size for member in members)
+   blocks=sum((member.file_size+4095)//4096*4096 for member in members)
+  if unpacked!=p["unpacked"]: raise RuntimeError("Unexpected exact ZIP uncompressed size")
+  observations.append({"phase":"before_extract",**capacity(blocks,"before extraction")})
+  stage.mkdir()
+  log=BASE/("extract-"+name+".log")
+  with log.open("xb") as output:
+   process=subprocess.Popen(["unzip","-q",str(archive),"-d",str(stage)],stdout=output,stderr=subprocess.STDOUT)
+   while process.poll() is None:
+    if memory()<RESERVE or shutil.disk_usage(BASE).free<64*1024**2:
+     process.terminate()
+     try: process.wait(timeout=10)
+     except subprocess.TimeoutExpired:
+      process.kill()
+      process.wait()
+     raise RuntimeError("Only own extraction was stopped to retain the shared memory/disk reserve")
+    time.sleep(.25)
+  if process.returncode: raise RuntimeError("Official ZIP extraction/CRC verification failed; log and archive retained")
+ else:
+  with tarfile.open(archive) as z:
+   members=z.getmembers()
+   for member in members: validate_member(member.name,p["root"])
+   unpacked=sum(member.size for member in members if member.isfile())
+   blocks=sum((member.size+4095)//4096*4096 for member in members if member.isfile())
+   if unpacked!=p["unpacked"]: raise RuntimeError("Unexpected exact TAR uncompressed size")
+   observations.append({"phase":"before_extract",**capacity(blocks,"before extraction")})
+   stage.mkdir()
+   for member in members:
+    if memory()<RESERVE: raise RuntimeError("Shared memory reserve reached; partial own extraction retained")
+    z.extract(member,stage,filter="data")
+ extracted=stage/p["root"]
+ for current,directories,files in os.walk(extracted):
+  for leaf in directories+files:
+   node=Path(current)/leaf
+   if node.is_symlink() and not node.resolve().is_relative_to(extracted.resolve()):
+    raise RuntimeError("Archive symlink escapes its installation")
+ target.parent.mkdir(parents=True,exist_ok=True)
+ extracted.rename(target)
+ stage.rmdir()
+ if name=="jdk17": verification=checked([str(target/"bin/java"),"-version"],target)
+ elif name=="ndk": verification=checked([str(target/"toolchains/llvm/prebuilt/linux-x86_64/bin/clang"),"--version"],target)
+ elif name=="build-tools": verification=checked([str(target/"aapt"),"version"],target)
+ else:
+  actual_jars=sorted(target.glob("lib/gradle-launcher-9.1.0.jar"))
+  if len(actual_jars)!=1 or not (target/"bin/gradle").is_file(): raise RuntimeError("Exact Gradle distribution is incomplete")
+  verification={"status":"all_archive_members_crc_checked","gradle_executed":False,"launcher_jar":str(actual_jars[0])}
+ if name in ("ndk","build-tools"):
+  expected="28.2.13676358" if name=="ndk" else "36.0.0"
+  props=(target/"source.properties").read_text()
+  if not any(line.split("=",1)[0].strip()=="Pkg.Revision" and line.split("=",1)[1].strip()==expected for line in props.splitlines() if "=" in line):
+   raise RuntimeError("Installed Android tool version mismatch")
+ record={"schema":"lumo.local-toolchain-install/v1","package":name,"official_source":p,"archive_sha256":digest.hexdigest(),"archive_bytes":written,"uncompressed_bytes":unpacked,"allocated_blocks_estimate":blocks,"installation":str(target),"verification":verification,"capacity":observations,"completed_resources":{"free_bytes":shutil.disk_usage(BASE).free,"mem_available_bytes":memory()},"own_archive_removed_after_verification":True}
+ evidence=BASE/"evidence"
+ evidence.mkdir(exist_ok=True)
+ (evidence/(name+".json")).write_text(json.dumps(record,indent=2)+"\n")
+ archive.unlink()
+ emit(package=name,phase="installed",directory=str(target),sha256=digest.hexdigest(),verification=verification,free_bytes=shutil.disk_usage(BASE).free,mem_available_bytes=memory())
+if __name__=="__main__":
+ parser=argparse.ArgumentParser()
+ parser.add_argument("package",choices=PACKAGES)
+ install(parser.parse_args().package)

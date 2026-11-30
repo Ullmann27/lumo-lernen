@@ -1,0 +1,54 @@
+from pathlib import Path
+import hashlib,json,os,shutil,stat,subprocess
+base=Path('/tmp/lumo-android-tools-20261130')
+destination_root=Path('/workspace/scratch/a419059a55eb/android-tools-on-disk')
+if destination_root.exists(): raise SystemExit('New own target already exists; inspect rather than overwrite')
+destination_root.mkdir()
+def inventory(root):
+ rows=[]
+ for p in sorted(root.rglob('*')):
+  rel=p.relative_to(root).as_posix()
+  mode=stat.S_IMODE(p.lstat().st_mode)
+  if p.is_symlink():
+   target=os.readlink(p)
+   if not p.resolve().is_relative_to(root.resolve()): raise RuntimeError('Escaping tool symlink')
+   rows.append({'path':rel,'mode':mode,'type':'symlink','target':target})
+  elif p.is_file():
+   with p.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+   rows.append({'path':rel,'mode':mode,'type':'file','bytes':p.stat().st_size,'sha256':digest})
+  elif p.is_dir(): rows.append({'path':rel,'mode':mode,'type':'directory'})
+  else: raise RuntimeError('Unexpected tool filesystem entry')
+ return rows
+def object_hash(data):
+ return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def resources():
+ mem={}
+ for l in Path('/proc/meminfo').read_text().splitlines():
+  if l.split(':')[0] in ('MemAvailable','Shmem'): mem[l.split(':')[0]]=int(l.split()[1])*1024
+ return {'memory':mem,'workspace_free':shutil.disk_usage('/workspace').free,'tmp_free':shutil.disk_usage('/tmp').free}
+record={'schema':'lumo.verified-private-tool-relocation/v1','before':resources(),'tools':[]}
+for name in ['jdk17','gradle-9.1.0']:
+ source=base/name
+ dest=destination_root/name
+ if not source.is_dir() or source.is_symlink() or dest.exists(): raise RuntimeError('Unexpected own relocation source/target')
+ before=inventory(source)
+ needed=sum(x.get('bytes',0) for x in before)
+ if shutil.disk_usage(destination_root).free<needed+512*1024**2: raise RuntimeError('Insufficient disk reserve for verified relocation')
+ shutil.copytree(source,dest,symlinks=True)
+ after=inventory(dest)
+ if after!=before: raise RuntimeError('Copied bytes/modes/links differ; preserve both copies')
+ shutil.rmtree(source)
+ source.symlink_to(dest,target_is_directory=True)
+ if inventory(source)!=before: raise RuntimeError('Private compatibility symlink did not retain exact tool files')
+ entry={'package':name,'previous_private_path':str(source),'real_disk_path':str(dest),'files':len([x for x in before if x['type']=='file']),'file_bytes':needed,'inventory_sha256':object_hash(before),'after_inventory_sha256':object_hash(after),'identical':True}
+ record['tools'].append(entry)
+ (destination_root/(name+'-file-inventory.json')).write_text(json.dumps(before,indent=2)+'\n')
+ print(json.dumps(entry),flush=True)
+java=subprocess.run([str(base/'jdk17/bin/java'),'-version'],capture_output=True,text=True,timeout=30)
+if java.returncode: raise RuntimeError('JDK did not execute after byte-identical relocation')
+record['java_verification']={'exit_code':java.returncode,'stderr':java.stderr.strip()}
+record['after']=resources()
+record['gradle_executed']=False
+(destination_root/'relocation-proof.json').write_text(json.dumps(record,indent=2)+'\n')
+(base/'evidence/relocation-proof.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2),flush=True)

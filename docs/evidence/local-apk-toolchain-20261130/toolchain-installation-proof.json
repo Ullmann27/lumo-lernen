@@ -1,0 +1,355 @@
+{
+  "build-tools.json": {
+    "schema": "lumo.local-toolchain-install/v1",
+    "package": "build-tools",
+    "official_source": {
+      "url": "https://dl.google.com/android/repository/build-tools_r36_linux.zip",
+      "bytes": 63737259,
+      "sha256": "5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b",
+      "format": "zip",
+      "root": "android-16",
+      "destination": "android-sdk/build-tools/36.0.0",
+      "unpacked": 153141817
+    },
+    "archive_sha256": "5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b",
+    "archive_bytes": 63737259,
+    "uncompressed_bytes": 153141817,
+    "allocated_blocks_estimate": 153497600,
+    "installation": "/tmp/lumo-android-tools-20261130/android-sdk/build-tools/36.0.0",
+    "verification": {
+      "command": [
+        "/tmp/lumo-android-tools-20261130/android-sdk/build-tools/36.0.0/aapt",
+        "version"
+      ],
+      "return_code": 0,
+      "stdout": "Android Asset Packaging Tool, v0.2-13193326",
+      "stderr": ""
+    },
+    "capacity": [
+      {
+        "phase": "before_download",
+        "free_bytes": 4877103104,
+        "mem_available_bytes": 8103190528,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "before_extract",
+        "free_bytes": 4813275136,
+        "mem_available_bytes": 7733780480,
+        "reserve_bytes": 2147483648
+      }
+    ],
+    "completed_resources": {
+      "free_bytes": 4659855360,
+      "mem_available_bytes": 7584866304
+    },
+    "own_archive_removed_after_verification": true
+  },
+  "gradle.json": {
+    "schema": "lumo.local-toolchain-install/v1",
+    "package": "gradle",
+    "official_source": {
+      "url": "https://github.com/gradle/gradle-distributions/releases/download/v9.1.0/gradle-9.1.0-bin.zip",
+      "bytes": 134528013,
+      "sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806",
+      "format": "zip",
+      "root": "gradle-9.1.0",
+      "destination": "gradle-9.1.0",
+      "unpacked": 149190038
+    },
+    "archive_sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806",
+    "archive_bytes": 134528013,
+    "uncompressed_bytes": 149190038,
+    "allocated_blocks_estimate": 149815296,
+    "installation": "/tmp/lumo-android-tools-20261130/gradle-9.1.0",
+    "verification": {
+      "status": "all_archive_members_crc_checked",
+      "gradle_executed": false,
+      "launcher_jar": "/tmp/lumo-android-tools-20261130/gradle-9.1.0/lib/gradle-launcher-9.1.0.jar"
+    },
+    "capacity": [
+      {
+        "phase": "before_download",
+        "free_bytes": 2409504768,
+        "mem_available_bytes": 4189704192,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 67108864,
+        "free_bytes": 2342395904,
+        "mem_available_bytes": 4412563456,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 134217728,
+        "free_bytes": 2275287040,
+        "mem_available_bytes": 4229861376,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "before_extract",
+        "free_bytes": 2274975744,
+        "mem_available_bytes": 4230123520,
+        "reserve_bytes": 2147483648
+      }
+    ],
+    "completed_resources": {
+      "free_bytes": 2125160448,
+      "mem_available_bytes": 4007329792
+    },
+    "own_archive_removed_after_verification": true
+  },
+  "jdk17.json": {
+    "schema": "lumo.local-toolchain-install/v1",
+    "package": "jdk17",
+    "official_source": {
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "bytes": 193630735,
+      "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+      "format": "tar",
+      "root": "jdk-17.0.21.1+2",
+      "destination": "jdk17",
+      "unpacked": 332692615
+    },
+    "archive_sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+    "archive_bytes": 193630735,
+    "uncompressed_bytes": 332692615,
+    "allocated_blocks_estimate": 333131776,
+    "installation": "/tmp/lumo-android-tools-20261130/jdk17",
+    "verification": {
+      "command": [
+        "/tmp/lumo-android-tools-20261130/jdk17/bin/java",
+        "-version"
+      ],
+      "return_code": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)"
+    },
+    "capacity": [
+      {
+        "phase": "before_download",
+        "free_bytes": 5210546176,
+        "mem_available_bytes": 8205942784,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 67108864,
+        "free_bytes": 5143134208,
+        "mem_available_bytes": 8292782080,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 134217728,
+        "free_bytes": 5076025344,
+        "mem_available_bytes": 8241840128,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "before_extract",
+        "free_bytes": 5016608768,
+        "mem_available_bytes": 8177004544,
+        "reserve_bytes": 2147483648
+      }
+    ],
+    "completed_resources": {
+      "free_bytes": 4683476992,
+      "mem_available_bytes": 7816200192
+    },
+    "own_archive_removed_after_verification": true
+  },
+  "ndk.json": {
+    "schema": "lumo.local-toolchain-install/v1",
+    "package": "ndk",
+    "official_source": {
+      "url": "https://dl.google.com/android/repository/android-ndk-r28c-linux.zip",
+      "bytes": 722261334,
+      "sha256": "dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f",
+      "format": "zip",
+      "root": "android-ndk-r28c",
+      "destination": "android-sdk/ndk/28.2.13676358",
+      "unpacked": 2294132951
+    },
+    "archive_sha256": "dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f",
+    "archive_bytes": 722261334,
+    "uncompressed_bytes": 2294132951,
+    "allocated_blocks_estimate": 2313740288,
+    "installation": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358",
+    "verification": {
+      "command": [
+        "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin",
+      "stderr": ""
+    },
+    "capacity": [
+      {
+        "phase": "before_download",
+        "free_bytes": 4723589120,
+        "mem_available_bytes": 8037232640,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 67108864,
+        "free_bytes": 4656480256,
+        "mem_available_bytes": 7954448384,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 134217728,
+        "free_bytes": 4589371392,
+        "mem_available_bytes": 7891574784,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 201326592,
+        "free_bytes": 4522262528,
+        "mem_available_bytes": 7843442688,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 268435456,
+        "free_bytes": 4455153664,
+        "mem_available_bytes": 7776088064,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 335544320,
+        "free_bytes": 4388044800,
+        "mem_available_bytes": 7708557312,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 402653184,
+        "free_bytes": 4320935936,
+        "mem_available_bytes": 7642177536,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 469762048,
+        "free_bytes": 4253827072,
+        "mem_available_bytes": 7573889024,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 536870912,
+        "free_bytes": 4186718208,
+        "mem_available_bytes": 7507894272,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 603979776,
+        "free_bytes": 4119609344,
+        "mem_available_bytes": 7440154624,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "download",
+        "bytes": 671088640,
+        "free_bytes": 4052500480,
+        "mem_available_bytes": 7372021760,
+        "reserve_bytes": 2147483648
+      },
+      {
+        "phase": "before_extract",
+        "free_bytes": 4001239040,
+        "mem_available_bytes": 7299346432,
+        "reserve_bytes": 2147483648
+      }
+    ],
+    "completed_resources": {
+      "free_bytes": 1687642112,
+      "mem_available_bytes": 4725977088
+    },
+    "own_archive_removed_after_verification": true
+  },
+  "neutral-sdk-references.json": {
+    "sdk_root": "/tmp/lumo-android-tools-20261130/android-sdk",
+    "neutral_read_references": {
+      "/tmp/lumo-android-tools-20261130/android-sdk/platforms/android-36": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platforms/android-36",
+      "/tmp/lumo-android-tools-20261130/android-sdk/cmdline-tools/latest": "/workspace/scratch/4b4db79c455b/toolchain/sdk/cmdline-tools/latest",
+      "/tmp/lumo-android-tools-20261130/android-sdk/platform-tools": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platform-tools"
+    },
+    "license_files_copied": [
+      "android-googletv-license",
+      "android-googlexr-license",
+      "android-sdk-arm-dbt-license",
+      "android-sdk-license",
+      "android-sdk-preview-license",
+      "google-gdk-license",
+      "microxr-sysimage-license",
+      "mips-android-sysimage-license"
+    ],
+    "foreign_toolchain_modified": false
+  },
+  "relocation-proof.json": {
+    "schema": "lumo.verified-private-tool-relocation/v1",
+    "before": {
+      "memory": {
+        "MemAvailable": 3124629504,
+        "Shmem": 4175241216
+      },
+      "workspace_free": 1931763712,
+      "tmp_free": 2259374080
+    },
+    "tools": [
+      {
+        "package": "jdk17",
+        "previous_private_path": "/tmp/lumo-android-tools-20261130/jdk17",
+        "real_disk_path": "/workspace/scratch/a419059a55eb/android-tools-on-disk/jdk17",
+        "files": 246,
+        "file_bytes": 332692615,
+        "inventory_sha256": "44aa4b6d3a638d8d07d3d08954b2202555634f420a4bddeb9b0a0b2b996ed2ab",
+        "after_inventory_sha256": "44aa4b6d3a638d8d07d3d08954b2202555634f420a4bddeb9b0a0b2b996ed2ab",
+        "identical": true
+      },
+      {
+        "package": "gradle-9.1.0",
+        "previous_private_path": "/tmp/lumo-android-tools-20261130/gradle-9.1.0",
+        "real_disk_path": "/workspace/scratch/a419059a55eb/android-tools-on-disk/gradle-9.1.0",
+        "files": 307,
+        "file_bytes": 149190038,
+        "inventory_sha256": "9e04576421ac15d34a9c70fb82d36f29b036c6c77edf02b5f3578bb3c551e8c1",
+        "after_inventory_sha256": "9e04576421ac15d34a9c70fb82d36f29b036c6c77edf02b5f3578bb3c551e8c1",
+        "identical": true
+      }
+    ],
+    "java_verification": {
+      "exit_code": 0,
+      "stderr": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)"
+    },
+    "after": {
+      "memory": {
+        "MemAvailable": 4338839552,
+        "Shmem": 3692421120
+      },
+      "workspace_free": 1448259584,
+      "tmp_free": 2742288384
+    },
+    "gradle_executed": false
+  },
+  "ndk_full_file_manifest": {
+    "path": "ndk28.2-file-manifest.json.gz",
+    "json_sha256": "01a2f2b1c3a9cad876c57fc1969092bf4d615bf4bdcbc2bc03d51fb8c9b0bdb1",
+    "gzip_sha256": "2746094b42c57c3023ed17843c6760c3acebca9962f1374ba1d1d8dde27ff996",
+    "gzip_bytes": 415333,
+    "entries": 8995,
+    "file_count": 8414,
+    "total_file_bytes": 2294132384,
+    "root": "/tmp/lumo-android-tools-20261130/android-sdk/ndk/28.2.13676358"
+  }
+}
