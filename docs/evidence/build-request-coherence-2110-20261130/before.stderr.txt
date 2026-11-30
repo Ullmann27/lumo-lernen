@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a5882150dbbb/lumo-request-coherence-2110/scripts/verify_test_apk_candidate.py", line 177, in <module>
+    main()
+  File "/workspace/scratch/a5882150dbbb/lumo-request-coherence-2110/scripts/verify_test_apk_candidate.py", line 162, in main
+    result = source_identity(args.root, args.expected_commit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a5882150dbbb/lumo-request-coherence-2110/scripts/verify_test_apk_candidate.py", line 46, in source_identity
+    require(requested.get('version') == f'{version_name}+{version_code}',
+  File "/workspace/scratch/a5882150dbbb/lumo-request-coherence-2110/scripts/verify_test_apk_candidate.py", line 27, in require
+    raise ValueError(message)
+ValueError: Test-APK request version differs from pubspec.yaml
