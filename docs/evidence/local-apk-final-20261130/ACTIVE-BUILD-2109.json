@@ -1,0 +1,18 @@
+{
+  "schema": "lumo.active-build/v1",
+  "started_at": "2026-11-30T10:06:02Z",
+  "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+  "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "version": "0.15.23+2109",
+  "producer": "existing scripts/build_unified_apk.sh with strict native-candidate import",
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "workspace": "/workspace/library-files/lumo-production-a5882150/host",
+  "log": "build/local-apk-final-evidence/apk-build-2109.log",
+  "status": "running",
+  "release_accepted": false,
+  "instruction_for_parallel_work": "Check the actual process result and outputs before starting another 2109 binary build. This status file alone is not a live lease or an APK proof."
+}
