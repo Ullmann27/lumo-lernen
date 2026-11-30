@@ -159,6 +159,12 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
     require(policy.get("repository") == NATIVE_REPOSITORY, "Wrong native policy repository")
     gate = provenance_module()
     source, inventory = gate.collect_source(native_root, policy)
+    required_pending_checks = [
+        {"id": item["id"], "github": "not_supplied", "gitlab": "not_supplied"}
+        for item in policy["required_checks"]
+    ]
+    require(acceptance.get("checks") == required_pending_checks,
+            "Native candidate omitted or relabelled an outstanding policy check")
     require(source == record.get("source") and source["commit"] == expected.get("revision")
             and record.get("requested_commit") == source["commit"],
             "Native candidate source differs from the complete exact pinned checkout")
@@ -170,6 +176,10 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
             "Native engine differs from the Android host")
     inventory_path = bound_file(candidate_root, record.get("source_manifest"), "source-files.json")
     require(read_json(inventory_path, list) == inventory, "Native source manifest differs")
+    proof_bindings = {
+        "candidate.json": record_digest,
+        "source-files.json": record["source_manifest"]["sha256"],
+    }
 
     artifact = record.get("artifact", {})
     require(artifact.get("kind") == "pck" and artifact.get("source_commit") == source["commit"],
@@ -210,6 +220,11 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
                 and result.get("timed_out") is False, "Native command did not complete: " + step)
         log = regular_file(candidate_root, "checks/pck-export-boot/" + step + ".log")
         require(log.stat().st_size > 0, "Original native command log is empty")
+        log_sha256 = result.get("log_sha256")
+        require(isinstance(log_sha256, str) and HEX64.fullmatch(log_sha256) is not None
+                and digest(log) == log_sha256,
+                "Original native command log digest differs: " + step)
+        proof_bindings["checks/pck-export-boot/" + step + ".log"] = log_sha256
 
     proof = candidate_root / "checks/pck-export-boot"
     original_result = read_json(regular_file(candidate_root, "checks/pck-export-boot/result.json"))
@@ -221,14 +236,21 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
             and digest(probe) == digest(regular_file(native_root, "tools/ci/native_pck_boot_probe.gd")),
             "Native runtime report or original probe changed")
     validate_original_boot(native_root, proof)
+    proof_bindings.update({
+        "lumo3d.pck": artifact["sha256"],
+        "lumo_game_source.json": record["source_sidecar"]["sha256"],
+        "checks/pck-export-boot/result.json": digest(proof / "result.json"),
+        "checks/pck-export-boot/boot-runtime.json": minimum["boot_runtime_sha256"],
+        "checks/pck-export-boot/native_pck_boot_probe.gd": minimum["boot_probe_sha256"],
+    })
 
     assets = host_root / "android/app/src/main/assets"
     copy_unchanged(pack, assets / "lumo_game.pck", artifact["sha256"])
     copy_unchanged(sidecar_path, assets / "lumo_game_source.json", record["source_sidecar"]["sha256"])
     after, after_inventory = gate.collect_source(native_root, policy)
-    require(after == source and after_inventory == inventory and digest(record_path) == record_digest
-            and digest(pack) == artifact["sha256"]
-            and digest(sidecar_path) == record["source_sidecar"]["sha256"],
+    require(after == source and after_inventory == inventory
+            and all(digest(regular_file(candidate_root, relative)) == expected_digest
+                    for relative, expected_digest in proof_bindings.items()),
             "Native candidate or source changed during import")
     receipt = {
         "schema": "game.host-native-candidate-import/v1",
@@ -251,3 +273,4 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
         with destination.open("x", encoding="utf-8") as stream:
             stream.write(payload)
     return receipt
+

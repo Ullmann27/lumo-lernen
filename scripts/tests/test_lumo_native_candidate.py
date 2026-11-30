@@ -49,7 +49,8 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
             "gitlab_projects": [{"id": 1, "path": "synthetic/native"}],
             "github_workflow_path": ".github/workflows/synthetic.yml",
             "engine": {"version": "4.6.3.stable.synthetic", "binary_sha256": "a" * 64},
-            "required_checks": [{"id": "synthetic", "scope": "Boundary fixture, no game acceptance"}],
+            "required_checks": [{"id": "synthetic", "scope": "Boundary fixture, no game acceptance"},
+                                {"id": "synthetic-second", "scope": "Roster completeness fixture"}],
             "required_artifact_kinds": ["pck"], "require_fresh_import": True,
             "resources_prefixes": ["assets/"], "dependency_globs": ["project.godot"],
         }
@@ -93,7 +94,9 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
             "source_integrity": {"passed": True},
             "boot_runtime_sha256": candidate.digest(proof / "boot-runtime.json"),
             "boot_probe_sha256": candidate.digest(proof / "native_pck_boot_probe.gd"),
-            **{step: {"exit_code": 0, "timed_out": False} for step in ("import", "export", "boot")},
+            **{step: {"exit_code": 0, "timed_out": False,
+                      "log_sha256": candidate.digest(proof / (step + ".log"))}
+               for step in ("import", "export", "boot")},
         }
         self.sidecar = {
             "repository": candidate.NATIVE_URL, "revision": self.source["commit"], "tree": self.source["tree"],
@@ -107,7 +110,11 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
             "schema": "game.native-candidate/v1", "status": "candidate_available", "release_accepted": False,
             "requested_commit": self.source["commit"], "source": self.source,
             "policy_sha256": self.gate.object_sha256(self.policy), "engine": self.policy["engine"],
-            "full_acceptance": {"status": "blocked", "release_accepted": False, "required_providers": ["github", "gitlab"]},
+            "full_acceptance": {
+                "status": "blocked", "release_accepted": False, "required_providers": ["github", "gitlab"],
+                "checks": [{"id": item["id"], "github": "not_supplied", "gitlab": "not_supplied"}
+                           for item in self.policy["required_checks"]],
+            },
             "artifact": artifact, "source_manifest": self.descriptor("source-files.json"),
             "source_sidecar": self.descriptor("lumo_game_source.json"), "minimum_runtime": self.minimum,
         }
@@ -225,7 +232,10 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
             self.invoke()
 
     def test_original_log_errors_are_not_accepted_by_a_passing_result(self):
-        (self.output / "checks/pck-export-boot/export.log").write_text("SCRIPT ERROR: synthetic failure\n")
+        log = self.output / "checks/pck-export-boot/export.log"
+        log.write_text("SCRIPT ERROR: synthetic failure\n")
+        self.minimum["export"]["log_sha256"] = candidate.digest(log)
+        self.save()
         with self.assertRaisesRegex(ValueError, "runtime evidence rejected"):
             self.invoke()
 
@@ -267,5 +277,63 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
         self.assertFalse((self.host / "build-proof/NATIVE-CANDIDATE-IMPORT.json").exists())
 
 
+    def test_harmless_changes_to_each_original_log_are_rejected(self):
+        for step in ("import", "export", "boot"):
+            with self.subTest(step=step):
+                log = self.output / "checks/pck-export-boot" / (step + ".log")
+                original = log.read_bytes()
+                log.write_bytes(original + b"Harmless appended line\n")
+                with self.assertRaisesRegex(ValueError, "log digest differs"):
+                    self.invoke()
+                log.write_bytes(original)
+
+    def test_original_log_digest_cannot_be_omitted(self):
+        self.minimum["import"].pop("log_sha256")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "log digest differs"):
+            self.invoke()
+
+    def test_empty_outstanding_check_roster_is_rejected(self):
+        self.record["full_acceptance"]["checks"] = []
+        self.save()
+        with self.assertRaisesRegex(ValueError, "outstanding policy check"):
+            self.invoke()
+
+    def test_shortened_outstanding_check_roster_is_rejected(self):
+        self.record["full_acceptance"]["checks"].pop()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "outstanding policy check"):
+            self.invoke()
+
+    def test_duplicated_outstanding_check_cannot_replace_another_scope(self):
+        checks = self.record["full_acceptance"]["checks"]
+        checks[1] = dict(checks[0])
+        self.save()
+        with self.assertRaisesRegex(ValueError, "outstanding policy check"):
+            self.invoke()
+
+    def test_candidate_cannot_relabel_a_provider_check_as_passed(self):
+        self.record["full_acceptance"]["checks"][0]["github"] = "passed"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "outstanding policy check"):
+            self.invoke()
+
+    def test_proof_log_change_during_transfer_is_rejected(self):
+        original = candidate.copy_unchanged
+        calls = 0
+        def copy_then_change(*args):
+            nonlocal calls
+            original(*args)
+            calls += 1
+            if calls == 1:
+                with (self.output / "checks/pck-export-boot/import.log").open("a") as stream:
+                    stream.write("Harmless concurrent change\n")
+        with mock.patch.object(candidate, "copy_unchanged", side_effect=copy_then_change):
+            with self.assertRaisesRegex(ValueError, "changed during import"):
+                self.invoke()
+        self.assertFalse((self.host / "build-proof/NATIVE-CANDIDATE-IMPORT.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
+
