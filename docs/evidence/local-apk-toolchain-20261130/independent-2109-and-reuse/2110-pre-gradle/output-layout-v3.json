@@ -1,0 +1,168 @@
+{
+  "schema": "lumo.generated-output-layout/v3",
+  "status": "layout_ready_resource_gate_checked_without_resume",
+  "source_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "phase_sha256": "c4d4e00be4bfac94d8e7bd449f7af530c2b68e103209e5b0f7674e1d0ded8176",
+  "original_production_index_sha256": "4e766821f1c148d739161741c9b083decb291afb1b624f7726ca6222a8962bcc",
+  "tracked_source_unchanged": true,
+  "original_product_paths_unmodified": true,
+  "release_accepted": false,
+  "outputs": {
+    "workspace_build": "/workspace/scratch/a419059a55eb/lumo-host-2110-build",
+    "workspace_assets": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/intermediates/assets",
+    "dart_build": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/dart-flutter-build",
+    "ram_compressed_assets": "/run/lumo-host-2110-output/compressed-assets",
+    "ram_flutter_apk": "/run/lumo-host-2110-output/flutter-apk",
+    "ram_dist": "/run/lumo-host-current-20261130/dist",
+    "production_new_root": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110",
+    "production_flutter_intermediates": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/flutter-intermediates",
+    "production_new_wrapper": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/gradle-wrapper-bin",
+    "ram_native_symbol_tables": "/run/lumo-host-2110-output/native-symbol-tables"
+  },
+  "regular_source_assets_preserved": "/run/lumo-host-current-20261130/android/app/src/main/assets",
+  "memory_model": {
+    "measured_old_full_build_bytes": 4046598144,
+    "future_workspace_growth_bytes": 2386563072,
+    "production_generated_peak_bytes": 392486912,
+    "production_limit_bytes": 393000000,
+    "compiling_future_ram_outputs_bytes": 1445634048,
+    "old_measured_own_process_peak_bytes": 2682867712,
+    "paused_process_bytes": 23056384,
+    "additional_process_reservation_bytes": 2659811328,
+    "memory_safety_reserve_bytes": 1000000000,
+    "required_pre_resume_mem_available_bytes": 5177655376,
+    "documented_pre_resume_threshold_bytes": 5178000000,
+    "post_compile_dist_copy_bytes": 738343334,
+    "workspace_minimum_remaining_reserve_bytes": 250000000,
+    "production_minimum_remaining_reserve_bytes": 100000000,
+    "sequence": [
+      "original Gradle/Flutter build returns",
+      "source unchanged check",
+      "original full APK/signature/PCK validation finishes",
+      "ordinary cp to dist",
+      "hash and source-bound provenance"
+    ],
+    "caveat": "Observed previous candidate sizes are planning evidence, not a promise of this build size. The existing outer process monitor retains its original resource-stop floors.",
+    "historical_outputs_not_produced_by_original_apk_builder": [
+      {
+        "path": "build/unit_test_assets",
+        "bytes_deducted_from_original_budget": 87629824,
+        "basis": "Original builder runs only Python icon unittest, not Flutter test; fresh output has no unit-test assets"
+      },
+      {
+        "path": "build/test_cache",
+        "bytes_deducted_from_original_budget": 71860224,
+        "basis": "Original builder does not run Flutter unit tests; fresh output has no test compilation cache"
+      },
+      {
+        "path": "build/local-apk-final-evidence",
+        "bytes_deducted_from_original_budget": 8994816,
+        "basis": "Historical independent diagnostic evidence, not an output of build_unified_apk.sh"
+      },
+      {
+        "path": ".dart_tool/flutter_build/0c8e86031b12d3c9c227680aaed9d4fe",
+        "bytes_deducted_from_original_budget": 106389504,
+        "basis": "Measured separate historical dual-ABI AOT fingerprint with android-x64 and android-arm64 stamps; current original builder requests android-arm64 only; previous ARM64-only fingerprint50cf8ed remains in model"
+      }
+    ],
+    "previous_future_workspace_growth_bytes": 2697887744,
+    "additional_ram_native_symbol_tables_budget_bytes": 40000000,
+    "additional_ram_dart_hooks_budget_bytes": 32210000,
+    "required_workspace_free_bytes": 2636563072,
+    "required_production_free_bytes": 493000000
+  },
+  "no_daemon_configuration": {
+    "path": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/gradle.properties",
+    "sha256": "02cb956225628558e9eb34ca4d435df0a7fd859eae10b367fd42680932425f46",
+    "daemon": false,
+    "kotlin_execution": "in-process",
+    "workers": 1,
+    "jvm_xmx_mib": 1536
+  },
+  "verifier_memory_observation": {
+    "whole_apk_read": false,
+    "largest_read": "one embedded PCK, 479107220 bytes; APK libraries/voice weights individually",
+    "external_signer_precedes_python_pck_read": true,
+    "dist_copy_starts_after_verifier_exit_zero": true,
+    "jvm_exit_must_be_observed": true
+  },
+  "unchanged_original_code": {
+    "scripts/build_unified_apk.sh": {
+      "bytes": 5612,
+      "sha256": "3f9de05c485b32e931370a9ff2403b6056c71d5802609c69fdd323168dffff03"
+    },
+    "scripts/verify_unified_apk.py": {
+      "bytes": 13676,
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620"
+    },
+    "scripts/verify_android_apk.py": {
+      "bytes": 3688,
+      "sha256": "1914f1294f618653c23ab54d9bdaf3e69cf74e4050c2a7ade97486345addbbdc"
+    },
+    "scripts/LumoApkCertificateVerifier.java": {
+      "bytes": 2007,
+      "sha256": "caf87af2279cf8d6d453487b39bc240e8a56feb4d021e0c221c8f48064bd82ca"
+    },
+    "scripts/package_notices.py": {
+      "bytes": 6926,
+      "sha256": "2a0a2bc6bd4ccd4f6aedc92b91349aceee0f44f6d5d0f2008f81c105c9c156ce"
+    }
+  },
+  "resources_before": {
+    "at": "2026-11-30T12:17:13.442782+00:00",
+    "mem_available_bytes": 5340934144,
+    "free_bytes": {
+      "/workspace": 2656063488,
+      "/run": 4407910400,
+      "/tmp": 1886994432,
+      "/workspace/library-files/lumo-production-a5882150": 499372032
+    }
+  },
+  "resources_after": {
+    "at": "2026-11-30T12:21:01.319205+00:00",
+    "mem_available_bytes": 5346381824,
+    "free_bytes": {
+      "/workspace": 2357661696,
+      "/run": 4407844864,
+      "/tmp": 1886769152,
+      "/workspace/library-files/lumo-production-a5882150": 499339264
+    }
+  },
+  "changes": [
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/intermediates/assets",
+      "action": "own empty output symlink replaced by real directory"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/.dart_tool/flutter_build",
+      "action": "new generated output symlink; package_config stays in real parent"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/intermediates/flutter",
+      "action": "new generated output symlink to separate owned volume directory"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/wrapper/dists/gradle-9.1.0-bin",
+      "action": "atomically retargeted only own new empty BIN cache key; official wrapper download/verification/extraction is still required"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/intermediates/native_symbol_tables",
+      "action": "new own generated output-parent symlink; no existing data or required resources removed"
+    }
+  ],
+  "forbidden_changes_not_performed": [
+    "no APK or source asset omission",
+    "no original tool/cache entry replacement",
+    "no wrapper .ok fabrication",
+    "no original production source/build/dist changes",
+    "no signer changes",
+    "no quality gate changes"
+  ],
+  "previous_layout_sha256": "225f7f403d324d1b222a0c6811690d0ddb343ccd5d27654daaa595077f30c121",
+  "start_gate_observation": {
+    "ram": true,
+    "workspace": false,
+    "production_volume": true,
+    "resumed": false
+  }
+}

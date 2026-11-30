@@ -1,0 +1,44 @@
+from pathlib import Path
+import os,json,hashlib,datetime,subprocess
+root=Path('/workspace/scratch/a419059a55eb/game-policy')
+work=root.parent/'lumo-host-2110-build'
+ram=Path('/run/lumo-host-2110-output')
+host=Path('/run/lumo-host-current-20261130')
+control=Path('/run/lumo-host-2110-control')
+src=root/'2110-output-layout-v2.json'
+data=json.loads(src.read_text())
+if (control/'resume.json').exists() or (control/'build-result.json').exists():raise RuntimeError('Expected paused original build')
+target=ram/'native-symbol-tables'
+link=work/'app/intermediates/native_symbol_tables'
+for p in [target,link]:
+ if p.exists() or p.is_symlink():raise RuntimeError('Target already exists: '+str(p))
+target.mkdir()
+os.symlink(str(target),link)
+if subprocess.run(['git','diff','--quiet','HEAD','--'],cwd=host).returncode:raise RuntimeError('Tracked source changed')
+data['schema']='lumo.generated-output-layout/v3'
+data['previous_layout_sha256']=hashlib.sha256(src.read_bytes()).hexdigest()
+data['outputs']['ram_native_symbol_tables']=str(target)
+data['changes'].append({'path':str(link),'action':'new own generated output-parent symlink; no existing data or required resources removed'})
+model=data['memory_model']
+model['historical_outputs_not_produced_by_original_apk_builder']=[
+ {'path':'build/unit_test_assets','bytes_deducted_from_original_budget':87629824,'basis':'Original builder runs only Python icon unittest, not Flutter test; fresh output has no unit-test assets'},
+ {'path':'build/test_cache','bytes_deducted_from_original_budget':71860224,'basis':'Original builder does not run Flutter unit tests; fresh output has no test compilation cache'},
+ {'path':'build/local-apk-final-evidence','bytes_deducted_from_original_budget':8994816,'basis':'Historical independent diagnostic evidence, not an output of build_unified_apk.sh'},
+ {'path':'.dart_tool/flutter_build/0c8e86031b12d3c9c227680aaed9d4fe','bytes_deducted_from_original_budget':106389504,'basis':'Measured separate historical dual-ABI AOT fingerprint with android-x64 and android-arm64 stamps; current original builder requests android-arm64 only; previous ARM64-only fingerprint50cf8ed remains in model'}]
+model['previous_future_workspace_growth_bytes']=model['future_workspace_growth_bytes']
+model['future_workspace_growth_bytes']=2697887744-87629824-71860224-8994816-106389504-36450304
+model['additional_ram_native_symbol_tables_budget_bytes']=40000000
+model['additional_ram_dart_hooks_budget_bytes']=32210000
+model['required_pre_resume_mem_available_bytes']=5105445376+40000000+32210000
+model['documented_pre_resume_threshold_bytes']=5178000000
+model['required_workspace_free_bytes']=model['future_workspace_growth_bytes']+250000000
+model['required_production_free_bytes']=393000000+100000000
+mem=int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
+paths=['/workspace','/run','/tmp','/workspace/library-files/lumo-production-a5882150']
+resources={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'mem_available_bytes':mem,'free_bytes':{p:os.statvfs(p).f_bavail*os.statvfs(p).f_frsize for p in paths}}
+data['resources_after']=resources
+data['start_gate_observation']={'ram':mem>=model['documented_pre_resume_threshold_bytes'],'workspace':resources['free_bytes']['/workspace']>=model['required_workspace_free_bytes'],'production_volume':resources['free_bytes'][paths[-1]]>=model['required_production_free_bytes'],'resumed':False}
+data['status']='layout_ready_resource_gate_checked_without_resume'
+out=root/'2110-output-layout-v3.json'
+out.write_text(json.dumps(data,indent=2)+'\n')
+print(json.dumps({'path':str(out),'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'gate':data['start_gate_observation'],'required_workspace':model['required_workspace_free_bytes'],'required_mem':model['documented_pre_resume_threshold_bytes'],'resources':resources},indent=2))

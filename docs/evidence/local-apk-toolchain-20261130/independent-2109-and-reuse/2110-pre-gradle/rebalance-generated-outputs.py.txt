@@ -1,0 +1,74 @@
+from pathlib import Path
+import os,json,hashlib,datetime,subprocess,secrets
+host=Path('/run/lumo-host-current-20261130')
+work=Path('/workspace/scratch/a419059a55eb/lumo-host-2110-build')
+ram=Path('/run/lumo-host-2110-output')
+control=Path('/run/lumo-host-2110-control')
+production=Path('/workspace/library-files/lumo-production-a5882150')
+newprod=production/'isolated-output-2110'
+cache_link=production/'gradle-user-home/wrapper/dists/gradle-9.1.0-bin'
+old_cache=Path('/tmp/lumo-gradle-wrapper-2110/gradle-9.1.0-bin')
+phase=control/'native-consumed.json'
+expected_phase='c4d4e00be4bfac94d8e7bd449f7af530c2b68e103209e5b0f7674e1d0ded8176'
+def require(ok,msg):
+ if not ok: raise RuntimeError(msg)
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def snap():
+ mem={p.split(':',1)[0]:int(p.split(':',1)[1].split()[0])*1024 for p in Path('/proc/meminfo').read_text().splitlines()}
+ return {'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'mem_available_bytes':mem['MemAvailable'],'free_bytes':{str(p):os.statvfs(p).f_bavail*os.statvfs(p).f_frsize for p in [Path('/workspace'),Path('/run'),Path('/tmp'),production]}}
+def empty_real(p):require(p.is_dir() and not p.is_symlink() and not any(p.iterdir()),'Expected empty own real directory: '+str(p))
+def link_exact(p,target):require(p.is_symlink() and os.readlink(p)==str(target),'Unexpected link target: '+str(p))
+require(sha(phase)==expected_phase,'Phase changed')
+require(not(control/'resume.json').exists() and not(control/'resumed.json').exists() and not(control/'build-result.json').exists(),'Builder is not paused')
+require(subprocess.check_output(['git','rev-parse','HEAD'],cwd=host,text=True).strip()=='e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13','Host commit changed')
+require(subprocess.run(['git','diff','--quiet','HEAD','--'],cwd=host).returncode==0,'Tracked source changed')
+link_exact(work/'app/intermediates/assets',ram/'merged-assets')
+empty_real(ram/'merged-assets')
+link_exact(cache_link,old_cache)
+empty_real(old_cache)
+for p in [newprod,host/'.dart_tool/flutter_build',work/'dart-flutter-build',work/'app/intermediates/flutter']:
+ require(not p.exists() and not p.is_symlink(),'New target already exists: '+str(p))
+original_index=production/'host/.git/index'
+before_index=sha(original_index)
+before=snap()
+newprod.mkdir()
+(newprod/'flutter-intermediates').mkdir()
+(newprod/'gradle-wrapper-bin').mkdir()
+work.joinpath('dart-flutter-build').mkdir()
+# Own generated assets link was created for this paused build and is still empty.
+(work/'app/intermediates/assets').unlink()
+(work/'app/intermediates/assets').mkdir()
+ram.joinpath('merged-assets').rmdir()
+os.symlink(str(work/'dart-flutter-build'),host/'.dart_tool/flutter_build')
+os.symlink(str(newprod/'flutter-intermediates'),work/'app/intermediates/flutter')
+replacement=cache_link.with_name(cache_link.name+'.2110-'+secrets.token_hex(6))
+os.symlink(str(newprod/'gradle-wrapper-bin'),replacement)
+os.replace(replacement,cache_link)
+old_cache.rmdir()
+old_cache.parent.rmdir()
+require(sha(original_index)==before_index,'Original production index changed')
+require(subprocess.run(['git','diff','--quiet','HEAD','--'],cwd=host).returncode==0,'Tracked host source changed')
+files={}
+for rel in ['scripts/build_unified_apk.sh','scripts/verify_unified_apk.py','scripts/verify_android_apk.py','scripts/LumoApkCertificateVerifier.java','scripts/package_notices.py']:
+ p=host/rel;files[rel]={'bytes':p.stat().st_size,'sha256':sha(p)}
+gradle_properties=production/'gradle-user-home/gradle.properties'
+require(sha(gradle_properties)=='02cb956225628558e9eb34ca4d435df0a7fd859eae10b367fd42680932425f46','Original Gradle properties changed')
+report={
+ 'schema':'lumo.generated-output-layout/v2','status':'prepared_before_resume','source_commit':'e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13',
+ 'phase_sha256':expected_phase,'original_production_index_sha256':before_index,'tracked_source_unchanged':True,'original_product_paths_unmodified':True,'release_accepted':False,
+ 'outputs':{'workspace_build':str(work),'workspace_assets':str(work/'app/intermediates/assets'),'dart_build':str(work/'dart-flutter-build'),'ram_compressed_assets':str(ram/'compressed-assets'),'ram_flutter_apk':str(ram/'flutter-apk'),'ram_dist':str(host/'dist'),'production_new_root':str(newprod),'production_flutter_intermediates':str(newprod/'flutter-intermediates'),'production_new_wrapper':str(newprod/'gradle-wrapper-bin')},
+ 'regular_source_assets_preserved':str(host/'android/app/src/main/assets'),
+ 'memory_model':{'measured_old_full_build_bytes':4046598144,'future_workspace_growth_bytes':2697887744,'production_generated_peak_bytes':392486912,'production_limit_bytes':393000000,'compiling_future_ram_outputs_bytes':1445634048,'old_measured_own_process_peak_bytes':2682867712,'paused_process_bytes':23056384,'additional_process_reservation_bytes':2659811328,'memory_safety_reserve_bytes':1000000000,'required_pre_resume_mem_available_bytes':5105445376,'documented_pre_resume_threshold_bytes':5106000000,'post_compile_dist_copy_bytes':738343334,'workspace_minimum_remaining_reserve_bytes':250000000,'production_minimum_remaining_reserve_bytes':100000000,'sequence':['original Gradle/Flutter build returns','source unchanged check','original full APK/signature/PCK validation finishes','ordinary cp to dist','hash and source-bound provenance'],'caveat':'Observed previous candidate sizes are planning evidence, not a promise of this build size. The existing outer process monitor retains its original resource-stop floors.'},
+ 'no_daemon_configuration':{'path':str(gradle_properties),'sha256':sha(gradle_properties),'daemon':False,'kotlin_execution':'in-process','workers':1,'jvm_xmx_mib':1536},
+ 'verifier_memory_observation':{'whole_apk_read':False,'largest_read':'one embedded PCK, 479107220 bytes; APK libraries/voice weights individually','external_signer_precedes_python_pck_read':True,'dist_copy_starts_after_verifier_exit_zero':True,'jvm_exit_must_be_observed':True},
+ 'unchanged_original_code':files,'resources_before':before,'resources_after':snap(),
+ 'changes':[
+ {'path':str(work/'app/intermediates/assets'),'action':'own empty output symlink replaced by real directory'},
+ {'path':str(host/'.dart_tool/flutter_build'),'action':'new generated output symlink; package_config stays in real parent'},
+ {'path':str(work/'app/intermediates/flutter'),'action':'new generated output symlink to separate owned volume directory'},
+ {'path':str(cache_link),'action':'atomically retargeted only own new empty BIN cache key; official wrapper download/verification/extraction is still required'}],
+ 'forbidden_changes_not_performed':['no APK or source asset omission','no original tool/cache entry replacement','no wrapper .ok fabrication','no original production source/build/dist changes','no signer changes','no quality gate changes']}
+out=Path('/workspace/scratch/a419059a55eb/game-policy/2110-output-layout-v2.json')
+out.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps({'report':str(out),'sha256':sha(out),'before':before,'after':report['resources_after'],'product_peak_bytes':report['memory_model']['production_generated_peak_bytes'],'resume_created':False},indent=2))
+
