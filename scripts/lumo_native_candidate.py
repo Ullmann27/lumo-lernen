@@ -115,8 +115,21 @@ def validate_original_boot(native_root: Path, proof_root: Path) -> None:
             + (result.stderr or result.stdout)[-2000:].strip())
 
 
-def copy_unchanged(source: Path, destination: Path, expected_digest: str) -> None:
+def require_host_output(host_root: Path, destination: Path) -> None:
+    require(destination.is_relative_to(host_root), "Android output leaves the host checkout")
+    cursor = host_root
+    for part in destination.relative_to(host_root).parts[:-1]:
+        cursor = cursor / part
+        require(not cursor.is_symlink() and (not cursor.exists() or cursor.is_dir()),
+                "Android output parent is a symlink or non-directory: " + str(cursor))
+    require(not destination.is_symlink(), "Android output is a symlink: " + destination.name)
+    require(destination.resolve().is_relative_to(host_root), "Android output leaves the host checkout")
+
+
+def copy_unchanged(source: Path, destination: Path, expected_digest: str, host_root: Path) -> None:
+    require_host_output(host_root, destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    require_host_output(host_root, destination)
     if destination.exists() or destination.is_symlink():
         require(destination.is_file() and not destination.is_symlink()
                 and digest(destination) == expected_digest,
@@ -245,8 +258,11 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
     })
 
     assets = host_root / "android/app/src/main/assets"
-    copy_unchanged(pack, assets / "lumo_game.pck", artifact["sha256"])
-    copy_unchanged(sidecar_path, assets / "lumo_game_source.json", record["source_sidecar"]["sha256"])
+    destination = host_root / "build-proof/NATIVE-CANDIDATE-IMPORT.json"
+    for output in (assets / "lumo_game.pck", assets / "lumo_game_source.json", destination):
+        require_host_output(host_root, output)
+    copy_unchanged(pack, assets / "lumo_game.pck", artifact["sha256"], host_root)
+    copy_unchanged(sidecar_path, assets / "lumo_game_source.json", record["source_sidecar"]["sha256"], host_root)
     after, after_inventory = gate.collect_source(native_root, policy)
     require(after == source and after_inventory == inventory
             and all(digest(regular_file(candidate_root, relative)) == expected_digest
@@ -263,9 +279,10 @@ def import_candidate(host_root: Path, native_root: Path, candidate_root: Path) -
         "release_accepted": False,
         "scope": "Exact native source and test-PCK handoff only; APK signing, Android and full provider acceptance remain separate.",
     }
-    destination = host_root / "build-proof/NATIVE-CANDIDATE-IMPORT.json"
     payload = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
+    require_host_output(host_root, destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    require_host_output(host_root, destination)
     if destination.exists() or destination.is_symlink():
         require(destination.is_file() and not destination.is_symlink()
                 and destination.read_text() == payload, "Refusing different earlier native import receipt")

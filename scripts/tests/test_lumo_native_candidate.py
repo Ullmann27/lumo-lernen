@@ -334,6 +334,35 @@ class NativeCandidateBoundaryTest(unittest.TestCase):
         self.assertFalse((self.host / "build-proof/NATIVE-CANDIDATE-IMPORT.json").exists())
 
 
+    def test_symlinked_asset_parent_cannot_write_into_another_project(self):
+        external = self.root / "other-project-assets"
+        external.mkdir()
+        main = self.host / "android/app/src/main"
+        main.mkdir(parents=True)
+        (main / "assets").symlink_to(external, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "output parent is a symlink"):
+            self.invoke()
+        self.assertEqual(list(external.iterdir()), [])
+        self.assertFalse((self.host / "build-proof").exists())
+
+    def test_symlinked_receipt_parent_is_rejected_before_copying_assets(self):
+        external = self.root / "other-project-proof"
+        external.mkdir()
+        (self.host / "build-proof").symlink_to(external, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "output parent is a symlink"):
+            self.invoke()
+        self.assertEqual(list(external.iterdir()), [])
+        self.assertFalse((self.host / "android").exists())
+
+    def test_symlinked_ancestor_inside_the_host_is_also_rejected(self):
+        internal = self.host / "unexpected-assets"
+        internal.mkdir()
+        (self.host / "android").symlink_to(internal, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "output parent is a symlink"):
+            self.invoke()
+        self.assertEqual(list(internal.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()
 
