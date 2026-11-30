@@ -5,6 +5,10 @@ import 'learning_workshop_model_definitions.dart';
 
 part 'learning_workshop_guides.dart';
 part 'learning_workshop_continuity_guides.dart';
+part 'learning_workshop_language_guides.dart';
+part 'learning_workshop_german_guides.dart';
+part 'learning_workshop_writing_guides.dart';
+part 'learning_workshop_science_guides.dart';
 
 enum WorkshopKind { guided, explanation, interactive, activity, practice }
 
@@ -154,6 +158,10 @@ class WorkshopCatalog {
   static const guides = <WorkshopGuide>[
     ..._workshopGuides,
     ..._continuityMathGuides,
+    ..._languageWorkshopGuides,
+    ..._germanWorkshopGuides,
+    ..._writingWorkshopGuides,
+    ..._scienceWorkshopGuides,
   ];
 
   static List<WorkshopEntry> forGrade(int grade, {required int enrolledGrade}) {

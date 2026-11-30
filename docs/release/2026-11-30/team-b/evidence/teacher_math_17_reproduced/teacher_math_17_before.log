@@ -1,0 +1,18 @@
+--- stdout ---
+Local tutor arithmetic: 17 checks, 12 failures.
+--- stderr ---
+FAIL: does not silently solve a substring: 1,5 + 2
+FAIL: does not silently solve a substring: 1.5 + 2
+FAIL: does not silently solve a substring: -3 + 5
+FAIL: does not silently solve a substring: −3 + 5
+FAIL: does not silently solve a substring: 2 + 3 * 4
+FAIL: does not silently solve a substring: 2 + 3 = 9
+FAIL: does not silently solve a substring: 1/2 + 3/4
+FAIL: does not silently solve a substring: 12 : 3 : 2
+FAIL: does not silently solve a substring: 3 + 2 Äpfel
+FAIL: does not silently solve a substring: 12 + 7 Uhr
+FAIL: does not silently solve a substring: 3 + 5 und 4 + 2
+FAIL: does not throw on input: 999999999999999999999999 + 1 (FormatException: Positive input exceeds the limit of integer
+999999999999999999999999)
+
+exit_code=1

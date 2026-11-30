@@ -6,14 +6,14 @@ import 'package:lumo_lernen/features/learning_modules/learning_module_registry.d
 
 void main() {
   test(
-      'ninety-three authored guides retain complete examples and real exercise targets',
+      '238 authored guides retain complete examples and real exercise targets',
       () {
-    expect(WorkshopCatalog.guides.length, 93);
-    expect(WorkshopCatalog.guides.map((g) => g.id).toSet().length, 93);
+    expect(WorkshopCatalog.guides.length, 238);
+    expect(WorkshopCatalog.guides.map((g) => g.id).toSet().length, 238);
     for (var grade = 1; grade <= 4; grade++) {
       final guides =
           WorkshopCatalog.guides.where((g) => g.grade == grade).toList();
-      expect(guides.length, const [27, 23, 20, 23][grade - 1]);
+      expect(guides.length, const [70, 59, 56, 53][grade - 1]);
       expect(guides.map((g) => g.subject).toSet(),
           containsAll(Curriculum.exerciseSubjectsForGrade(grade)));
       for (final guide in guides) {

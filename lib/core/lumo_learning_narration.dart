@@ -11,10 +11,11 @@ import 'lumo_voice.dart';
 /// Automatic feedback is discarded while any central narration is busy.
 class LumoLearningNarration extends ChangeNotifier {
   LumoLearningNarration({LumoVoice? voice})
-      : _voice = voice ?? LumoVoice.instance;
+    : _voice = voice ?? LumoVoice.instance;
 
   final LumoVoice _voice;
   String? _currentText;
+  double _currentSpeedFactor = 1;
   bool _isPaused = false;
   bool _isActive = false;
   bool _disposed = false;
@@ -25,19 +26,47 @@ class LumoLearningNarration extends ChangeNotifier {
   bool get isPaused => _isPaused;
   bool get isActive => _isActive;
 
+  /// Only this page's currently audible transport may animate its tutor.
+  bool get avatarAudioActive =>
+      !_disposed &&
+      _isActive &&
+      !_isPaused &&
+      _voiceRequest != null &&
+      _voice.requestRevision == _voiceRequest &&
+      _voice.playbackRequestRevision == _voiceRequest &&
+      _voice.isEnabled &&
+      _voice.status.value == VoiceStatus.speaking &&
+      _voice.mediaAudible;
+
+  double get avatarMouth {
+    final envelope = _voice.clipMouth.value;
+    if (!avatarAudioActive ||
+        !_voice.mouthEnvelopeAvailable ||
+        envelope == null ||
+        !envelope.isFinite) {
+      return 0;
+    }
+    return envelope.clamp(0.0, 1.0).toDouble();
+  }
+
   bool get _voiceBusy => switch (_voice.status.value) {
-        VoiceStatus.preparing ||
-        VoiceStatus.speaking ||
-        VoiceStatus.paused =>
-          true,
-        VoiceStatus.idle || VoiceStatus.error => false,
-      };
+    VoiceStatus.preparing || VoiceStatus.speaking || VoiceStatus.paused => true,
+    VoiceStatus.idle || VoiceStatus.error => false,
+  };
 
   /// The newest explicit request cancels preparation and audio immediately.
-  Future<void> read(String text) async {
+  Future<void> read(String text, {double speedFactor = 1}) async {
     if (_disposed || text.trim().isEmpty) return;
     _currentText = text.trim();
-    await _play(_currentText!, style: VoiceStyle.explain, interrupt: true);
+    _currentSpeedFactor = speedFactor.isFinite
+        ? speedFactor.clamp(.6, 1.4).toDouble()
+        : 1;
+    await _play(
+      _currentText!,
+      style: VoiceStyle.explain,
+      interrupt: true,
+      speedFactor: _currentSpeedFactor,
+    );
   }
 
   /// Feedback never waits behind an explanation or displaces another player.
@@ -52,8 +81,12 @@ class LumoLearningNarration extends ChangeNotifier {
     await _play(text.trim(), style: VoiceStyle.warm, interrupt: false);
   }
 
-  Future<void> _play(String text,
-      {required VoiceStyle style, required bool interrupt}) async {
+  Future<void> _play(
+    String text, {
+    required VoiceStyle style,
+    required bool interrupt,
+    double speedFactor = 1,
+  }) async {
     final revision = ++_revision;
     final identity = _voice.identity;
     _isActive = true;
@@ -74,9 +107,14 @@ class LumoLearningNarration extends ChangeNotifier {
       }
       if (!_isCurrent(revision) || identity != _voice.identity) return;
       final before = _voice.requestRevision;
-      final playing = _voice.speakAndWait(text, style: style);
-      _voiceRequest =
-          _voice.requestRevision == before ? null : _voice.requestRevision;
+      final playing = _voice.speakAndWait(
+        text,
+        style: style,
+        speedFactor: speedFactor,
+      );
+      _voiceRequest = _voice.requestRevision == before
+          ? null
+          : _voice.requestRevision;
       await playing;
     } finally {
       // stop, pause, disposal and a newer read retire this completion.
@@ -101,7 +139,7 @@ class LumoLearningNarration extends ChangeNotifier {
   Future<void> repeat() async {
     final text = _currentText;
     if (_disposed || text == null) return;
-    await read(text);
+    await read(text, speedFactor: _currentSpeedFactor);
   }
 
   /// Cancels even a slow first line, retaining the explanation for repeat.
@@ -119,6 +157,7 @@ class LumoLearningNarration extends ChangeNotifier {
     if (_disposed) return;
     ++_revision;
     _currentText = null;
+    _currentSpeedFactor = 1;
     _isActive = false;
     _isPaused = false;
     notifyListeners();
