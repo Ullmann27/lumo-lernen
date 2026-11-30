@@ -7,6 +7,8 @@ on:
       - "tools/require_dual_platform_release.py"
       - "tools/complete_dual_platform_release.py"
       - "tools/collect_github_dual_platform_proof.py"
+      - "tools/host_acceptance_evidence.py"
+      - "tools/tests/test_host_acceptance_evidence.py"
       - ".github/workflows/dual-platform-complete-release.yml"
       - "tools/tests/test_*dual_platform*.py"
       - "ci/dual-platform-*.json"
@@ -18,6 +20,8 @@ on:
       - "tools/require_dual_platform_release.py"
       - "tools/complete_dual_platform_release.py"
       - "tools/collect_github_dual_platform_proof.py"
+      - "tools/host_acceptance_evidence.py"
+      - "tools/tests/test_host_acceptance_evidence.py"
       - ".github/workflows/dual-platform-complete-release.yml"
       - "tools/tests/test_*dual_platform*.py"
       - "ci/dual-platform-*.json"
@@ -44,6 +48,7 @@ jobs:
           python3 -m unittest discover -s tools/tests -p 'test_dual_platform_provenance.py' -v
           python3 -m unittest discover -s tools/tests -p 'test_require_dual_platform_release.py' -v
           python3 -m unittest discover -s tools/tests -p 'test_complete_dual_platform_release.py' -v
+          python3 -m unittest discover -s tools/tests -p 'test_host_acceptance_evidence.py' -v
       - name: Report the scope of this workflow
         run: |
           printf '%s\n' 'Verifier tests passed. No game, APK, PCK, GitLab build or release is accepted by this workflow.' >> "$GITHUB_STEP_SUMMARY"

@@ -20,6 +20,10 @@
       "scope": "Complete tracked host, native commit/tree, actual assets, licences, locked dependencies and source signatures."
     },
     {
+      "id": "intelligence-tests",
+      "scope": "Complete intelligence, module, profile, reward and save tests from the host acceptance plan."
+    },
+    {
       "id": "flutter-full",
       "scope": "Full Flutter suite with explicit skip inventory; reached widget routes for every requested game and learning feature."
     },
@@ -45,7 +49,7 @@
     },
     {
       "id": "native-racing",
-      "scope": "All20 tracks, actual full race laps, Apex/Tiefenrausch loop,24 vehicles, driver contact, garage, menu/intro and audio."
+      "scope": "All20 tracks, actual full race laps, Apex/Tiefenrausch loop,24 vehicles, driver contact, garage, menu/intro and audio. Actual software-rendered shader/start frames are also required; no physical-device FPS claim."
     },
     {
       "id": "apk-pck",
@@ -62,18 +66,6 @@
     {
       "id": "post-integration-three-sweeps",
       "scope": "Three independent final reviews of the same candidate: source/routes, resources/runtime, packaged artifact/device evidence."
-    },
-    {
-      "id": "intelligence-tests",
-      "scope": "Complete intelligence, module, profile, reward and save tests from the host acceptance plan."
-    },
-    {
-      "id": "native-qa",
-      "scope": "Full native QA at the pinned PCK source: all games, tracks, vehicles, visible feedback, audio and shared persistence."
-    },
-    {
-      "id": "apk",
-      "scope": "Actual Android ARM64 APK; package/version/ABI, expected original signer, embedded native runtime and PCK bytes."
     }
   ],
   "required_artifact_kinds": [
@@ -103,9 +95,11 @@
   ],
   "expected_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
   "github_proof_artifact": "dual-platform-proof",
-  "gitlab_proof_job": "host:acceptance-proof",
+  "gitlab_proof_job": "publish",
   "rejected_native_revisions": [
     "67ba1b0e516bb685dbbb84350f180715a0213077",
     "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed"
-  ]
+  ],
+  "gitlab_proof_record": "dual-platform-proof/provenance.json",
+  "require_supplementary_evidence": true
 }

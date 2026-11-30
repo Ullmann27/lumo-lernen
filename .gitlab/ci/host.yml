@@ -129,3 +129,4 @@ publish:
       - release/SHA256SUMS.txt
       - release/LUMO-INTEGRATIONSBELEGE.zip
       - ci-evidence/publish/
+      - dual-platform-proof/

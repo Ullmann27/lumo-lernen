@@ -709,6 +709,9 @@ class HostPortContracts(unittest.TestCase):
             accepted = json.loads((release / 'GITLAB-HOST-ACCEPTANCE.json').read_text())
             self.assertEqual(accepted['apk'], 'Lumo-Lernen-Test-0.15.23-2107.apk')
             self.assertEqual(accepted['required_job_results'], keys)
+            self.assertEqual(accepted['status'], 'HOST_GATES_PASSED')
+            self.assertEqual(accepted['shared_proof_status'], 'pending')
+            self.assertIs(accepted['dual_platform_release_accepted'], False)
             self.assertFalse(accepted['dual_platform_release_accepted'])
             self.assertFalse(accepted['public_release_created'])
             self.assertFalse(accepted['publish'])
@@ -763,7 +766,7 @@ class HostPortContracts(unittest.TestCase):
                 finally:
                     producer.write_bytes(original)
 
-    def collector_job_fixture(self, root, *, missing_producer=None):
+    def collector_job_fixture(self, root, *, missing_producer=None, shared_proof_failure=False):
         """Run the real GitLab collector path; prevent any GitHub shell execution."""
         contract, identity, keys, _ = self.acceptance_fixture(root)
         workflow_contract, _ = self.bound_workflow_fixture(root)
@@ -778,13 +781,31 @@ class HostPortContracts(unittest.TestCase):
                'LUMO_SOURCE_COMMIT': identity['commit'], 'LUMO_SOURCE_TREE': identity['source_tree'],
                'PATH': os.environ['PATH']}
         captured = io.StringIO()
+        commands = []
+        def setup_android(checkout, environment, proof):
+            self.assertEqual(checkout, root)
+            environment['ANDROID_HOME'] = environment['ANDROID_SDK_ROOT'] = str(root / 'synthetic-sdk')
+        def run_own_proof_tool(command, **arguments):
+            commands.append(command)
+            if command == ['bash', 'scripts/install_godot_for_build.sh']:
+                return subprocess.CompletedProcess(command, 0)
+            self.assertEqual(command, [sys.executable, '.gitlab/ci/collect_host_proof.py'],
+                             'No GitHub collector step may run in the GitLab job')
+            if shared_proof_failure:
+                raise subprocess.CalledProcessError(1, command)
+            path = root / 'dual-platform-proof/provenance.json'
+            path.parent.mkdir()
+            path.write_text(json.dumps({'source': {'commit': identity['commit']},
+                'validation': {'status': 'passed'}, 'fixture_scope': 'dispatch only; not an accepted APK'}))
+            return subprocess.CompletedProcess(command, 0)
         with patch.dict(os.environ, env, clear=True), patch.object(host_ci, 'ROOT', root), \
                 patch.object(host_ci, 'read_contract', return_value=contract), \
                 patch.object(host_ci, 'verify_source_contract', return_value=identity), \
-                patch.object(host_ci.subprocess, 'run',
-                             side_effect=AssertionError('No GitHub collector step may run')), \
+                patch.object(toolchain, 'setup_android', side_effect=setup_android), \
+                patch.object(host_ci.subprocess, 'run', side_effect=run_own_proof_tool), \
                 redirect_stdout(captured), redirect_stderr(captured):
             code = host_ci.run_job('publish')
+        self.assertEqual(len(commands), 0 if missing_producer else 2)
         result = json.loads((root / '.ci-state/publish/JOB-RESULT.json').read_text())
         return code, result, keys, captured.getvalue()
 
@@ -812,6 +833,18 @@ class HostPortContracts(unittest.TestCase):
             self.assertFalse(result['public_release_created'])
             self.assertIn('android-tour', result['error'])
             self.assertFalse((root / 'release/GITLAB-HOST-ACCEPTANCE.json').exists())
+
+    def test_late_shared_proof_failure_never_leaves_a_final_host_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, result, _, output = self.collector_job_fixture(root, shared_proof_failure=True)
+            self.assertEqual(code, 1, output)
+            self.assertEqual(result['status'], 'FAIL')
+            accepted = json.loads((root / 'release/GITLAB-HOST-ACCEPTANCE.json').read_text())
+            self.assertEqual(accepted['status'], 'HOST_GATES_PASSED')
+            self.assertEqual(accepted['shared_proof_status'], 'pending')
+            self.assertFalse(accepted['dual_platform_release_accepted'])
+            self.assertFalse((root / 'dual-platform-proof/provenance.json').exists())
 
     def test_candidate_version_rejects_malformed_or_missing_binding(self):
         self.assertEqual(transport.version_identity({'version': '0.15.23+2107'}), ('0.15.23', 2107))

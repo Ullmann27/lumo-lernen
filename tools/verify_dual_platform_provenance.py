@@ -250,6 +250,18 @@ def validate_record(record: dict[str, Any], root: Path, policy: dict[str, Any], 
     require(len(names) == len(set(names)), "Duplicate executed check IDs")
     required = {check["id"] for check in policy["required_checks"]}
     require(required.issubset(names), "Required checks are absent: " + ", ".join(sorted(required - set(names))))
+    supplementary = record.get("supplementary_evidence", [])
+    require(isinstance(supplementary, list), "Supplementary evidence must be an inventory")
+    require(not policy.get("require_supplementary_evidence") or bool(supplementary),
+            "Required original report inventory is absent")
+    supplementary_paths = set()
+    for item in supplementary:
+        require(isinstance(item, dict), "Invalid supplementary evidence entry")
+        path = contained_file(root, item.get("path"))
+        require(path not in supplementary_paths, "Duplicate supplementary evidence path")
+        supplementary_paths.add(path)
+        require(path.stat().st_size == item.get("bytes") and file_sha256(path) == item.get("sha256"),
+                "Original supplementary evidence changed: " + item["path"])
     artifacts = record.get("artifacts")
     require(isinstance(artifacts, list) and bool(artifacts), "No verified deliverable exists")
     kinds = []
@@ -412,7 +424,9 @@ def verify_archive_binding(archive: Path, local_record: Path, record: dict[str, 
         require(member in names, "The original provider artifact lacks the claimed provenance record")
         prefix = member_path.parent
         mappings = {member: local_record}
-        references = [record["source_manifest"]] + [check["evidence"] for check in record["validation"]["checks"]] + [item["path"] for item in record["artifacts"]]
+        references = ([record["source_manifest"]] + [check["evidence"] for check in record["validation"]["checks"]]
+                      + [item["path"] for item in record["artifacts"]]
+                      + [item["path"] for item in record.get("supplementary_evidence", [])])
         for relative in references:
             local_file = contained_file(local_record.parent, relative)
             archive_name = (prefix / PurePosixPath(relative)).as_posix()

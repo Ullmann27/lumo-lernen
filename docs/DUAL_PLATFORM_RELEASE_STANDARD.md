@@ -83,6 +83,10 @@ Dieser Standard verlangt die technische Verankerung und die reale doppelte Produ
 - LUMO Kart, World, Bauwelt und die vorhandenen Garden-Module fallen darunter. Ein eigenständiges Garden-Repository ist im abgefragten Bestand vom 30.11.2026 nicht bestätigt; keines wird erfunden.
 - Schreibtrainer, Journal, Profile, Belohnungen und bestehende Kinderdaten bleiben erhalten. Der neue Standard ändert weder Produktversion noch Native-Pin automatisch.
 
+## Ergänzender Quellen-Vorabcheck
+
+[Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.
+
 
 ## Technische Durchsetzung ab 30. November 2026
 
@@ -102,8 +106,8 @@ Der vollständige GitHub-QA-Workflow führt sämtliche vorhandenen Pflichtjobs a
 
 Zusätzlich ist eine versionierte native Übergabe erforderlich: `config/godot-acceptance.json` mit Schema `game.native-handoff/v1`, `source_commit`, `github_run_id`, `gitlab_project_id`, `gitlab_pipeline_id` und `pck_sha256`; die tatsächlich geprüfte native Policy liegt in `ci/native-dual-platform-policy.json`. Diese Dateien werden erst aus der vollständigen nativen Doppelprüfung erstellt. Die Abschlussausführung lädt auch diese nativen Proofarchive erneut und vergleicht das aus der echten APK gelesene `assets/lumo_game.pck` mit dem dort angenommenen PCK. Die früheren unvollständigen Pins 67ba1b0 und 76d7f0a werden ausdrücklich verworfen. Ein noch nicht abgeschlossener nativer Gesamtstand wird nicht mit einer erfundenen finalen SHA versehen.
 
-Die GitLab-only Hostquelle `549b9259608bb7b04cacccd65dcbab979bb2467d` bleibt ein gesicherter Rückführungskandidat. Diese Änderung nimmt ihre Produktintegration nicht vorweg. Die GitLab-Hostadapter müssen die sechs in der Policy beschriebenen vollständigen Prüfbereiche mit frischem Import tatsächlich ausführen; der Abschlussworkflow akzeptiert keine leeren, reduzierten oder übersprungenen Belege.
+Die Rückführung der Hostarbeit ist im GitHub-Stand `f6b139d1ee4f48ebbc18b61d7d8b47b0b64fcb4a` aus PR562 erhalten. Der historische GitLab-Basiscommit `549b9259608bb7b04cacccd65dcbab979bb2467d` bleibt separat mit seinem Original-Tree gebunden. Produktänderungen gegenüber dieser Basis benötigen eine neue, exakt verifizierte kanonische Checkoutquittung; sie werden nicht als unveränderter alter Produktbaum bezeichnet.
 
-## Ergänzender Quellen-Vorabcheck
+Die zusammengeführte Host-Policy enthält alle zwölf ursprünglichen Prüfbereiche und zusätzlich `intelligence-tests`, insgesamt dreizehn. Beide Provider müssen dieselben Bereiche ausführen. `publish` ist der historische GitLab-Jobname des Belegsammlers; dieser Job erzeugt keinen öffentlichen Release. Er schreibt `dual-platform-proof/provenance.json` erst nach vollständigen Originalbelegen, den drei getrennten Quellen-/Laufzeit-/Paket-Geräteprüfungen, tatsächlicher APK-Signaturkontrolle und Extraktion des PCK aus genau dieser APK. Originalberichte, Bilder und Zusatzbelege sind über Dateiinventar, Prüfsummen und das ursprüngliche Providerarchiv gebunden.
 
-[Technische Einbindung und Wahrheitsgrenzen](engineering/SOURCE_PROVENANCE_CHECKS.md): `tools/ci/source_parity.py` ergänzt den unveränderten gemeinsamen Abnahmevertrag um unabhängigen GitHub-Commit-/Tree-Readback und prüfbare Ressourcenquittungen. Sein Metadatenjob ist keine Produkt- oder APK-Abnahme; bestehende finale Gates bleiben erforderlich.
+Der koordinierte Integrationskandidat bleibt `0.15.23+2108` mit `publish: false`. Die neue Integration ersetzt weder die noch ausstehende vollständige native Doppelprüfung noch einen frischen APK-/Android-Lauf. Details und Wiederaufnahme: [DUAL_CI_ANDROID_CANDIDATE.md](integration/2026-11-30/DUAL_CI_ANDROID_CANDIDATE.md).

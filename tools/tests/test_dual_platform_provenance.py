@@ -85,6 +85,33 @@ class DualPlatformGateTests(unittest.TestCase):
         self.assertEqual(result["source"]["commit"], "1" * 40)
         self.assertNotIn("provider_status_verified", result)
 
+    def test_required_original_report_inventory_cannot_be_omitted(self) -> None:
+        self.policy['require_supplementary_evidence'] = True
+        self.records['github']['validation']['plan_sha256'] = gate.object_sha256(self.policy)
+        with self.assertRaisesRegex(gate.GateError, 'original report inventory'):
+            self.validate()
+
+    def test_supplementary_original_reports_are_hashed_and_bound_to_provider_zip(self) -> None:
+        root = self.root / 'github'
+        report = root / 'original-report.txt'
+        report.write_text('ORIGINAL SYNTHETIC REPORT\n')
+        record = self.records['github']
+        record['supplementary_evidence'] = [{'path': report.name, 'bytes': report.stat().st_size,
+                                             'sha256': gate.file_sha256(report)}]
+        self.validate()
+        provenance = root / 'provenance.json'
+        provenance.write_text(json.dumps(record))
+        archive_path = self.root / 'original.zip'
+        with zipfile.ZipFile(archive_path, 'w') as archive:
+            for path in root.iterdir():
+                archive.write(path, path.name)
+        gate.verify_archive_binding(archive_path, provenance, record, 'provenance.json')
+        report.write_text('MUTATED SYNTHETIC REPORT\n')
+        with self.assertRaisesRegex(gate.GateError, 'supplementary evidence changed'):
+            self.validate()
+        with self.assertRaises(gate.GateError):
+            gate.verify_archive_binding(archive_path, provenance, record, 'provenance.json')
+
     def test_empty_or_incomplete_mandatory_checks_never_pass(self) -> None:
         for checks in ([], self.records["github"]["validation"]["checks"][:1]):
             with self.subTest(checks=checks):

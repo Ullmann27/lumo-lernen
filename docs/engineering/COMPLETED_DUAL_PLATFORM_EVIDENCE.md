@@ -54,14 +54,20 @@ Veröffentlichung.
 
 ## Ein Exemplar jeder großen Datei
 
-Der Collector lädt jedes benötigte originale GitHub-Jobartefakt einmal und
-prüft dessen Provider-Digest. Aus diesen Archiven übernimmt er unveränderte
-Prüfdateien, ursprüngliche Pfade, Metadaten und ein Member-Inventar in eine
-gemeinsame Evidence-ZIP. Alle zugehörigen Prüfschritte referenzieren dieselbe
-ZIP; mehrfach zugeordnete Scopes erzeugen keine weiteren Kopien der APK.
+Die beiden Provider verwenden den gemeinsamen Sammler `host_acceptance_evidence.py`.
+Der GitHub-Collector lädt jedes benötigte Originalartefakt einmal, prüft dessen
+Provider-Digest und extrahiert ausschließlich sichere, eindeutige Dateien. Die
+neun ursprünglichen Jobausgaben bleiben unter `original-reports/` getrennt
+zuordenbar; `evidence/original-artifacts.json` erhält die Provider-Metadaten.
+`evidence/original-report-manifest.json` bindet Pfade, Größen und SHA-256 sämtlicher
+übernommener Berichte und Bilder. Diese Originalbytes werden zusätzlich als
+`supplementary_evidence` an die endgültigen Providerarchive gebunden. Alle13
+Pflichtbereiche erhalten ihre eigenen kleinen Belegquittungen und referenzieren
+die gemeinsamen Originalnachweise; große Archive werden nicht erneut verschachtelt.
 
-APK-/PCK-Member werden ausdrücklich aus den Logkopien ausgelassen und im
-Inventar so bezeichnet. Die tatsächliche ARM64-APK liegt einmal unter
+APK-/PCK-/ZIP-Dateien werden aus den Reportkopien ausgelassen; APK und eingebettetes
+PCK sind getrennt geprüfte Pflichtartefakte. Originale Berichtbytes werden nicht
+still weggelassen, um eine Größenprüfung zu umgehen. Die tatsächliche ARM64-APK liegt einmal unter
 `artifacts/`. Das zusätzliche PCK wird ausschließlich aus genau dieser APK
 extrahiert. Der Collector vergleicht die tatsächlichen APK-Bytes, deren native
 ABI-Einträge, den eingecheckten Godot-Pin, `assets/lumo_game_source.json`,
@@ -92,8 +98,8 @@ Diese folgende Diagnosemöglichkeit ändert den finalen Identitätsstandard nich
 
 | Kennung | Bedeutung |
 | --- | --- |
-| `P` | Exakt gebundene vollständig integrierte Produktbasis. |
-| `A` / `T` | Originaler GitHub-Kandidatencommit und sein vollständiger Tree; der zulässige Unterschied zu `P` wird separat geprüft. |
+| `P` | Historischer Originalimport mit unabhängig geprüftem Commit und Tree. |
+| `A` / `T` | Vollständiger GitHub-Kandidat und Tree, durch feste Literale und eine zum tatsächlichen Job gehörende Checkoutquittung gebunden. |
 | `B` | GitLab-Schedulingcommit mit den fest eingecheckten Bindungen an `A` und `T`. |
 | `C` | Eigenständiger exakt gepinnter nativer Godot-Commit. |
 
@@ -102,8 +108,8 @@ Werkzeuge. `checkout_canonical.py` holt danach den öffentlichen Hostcommit `A`
 auf dem regulären Git-Leseweg, prüft `T` und wechselt tatsächlich auf `A`.
 Top-Level- und Child-Pipeline müssen dieselben eingecheckten A/T-Bindungen
 besitzen. Weitergereichte veränderliche Pipelinevariablen dürfen diese Bindung
-nicht ersetzen. Das private native Repository bleibt einer eigenen zulässigen
-Zugriffsprüfung unterworfen.
+nicht ersetzen. Der native Transport bleibt an seine separat geprüfte Quelle und den exakten
+Godot-Pin gebunden.
 
 `CI_COMMIT_SHA` bleibt die vom Provider gemeldete Kennung `B`.
 `.ci-state/source/SOURCE-CHECKOUT.json` dokumentiert den tatsächlichen Checkout

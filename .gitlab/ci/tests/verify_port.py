@@ -31,7 +31,10 @@ def main() -> None:
         raise SystemExit(result.returncode)
     report = {'status': 'RUNNING',
               'scope': 'local adapter tests and syntax; no Flutter/Godot/Android build or private upload',
-              'source_commit': contract['host_base_commit'], 'native_commit': contract['native_commit'],
+              'host_base_commit': contract['host_base_commit'],
+              'checkout_head': host_ci.git('rev-parse', 'HEAD', cwd=args.source_root),
+              'tracked_worktree_modified': bool(host_ci.git('diff', 'HEAD', '--name-only', cwd=args.source_root)),
+              'native_commit': contract['native_commit'],
               'workflow_blob': contract['workflow_blob'], 'python_files': [], 'yaml_files': [],
               'original_workflow_run_blocks': 0, 'android_action_script_blocks': 0,
               'embedded_python_blocks': 0, 'adaptations': [],

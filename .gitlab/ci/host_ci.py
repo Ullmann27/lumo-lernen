@@ -8,6 +8,7 @@ adaptations are replaced. Successful GitHub caches are never reused here.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -113,7 +114,7 @@ def load_workflow(root: Path, contract: dict) -> dict:
     return workflow
 
 
-def verify_host_base(root: Path, contract: dict) -> None:
+def verify_host_base(root: Path, contract: dict, env: dict | None = None) -> bool:
     base = contract['host_base_commit']
     if not re.fullmatch(r'[0-9a-f]{40}', base):
         raise RuntimeError('Invalid immutable host baseline')
@@ -132,7 +133,14 @@ def verify_host_base(root: Path, contract: dict) -> None:
     unexpected = [path for path in changes if path != '.gitlab-ci.yml'
                   and not path.startswith('.gitlab/ci/')]
     if unexpected:
-        raise RuntimeError('Product tree differs from the exact imported host baseline: ' + ', '.join(unexpected))
+        if not env or not env.get('LUMO_SOURCE_COMMIT'):
+            raise RuntimeError('Product tree differs from the exact imported host baseline: ' + ', '.join(unexpected))
+        # A reviewed integration can advance the product beyond the historical
+        # import. Require the existing exact canonical checkout receipt; never
+        # relabel the integrated product as byte-identical to that old baseline.
+        verify_checkout(root, env)
+        return False
+    return True
 
 
 def verify_source_contract(root: Path, contract: dict, env: dict) -> dict:
@@ -141,7 +149,7 @@ def verify_source_contract(root: Path, contract: dict, env: dict) -> dict:
         raise RuntimeError('Wrong GitLab project identity')
     source_identity = verify_checkout(root, env)
     head = source_identity['source_commit']
-    verify_host_base(root, contract)
+    baseline_matches = verify_host_base(root, contract, env)
     native = json.loads((root / 'config/godot-source.json').read_text())
     expected_native = {'repository': contract['native_canonical_url'],
                        'revision': contract['native_commit'], 'engine': '4.6.3'}
@@ -167,7 +175,7 @@ def verify_source_contract(root: Path, contract: dict, env: dict) -> dict:
             'native_repository_migration_complete': contract['native_repository_migration_complete'],
             'native_gitlab_mirror_url': contract['native_gitlab_mirror_url'],
             'native_canonical_url': native['repository'], 'native_tree': contract['native_tree'],
-            'host_base_commit': contract['host_base_commit'], 'product_tree_matches_host_base': True,
+            'host_base_commit': contract['host_base_commit'], 'product_tree_matches_host_base': baseline_matches,
             'workflow_blob': contract['workflow_blob'], 'version': contract['version'],
             'public_release_created': False}
 
@@ -399,7 +407,8 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
         for path in sorted((root / 'ci-evidence').rglob('*')):
             if path.is_file():
                 archive.write(path, 'independent-qa/' + str(path.relative_to(root / 'ci-evidence')))
-    result = {**identity, 'status': 'PASS', 'scope': 'six GitLab producer groups and GitLab collector; Android emulator, not physical ARM64',
+    result = {**identity, 'status': 'HOST_GATES_PASSED', 'shared_proof_status': 'pending',
+              'scope': 'nine prerequisite host jobs; real Android emulator, not physical ARM64',
               'required_job_results': keys, 'apk': name, 'apk_sha256': expected['sha256'],
               'apk_bytes': expected['bytes'], 'publish': False, 'public_release_created': False, 'dual_platform_release_accepted': False,
               'github_validation_status': 'requires independent same-source evidence'}
@@ -416,7 +425,8 @@ def run_job(job: str) -> int:
     state = ROOT / '.ci-state' / key
     proof = ROOT / 'toolchain-proof'
     proof.mkdir(exist_ok=True)
-    result = {'status': 'FAIL', 'group': key, 'steps': []}
+    result = {'status': 'FAIL', 'group': key, 'steps': [],
+              'started_at': datetime.now(timezone.utc).isoformat()}
     if job == 'publish':
         result.update(dual_platform_release_accepted=False, public_release_created=False)
     emulator = None
@@ -432,6 +442,23 @@ def run_job(job: str) -> int:
             # independently requires its own original same-source producers;
             # neither collector can substitute for the other platform's gates.
             acceptance(ROOT, contract, identity)
+            toolchain.setup_android(ROOT, env, proof)
+            subprocess.run(['bash', 'scripts/install_godot_for_build.sh'],
+                           cwd=ROOT, env=env, check=True)
+            apply_environment_files(env, {}, None)
+            env['APKSIGNER'] = str(Path(env['ANDROID_HOME']) / 'build-tools/36.0.0/apksigner')
+            subprocess.run([sys.executable, '.gitlab/ci/collect_host_proof.py'],
+                           cwd=ROOT, env=env, check=True)
+            shared = ROOT / 'dual-platform-proof/provenance.json'
+            record = json.loads(shared.read_text())
+            if (record.get('source', {}).get('commit') != identity['commit']
+                    or record.get('validation', {}).get('status') != 'passed'):
+                raise RuntimeError('Shared proof was not assembled for this exact host source')
+            accepted_path = ROOT / 'release/GITLAB-HOST-ACCEPTANCE.json'
+            accepted = json.loads(accepted_path.read_text())
+            accepted.update(status='PASS', shared_proof_status='assembled',
+                shared_proof_sha256=hashlib.sha256(shared.read_bytes()).hexdigest())
+            accepted_path.write_text(json.dumps(accepted, indent=2) + '\n')
             result['status'] = 'PASS'
             return 0
         if job == 'android-tour':
@@ -529,6 +556,7 @@ def run_job(job: str) -> int:
             except subprocess.TimeoutExpired:
                 emulator.kill()
                 emulator.wait(timeout=15)
+        result['finished_at'] = datetime.now(timezone.utc).isoformat()
         (state / 'JOB-RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
 
 

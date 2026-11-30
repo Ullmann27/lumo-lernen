@@ -190,8 +190,11 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
             "The committed native acceptance handoff is missing or stale")
     native_policy_path = root / "ci/native-dual-platform-policy.json"
     native_policy = gate.read_json(native_policy_path)
+    engine_release = native_source.get("engine", "")
+    engine_version = native_policy.get("engine", {}).get("version", "")
     require(native_policy.get("repository") == "Ullmann27/lumo-godot"
-            and native_policy.get("engine", {}).get("version") == native_source.get("engine"),
+            and bool(engine_release) and (engine_version == engine_release
+                or engine_version.startswith(engine_release + ".stable.")),
             "The native acceptance policy does not match the packaged runtime")
     records = prepare_inputs(native_policy, revision, str(handoff.get("github_run_id", "")),
                              str(handoff.get("gitlab_project_id", "")), str(handoff.get("gitlab_pipeline_id", "")),

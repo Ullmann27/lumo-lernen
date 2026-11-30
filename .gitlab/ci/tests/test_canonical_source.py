@@ -149,6 +149,29 @@ class CanonicalSourceContracts(unittest.TestCase):
     def receipt_path(self):
         return self.root / '.ci-state/source/SOURCE-CHECKOUT.json'
 
+    def test_advanced_product_requires_exact_canonical_receipt_not_old_baseline_claim(self):
+        self.checkout()
+        contract = {'host_base_commit': self.pipeline,
+                    'host_base_tree': self.git('rev-parse', self.pipeline + '^{tree}')}
+        self.assertIs(host_ci.verify_host_base(self.root, contract, self.env), False)
+        with self.assertRaisesRegex(RuntimeError, 'Product tree differs'):
+            host_ci.verify_host_base(self.root, contract)
+        with self.assertRaisesRegex(RuntimeError, 'bound canonical source tree'):
+            host_ci.verify_host_base(self.root, contract, {**self.env, 'LUMO_SOURCE_TREE': '0' * 40})
+
+    def test_canonical_receipt_cannot_bypass_historical_baseline_tree_verification(self):
+        self.checkout()
+        with self.assertRaisesRegex(RuntimeError, 'baseline tree'):
+            host_ci.verify_host_base(self.root, {'host_base_commit': self.pipeline,
+                'host_base_tree': '0' * 40}, self.env)
+
+    def test_advanced_product_rejects_a_receipt_from_another_job(self):
+        receipt = self.checkout()
+        self.receipt_path().write_text(json.dumps({**receipt, 'job_id': 'other-job'}))
+        with self.assertRaisesRegex(RuntimeError, 'another source or pipeline'):
+            host_ci.verify_host_base(self.root, {'host_base_commit': self.pipeline,
+                'host_base_tree': self.git('rev-parse', self.pipeline + '^{tree}')}, self.env)
+
     def test_fetches_original_commit_and_tree_instead_of_pipeline_configuration(self):
         (self.root / 'valuable-untracked.txt').write_text('must remain\n')
         receipt = self.checkout()

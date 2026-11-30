@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import complete_dual_platform_release as completion
 import collect_github_dual_platform_proof as collector
 import verify_dual_platform_provenance as gate
+import host_acceptance_evidence as evidence
 
 
 def zipped(files):
@@ -291,10 +292,10 @@ class CollectorRegressionTest(unittest.TestCase):
         engine.chmod(0o755)
         digest = gate.file_sha256(engine)
         for expected in (version, "4.6.3"):
-            self.assertEqual(collector.verify_engine(engine, {"version": expected, "binary_sha256": digest}), (version, digest))
+            self.assertEqual(evidence.verify_engine(engine, {"version": expected, "binary_sha256": digest}), (version, digest))
         for expected, sha in (("4.6.30", digest), (version, "0" * 64), (version + ".extra", digest)):
             with self.subTest(expected=expected), self.assertRaises(gate.GateError):
-                collector.verify_engine(engine, {"version": expected, "binary_sha256": sha})
+                evidence.verify_engine(engine, {"version": expected, "binary_sha256": sha})
 
     def test_missing_mandatory_check_producers_are_exhaustively_named(self):
         policy = {"required_checks": [{"id": name} for name in ("apk", "android-update-backup", "post-integration-three-sweeps")]}
@@ -330,7 +331,7 @@ class CollectorRegressionTest(unittest.TestCase):
     def test_pck_is_extracted_from_actual_apk_with_distinct_host_and_native_sources(self):
         apk, provenance, payload = self.packaged_fixture()
         target = self.root / "proof/lumo_game.pck"
-        binding = collector.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
+        binding = evidence.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
         self.assertEqual(target.read_bytes(), payload)
         self.assertEqual(binding["sha256"], hashlib.sha256(payload).hexdigest())
         self.assertEqual(binding["source_commit"], "a" * 40)
@@ -342,23 +343,23 @@ class CollectorRegressionTest(unittest.TestCase):
         target = self.root / "proof/lumo_game.pck"
         for changed in ({**provenance, "sha256": "0" * 64}, {**provenance, "flutter_source_commit": "b" * 40}):
             with self.assertRaises(gate.GateError):
-                collector.extract_packaged_pck(self.root, apk, changed, "a" * 40, target)
+                evidence.extract_packaged_pck(self.root, apk, changed, "a" * 40, target)
         pin = self.root / "config/godot-source.json"
         native = json.loads(pin.read_text())
         native["revision"] = "e" * 40
         pin.write_text(json.dumps(native))
         with self.assertRaisesRegex(gate.GateError, "source pin"):
-            collector.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
+            evidence.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
         apk, provenance, _ = self.packaged_fixture(extra_library=True)
         with self.assertRaisesRegex(gate.GateError, "actual PCK input APK"):
-            collector.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
+            evidence.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
         self.assertFalse(target.exists())
 
     def test_invalid_pck_header_does_not_leave_a_deliverable(self):
         apk, provenance, _ = self.packaged_fixture(payload=b"BAD! synthetic invalid pack")
         target = self.root / "proof/lumo_game.pck"
         with self.assertRaisesRegex(gate.GateError, "not a Godot PCK"):
-            collector.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
+            evidence.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
         self.assertFalse(target.exists())
 
     def test_existing_pck_is_never_replaced(self):
@@ -366,28 +367,27 @@ class CollectorRegressionTest(unittest.TestCase):
         target = self.root / "existing.pck"
         target.write_bytes(b"existing work")
         with self.assertRaisesRegex(gate.GateError, "existing extracted PCK"):
-            collector.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
+            evidence.extract_packaged_pck(self.root, apk, provenance, "a" * 40, target)
         self.assertEqual(target.read_bytes(), b"existing work")
 
-    def test_proof_logs_keep_exact_members_and_metadata_without_duplicate_apk_or_pck(self):
+    def test_proof_logs_keep_exact_members_without_duplicate_apk_or_pck(self):
         original = self.root / "original.zip"
         original.write_bytes(zipped({"release/candidate.apk": b"apk payload fixture",
                                      "release/pack.pck": b"GDPC pack payload fixture",
                                      "build-proof/race.log": b"exact fixture report\n",
                                      "release/BUILD-PROVENANCE.json": b'{"synthetic":true}'}))
-        metadata = {"id": 5, "digest": "sha256:" + gate.file_sha256(original)}
-        target = self.root / "proof.zip"
-        with zipfile.ZipFile(target, "w") as bundle:
-            collector.add_original_evidence(bundle, original, metadata)
-        with zipfile.ZipFile(target) as bundle:
-            names = bundle.namelist()
-            self.assertFalse(any(name.endswith((".apk", ".pck")) for name in names))
-            self.assertEqual(bundle.read("original-artifacts/5/members/build-proof/race.log"), b"exact fixture report\n")
-            self.assertEqual(json.loads(bundle.read("original-artifacts/5/provider-metadata.json")), metadata)
-            inventory = json.loads(bundle.read("original-artifacts/5/member-inventory.json"))
-            self.assertEqual(len(inventory), 4)
-            self.assertEqual(sum(row["storage"] == "exact-original-member" for row in inventory), 2)
-
+        extracted = self.root / "extracted"
+        completion.extract_archive(original, extracted)
+        output = self.root / "proof"
+        manifest = evidence.preserve_reports({"fixture": extracted}, output)
+        paths = {row["path"] for row in manifest}
+        self.assertEqual(len(paths), 2)
+        self.assertFalse(any(path.endswith((".apk", ".pck")) for path in paths))
+        report = output / "original-reports/fixture/build-proof/race.log"
+        self.assertEqual(report.read_bytes(), b"exact fixture report\n")
+        for row in manifest:
+            self.assertEqual(row["sha256"], gate.file_sha256(output / row["path"]))
+            self.assertEqual(row["bytes"], (output / row["path"]).stat().st_size)
     def test_preflight_names_missing_native_handoff_before_provider_calls(self):
         (self.root / "ci").mkdir()
         policy = {"repository": "Ullmann27/lumo-lernen", "gitlab_projects": [{"id": 88341389, "path": "continuum-devicce-ai-group1/lumo-lernen"}],
@@ -401,80 +401,22 @@ class CollectorRegressionTest(unittest.TestCase):
             self.assertIn("ci/native-dual-platform-policy.json", str(caught.exception))
             network.assert_not_called()
 
-    def test_complete_collector_uses_real_git_and_one_copy_of_each_deliverable(self):
-        source = self.root / "source"
-        for directory in ("ci", "config", "assets"):
-            (source / directory).mkdir(parents=True)
-        native = {"repository": "https://github.com/Ullmann27/lumo-godot.git", "revision": "d" * 40, "engine": "4.6.3"}
-        (source / "config/godot-source.json").write_text(json.dumps(native))
-        (source / "config/intelligence-2-0-apk-request.json").write_text(json.dumps({"version": "1.0.0+2108", "publish": False}))
-        (source / "assets/fixture.txt").write_text("Synthetic source resource\n")
-        (source / "pubspec.lock").write_text("Synthetic dependency lock\n")
-        engine = self.root / "godot-collector-fixture"
-        version = "4.6.3.stable.official.7d41c59c4"
-        engine.write_text("#!/bin/sh\nprintf '%s\\n' '" + version + "'\n")
-        engine.chmod(0o755)
-        policy = {"schema": gate.POLICY_SCHEMA, "repository": "Ullmann27/lumo-lernen", "primary_provider": "github",
-                  "independent_provider": "gitlab", "gitlab_projects": [{"id": 88341389, "path": "continuum-devicce-ai-group1/lumo-lernen"}],
-                  "github_workflow_path": ".github/workflows/lumo-intelligence-2-0.yml", "engine": {"version": version, "binary_sha256": gate.file_sha256(engine)},
-                  "required_checks": [{"id": name, "scope": "Synthetic orchestration fixture"} for name in ("apk", "apk-pck")],
-                  "required_artifact_kinds": ["apk", "pck"], "expected_signing_certificate_sha256": "c" * 64,
-                  "resources_prefixes": ["assets/"], "dependency_globs": ["pubspec.lock"], "require_fresh_import": True}
-        plan = {"schema": "game.github-proof-plan/v1", "collector_job": "Collector", "engine_executable": str(engine),
-                "apk_artifact": "APK-{run_id}", "host_provenance_path": "release/BUILD-PROVENANCE.json",
-                "checks": [{"id": name, "jobs": ["APK"], "artifacts": ["APK-{run_id}"]} for name in ("apk", "apk-pck")]}
-        (source / "ci/dual-platform-policy.json").write_text(json.dumps(policy))
-        (source / "ci/github-proof-plan.json").write_text(json.dumps(plan))
-        subprocess.run(["git", "init", "-q", str(source)], check=True)
-        subprocess.run(["git", "-C", str(source), "add", "."], check=True)
-        subprocess.run(["git", "-C", str(source), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
-                        "commit", "-qm", "Synthetic immutable source"], check=True)
-        commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-        payload = b"GDPC synthetic collector pack fixture"
-        packaged = {**native, "pck_sha256": hashlib.sha256(payload).hexdigest(), "bytes": len(payload)}
-        members = {"assets/lumo_game.pck": payload, "assets/lumo_game_source.json": json.dumps(packaged)}
-        members.update({"lib/arm64-v8a/" + name: b"synthetic library fixture" for name in ("libapp.so", "libflutter.so", "libgodot_android.so")})
-        apk = zipped(members)
-        provenance = {"flutter_source_commit": commit, "sha256": hashlib.sha256(apk).hexdigest(), "bytes": len(apk),
-                      "abis": ["arm64-v8a"], "godot": packaged}
-        original = zipped({"release/Lumo-Lernen-Test-1.0.0-2108.apk": apk,
-                           "release/BUILD-PROVENANCE.json": json.dumps(provenance), "build-proof/pck.log": "Synthetic executed PCK report\n"})
-        metadata = {"id": 5, "name": "APK-1", "expired": False, "workflow_run": {"id": 1, "head_sha": commit},
-                    "digest": "sha256:" + hashlib.sha256(original).hexdigest()}
-        jobs = [{"name": "APK", "id": 8, "status": "completed", "conclusion": "success",
-                 "started_at": "2000-01-01T10:00:00Z", "completed_at": "2000-01-01T11:00:00Z", "steps": [{"name": "Synthetic execution"}]},
-                {"name": "Collector", "id": 9}]
-        downloads = []
-        def fetch(url, provider):
-            if url.endswith("/actions/runs/1"):
-                return {"head_sha": commit, "path": policy["github_workflow_path"], "run_attempt": 1}
-            if "/attempts/1/jobs?" in url:
-                return {"jobs": jobs}
-            if "/artifacts?" in url:
-                return {"artifacts": [metadata]}
-            self.fail("Unexpected fixture API endpoint: " + url)
-        def download(url, provider, target):
-            downloads.append(url)
-            target.write_bytes(original)
-        validate = gate.validate_record
-        with mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "1", "GITHUB_REPOSITORY": policy["repository"], "GITHUB_SHA": commit}), \
-                mock.patch.object(gate, "api_get", side_effect=fetch), \
-                mock.patch.object(collector, "pages", side_effect=lambda url, provider, key: completion.pages(url, provider, key, fetch)), \
-                mock.patch.object(collector, "github_artifact", side_effect=lambda p, run, sha, name: completion.github_artifact(p, run, sha, name, fetch)), \
-                mock.patch.object(collector, "download_github_artifact", side_effect=lambda p, m, target: completion.download_github_artifact(p, m, target, download)), \
-                mock.patch.object(gate, "validate_record", side_effect=lambda r, p, policy, provider: validate(r, p, policy, provider, lambda path, expected: expected)):
-            record = collector.collect(source, self.root / "proof")
-        self.assertEqual(len(downloads), 1)
-        self.assertEqual({row["kind"] for row in record["artifacts"]}, {"apk", "pck"})
-        self.assertEqual((self.root / "proof/artifacts/lumo_game.pck").read_bytes(), payload)
-        self.assertEqual(len({row["evidence"] for row in record["validation"]["checks"]}), 1)
-        self.assertFalse(record["proof_storage"]["source_artifact_zips_duplicated"])
-        self.assertEqual(record["source"]["commit"], commit)
-        self.assertEqual(len(list((self.root / "proof").rglob("*.apk"))), 1)
-        with zipfile.ZipFile(self.root / "proof/evidence/complete-qa.zip") as proof:
-            self.assertEqual(proof.read("original-artifacts/5/members/build-proof/pck.log"), b"Synthetic executed PCK report\n")
-            self.assertFalse(any(name.endswith(".apk") for name in proof.namelist()))
-
+    def test_incomplete_collector_plan_blocks_before_source_or_network_reads(self):
+        # The target's former two-scope positive fixture is covered by the
+        # actual-Git all13-scope collector test in test_host_acceptance_evidence.
+        # This entrypoint regression preserves the target's fail-fast boundary.
+        policy = gate.read_json(Path(__file__).resolve().parents[2] / "ci/dual-platform-policy.json")
+        (self.root / "ci").mkdir()
+        (self.root / "ci/dual-platform-policy.json").write_text(json.dumps(policy))
+        (self.root / "ci/github-proof-plan.json").write_text(json.dumps({
+            "schema": "game.github-proof-plan/v1", "checks": [
+                {"id": "apk-pck", "jobs": ["APK"], "artifacts": ["APK-{run_id}"]}]}))
+        with mock.patch.object(gate, "collect_source") as source, mock.patch.object(gate, "api_get") as network:
+            with self.assertRaisesRegex(gate.GateError, "Mandatory check producers are incomplete"):
+                collector.collect(self.root, self.root / "proof")
+            source.assert_not_called()
+            network.assert_not_called()
+        self.assertFalse((self.root / "proof").exists())
 
 class VerifyOnlyIdentityTest(unittest.TestCase):
     def setUp(self):

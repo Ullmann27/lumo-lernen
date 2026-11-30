@@ -4,11 +4,67 @@
   "engine_executable": "godot",
   "apk_artifact": "LUMO-TEST-APK-{run_id}",
   "host_provenance_path": "release/BUILD-PROVENANCE.json",
+  "artifact_roots": {
+    "intelligence-tests": {
+      "artifact": "LUMO-INTELLIGENCE-TESTS-{run_id}",
+      "path": "."
+    },
+    "flutter-full": {
+      "artifact": "LUMO-QA-flutter-full-{run_id}",
+      "path": "build-proof"
+    },
+    "native-contracts": {
+      "artifact": "LUMO-QA-native-contracts-{run_id}",
+      "path": "."
+    },
+    "apk": {
+      "artifact": "LUMO-TEST-APK-{run_id}",
+      "path": "build-proof"
+    },
+    "android-tour": {
+      "artifact": "LUMO-ANDROID-TOUR-{run_id}",
+      "path": "tour"
+    },
+    "native-qa-controls": {
+      "artifact": "LUMO-QA-godot-controls-{run_id}",
+      "path": "."
+    },
+    "native-qa-core-memory": {
+      "artifact": "LUMO-QA-godot-core-memory-{run_id}",
+      "path": "."
+    },
+    "native-qa-world": {
+      "artifact": "LUMO-QA-godot-world-{run_id}",
+      "path": "."
+    },
+    "native-qa-racing": {
+      "artifact": "LUMO-QA-godot-racing-{run_id}",
+      "path": "."
+    }
+  },
   "checks": [
+    {
+      "id": "source-inventory",
+      "jobs": [
+        "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen"
+      ],
+      "gitlab_jobs": [
+        "intelligence-tests"
+      ],
+      "artifacts": [
+        "LUMO-INTELLIGENCE-TESTS-{run_id}"
+      ],
+      "required_steps": [
+        "Host – 96 Export-, Import-, Notice- und APK-Verträge prüfen"
+      ]
+    },
     {
       "id": "intelligence-tests",
       "jobs": [
         "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen"
+      ],
+      "gitlab_jobs": [
+        "intelligence-tests"
       ],
       "artifacts": [
         "LUMO-INTELLIGENCE-TESTS-{run_id}"
@@ -19,6 +75,9 @@
       "jobs": [
         "Flutter – vollständige Testsuite"
       ],
+      "gitlab_jobs": [
+        "flutter-full"
+      ],
       "artifacts": [
         "LUMO-QA-flutter-full-{run_id}"
       ]
@@ -28,56 +87,12 @@
       "jobs": [
         "Android – Sprach-, Lern- und Sicherungsverträge"
       ],
+      "gitlab_jobs": [
+        "native-contracts"
+      ],
       "artifacts": [
         "LUMO-QA-native-contracts-{run_id}"
       ]
-    },
-    {
-      "id": "native-qa",
-      "jobs": [
-        "Godot – controls",
-        "Godot – core-memory",
-        "Godot – world",
-        "Godot – racing"
-      ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
-      ],
-      "artifacts": [
-        "LUMO-QA-godot-controls-{run_id}",
-        "LUMO-QA-godot-core-memory-{run_id}",
-        "LUMO-QA-godot-world-{run_id}",
-        "LUMO-QA-godot-racing-{run_id}"
-      ]
-    },
-    {
-      "id": "apk",
-      "jobs": [
-        "Signierte Test-APK bauen"
-      ],
-      "artifacts": [
-        "LUMO-TEST-APK-{run_id}"
-      ]
-    },
-    {
-      "id": "android-tour",
-      "jobs": [
-        "Installierte APK im Android-Emulator prüfen"
-      ],
-      "artifacts": [
-        "LUMO-ANDROID-TOUR-{run_id}"
-      ]
-    },
-    {
-      "id": "source-inventory",
-      "jobs": [
-        "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen"
-      ],
-      "artifacts": [
-        "LUMO-INTELLIGENCE-TESTS-{run_id}"
-      ],
-      "evidence_scope": "The mandatory host contracts step records the complete source snapshot before toolchain/build changes."
     },
     {
       "id": "fresh-import",
@@ -87,9 +102,11 @@
         "Godot – world",
         "Godot – racing"
       ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
+      "gitlab_jobs": [
+        "native-qa-controls",
+        "native-qa-core-memory",
+        "native-qa-world",
+        "native-qa-racing"
       ],
       "artifacts": [
         "LUMO-QA-godot-controls-{run_id}",
@@ -97,87 +114,164 @@
         "LUMO-QA-godot-world-{run_id}",
         "LUMO-QA-godot-racing-{run_id}"
       ],
-      "evidence_scope": "All four groups must execute the explicitly named fresh import steps."
+      "required_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ]
     },
     {
       "id": "native-controls",
       "jobs": [
         "Godot – controls"
       ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
+      "gitlab_jobs": [
+        "native-qa-controls"
       ],
       "artifacts": [
         "LUMO-QA-godot-controls-{run_id}"
       ],
-      "evidence_scope": "The original complete mandatory controls job, including newly committed probes."
+      "required_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ]
     },
     {
       "id": "native-core-memory",
       "jobs": [
         "Godot – core-memory"
       ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
+      "gitlab_jobs": [
+        "native-qa-core-memory"
       ],
       "artifacts": [
         "LUMO-QA-godot-core-memory-{run_id}"
       ],
-      "evidence_scope": "The original complete mandatory core-memory job, including newly committed probes."
+      "required_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ]
     },
     {
       "id": "native-world",
       "jobs": [
         "Godot – world"
       ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
+      "gitlab_jobs": [
+        "native-qa-world"
       ],
       "artifacts": [
         "LUMO-QA-godot-world-{run_id}"
       ],
-      "evidence_scope": "The original complete mandatory world job, including newly committed probes."
+      "required_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren"
+      ]
     },
     {
       "id": "native-racing",
       "jobs": [
         "Godot – racing"
       ],
-      "fresh_steps": [
-        "Frische native Ausführung verbindlich festlegen",
-        "Godot – exakten Quellstand und Szenen importieren"
+      "gitlab_jobs": [
+        "native-qa-racing"
       ],
       "artifacts": [
         "LUMO-QA-godot-racing-{run_id}"
       ],
-      "evidence_scope": "The original complete mandatory racing job, including newly committed probes."
+      "required_steps": [
+        "Frische native Ausführung verbindlich festlegen",
+        "Godot – exakten Quellstand und Szenen importieren",
+        "Alle 20 Strecken, echtes Hauptmenü und Vorspann prüfen",
+        "Zwei vollständige Rennrunden auf allen 20 Produktionsstrecken",
+        "Neue Shader und echte Starts mit Software-Renderer zeichnen"
+      ]
     },
     {
       "id": "apk-pck",
       "jobs": [
         "Signierte Test-APK bauen"
       ],
+      "gitlab_jobs": [
+        "apk"
+      ],
       "artifacts": [
         "LUMO-TEST-APK-{run_id}"
       ],
-      "evidence_scope": "The actual ARM64 APK job extracts its own PCK and runs mandatory audio, fleet, catalogue and menu probes against it."
+      "required_steps": [
+        "Gepinnte Godot-Quelle für Paketidentität und Nachweise laden",
+        "Eine signierte Flutter-Godot-APK bauen",
+        "Paketname und Signaturzertifikat gegen die installierte 2082 prüfen"
+      ]
+    },
+    {
+      "id": "android-tour",
+      "jobs": [
+        "Installierte APK im Android-Emulator prüfen"
+      ],
+      "gitlab_jobs": [
+        "android-tour"
+      ],
+      "artifacts": [
+        "LUMO-ANDROID-TOUR-{run_id}"
+      ],
+      "required_steps": [
+        "Echte Android-Installation, Offline-Update und Sicherung ausführen",
+        "Beobachtete native Spielstarts verbindlich prüfen",
+        "Abgeschlossene Android-Prüfbelege zum selben Kandidaten bereitstellen"
+      ]
     },
     {
       "id": "android-update-backup",
       "jobs": [
         "Installierte APK im Android-Emulator prüfen"
       ],
+      "gitlab_jobs": [
+        "android-tour"
+      ],
       "artifacts": [
         "LUMO-ANDROID-TOUR-{run_id}"
       ],
-      "evidence_scope": "The same required Android job executes the actual backup and update probes; job success is mandatory."
+      "required_steps": [
+        "Echte Android-Installation, Offline-Update und Sicherung ausführen",
+        "Beobachtete native Spielstarts verbindlich prüfen",
+        "Abgeschlossene Android-Prüfbelege zum selben Kandidaten bereitstellen"
+      ]
+    },
+    {
+      "id": "post-integration-three-sweeps",
+      "jobs": [
+        "Echte Lernanalysen, Lernhilfe und Hausaufgaben prüfen",
+        "Flutter – vollständige Testsuite",
+        "Android – Sprach-, Lern- und Sicherungsverträge",
+        "Godot – controls",
+        "Godot – core-memory",
+        "Godot – world",
+        "Godot – racing",
+        "Signierte Test-APK bauen",
+        "Installierte APK im Android-Emulator prüfen"
+      ],
+      "gitlab_jobs": [
+        "intelligence-tests",
+        "flutter-full",
+        "native-contracts",
+        "native-qa-controls",
+        "native-qa-core-memory",
+        "native-qa-world",
+        "native-qa-racing",
+        "apk",
+        "android-tour"
+      ],
+      "artifacts": [
+        "LUMO-INTELLIGENCE-TESTS-{run_id}",
+        "LUMO-QA-flutter-full-{run_id}",
+        "LUMO-QA-native-contracts-{run_id}",
+        "LUMO-QA-godot-controls-{run_id}",
+        "LUMO-QA-godot-core-memory-{run_id}",
+        "LUMO-QA-godot-world-{run_id}",
+        "LUMO-QA-godot-racing-{run_id}",
+        "LUMO-TEST-APK-{run_id}",
+        "LUMO-ANDROID-TOUR-{run_id}"
+      ]
     }
-  ],
-  "blocked_required_producers": [
-    "post-integration-three-sweeps"
-  ],
-  "scope": "Only existing committed executable job scopes are mapped. The missing independent final review producer blocks complete proof collection."
+  ]
 }

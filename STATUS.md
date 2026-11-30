@@ -1,3 +1,21 @@
+# Aktueller Konfliktabgleich · Ziel76560 · 30.11.2026
+
+PR565 wird gegen genau `76560d1d3212a1c2eb505922853b53a4ed36272e` mit dem Elternstand `485e0cd2634899e494359b5d9bf22f9e018b1b6f` zusammengeführt. Zusätzliche Abschluss-/Belegschutzregeln sind übernommen; sämtliche13 Pflichtbereiche, Native-Pinfcf, Version2108, Requests32/88 und `publish:false` bleiben erhalten. Nach Auflösung bestanden75 gezielte lokale Regressionen. Produktpfade `lib/`, `android/`, `assets/`, Pubspec und finaler Godot-Pin sind bytegleich zum Elternstand485e.
+
+Die realen Providerläufe des Elternstands sind vor Produktprüfung durch GitHub-Abrechnungssperre und GitLab-Quote blockiert. Der Konfliktmerge wird ohne erneuten CI-Versuch mit `skip ci` gesichert; es gibt keinen neuen APK-/Geräte-PASS. [Auflösung und genaue Prüfungen](docs/integration/2026-11-30/HOST_TARGET_76560_RECONCILIATION.md).
+
+---
+
+# Aktueller Fortsetzungsstand · 2108 · 30.11.2026
+
+Der isolierte Zweig `integration/lumo-pipeline-continuation-20261130` verbindet den eingefrorenen PR562-Stand `e52c014b52d86ef64caa20f8ae911edc419e4d60`, die Veröffentlichungssperren und den bestätigten Exit141-Fix. Der vorherige vollständige Hostcheckpoint ist auf GitHub unter `329e057246b41ac9ac7762aa9e36be433f5b7151` / Tree `7ac87479587313a1360a8f20fcfabdf820d62345` gesichert.
+
+Finaler nativer Quellpin: `fcf371340b027d232197c82fdc7765d93cc39575`, Tree `8bb17a55e171fc8915f6255cdf30237006b9dc13`. Vier Original-Importdateien und vier native Notice-Dateien sind anhand der echten Git-Objekte unverändert bestätigt. Version `0.15.23+2108`, Requests32/88 und `publish:false` bleiben erhalten.
+
+Alle dreizehn Pflichtbereiche bleiben verbindlich. Die bisherige Hostintegration bestand 266 begrenzte lokale Vertrags-/Negativtests. Nach der endgültigen nativen Bindung wurden die betroffenen176 Verträge erneut erfolgreich ausgeführt und ihre Originalprotokolle gesichert; die tatsächlichen neuen GitHub-/GitLab-Läufe, APK-/PCK-/Signatur-/Android-Abnahme und native Zweiplattformbelege stehen weiterhin aus. Einzelheiten und Grenzen: [Hostfortsetzung](docs/integration/2026-11-30/DUAL_CI_ANDROID_CANDIDATE.md). Frühere Statusabschnitte unten sind historische Belege.
+
+---
+
 # Ergänzung: verbindlicher Quellen-Vorabcheck · 30.11.2026
 
 Aktuelle Integrationsbasis dieser Ergänzung: `integration/lumo-dual-ci-20261130` bei `83be29aee817ebb95f3e6cd08983439a09d79141`. Vor Fortsetzung den tatsächlichen Remote-Head erneut lesen; laufende parallele Produktintegration erhalten.
