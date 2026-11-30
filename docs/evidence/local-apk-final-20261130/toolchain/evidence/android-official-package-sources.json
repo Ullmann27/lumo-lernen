@@ -1,0 +1,48 @@
+{
+  "observed_utc": "2026-11-30T09:29:03.062110+00:00",
+  "official_metadata_url": "https://dl.google.com/android/repository/repository2-3.xml",
+  "metadata_sha256": "ae1b7f98379c17f2f78fc60bca3013a861a6528f4ca4fe33447e1563c5c1164a",
+  "packages": [
+    {
+      "package": "platforms;android-36",
+      "revision": "2.0.0",
+      "url": "https://dl.google.com/android/repository/platform-36_r02.zip",
+      "bytes": 65878410,
+      "checksum_algorithm": "sha1",
+      "checksum": "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576"
+    },
+    {
+      "package": "ndk;28.2.13676358",
+      "revision": "28.2.13676358",
+      "url": "https://dl.google.com/android/repository/android-ndk-r28c-linux.zip",
+      "bytes": 722261334,
+      "checksum_algorithm": "sha1",
+      "checksum": "a7b54a5de87fecd125a17d54f73c446199e72a64"
+    },
+    {
+      "package": "build-tools;36.0.0",
+      "revision": "36.0.0",
+      "url": "https://dl.google.com/android/repository/build-tools_r36_linux.zip",
+      "bytes": 63737259,
+      "checksum_algorithm": "sha1",
+      "checksum": "b0b6376977657e8ad9b969bacf4093601da2c6fb"
+    },
+    {
+      "package": "cmdline-tools;19.0",
+      "revision": "19.0.0",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip",
+      "bytes": 164760899,
+      "checksum_algorithm": "sha1",
+      "checksum": "5fdcc763663eefb86a5b8879697aa6088b041e70"
+    },
+    {
+      "package": "platform-tools",
+      "revision": "37.0.3",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip",
+      "bytes": 9571024,
+      "checksum_algorithm": "sha1",
+      "checksum": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed"
+    }
+  ],
+  "note": "Platform-tools installed copy remains37.0.1; newer metadata is only reported, not installed."
+}

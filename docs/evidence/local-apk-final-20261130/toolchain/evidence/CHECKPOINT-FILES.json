@@ -1,0 +1,147 @@
+{
+  "schema": "lumo.public-toolchain-checkpoint/v1",
+  "status": "toolchain-verified-not-product-acceptance",
+  "original_manifest_entries_verified": 19,
+  "published_original_files": 18,
+  "excluded_files": [
+    {
+      "name": "java-network-options.json",
+      "reason": "Runtime-specific network settings remain local and are not included."
+    }
+  ],
+  "review": {
+    "no_tokens_or_credentials": true,
+    "no_concrete_proxy_ports": true,
+    "no_certificate_or_private_key_contents": true,
+    "general_environment_variable_names_are_instructions_only": true
+  },
+  "files": [
+    {
+      "relative_path": "environment.sh",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/environment.sh",
+      "bytes": 1089,
+      "sha256": "7e97310dbb72c3df33bd1d3a27c03bf3b4df84a6e7c698ea53265dcc76bb1c2b",
+      "git_blob_sha": "3aac590a20b646b344eee524e6e94f404187014f"
+    },
+    {
+      "relative_path": "evidence/RESTORATION-CHECKPOINT.json",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/RESTORATION-CHECKPOINT.json",
+      "bytes": 10969,
+      "sha256": "24c40d2df492fab49cb45842dc95c1f2f43302cb8a2419d60d0712cdec3558f4",
+      "git_blob_sha": "860a50c07833beb82234bbd233878eccf84a294b"
+    },
+    {
+      "relative_path": "evidence/toolchain-ready.json",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/toolchain-ready.json",
+      "bytes": 1968,
+      "sha256": "c23d0dfa4973bf8644c3b3bc4a95aecd7c58b0a83c4ebc13194062739d874816",
+      "git_blob_sha": "4cdcb5527ecc5ce3ec97d9908401630dbfa1f0b4"
+    },
+    {
+      "relative_path": "evidence/restore_toolchain.py",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/restore_toolchain.py",
+      "bytes": 8546,
+      "sha256": "c22201c2c3301468cba220acac38c3ff4ece3aeef7ddbdc7c8710a7f46543566",
+      "git_blob_sha": "77e8e8add18ba65a041c3cff1a73dd83d4eb454d"
+    },
+    {
+      "relative_path": "evidence/install_ndk_for_build.original.sh",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/install_ndk_for_build.original.sh",
+      "bytes": 6299,
+      "sha256": "1a7ead97b724237ade1ce938822240a482c1c5dbc8190e340c53cdf140725fe0",
+      "git_blob_sha": "f42bae26a8e2f630ab978dc44eb1b89d01b4d1ce"
+    },
+    {
+      "relative_path": "evidence/android-official-package-sources.json",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/android-official-package-sources.json",
+      "bytes": 1809,
+      "sha256": "5c2d726824883d58b506e8caf75c95ce8dbce5b8775dd8c8f572568f663b4f31",
+      "git_blob_sha": "bfddcf473854f6a2b94a7339e72c588320a15b87"
+    },
+    {
+      "relative_path": "evidence/licenses-original-sha256.json",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/licenses-original-sha256.json",
+      "bytes": 787,
+      "sha256": "57aa0ddd0df613e4d4d0bbdde6236f55aec9b532b6449102d032d88b2c906e95",
+      "git_blob_sha": "edfab000578d65aa2a64468e18168c24d18e2950"
+    },
+    {
+      "relative_path": "evidence/RESTORE.md",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/RESTORE.md",
+      "bytes": 5860,
+      "sha256": "c9ba5651c581a7aea67c2f4b6b5591465f0fe78a121d9c367c9afb4b33802bd0",
+      "git_blob_sha": "5e4765a045b16c927f9fcc579a7704a414f11774"
+    },
+    {
+      "relative_path": "evidence/ANDROID_ACCEPTANCE_PLAN.md",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/ANDROID_ACCEPTANCE_PLAN.md",
+      "bytes": 11542,
+      "sha256": "7bfc4ed1adc2c3483d692ddf7b043a94cc2b22dcfcadc72ff2d82f903b3b331a",
+      "git_blob_sha": "d3f839385e9b0b78801869b60374c677cff2f69a"
+    },
+    {
+      "relative_path": "evidence/aapt2-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/aapt2-version.log",
+      "bytes": 50,
+      "sha256": "74356fd86dc621b0e73dd382120da390cd01024857fc1c81c2f4196b4d47f165",
+      "git_blob_sha": "4adff5822c66683373edc1439f5b8263997bb0b6"
+    },
+    {
+      "relative_path": "evidence/adb-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/adb-version.log",
+      "bytes": 190,
+      "sha256": "c5225aafd4feb8508f534ee53780515a534967928869a729de41ceac167bc313",
+      "git_blob_sha": "d7df4cd2727a720016fc658b258127e978a10c37"
+    },
+    {
+      "relative_path": "evidence/apksigner-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/apksigner-version.log",
+      "bytes": 4,
+      "sha256": "a839ab0447b2d415fe1732387938b5e06aa9d5aba7ed0f0c927837f0e77027f2",
+      "git_blob_sha": "b63ba696b7a7e4d89fa1517b02bfdccb2f1a10e1"
+    },
+    {
+      "relative_path": "evidence/d8-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/d8-version.log",
+      "bytes": 112,
+      "sha256": "e4984c9a3587b1f0033d63897708e826fe0bcfda2625790d53729eb126929e21",
+      "git_blob_sha": "72cd442ac5f1ecb7d3bb923a995e39ddf6f2789b"
+    },
+    {
+      "relative_path": "evidence/gradle-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/gradle-version.log",
+      "bytes": 792,
+      "sha256": "7e137fa7b7f718e523cde8a1942850a93a857014155d6396913de3cea634b668",
+      "git_blob_sha": "cc47fed1407f15486396964eb7b49ca004d06569"
+    },
+    {
+      "relative_path": "evidence/java-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/java-version.log",
+      "bytes": 193,
+      "sha256": "290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea",
+      "git_blob_sha": "b8a0f19e24f5d520a89a7731e551f37a82efd584"
+    },
+    {
+      "relative_path": "evidence/javac-version.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/javac-version.log",
+      "bytes": 16,
+      "sha256": "785311ab4e5a27bedf1ffec541d403f660832b61852266829b28ef8ef7427550",
+      "git_blob_sha": "79d4797a2677e2488b8b9ed437062d09055f1e97"
+    },
+    {
+      "relative_path": "evidence/ndk-arm64-link-probe.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/ndk-arm64-link-probe.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "relative_path": "evidence/ndk-arm64-link-probe-elf.log",
+      "github_path": "docs/evidence/local-apk-final-20261130/toolchain/evidence/ndk-arm64-link-probe-elf.log",
+      "bytes": 933,
+      "sha256": "c15a358e71a6c2afd4283cf3084d9bdac9e2b1a315ca3dde2f112a795df722d3",
+      "git_blob_sha": "064d6e56d6ca8c438e12e41361451b0191f14f35"
+    }
+  ],
+  "payload_bytes": 51159
+}

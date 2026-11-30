@@ -1,0 +1,288 @@
+{
+  "schema": "lumo.local-toolchain-recovery/v1",
+  "status": "ready",
+  "started_utc": "2026-11-30T09:27:52.202625+00:00",
+  "root": "/workspace/library-files/lumo-production-a5882150/toolchain",
+  "stages": [
+    {
+      "name": "sdk-original-copies",
+      "completed_utc": "2026-11-30T09:27:53.991610+00:00",
+      "copies": [
+        {
+          "source": "/workspace/scratch/4b4db79c455b/toolchain/sdk/cmdline-tools/latest",
+          "destination": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/cmdline-tools/latest"
+        },
+        {
+          "source": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platforms/android-36",
+          "destination": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/platforms/android-36"
+        },
+        {
+          "source": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platform-tools",
+          "destination": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/platform-tools"
+        },
+        {
+          "source": "/workspace/scratch/4b4db79c455b/toolchain/sdk/licenses",
+          "destination": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/licenses"
+        }
+      ],
+      "android_jar_sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "name": "download-OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "completed_utc": "2026-11-30T09:28:14.107620+00:00",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--retry",
+        "2",
+        "--retry-delay",
+        "2",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "300",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--silent",
+        "--show-error",
+        "--output",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+        "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/download-OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz.log"
+    },
+    {
+      "name": "verified-OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "completed_utc": "2026-11-30T09:28:14.215830+00:00",
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+      "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+      "bytes": 193630735
+    },
+    {
+      "name": "jdk-restored",
+      "completed_utc": "2026-11-30T09:28:16.221171+00:00",
+      "version": "17.0.21.1+2",
+      "archive_sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+      "java_sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    },
+    {
+      "name": "gradle-official-checksum",
+      "completed_utc": "2026-11-30T09:28:23.305036+00:00",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "60",
+        "--silent",
+        "--show-error",
+        "--output",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/gradle-9.1.0-bin.zip.sha256",
+        "https://services.gradle.org/distributions/gradle-9.1.0-bin.zip.sha256"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/gradle-official-checksum.log"
+    },
+    {
+      "name": "download-gradle-9.1.0-bin.zip",
+      "completed_utc": "2026-11-30T09:28:45.837074+00:00",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--retry",
+        "2",
+        "--retry-delay",
+        "2",
+        "--connect-timeout",
+        "20",
+        "--max-time",
+        "300",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--silent",
+        "--show-error",
+        "--output",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/gradle-9.1.0-bin.zip",
+        "https://services.gradle.org/distributions/gradle-9.1.0-bin.zip"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/download-gradle-9.1.0-bin.zip.log"
+    },
+    {
+      "name": "verified-gradle-9.1.0-bin.zip",
+      "completed_utc": "2026-11-30T09:28:45.918235+00:00",
+      "url": "https://services.gradle.org/distributions/gradle-9.1.0-bin.zip",
+      "sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806",
+      "bytes": 134528013
+    },
+    {
+      "name": "gradle-restored",
+      "completed_utc": "2026-11-30T09:28:46.606994+00:00",
+      "version": "9.1.0",
+      "archive_sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806"
+    },
+    {
+      "name": "java-platform-ca",
+      "completed_utc": "2026-11-30T09:28:46.821872+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/keytool",
+        "-J-Xmx128m",
+        "-J-XX:-UsePerfData",
+        "-importcert",
+        "-noprompt",
+        "-alias",
+        "lumo-platform-network-ca",
+        "-keystore",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/java-network-cacerts",
+        "-storepass",
+        "changeit",
+        "-file",
+        "/usr/local/share/ca-certificates/nebula-dns.crt"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/java-platform-ca.log"
+    },
+    {
+      "name": "build-tools-36",
+      "completed_utc": "2026-11-30T09:28:59.081809+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/cmdline-tools/latest/bin/sdkmanager",
+        "--sdk_root=/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+        "--install",
+        "build-tools;36.0.0"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/build-tools-36.log"
+    },
+    {
+      "name": "ndk-28.2.13676358",
+      "completed_utc": "2026-11-30T09:29:26.886047+00:00",
+      "command": [
+        "bash",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/install_ndk_for_build.original.sh",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/evidence"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-28.2.13676358.log"
+    },
+    {
+      "name": "java-version",
+      "completed_utc": "2026-11-30T09:29:26.918901+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/java",
+        "-XX:-UsePerfData",
+        "-version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/java-version.log"
+    },
+    {
+      "name": "javac-version",
+      "completed_utc": "2026-11-30T09:29:27.033909+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/javac",
+        "-J-XX:-UsePerfData",
+        "-version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/javac-version.log"
+    },
+    {
+      "name": "gradle-version",
+      "completed_utc": "2026-11-30T09:29:27.400627+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0/bin/gradle",
+        "--no-daemon",
+        "--console=plain",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/gradle-version.log"
+    },
+    {
+      "name": "aapt2-version",
+      "completed_utc": "2026-11-30T09:29:27.404861+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/aapt2",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/aapt2-version.log"
+    },
+    {
+      "name": "apksigner-version",
+      "completed_utc": "2026-11-30T09:29:27.469123+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/apksigner",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/apksigner-version.log"
+    },
+    {
+      "name": "d8-version",
+      "completed_utc": "2026-11-30T09:29:27.583867+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/d8",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/d8-version.log"
+    },
+    {
+      "name": "adb-version",
+      "completed_utc": "2026-11-30T09:29:27.591668+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/platform-tools/adb",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/adb-version.log"
+    },
+    {
+      "name": "ndk-arm64-link-probe",
+      "completed_utc": "2026-11-30T09:29:27.623798+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang",
+        "-shared",
+        "-fPIC",
+        "-Werror",
+        "-Wl,--no-undefined",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-arm64-link-probe.c",
+        "-o",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-arm64-link-probe.so"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-arm64-link-probe.log"
+    },
+    {
+      "name": "ndk-arm64-link-probe-elf",
+      "completed_utc": "2026-11-30T09:29:27.627704+00:00",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf",
+        "--file-header",
+        "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-arm64-link-probe.so"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/library-files/lumo-production-a5882150/toolchain/evidence/ndk-arm64-link-probe-elf.log"
+    },
+    {
+      "name": "complete",
+      "completed_utc": "2026-11-30T09:29:27.801422+00:00",
+      "licenses_unchanged": true,
+      "new_licenses_accepted": false,
+      "symlinks_verified": 243,
+      "disk_free_bytes": 13082120192,
+      "actual_product_build": false
+    }
+  ]
+}

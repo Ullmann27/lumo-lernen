@@ -1,0 +1,43 @@
+{
+  "schema": "lumo.local-toolchain-ready/v1",
+  "observed_utc": "2026-11-30T09:31:33.051547+00:00",
+  "restored_after_runtime_reset": true,
+  "status": "ready",
+  "paths": {
+    "JAVA_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17",
+    "ANDROID_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+    "ANDROID_SDK_ROOT": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+    "ANDROID_NDK_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/ndk/28.2.13676358",
+    "ANDROID_USER_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/android-user-home",
+    "GRADLE_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0",
+    "TMPDIR": "/workspace/library-files/lumo-production-a5882150/toolchain/tmp",
+    "LUMO_JAVA_TRUSTSTORE": "/workspace/library-files/lumo-production-a5882150/toolchain/java-network-cacerts",
+    "LUMO_GRADLE_ARCHIVE": "/workspace/library-files/lumo-production-a5882150/toolchain/downloads/gradle-9.1.0-bin.zip"
+  },
+  "versions": {
+    "jdk": "17.0.21.1+2",
+    "gradle": "9.1.0",
+    "command_line_tools": "19.0",
+    "android_platform": "36 revision2",
+    "build_tools": "36.0.0",
+    "ndk": "28.2.13676358",
+    "clang": "19.0.1",
+    "platform_tools": "37.0.1"
+  },
+  "archive_sha256": {
+    "jdk": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
+    "gradle": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806"
+  },
+  "licenses_unchanged": true,
+  "arm64_compile_and_link": "passed",
+  "actual_product_build": false,
+  "allocated_bytes": {
+    "jdk17": 333496320,
+    "sdk": 2810540032,
+    "gradle-9.1.0": 149856256,
+    "downloads": 328171520
+  },
+  "disk_free_bytes": 12954292224,
+  "restoration_script_sha256": "c22201c2c3301468cba220acac38c3ff4ece3aeef7ddbdc7c8710a7f46543566",
+  "ndk_helper_sha256": "1a7ead97b724237ade1ce938822240a482c1c5dbc8190e340c53cdf140725fe0"
+}
