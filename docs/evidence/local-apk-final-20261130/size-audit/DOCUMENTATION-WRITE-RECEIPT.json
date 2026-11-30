@@ -1,0 +1,44 @@
+{
+  "schema": "lumo.size-audit.documentation-write/v1",
+  "recorded_utc": "2026-11-30T12:17:09.617280+00:00",
+  "output_directory": "/workspace/library-files/lumo-production-a5882150/size-audit-work",
+  "scope": "Writing retained original stdout and a factual report only; no repeated expensive measurements",
+  "input_files_written_and_readback_verified": 11,
+  "source_before": {
+    "head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "full_status": ""
+  },
+  "source_after": {
+    "head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "full_status": ""
+  },
+  "apk_stat_before": {
+    "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "device": 65056,
+    "inode": 283865,
+    "mtime_ns": "1796035375477926538",
+    "ctime_ns": "1796035375477926538",
+    "regular_file": true,
+    "symlink": false
+  },
+  "apk_stat_after": {
+    "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "device": 65056,
+    "inode": 283865,
+    "mtime_ns": "1796035375477926538",
+    "ctime_ns": "1796035375477926538",
+    "regular_file": true,
+    "symlink": false
+  },
+  "apk_rehashed_during_documentation": false,
+  "apk_hash_scope": "The full hash belongs to the prior completed analysis; this write step only checked metadata stability",
+  "measurement_rerun": false,
+  "asset_pck_apk_source_edits": false,
+  "builds_started": 0,
+  "ref_updates": 0,
+  "uploads": 0
+}

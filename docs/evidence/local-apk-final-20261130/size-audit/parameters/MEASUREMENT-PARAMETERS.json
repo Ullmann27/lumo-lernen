@@ -1,0 +1,66 @@
+{
+  "schema": "lumo.size-audit.parameters/v1",
+  "evidence_class": "documentation_of_previously_executed_methods",
+  "regenerated_measurement_output": false,
+  "measurement_runs_repeated_for_documentation": false,
+  "inputs": {
+    "apk_path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+    "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "pck_entry": "assets/lumo_game.pck",
+    "engine": "4.6.3.stable.official.7d41c59c4"
+  },
+  "completed_methods": [
+    {
+      "output": "raw/apk-inventory.stdout.json",
+      "method": "Python stdlib zipfile central-directory inventory. Group entries by method and path. Duplicate candidates grouped by (uncompressed size, CRC), then fully SHA256-hashed to confirm byte identity. Candidate payloads read in 4 MiB chunks.",
+      "output_scope": "Top 60 entries, largest 35 three-component path groups, all 29 duplicate groups (configured output cap 30)."
+    },
+    {
+      "output": "raw/pck-focused-inventory.stdout.json",
+      "method": "Read-only mmap of the APK; verify its stored PCK ZIP entry, calculate local ZIP data offset, read Godot PCK v3 header/directory and bounds, classify resource extensions and header signatures. No engine execution.",
+      "output_scope": "All extension totals; top 20 PCK entries; up to eight matching import metadata samples. The top CTEX examples in the report are from that top-20 list and are not a newly measured complete CTEX ranking."
+    },
+    {
+      "output": "raw/embedded-texture-inspection.stdout.json",
+      "method": "Map packed .import/.remap references to resources. Read exact bd7f66 Git objects. For the three lion driver LOD GLBs, parse embedded image buffer views and decode PNGs with Pillow. Decompress their original RSCC scenes with zstandard according to the official block format. Search for the complete decoded pixel byte sequence. No source or image files written.",
+      "output_scope": "Largest 25 logical source groups, count of committed import settings equal to 3, and the three fully checked lion examples. No extrapolation to all scene assets."
+    },
+    {
+      "output": "raw/final-size-groups.stdout.json",
+      "method": "Read each CTEX data_format field at offset 36 using the verified Godot header layout. Aggregate the original APK into five groups and compute container overhead. Read Git HEAD and tracked status.",
+      "output_scope": "All 867 CTEX format counts, all APK groups and all nine native library entries."
+    },
+    {
+      "output": "derived/REPORTED-MEASUREMENTS.json",
+      "method": "The earlier complete PCK hash/MD5/dedup run and raw DEFLATE level-6 measurement were executed, but their complete original stdout strings were not separately retained. This documentation contains explicitly attributed values only."
+    }
+  ],
+  "retained_code": {
+    "path": "parameters/retained-pck-reader-prefix.py",
+    "scope": "Exact previously executed common parser prefix retained in memory. It is not the complete measurement script and has no reporting or cleanup suffix."
+  },
+  "original_execution_metadata": {
+    "embedded_texture_inspection": {
+      "chunk_id": "d9024b",
+      "wall_time_seconds": 0.630052471,
+      "exit_code": 0,
+      "original_token_count": 1657
+    },
+    "final_size_groups": {
+      "chunk_id": "dcc86e",
+      "wall_time_seconds": 0.000050844,
+      "exit_code": 0,
+      "original_token_count": 551
+    }
+  },
+  "prohibited_or_not_performed": [
+    "No asset/PCK/APK patch",
+    "No repacking or signing",
+    "No producer/build invocation",
+    "No source revision or version change",
+    "No change to PR567",
+    "No write to the host or native source checkout"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "pck_largest_logical_groups": [
+    {
+      "source_group": "assets/kart/production/drivers",
+      "files": 55,
+      "bytes": 67295442
+    },
+    {
+      "source_group": "assets/kart/production/meshy",
+      "files": 57,
+      "bytes": 55207294
+    },
+    {
+      "source_group": "assets/kart/production/tracks",
+      "files": 506,
+      "bytes": 23721117
+    },
+    {
+      "source_group": "assets/games/run/jungle",
+      "files": 141,
+      "bytes": 17113939
+    },
+    {
+      "source_group": "assets/creative/adventure/textures",
+      "files": 91,
+      "bytes": 14315237
+    },
+    {
+      "source_group": "assets/kart/production/fleet",
+      "files": 48,
+      "bytes": 9912019
+    },
+    {
+      "source_group": "assets/audio/klangwelt/music",
+      "files": 28,
+      "bytes": 9855299
+    },
+    {
+      "source_group": "assets/kart/production/meshy_lods",
+      "files": 57,
+      "bytes": 9723702
+    },
+    {
+      "source_group": "assets/creative/lumo_world/meshy",
+      "files": 9,
+      "bytes": 9297133
+    },
+    {
+      "source_group": "assets/audio/kart/music_refresh",
+      "files": 12,
+      "bytes": 9139896
+    },
+    {
+      "source_group": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb",
+      "files": 1,
+      "bytes": 8419372
+    },
+    {
+      "source_group": "assets/lumo_next/character/Lumo-Learning.glb",
+      "files": 1,
+      "bytes": 8227785
+    },
+    {
+      "source_group": "assets/kart/production/karts",
+      "files": 24,
+      "bytes": 7772623
+    },
+    {
+      "source_group": "assets/kart/production/parts",
+      "files": 190,
+      "bytes": 6188795
+    },
+    {
+      "source_group": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "files": 1,
+      "bytes": 6104857
+    },
+    {
+      "source_group": "assets/kart/production/garage",
+      "files": 8,
+      "bytes": 6103921
+    },
+    {
+      "source_group": "assets/characters/lumo_animated/Lumo-Animated-Mobile.glb",
+      "files": 1,
+      "bytes": 6036378
+    },
+    {
+      "source_group": "assets/audio/kart/motors",
+      "files": 102,
+      "bytes": 5666578
+    },
+    {
+      "source_group": "assets/audio/kart/jungle_emerald_3600",
+      "files": 19,
+      "bytes": 5455647
+    },
+    {
+      "source_group": "assets/creative/village3d/textures",
+      "files": 27,
+      "bytes": 5306571
+    },
+    {
+      "source_group": "assets/kart/track_stage/clips",
+      "files": 3,
+      "bytes": 5012342
+    },
+    {
+      "source_group": "assets/kart/scenery/landmarks",
+      "files": 26,
+      "bytes": 4921656
+    },
+    {
+      "source_group": "assets/games/memory/collection",
+      "files": 24,
+      "bytes": 4756822
+    },
+    {
+      "source_group": "assets/kart/gates/lumo_kart_start_finish_gate_mobile.glb",
+      "files": 1,
+      "bytes": 4187572
+    },
+    {
+      "source_group": "assets/kart/scenery/textures",
+      "files": 14,
+      "bytes": 4060880
+    }
+  ],
+  "uncompressed_embedded_image_import_settings_count": 463,
+  "import_setting_examples": [
+    "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/characters/animals/badger/figure.glb.import:20605:gltf/embedded_image_handling=3",
+    "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/characters/animals/cat/figure.glb.import:20605:gltf/embedded_image_handling=3",
+    "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/characters/animals/frog/figure.glb.import:20605:gltf/embedded_image_handling=3",
+    "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/characters/animals/lion/figure.glb.import:20605:gltf/embedded_image_handling=3",
+    "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf:assets/characters/animals/otter/figure.glb.import:20605:gltf/embedded_image_handling=3"
+  ],
+  "same_lion_texture_three_lods": [
+    {
+      "source_path": "assets/kart/production/drivers/lion/driver.glb",
+      "pck_resource": ".godot/imported/driver.glb-5bcf99718af49a8703f5649aa78dc257.scn",
+      "pck_resource_bytes": 2751881,
+      "scene_uncompressed_bytes": 4342666,
+      "codec": "ZSTD",
+      "block_size": 4096,
+      "embedded_images": [
+        {
+          "mime": "image/png",
+          "encoded_bytes": 1301511,
+          "encoded_sha256": "7a051c855d3ea650aa4362eeba5b209377d390f29998940975e79a32a7b383d5",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "original_mode": "RGB",
+          "exact_decoded_pixel_matches": [
+            {
+              "mode": "RGB",
+              "bytes": 3145728,
+              "sha256": "53a09ec461632c2e4de227153a7d579d50dfe339a1b0e8371900ea4953685eb4",
+              "offset_in_uncompressed_scene": 16990
+            }
+          ]
+        }
+      ],
+      "external_texture_references": []
+    },
+    {
+      "source_path": "assets/kart/production/drivers/lion/driver_lod1.glb",
+      "pck_resource": ".godot/imported/driver_lod1.glb-7eb6641e0b5549e01d784514a205fae0.scn",
+      "pck_resource_bytes": 2601525,
+      "scene_uncompressed_bytes": 4109273,
+      "codec": "ZSTD",
+      "block_size": 4096,
+      "embedded_images": [
+        {
+          "mime": "image/png",
+          "encoded_bytes": 1301511,
+          "encoded_sha256": "7a051c855d3ea650aa4362eeba5b209377d390f29998940975e79a32a7b383d5",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "original_mode": "RGB",
+          "exact_decoded_pixel_matches": [
+            {
+              "mode": "RGB",
+              "bytes": 3145728,
+              "sha256": "53a09ec461632c2e4de227153a7d579d50dfe339a1b0e8371900ea4953685eb4",
+              "offset_in_uncompressed_scene": 16990
+            }
+          ]
+        }
+      ],
+      "external_texture_references": []
+    },
+    {
+      "source_path": "assets/kart/production/drivers/lion/driver_lod2.glb",
+      "pck_resource": ".godot/imported/driver_lod2.glb-06d11357a2601911676b4975f6facdb3.scn",
+      "pck_resource_bytes": 2499526,
+      "scene_uncompressed_bytes": 3959617,
+      "codec": "ZSTD",
+      "block_size": 4096,
+      "embedded_images": [
+        {
+          "mime": "image/png",
+          "encoded_bytes": 1301511,
+          "encoded_sha256": "7a051c855d3ea650aa4362eeba5b209377d390f29998940975e79a32a7b383d5",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "original_mode": "RGB",
+          "exact_decoded_pixel_matches": [
+            {
+              "mode": "RGB",
+              "bytes": 3145728,
+              "sha256": "53a09ec461632c2e4de227153a7d579d50dfe339a1b0e8371900ea4953685eb4",
+              "offset_in_uncompressed_scene": 16990
+            }
+          ]
+        }
+      ],
+      "external_texture_references": []
+    }
+  ]
+}

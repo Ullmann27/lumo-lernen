@@ -1,0 +1,66 @@
+{
+  "schema": "lumo.size-audit.package-provenance/v1",
+  "documentation_only": true,
+  "measurement_rerun": false,
+  "requested_output_directory": "/workspace/library-files/lumo-production-a5882150/size-audit-work",
+  "complete_original_stdout_files": 4,
+  "source_of_original_stdout": "Strings retained in the functions session from completed exec tool responses; copied without parsing/reformatting before writing",
+  "missing_complete_original_stdout": [
+    "Full original PCK all-entry MD5/SHA256/duplicate report",
+    "Raw DEFLATE level-6 probe"
+  ],
+  "missing_output_policy": "No missing stdout is reconstructed. Reported scalar values are separately labelled and are not raw evidence.",
+  "new_claim_limit": "This package records previous findings. It does not claim an all-scenes texture census, combined savings bound, smaller built APK, new acceptance run or release approval.",
+  "files": [
+    {
+      "path": "raw/apk-inventory.stdout.json",
+      "kind": "retained_original_stdout",
+      "origin": "Exact complete stdout string retained under apk_2109_size_inventory_original"
+    },
+    {
+      "path": "raw/pck-focused-inventory.stdout.json",
+      "kind": "retained_original_stdout",
+      "origin": "Exact complete stdout string retained under apk_2109_pck_focused_inventory"
+    },
+    {
+      "path": "raw/embedded-texture-inspection.stdout.json",
+      "kind": "retained_original_stdout",
+      "origin": "Exact complete output field of the retained exec result apk_2109_embedded_texture_analysis_start"
+    },
+    {
+      "path": "raw/final-size-groups.stdout.json",
+      "kind": "retained_original_stdout",
+      "origin": "Exact complete output field of the retained exec result apk_2109_final_size_groups"
+    },
+    {
+      "path": "derived/REPORTED-MEASUREMENTS.json",
+      "kind": "derived_report_of_measurements",
+      "origin": "New transparent serialization of existing reported values; no raw-log reconstruction"
+    },
+    {
+      "path": "parameters/MEASUREMENT-PARAMETERS.json",
+      "kind": "new_method_documentation",
+      "origin": "Describes previous tool calls; not a new measurement"
+    },
+    {
+      "path": "parameters/retained-pck-reader-prefix.py",
+      "kind": "retained_original_code_prefix",
+      "origin": "Exact common read-only parser prefix retained under apk_2109_pck_reader_prefix; incomplete as a standalone reporting program"
+    },
+    {
+      "path": "sources/SOURCE-BINDINGS.json",
+      "kind": "source_reference_catalog",
+      "origin": "Immutable project object IDs resolved during documentation; official source IDs retained from the prior GitHub reads"
+    },
+    {
+      "path": "REPORT.md",
+      "kind": "new_factual_report",
+      "origin": "New report based on preserved original stdout and explicitly attributed previously reported measurements"
+    },
+    {
+      "path": "README.md",
+      "kind": "new_package_guide",
+      "origin": "New guide describing the exact evidence classification"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "lumo.size-audit.source-bindings/v1",
+  "sources": [
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "path": "scripts/prepare_embedded_games.py",
+      "git_blob_sha": "000af2c407ee5c5a58c338c6982b9c8e25fa85c5",
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/a834dc6d143f4890c7716a3dfc3185649a8e9687/scripts/prepare_embedded_games.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "path": "scripts/export_embedded_game.py",
+      "git_blob_sha": "04fcc4828f8c909cd27db58dba2331d3b9c13a6c",
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/a834dc6d143f4890c7716a3dfc3185649a8e9687/scripts/export_embedded_game.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "path": "scripts/tests/test_embedded_android.py",
+      "git_blob_sha": "ff19972e7623e8841f0c9ad42e7889fbe48433b8",
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/a834dc6d143f4890c7716a3dfc3185649a8e9687/scripts/tests/test_embedded_android.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "path": "scripts/verify_unified_apk.py",
+      "git_blob_sha": "7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40",
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/a834dc6d143f4890c7716a3dfc3185649a8e9687/scripts/verify_unified_apk.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "path": "config/godot-source.json",
+      "git_blob_sha": "371957b279f92454e5e41724c08efd2ae172d432",
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/a834dc6d143f4890c7716a3dfc3185649a8e9687/config/godot-source.json",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "export_presets.cfg",
+      "git_blob_sha": "2bf8963261283d24d3f683e75f56b4198aaa7fd2",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/export_presets.cfg",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "project.godot",
+      "git_blob_sha": "af44a1d48b5167b9743b70db943f1e5c42c98a19",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/project.godot",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "ci/dual_native/aggregate.py",
+      "git_blob_sha": "c438964f3def862942aba7f56218183e43242ad7",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/ci/dual_native/aggregate.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "tools/lumo_kart_art/tracks/externalize_textures.py",
+      "git_blob_sha": "e8c12e5059190ef4d129b36ac72c58907d41bbd9",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/tools/lumo_kart_art/tracks/externalize_textures.py",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "assets/kart/production/drivers/lion/driver.glb.import",
+      "git_blob_sha": "66a4773a706293a7f7f971ae249e024032ae475b",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/assets/kart/production/drivers/lion/driver.glb.import",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "assets/kart/production/drivers/lion/driver_lod1.glb.import",
+      "git_blob_sha": "7c74626d04f7d446885cfc77043fb5b0ad38ccd4",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/assets/kart/production/drivers/lion/driver_lod1.glb.import",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "path": "assets/kart/production/drivers/lion/driver_lod2.glb.import",
+      "git_blob_sha": "975681d89a1467fcbf321df59e93f36d151c9658",
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf/assets/kart/production/drivers/lion/driver_lod2.glb.import",
+      "provenance": "Immutable Git object identity read during documentation; not a rerun of the size measurement"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "core/io/file_access_pack.cpp",
+      "git_blob_sha": "89967c15722a7d25f66a7ab9fb625c2876b051b7",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/file_access_pack.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "core/io/pck_packer.cpp",
+      "git_blob_sha": "ee7bb15ba59a118e756058efb80747bb4fa7a642",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/pck_packer.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "core/io/file_access_compressed.cpp",
+      "git_blob_sha": "8062d97b7afe0cbc2ae4d45b0c39412cfff60078",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/file_access_compressed.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "scene/resources/compressed_texture.h",
+      "git_blob_sha": "6d2c7bceb005a0aee52ded3cf2ebf4de5d86736a",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/scene/resources/compressed_texture.h",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "scene/resources/compressed_texture.cpp",
+      "git_blob_sha": "76bc95ebaba6401f0789d9950dc8b85736df4e19",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/scene/resources/compressed_texture.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "modules/gltf/editor/editor_scene_importer_gltf.cpp",
+      "git_blob_sha": "2b5249cf33736ced3459c7626cf2408d13a66ff3",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/gltf/editor/editor_scene_importer_gltf.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "platform/android/export/export_plugin.cpp",
+      "git_blob_sha": "444d170c6af17d80d423df569b60c64fc02fff0f",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/export/export_plugin.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    },
+    {
+      "repository": "godotengine/godot",
+      "revision": "4.6.3-stable",
+      "path": "platform/android/file_access_android.cpp",
+      "git_blob_sha": "c57206ce8c58add0d982a1320f71899c81b3ba88",
+      "url": "https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/file_access_android.cpp",
+      "provenance": "Official source retrieved via GitHub during the completed read-only analysis; source content retained in session memory, not a measurement output"
+    }
+  ]
+}

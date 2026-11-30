@@ -1,0 +1,53 @@
+{
+  "schema": "lumo.size-audit.reported-measurements/v1",
+  "evidence_class": "reported_values_from_completed_execution_without_complete_retained_stdout",
+  "warning": "This file is a newly written record of already reported measurements. It is not reconstructed raw output and does not claim that the complete original stdout was retained.",
+  "original_execution_inputs": {
+    "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+    "apk_bytes": 738343334,
+    "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf"
+  },
+  "pck_full_index_execution": {
+    "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+    "pck_bytes": 479104212,
+    "entries": 5392,
+    "index_md5_mismatches": 0,
+    "sum_resource_bytes": 478525761,
+    "pck_overhead_bytes": 578451,
+    "byte_identical_resource_groups": 18,
+    "byte_identical_redundant_physical_bytes": 6117332,
+    "original_complete_stdout_retained": false,
+    "provenance": "Values appeared in the completed original tool execution output and were carried into the discussion and retained analysis summary. The full stdout string was not separately stored."
+  },
+  "pck_deflate_probe": {
+    "input_bytes": 479104212,
+    "output_payload_bytes": 464252777,
+    "savings_bytes": 14851435,
+    "apk_payload_substitution_only_bytes": 723491899,
+    "created_archive": false,
+    "level": 6,
+    "window_bits": -15,
+    "input_stream_block_bytes": 4194304,
+    "elapsed_seconds_reported": 10.634,
+    "original_complete_stdout_retained": false,
+    "provenance": "Completed read-only zlib probe, counted output bytes in memory; no archive or modified PCK/APK was created. Values were present in the tool response and retained analysis summary."
+  },
+  "calculations": {
+    "current_apk_bytes": 738343334,
+    "target_limit_bytes": 536870912,
+    "gap_to_limit_bytes": 201472422,
+    "scene_resource_bytes": 205259530,
+    "scene_only_required_reduction_fraction": 0.9815496605687444,
+    "interpretation": "Arithmetic only. The fraction does not quantify embedded textures, does not recommend deleting scenes, and is not an attainable savings claim."
+  },
+  "unperformed_work": [
+    "No all-scenes census of embedded texture payloads",
+    "No measured combined texture-externalization savings",
+    "No combined deduplication plus recompression result",
+    "No smaller PCK export",
+    "No smaller APK build",
+    "No new runtime, rendering or Android acceptance"
+  ],
+  "additivity": "Whole-resource deduplication, scene texture externalization and compression can overlap. Their separate figures must not be summed as a demonstrated combined saving.",
+  "conclusion": "A complete functional APK below 536870912 bytes has not been demonstrated. The size of a future shared-texture export remains unknown."
+}

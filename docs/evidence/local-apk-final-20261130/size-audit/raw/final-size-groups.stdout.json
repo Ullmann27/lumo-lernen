@@ -1,0 +1,100 @@
+{
+  "ctex_data_format_values": {
+    "2": {
+      "files": 855,
+      "bytes": 200127288,
+      "mipmapped": 89
+    },
+    "3": {
+      "files": 12,
+      "bytes": 4754504,
+      "mipmapped": 12
+    }
+  },
+  "apk_groups": {
+    "other": {
+      "entries": 453,
+      "raw_bytes": 5096959,
+      "archive_payload_bytes": 3302734
+    },
+    "native_libraries": {
+      "entries": 9,
+      "raw_bytes": 129761592,
+      "archive_payload_bytes": 47356801
+    },
+    "flutter_assets": {
+      "entries": 615,
+      "raw_bytes": 84800938,
+      "archive_payload_bytes": 84340633
+    },
+    "native_pck": {
+      "entries": 1,
+      "raw_bytes": 479104212,
+      "archive_payload_bytes": 479104212
+    },
+    "offline_voice": {
+      "entries": 10,
+      "raw_bytes": 145313722,
+      "archive_payload_bytes": 124038368
+    }
+  },
+  "apk_container_overhead_bytes": 200586,
+  "native_library_entries": [
+    {
+      "path": "lib/arm64-v8a/libapp.so",
+      "method": 8,
+      "bytes": 15860624,
+      "compressed": 6642971
+    },
+    {
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "method": 8,
+      "bytes": 1374336,
+      "compressed": 454850
+    },
+    {
+      "path": "lib/arm64-v8a/libdartjni.so",
+      "method": 8,
+      "bytes": 131248,
+      "compressed": 26044
+    },
+    {
+      "path": "lib/arm64-v8a/libdatastore_shared_counter.so",
+      "method": 8,
+      "bytes": 7112,
+      "compressed": 2630
+    },
+    {
+      "path": "lib/arm64-v8a/libflutter.so",
+      "method": 8,
+      "bytes": 11581856,
+      "compressed": 5409708
+    },
+    {
+      "path": "lib/arm64-v8a/libgodot_android.so",
+      "method": 8,
+      "bytes": 70322664,
+      "compressed": 23417474
+    },
+    {
+      "path": "lib/arm64-v8a/libmlkit_google_ocr_pipeline.so",
+      "method": 8,
+      "bytes": 11064544,
+      "compressed": 4405669
+    },
+    {
+      "path": "lib/arm64-v8a/libonnxruntime.so",
+      "method": 8,
+      "bytes": 19343456,
+      "compressed": 6973756
+    },
+    {
+      "path": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "method": 8,
+      "bytes": 75752,
+      "compressed": 23699
+    }
+  ],
+  "source_unchanged_head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "tracked_status": ""
+}

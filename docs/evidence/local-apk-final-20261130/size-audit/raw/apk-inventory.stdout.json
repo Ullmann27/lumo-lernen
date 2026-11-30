@@ -1,0 +1,917 @@
+{
+  "apk_path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+  "apk_bytes": 738343334,
+  "entry_count": 1088,
+  "methods": {
+    "8": {
+      "entries": 305,
+      "raw_bytes": 279167511,
+      "archive_payload_bytes": 173232836
+    },
+    "0": {
+      "entries": 783,
+      "raw_bytes": 564909912,
+      "archive_payload_bytes": 564909912
+    }
+  },
+  "top_entries": [
+    {
+      "path": "assets/lumo_game.pck",
+      "method": 0,
+      "raw_bytes": 479104212,
+      "archive_payload_bytes": 479104212
+    },
+    {
+      "path": "assets/lumo_offline_voice/vector_estimator.int8.onnx",
+      "method": 8,
+      "raw_bytes": 78400833,
+      "archive_payload_bytes": 66734621
+    },
+    {
+      "path": "assets/lumo_offline_voice/text_encoder.int8.onnx",
+      "method": 8,
+      "raw_bytes": 36416150,
+      "archive_payload_bytes": 33559613
+    },
+    {
+      "path": "lib/arm64-v8a/libgodot_android.so",
+      "method": 8,
+      "raw_bytes": 70322664,
+      "archive_payload_bytes": 23417474
+    },
+    {
+      "path": "assets/lumo_offline_voice/vocoder.int8.onnx",
+      "method": 8,
+      "raw_bytes": 25991073,
+      "archive_payload_bytes": 20000090
+    },
+    {
+      "path": "lib/arm64-v8a/libonnxruntime.so",
+      "method": 8,
+      "raw_bytes": 19343456,
+      "archive_payload_bytes": 6973756
+    },
+    {
+      "path": "lib/arm64-v8a/libapp.so",
+      "method": 8,
+      "raw_bytes": 15860624,
+      "archive_payload_bytes": 6642971
+    },
+    {
+      "path": "lib/arm64-v8a/libflutter.so",
+      "method": 8,
+      "raw_bytes": 11581856,
+      "archive_payload_bytes": 5409708
+    },
+    {
+      "path": "lib/arm64-v8a/libmlkit_google_ocr_pipeline.so",
+      "method": 8,
+      "raw_bytes": 11064544,
+      "archive_payload_bytes": 4405669
+    },
+    {
+      "path": "assets/lumo_offline_voice/duration_predictor.int8.onnx",
+      "method": 8,
+      "raw_bytes": 3700147,
+      "archive_payload_bytes": 3229294
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_profile.png",
+      "method": 0,
+      "raw_bytes": 2779163,
+      "archive_payload_bytes": 2779163
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_wide.png",
+      "method": 0,
+      "raw_bytes": 2753045,
+      "archive_payload_bytes": 2753045
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_learn.png",
+      "method": 0,
+      "raw_bytes": 2406360,
+      "archive_payload_bytes": 2406360
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_kart.png",
+      "method": 0,
+      "raw_bytes": 2394989,
+      "archive_payload_bytes": 2394989
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_games.png",
+      "method": 0,
+      "raw_bytes": 2384177,
+      "archive_payload_bytes": 2384177
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_library.png",
+      "method": 0,
+      "raw_bytes": 2348917,
+      "archive_payload_bytes": 2348917
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_home.png",
+      "method": 0,
+      "raw_bytes": 2336469,
+      "archive_payload_bytes": 2336469
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_tests.png",
+      "method": 0,
+      "raw_bytes": 2203819,
+      "archive_payload_bytes": 2203819
+    },
+    {
+      "path": "assets/flutter_assets/assets/images/lumo_classroom_header.png",
+      "method": 0,
+      "raw_bytes": 2054075,
+      "archive_payload_bytes": 2054075
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/bg/bg_glass_islands.png",
+      "method": 0,
+      "raw_bytes": 2013439,
+      "archive_payload_bytes": 2013439
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_cards_welcome.png",
+      "method": 0,
+      "raw_bytes": 1882648,
+      "archive_payload_bytes": 1882648
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_book_welcome.png",
+      "method": 0,
+      "raw_bytes": 1864997,
+      "archive_payload_bytes": 1864997
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_kart_wave.png",
+      "method": 0,
+      "raw_bytes": 1272108,
+      "archive_payload_bytes": 1272108
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_jump/fox/sprite_sheets/fox_idle_sheet_transparent.png",
+      "method": 0,
+      "raw_bytes": 1156582,
+      "archive_payload_bytes": 1156582
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_book_point.png",
+      "method": 0,
+      "raw_bytes": 1125367,
+      "archive_payload_bytes": 1125367
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/gameplay/treasure.png",
+      "method": 0,
+      "raw_bytes": 1112555,
+      "archive_payload_bytes": 1112555
+    },
+    {
+      "path": "classes.dex",
+      "method": 8,
+      "raw_bytes": 2536972,
+      "archive_payload_bytes": 1104190
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_kart_rear.png",
+      "method": 0,
+      "raw_bytes": 1070197,
+      "archive_payload_bytes": 1070197
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_trophy_wink.png",
+      "method": 0,
+      "raw_bytes": 1041166,
+      "archive_payload_bytes": 1041166
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_arms_open.png",
+      "method": 0,
+      "raw_bytes": 1026549,
+      "archive_payload_bytes": 1026549
+    },
+    {
+      "path": "assets/flutter_assets/assets/images/lumo_fox.png",
+      "method": 0,
+      "raw_bytes": 1024538,
+      "archive_payload_bytes": 1024538
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_point_side.png",
+      "method": 0,
+      "raw_bytes": 971542,
+      "archive_payload_bytes": 971542
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_thumb_wink.png",
+      "method": 0,
+      "raw_bytes": 968559,
+      "archive_payload_bytes": 968559
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_tablet_thumb.png",
+      "method": 0,
+      "raw_bytes": 961215,
+      "archive_payload_bytes": 961215
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_teacher_stick.png",
+      "method": 0,
+      "raw_bytes": 936573,
+      "archive_payload_bytes": 936573
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_cheer.png",
+      "method": 0,
+      "raw_bytes": 924913,
+      "archive_payload_bytes": 924913
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/gameplay/build.png",
+      "method": 0,
+      "raw_bytes": 883681,
+      "archive_payload_bytes": 883681
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/cards/game_kart.png",
+      "method": 0,
+      "raw_bytes": 790792,
+      "archive_payload_bytes": 790792
+    },
+    {
+      "path": "assets/flutter_assets/assets/images/lumo_fox.jpg",
+      "method": 0,
+      "raw_bytes": 769731,
+      "archive_payload_bytes": 769731
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/cards/game_memory.png",
+      "method": 0,
+      "raw_bytes": 745269,
+      "archive_payload_bytes": 745269
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_spielwelt_dance.png",
+      "method": 0,
+      "raw_bytes": 741906,
+      "archive_payload_bytes": 741906
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/cards/kart_freunde.png",
+      "method": 0,
+      "raw_bytes": 727279,
+      "archive_payload_bytes": 727279
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/cards/kart_track.png",
+      "method": 0,
+      "raw_bytes": 707490,
+      "archive_payload_bytes": 707490
+    },
+    {
+      "path": "assets/flutter_assets/assets/images/lumo_kart_cover.png",
+      "method": 0,
+      "raw_bytes": 583386,
+      "archive_payload_bytes": 583386
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_jump/fox/sprite_sheets/fox_run_sheet_transparent.png",
+      "method": 0,
+      "raw_bytes": 536011,
+      "archive_payload_bytes": 536011
+    },
+    {
+      "path": "assets/flutter_assets/assets/audio/music/chill_loop.m4a",
+      "method": 0,
+      "raw_bytes": 516889,
+      "archive_payload_bytes": 516889
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_spielwelt_jump.png",
+      "method": 0,
+      "raw_bytes": 508550,
+      "archive_payload_bytes": 508550
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_spielwelt_cards.png",
+      "method": 0,
+      "raw_bytes": 505475,
+      "archive_payload_bytes": 505475
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_spielwelt_wave.png",
+      "method": 0,
+      "raw_bytes": 494902,
+      "archive_payload_bytes": 494902
+    },
+    {
+      "path": "assets/lumo_offline_voice/voice.bin",
+      "method": 8,
+      "raw_bytes": 517168,
+      "archive_payload_bytes": 485463
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/gameplay/puzzle.png",
+      "method": 0,
+      "raw_bytes": 479580,
+      "archive_payload_bytes": 479580
+    },
+    {
+      "path": "assets/flutter_assets/assets/audio/music/energetic_loop.m4a",
+      "method": 0,
+      "raw_bytes": 475726,
+      "archive_payload_bytes": 475726
+    },
+    {
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "method": 8,
+      "raw_bytes": 1374336,
+      "archive_payload_bytes": 454850
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/cards/deutsch_hund.png",
+      "method": 0,
+      "raw_bytes": 453730,
+      "archive_payload_bytes": 453730
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/fox/fox_avatar.png",
+      "method": 0,
+      "raw_bytes": 381950,
+      "archive_payload_bytes": 381950
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/learning_world/learning_tree_stage_2.png",
+      "method": 0,
+      "raw_bytes": 367979,
+      "archive_payload_bytes": 367979
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_cards/avatars/avatar_player_red_girl.png",
+      "method": 0,
+      "raw_bytes": 367810,
+      "archive_payload_bytes": 367810
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_cards/avatars/avatar_player_yellow_girl_headphones.png",
+      "method": 0,
+      "raw_bytes": 357994,
+      "archive_payload_bytes": 357994
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_design/learning_world/learning_tree_stage_3.png",
+      "method": 0,
+      "raw_bytes": 353950,
+      "archive_payload_bytes": 353950
+    },
+    {
+      "path": "assets/flutter_assets/assets/lumo_cards/avatars/avatar_player_green_boy_glasses.png",
+      "method": 0,
+      "raw_bytes": 347482,
+      "archive_payload_bytes": 347482
+    }
+  ],
+  "largest_groups": [
+    {
+      "prefix": "assets/lumo_game.pck",
+      "entries": 1,
+      "raw_bytes": 479104212,
+      "archive_payload_bytes": 479104212
+    },
+    {
+      "prefix": "assets/flutter_assets/assets",
+      "entries": 608,
+      "raw_bytes": 84525727,
+      "archive_payload_bytes": 84181171
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/vector_estimator.int8.onnx",
+      "entries": 1,
+      "raw_bytes": 78400833,
+      "archive_payload_bytes": 66734621
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/text_encoder.int8.onnx",
+      "entries": 1,
+      "raw_bytes": 36416150,
+      "archive_payload_bytes": 33559613
+    },
+    {
+      "prefix": "lib/arm64-v8a/libgodot_android.so",
+      "entries": 1,
+      "raw_bytes": 70322664,
+      "archive_payload_bytes": 23417474
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/vocoder.int8.onnx",
+      "entries": 1,
+      "raw_bytes": 25991073,
+      "archive_payload_bytes": 20000090
+    },
+    {
+      "prefix": "lib/arm64-v8a/libonnxruntime.so",
+      "entries": 1,
+      "raw_bytes": 19343456,
+      "archive_payload_bytes": 6973756
+    },
+    {
+      "prefix": "lib/arm64-v8a/libapp.so",
+      "entries": 1,
+      "raw_bytes": 15860624,
+      "archive_payload_bytes": 6642971
+    },
+    {
+      "prefix": "lib/arm64-v8a/libflutter.so",
+      "entries": 1,
+      "raw_bytes": 11581856,
+      "archive_payload_bytes": 5409708
+    },
+    {
+      "prefix": "lib/arm64-v8a/libmlkit_google_ocr_pipeline.so",
+      "entries": 1,
+      "raw_bytes": 11064544,
+      "archive_payload_bytes": 4405669
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/duration_predictor.int8.onnx",
+      "entries": 1,
+      "raw_bytes": 3700147,
+      "archive_payload_bytes": 3229294
+    },
+    {
+      "prefix": "classes.dex",
+      "entries": 1,
+      "raw_bytes": 2536972,
+      "archive_payload_bytes": 1104190
+    },
+    {
+      "prefix": "assets/mlkit-google-ocr-models/gocr",
+      "entries": 7,
+      "raw_bytes": 914074,
+      "archive_payload_bytes": 773734
+    },
+    {
+      "prefix": "assets/mlkit-google-ocr-models/taser",
+      "entries": 7,
+      "raw_bytes": 544916,
+      "archive_payload_bytes": 491986
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/voice.bin",
+      "entries": 1,
+      "raw_bytes": 517168,
+      "archive_payload_bytes": 485463
+    },
+    {
+      "prefix": "lib/arm64-v8a/libc++_shared.so",
+      "entries": 1,
+      "raw_bytes": 1374336,
+      "archive_payload_bytes": 454850
+    },
+    {
+      "prefix": "resources.arsc",
+      "entries": 1,
+      "raw_bytes": 302560,
+      "archive_payload_bytes": 302560
+    },
+    {
+      "prefix": "assets/flutter_assets/NOTICES.Z",
+      "entries": 1,
+      "raw_bytes": 105762,
+      "archive_payload_bytes": 104112
+    },
+    {
+      "prefix": "res/Mu.png",
+      "entries": 1,
+      "raw_bytes": 99819,
+      "archive_payload_bytes": 99819
+    },
+    {
+      "prefix": "res/fC.png",
+      "entries": 1,
+      "raw_bytes": 59699,
+      "archive_payload_bytes": 59699
+    },
+    {
+      "prefix": "res/G5.png",
+      "entries": 1,
+      "raw_bytes": 38614,
+      "archive_payload_bytes": 38614
+    },
+    {
+      "prefix": "assets/flutter_assets/fonts",
+      "entries": 1,
+      "raw_bytes": 66248,
+      "archive_payload_bytes": 38529
+    },
+    {
+      "prefix": "res/jh.png",
+      "entries": 1,
+      "raw_bytes": 37152,
+      "archive_payload_bytes": 37152
+    },
+    {
+      "prefix": "res/tP.png",
+      "entries": 1,
+      "raw_bytes": 29585,
+      "archive_payload_bytes": 29585
+    },
+    {
+      "prefix": "lib/arm64-v8a/libdartjni.so",
+      "entries": 1,
+      "raw_bytes": 131248,
+      "archive_payload_bytes": 26044
+    },
+    {
+      "prefix": "res/-b.png",
+      "entries": 1,
+      "raw_bytes": 24069,
+      "archive_payload_bytes": 24069
+    },
+    {
+      "prefix": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+      "entries": 1,
+      "raw_bytes": 75752,
+      "archive_payload_bytes": 23699
+    },
+    {
+      "prefix": "res/64.png",
+      "entries": 1,
+      "raw_bytes": 22275,
+      "archive_payload_bytes": 22275
+    },
+    {
+      "prefix": "assets/lumo_offline_voice/unicode_indexer.bin",
+      "entries": 1,
+      "raw_bytes": 262144,
+      "archive_payload_bytes": 20841
+    },
+    {
+      "prefix": "res/7l.png",
+      "entries": 1,
+      "raw_bytes": 18024,
+      "archive_payload_bytes": 18024
+    },
+    {
+      "prefix": "res/4m.png",
+      "entries": 1,
+      "raw_bytes": 12358,
+      "archive_payload_bytes": 12358
+    },
+    {
+      "prefix": "res/wL.png",
+      "entries": 1,
+      "raw_bytes": 11177,
+      "archive_payload_bytes": 11177
+    },
+    {
+      "prefix": "res/-_.png",
+      "entries": 1,
+      "raw_bytes": 10449,
+      "archive_payload_bytes": 10449
+    },
+    {
+      "prefix": "res/GF.png",
+      "entries": 1,
+      "raw_bytes": 9157,
+      "archive_payload_bytes": 9157
+    },
+    {
+      "prefix": "assets/flutter_assets/shaders",
+      "entries": 2,
+      "raw_bytes": 39480,
+      "archive_payload_bytes": 8774
+    }
+  ],
+  "byte_identical_duplicate_groups": [
+    {
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "raw_bytes_each": 15007,
+      "duplicate_raw_bytes": 15007,
+      "compressed_bytes_total": 11364,
+      "names": [
+        "assets/flutter_assets/assets/audio/voice/lumo_free/LICENSE-MODEL.txt",
+        "assets/lumo_offline_voice/LICENSE-MODEL.txt"
+      ]
+    },
+    {
+      "sha256": "76e80f80e1eb3ebb21dc7915e7971c0d73dc2b7ed4bae8d79957e8916caf4e3d",
+      "raw_bytes_each": 8178,
+      "duplicate_raw_bytes": 8178,
+      "compressed_bytes_total": 16356,
+      "names": [
+        "res/0B.webp",
+        "res/p9.webp"
+      ]
+    },
+    {
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "raw_bytes_each": 4385,
+      "duplicate_raw_bytes": 4385,
+      "compressed_bytes_total": 3882,
+      "names": [
+        "assets/lumo_notices/host/assets/fonts/OFL.txt",
+        "assets/lumo_notices/native/assets/fonts/Nunito-LICENSE.txt"
+      ]
+    },
+    {
+      "sha256": "689c0e799efc2173a7cac0adb7b1da5212aff2faad97504d02a66caf9d11097c",
+      "raw_bytes_each": 1394,
+      "duplicate_raw_bytes": 1394,
+      "compressed_bytes_total": 2788,
+      "names": [
+        "res/0W.webp",
+        "res/eu.webp"
+      ]
+    },
+    {
+      "sha256": "0dfe0d0ba84416fe3879d9a34f4909d8d0137c78d1e95834177b0414ac096fa2",
+      "raw_bytes_each": 1070,
+      "duplicate_raw_bytes": 1070,
+      "compressed_bytes_total": 1262,
+      "names": [
+        "assets/flutter_assets/assets/audio/voice/lumo_free/LICENSE-CODE.txt",
+        "assets/lumo_offline_voice/LICENSE-CODE.txt"
+      ]
+    },
+    {
+      "sha256": "519566b5d108e7cd4b67b4233e24f7702978e449a786ad25b826b460bf656241",
+      "raw_bytes_each": 736,
+      "duplicate_raw_bytes": 736,
+      "compressed_bytes_total": 1472,
+      "names": [
+        "res/RF.webp",
+        "res/oR.webp"
+      ]
+    },
+    {
+      "sha256": "715c6299de1bb9e9af809f8c1926669438545a46b8df229243456ecc33c368eb",
+      "raw_bytes_each": 668,
+      "duplicate_raw_bytes": 668,
+      "compressed_bytes_total": 564,
+      "names": [
+        "res/color-v23/abc_tint_edittext.xml",
+        "res/color-v23/abc_tint_spinner.xml"
+      ]
+    },
+    {
+      "sha256": "1eff0655ac4a5eeb2788400436f9d917158cba4c7250a0e95e3ff6d4fa373339",
+      "raw_bytes_each": 548,
+      "duplicate_raw_bytes": 548,
+      "compressed_bytes_total": 488,
+      "names": [
+        "res/BN.xml",
+        "res/Tn.xml"
+      ]
+    },
+    {
+      "sha256": "d5f1f0b1367fe2a6e5ba7d14caf512108fe929d26079265b9f05a3bf668f9f03",
+      "raw_bytes_each": 448,
+      "duplicate_raw_bytes": 448,
+      "compressed_bytes_total": 446,
+      "names": [
+        "res/1t.xml",
+        "res/3g.xml"
+      ]
+    },
+    {
+      "sha256": "378694706fb7256dd2248e2af854efd71ec7e8885f61da2e16a2bd32fcf3d0a9",
+      "raw_bytes_each": 167,
+      "duplicate_raw_bytes": 334,
+      "compressed_bytes_total": 501,
+      "names": [
+        "res/ej.9.png",
+        "res/hZ.9.png",
+        "res/jS1.9.png"
+      ]
+    },
+    {
+      "sha256": "0ab3bc82b3b9fd8499202cafe3d494a9f66fba248d01e90b90e932c8849947cc",
+      "raw_bytes_each": 328,
+      "duplicate_raw_bytes": 328,
+      "compressed_bytes_total": 380,
+      "names": [
+        "res/NF.xml",
+        "res/VM.xml"
+      ]
+    },
+    {
+      "sha256": "a8d7341c20d07c9fdab602e7c39187c9abb9caf5fbf9b2832cd6d9f18a2c86c2",
+      "raw_bytes_each": 320,
+      "duplicate_raw_bytes": 320,
+      "compressed_bytes_total": 380,
+      "names": [
+        "res/DZ.xml",
+        "res/lN.xml"
+      ]
+    },
+    {
+      "sha256": "68b7fc0e819c526c7e31c1413b1821bc0ccfcf4ab550c356a7f740a9d84917dc",
+      "raw_bytes_each": 316,
+      "duplicate_raw_bytes": 316,
+      "compressed_bytes_total": 374,
+      "names": [
+        "res/_o.xml",
+        "res/c5.xml"
+      ]
+    },
+    {
+      "sha256": "9b0ac791a3fa953e28b526e020fd2e629b40812ee1bc4693ff5fdfef15044202",
+      "raw_bytes_each": 124,
+      "duplicate_raw_bytes": 248,
+      "compressed_bytes_total": 204,
+      "names": [
+        "res/QZ.xml",
+        "res/XW.xml",
+        "res/aW.xml"
+      ]
+    },
+    {
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 90,
+      "compressed_bytes_total": 128,
+      "names": [
+        "META-INF/androidx.asynclayoutinflater_asynclayoutinflater.version",
+        "META-INF/androidx.coordinatorlayout_coordinatorlayout.version",
+        "META-INF/androidx.core_core-viewtree.version",
+        "META-INF/androidx.cursoradapter_cursoradapter.version",
+        "META-INF/androidx.drawerlayout_drawerlayout.version",
+        "META-INF/androidx.interpolator_interpolator.version",
+        "META-INF/androidx.legacy_legacy-support-core-ui.version",
+        "META-INF/androidx.legacy_legacy-support-core-utils.version",
+        "META-INF/androidx.loader_loader.version",
+        "META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version",
+        "META-INF/androidx.navigationevent_navigationevent.version",
+        "META-INF/androidx.print_print.version",
+        "META-INF/androidx.recyclerview_recyclerview.version",
+        "META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version",
+        "META-INF/androidx.viewpager_viewpager.version",
+        "META-INF/androidx.window.extensions.core_core.version"
+      ]
+    },
+    {
+      "sha256": "362148d7721ad4a1bb64981ff8d604ef7f4d22267ea8845042f54f90940f24fd",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 48,
+      "compressed_bytes_total": 72,
+      "names": [
+        "META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version",
+        "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+        "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+        "META-INF/androidx.lifecycle_lifecycle-process.version",
+        "META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version",
+        "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+        "META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version",
+        "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+        "META-INF/androidx.lifecycle_lifecycle-viewmodel.version"
+      ]
+    },
+    {
+      "sha256": "4d1fced148d9620379143e9247b9a9f2cc231586179f879baeefd43966633b9f",
+      "raw_bytes_each": 44,
+      "duplicate_raw_bytes": 44,
+      "compressed_bytes_total": 88,
+      "names": [
+        "res/CC.webp",
+        "res/kC.webp"
+      ]
+    },
+    {
+      "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 30,
+      "compressed_bytes_total": 48,
+      "names": [
+        "META-INF/androidx.emoji2_emoji2-views-helper.version",
+        "META-INF/androidx.emoji2_emoji2.version",
+        "META-INF/androidx.slidingpanelayout_slidingpanelayout.version",
+        "META-INF/androidx.tracing_tracing.version",
+        "META-INF/androidx.window_window-java.version",
+        "META-INF/androidx.window_window.version"
+      ]
+    },
+    {
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 18,
+      "compressed_bytes_total": 32,
+      "names": [
+        "META-INF/androidx.customview_customview.version",
+        "META-INF/androidx.documentfile_documentfile.version",
+        "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+        "META-INF/androidx.vectordrawable_vectordrawable.version"
+      ]
+    },
+    {
+      "sha256": "f2fb797db5b32c15ac4c67b2180b593bf46c768ba1d69971fecbef1d9afb1975",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 18,
+      "compressed_bytes_total": 32,
+      "names": [
+        "META-INF/androidx.datastore_datastore-core.version",
+        "META-INF/androidx.datastore_datastore-preferences-core.version",
+        "META-INF/androidx.datastore_datastore-preferences.version",
+        "META-INF/androidx.datastore_datastore.version"
+      ]
+    },
+    {
+      "sha256": "6cf4e084b47f33c9b02ef79279d157833868f8f70514169a768be353ee328fea",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 12,
+      "compressed_bytes_total": 24,
+      "names": [
+        "META-INF/androidx.preference_preference.version",
+        "META-INF/androidx.savedstate_savedstate-ktx.version",
+        "META-INF/androidx.savedstate_savedstate.version"
+      ]
+    },
+    {
+      "sha256": "b4a9545a385e9701482be56a0efee678d467d9c586ec476f2c5986cfaa24e96c",
+      "raw_bytes_each": 7,
+      "duplicate_raw_bytes": 7,
+      "compressed_bytes_total": 18,
+      "names": [
+        "META-INF/androidx.activity_activity-ktx.version",
+        "META-INF/androidx.activity_activity.version"
+      ]
+    },
+    {
+      "sha256": "04d659518a1793d5396007fcabdc9211a8c1db8406bf4e0fa8069171fdb06518",
+      "raw_bytes_each": 7,
+      "duplicate_raw_bytes": 7,
+      "compressed_bytes_total": 18,
+      "names": [
+        "META-INF/androidx.core_core-ktx.version",
+        "META-INF/androidx.core_core.version"
+      ]
+    },
+    {
+      "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 6,
+      "compressed_bytes_total": 16,
+      "names": [
+        "META-INF/androidx.annotation_annotation-experimental.version",
+        "META-INF/androidx.transition_transition.version"
+      ]
+    },
+    {
+      "sha256": "6430a242e9486093ef6f71d9086d48f61ba102f0d2fb0f5b95334c6007a46db3",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 6,
+      "compressed_bytes_total": 16,
+      "names": [
+        "META-INF/androidx.appcompat_appcompat-resources.version",
+        "META-INF/androidx.appcompat_appcompat.version"
+      ]
+    },
+    {
+      "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 6,
+      "compressed_bytes_total": 16,
+      "names": [
+        "META-INF/androidx.browser_browser.version",
+        "META-INF/androidx.compose.runtime_runtime-annotation.version"
+      ]
+    },
+    {
+      "sha256": "86d19675747db39b3d18a2ce6972ae1be294424b8ad8d967a7731a5b948fe41b",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 6,
+      "compressed_bytes_total": 16,
+      "names": [
+        "META-INF/androidx.fragment_fragment-ktx.version",
+        "META-INF/androidx.fragment_fragment.version"
+      ]
+    },
+    {
+      "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+      "raw_bytes_each": 6,
+      "duplicate_raw_bytes": 6,
+      "compressed_bytes_total": 16,
+      "names": [
+        "META-INF/androidx.startup_startup-runtime.version",
+        "META-INF/androidx.versionedparcelable_versionedparcelable.version"
+      ]
+    },
+    {
+      "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd",
+      "raw_bytes_each": 5,
+      "duplicate_raw_bytes": 5,
+      "compressed_bytes_total": 14,
+      "names": [
+        "META-INF/kotlinx_coroutines_android.version",
+        "META-INF/kotlinx_coroutines_core.version"
+      ]
+    }
+  ],
+  "all_duplicate_groups": 29,
+  "all_duplicate_raw_bytes": 34289
+}

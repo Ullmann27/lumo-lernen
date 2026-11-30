@@ -1,0 +1,252 @@
+{
+  "entries": 5392,
+  "pck_bytes": 479104212,
+  "extension_totals": [
+    {
+      "extension": ".scn",
+      "files": 727,
+      "bytes": 205259530
+    },
+    {
+      "extension": ".ctex",
+      "files": 867,
+      "bytes": 204881792
+    },
+    {
+      "extension": ".oggvorbisstr",
+      "files": 259,
+      "bytes": 44442174
+    },
+    {
+      "extension": ".gdc",
+      "files": 576,
+      "bytes": 6079472
+    },
+    {
+      "extension": ".sample",
+      "files": 102,
+      "bytes": 6009026
+    },
+    {
+      "extension": ".ogv",
+      "files": 3,
+      "bytes": 5012342
+    },
+    {
+      "extension": ".json",
+      "files": 123,
+      "bytes": 3178731
+    },
+    {
+      "extension": ".res",
+      "files": 59,
+      "bytes": 2505073
+    },
+    {
+      "extension": ".import",
+      "files": 1915,
+      "bytes": 358442
+    },
+    {
+      "extension": ".fontdata",
+      "files": 4,
+      "bytes": 261738
+    },
+    {
+      "extension": ".bin",
+      "files": 1,
+      "bytes": 257980
+    },
+    {
+      "extension": ".gdshader",
+      "files": 107,
+      "bytes": 200056
+    },
+    {
+      "extension": ".remap",
+      "files": 637,
+      "bytes": 42760
+    },
+    {
+      "extension": ".md",
+      "files": 6,
+      "bytes": 20200
+    },
+    {
+      "extension": ".cfg",
+      "files": 1,
+      "bytes": 7963
+    },
+    {
+      "extension": ".gdshaderinc",
+      "files": 3,
+      "bytes": 4486
+    },
+    {
+      "extension": ".binary",
+      "files": 1,
+      "bytes": 2015
+    },
+    {
+      "extension": ".svg",
+      "files": 1,
+      "bytes": 1981
+    }
+  ],
+  "texture_variants": {
+    "no_platform_suffix": {
+      "files": 867,
+      "bytes": 204881792
+    }
+  },
+  "binary_resource_formats": {
+    ".scn:RSRC": {
+      "files": 44,
+      "bytes": 109582
+    },
+    ".ctex:GST2": {
+      "files": 867,
+      "bytes": 204881792
+    },
+    ".scn:RSCC": {
+      "files": 683,
+      "bytes": 205149948
+    }
+  },
+  "top_entries": [
+    {
+      "path": ".godot/imported/Lumo-Facial-Mobile.glb-990aa22f389583ec1c7266cfb13484d8.scn",
+      "bytes": 8419372,
+      "head32_hex": "52534343020000000010000061eecd0064050000c4010000b50500002b060000"
+    },
+    {
+      "path": ".godot/imported/Lumo-Learning.glb-9051c6b23a0ed94931fb105f1a14bad3.scn",
+      "bytes": 8227785,
+      "head32_hex": "5253434302000000001000007f698f0070050000a3010000d9020000eb090000"
+    },
+    {
+      "path": ".godot/imported/Lumo-Learning-Animated.glb-7483b3d58141c68fc2e1f3e9cc4097b3.scn",
+      "bytes": 6104857,
+      "head32_hex": "525343430200000000100000962aa70056050000d0010000b204000061060000"
+    },
+    {
+      "path": ".godot/imported/Lumo-Animated-Mobile.glb-0db0900f9e9c3db2259d3d04a11de97d.scn",
+      "bytes": 6036378,
+      "head32_hex": "5253434302000000001000008e12a50059050000c7010000d00500003e060000"
+    },
+    {
+      "path": ".godot/imported/lumo_house_0.png-3146acaa536037129903e118a5df459a.ctex",
+      "bytes": 4676564,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/lumo_kart_start_finish_gate_mobile.glb-84a49864a9a151eceeb5cb82b917f010.scn",
+      "bytes": 4187572,
+      "head32_hex": "52534343020000000010000004df4c0009070000a80d0000a10d0000b70d0000"
+    },
+    {
+      "path": ".godot/imported/koloss_0.png-7de0d18c34c7287dd88cd93673bfe656.ctex",
+      "bytes": 4108554,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/iva_aurora_0.png-14cc2f41fab1f4d8af0a8c88cd238a5c.ctex",
+      "bytes": 4105350,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/phantom_0.png-136b32622936cd83ca962a190497da19.ctex",
+      "bytes": 4050266,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/figure.glb-141bad31eb41153e81880314374e482e.scn",
+      "bytes": 3876252,
+      "head32_hex": "525343430200000000100000483d480068050000c60100004b01000040010000"
+    },
+    {
+      "path": ".godot/imported/turbo_0.png-cbaff767535d5bd012ee7ae9fd9d7335.ctex",
+      "bytes": 3794522,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/market_stall_0.png-46e797a2efc89e679b397c8c1d34ffde.ctex",
+      "bytes": 3684280,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/gecko_velo_0.png-f80dbebc80ce66805dcb40fa0a70edd4.ctex",
+      "bytes": 3650954,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/boru_rally_0.png-ae655fb751d754727e71aba36bdb18c1.ctex",
+      "bytes": 3583680,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/comet_0.png-e5712d4d6c5b3315928b2fe9673e90df.ctex",
+      "bytes": 3553886,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/figure.glb-d5ec1eaed5170e40ca030a1cafd40519.scn",
+      "bytes": 3467085,
+      "head32_hex": "5253434302000000001000006785470068050000c60100004b01000040010000"
+    },
+    {
+      "path": ".godot/imported/driver.glb-b00e2e3eaf351643721724e38611b669.scn",
+      "bytes": 3412522,
+      "head32_hex": "5253434302000000001000005ed344005e050000c60100004c010000fc010000"
+    },
+    {
+      "path": ".godot/imported/terra_0.png-6a939f07ecfed46fcbb78a3bc0d6dce5.ctex",
+      "bytes": 3364876,
+      "head32_hex": "475354320100000000080000000800000000800dffffffff0000000000000000"
+    },
+    {
+      "path": ".godot/imported/figure.glb-a7b60c3bb520ce2bca2068833c3dd313.scn",
+      "bytes": 3298742,
+      "head32_hex": "5253434302000000001000000d24470068050000c60100004b01000040010000"
+    },
+    {
+      "path": ".godot/imported/figure.glb-953540f1fd2ec70cd1b5f54932022eaf.scn",
+      "bytes": 3292793,
+      "head32_hex": "525343430200000000100000f70d470068050000c60100004b01000040010000"
+    }
+  ],
+  "imports": [
+    {
+      "path": "assets/audio/kart/motors/noa_tide_body.wav.import",
+      "content": "[remap]\n\nimporter=\"wav\"\ntype=\"AudioStreamWAV\"\nuid=\"uid://dj10gid65wru1\"\npath=\"res://.godot/imported/noa_tide_body.wav-b87c9dbec961dd50a1bb37fa2ae76e80.sample\"\n\u0000"
+    },
+    {
+      "path": "assets/audio/kart/motors/noa_tide_load.wav.import",
+      "content": "[remap]\n\nimporter=\"wav\"\ntype=\"AudioStreamWAV\"\nuid=\"uid://cbbbyqdt0wwtn\"\npath=\"res://.godot/imported/noa_tide_load.wav-84f285f59f4ac03d01a8be152877734a.sample\"\n\u0000"
+    },
+    {
+      "path": "assets/kart/fleet/noa_tide.png.import",
+      "content": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://bb4thpwuasxxv\"\npath=\"res://.godot/imported/noa_tide.png-80f025f122f69de994802932a21c11bf.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\u0000"
+    },
+    {
+      "path": "assets/kart/menu/fleet/noa_tide.webp.import",
+      "content": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://dkpaesn72vqb3\"\npath=\"res://.godot/imported/noa_tide.webp-f431eec429d42807e1f0a67e6cd0706e.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\u0000"
+    },
+    {
+      "path": "assets/kart/production/drivers/badger/driver.glb.import",
+      "content": "[remap]\n\nimporter=\"scene\"\nimporter_version=1\ntype=\"PackedScene\"\nuid=\"uid://b2565aaebc06\"\npath=\"res://.godot/imported/driver.glb-2565aaebc06e1b741026e949f5d0cd5d.scn\"\n\u0000"
+    },
+    {
+      "path": "assets/kart/production/drivers/cat/driver.glb.import",
+      "content": "[remap]\n\nimporter=\"scene\"\nimporter_version=1\ntype=\"PackedScene\"\nuid=\"uid://bb654042fa00\"\npath=\"res://.godot/imported/driver.glb-b654042e9001f1c2209ef7adf9c2ebc5.scn\"\n\u0000"
+    },
+    {
+      "path": "assets/kart/production/drivers/frog/driver.glb.import",
+      "content": "[remap]\n\nimporter=\"scene\"\nimporter_version=1\ntype=\"PackedScene\"\nuid=\"uid://ctg812oeofdwq\"\npath=\"res://.godot/imported/driver.glb-8a911db1dd6575a4f908b9883ecc811e.scn\"\n\u0000"
+    },
+    {
+      "path": "assets/kart/production/drivers/lion/driver.glb.import",
+      "content": "[remap]\n\nimporter=\"scene\"\nimporter_version=1\ntype=\"PackedScene\"\nuid=\"uid://cxw3ltl1uer71\"\npath=\"res://.godot/imported/driver.glb-5bcf99718af49a8703f5649aa78dc257.scn\"\n\u0000"
+    }
+  ]
+}
