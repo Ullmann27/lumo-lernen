@@ -1,5 +1,27 @@
 # CLAUDE.md – Regeln für Lumo Lernen
 
+## Verbindliche Continuity-Fortsetzung
+
+Zusätzlich `docs/CONTINUITY_ZERO_STAND.md` und `config/lumo-continuity.json` lesen.
+Die gebundenen Quell-/Artefaktnachweise haben Vorrang vor historischen Versions-
+oder Containerangaben. Den ursprünglichen lokalen APK-Bauer und laufende gültige
+Builds weiterverwenden; keinen konkurrierenden Produktionsweg einführen. Native
+Änderungen bleiben im zugehörigen `Ullmann27/lumo-godot`.
+
+Projektgebundener Fallback: `tools/ci/local_first_handoff.py --project host`.
+Regulärer GitLab-Transport: `tools/ci/git_transport.py --project-id 88341389`.
+Dateikopien per API sind kein identischer Git-Commit. Vollständige Originalblobs
+lesen und über unabhängig berechnete Blob-IDs zurückprüfen.
+
+KI-Arbeitspakete erhalten ID, Projekt, exakten Ausgangscommit, erlaubte Pfade,
+eigenen Zweig, Abhängigkeiten, Pflichtprüfungen und Rückgabecommit/Patch. Normalen
+autorisierten Git-Zugriff bevorzugen. Claude Code/Remote Control braucht eine
+tatsächlich vorhandene Sitzung und Berechtigung; diese Dokumentation richtet
+keine Verbindung ein. Das dokumentierte Claude-Cloud-Bundlelimit beträgt 100 MB;
+große LUMO-Repositories nicht mit `CCR_FORCE_BUNDLE=1` erzwingen. Keine bezahlten
+APIs, Abos oder Server. Original-Lumo-/Baby-Lumo-Ressourcen, Journal, Schreibtrainer,
+Profile und Spielstände erhalten. Keine vorzeitige Nullstand-Freigabe.
+
 **Verbindlicher Qualitätsstandard, 30.11.2026:** Vor Änderungen `AGENTS.md`, `docs/DUAL_PLATFORM_RELEASE_STANDARD.md` und den technischen Zusatz `docs/engineering/SOURCE_PROVENANCE_CHECKS.md` lesen. Aktuelle Integrationszweige und fremde Arbeit erhalten. Der Quellen-Vorabcheck ersetzt keine vollständige Produkt- oder APK-Abnahme; historische Branch-, Versions- und Testangaben weiter unten sind kein aktueller Abnahmenachweis.
 
 Zuerst `OPUS_NEXT.md` lesen: aktuelle Übergabe und Heinz' direkter Auftrag an Opus 5.5.
