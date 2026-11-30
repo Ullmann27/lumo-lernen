@@ -1,0 +1,184 @@
+{
+  "schema": "lumo.independent-source-review/v1",
+  "review_id": "2026-11-30-review-1-source-ci-access-version",
+  "reviewer": "gitlab_access",
+  "started_at_utc": "2026-11-30 07:26:35 UTC",
+  "completed_at_utc": "2026-11-30 07:34:31 UTC",
+  "status": "source_contract_review_passed_delivery_blocked",
+  "scope": "Read-only independent source, CI identity, access-policy and version-occupancy review. This is not APK, game, device or dual-platform acceptance.",
+  "source": {
+    "scope": "independent local source/CI contract assertions; no pipeline or APK acceptance",
+    "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "tracked_clean": true,
+    "host_baseline_commit": "fca481f76bddcd1512cd18c3aac609b752b47bba",
+    "host_baseline_tree": "acacfd22b0c52f15c0986656bfb416b7f07c3d8a",
+    "workflow_blob": "94e6bdc928b66eb43775d73289a0d3d055017849",
+    "workflow_sha256": "b80b35a5a08b91220a788e6e7e35409e68f499de7c2719e3b40bc5fbabcc3d58",
+    "github_job_keys": [
+      "intelligence-tests",
+      "flutter-full",
+      "native-contracts",
+      "native-qa",
+      "apk",
+      "android-tour",
+      "acceptance-proof"
+    ],
+    "gitlab_job_keys": [
+      "intelligence-tests",
+      "flutter-full",
+      "native-contracts",
+      "native-qa",
+      "apk",
+      "android-tour",
+      "publish"
+    ],
+    "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "native_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+    "version": "0.15.23+2108",
+    "requests": [
+      32,
+      88
+    ],
+    "transport": "github_public_bootstrap",
+    "migration_complete": false,
+    "assertions_passed": true
+  },
+  "gitlab_configuration": {
+    "commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+    "parent_and_child_binding_verified": true,
+    "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "generic_trigger_variable_forwarding": false,
+    "parent_checkout_before_source_provenance": true,
+    "original_git_objects_in_gitlab_remote_not_established": true,
+    "final_release_gate_rejects_distinct_source_and_pipeline_commit": true
+  },
+  "version_occupancy": {
+    "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+    "query_window_start_utc": "2026-11-30T06:52:00Z",
+    "initial_refresh_utc": "2026-11-30 07:26:35 UTC",
+    "github_new_runs_before_own_candidate": 28,
+    "github_active_runs_before_own_candidate": 0,
+    "github_old_queued_runs": [
+      37642409721,
+      37642399454
+    ],
+    "gitlab_project_jobs_observed_before_own_candidate": 36,
+    "new_external_release_observed": false,
+    "new_external_2108_or_higher_binary_observed": false,
+    "candidate_version": "0.15.23+2108",
+    "candidate_assignment": "Reserved for source 76560d1d3212a1c2eb505922853b53a4ed36272e; its own subsequent provider attempts produced no APK.",
+    "prior_2107": {
+      "job_id": 18476795563,
+      "commit": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+      "status": "failed",
+      "actual_aapt_package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "actual_aapt_version_code": 2107,
+      "observed_failure": "Original aapt | head pipeline exited 141 before apksigner",
+      "artifact_zip_bytes": 742288503,
+      "artifact_zip_size_is_not_apk_size": true,
+      "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18476795563"
+    },
+    "latest_parallel_handoff": {
+      "commit": "7353f6abd25d3ea015da1a3f2eefff4c5d77df0d",
+      "intelligence_request_version": "0.15.23+2106"
+    },
+    "query_limits": "Fresh provider lists and current runs/releases inspected; no claim about unobserved local or external distributions."
+  },
+  "provider_attempts": {
+    "gitlab": {
+      "pipeline_id": 3131132989,
+      "job_id": 18478194985,
+      "commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "status": "failed",
+      "failure_reason": "ci_quota_exceeded",
+      "started_at": null,
+      "runner": null,
+      "artifacts": [],
+      "created_at": "2026-11-30T07:30:45.420Z",
+      "finished_at": "2026-11-30T07:30:45.632Z",
+      "classification": "Confirmed provider resource/quota blockage before any job execution",
+      "pipeline_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989",
+      "job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985"
+    },
+    "github": {
+      "run_id": 46373915357,
+      "source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "first_job_id": 141696884704,
+      "status": "completed",
+      "conclusion": "failure",
+      "first_job_steps": null,
+      "downstream_apk_job_id": 141696899410,
+      "downstream_apk_conclusion": "skipped",
+      "other_required_jobs_conclusion": "skipped",
+      "logs_result": "404 BlobNotFound",
+      "check_annotation_count": 1,
+      "check_annotation_retrievable_with_available_connector": false,
+      "cause": "Not established. Do not attribute billing, quota or product failure without the provider annotation.",
+      "run_url": "https://github.com/Ullmann27/lumo-lernen/actions/runs/46373915357"
+    }
+  },
+  "private_native_access": {
+    "target_project_id": 89650561,
+    "target_project_path": "continuum-devicce-ai-group1/lumo-godot-import-20261130",
+    "visibility_verified": "private",
+    "source_project_id": 88341389,
+    "source_project_path": "continuum-devicce-ai-group1/lumo-lernen",
+    "triggering_user": {
+      "id": 43955892,
+      "username": "Ullmann27",
+      "state": "active",
+      "access_level": 50,
+      "expires_at": null
+    },
+    "original_failed_job_id": 18475789532,
+    "observed_boundary": "Git read failed with exit 128 and JOB-TOKEN raw-file request with HTTP 403; lack of triggering-user membership is contradicted by active Owner membership.",
+    "inbound_allowlist_observed": false,
+    "ci_job_token_scope_enabled_false_is_not_inbound_allowlist_proof": true,
+    "recommended_owner_setting": {
+      "url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130/-/settings/ci_cd",
+      "path": [
+        "Settings",
+        "CI/CD",
+        "Job token permissions",
+        "CI/CD job token allowlist",
+        "Add",
+        "Group or project"
+      ],
+      "add_project": "continuum-devicce-ai-group1/lumo-lernen",
+      "fine_grained_permission": "Repositories: Read / READ_REPOSITORIES",
+      "push_permission_required": false,
+      "group_wide_permission_required": false,
+      "official_api_method": "POST",
+      "official_api_path": "/projects/89650561/job_token_scope/allowlist",
+      "official_api_body": {
+        "target_project_id": 88341389
+      }
+    },
+    "settings_mutated": false,
+    "current_candidate_transport": "Explicit token-free read from the pre-existing public canonical GitHub repository",
+    "private_repository_published": false,
+    "private_mirror_contains_final_native_commit_verified": false,
+    "migration_complete": false,
+    "official_sources": [
+      "https://docs.gitlab.com/ci/jobs/ci_job_token/",
+      "https://docs.gitlab.com/api/project_job_token_scopes/",
+      "https://docs.gitlab.com/ci/jobs/fine_grained_permissions/"
+    ]
+  },
+  "remaining_blocks": [
+    "GitLab CI quota exceeded before execution; no child APK build or new APK artifact.",
+    "GitHub integration failed before any recorded steps; precise provider cause unavailable.",
+    "Incoming CI_JOB_TOKEN allowlist and successful private native GitLab transport are not verified.",
+    "Final native commit presence in the private full import is not established by this review.",
+    "Identical canonical Git objects in the GitLab remote and final two-platform release evidence remain unestablished.",
+    "APK/PCK, installation/update, gameplay, audio, backup/restore, offline and Android lifecycle require fresh execution; this source review supplies none of those acceptances."
+  ],
+  "product_errors_newly_demonstrated": [],
+  "apk_generated": false,
+  "dual_platform_release_accepted": false,
+  "paid_resources_used": false,
+  "provider_retries_triggered": 0,
+  "product_mutations": 0
+}
