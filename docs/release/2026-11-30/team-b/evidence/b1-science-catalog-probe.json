@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "checks": 3431,
+  "new_science_guides": 34,
+  "independent_science_answer_pairs": 34,
+  "covered_science_combinations": 38,
+  "catalog_combinations": 238,
+  "guide_records": 238,
+  "missing_guides": 0,
+  "duplicate_guide_combinations": 0,
+  "guides_by_grade": [
+    70,
+    59,
+    56,
+    53
+  ],
+  "guides_by_subject": {
+    "Mathematik": 65,
+    "Deutsch": 39,
+    "Lesen": 20,
+    "Rechtschreibung": 28,
+    "Schreiben": 20,
+    "Sachunterricht": 38,
+    "Englisch": 21,
+    "Logik": 7
+  },
+  "retained_original_guide_records": 93,
+  "retained_original_models": 9,
+  "interactive_models": 16,
+  "scope": "pure Dart catalog coverage, reachability and science answer checks",
+  "flutter_widget_runtime": false,
+  "android_runtime": false,
+  "complete_factual_or_curriculum_review": false
+}

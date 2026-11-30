@@ -1,0 +1,703 @@
+{
+  "audit_date": "2026-11-30",
+  "timezone": "Europe/Vienna",
+  "host_repository": "Ullmann27/lumo-lernen",
+  "host_commit": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+  "host_tree": "3f469371400bec094eb2baeb0a876b33aab0ff48",
+  "native_repository": "Ullmann27/lumo-godot",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+  "scope": "Complete tracked assets/ file metadata for the two pinned source trees, including sidecars and documentation. No APK/PCK inclusion claim; generated runtime model bundles and platform dependencies require the additional dependency inventory. Git blob identities are source identities, not SHA-256 proofs of final package bytes.",
+  "network_observation": "Not performed",
+  "rights_clearance": "Not granted",
+  "documents": [
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+      "source_bytes": 4859,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "art/lumo_kart/meshy/20261123/drivers/source_manifest.json",
+      "git_blob": "eb25d504e37962552e67c78ba49b40a8a0f4111f",
+      "source_bytes": 6728,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/art/lumo_kart/meshy/20261123/drivers/source_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "art/lumo_next/character/production_manifest.json",
+      "git_blob": "347ac3cc39878232b7b31b9fc409ad7e81c62fbc",
+      "source_bytes": 5308,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/art/lumo_next/character/production_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "art/lumo_next/learning/manifest.json",
+      "git_blob": "2fcd5c94f794b5d2c4b68cfb5d1666463cf9b9b1",
+      "source_bytes": 21346,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/art/lumo_next/learning/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "art/lumo_next/learning/provenance.json",
+      "git_blob": "cf3bb0d1f68f59366764389d3470700c4865c1ab",
+      "source_bytes": 1265,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/art/lumo_next/learning/provenance.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/CREDITS.md",
+      "git_blob": "daf9211dd31d2825136918f00c339debff5550c7",
+      "source_bytes": 1899,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/fx/manifest.json",
+      "git_blob": "add0137f6cb47e892f9b234bfb2df215992e9c8b",
+      "source_bytes": 5379,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/fx/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/items/ext_manifest.json",
+      "git_blob": "c41a47e0587e1ed26679b7dcad1d24916af60c4b",
+      "source_bytes": 5016,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/items/ext_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/items/manifest.json",
+      "git_blob": "174ec680814148327ade41008286268a1da76ac9",
+      "source_bytes": 2704,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/items/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/jungle_emerald_3600/manifest.json",
+      "git_blob": "bde4b1961ac592fc9dc7400b636b4ad84b84d970",
+      "source_bytes": 7902,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/jungle_emerald_3600/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/manifest.json",
+      "git_blob": "59cb7cd7afd751c2891b57483a9aa221c9ab72c6",
+      "source_bytes": 12636,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/motors/CREDITS.md",
+      "git_blob": "668f0f5bd1d9da25668d79b0b88908ad029a065d",
+      "source_bytes": 5337,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/motors/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/motors/manifest.json",
+      "git_blob": "7a0338409aa02248024bbac3905c994dc4746947",
+      "source_bytes": 82680,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/motors/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/music_refresh/manifest.json",
+      "git_blob": "e747cb8170497511beb63a4e0babfb2d5934d576",
+      "source_bytes": 10731,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/music_refresh/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/signature/kristallflut/manifest.json",
+      "git_blob": "c4181b5857340e77ea438910e0d76e9c43e143bd",
+      "source_bytes": 2013,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/signature/kristallflut/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/signature/vulkanexpress/manifest.json",
+      "git_blob": "01b126072db4d018405eac50010822157b16500f",
+      "source_bytes": 2005,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/signature/vulkanexpress/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/kart/signature/wolkensturm/manifest.json",
+      "git_blob": "562b55a365142d74004b273c323e90497d994464",
+      "source_bytes": 1186,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/kart/signature/wolkensturm/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/klangwelt/manifest.json",
+      "git_blob": "2bd1f38ca3115a53e927e127188b2830c6d99d4e",
+      "source_bytes": 42895,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/klangwelt/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/audio/run/manifest.json",
+      "git_blob": "d2808c18ada3fe826c60ca06b193bc12f44bb248",
+      "source_bytes": 2947,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/audio/run/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/characters/lumo/reference/lumo_reference_manifest.csv",
+      "git_blob": "adfb7b5bdaeaaa1406020c8e883ee5906f7c2555",
+      "source_bytes": 3116,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/characters/lumo/reference/lumo_reference_manifest.csv"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/characters/lumo/reference/lumo_reference_manifest.json",
+      "git_blob": "89e3033427755c3d1af1404c8d43274dbaeea5ee",
+      "source_bytes": 4143,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/characters/lumo/reference/lumo_reference_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+      "source_bytes": 1640,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/characters/lumo_animated/ATTRIBUTION.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+      "source_bytes": 2626,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/characters/lumo_facial/ATTRIBUTION.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/characters/rivals/reference/reference-input-manifest.json",
+      "git_blob": "1070c83a897278bb99c031d6acc77d70609ec624",
+      "source_bytes": 3954,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/characters/rivals/reference/reference-input-manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/chess/CREDITS.md",
+      "git_blob": "972d4fb1380cb1336843838fd330a7abb61dfb08",
+      "source_bytes": 667,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/chess/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/adventure/CREDITS.md",
+      "git_blob": "4d0aaec68a5a86f4952a6c96cda74906ad1bbce5",
+      "source_bytes": 1367,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/adventure/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/lumo_world/meshy/manifest.json",
+      "git_blob": "d5cdd0f6e68e6ced9d28556eb6685f00a6e60d83",
+      "source_bytes": 1105,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/lumo_world/meshy/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/lumo_world/vehicles/manifest.json",
+      "git_blob": "07de3ff833f7400d85edcd36e4542e9025953ce1",
+      "source_bytes": 709,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/lumo_world/vehicles/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/lumo_world/world_cover_manifest.json",
+      "git_blob": "609741f56728500d8d2d2fd1b3ea81fce9bef69c",
+      "source_bytes": 4990,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/lumo_world/world_cover_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/village/ATTRIBUTION.md",
+      "git_blob": "6061c847904649386e2e851acab0db1548be2261",
+      "source_bytes": 1254,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/village/ATTRIBUTION.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/village/manifest.json",
+      "git_blob": "1d46ae6b5486cb55d512355fb339313a9f2bac55",
+      "source_bytes": 1034,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/village/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/creative/village3d/CREDITS.md",
+      "git_blob": "0cccc513435f114163a71e34afebda16fab1149a",
+      "source_bytes": 1404,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/creative/village3d/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/dream_garden/provenance.json",
+      "git_blob": "3f8030d6a113752e771ca2c110478f26efe98d52",
+      "source_bytes": 1587,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/dream_garden/provenance.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/fonts/BarlowSemiCondensed-LICENSE.txt",
+      "git_blob": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+      "source_bytes": 4377,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/fonts/BarlowSemiCondensed-LICENSE.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "source_bytes": 4385,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/fonts/Nunito-LICENSE.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/games/run/jungle/CREDITS.md",
+      "git_blob": "6e19206018d360bf4c708285de567dc8ee7e994d",
+      "source_bytes": 1240,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/games/run/jungle/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/generated/lumo3d_assets/asset_manifest.json",
+      "git_blob": "b9aefd3c9677beadd2f873f86b8406fd3f5e424a",
+      "source_bytes": 11607,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/generated/lumo3d_assets/asset_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/harbor_pavilion/PROVENANCE.json",
+      "git_blob": "6db829409587f29978bab3a0a9d94c3d8f11dfbd",
+      "source_bytes": 809,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/harbor_pavilion/PROVENANCE.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/home_festival/provenance.json",
+      "git_blob": "45025f7bcaf7ce0ba2c7182e8b4fcafc532779ee",
+      "source_bytes": 1055,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/home_festival/provenance.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/drivers/manifest.json",
+      "git_blob": "5e5a8629ef9742f9aa202dadc97f02a41a8ccb29",
+      "source_bytes": 68436,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/drivers/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/meshy/manifest.json",
+      "git_blob": "b336e35a861228dc73297dcb0ac98c1ae31460fd",
+      "source_bytes": 3493,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/meshy/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/meshy_feedback/manifest.json",
+      "git_blob": "54884e6b9005840df10dedb0cb5289cc2518dbd1",
+      "source_bytes": 24653,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/meshy_feedback/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/meshy_lods/manifest.json",
+      "git_blob": "fdfec437fd73181994f1663c3ddf924b7e6bc0eb",
+      "source_bytes": 147650,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/meshy_lods/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/bergwelt/manifest.json",
+      "git_blob": "54e35efae158e9700204977fe1868ca311258ec9",
+      "source_bytes": 19462,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/bergwelt/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/bergwelt/terrain_manifest.json",
+      "git_blob": "59c18d2f988c23986e34bd43513e069c2bd3851d",
+      "source_bytes": 13810,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/bergwelt/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/candy_cloud/manifest.json",
+      "git_blob": "4a21e854c0f2e8cd516c12c9e84674792398f114",
+      "source_bytes": 20106,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/candy_cloud/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/candy_cloud/terrain_manifest.json",
+      "git_blob": "ad67e86f038c11b02642bf7e0f44da9118dda695",
+      "source_bytes": 13858,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/candy_cloud/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/crystal_canyon/manifest.json",
+      "git_blob": "b42fa2b4789d04670d79fbb339d3d09c2dc0e26b",
+      "source_bytes": 20321,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/crystal_canyon/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/crystal_canyon/terrain_manifest.json",
+      "git_blob": "53d7c675e6bf853f674caabfd03d152e6b3a073a",
+      "source_bytes": 13906,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/crystal_canyon/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/desert_drift/manifest.json",
+      "git_blob": "d642efbf80e42e3fb6fa98461a2ab2ec97e1710d",
+      "source_bytes": 20042,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/desert_drift/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/desert_drift/terrain_manifest.json",
+      "git_blob": "6720402a9d552e1c2767b3a5f78f2dae15f3acaf",
+      "source_bytes": 13874,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/desert_drift/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/galaxy_ringway/manifest.json",
+      "git_blob": "d5ba4583e3d637367ee061d47c41cfbe716cf23e",
+      "source_bytes": 20293,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/galaxy_ringway/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/galaxy_ringway/terrain_manifest.json",
+      "git_blob": "b1e4045a24ce6e33f7c3bd8f85b14782fb71c4e0",
+      "source_bytes": 13906,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/galaxy_ringway/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/holo_city/manifest.json",
+      "git_blob": "d45719c400db21eba28798ed6fa497364c1788c5",
+      "source_bytes": 19517,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/holo_city/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/holo_city/terrain_manifest.json",
+      "git_blob": "404ddf58c824630ae9ff0689d413adfa8bcc4feb",
+      "source_bytes": 13826,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/holo_city/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/jungle_temple/manifest.json",
+      "git_blob": "7795f2377f9f2e75d19c45d2ae98ebc115b0b5ec",
+      "source_bytes": 21090,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/jungle_temple/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/jungle_temple/terrain_manifest.json",
+      "git_blob": "261e7d3c9c7ae8f066ae557505d3ed6a7d766ccf",
+      "source_bytes": 13890,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/jungle_temple/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/learning_lab/manifest.json",
+      "git_blob": "e2baece451b6b9beeb0a0dade0cb021e0cbd7885",
+      "source_bytes": 20327,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/learning_lab/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/learning_lab/terrain_manifest.json",
+      "git_blob": "3eea1c7b277fc6819b1daa1d5eea3a34d4233faa",
+      "source_bytes": 13874,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/learning_lab/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/volcano_night/manifest.json",
+      "git_blob": "08e48754f70afbce41813f3d1f5d5ab5ba948b24",
+      "source_bytes": 20226,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/volcano_night/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/volcano_night/terrain_manifest.json",
+      "git_blob": "a0968b643103a59d027548e2c8b7ddf8f412f12c",
+      "source_bytes": 13890,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/volcano_night/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/winter_sprint/manifest.json",
+      "git_blob": "24282c0744d6ac96224a32fea8cef5d5e825efee",
+      "source_bytes": 20247,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/winter_sprint/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/winter_sprint/terrain_manifest.json",
+      "git_blob": "df30056553ac15dc31070538e5b93ac6a9e973f6",
+      "source_bytes": 13890,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/winter_sprint/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/zauberwald/manifest.json",
+      "git_blob": "ad77624f64399d5ac2dce3f90c1f48f43d3b5862",
+      "source_bytes": 20936,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/zauberwald/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/production/tracks/zauberwald/terrain_manifest.json",
+      "git_blob": "5e16701305a3ef236fdb7d2fa0fcacee39c62e0e",
+      "source_bytes": 13842,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/production/tracks/zauberwald/terrain_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/prototypes/sternenretter/sternenretter_manifest.json",
+      "git_blob": "a1a1071975f6058fefedfad68fa6e5b12b35d41b",
+      "source_bytes": 1688,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/prototypes/sternenretter/sternenretter_manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/kart/scenery/CREDITS.md",
+      "git_blob": "741f82cbb4ad95c956512ac6ebf134d998bee431",
+      "source_bytes": 907,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/kart/scenery/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/learning/studio/provenance.json",
+      "git_blob": "15fd66663d323a630dba152e5955b7aef512c0b5",
+      "source_bytes": 531,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/learning/studio/provenance.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/lumo_next/character/ATTRIBUTION.md",
+      "git_blob": "e78bb42b52b7ce845f3bf18aba0ce6147eca9f74",
+      "source_bytes": 1679,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/lumo_next/character/ATTRIBUTION.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/lumo_next/learning/manifest.json",
+      "git_blob": "2fcd5c94f794b5d2c4b68cfb5d1666463cf9b9b1",
+      "source_bytes": 21346,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/lumo_next/learning/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/lumo_next/learning/provenance.json",
+      "git_blob": "cf3bb0d1f68f59366764389d3470700c4865c1ab",
+      "source_bytes": 1265,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/lumo_next/learning/provenance.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/manifests/assets.json",
+      "git_blob": "0ea85bdd7f4492eda8aeb05dd3a86a5c3ecb35f0",
+      "source_bytes": 20907,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/manifests/assets.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "assets/table_room/CREDITS.md",
+      "git_blob": "8b791b0c631e091595f036a6929fca99fa93c85e",
+      "source_bytes": 1085,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/assets/table_room/CREDITS.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "tools/art/vendor/meshoptimizer-0.25/LICENSE.md",
+      "git_blob": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d",
+      "source_bytes": 1079,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/tools/art/vendor/meshoptimizer-0.25/LICENSE.md"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "path": "tools/art/vendor/meshoptimizer-0.25/PROVENANCE.json",
+      "git_blob": "63800659bafca6fd1f4ab0d5b558cc3c7e35c6cc",
+      "source_bytes": 2019,
+      "url": "https://github.com/Ullmann27/lumo-godot/blob/9616e292c468cea6022351d0eae527248b30d3bf/tools/art/vendor/meshoptimizer-0.25/PROVENANCE.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/audio/music/CREDITS.txt",
+      "git_blob": "ac3105966c358dd03fcd165b3a1f5983b948385d",
+      "source_bytes": 610,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/audio/music/CREDITS.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/audio/sfx/CREDITS.txt",
+      "git_blob": "bd1dd286ab51bf19024777e78cb2f6b8d6999342",
+      "source_bytes": 809,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/audio/sfx/CREDITS.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/audio/voice/lumo_free/LICENSE-CODE.txt",
+      "git_blob": "943171bd72aa0cb70e4e43c4d62ebeb336a2353c",
+      "source_bytes": 1070,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/audio/voice/lumo_free/LICENSE-CODE.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/audio/voice/lumo_free/LICENSE-MODEL.txt",
+      "git_blob": "1e2cbe6cef94c8cdf3ed1fcebc0f5317ca7ad5a1",
+      "source_bytes": 15007,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/audio/voice/lumo_free/LICENSE-MODEL.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/fonts/OFL.txt",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "source_bytes": 4385,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/fonts/OFL.txt"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "assets/lumo_jump/fox/manifest.json",
+      "git_blob": "05118145d81dd83096c7c7a11660319765e665b5",
+      "source_bytes": 2551,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/assets/lumo_jump/fox/manifest.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "config/lumo-notices.json",
+      "git_blob": "0f0b173aab78a94019b792581a6069e54697e235",
+      "source_bytes": 1313,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/config/lumo-notices.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "config/lumo-offline-voice.json",
+      "git_blob": "200b67029cd4e19f27118f77b52e683c49461a6b",
+      "source_bytes": 1877,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/config/lumo-offline-voice.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "docs/design/2026-10-11-learning-adventures/BASELINE-SOURCE-MANIFEST.json",
+      "git_blob": "7ed8043c45f67bd61e86d9a3e22d16c7705d5b86",
+      "source_bytes": 2004,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/docs/design/2026-10-11-learning-adventures/BASELINE-SOURCE-MANIFEST.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "docs/design/2026-10-12-board-games/ORIGINAL-ASSET-PROVENANCE.json",
+      "git_blob": "1c48776411916fb8fe8dbf44426d4619006c7a0a",
+      "source_bytes": 1574,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/docs/design/2026-10-12-board-games/ORIGINAL-ASSET-PROVENANCE.json"
+    },
+    {
+      "repository": "Ullmann27/lumo-lernen",
+      "revision": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+      "path": "docs/logic-games/ART_PROVENANCE.md",
+      "git_blob": "f36815cf51a2a54f4431fc4850aabd2af142248f",
+      "source_bytes": 2913,
+      "url": "https://github.com/Ullmann27/lumo-lernen/blob/6ca8a0182dd932994e0e6cdadb49e6eb3df894e3/docs/logic-games/ART_PROVENANCE.md"
+    }
+  ]
+}

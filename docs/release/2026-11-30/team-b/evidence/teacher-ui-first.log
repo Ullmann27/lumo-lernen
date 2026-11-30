@@ -1,0 +1,14 @@
+00:00 +0: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart
+test/learning/teacher_local_interaction_test.dart:89:37: Error: Getter not found: 'global'.
+    previousNetwork = HttpOverrides.global;
+                                    ^^^^^^
+00:00 +0 -1: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart [E]
+  Failed to load "/workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart":
+  Compilation failed for testPath=/workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: test/learning/teacher_local_interaction_test.dart:89:37: Error: Getter not found: 'global'.
+      previousNetwork = HttpOverrides.global;
+                                      ^^^^^^
+  .
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart

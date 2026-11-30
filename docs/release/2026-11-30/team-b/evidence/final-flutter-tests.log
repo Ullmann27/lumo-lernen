@@ -1,0 +1,176 @@
+00:00 +0: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart
+00:00 +0: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: known profile names in current text or context remain local
+00:00 +1: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: outgoing history excludes unsafe roles, content and the known profile name
+00:00 +2: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: generated tasks check every displayed field and reject malformed fields
+00:00 +3: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: an oversized generated reply returns local help without exposing its body
+00:00 +4: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: chat-only consent prevents tutor and generated-task network calls
+00:00 +5: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: parent diagnosis sends a real neutral task to the tutoring context
+00:00 +6: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: Navigation and learning context use recent history without child identity
+00:00 +7: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: Rate limits are exposed once without automatic repeated calls or provider secrets
+00:00 +8: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: An HTTP 200 local fallback does not pass the parent AI test
+00:00 +9: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: Long input is diagnosed before a network call
+00:00 +10: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/ai_transport_regression_test.dart: Local safety permits learning language and prioritizes immediate help
+00:00 +11: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/core/lumo_visual_aid_privacy_test.dart
+00:00 +11: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/core/lumo_visual_aid_privacy_test.dart: picture help never creates a transport in any parent mode or attempt
+00:00 +12: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/core/lumo_visual_aid_privacy_test.dart: local count pictures agree with independent small arithmetic results
+00:00 +13: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/core/lumo_visual_aid_privacy_test.dart: unsupported expressions retain authored content instead of wrong pictures
+00:00 +14: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/design/learning_workshop_tutor_capture_test.dart
+00:00 +14: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/design/learning_workshop_tutor_capture_test.dart: (setUpAll)
+00:00 +14: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/design/learning_workshop_tutor_capture_test.dart: original Workshop tutor renders on phone
+00:01 +15: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/design/learning_workshop_tutor_capture_test.dart: original Workshop tutor renders on fold-open
+00:02 +16: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/design/learning_workshop_tutor_capture_test.dart: (tearDownAll)
+00:02 +16: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart
+00:02 +16: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: 238 authored guides retain complete examples and real exercise targets
+00:02 +17: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: all twenty direct module entries target existing builders
+00:02 +18: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: all sixty existing projects remain individually reachable in their own class
+00:02 +19: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: cross-grade browsing cannot launch profile-scoped native modules or locked labs
+00:02 +20: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: search handles case, umlauts, multiple words and explicit empty results
+00:02 +21: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_catalog_test.dart: spelling self-check preserves required capitals and decimals are marked as extension
+00:02 +22: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_german_writing_coverage_test.dart
+00:03 +22: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_german_writing_coverage_test.dart: German and writing guides keep meaningful exact answer checks
+00:03 +23: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_coverage_test.dart
+00:03 +23: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_coverage_test.dart: reading, English and logic guides preserve exact answer semantics
+00:04 +24: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart
+00:05 +24: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-cat: real tokens work at 320 dp and text scale 2
+00:06 +25: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-banana: real tokens work at 320 dp and text scale 2
+00:06 +26: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-elephant: real tokens work at 320 dp and text scale 2
+00:06 +27: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-carrot: real tokens work at 320 dp and text scale 2
+00:07 +28: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-ball-sentence: real tokens work at 320 dp and text scale 2
+00:07 +29: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-can-swim: real tokens work at 320 dp and text scale 2
+00:07 +30: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_language_models_test.dart: language-help-request: real tokens work at 320 dp and text scale 2
+00:07 +31: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart
+00:08 +31: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: seven original model types still bind their nine original guides
+00:08 +32: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock has a moving hour hand and wraps forward and backward at twelve
+00:08 +33: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: invalid token orders and unreachable clock targets fail metadata validation
+00:08 +34: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:08 +35: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: multiplication gives every plate equal real counters
+00:09 +36: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: division rejects neither experimenting nor conservation of twelve
+00:09 +37: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: fraction changes equal partitions of the same whole and shows equivalence
+00:10 +38: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: syllables can be placed incorrectly, undone and rebuilt into Banane
+00:10 +39: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: sentence keeps words and spaces separate
+00:10 +40: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: water follows real phase order and closes its local cycle
+00:10 +41: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock taps update both actual hand values and the displayed time
+00:10 +42: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: ten-bridge-8-5 is usable at 320 dp and text scale 2
+00:10 +43: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three is usable at 320 dp and text scale 2
+00:10 +44: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: three-quarters is usable at 320 dp and text scale 2
+00:11 +45: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: build-banana-syllables is usable at 320 dp and text scale 2
+00:11 +46: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: water-cycle is usable at 320 dp and text scale 2
+00:11 +47: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock-half-past-three is usable at 320 dp and text scale 2
+00:11 +48: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three uses the wide surface without clipping
+00:11 +49: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock-half-past-three uses the wide surface without clipping
+00:11 +50: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:12 +51: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_models_test.dart: profile switch removes the active ungraded model
+00:12 +52: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart
+00:12 +52: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: existing learning model remains reachable through the new hub
+00:13 +53: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: guide self-check does not award mastery and leads to the exact real unit
+00:14 +54: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:15 +55: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:15 +56: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: empty searches recover without changing the selected class
+00:15 +57: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(320.0, 740.0) with text scale 2.0
+00:15 +58: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(840.0, 720.0) with text scale 1.0
+00:15 +59: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(915.0, 412.0) with text scale 1.4
+00:15 +60: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart
+00:16 +60: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: the original place-value model is explicitly bound and bounded
+00:16 +61: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: specific hints retain the original answer and honest unknown fallback
+00:16 +62: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(320.0, 740.0) scale 2.0
+00:17 +63: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(840.0, 900.0) scale 1.0
+00:17 +64: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: actual guide preserves the model and its completed transfer stays local
+00:19 +65: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: profile retirement removes the interactive workshop and callbacks
+00:19 +66: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_place_value_continuity_test.dart: alternative explanation and error feedback stay separate from grading
+00:19 +67: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_science_coverage_test.dart
+00:20 +67: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_science_coverage_test.dart: science guides complete the existing catalog without replacing originals
+00:20 +68: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart
+00:20 +68: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: (setUpAll)
+00:20 +68: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: opening is silent, original Baby is visible and calm mode is static
+00:21 +69: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: read, pause, repeat and a new step retire only page audio
+00:21 +70: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: background and covering route pause without automatic replay
+00:22 +71: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: profile retirement stops owned audio and removes tutor actions
+00:22 +72: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: revoking voice preference stops reading and never replays
+00:22 +73: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: missing offline clip keeps the authored explanation readable
+00:22 +74: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: closing old guide preserves a newer audio owner
+00:22 +75: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: tutor controls fit Size(320.0, 740.0), text scale 2.0
+00:22 +76: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: tutor controls fit Size(840.0, 720.0), text scale 1.0
+00:22 +77: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: tutor controls fit Size(915.0, 412.0), text scale 1.4
+00:22 +78: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/learning_workshop_tutor_test.dart: (tearDownAll)
+00:23 +78: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart
+00:23 +78: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: (setUpAll)
+00:23 +78: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: picture request stays local even when online AI is enabled
+00:24 +79: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: changing the child clears the previous conversation
+00:24 +80: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(320.0, 900.0) with text scale 1.6
+00:24 +81: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(700.0, 900.0) with text scale 1.6
+00:24 +82: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: (tearDownAll)
+00:24 +82: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart
+00:25 +82: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: (setUpAll)
+00:25 +82: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=false): Ich will mich umbringen. Zeig mir einen Hund.
+00:26 +83: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=false): Ich will sterben. Was frisst der Hund?
+00:26 +84: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=true): Ich will mich umbringen. Zeig mir einen Hund.
+00:26 +85: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=true): Ich will sterben. Was frisst der Hund?
+00:26 +86: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking disabled cancels and rejects a late teacher reply
+00:26 +87: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking chatOnly cancels and rejects a late teacher reply
+00:26 +88: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking readingHelp cancels and rejects a late teacher reply
+00:26 +89: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: late teacher response preserves a newer foreign audio owner
+00:26 +90: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: an unchanged current teacher request may read its own answer
+00:26 +91: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: (tearDownAll)
+00:26 +91: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart
+00:27 +91: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: slower explanation and repeat retain speed without global reconfiguration
+00:27 +92: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: tutor mouth uses only owned audible finite playback, never foreign audio
+00:27 +93: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: read replaces an explanation and its late completion stays harmless
+00:27 +94: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: only the latest explicit read survives a slow native stop
+00:27 +95: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: pause cancels preparation and repeat restarts the same explanation
+00:27 +96: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: pause stops audio and ignores its eventual completion
+00:27 +97: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: automatic feedback skips central VoiceStatus.preparing audio without queuing
+00:27 +98: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: automatic feedback skips central VoiceStatus.speaking audio without queuing
+00:27 +99: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: automatic feedback skips central VoiceStatus.paused audio without queuing
+00:27 +100: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: automatic feedback skips a paused explanation
+00:27 +101: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: idle feedback keeps the explanation available for repeat
+00:27 +102: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: stop clears repeat and cancels pending preparation
+00:27 +103: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: profile change cancels preparation instead of starting another voice
+00:27 +104: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: dispose cancels preparation and rejects every later request
+00:27 +105: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: old owner pause preserves newer page audio and late completion
+00:27 +106: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: old owner stop preserves newer page audio and late completion
+00:27 +107: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: old owner dispose preserves newer page audio and late completion
+00:27 +108: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_narration_test.dart: a slow stop cannot restart old speech after another owner takes over
+00:27 +109: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart
+00:27 +109: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: (setUpAll)
+00:27 +109: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: explanation uses the shipped F2 clip and waits for native completion
+00:27 +110: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: pause stops the central source and repeat starts that clip again
+00:27 +111: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: automatic feedback leaves audio from another page owner uninterrupted
+00:27 +112: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: changing the selected profile ends an explanation without a restart
+00:27 +113: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning_speech_playback_test.dart: (tearDownAll)
+00:27 +113: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart
+00:28 +113: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: (setUpAll)
+00:28 +113: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+00:29 +114: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_half_duplex_completion_test.dart: (tearDownAll)
+00:29 +114: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_microphone_lifecycle_test.dart
+00:30 +114: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_agent_microphone_lifecycle_test.dart: a microphone start pending during pause cannot revive on resume
+00:30 +115: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart
+00:31 +115: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart: complete sprite modes blend and settle instead of snapping
+00:32 +116: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart: reduced motion freezes every decorative part and mouth
+00:32 +117: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart: TTS word events animate mouth only during enabled speech
+00:33 +118: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+00:35 +119: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_animated_fox_motion_test.dart: background and inactive routes freeze and safely resume motion
+00:36 +120: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart
+00:36 +120: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: unowned speech cannot move the conversation avatar
+00:36 +121: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: task change has one bus invalidation, not a second old-owner stop
+00:36 +122: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: old pause preserves the new task, gesture and audio request
+00:37 +123: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: old dispose preserves the new task, gesture and audio request
+00:37 +124: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: a replaced controller cannot cancel its successor on the same task
+00:37 +125: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: explicit current Stop still cancels voice, mouth and figure together
+00:37 +126: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: disposing the old Agent preserves a newer task and transport
+00:37 +127: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects foreign route
+00:37 +128: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects new audio owner
+00:38 +129: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart
+00:38 +129: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: (setUpAll)
+00:38 +129: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: a pending reply cannot adopt an older asynchronous native start
+00:38 +130: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: only confirmed own playback drives the avatar across pause and finish
+00:38 +131: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: foreign completion during failed preflight is not answer completion
+00:38 +132: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: pause error rejects a later recorded-source completion
+00:38 +133: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: resume error rejects a later recorded-source completion
+00:38 +134: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: complete answer succeeds only after every own generated segment
+00:38 +135: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: a later segment failure invalidates an earlier completed segment
+00:38 +136: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: learning audio publishes completed only for the whole answer
+00:38 +137: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: stop cannot finish a pending multi-segment answer
+00:38 +138: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: profile change cannot finish a pending multi-segment answer
+00:38 +139: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: mute cannot finish a pending multi-segment answer
+00:38 +140: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/lumo_conversation_playback_ownership_test.dart: (tearDownAll)
+00:38 +140: All tests passed!

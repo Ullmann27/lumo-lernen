@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-30",
+  "status": "prepared_source_based_copy_not_published_or_binary_verified",
+  "host_baseline": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+  "locale_content": {
+    "de": {
+      "title": "LUMO Lernen",
+      "short_description": "Mathematik, Lesen und Sprache üben – mit Lumo, Lernwerkstatt und Journal.",
+      "full_description": "Mit LUMO Lernen können Kinder Inhalte der 1. bis 4. Volksschulklasse entdecken und üben. Lumo begleitet durch Aufgaben, Erklärungen und kleine Lernschritte. Die Oberfläche und die meisten Inhalte sind auf Deutsch; der Englischbereich enthält einzelne Englischübungen.\n\nMATHEMATIK VERSTEHEN\nZählen, Rechnen, Stellenwerte, Formen, Uhrzeit und Geld: Aufgaben und anschauliche Lernhilfen unterstützen das Üben. In der Lernwerkstatt lassen sich Inhalte Schritt für Schritt erkunden und eigene Antworten überprüfen.\n\nSPRACHE UND LESEN ÜBEN\nDeutsch, Rechtschreibung, Lesen und erste Englischübungen ergänzen die mathematischen Themen. Der Schreibtrainer bietet einen eigenen Bereich zum Üben. Im Journal können Kinder Texte und Zeichnungen festhalten.\n\nENTDECKEN UND AUSPROBIEREN\nSachunterricht, Logik sowie kreative und praktische Aktivitäten bieten weitere Zugänge zum Lernen. Eine integrierte Spielewelt ergänzt die Lernbereiche.\n\nDEN EIGENEN WEG FORTSETZEN\nLokale Profile und gespeicherte Lernstände helfen, begonnene Aufgaben weiterzuführen. Im Elternbereich lassen sich Lernziele, Hilfen und verfügbare Zusatzfunktionen einstellen.\n\nFÜR DEN FAMILIENALLTAG\nDie eingebauten Aufgaben und ausgearbeiteten Lernhilfen stehen lokal bereit. Mikrofon und Scanner sind zusätzliche Funktionen und benötigen eine bewusste Freigabe. Erwachsene sollten Einrichtung und Einstellungen gemeinsam mit dem Kind durchgehen.\n\nLUMO Lernen unterstützt Übung und Entdecken. Der vorhandene Themenumfang bildet Teilbereiche ab; eine vollständige Abdeckung aller Lehrplaninhalte oder ein bestimmter Lernerfolg wird nicht versprochen.",
+      "release_notes": "Die Lernwerkstatt erhält zusätzliche Erklärungen und passende Rückmeldungen. Lumo bietet lokale Bildhilfen ohne externe Bildanfrage. Lernantworten und Tutorhinweise werden gezielter geprüft.",
+      "screenshot_captions": [
+        "Deinen Lernbereich wählen",
+        "Schritt für Schritt verstehen",
+        "Mit Material ausprobieren",
+        "Lesen und Schreiben üben",
+        "Ideen im Journal festhalten",
+        "Lernziele gemeinsam einstellen"
+      ]
+    },
+    "en": {
+      "title": "LUMO Lernen",
+      "short_description": "Practise maths, reading and language with Lumo. Mainly German content.",
+      "full_description": "LUMO Lernen helps children explore and practise topics from years 1 to 4 of Austrian primary school. Lumo accompanies exercises, explanations and small learning steps. The interface and most learning content are in German. The English section includes selected English-language exercises; this is not a fully English-language app.\n\nEXPLORE MATHEMATICS\nPractise counting, arithmetic, place value, shapes, telling the time and money. Visual learning aids and the learning workshop help children work through topics step by step and check their own answers.\n\nPRACTISE LANGUAGE AND READING\nGerman, spelling, reading and introductory English exercises complement the maths topics. A handwriting area provides a separate place to practise. Children can keep text and drawings in the journal.\n\nDISCOVER AND CREATE\nScience and everyday knowledge, logic, creative tasks and practical activities offer further ways to learn. An integrated game world complements the learning areas.\n\nCONTINUE YOUR OWN LEARNING\nLocal profiles and saved progress help children return to their activities. The parent area provides settings for learning goals, help and available additional features.\n\nSET UP TOGETHER\nBuilt-in exercises and authored learning aids are available locally. Microphone and scanning are additional features that require a deliberate permission choice. Adults should review setup and settings together with the child.\n\nLUMO Lernen supports practice and discovery. Its topic selection covers parts of the curriculum. It does not promise complete curriculum coverage or a particular learning outcome.",
+      "release_notes": "The learning workshop gains more explanations and targeted feedback. Lumo offers local visual aids without external image requests. Learning responses and tutor hints receive more specific checks.",
+      "screenshot_captions": [
+        "Choose a learning area",
+        "Understand step by step",
+        "Explore with visual materials",
+        "Practise reading and writing",
+        "Keep ideas in your journal",
+        "Set learning goals together"
+      ]
+    }
+  },
+  "publication_conditions": [
+    "Team A verifies every advertised feature in the final signed Android candidate.",
+    "Use release notes only when these Team B changes are included in the submitted revision.",
+    "Do not append appwide claims of no data collection, full offline operation, unrestricted free use, guaranteed child safety, full curriculum coverage or measured learning improvement.",
+    "Samsung metadata must use the final Seller Portal fields and respect UTF-8 byte limits; this shared full description stays within 4000 bytes.",
+    "Final age rating, pricing, support email, privacy URL and final package version are not fabricated here."
+  ]
+}

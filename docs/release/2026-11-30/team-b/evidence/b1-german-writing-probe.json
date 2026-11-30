@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": 2077,
+  "added_german_guides": 35,
+  "added_spelling_guides": 24,
+  "added_writing_preparation_guides": 16,
+  "independent_answer_pairs": 75,
+  "case_sensitive_checkpoints": 12,
+  "covered_german_spelling_writing_combinations": 87,
+  "scope": "pure Dart content and exact self-check behavior",
+  "handwriting_quality_assessed": false,
+  "flutter_widget_runtime": false,
+  "android_runtime": false,
+  "complete_factual_or_curriculum_review": false
+}
