@@ -57,12 +57,15 @@ class CompletionPreparationTest(unittest.TestCase):
                          "workflow_run": {"id": 1, "head_sha": self.commit},
                          "digest": "sha256:" + hashlib.sha256(self.gh_zip).hexdigest()}
         self.downloads = []
+        self.variables = []
 
     def fetch(self, url, provider):
         if url.endswith("/actions/runs/1"):
             return self.gh_run
         if url.endswith("/pipelines/3"):
             return self.gl_run
+        if url.endswith("/pipelines/3/variables"):
+            return self.variables
         if "/pipelines/3/jobs?" in url:
             return [self.job]
         if "/actions/runs/1/artifacts?" in url:
@@ -148,6 +151,36 @@ class CompletionPreparationTest(unittest.TestCase):
             self.prepare()
         self.assertEqual(self.downloads, [])
 
+    def test_opted_in_transport_binds_canonical_source_to_original_pipeline_variables(self):
+        self.policy["gitlab_source_transport"] = "fresh-canonical-checkout"
+        execution = "e" * 40
+        self.gl_run["sha"] = execution
+        self.job["commit"]["id"] = execution
+        self.variables = [{"key": "LUMO_PRODUCT_COMMIT", "value": self.commit},
+                          {"key": "LUMO_GITHUB_ACCEPTANCE_RUN", "value": "1"}]
+        self.gl_record["environment"].update(source_transport="fresh-canonical-checkout",
+                                             execution_commit=execution, github_acceptance_run="1")
+        self.gl_zip = zipped({"dual-proof/provenance.json": json.dumps(self.gl_record)})
+        self.assertEqual(json.loads(self.prepare()["gitlab"].read_text())["source"]["commit"], self.commit)
+        self.variables[0]["value"] = "f" * 40
+        with self.assertRaisesRegex(gate.GateError, "another product commit"):
+            self.prepare(output=self.root / "wrong-source")
+        self.variables[0]["value"] = self.commit
+        self.variables[1]["value"] = "99"
+        with self.assertRaisesRegex(gate.GateError, "first-provider acceptance"):
+            self.prepare(output=self.root / "wrong-run")
+
+    def test_transport_requires_opt_in_and_downloaded_execution_identity(self):
+        self.gl_run["sha"] = "e" * 40
+        with self.assertRaisesRegex(gate.GateError, "exact GitHub source"):
+            self.prepare()
+        self.policy["gitlab_source_transport"] = "fresh-canonical-checkout"
+        self.job["commit"]["id"] = self.gl_run["sha"]
+        self.variables = [{"key": "LUMO_PRODUCT_COMMIT", "value": self.commit},
+                          {"key": "LUMO_GITHUB_ACCEPTANCE_RUN", "value": "1"}]
+        with self.assertRaisesRegex(gate.GateError, "original canonical transport"):
+            self.prepare()
+
 
 class ArchiveBoundaryTest(unittest.TestCase):
     def test_path_traversal_symlinks_and_duplicate_members_are_rejected(self):
@@ -194,7 +227,8 @@ class NativeAndCollectorBoundaryTest(unittest.TestCase):
                 "gitlab_project_id": 2, "gitlab_pipeline_id": 3, "pck_sha256": digest,
             }))
             (root / "ci/native-dual-platform-policy.json").write_text(json.dumps({
-                "repository": "Ullmann27/lumo-godot", "engine": {"version": "4.6.3"},
+                "repository": "Ullmann27/lumo-godot", "engine": {
+                    "version": "4.6.3.stable.official.7d41c59c4", "binary_sha256": "b" * 64},
             }))
             packaged = {"revision": revision, "engine": "4.6.3", "pck_sha256": digest, "bytes": len(payload)}
             apk = root / "synthetic.apk"
@@ -211,12 +245,15 @@ class NativeAndCollectorBoundaryTest(unittest.TestCase):
                 return completion.subprocess.CompletedProcess(command, 0)
             with mock.patch.object(completion, "prepare_inputs", side_effect=prepare), \
                     mock.patch.object(completion.subprocess, "run", side_effect=verify):
-                result = completion.verify_native_handoff(root, apk, root / "out", {})
+                policy = {"engine": {"binary_sha256": "b" * 64}}
+                result = completion.verify_native_handoff(root, apk, root / "out", policy)
                 self.assertEqual(result["pck_sha256"], digest)
                 accepted["github_artifacts"][0]["sha256"] = "e" * 64
                 (root / "second").mkdir()
                 with self.assertRaisesRegex(gate.GateError, "not accepted"):
-                    completion.verify_native_handoff(root, apk, root / "second", {})
+                    completion.verify_native_handoff(root, apk, root / "second", policy)
+                with self.assertRaisesRegex(gate.GateError, "does not match the packaged runtime"):
+                    completion.verify_native_handoff(root, apk, root / "unmatched", {"engine": {"binary_sha256": "c" * 64}})
 
     def test_historical_pin_is_rejected_before_any_native_network_call(self):
         with tempfile.TemporaryDirectory() as work:
