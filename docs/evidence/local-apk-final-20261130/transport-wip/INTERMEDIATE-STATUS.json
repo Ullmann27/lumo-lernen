@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-11-30T12:23:51.575108+00:00",
+  "status": "INTERMEDIATE_CHECKPOINT_NOT_UPLOAD_READY",
+  "remaining_review": "Final single-POST upload path and exact gh2.46 streaming/Content-Length validation are in progress. Any earlier local-preflight proof covers original artifact identity only, not this final unfinished network transport. No authentication or actual remote release mutation has occurred.",
+  "files": [
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/transport_test_apk.py",
+      "bytes": 38122,
+      "sha256": "4990efa21678e3c45c2cf6c47a21281d6199e227a9d26cf7ecfb50a25d08c24d"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/test_transport_test_apk.py",
+      "bytes": 15340,
+      "sha256": "25cb72a37ae38ee571ed04e95ebef5413ad4a186fe4c66a3061e45dd9af96026"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/README.md",
+      "bytes": 7578,
+      "sha256": "18936eccbea81b0ba6c0ecf31537ae2db3e43b76dc171c4d02f2c95711deca2e"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/TEST-RELEASE-NOTES.md",
+      "bytes": 2823,
+      "sha256": "a39df2a6c732ca1b0b5d196b0cbd45268cf1a80cde4911de3c4e27c9d147ad6f"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/gh-2.46-draft-cleanup-contract.json",
+      "bytes": 1171,
+      "sha256": "13f84ff3e1069862d16579e092e50acedeb44a4044f8760b3d1b262ecae88d10"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/preflight-20261130T121614Z-f2e556a4.json",
+      "bytes": 5554,
+      "sha256": "44089a28c88f887a4ba6dfcb524855214a60a4f951ff345af8c55e3cd23eb0e7"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/preflight-command-20261130T121610Z.json",
+      "bytes": 445,
+      "sha256": "eda28ecabc412d3aab760327f8e15cf94f0eef5941021efea02d9b376780ab77"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/transport-contract-tests-20261130T121829Z.json",
+      "bytes": 640,
+      "sha256": "08ecb6a41540648dc652232806c387830acd6398c1ed2f35c8239b0e71bb3920"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/preflight-command-20261130T121610Z.log",
+      "bytes": 403,
+      "sha256": "33a5992d5666a607357f3858938450dc8bdd5260269e28bf74a047e2357fb6ac"
+    },
+    {
+      "path": "docs/evidence/local-apk-final-20261130/transport-wip/evidence/transport-contract-tests-20261130T121829Z.log",
+      "bytes": 4560,
+      "sha256": "bfc9b83f8d6e414190808384ca2c58a52d02f6f66b4a3058eb79f405ac39bc2f"
+    }
+  ]
+}

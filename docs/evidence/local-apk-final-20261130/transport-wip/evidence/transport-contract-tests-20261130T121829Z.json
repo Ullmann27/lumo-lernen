@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-30T12:18:29.425500+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_transport_test_apk"
+  ],
+  "exit_code": 0,
+  "network_operations": "none; all remote interactions are local fixtures",
+  "log": "/workspace/library-files/lumo-production-a5882150/delivery-work/evidence/transport-contract-tests-20261130T121829Z.log",
+  "log_sha256": "bfc9b83f8d6e414190808384ca2c58a52d02f6f66b4a3058eb79f405ac39bc2f",
+  "source_sha256": "c05eabcfce18ba7b557dfdd7a2d9b990d063cf4abde0f542d5a6cf5685dbe843",
+  "tests_sha256": "25cb72a37ae38ee571ed04e95ebef5413ad4a186fe4c66a3061e45dd9af96026"
+}

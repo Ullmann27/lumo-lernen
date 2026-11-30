@@ -1,0 +1,48 @@
+test_a_different_authenticated_account_is_rejected (test_transport_test_apk.TransportContracts.test_a_different_authenticated_account_is_rejected) ... ok
+test_actual_manifest_rejects_mixed_abi_and_wrong_package (test_transport_test_apk.TransportContracts.test_actual_manifest_rejects_mixed_abi_and_wrong_package) ... ok
+test_anonymous_failure_records_already_published_state_without_retry (test_transport_test_apk.TransportContracts.test_anonymous_failure_records_already_published_state_without_retry) ... Authenticated full readback: Lumo-Lernen-Neu.apk
+Authenticated full readback: APK-VERIFICATION.json
+Authenticated full readback: BUILD-PROVENANCE.json
+Authenticated full readback: SHA256SUMS.txt
+Authenticated full readback: LAUNCHER-RESOURCES.json
+Anonymous full HTTPS readback: Lumo-Lernen-Neu.apk
+ok
+test_api_errors_do_not_masquerade_as_missing_releases (test_transport_test_apk.TransportContracts.test_api_errors_do_not_masquerade_as_missing_releases) ... ok
+test_corrupt_server_bytes_block_publication (test_transport_test_apk.TransportContracts.test_corrupt_server_bytes_block_publication) ... Authenticated full readback: Lumo-Lernen-Neu.apk
+ok
+test_default_invocation_never_initializes_remote_client (test_transport_test_apk.TransportContracts.test_default_invocation_never_initializes_remote_client) ... LOCAL_PREFLIGHT_PASS: /tmp/tmphz9zv4pf/evidence/preflight-20261130T121829Z-1784819e.json
+ok
+test_existing_release_is_never_reused_or_overwritten (test_transport_test_apk.TransportContracts.test_existing_release_is_never_reused_or_overwritten) ... ok
+test_family_tag_and_altered_artifact_plan_are_rejected_before_client (test_transport_test_apk.TransportContracts.test_family_tag_and_altered_artifact_plan_are_rejected_before_client) ... ok
+test_graphql_error_cannot_be_used_as_absence (test_transport_test_apk.TransportContracts.test_graphql_error_cannot_be_used_as_absence) ... ok
+test_only_fully_read_back_draft_is_published_then_anonymously_verified (test_transport_test_apk.TransportContracts.test_only_fully_read_back_draft_is_published_then_anonymously_verified) ... No authentication or remote mutation attempted. Full product release remains NOT_RELEASE.
+Authenticated full readback: Lumo-Lernen-Neu.apk
+Authenticated full readback: APK-VERIFICATION.json
+Authenticated full readback: BUILD-PROVENANCE.json
+Authenticated full readback: SHA256SUMS.txt
+Authenticated full readback: LAUNCHER-RESOURCES.json
+Anonymous full HTTPS readback: Lumo-Lernen-Neu.apk
+Anonymous full HTTPS readback: APK-VERIFICATION.json
+Anonymous full HTTPS readback: BUILD-PROVENANCE.json
+Anonymous full HTTPS readback: SHA256SUMS.txt
+Anonymous full HTTPS readback: LAUNCHER-RESOURCES.json
+ok
+test_partial_upload_remains_unpublished (test_transport_test_apk.TransportContracts.test_partial_upload_remains_unpublished) ... ok
+test_pending_draft_is_resolved_via_graphql_then_read_by_numeric_id (test_transport_test_apk.TransportContracts.test_pending_draft_is_resolved_via_graphql_then_read_by_numeric_id) ... ok
+test_real_command_shape_keeps_original_file_draft_and_nonlatest (test_transport_test_apk.TransportContracts.test_real_command_shape_keeps_original_file_draft_and_nonlatest) ... ok
+test_replaced_asset_after_readback_blocks_publication (test_transport_test_apk.TransportContracts.test_replaced_asset_after_readback_blocks_publication) ... Authenticated full readback: Lumo-Lernen-Neu.apk
+Authenticated full readback: APK-VERIFICATION.json
+Authenticated full readback: BUILD-PROVENANCE.json
+Authenticated full readback: SHA256SUMS.txt
+Authenticated full readback: LAUNCHER-RESOURCES.json
+ok
+test_report_semantics_reject_false_host_and_native_provenance (test_transport_test_apk.TransportContracts.test_report_semantics_reject_false_host_and_native_provenance) ... ok
+test_stream_hash_is_computed_and_rejects_equal_length_wrong_bytes (test_transport_test_apk.TransportContracts.test_stream_hash_is_computed_and_rejects_equal_length_wrong_bytes) ... ok
+test_stream_rejects_truncation_and_overrun (test_transport_test_apk.TransportContracts.test_stream_rejects_truncation_and_overrun) ... ok
+test_uncertain_create_is_checkpointed_and_cannot_blindly_retry (test_transport_test_apk.TransportContracts.test_uncertain_create_is_checkpointed_and_cannot_blindly_retry) ... ok
+test_untagged_draft_url_is_allowed_but_public_url_must_be_fixed_tag (test_transport_test_apk.TransportContracts.test_untagged_draft_url_is_allowed_but_public_url_must_be_fixed_tag) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.016s
+
+OK
