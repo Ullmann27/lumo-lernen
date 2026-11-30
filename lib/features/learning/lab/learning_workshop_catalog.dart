@@ -4,6 +4,7 @@ import 'learning_lab_catalog.dart';
 import 'learning_workshop_model_definitions.dart';
 
 part 'learning_workshop_guides.dart';
+part 'learning_workshop_continuity_guides.dart';
 
 enum WorkshopKind { guided, explanation, interactive, activity, practice }
 
@@ -150,7 +151,10 @@ class WorkshopCatalog {
       .replaceAll(RegExp(r'\bbruche\b'), 'bruch')
       .trim();
 
-  static const guides = _workshopGuides;
+  static const guides = <WorkshopGuide>[
+    ..._workshopGuides,
+    ..._continuityMathGuides,
+  ];
 
   static List<WorkshopEntry> forGrade(int grade, {required int enrolledGrade}) {
     final selected = grade.clamp(1, 4);

@@ -1,0 +1,18 @@
+[
+  {
+    "source": "authored-math-oracle.json",
+    "source_bytes": 117112,
+    "source_sha256": "ed96dce71fa18eb3e68ee3d0ec7d84b9d9f7432ad8bc6ddc58be221ca26ca37e",
+    "compressed_file": "authored-math-oracle.json.gz.base64",
+    "compressed_bytes": 26176,
+    "compressed_sha256": "94298ae2166d0dc9e3e8567cf5399e207238e076c529ba59360d57db38ffd85e"
+  },
+  {
+    "source": "result.json",
+    "source_bytes": 1063110,
+    "source_sha256": "9c7e1598be178bf8ffd62988194f35062481c022799f014777a0b9f89db77e22",
+    "compressed_file": "result.json.gz.base64",
+    "compressed_bytes": 76960,
+    "compressed_sha256": "03ea81a1df98828b1d9520efe6233310a2510c19f3c5fab2fb4400701aeb09c2"
+  }
+]
