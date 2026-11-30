@@ -1,8 +1,8 @@
 {
   "schema": "lumo.native-source-binding/v1",
   "host_version": "0.15.23+2108",
-  "native_commit": "72843cbd0a9922a424c57407ebc59f3f58cd5016",
-  "native_tree": "9edab208546f341c05c6d5828abee2b4b9254f9e",
+  "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+  "native_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
   "tree_response_truncated": false,
   "tree_entries": 11455,
   "exact_original_import_files": [
@@ -64,5 +64,10 @@
     "7f6c33517f842bb45875c7f04bf6cbf0a6208744",
     "6c500991b13e0da993d1d496102a9cf1e46aeb92",
     "d0b78ea0562222ce7d52a8f53da53ed0abe0a9ac"
-  ]
+  ],
+  "integrated_source_commit": "72843cbd0a9922a424c57407ebc59f3f58cd5016",
+  "native_parent_commits": [
+    "72843cbd0a9922a424c57407ebc59f3f58cd5016"
+  ],
+  "final_native_change": "Only the active diagnostic matrix changes three Comet blob IDs; no production/resource byte differs from the integrated source commit."
 }

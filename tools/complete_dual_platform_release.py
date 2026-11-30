@@ -30,27 +30,31 @@ def require(condition: bool, message: str) -> None:
     gate.require(condition, message)
 
 
+def validate_archive_entries(entries: list[zipfile.ZipInfo]) -> None:
+    require(0 < len(entries) <= 100_000, "Invalid proof archive entry count")
+    require(sum(entry.file_size for entry in entries) <= 4_000_000_000,
+            "Proof archive is larger than the supported extraction limit")
+    names = set()
+    for entry in entries:
+        name = entry.filename
+        path = PurePosixPath(name)
+        require(bool(path.parts) and not path.is_absolute() and ".." not in path.parts
+                and "\\" not in name and name.rstrip("/") == path.as_posix()
+                and all(ord(character) >= 32 and ord(character) != 127 for character in name),
+                "Unsafe proof archive member")
+        require(path.as_posix() not in names, "Duplicate proof archive member")
+        names.add(path.as_posix())
+        require(stat.S_IFMT(entry.external_attr >> 16) in {0, stat.S_IFREG, stat.S_IFDIR},
+                "Proof archive contains a link or special file")
+        require(entry.file_size <= 2_000_000_000, "Oversized proof member")
+
+
 def extract_archive(archive: Path, destination: Path) -> None:
     """Extract a new original-proof directory without links or ambiguous names."""
     require(not destination.exists(), "Proof destination already exists")
     with zipfile.ZipFile(archive) as source:
         entries = source.infolist()
-        require(0 < len(entries) <= 100_000, "Invalid proof archive entry count")
-        require(sum(entry.file_size for entry in entries) <= 4_000_000_000,
-                "Proof archive is larger than the supported extraction limit")
-        names = set()
-        for entry in entries:
-            name = entry.filename
-            path = PurePosixPath(name)
-            require(bool(path.parts) and not path.is_absolute() and ".." not in path.parts
-                    and "\\" not in name and name.rstrip("/") == path.as_posix()
-                    and all(ord(character) >= 32 and ord(character) != 127 for character in name),
-                    "Unsafe proof archive member")
-            require(path.as_posix() not in names, "Duplicate proof archive member")
-            names.add(path.as_posix())
-            require(stat.S_IFMT(entry.external_attr >> 16) in {0, stat.S_IFREG, stat.S_IFDIR},
-                    "Proof archive contains a link or special file")
-            require(entry.file_size <= 2_000_000_000, "Oversized proof member")
+        validate_archive_entries(entries)
         destination.mkdir(parents=True)
         for entry in entries:
             target = destination / entry.filename
@@ -81,7 +85,8 @@ def github_artifact(policy: dict[str, Any], run_id: str, commit: str, name: str,
     artifacts = pages(f"https://api.github.com/repos/{policy['repository']}/actions/runs/{run_id}/artifacts",
                       "github", "artifacts", fetch)
     matches = [item for item in artifacts if item.get("name") == name and item.get("expired") is False]
-    require(len(matches) == 1, "Exactly one unexpired GitHub artifact is required: " + name)
+    require(len(matches) == 1, "Missing or ambiguous complete GitHub producer artifact: " + name
+            + ". No release evidence can be inferred from source snapshots or unrelated logs.")
     artifact = matches[0]
     require(str(artifact.get("id", "")).isdigit()
             and artifact.get("workflow_run", {}).get("id") == int(run_id)
@@ -99,17 +104,18 @@ def download_github_artifact(policy: dict[str, Any], artifact: dict[str, Any], t
     require(gate.file_sha256(target) == artifact["digest"][7:], "Downloaded GitHub archive differs from its original digest")
 
 
-def prepare_inputs(policy: dict[str, Any], commit: str, github_run: str,
-                   gitlab_project: str, gitlab_pipeline: str, output: Path,
-                   fetch: Callable[[str, str], Any] = gate.api_get,
-                   download: Callable[[str, str, Path], None] = gate.download_archive) -> dict[str, Path]:
+def inspect_inputs(policy: dict[str, Any], commit: str, github_run: str,
+                   gitlab_project: str, gitlab_pipeline: str,
+                   fetch: Callable[[str, str], Any] = gate.api_get) -> dict[str, Any]:
+    """Check completed run and producer identities without downloading payloads."""
     gate.validate_policy(policy)
     require(re.fullmatch(r"[0-9a-f]{40}", commit) is not None, "An exact source commit is required")
-    require(all(re.fullmatch(r"[1-9][0-9]*", value) for value in (github_run, gitlab_project, gitlab_pipeline)),
+    require(all(re.fullmatch(r"[1-9][0-9]{0,19}", value) for value in (github_run, gitlab_project, gitlab_pipeline)),
             "Provider IDs must be positive integers")
     allowed = {str(project["id"]): project["path"] for project in policy["gitlab_projects"]}
     require(gitlab_project in allowed, "GitLab project is not part of the reviewed policy")
-    require(not output.exists(), "Release preparation must use a new empty directory")
+    require(os.environ.get("GITHUB_RUN_ID") != github_run,
+            "A completion workflow cannot accept its own still-running execution")
     gh_run = fetch(f"https://api.github.com/repos/{policy['repository']}/actions/runs/{github_run}", "github")
     require(gh_run.get("head_sha") == commit
             and gh_run.get("status") == "completed" and gh_run.get("conclusion") == "success"
@@ -120,14 +126,27 @@ def prepare_inputs(policy: dict[str, Any], commit: str, github_run: str,
     require(gl_run.get("sha") == commit and gl_run.get("status") == "success",
             "The selected GitLab pipeline is not successful for the exact GitHub source")
     jobs = pages(f"{gl_base}/pipelines/{gitlab_pipeline}/jobs?include_retried=false", "gitlab", None, fetch)
-    matches = [job for job in jobs if job.get("name") == policy.get("gitlab_proof_job", "native:acceptance-proof")]
-    require(len(matches) == 1, "Exactly one GitLab proof job is required")
+    job_name = policy.get("gitlab_proof_job", "native:acceptance-proof")
+    matches = [job for job in jobs if job.get("name") == job_name]
+    require(len(matches) == 1, "Missing or ambiguous complete GitLab producer job: " + job_name
+            + ". Required executed checks and artifact bytes must be produced by the selected pipeline.")
     gl_job = matches[0]
     require(gl_job.get("status") == "success" and not gl_job.get("allow_failure", False)
             and gl_job.get("pipeline", {}).get("id") == int(gitlab_pipeline)
             and gl_job.get("commit", {}).get("id") == commit and str(gl_job.get("id", "")).isdigit(),
             "GitLab proof job belongs to another source, pipeline or failed execution")
     artifact = github_artifact(policy, github_run, commit, policy.get("github_proof_artifact", "dual-platform-proof"), fetch)
+    return {"github_run": gh_run, "gitlab_job": gl_job, "github_artifact": artifact}
+
+
+def prepare_inputs(policy: dict[str, Any], commit: str, github_run: str,
+                   gitlab_project: str, gitlab_pipeline: str, output: Path,
+                   fetch: Callable[[str, str], Any] = gate.api_get,
+                   download: Callable[[str, str, Path], None] = gate.download_archive) -> dict[str, Path]:
+    require(not output.exists(), "Release preparation must use a new empty directory")
+    selected = inspect_inputs(policy, commit, github_run, gitlab_project, gitlab_pipeline, fetch)
+    gh_run, gl_job, artifact = selected["github_run"], selected["gitlab_job"], selected["github_artifact"]
+    gl_base = f"https://gitlab.com/api/v4/projects/{gitlab_project}"
     output.mkdir(parents=True)
     gh_archive, gl_archive = output / "github.zip", output / "gitlab.zip"
     download_github_artifact(policy, artifact, gh_archive, download)
@@ -209,11 +228,13 @@ def verify_native_handoff(root: Path, apk: Path, output: Path, policy: dict[str,
             "github_run": accepted["github_run"], "gitlab_pipeline": accepted["gitlab_pipeline"]}
 
 
-def lumo_release_identity(root: Path, apk: Path, record: Path, policy: dict[str, Any]) -> tuple[str, str]:
+def lumo_release_identity(root: Path, apk: Path, record: Path, policy: dict[str, Any],
+                          require_publication: bool = True) -> tuple[str, str]:
     """Preserve the existing host order, source, package, ABI and native-pin gates."""
     require(policy["repository"] == "Ullmann27/lumo-lernen", "This publisher is only authorized for the LUMO host")
     order = gate.read_json(root / "config/intelligence-2-0-apk-request.json")
-    require(order.get("publish") is True, "The committed host order does not request publication")
+    require(not require_publication or order.get("publish") is True,
+            "The committed host order does not request publication")
     version = order.get("version", "")
     require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\+[1-9][0-9]*", version) is not None,
             "The committed host version is invalid")
@@ -284,6 +305,27 @@ def publish_lumo(root: Path, apk: Path, record: Path, policy: dict[str, Any], ac
     return f"https://github.com/{repository}/releases/download/{tag}/{filename}"
 
 
+def preflight_requirements(root: Path, policy: dict[str, Any]) -> None:
+    """Name missing producers before expensive archive/toolchain downloads."""
+    if policy.get("repository") != "Ullmann27/lumo-lernen":
+        return
+    require(policy.get("gitlab_projects") == [{"id": 88341389, "path": "continuum-devicce-ai-group1/lumo-lernen"}],
+            "The LUMO host completion is restricted to GitLab project 88341389")
+    # Imported only after this module has initialized; the collector shares the
+    # same exact source/plan validation and does not execute at import time.
+    from collect_github_dual_platform_proof import validate_plan
+    validate_plan(policy, gate.read_json(root / "ci/github-proof-plan.json"))
+    required = ("config/godot-acceptance.json", "ci/native-dual-platform-policy.json")
+    missing = [name for name in required if not (root / name).is_file()]
+    require(not missing, "Complete native acceptance producer inputs are missing: " + ", ".join(missing)
+            + ". No host or native release is approved.")
+    native = gate.read_json(root / "config/godot-source.json")
+    handoff = gate.read_json(root / required[0])
+    require(handoff.get("schema") == "game.native-handoff/v1" and handoff.get("source_commit") == native.get("revision"),
+            "Committed native acceptance is missing or bound to an older PCK source")
+    gate.validate_policy(gate.read_json(root / required[1]))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
@@ -292,11 +334,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gitlab-pipeline-id", required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--publish-lumo", action="store_true")
     parser.add_argument("--publish-imperathen", action="store_true")
     args = parser.parse_args(argv)
     try:
-        require(sum((args.prepare_only, args.publish_lumo, args.publish_imperathen)) <= 1,
+        require(sum((args.prepare_only, args.preflight_only, args.publish_lumo, args.publish_imperathen)) <= 1,
                 "Choose only one preparation or publication mode")
         if not os.environ.get("GITHUB_TOKEN") and os.environ.get("GH_TOKEN"):
             os.environ["GITHUB_TOKEN"] = os.environ["GH_TOKEN"]
@@ -306,6 +349,12 @@ def main(argv: list[str] | None = None) -> int:
         commit, _ = current_source(root)
         require(policy.get("release_checkout_mode") == "separate-signer" or args.source_commit == commit,
                 "Completion checkout is not the exact tested product commit")
+        if not args.prepare_only:
+            preflight_requirements(root, policy)
+        if args.preflight_only:
+            inspect_inputs(policy, args.source_commit, args.github_run_id, args.gitlab_project_id, args.gitlab_pipeline_id)
+            print("Completed producer metadata verified. No APK/PCK bytes, dual-platform acceptance or publication verified.")
+            return 0
         records = prepare_inputs(policy, args.source_commit, args.github_run_id, args.gitlab_project_id,
                                  args.gitlab_pipeline_id, args.output_directory)
         prepared = {provider: str(path.resolve()) for provider, path in records.items()}
@@ -317,6 +366,10 @@ def main(argv: list[str] | None = None) -> int:
         acceptance = require_release(root, [apk], policy_path, records["github"], records["gitlab"],
                                      args.source_commit, policy["repository"])
         if policy["repository"] == "Ullmann27/lumo-lernen":
+            version, filename = lumo_release_identity(root, apk, records["github"], policy, require_publication=False)
+            acceptance["host_identity"] = {"version": version, "filename": filename,
+                                            "package": "dev.ullmann.lumo.lumo_lernen.coachpreview", "abis": ["arm64-v8a"],
+                                            "signing_certificate_sha256": policy["expected_signing_certificate_sha256"]}
             acceptance["native_handoff"] = verify_native_handoff(root, apk, args.output_directory, policy)
         (args.output_directory / "acceptance.json").write_text(json.dumps(acceptance, indent=2) + "\n", encoding="utf-8")
         if args.publish_lumo:
