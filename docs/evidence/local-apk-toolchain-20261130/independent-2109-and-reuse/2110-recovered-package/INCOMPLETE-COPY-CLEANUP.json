@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-30T13:18:50.041342+00:00",
+  "removed_only": "/run/lumo-host-2110-output/flutter-apk/app-arm64-v8a-release.apk",
+  "removed_bytes": 499965952,
+  "removed_sha256": "7fa1625cd8dadf7f95c71df2c59b51c46122b11250234ac8bc511b7182139bd9",
+  "evidence_commit": "badc9846d141b5a4bf8dacbca3e93506d7d775e5",
+  "evidence_files_fully_read_back": 20,
+  "original_retained": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+  "delivery_retained": "/workspace/scratch/a419059a55eb/lumo-2110-recovered-candidate/Lumo-Lernen-Neu.apk",
+  "retained_sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+  "retained_bytes": 738346182,
+  "full_builder_passed": false,
+  "release_accepted": false,
+  "free_bytes_after": {
+    "/workspace": 270389248,
+    "/run": 2782502912,
+    "/tmp": 1884430336,
+    "/workspace/library-files/lumo-production-a5882150": 127234048
+  },
+  "mem_available_bytes_after": 3758043136
+}
