@@ -6,8 +6,11 @@ import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_ai_proxy_client.dart';
 
+
+import 'support/authorized_loopback_transport.dart';
+
 void main() {
-  test('known profile names in current text or context remain local', () async {
+  authorizedLoopbackTest('known profile names in current text or context remain local', () async {
     var requests = 0;
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) async {
@@ -73,7 +76,7 @@ void main() {
     expect(requests, 1);
   });
 
-  test(
+  authorizedLoopbackTest(
     'outgoing history excludes unsafe roles, content and the known profile name',
     () async {
       Map<String, dynamic>? body;
@@ -137,7 +140,7 @@ void main() {
     },
   );
 
-  test(
+  authorizedLoopbackTest(
     'generated tasks check every displayed field and reject malformed fields',
     () async {
       Map<String, dynamic> safeTask() => {
@@ -194,7 +197,7 @@ void main() {
     },
   );
 
-  test(
+  authorizedLoopbackTest(
     'an oversized generated reply returns local help without exposing its body',
     () async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -225,7 +228,7 @@ void main() {
     },
   );
 
-  test(
+  authorizedLoopbackTest(
     'chat-only consent prevents tutor and generated-task network calls',
     () async {
       var requests = 0;
@@ -262,7 +265,7 @@ void main() {
       expect(requests, 0);
     },
   );
-  test(
+  authorizedLoopbackTest(
     'parent diagnosis sends a real neutral task to the tutoring context',
     () async {
       Map<String, dynamic>? body;
@@ -301,7 +304,7 @@ void main() {
       expect(body!.containsKey('name'), isFalse);
     },
   );
-  test(
+  authorizedLoopbackTest(
     'Navigation and learning context use recent history without child identity',
     () async {
       Map<String, dynamic>? requestBody;
@@ -360,7 +363,7 @@ void main() {
     },
   );
 
-  test(
+  authorizedLoopbackTest(
     'Rate limits are exposed once without automatic repeated calls or provider secrets',
     () async {
       var calls = 0;
@@ -403,7 +406,7 @@ void main() {
     },
   );
 
-  test('An HTTP 200 local fallback does not pass the parent AI test', () async {
+  authorizedLoopbackTest('An HTTP 200 local fallback does not pass the parent AI test', () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) async {
       await request.drain<void>();
@@ -426,7 +429,7 @@ void main() {
     expect(result.success, isFalse);
   });
 
-  test('Long input is diagnosed before a network call', () async {
+  authorizedLoopbackTest('Long input is diagnosed before a network call', () async {
     final response = await const LumoAiProxyClient().ask(
       settings: const AppSettings(
         aiProxyEnabled: true,
@@ -439,7 +442,7 @@ void main() {
     expect(response.isCloudAnswer, isFalse);
   });
 
-  test(
+  authorizedLoopbackTest(
     'Local safety permits learning language and prioritizes immediate help',
     () {
       for (final input in [

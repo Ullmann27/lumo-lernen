@@ -13,6 +13,7 @@ import '../../core/ai_task_cache.dart';
 import '../../core/app_settings.dart';
 import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
 import '../../core/lumo_music.dart';
 import '../../core/lumo_voice.dart';
@@ -28,6 +29,7 @@ import 'parent_report_card.dart';
 import 'writing_report_card.dart';
 import 'lumo_voice_diagnostics_card.dart';
 import 'local_voice_license_dialog.dart';
+import 'local_lumo_help_notice.dart';
 import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
@@ -572,7 +574,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         const SizedBox(height: 18),
         // Heinz' Wunsch: Eltern fotografieren Test, Note rein, Punkte raus.
         TestPhotoEntryCard(appState: widget.appState),
-        if (_settings.aiProxyEnabled) ...[
+        if (_aiProxy.isConfigured(_settings)) ...[
           const SizedBox(height: 18),
           _AiParentAdvisorCard(
             askingLoading: _aiAdvisorLoading,
@@ -607,7 +609,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   lines: [
                     'Offline-first',
                     'Mikrofon nur bei aktiver Nutzung',
-                    _settings.aiProxyEnabled
+                    _aiProxy.isConfigured(_settings)
                         ? 'Lumo-KI-Server durch Eltern freigegeben'
                         : 'Keine Cloud-KI aktiv',
                     'Keine Werbung',
@@ -794,6 +796,11 @@ class _SettingsContentState extends State<_SettingsContentBody> {
             const SizedBox(height: 14),
         KartOnlineSettingsCard(settings: _settings, onSave: _save),
         const SizedBox(height: 14),
+        if (LumoExternalServicePolicy.current.isCandidateLocked)
+          const _SettingsCard(title: 'Lumo hilft lokal', children: [
+            LocalLumoHelpNotice(),
+          ])
+        else
         _SettingsCard(title: 'Lumo-KI Testserver', children: [
           _SwitchRow(
             title: 'Lumo-KI-Server erlauben',

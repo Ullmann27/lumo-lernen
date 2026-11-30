@@ -6,6 +6,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../core/lumo_ai_learning_access.dart';
 import '../../core/lumo_ai_learning_policy_bridge.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
 import '../../core/reading_progress_repository.dart';
 import '../../core/settings_repository.dart';
 import '../../domain/analysis/daily_recommendation_engine.dart';
@@ -14,6 +15,7 @@ import '../../domain/learning/learning_dna_engine.dart';
 import '../parents/lumo_insight_dashboard.dart';
 import '../parents/widgets/lumo_tutor_evidence_card.dart';
 import '../parents/widgets/lumo_ai_policy_selector.dart';
+import 'local_lumo_help_notice.dart';
 
 class ParentReportCard extends StatefulWidget {
   const ParentReportCard({super.key, required this.appState});
@@ -125,8 +127,7 @@ class _ParentReportCardState extends State<ParentReportCard> {
       setState(() {
         _aiInsight = response.reply;
         _aiLoading = false;
-        if (response.source.startsWith('proxy_') ||
-            response.source == 'local_not_enabled') {
+        if (!response.isCloudAnswer) {
           _aiError = response.reply;
           _aiInsight = null;
         }
@@ -228,6 +229,9 @@ class _ParentReportCardState extends State<ParentReportCard> {
             // aiProxyEnabled aber nirgends explizit aktivieren - die KI
             // blieb deshalb komplett stumm und der Bottom-Nav 'Lumo KI'
             // hatte nur das lokale Brain. Jetzt 1-Tap Aktivierung.
+            if (LumoExternalServicePolicy.current.isCandidateLocked)
+              const LocalLumoHelpNotice()
+            else ...[
             _LumoKiMasterToggle(
               enabled: settings.aiProxyEnabled,
               onToggle: (v) async {
@@ -242,6 +246,7 @@ class _ParentReportCardState extends State<ParentReportCard> {
               currentMode: settings.lumoAiLearningMode,
               onModeChanged: _saveAiMode,
             ),
+            ],
             const SizedBox(height: 14),
             Text(
               'Nächste sinnvolle Schritte',
@@ -264,7 +269,10 @@ class _ParentReportCardState extends State<ParentReportCard> {
   }
 
   Widget _buildAiInsightSection(ParentReportSummary report) {
-    final aiEnabled = widget.appState.state.settings.aiProxyEnabled;
+    if (LumoExternalServicePolicy.current.isCandidateLocked) {
+      return const SizedBox.shrink();
+    }
+    final aiEnabled = _aiProxy.isConfigured(widget.appState.state.settings);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(

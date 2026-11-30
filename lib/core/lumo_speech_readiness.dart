@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'lumo_sulafat_client.dart';
+import 'lumo_external_service_policy.dart';
 
 /// An unbilled configuration probe, deliberately not an audible voice test.
 class LumoSpeechReadiness {
@@ -10,6 +11,10 @@ class LumoSpeechReadiness {
 
   static Future<LumoSpeechReadiness> check(String baseUrl) async {
     final uri = Uri.tryParse(baseUrl.trim());
+    if (!LumoExternalServicePolicy.current.allows(uri)) {
+      return const LumoSpeechReadiness(
+          LumoExternalServicePolicy.localHelpMessage);
+    }
     final local = uri?.host == 'localhost' || uri?.host == '127.0.0.1';
     if (uri == null ||
         uri.host.isEmpty ||
@@ -17,7 +22,8 @@ class LumoSpeechReadiness {
       return const LumoSpeechReadiness('Sprachserver-Adresse ist ungültig.');
     }
     final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 10);
+      ..connectionTimeout = const Duration(seconds: 10)
+      ..findProxy = (_) => 'DIRECT';
     try {
       final endpoint = uri.replace(
           path: '${uri.path.replaceFirst(RegExp(r'/+$'), '')}/speech/status',
@@ -25,6 +31,7 @@ class LumoSpeechReadiness {
           fragment: '');
       final request =
           await client.getUrl(endpoint).timeout(const Duration(seconds: 12));
+      request.followRedirects = false;
       final response =
           await request.close().timeout(const Duration(seconds: 15));
       if (response.statusCode == 404) {

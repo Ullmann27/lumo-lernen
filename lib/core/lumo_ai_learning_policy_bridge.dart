@@ -2,6 +2,8 @@ import 'app_settings.dart';
 import 'lumo_ai_learning_access.dart';
 
 extension AppSettingsAiLearningPolicy on AppSettings {
+  // Parent preferences describe consent scope only. Transport availability
+  // additionally requires the immutable candidate/provider policy.
   LumoAiLearningMode get lumoAiLearningMode {
     if (!aiProxyEnabled) return LumoAiLearningMode.off;
     return aiLearningMode.toLumoAiLearningMode();

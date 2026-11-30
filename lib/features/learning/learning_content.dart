@@ -636,7 +636,11 @@ class _LearningContentState extends State<LearningContent>
 
   Future<void> _hydrateAiQueueAndMaybeRefill() async {
     // Assessments use the checked local curriculum, never free-form tutor drafts.
-    if (!_allowHelp) return;
+    if (!_allowHelp || !_aiTaskDraftsAllowed) {
+      _aiDraftQueue.clear();
+      _aiQueueScope = null;
+      return;
+    }
     final sessionScope = _sessionScope;
     final generation = widget.appState.profileGeneration;
     final st = widget.appState.state;
@@ -647,6 +651,7 @@ class _LearningContentState extends State<LearningContent>
     bool isCurrent() =>
         mounted &&
         _allowHelp &&
+        _aiTaskDraftsAllowed &&
         sessionScope == _sessionScope &&
         generation == widget.appState.profileGeneration &&
         _childId == childId &&
@@ -2056,10 +2061,16 @@ class _LearningContentState extends State<LearningContent>
   }
 
   bool get _cloudHelpAllowed =>
+      widget.aiProxy.isConfigured(widget.appState.state.settings) &&
       widget.appState.state.settings.lumoAiLearningAccess.allows(
           _task.subject == 'Lesen'
               ? LumoAiLearningArea.readingHelp
               : LumoAiLearningArea.taskHelp);
+
+  bool get _aiTaskDraftsAllowed =>
+      widget.aiProxy.isConfigured(widget.appState.state.settings) &&
+      widget.appState.state.settings.lumoAiLearningAccess
+          .allows(LumoAiLearningArea.taskHelp);
 
   /// Holt KI-Hilfe vom Cloud-Tutor fuer die aktuelle Aufgabe.
   /// Heinz' Wunsch: pro Bereich zugeschnittener Helfer.
@@ -2200,6 +2211,7 @@ class _LearningContentState extends State<LearningContent>
     final aiSubject = _aiSubjectName(st.subject);
     LumoTask? relaxedFallback;
     if (_allowHelp &&
+        _aiTaskDraftsAllowed &&
         aiSubject != null &&
         factoryUnit == 'Alle' &&
         _aiQueueScope == _currentAiScope &&

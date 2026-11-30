@@ -2,10 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'lumo_wav_audio.dart';
+import 'lumo_external_service_policy.dart';
 
 /// The existing central player receives this from a real parent session.
 /// No token is embedded in the APK or saved as an AppSettings boolean.
 typedef LumoParentSpeechAuthorization = Future<String?> Function();
+
+class LumoSpeechProviderUnavailable implements Exception {
+  const LumoSpeechProviderUnavailable();
+  String get userMessage => LumoExternalServicePolicy.localHelpMessage;
+}
 
 class LumoSpeechAuthorizationUnavailable implements Exception {
   const LumoSpeechAuthorizationUnavailable();
@@ -125,6 +131,9 @@ class LumoSulafatClient {
       throw const LumoSpeechAuthorizationUnavailable();
     }
     final parsed = Uri.tryParse(baseUrl.trim());
+    if (!LumoExternalServicePolicy.current.allows(parsed)) {
+      throw const LumoSpeechProviderUnavailable();
+    }
     if (parsed == null || parsed.host.isEmpty) {
       throw const FormatException('Lumo-Sprachserver fehlt.');
     }
@@ -138,7 +147,8 @@ class LumoSulafatClient {
       fragment: '',
     );
     final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 12);
+      ..connectionTimeout = const Duration(seconds: 12)
+      ..findProxy = (_) => 'DIRECT';
     cancellation?.attach(() => client.close(force: true));
     try {
       final request = await client.postUrl(endpoint).timeout(

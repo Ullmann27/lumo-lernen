@@ -43,6 +43,8 @@ class AppSettings {
 
   /// Parent-controlled transfer of the currently spoken text to the Sulafat TTS server.
   final bool cloudVoiceEnabled;
+  // Saved consent is preserved for migration. It cannot override the separate
+  // candidate/provider policy enforced before any online voice request.
 
   /// Adult assent to the local model's use terms. Never grants cloud, camera,
   /// microphone or premium consent; older saved settings safely default false.

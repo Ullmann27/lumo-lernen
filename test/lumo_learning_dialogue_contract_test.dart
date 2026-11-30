@@ -14,6 +14,10 @@ import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 
 class DeferredLessonProxy extends LumoAiProxyClient {
+  // This fixture supplies an approved response without using a transport.
+  @override
+  bool isConfigured(AppSettings settings) => settings.aiProxyEnabled;
+
   final replies = <Completer<LumoAiProxyResponse>>[];
   final requests = <LumoSpeechCancellation?>[];
   @override

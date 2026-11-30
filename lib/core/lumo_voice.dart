@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'lumo_sulafat_client.dart';
+import 'lumo_external_service_policy.dart';
 import 'lumo_offline_voice_client.dart';
 import 'lumo_voice_clips.dart';
 import 'lumo_voice_policy.dart';
@@ -66,7 +67,8 @@ class LumoVoice {
   bool clipsEnabled = true;
 
   bool get isEnabled => _enabled;
-  bool get cloudVoiceEnabled => _cloudVoiceEnabled;
+  bool get cloudVoiceEnabled => _cloudVoiceEnabled &&
+      LumoExternalServicePolicy.current.allows(Uri.tryParse(_serverUrl));
   Duration get mediaPosition => _mediaPosition;
   Duration get mediaDuration => _mediaDuration;
   bool get mouthEnvelopeAvailable => _mouthEnvelope != null;
@@ -270,6 +272,13 @@ class LumoVoice {
       }
       String? parentAuthorization;
       if (profile == LumoVoiceIdentity.sulafatOriginal && original == null) {
+        // An authorization adapter can itself use the network. The candidate
+        // gate therefore precedes both session lookup and speech transport.
+        if (!LumoExternalServicePolicy.current
+            .allows(Uri.tryParse(_serverUrl))) {
+          _reportUnavailable(LumoExternalServicePolicy.localHelpMessage);
+          return false;
+        }
         final authorize = _parentSpeechAuthorization;
         if (authorize != null) {
           try {
@@ -462,6 +471,7 @@ class LumoVoice {
         lastError.value = switch (e) {
           LumoSpeechHttpException() => e.userMessage,
           LumoSpeechAuthorizationUnavailable() => e.userMessage,
+          LumoSpeechProviderUnavailable() => e.userMessage,
           _ => 'Sulafat ist derzeit nicht erreichbar. '
               'Bitte Online-Stimme im Elternbereich und die Serververbindung prüfen.',
         };

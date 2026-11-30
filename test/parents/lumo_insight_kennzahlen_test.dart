@@ -17,6 +17,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'parent_insight_fixtures.dart';
 
+import '../support/authorized_loopback_transport.dart';
+
 /// Regression zu Heinz' Befund: Oben im Elternbereich standen vier Nullen,
 /// während „Auf einen Blick“ 36 Antworten zeigte. Bilder entstehen nur mit
 /// A6_CAPTURES=<Ordner>.
@@ -137,6 +139,7 @@ Future<void> _ende(WidgetTester tester) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
@@ -151,7 +154,7 @@ void main() {
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('Leeres Profil: echte Null und „noch offen“', (tester) async {
+  authorizedLoopbackWidgetTest('Leeres Profil: echte Null und „noch offen“', (tester) async {
     final app = await _app(tester, 'kind-leer');
     addTearDown(app.dispose);
     await _zeige(tester, app);
@@ -167,7 +170,7 @@ void main() {
     ('fold_aussen_1080x2340', const Size(1080, 2340)),
     ('fold_innen_2176x1812', const Size(2176, 1812)),
   ]) {
-    testWidgets('Befund 36 Antworten: Kacheln wie „Auf einen Blick“ · $geraet',
+    authorizedLoopbackWidgetTest('Befund 36 Antworten: Kacheln wie „Auf einen Blick“ · $geraet',
         (tester) async {
       await tester.runAsync(() =>
           AttemptLogRepository().appendAll(sechsunddreissigAntworten('kind-mia')));
@@ -203,7 +206,7 @@ void main() {
     });
   }
 
-  testWidgets('Über die App aufgenommen: Zähler und Protokoll nie doppelt',
+  authorizedLoopbackWidgetTest('Über die App aufgenommen: Zähler und Protokoll nie doppelt',
       (tester) async {
     final app = await _app(tester, 'kind-zaehler');
     addTearDown(app.dispose);
@@ -220,7 +223,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets('Hilfenutzung zählt als Antwort, nicht als Nachweis',
+  authorizedLoopbackWidgetTest('Hilfenutzung zählt als Antwort, nicht als Nachweis',
       (tester) async {
     final app = await _app(tester, 'kind-hilfe');
     addTearDown(app.dispose);
@@ -234,7 +237,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets('Profilwechsel: keine Vermischung, auch nicht beim Laden',
+  authorizedLoopbackWidgetTest('Profilwechsel: keine Vermischung, auch nicht beim Laden',
       (tester) async {
     final log = _GatedLog({'kind-b'});
     addTearDown(() {
@@ -276,7 +279,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets('App-Neustart: Kennzahlen bleiben erhalten', (tester) async {
+  authorizedLoopbackWidgetTest('App-Neustart: Kennzahlen bleiben erhalten', (tester) async {
     final erste = await _app(tester, 'kind-neu');
     await tester.runAsync(() => _aufnehmen(erste, 5, mitHilfe: 2));
     erste.dispose();
@@ -293,7 +296,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets(
+  authorizedLoopbackWidgetTest(
       'Datensicherung: Wiederherstellung zählt gleich, alte Sicherung ohne '
       'Protokoll bleibt gültig', (tester) async {
     final app = await _app(tester, 'kind-sicher');
@@ -337,7 +340,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets('Elternbericht: geladener Lernstand ohne Unvollständig-Hinweis',
+  authorizedLoopbackWidgetTest('Elternbericht: geladener Lernstand ohne Unvollständig-Hinweis',
       (tester) async {
     final app = await _app(tester, 'kind-bericht');
     addTearDown(app.dispose);
@@ -353,7 +356,7 @@ void main() {
     await _ende(tester);
   });
 
-  testWidgets('Daten noch nicht geladen: „…“ statt 0, Lesefehler mit Erneut',
+  authorizedLoopbackWidgetTest('Daten noch nicht geladen: „…“ statt 0, Lesefehler mit Erneut',
       (tester) async {
     final log = _GatedLog({'kind-l'});
     addTearDown(() {

@@ -14,6 +14,8 @@ import 'package:lumo_lernen/core/learning_profile_engine.dart';
 import 'package:lumo_lernen/features/parents/lumo_insight_dashboard.dart';
 import 'package:lumo_lernen/features/settings/parent_report_card.dart';
 
+import '../support/authorized_loopback_transport.dart';
+
 const _name = 'FiktivNurLokal';
 const _boundary = ValueKey('parent-privacy-capture');
 
@@ -23,6 +25,7 @@ Future<void> _frames(WidgetTester tester) async {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
   }
 }
+
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,7 +42,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final dashboard in [true, false]) {
     for (final enabled in [true, false]) {
-      testWidgets(
+      authorizedLoopbackWidgetTest(
           '${dashboard ? 'Insight' : 'Elternbericht'}: '
           '${enabled ? 'request omits local name' : 'disabled AI never connects'}',
           (tester) async {
@@ -58,7 +61,7 @@ void main() {
             app.update(app.state.copyWith(childName: _name, grade: 2));
             app.updateSettings(AppSettings(
                 aiProxyEnabled: enabled,
-                aiProxyUrl: 'https://offline.invalid',
+                aiProxyUrl: 'http://127.0.0.1:1',
                 voiceEnabled: false,
                 autoReadEnabled: false,
                 soundEnabled: false,
@@ -158,7 +161,7 @@ void main() {
     }
   }
   for (final dashboard in [true, false]) {
-    testWidgets(
+    authorizedLoopbackWidgetTest(
         '${dashboard ? 'Insight' : 'Elternbericht'} discards a delayed AI reply after profile switch',
         (tester) async {
       final requests = <Map<String, dynamic>>[];
@@ -172,7 +175,7 @@ void main() {
         await tester.runAsync(() async {
           app.updateSettings(AppSettings(
               aiProxyEnabled: true,
-              aiProxyUrl: 'https://offline.invalid',
+              aiProxyUrl: 'http://127.0.0.1:1',
               voiceEnabled: false,
               reduceAnimations: true));
           await app.school.setActiveStudent('delayed-dna-a');
@@ -207,7 +210,7 @@ void main() {
       }, createHttpClient: (_) => _Client(requests, gate: gate));
     });
   }
-  testWidgets(
+  authorizedLoopbackWidgetTest(
       'parent report does not automatically retry a failed profile load',
       (tester) async {
     final profile = _FailOnceProfile();
@@ -237,8 +240,8 @@ class _Client implements HttpClient {
   final List<Map<String, dynamic>> requests;
   @override
   Future<HttpClientRequest> postUrl(Uri url) async {
-    if (url.scheme != 'https' ||
-        url.host != 'offline.invalid' ||
+    if (url.scheme != 'http' ||
+        url.host != '127.0.0.1' ||
         url.path != '/chat') {
       throw StateError('Unexpected endpoint: $url');
     }
@@ -247,6 +250,10 @@ class _Client implements HttpClient {
 
   @override
   set connectionTimeout(Duration? value) {}
+  @override
+  set findProxy(String Function(Uri)? value) {
+    expect(value!(Uri.parse('http://127.0.0.1:1')), 'DIRECT');
+  }
   @override
   void close({bool force = false}) {}
   @override
@@ -260,6 +267,8 @@ class _Request implements HttpClientRequest {
   final _body = StringBuffer();
   @override
   HttpHeaders get headers => _Headers();
+  @override
+  set followRedirects(bool value) => expect(value, isFalse);
   @override
   void write(Object? value) => _body.write(value);
   @override
@@ -286,7 +295,7 @@ class _Response extends Stream<List<int>> implements HttpClientResponse {
           {Function? onError, void Function()? onDone, bool? cancelOnError}) =>
       Stream.value(utf8.encode(jsonEncode({
         'reply': 'Gemeinsam kurze Aufgaben üben.',
-        'source': 'offline_test',
+        'source': 'openai_proxy',
       }))).listen(onData,
           onError: onError, onDone: onDone, cancelOnError: cancelOnError);
   @override

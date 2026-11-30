@@ -31,6 +31,8 @@ import '../report/learning_guidance_panel.dart';
 import '../report/learning_route_launcher.dart';
 import '../report/lernbericht_screen.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
+import '../settings/local_lumo_help_notice.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/premium/lumo_empty_error_state.dart';
 import '../../widgets/design/lumo_design_system.dart';
@@ -851,6 +853,12 @@ class _LumoInsightDashboardState extends State<LumoInsightDashboard> {
   }
 
   Widget _aiAnalysisSection(LearningDna dna) {
+    if (LumoExternalServicePolicy.current.isCandidateLocked) {
+      return const Padding(
+        padding: EdgeInsets.all(14),
+        child: LocalLumoHelpNotice(),
+      );
+    }
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(

@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_sulafat_client.dart';
 
+import 'support/authorized_loopback_transport.dart';
+
 const fakeParentSession = 'fake-parent-session-only-in-local-tests';
 
 Uint8List validSpeechWav() {
@@ -29,6 +31,7 @@ Uint8List validSpeechWav() {
   return wav;
 }
 
+
 void main() {
   for (final (index, token) in [
     null,
@@ -37,7 +40,7 @@ void main() {
     'fake\r\nx-injected-header: anything',
     List.filled(4090, 'x').join(),
   ].indexed) {
-    test('parent session boundary ${index + 1} prevents any connection',
+    authorizedLoopbackTest('parent session boundary ${index + 1} prevents any connection',
         () async {
       var connectionAttempts = 0;
       final operation = HttpOverrides.runZoned(
@@ -58,7 +61,7 @@ void main() {
     });
   }
 
-  test('long learning text is segmented without losing any word', () {
+  authorizedLoopbackTest('long learning text is segmented without losing any word', () {
     final original =
         List<String>.generate(120, (i) => 'Buchstabe${i + 1}').join(' ');
     final fragments = LumoSulafatClient.segments(original);
@@ -69,7 +72,7 @@ void main() {
     expect(fragments.join(' '), original);
   });
 
-  test('cloud speech requires explicit parental consent', () {
+  authorizedLoopbackTest('cloud speech requires explicit parental consent', () {
     expect(const AppSettings().cloudVoiceEnabled, isFalse);
     final permitted = const AppSettings().copyWith(cloudVoiceEnabled: true);
     expect(AppSettings.fromJson(permitted.toJson()).cloudVoiceEnabled, isTrue);
@@ -77,7 +80,7 @@ void main() {
         AppSettings.fromJson(<String, dynamic>{}).cloudVoiceEnabled, isFalse);
   });
 
-  test('client refuses mismatched voice and accepts original Sulafat',
+  authorizedLoopbackTest('client refuses mismatched voice and accepts original Sulafat',
       () async {
     final wav = validSpeechWav();
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -122,7 +125,7 @@ void main() {
     expect(authorizationSeen, everyElement('Bearer $fakeParentSession'));
   });
 
-  test('cancel closes an in-flight request before any late audio arrives',
+  authorizedLoopbackTest('cancel closes an in-flight request before any late audio arrives',
       () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
@@ -147,7 +150,7 @@ void main() {
   });
 
   for (final status in [401, 403, 404, 429, 503, 502]) {
-    test('HTTP $status remains actionable without exposing provider details',
+    authorizedLoopbackTest('HTTP $status remains actionable without exposing provider details',
         () async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
@@ -173,7 +176,7 @@ void main() {
     });
   }
 
-  test('redirects cannot forward a lesson text to another destination',
+  authorizedLoopbackTest('redirects cannot forward a lesson text to another destination',
       () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
