@@ -1,0 +1,27 @@
+{
+  "schema": "lumo.original-host-scaffold-and-pck-link/v1",
+  "started_at": "2026-11-30T11:58:06.987679+00:00",
+  "finished_at": "2026-11-30T11:58:08.107364+00:00",
+  "host_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "flutter_create_return_code": 0,
+  "scaffold_command": [
+    "/workspace/library-files/lumo-production-a5882150/flutter/bin/flutter",
+    "create",
+    "--no-pub",
+    "--project-name",
+    "lumo_lernen",
+    "--platforms=android",
+    "--org",
+    "dev.ullmann.lumo",
+    "/tmp/lumo-2110-scaffold-9he8ahmt/scaffold"
+  ],
+  "copied_only_android": true,
+  "pck_bytes": 479107220,
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "pck_device": 40,
+  "pck_inode": 24670,
+  "tracked_source_clean": true,
+  "native_candidate_import_yet_executed": false,
+  "release_accepted": false
+}

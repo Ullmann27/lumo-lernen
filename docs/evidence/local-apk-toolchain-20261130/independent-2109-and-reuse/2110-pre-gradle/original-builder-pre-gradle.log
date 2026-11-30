@@ -1,0 +1,87 @@
+Android host prepared: dev.ullmann.lumo.lumo_lernen; distribution=family; 3D bridge connected
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0  122M    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0  122M    0  382k    0     0  26917      0  1:19:44  0:00:14  1:19:30 81059  8  122M    8 10.7M    0     0   708k      0  0:02:57  0:00:15  0:02:42 2285k 29  122M   29 36.0M    0     0  2223k      0  0:00:56  0:00:16  0:00:40 7581k 49  122M   49 60.3M    0     0  3522k      0  0:00:35  0:00:17  0:00:18 12.5M 70  122M   70 87.0M    0     0  4797k      0  0:00:26  0:00:18  0:00:08 19.1M 87  122M   87  108M    0     0  5646k      0  0:00:22  0:00:19  0:00:03 21.4M100  122M  100  122M    0     0  6232k      0  0:00:20  0:00:20 --:--:-- 24.1M
+{
+  "profile": "lumo-free-supertonic-de-v1",
+  "preset": "F2",
+  "model_sha256": {
+    "duration_predictor.int8.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+    "text_encoder.int8.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+    "vector_estimator.int8.onnx": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+    "vocoder.int8.onnx": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+    "tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+    "voice.bin": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+    "unicode_indexer.bin": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+  },
+  "runtime_cloud_calls": 0,
+  "system_tts": false,
+  "model_asset_bytes": 145295768
+}
+Collecting Pillow==12.3.0 (from -r scripts/requirements-icons.txt (line 2))
+  Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 39.9 MB/s eta 0:00:00
+Installing collected packages: Pillow
+Successfully installed Pillow-12.3.0
+test_adaptive_artwork_stays_inside_safe_zone (test_launcher_icons.LauncherTests.test_adaptive_artwork_stays_inside_safe_zone) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_all_densities_correct_dimensions (test_launcher_icons.LauncherTests.test_all_densities_correct_dimensions) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_idempotence_and_source_not_modified (test_launcher_icons.LauncherTests.test_idempotence_and_source_not_modified) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_manifest_links_only_lumo_and_preserves_host (test_launcher_icons.LauncherTests.test_manifest_links_only_lumo_and_preserves_host) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_missing_application_fails_before_resources_created (test_launcher_icons.LauncherTests.test_missing_application_fails_before_resources_created) ... ok
+test_monochrome_is_white_alpha_without_fake_background (test_launcher_icons.LauncherTests.test_monochrome_is_white_alpha_without_fake_background) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_separate_play_report_preserves_existing_family_provenance (test_launcher_icons.LauncherTests.test_separate_play_report_preserves_existing_family_provenance) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_versioned_layers_resolve (test_launcher_icons.LauncherTests.test_versioned_layers_resolve) ... [LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+ok
+test_wrong_source_fails_before_manifest_change (test_launcher_icons.LauncherTests.test_wrong_source_fails_before_manifest_change) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.270s
+
+OK
+[LumoLauncher] prepared 5 densities, legacy/round/adaptive/monochrome; source=8211f7347e8be4dc6f37acd3490bb6bc0976285cfef195a430b7480c6e53b53f
+{"schema": "game.host-native-candidate-import/v1", "source": {"repository": "Ullmann27/lumo-godot", "commit": "9616e292c468cea6022351d0eae527248b30d3bf", "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0", "files_sha256": "154b1227f4940cbbd7046d51712097ed3fc46dd9db6da5144859383b74959587", "resources_sha256": "e3beee873cdeef958064052e46411b9eea0db2e8029f3e50d7ce321f86318062", "dependencies_sha256": "494ec92b76460e03d2d8542331eca64eedac7bf19e8da19ac73d0f76f5e60ca3"}, "native_candidate_sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf", "pck": {"kind": "pck", "path": "lumo3d.pck", "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf", "bytes": 479107220, "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"}, "source_sidecar": {"path": "lumo_game_source.json", "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6", "bytes": 553}, "source_manifest": {"path": "source-files.json", "sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f", "bytes": 2750158}, "boot_runtime_sha256": "4b1c03d4a72887eb8b03542dcc18d32bd49d6680dfbd3d8d227ec88169ea7a69", "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc", "method": "original native producer output imported byte-for-byte; no second export", "release_accepted": false, "scope": "Exact native source and test-PCK handoff only; APK signing, Android and full provider acceptance remain separate."}
+Resolving dependencies...
+Downloading packages...
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  file_selector_macos 0.9.5+1 (0.9.5+2 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  google_mlkit_commons 0.8.1 (1.0.3 available)
+  google_mlkit_text_recognition 0.13.1 (1.0.3 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker 1.2.3 (1.2.4 available)
+  image_picker_ios 0.8.13+9 (0.8.13+16 available)
+  image_picker_platform_interface 2.11.1 (2.11.2 available)
+  jni 1.1.0 (1.2.1 available)
+  jni_flutter 1.0.3 (1.1.0 available)
+  lints 4.0.0 (6.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences 2.5.5 (2.5.6 available)
+  shared_preferences_android 2.4.28 (2.5.5 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.4.2 (3.6.1+1 available)
+  test_api 0.7.11 (0.7.15 available)
+  url_launcher_android 6.3.33 (6.3.35 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+Got dependencies!
+30 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
