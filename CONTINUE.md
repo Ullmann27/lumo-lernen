@@ -1,3 +1,15 @@
+# Fortsetzung · vollständiger Kandidat 2108 · 30.11.2026
+
+1. Den endgültigen Commit dieses isolierten Fortsetzungszweigs ohne `skip ci` auf GitHub prüfen und den Draft-PR gegen `integration/lumo-dual-ci-20261130` verfolgen. Tatsächlichen Push-Workflow `lumo-intelligence-2-0.yml` und Jobdetails lesen; eine frühere Infrastrukturdiagnose nicht übernehmen.
+2. Native Quelle `fcf371340b027d232197c82fdc7765d93cc39575` / Tree `8bb17a55e171fc8915f6255cdf30237006b9dc13` ist exakt gebunden. Vollständige neue Laufzeit-, APK-, PCK-, Signatur-, Backup-/Update- und Android-Tourbelege sind weiter Pflicht.
+3. GitLab-Fortsetzungs-Harness nur auf dem neuen Zweig `integration/lumo-pipeline-continuation-20261130` ausführen. Konkreten finalen GitHub-Hostcommit und Tree als Literale in Eltern- und Kindkonfiguration binden; beide Variablenweiterleitungen bleiben aus. Neue Fortsetzungsreferenz ausschließlich per explizitem api/web-Start, ohne `skip ci` im auszuführenden Harness-Commit; bestehende andere Regeln erhalten.
+4. Abweichenden GitLab-Konfigurationscommit als Diagnose dokumentieren. Die abschließende Zweiplattformprüfung verlangt weiterhin denselben tatsächlichen Commit/Tree und GitHub-zuerst-Reihenfolge. Keine Veröffentlichung, solange `publish:false` gilt und beide vollständigen Provider-/Native-Nachweise fehlen.
+5. Vor erneutem APK-Start die aktuellen2108-Läufe/Artefakte beider Plattformen auf parallele Binärkollisionen prüfen; die ursprüngliche Reservierung erhalten. Main und bestehende Arbeitskopien bleiben unverändert. [Aktueller Prüfplan](docs/integration/2026-11-30/DUAL_CI_ANDROID_CANDIDATE.md).
+
+Frühere Fortsetzungsabschnitte unten sind historische Übergaben.
+
+---
+
 # Ergänzung: verbindlicher Quellen-Vorabcheck · 30.11.2026
 
 Aktuelle Integrationsbasis dieser Ergänzung: `integration/lumo-dual-ci-20261130` bei `83be29aee817ebb95f3e6cd08983439a09d79141`. Vor Fortsetzung den tatsächlichen Remote-Head erneut lesen; laufende parallele Produktintegration erhalten.

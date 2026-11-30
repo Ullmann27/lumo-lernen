@@ -1,0 +1,74 @@
+{
+  "schema": "lumo.native-source-binding/v1",
+  "host_version": "0.15.23+2108",
+  "native_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "native_tree": "8bb17a55e171fc8915f6255cdf30237006b9dc13",
+  "verification_method": "Read exact local Git objects fetched from the verified GitHub commit; compare every listed original Git blob with the frozen PR562 native binding.",
+  "tree_files": 10150,
+  "exact_original_import_files": [
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "git_blob": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "bytes": 6012864,
+      "mode": "100644",
+      "sha256": "48801da4e10e297902d493c7d9dab6e2fac2800dd3ee6779d3f98ba6d17ffada"
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "bytes": 1109,
+      "mode": "100644",
+      "sha256": "e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "git_blob": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "bytes": 4998144,
+      "mode": "100644",
+      "sha256": "15bea2db7cc6d5e840b6ed6216f4c90f8c110c6c379d6df7c9f2ed50467a12a7"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "git_blob": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "bytes": 3894360,
+      "mode": "100644",
+      "sha256": "1ae949b50fc26121c44ff3734eb1d3fd7f4ba5877afc77f1562e73f8a7e3e386"
+    }
+  ],
+  "notice_files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+      "bytes": 4859,
+      "mode": "100644",
+      "sha256": "eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4"
+    },
+    {
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+      "bytes": 1640,
+      "mode": "100644",
+      "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca"
+    },
+    {
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+      "bytes": 2626,
+      "mode": "100644",
+      "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85"
+    },
+    {
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "bytes": 4385,
+      "mode": "100644",
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+    }
+  ],
+  "integration_parents": [
+    "22efa37d2a3120aa5c687605c4f39cf1e4bcdd4c",
+    "8bb33fd06775b6bc00445ed3f3fa9c0c24631140"
+  ],
+  "scope": "Source identity comparison only. All four recovered-import originals and listed native notices retain their reviewed original bytes. No new cleanup path, arbitrary ancestor permission, UID restoration or source replacement is allowed. Prior binding remains historical; runtime, packaged PCK, APK and Android acceptance are separate gates.",
+  "candidate_status": "final_consolidated_source_bound_runtime_and_APK_acceptance_required"
+}
