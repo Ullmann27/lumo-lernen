@@ -1,5 +1,32 @@
 # AGENTS.md – Lumo Lernen · Cloud-Checkpoint-Pflicht
 
+## Continuity und gemeinsamer Local-First-Stand
+
+`docs/CONTINUITY_ZERO_STAND.md` und `config/lumo-continuity.json` verankern die
+aktuelle Fortsetzung. Den vorhandenen lokalen APK-Produzenten, laufende gültige
+Builds, Originalressourcen und die autorisierte Signatur erhalten. Historische
+Versions-/Pinangaben sind Kontrollpunkte; aktuelle Remote-Commits vor Integration
+lesen. Keine isolierte Prüfung zur Gesamtfreigabe erklären.
+
+GitHub führt den Hostquellstand. `tools/ci/git_transport.py` verwendet für diesen
+Host GitLab-Projekt 88341389; `--local-repository` vergleicht alle drei
+Git-Identitäten. Vor Push Zielrefs vollständig sichern; nur Fast-Forward auf dem
+benannten Integrationszweig. Keine Main-Änderung, Force-Push, Sync-Schleife oder
+Überschreibung paralleler Arbeit. Host und native Repositories getrennt halten.
+
+Private Git-Übergaben verwenden `tools/ci/local_first_handoff.py --project host`.
+Shallow-Historie, versteckte Indexflags und überschreibende Git-Identitäten
+blockieren einen Vollbackupanspruch. LFS, unversionierte Assets, Toolchains und
+Signaturnachweise separat sichern. Jeder KI-Auftrag benötigt ID, Projekt,
+vollständigen Basiscommit, erlaubte Pfade, eigenen Zweig, Abhängigkeiten,
+Pflichtprüfungen und Rückgabecommit oder verifiziertes Patch.
+
+PCK, Hostcommit/Tree, Version/Buildnummer, echte APK, Ressourcen und Signatur im
+vorhandenen Produktionsmanifest binden. PCK aus der fertigen APK extrahieren
+und vergleichen. Keine bezahlten Dienste oder neuen Produktionsschlüssel. Alle
+drei vollständigen Schlussprüfungen und der Nullstand bleiben offen, solange
+die tatsächlichen Pflichtnachweise fehlen.
+
 ## Verbindlicher GitHub-/GitLab-Qualitätsstandard – 30.11.2026
 
 Auf ausdrücklichen Auftrag von Heinz gilt ab jetzt für jede beauftragte Entwicklung der in [docs/DUAL_PLATFORM_RELEASE_STANDARD.md](docs/DUAL_PLATFORM_RELEASE_STANDARD.md) beschriebene Ablauf.
