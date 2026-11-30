@@ -1,0 +1,12 @@
+services:
+  - type: web
+    runtime: static
+    name: lumo-android-apk-production
+    repo: https://github.com/Ullmann27/lumo-lernen
+    branch: infra/lumo-render-production-20261130
+    buildCommand: bash scripts/render-android.sh
+    staticPublishPath: render-apk-public
+    autoDeployTrigger: commit
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
