@@ -1,0 +1,27 @@
+{
+  "group": "support",
+  "selectors": [
+    "scripts.tests.test_local_arm64_build",
+    "scripts.tests.test_portable_android",
+    "scripts.tests.test_unified_apk_abis",
+    "scripts.tests.test_embedded_android.EmbeddedAndroidTest",
+    "scripts.tests.test_install_godot_version",
+    "scripts.tests.test_install_godot_identity",
+    "scripts.tests.test_verify_test_apk_candidate"
+  ],
+  "started_utc": "2026-11-30T09:31:33.162859+00:00",
+  "finished_utc": "2026-11-30T09:31:36.380167+00:00",
+  "duration_seconds": 3.217,
+  "expected_tests": 55,
+  "selected_tests": 55,
+  "tests_run": 55,
+  "passed": 55,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expected_failures": [],
+  "unexpected_successes": [],
+  "successful": true,
+  "log": "build/local-apk-final-evidence/revalidated/support.log",
+  "log_sha256": "68f46f816e6b98dddae44129e3164769a756b520cd5c117b4e013426fbc73f20"
+}

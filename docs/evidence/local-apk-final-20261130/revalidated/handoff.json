@@ -1,0 +1,21 @@
+{
+  "group": "handoff",
+  "selectors": [
+    "scripts.tests.test_native_candidate_build_handoff"
+  ],
+  "started_utc": "2026-11-30T09:31:33.133508+00:00",
+  "finished_utc": "2026-11-30T09:31:34.141678+00:00",
+  "duration_seconds": 1.008,
+  "expected_tests": 2,
+  "selected_tests": 2,
+  "tests_run": 2,
+  "passed": 2,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expected_failures": [],
+  "unexpected_successes": [],
+  "successful": true,
+  "log": "build/local-apk-final-evidence/revalidated/handoff.log",
+  "log_sha256": "bff134a830bf71c1547aa477b2c21208520847bbd4c320ae53dc41a95c270e56"
+}

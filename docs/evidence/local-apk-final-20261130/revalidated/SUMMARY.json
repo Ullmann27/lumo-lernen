@@ -1,0 +1,123 @@
+{
+  "source": {
+    "commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+    "tree": "14ff4eedbaf8f2e751a323c27855a20189ec99f9",
+    "unchanged_and_clean": true
+  },
+  "engine": {
+    "binary": "/workspace/library-files/lumo-production-a5882150/godot/godot",
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "archive": "/workspace/library-files/lumo-production-a5882150/godot/engine.zip",
+    "archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+    "version": "4.6.3.stable.official.7d41c59c4"
+  },
+  "scope": "Python and shell regression tests; no real Flutter, Gradle, Android, APK build or Godot project import/export",
+  "expected_tests": 143,
+  "tests_run": 143,
+  "passed": 143,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "groups": [
+    {
+      "group": "support",
+      "selectors": [
+        "scripts.tests.test_local_arm64_build",
+        "scripts.tests.test_portable_android",
+        "scripts.tests.test_unified_apk_abis",
+        "scripts.tests.test_embedded_android.EmbeddedAndroidTest",
+        "scripts.tests.test_install_godot_version",
+        "scripts.tests.test_install_godot_identity",
+        "scripts.tests.test_verify_test_apk_candidate"
+      ],
+      "started_utc": "2026-11-30T09:31:33.162859+00:00",
+      "finished_utc": "2026-11-30T09:31:36.380167+00:00",
+      "duration_seconds": 3.217,
+      "expected_tests": 55,
+      "selected_tests": 55,
+      "tests_run": 55,
+      "passed": 55,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "successful": true,
+      "log": "build/local-apk-final-evidence/revalidated/support.log",
+      "log_sha256": "68f46f816e6b98dddae44129e3164769a756b520cd5c117b4e013426fbc73f20"
+    },
+    {
+      "group": "native-candidate",
+      "selectors": [
+        "scripts.tests.test_lumo_native_candidate"
+      ],
+      "started_utc": "2026-11-30T09:31:33.191595+00:00",
+      "finished_utc": "2026-11-30T09:31:34.712209+00:00",
+      "duration_seconds": 1.521,
+      "expected_tests": 29,
+      "selected_tests": 29,
+      "tests_run": 29,
+      "passed": 29,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "successful": true,
+      "log": "build/local-apk-final-evidence/revalidated/native-candidate.log",
+      "log_sha256": "783a78924b28c9768ab735c00e09498efd44589fdb82498f1c127d7488f161df"
+    },
+    {
+      "group": "export",
+      "selectors": [
+        "scripts.tests.test_export_embedded_game"
+      ],
+      "started_utc": "2026-11-30T09:31:33.153891+00:00",
+      "finished_utc": "2026-11-30T09:31:36.149922+00:00",
+      "duration_seconds": 2.996,
+      "expected_tests": 57,
+      "selected_tests": 57,
+      "tests_run": 57,
+      "passed": 57,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "successful": true,
+      "log": "build/local-apk-final-evidence/revalidated/export.log",
+      "log_sha256": "ca9fdec2df7341e6222599268e23f157798991e9b7dca329cf85079ddd8a2f2a"
+    },
+    {
+      "group": "handoff",
+      "selectors": [
+        "scripts.tests.test_native_candidate_build_handoff"
+      ],
+      "started_utc": "2026-11-30T09:31:33.133508+00:00",
+      "finished_utc": "2026-11-30T09:31:34.141678+00:00",
+      "duration_seconds": 1.008,
+      "expected_tests": 2,
+      "selected_tests": 2,
+      "tests_run": 2,
+      "passed": 2,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "successful": true,
+      "log": "build/local-apk-final-evidence/revalidated/handoff.log",
+      "log_sha256": "bff134a830bf71c1547aa477b2c21208520847bbd4c320ae53dc41a95c270e56"
+    }
+  ],
+  "successful": true,
+  "not_executed": [
+    "unchanged EmbeddedCardsWindowTest JVM class",
+    "real Flutter",
+    "real Gradle",
+    "Android",
+    "real Godot project import/export",
+    "APK build",
+    "provider acceptance"
+  ]
+}

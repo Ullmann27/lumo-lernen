@@ -1,0 +1,10 @@
+Requested group: handoff
+Selectors: ["scripts.tests.test_native_candidate_build_handoff"]
+PATH: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/usr/bin:/bin
+test_arm64_builder_forwards_the_same_candidate_to_the_same_verifier (scripts.tests.test_native_candidate_build_handoff.NativeCandidateBuildHandoffTests.test_arm64_builder_forwards_the_same_candidate_to_the_same_verifier) ... ok
+test_universal_builder_forwards_the_exact_native_candidate (scripts.tests.test_native_candidate_build_handoff.NativeCandidateBuildHandoffTests.test_universal_builder_forwards_the_exact_native_candidate) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.995s
+
+OK
