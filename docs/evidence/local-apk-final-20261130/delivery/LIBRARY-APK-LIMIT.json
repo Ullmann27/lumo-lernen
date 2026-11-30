@@ -1,0 +1,41 @@
+{
+  "schema": "lumo.artifact-delivery-attempt/v1",
+  "recorded_at_utc": "2026-11-30T11:12:23.906333+00:00",
+  "artifact": {
+    "path": "dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "destination": "authenticated ChatGPT Library",
+  "status": "blocked_file_size_limit",
+  "helper_invocations": 2,
+  "first_attempt": {
+    "exit_code": 1,
+    "stderr": "library upload failed: prepare_uploads failed",
+    "detailed_error_retained": false
+  },
+  "second_attempt": {
+    "exit_code": 1,
+    "unmodified_helper": true,
+    "passive_exception_observation_only": true,
+    "original_error_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Error code: INVALID_ARGUMENT; Error: HTTP error prior to action invocation. HTTPException: 400: {'code': <BaseErrorCode.FILE_TOO_LARGE: 'file_too_large'>, 'field': 'uploads[0].file_size_bytes', 'message': 'uploads[0].file_size_bytes must be between 1 and 536870912 bytes.'}"
+        }
+      ],
+      "isError": true
+    },
+    "error_response_sha256": "acb57a613b068af8c49b939a4f97052e5b75ffc621c51c7e436c194ddcdeb6c2"
+  },
+  "confirmed_maximum_file_size_bytes": 536870912,
+  "library_file_id": null,
+  "successful_apk_save_claimed": false,
+  "public_download_url": null,
+  "notes": [
+    "No direct-upload fallback and no separately constructed prepare/finalize calls.",
+    "Original APK bytes, source, package and signing identity unchanged.",
+    "A lossless internal recovery archive is being prepared; it does not satisfy the requested direct APK link."
+  ]
+}
