@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Public GET/HEAD health, separate tokens, unauthorized access denied",
+    "Wrong offset/hash and per-chunk/whole size limits do not advance upload",
+    "One writer; interrupted chunk leaves committed offset and partial file unchanged",
+    "Strict receipt replay is idempotent; mismatched historical chunk rejected",
+    "Restart retains committed receipts and truncates uncommitted tail",
+    "Complete file is unavailable until independent whole SHA-256 and atomic rename succeed",
+    "Exact download bytes, range/suffix/HEAD resume, invalid ranges, ready-file reset protection",
+    "Ready file independently reverified after server restart",
+    "Wrong whole SHA never enables download; explicit unready reset recovers",
+    "Missing or shared token digests refuse startup"
+  ],
+  "node": "v24.22.3",
+  "fixtureBytes": 100037,
+  "fixtureSha256": "d2276a675f235f7da3defff55383170c7bc9bbd15325055850db2275183143d3",
+  "productionApkBuilt": false,
+  "source": "server.cjs",
+  "sourceSha256": "8987f33a85a72e08aca8b191b8796c62e4294a3bc0391710c090d3fd464e1fd3"
+}

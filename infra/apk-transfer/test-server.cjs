@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
+const {createTransferServer,FILENAME,MAX_CHUNK}=require('./server.cjs');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const UP='upload-fixture-token',DOWN='download-fixture-token',payload=crypto.randomBytes(100037),checks=[];
+let server,port,root;
+function request(route,{method='GET',token=UP,body,headers={}}={}){return new Promise((resolve,reject)=>{const req=http.request({host:'127.0.0.1',port,path:route,method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Length':body.length}:{}),...headers}},res=>{const chunks=[];res.on('data',b=>chunks.push(b));res.on('end',()=>{const data=Buffer.concat(chunks);let json;try{json=JSON.parse(data)}catch{}resolve({status:res.statusCode,headers:res.headers,data,json})})});req.on('error',reject);req.end(body)});}
+const upload=(offset,body,extra={})=>request('/api/upload',{method:'POST',body,headers:{'X-Offset':String(offset),'X-Chunk-SHA256':hash(body),...extra}});
+async function boot(dir,expected=hash(payload)){server=await createTransferServer({env:{DATA_DIR:dir,EXPECTED_BYTES:String(payload.length),EXPECTED_SHA256:expected,UPLOAD_TOKEN_SHA256:hash(UP),DOWNLOAD_TOKEN_SHA256:hash(DOWN)}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));port=server.address().port;}
+async function close(){if(!server)return;const old=server;server=null;await new Promise(resolve=>{old.close(resolve);old.closeAllConnections()})}
+async function waitIdle(){for(let i=0;i<100;i++){const s=(await request('/api/status')).json;if(!s.busy)return s;await new Promise(r=>setTimeout(r,10))}throw Error('Writer failed to settle')}
+(async()=>{root=await fs.mkdtemp(path.join(os.tmpdir(),'lumo-server-test-'));await boot(root);
+ assert.equal((await request('/health',{token:null})).status,200);assert.equal((await request('/health',{method:'HEAD',token:null})).data.length,0);
+ assert.equal((await request('/api/status',{token:null})).status,401);assert.equal((await request('/api/status',{token:DOWN})).status,401);
+ assert.equal((await request('/'+FILENAME,{token:UP})).status,401);assert.equal((await request('/'+FILENAME+'?token='+DOWN,{token:null})).status,409);checks.push('Public GET/HEAD health, separate tokens, unauthorized access denied');
+ assert.equal((await upload(1,Buffer.from('abc'))).status,409);assert.equal((await upload(0,Buffer.from('abc'),{'X-Chunk-SHA256':'0'.repeat(64)})).status,422);
+ assert.equal((await request('/api/status')).json.offset,0);
+ assert.equal((await request('/api/upload',{method:'POST',headers:{'Content-Length':String(MAX_CHUNK+1),'X-Offset':'0','X-Chunk-SHA256':hash('x')}})).status,413);
+ assert.equal((await request('/api/upload',{method:'POST',headers:{'Content-Length':String(payload.length+1),'X-Offset':'0','X-Chunk-SHA256':hash('x')}})).status,413);checks.push('Wrong offset/hash and per-chunk/whole size limits do not advance upload');
+ const hold=http.request({host:'127.0.0.1',port,path:'/api/upload',method:'POST',headers:{Authorization:'Bearer '+UP,'Content-Length':100,'X-Offset':'0','X-Chunk-SHA256':hash(Buffer.alloc(100,1))}});hold.on('error',()=>{});hold.write(Buffer.from([1]));
+ for(let i=0;i<100;i++){if((await request('/api/status')).json.busy)break;await new Promise(r=>setTimeout(r,5))}
+ assert.equal((await request('/api/status')).json.busy,true);assert.equal((await upload(0,Buffer.from('abc'))).status,409);hold.destroy();assert.equal((await waitIdle()).offset,0);assert.equal((await fs.stat(path.join(root,'upload.partial'))).size,0);checks.push('One writer; interrupted chunk leaves committed offset and partial file unchanged');
+ const first=payload.subarray(0,65536),rest=payload.subarray(65536);let r=await upload(0,first);assert.equal(r.status,200);assert.equal(r.json.nextOffset,65536);
+ r=await upload(0,first);assert.equal(r.status,200);assert.equal(r.json.replayed,true);assert.equal((await upload(0,Buffer.from('different'))).status,409);checks.push('Strict receipt replay is idempotent; mismatched historical chunk rejected');
+ await close();await fs.appendFile(path.join(root,'upload.partial'),'uncommitted crash bytes');await boot(root);assert.equal((await request('/api/status')).json.offset,65536);assert.equal((await fs.stat(path.join(root,'upload.partial'))).size,65536);checks.push('Restart retains committed receipts and truncates uncommitted tail');
+ assert.equal((await request('/api/complete',{method:'POST'})).status,409);r=await upload(65536,rest);assert.equal(r.status,200);assert.equal(r.json.offset,payload.length);
+ r=await request('/api/complete',{method:'POST'});assert.equal(r.status,200);assert.equal(r.json.ready,true);assert.equal(r.json.sha256,hash(payload));checks.push('Complete file is unavailable until independent whole SHA-256 and atomic rename succeed');
+ const route='/'+FILENAME+'?token='+DOWN;r=await request(route,{token:null});assert.equal(r.status,200);assert.deepEqual(r.data,payload);assert.equal(hash(r.data),hash(payload));assert.match(r.headers['content-disposition'],/attachment/);assert.equal(r.headers['cache-control'],'no-store, max-age=0');
+ r=await request(route,{token:null,headers:{Range:'bytes=10-99'}});assert.equal(r.status,206);assert.deepEqual(r.data,payload.subarray(10,100));assert.equal(r.headers['content-range'],`bytes 10-99/${payload.length}`);
+ r=await request(route,{token:null,headers:{Range:'bytes=-11'}});assert.deepEqual(r.data,payload.subarray(-11));
+ r=await request(route,{token:null,method:'HEAD',headers:{Range:'bytes=10-99'}});assert.equal(r.status,206);assert.equal(r.data.length,0);assert.equal(r.headers['content-length'],'90');
+ assert.equal((await request(route,{token:null,headers:{Range:'bytes=99-10'}})).status,416);assert.equal((await request('/api/reset',{method:'POST'})).status,409);checks.push('Exact download bytes, range/suffix/HEAD resume, invalid ranges, ready-file reset protection');
+ await close();await boot(root);assert.equal((await request('/api/status')).json.ready,true);checks.push('Ready file independently reverified after server restart');await close();
+ const wrong=await fs.mkdtemp(path.join(os.tmpdir(),'lumo-server-bad-'));await boot(wrong,'0'.repeat(64));await upload(0,payload);r=await request('/api/complete',{method:'POST'});assert.equal(r.status,422);assert.equal(r.json.errorCode,'SHA256_MISMATCH');assert.equal((await request('/api/status')).json.ready,false);assert.equal((await request(route,{token:null})).status,409);r=await request('/api/reset',{method:'POST'});assert.equal(r.json.offset,0);checks.push('Wrong whole SHA never enables download; explicit unready reset recovers');await close();await fs.rm(wrong,{recursive:true});
+ await assert.rejects(()=>createTransferServer({env:{UPLOAD_TOKEN_SHA256:hash(UP),DOWNLOAD_TOKEN_SHA256:hash(UP)}}),/DISTINCT/);checks.push('Missing or shared token digests refuse startup');
+ const report={status:'PASS',checks,node:process.version,fixtureBytes:payload.length,fixtureSha256:hash(payload),productionApkBuilt:false,source:'server.cjs',sourceSha256:hash(await fs.readFile(path.join(__dirname,'server.cjs')))};await fs.writeFile(path.join(__dirname,'server-test-results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+})().catch(error=>{console.error(error);process.exitCode=1}).finally(async()=>{await close();if(root)await fs.rm(root,{recursive:true,force:true})});
