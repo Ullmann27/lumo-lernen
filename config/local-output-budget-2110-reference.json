@@ -1,0 +1,201 @@
+{
+  "schema": "lumo.local-output-budget/v1",
+  "task_id": "LUMO-20261130-LOCAL-OUTPUT-BUDGET",
+  "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "base_observer_sha256": "7a8a1d77e2a7050b2394cf46af91cb29c66eae281ccde81386ff0fcc34b6cae4",
+  "base_phase_adapter_sha256": "ab30554f12f589caf19833ce4cd5791ab7a1d996cb5fd459430329d329402a7a",
+  "scope": "Read-only historical 2110 layout reference. This file does not authorize another build of version2110.",
+  "memory_reserve_bytes": 1000000000,
+  "observed_compile_peak_bytes": 2735095808,
+  "observed_apk_bytes": 738346182,
+  "process_peak_bytes": {
+    "prepare": 2147483648,
+    "compile": 2869313536,
+    "verify": 1073741824,
+    "deliver": 268435456
+  },
+  "process_forecast_notes": {
+    "compile": "Measured 2110 sum of owned RSS plus an explicit128MiB prediction margin; original JVM flags are unchanged.",
+    "verify": "One GiB forecast for existing verifier; not a measured verifier RSS. Until Gradle exit is observed its compiler forecast is retained concurrently.",
+    "deliver": "256MiB foreground-process forecast for checksums/copy/provenance; retained JVM and generated files remain charged until actual exit."
+  },
+  "filesystems": {
+    "workspace": {
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build",
+      "device": 65040,
+      "ram_backed": false,
+      "reserve_bytes": 250000000
+    },
+    "production": {
+      "path": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110",
+      "device": 65056,
+      "ram_backed": false,
+      "reserve_bytes": 100000000
+    },
+    "ram": {
+      "path": "/run/lumo-host-2110-output",
+      "device": 40,
+      "ram_backed": true,
+      "reserve_bytes": 134217728
+    }
+  },
+  "outputs": [
+    {
+      "id": "workspace_intermediates",
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build",
+      "resolved_path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build",
+      "kind": "directory",
+      "filesystem": "workspace",
+      "peak_bytes": {
+        "prepare": 40000000,
+        "compile": 1400000000,
+        "verify": 1400000000,
+        "deliver": 1400000000
+      },
+      "exclude": [
+        "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/outputs/apk/release/app-arm64-v8a-release.apk"
+      ]
+    },
+    {
+      "id": "raw_apk",
+      "path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+      "resolved_path": "/workspace/scratch/a419059a55eb/lumo-host-2110-build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+      "kind": "file",
+      "filesystem": "workspace",
+      "peak_bytes": {
+        "prepare": 0,
+        "compile": 800002048,
+        "verify": 800002048,
+        "deliver": 800002048
+      },
+      "exclude": []
+    },
+    {
+      "id": "ram_intermediates",
+      "path": "/run/lumo-host-2110-output",
+      "resolved_path": "/run/lumo-host-2110-output",
+      "kind": "directory",
+      "filesystem": "ram",
+      "peak_bytes": {
+        "prepare": 0,
+        "compile": 900001792,
+        "verify": 900001792,
+        "deliver": 900001792
+      },
+      "exclude": [
+        "/run/lumo-host-2110-output/flutter-apk/app-arm64-v8a-release.apk"
+      ]
+    },
+    {
+      "id": "flutter_apk",
+      "path": "/run/lumo-host-2110-output/flutter-apk/app-arm64-v8a-release.apk",
+      "resolved_path": "/run/lumo-host-2110-output/flutter-apk/app-arm64-v8a-release.apk",
+      "kind": "file",
+      "filesystem": "ram",
+      "peak_bytes": {
+        "prepare": 0,
+        "compile": 800002048,
+        "verify": 800002048,
+        "deliver": 800002048
+      },
+      "exclude": []
+    },
+    {
+      "id": "dist_reports",
+      "path": "/run/lumo-host-current-20261130/dist",
+      "resolved_path": "/run/lumo-host-current-20261130/dist",
+      "kind": "directory",
+      "filesystem": "ram",
+      "peak_bytes": {
+        "prepare": 10485760,
+        "compile": 10485760,
+        "verify": 10485760,
+        "deliver": 10485760
+      },
+      "exclude": [
+        "/run/lumo-host-current-20261130/dist/Lumo-Lernen-Neu.apk"
+      ]
+    },
+    {
+      "id": "dist_apk",
+      "path": "/run/lumo-host-current-20261130/dist/Lumo-Lernen-Neu.apk",
+      "resolved_path": "/run/lumo-host-current-20261130/dist/Lumo-Lernen-Neu.apk",
+      "kind": "file",
+      "filesystem": "ram",
+      "peak_bytes": {
+        "prepare": 0,
+        "compile": 0,
+        "verify": 0,
+        "deliver": 800002048
+      },
+      "exclude": []
+    },
+    {
+      "id": "control_records",
+      "path": "/run/lumo-host-2110-control",
+      "resolved_path": "/run/lumo-host-2110-control",
+      "kind": "directory",
+      "filesystem": "ram",
+      "peak_bytes": {
+        "prepare": 8388608,
+        "compile": 8388608,
+        "verify": 8388608,
+        "deliver": 8388608
+      },
+      "exclude": []
+    },
+    {
+      "id": "production_generated",
+      "path": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110",
+      "resolved_path": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110",
+      "kind": "directory",
+      "filesystem": "production",
+      "peak_bytes": {
+        "prepare": 149889024,
+        "compile": 393000000,
+        "verify": 393000000,
+        "deliver": 393000000
+      },
+      "exclude": []
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/run/lumo-host-current-20261130/scripts/build_unified_apk.sh",
+      "sha256": "3f9de05c485b32e931370a9ff2403b6056c71d5802609c69fdd323168dffff03"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/scripts/verify_unified_apk.py",
+      "sha256": "8089083e35978c701a4694a7f189beee2c91c076d78d51af1909d4f275427620"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/scripts/verify_test_apk_candidate.py",
+      "sha256": "d4e332104c0bfc18179be7d19fcd2086accb51ed1cdf1c01c2a1345bd049c80b"
+    },
+    {
+      "path": "/run/lumo-host-current-20261130/scripts/export_embedded_game.py",
+      "sha256": "eb4b2928ca7b2d253f51f16cc32a37679c1baddd76b95b8952c872aa56faf281"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPlugin.kt",
+      "sha256": "db23d38808607fc5bdf17d05309ae74dc6441252d110a08d9b893ef25f89808c"
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/gradle-user-home/gradle.properties",
+      "sha256": "02cb956225628558e9eb34ca4d435df0a7fd859eae10b367fd42680932425f46"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/game-policy/local-output-budget-20261130/tools/local_apk/output_budget.py",
+      "sha256": "7477f8f5a88fe4eda24a9ec42607879ed74b5de2e53fe6d64d3b88a8e77d4829"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/game-policy/local-output-budget-20261130/tools/local_apk/run_monitored_apk.py",
+      "sha256": "8c09f5d1bede199ac73b246ed73f6997cc1ea598445e2800f74a586572c3844e"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/game-policy/local-output-budget-20261130/tools/local_apk/flutter_phase_adapter.py",
+      "sha256": "d62898f3a80bc9fb6fdd8e81e4fe3eb01cc614c91106d5a8f60744ff027c0a7e"
+    }
+  ]
+}
