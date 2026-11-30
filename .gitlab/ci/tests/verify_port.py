@@ -34,7 +34,9 @@ def main() -> None:
               'source_commit': contract['host_base_commit'], 'native_commit': contract['native_commit'],
               'workflow_blob': contract['workflow_blob'], 'python_files': [], 'yaml_files': [],
               'original_workflow_run_blocks': 0, 'android_action_script_blocks': 0,
-              'embedded_python_blocks': 0, 'adaptations': []}
+              'embedded_python_blocks': 0, 'adaptations': [],
+              'github_only_jobs_not_adapted': ['acceptance-proof'],
+              'gitlab_collector_job': 'publish', 'dual_platform_release_accepted': False}
     for path in sorted((PORT / '.gitlab/ci').rglob('*.py')):
         ast.parse(path.read_text(), filename=str(path))
         report['python_files'].append(str(path.relative_to(PORT)))
@@ -43,6 +45,8 @@ def main() -> None:
         report['yaml_files'].append(str(path.relative_to(PORT)))
     subprocess.run(['bash', '-n', str(PORT / '.gitlab/ci/bootstrap.sh')], check=True)
     for job_name, job in workflow['jobs'].items():
+        if job_name == 'acceptance-proof':
+            continue  # GitHub's API collector is not a GitLab producer step.
         for index, step in enumerate(job['steps']):
             command = step.get('run')
             android = step.get('uses') == 'reactivecircus/android-emulator-runner@v2'
