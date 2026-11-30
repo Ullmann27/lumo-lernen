@@ -1,0 +1,48 @@
+{
+  "schema": "lumo.workshop-flutter-execution/v1",
+  "candidate_commit": "742bf5073038add53c599cab58bfbb24cc296bf7",
+  "candidate_tree": "b60782d13ec7315a1faacb984a61b1c32b7d7b9d",
+  "started_at": "2026-11-30T14:01:53.154052+00:00",
+  "command": [
+    "/workspace/library-files/lumo-production-a5882150/flutter/bin/flutter",
+    "--no-version-check",
+    "--suppress-analytics",
+    "test",
+    "--no-pub",
+    "--concurrency=1",
+    "--reporter=expanded",
+    "--timeout=45s",
+    "test/learning/learning_workshop_catalog_test.dart",
+    "test/learning/learning_workshop_math_coverage_test.dart",
+    "test/learning/learning_workshop_models_test.dart",
+    "test/learning/learning_workshop_place_value_continuity_test.dart",
+    "test/learning/learning_workshop_navigation_test.dart"
+  ],
+  "working_directory": "/run/lumo-workshop-tests-0530175-20261130",
+  "preflight_available_bytes": 2943332352,
+  "process_pss_budget_bytes": 2147483648,
+  "output_budget_bytes": 402653184,
+  "global_reserve_bytes": 536870912,
+  "status": "blocked",
+  "apk_runtime_checked": false,
+  "release_accepted": false,
+  "supervisor_sha256": "76960585525f617ad9a0680aadeaa581f1e67f98a77a553595b9ebc40148c3bb",
+  "flutter_launcher_sha256": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+  "source_count": 1169,
+  "error": "RuntimeError: Insufficient free RAM: 2943332352 < reservation 3087007744",
+  "source_hashes_unchanged": true,
+  "elapsed_seconds": 0.03714326699991943,
+  "finished_at": "2026-11-30T14:01:53.191817+00:00",
+  "peak_observed_pss_bytes": 0,
+  "peak_observed_rss_bytes": 0,
+  "minimum_available_bytes": 2943332352,
+  "peak_output_bytes": 0,
+  "source-before.json": {
+    "bytes": 137462,
+    "sha256": "72f0fa5a1e99314e5fc4edca054c38bf93612e9f6fcf9d737c1f1e95e596316d"
+  },
+  "resources.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}
