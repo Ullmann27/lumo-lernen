@@ -1,0 +1,42 @@
+{
+  "source_commit": "8e126427eba231945fd5434fe63c06f49d12f4e7",
+  "source_tree": "0d5cadfd1ac71b8f52b86f9a2b57fa7a2c0b796b",
+  "status": "SOURCE_METADATA_VERIFIED",
+  "checks": [
+    {
+      "name": "remote-source",
+      "command": [
+        "python3",
+        "scripts/verify_test_apk_candidate.py",
+        "source",
+        "--expected-commit",
+        "8e126427eba231945fd5434fe63c06f49d12f4e7",
+        "--out",
+        "/workspace/scratch/a5882150dbbb/request-coherence-evidence/remote-source.json"
+      ],
+      "started_at": "2026-11-30T12:05:25.399684+00:00",
+      "elapsed_seconds": 0.04668305899940606,
+      "returncode": 0
+    },
+    {
+      "name": "remote-regressions",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_verify_test_apk_candidate.py",
+        "-v"
+      ],
+      "started_at": "2026-11-30T12:05:25.446369+00:00",
+      "elapsed_seconds": 0.42078475299967977,
+      "returncode": 0
+    }
+  ],
+  "binary_built": false,
+  "release_accepted": false,
+  "scope": "Original unmodified source gate and18 existing synthetic regression cases; no APK or Android/dual-provider acceptance."
+}
