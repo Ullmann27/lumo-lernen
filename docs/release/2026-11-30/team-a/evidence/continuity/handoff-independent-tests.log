@@ -1,0 +1,20 @@
+test_actual_hidden_worktree_changes_block_export (test_local_first_handoff.ProjectHandoffTests.test_actual_hidden_worktree_changes_block_export) ... ok
+test_existing_transfer_branch_is_preserved (test_local_first_handoff.ProjectHandoffTests.test_existing_transfer_branch_is_preserved) ... ok
+test_full_transfer_preserves_original_commit_without_checkout (test_local_first_handoff.ProjectHandoffTests.test_full_transfer_preserves_original_commit_without_checkout) ... ok
+test_identity_environment_blocks_export_and_import (test_local_first_handoff.ProjectHandoffTests.test_identity_environment_blocks_export_and_import) ... ok
+test_import_preserves_hidden_dirty_index_and_worktree (test_local_first_handoff.ProjectHandoffTests.test_import_preserves_hidden_dirty_index_and_worktree) ... ok
+test_import_rejects_replace_refs_without_touching_existing_work (test_local_first_handoff.ProjectHandoffTests.test_import_rejects_replace_refs_without_touching_existing_work) ... ok
+test_incremental_transfer_preserves_base_and_tree (test_local_first_handoff.ProjectHandoffTests.test_incremental_transfer_preserves_base_and_tree) ... ok
+test_modified_manifest_is_rejected (test_local_first_handoff.ProjectHandoffTests.test_modified_manifest_is_rejected) ... ok
+test_real_graft_blocks_export_before_output (test_local_first_handoff.ProjectHandoffTests.test_real_graft_blocks_export_before_output) ... ok
+test_real_replace_ref_blocks_project_identity_and_export (test_local_first_handoff.ProjectHandoffTests.test_real_replace_ref_blocks_project_identity_and_export) ... ok
+test_shallow_source_remains_rejected (test_local_first_handoff.ProjectHandoffTests.test_shallow_source_remains_rejected) ... ok
+test_shared_source_full_bundle_is_independently_reconstructed (test_local_first_handoff.ProjectHandoffTests.test_shared_source_full_bundle_is_independently_reconstructed) ... ok
+test_stale_source_export_rejected (test_local_first_handoff.ProjectHandoffTests.test_stale_source_export_rejected) ... ok
+test_wrong_project_export_rejected_before_writing (test_local_first_handoff.ProjectHandoffTests.test_wrong_project_export_rejected_before_writing) ... ok
+test_wrong_requested_commit_is_rejected (test_local_first_handoff.ProjectHandoffTests.test_wrong_requested_commit_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.241s
+
+OK

@@ -1,0 +1,609 @@
+{
+  "host": {
+    "commit": "cd0f473ef172707299dfc5d5035892950e0bfe3f",
+    "tree": "caac23319df162a81aaacee700d7ee736adc799d",
+    "parents": [
+      "f74c12cba05c5de440f28b4f32976c6eae84526c",
+      "2f8c667041303768eedf3cf308c98bc511a7101e"
+    ],
+    "base": "2f8c667041303768eedf3cf308c98bc511a7101e",
+    "merge_base": "2f8c667041303768eedf3cf308c98bc511a7101e",
+    "status": "ahead",
+    "commits": [
+      "f74c12cba05c5de440f28b4f32976c6eae84526c",
+      "cd0f473ef172707299dfc5d5035892950e0bfe3f"
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/dual-platform-release-guard.yml",
+        "blob": "498af292349a4b1d37195bdd8df7be8b9beccc8f",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 3419,
+          "sha256": "1f0365a840c4bb9230bab563d83493139df4c591998aad15afc4adca8cb4787b",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": ".gitlab/ci/dual-platform-provenance.yml",
+        "blob": "d5eaafa3fe6f175288e40d6b4f9fe3953308d580",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 1279,
+          "sha256": "10b3cead0cf7ca5e4e15142f484d9dc884af722ac152e11dc63d5e0b93ff11f5",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "9e9f49fabe19fded7870f51b25c94d14f358e135",
+        "status": "modified",
+        "additions": 27,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 13747,
+          "sha256": "c69bf1250742e15d34d2dcbd148ac61476400bd2042b2469e5ac232ffdb24f13",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "CLAUDE.md",
+        "blob": "e345782992ddd6ec94fee8a641d8cb8e445bc209",
+        "status": "modified",
+        "additions": 22,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 3104,
+          "sha256": "943ebd7969ce9f8ba9f37557d7e1409666e21201f797f6c87ddc3ce28a959487",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "config/lumo-continuity.json",
+        "blob": "762ecf56f32c0d58d6b7fdc2b8f8ba24b66e1bea",
+        "status": "added",
+        "additions": 49,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 2103,
+          "sha256": "91d3c213f5cbec4ea0678f47fc067da93be694cfede909a81f10c8dfa2944306",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "docs/CONTINUITY_ZERO_STAND.md",
+        "blob": "f74bdd57f65dd6680e7c9a67f37c0ee1a6476477",
+        "status": "added",
+        "additions": 128,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 7808,
+          "sha256": "68f62b08b26ab367a38100e5e76b9f5c896997b26511ac1f8c50816dda7a309c",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "docs/architecture/LUMO_CLOUD_APK_BUILD.md",
+        "blob": "19445a89afaae7704472ef49b733aa824a69eb7d",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 11820,
+          "sha256": "a30c26ca69022bbd05e555fa2b7879196c021d7bd223ebce8387e76296f60b66",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/review-test-receipt.json",
+        "blob": "45ea5c46601d669ebe34cc22c36936f9f3572bdf",
+        "status": "added",
+        "additions": 26,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/review-tests.stderr.log",
+        "blob": "742960e71aa6f87406518624c6f568baa2f7e01b",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/vendor-test-result.json",
+        "blob": "a5702180b2b02d87363edc6c5a4e80fa2b15313f",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/vendor-tests.log",
+        "blob": "effca800fa5890fe5497ef018c5da94e277bbb4d",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0
+      },
+      {
+        "path": "tools/ci/git_identity_guard.py",
+        "blob": "e658a52bcf4c8b638cdd3059073db47c81e0b07b",
+        "status": "added",
+        "additions": 94,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 4745,
+          "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/git_transport.py",
+        "blob": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2",
+        "status": "added",
+        "additions": 266,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 14371,
+          "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/README.md",
+        "blob": "4d3d6438cf61364729839873c9514ed73a9cb128",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 990,
+          "sha256": "26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/git_bridge.py",
+        "blob": "508af90d00a21340e8d9e9de815a76df02ff6b42",
+        "status": "added",
+        "additions": 205,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 10957,
+          "sha256": "1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/test_git_bridge.py",
+        "blob": "035e5eaabbf60d72b870049715fa3ff571e25139",
+        "status": "added",
+        "additions": 125,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 5114,
+          "sha256": "0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_handoff.py",
+        "blob": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4",
+        "status": "added",
+        "additions": 135,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 7181,
+          "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/test_git_transport.py",
+        "blob": "843415074146d4fa7ada66e1a6da369da1b957da",
+        "status": "added",
+        "additions": 183,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 9503,
+          "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/test_local_first_handoff.py",
+        "blob": "6317ec0fc470cceef0cec66594b77d93ec049019",
+        "status": "added",
+        "additions": 176,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 9935,
+          "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127",
+          "git_blob_verified": true
+        }
+      }
+    ]
+  },
+  "native": {
+    "commit": "6025663aac908667c3d4c58d0caf6af54eb5130e",
+    "tree": "eefa9da61f05600140c449936a819763eaa3f9dc",
+    "parents": [
+      "050e962981744dfee9b1cfcbeffb3653ed854b6d"
+    ],
+    "base": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "merge_base": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "status": "ahead",
+    "commits": [
+      "7d14d6459d05d7c514405cef756b9ed63e67f896",
+      "050e962981744dfee9b1cfcbeffb3653ed854b6d",
+      "6025663aac908667c3d4c58d0caf6af54eb5130e"
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/dual-platform-contract.yml",
+        "blob": "6aa8020d406b8c0b1c981a5755f7df4e5a4edf7e",
+        "status": "modified",
+        "additions": 14,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 3491,
+          "sha256": "6495420d71745aa697fcaf2a05745929c2b83ebb8216a749637a6f7f3159af5a",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": ".gitlab/ci/dual-native.yml",
+        "blob": "84d9970c79c947037a9c9547e014591123ec40d4",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 4053,
+          "sha256": "002e8e6165377376c303a5c2023ec2b61aac036fffb13bed96bf3facb853a11d",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "763b6560c69434377fcf5be3e34c7d92c0739627",
+        "status": "modified",
+        "additions": 28,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 10697,
+          "sha256": "67198524f1f2b3d9141d04f0e12246d4f64595d5e8d1eca3c52f7e9da1716cc3",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "ARCHITEKTUR_INDEX.md",
+        "blob": "66ab83b6a4c6bac7762d6dfa83d009ad16f62468",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 2857,
+          "sha256": "e8f84a02dd03ad3fd24dceb40f09cb4b132b7309303e96ad0a7434f4d6b67fb0",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "CLAUDE.md",
+        "blob": "21c97050ac1b092e7194a97c2fb86825a1a5ec81",
+        "status": "modified",
+        "additions": 96,
+        "deletions": 608,
+        "local_readback": {
+          "bytes": 5841,
+          "sha256": "5407cb6a697408aa80861bbaaf6e94aa0623256ed17cd97e52a6ebb6b7641182",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "config/lumo-continuity.json",
+        "blob": "120bf2ec62d7cb1da2a3df36289fd475eba45a1f",
+        "status": "added",
+        "additions": 274,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 11238,
+          "sha256": "37ced18f60f71d5458d78b8051bd571b109406d2e18d1807256806161aa3459b",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "docs/CONTINUITY_ZERO_STAND.md",
+        "blob": "2f409b3a3bdacd6a1287c663c35c39511275b46e",
+        "status": "added",
+        "additions": 276,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 16020,
+          "sha256": "26053877fde97385a9c3a0b8d91c6c0417b1f94547e5bf8d528e97fdb36fffb9",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/adb-result.json",
+        "blob": "c6d81bdeae2dc5da2abb83c0c6096754053a65bc",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/adb-stderr.txt",
+        "blob": "eddb8321eb1df2b57fdde0dc73f4943f52481b0a",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/adb-stdout.txt",
+        "blob": "8213a914203d971770166c2b15c022f2887de4c7",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/evidence-manifest.json",
+        "blob": "eaa0a6aa35bbaf39bdfdec31de0c51e42ed7cefb",
+        "status": "added",
+        "additions": 105,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/exact-tool-reuse.json",
+        "blob": "a6594fa9e52bd8fee81b7f4cbc6e88e530a8677a",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/host-import-receipt.json",
+        "blob": "1efecfef1f3d2de90812f750175c785210c14f96",
+        "status": "added",
+        "additions": 120,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/motor-capture.wav.gz",
+        "blob": "5e4bd90e0139e1104b3fd0df0ad78f265e0f1bbf",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/motor-probe.gd",
+        "blob": "c3a049be6f751ef1dd5cc1622ec71ef26d2e1f59",
+        "status": "added",
+        "additions": 254,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/motor-result.json",
+        "blob": "1b33764999032fc4e2af9af603566a55d50dd3c6",
+        "status": "added",
+        "additions": 10,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/motor.log",
+        "blob": "785148e2b93f3d0b6ead9f88954361e9e1e15bdb",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-boot-runtime.json",
+        "blob": "759612a16ddbe0f9a56adf3ec00b5d749e5307f0",
+        "status": "added",
+        "additions": 142,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-candidate.json",
+        "blob": "f8ff2cb14660be439fbff2fd4ac306eb2d7c4ade",
+        "status": "added",
+        "additions": 407,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-producer-result.json",
+        "blob": "762b0bebc2bef71337d55046ce8db4dc409adcd6",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-producer-running.json",
+        "blob": "225994a4b2029bcd6c6944ab2c3b99f2f35fcaeb",
+        "status": "added",
+        "additions": 24,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-producer.log.gz",
+        "blob": "af76ca3ed4d9a05f8dc0567f595aa19373ae9ba6",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/native-source-sidecar.json",
+        "blob": "d16060df8d075aa5f43d593c82bd2a42eb9f1c71",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/own-checkout-cleanup.json",
+        "blob": "bbb6c130db3d85095437b7d9b144c3a0ce3b8235",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/own-checkout-inventory-verification.json",
+        "blob": "00c147025cdc2c0fe8e02f5a26dd6e5a2e763e4e",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/review-test-receipt.json",
+        "blob": "45ea5c46601d669ebe34cc22c36936f9f3572bdf",
+        "status": "added",
+        "additions": 26,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/review-tests.stderr.log",
+        "blob": "742960e71aa6f87406518624c6f568baa2f7e01b",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/source-files.json.gz",
+        "blob": "84606d14fcf4219dbb5428b32e71a1d0d882cd6e",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/vendor-test-result.json",
+        "blob": "a5702180b2b02d87363edc6c5a4e80fa2b15313f",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evidence/continuity-20261130/vendor-tests.log",
+        "blob": "effca800fa5890fe5497ef018c5da94e277bbb4d",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0
+      },
+      {
+        "path": "docs/history/CLAUDE_pre_continuity_20261130.md",
+        "blob": "948e93a2b668350cd5e7700c79b4b53a4d929fa3",
+        "status": "added",
+        "additions": 608,
+        "deletions": 0
+      },
+      {
+        "path": "docs/quality/lumo-defects-20261130.json",
+        "blob": "bd8981d81144d1f101e2b0ac5e0a3c22a7e7d638",
+        "status": "added",
+        "additions": 322,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 17183,
+          "sha256": "fd8c1421f9f4238f1db149da340016011e42cfe87e492c25b290bd57f9d373a1",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/git_identity_guard.py",
+        "blob": "e658a52bcf4c8b638cdd3059073db47c81e0b07b",
+        "status": "added",
+        "additions": 94,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 4745,
+          "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/git_transport.py",
+        "blob": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2",
+        "status": "modified",
+        "additions": 64,
+        "deletions": 4,
+        "local_readback": {
+          "bytes": 14371,
+          "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/README.md",
+        "blob": "4d3d6438cf61364729839873c9514ed73a9cb128",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 990,
+          "sha256": "26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/git_bridge.py",
+        "blob": "508af90d00a21340e8d9e9de815a76df02ff6b42",
+        "status": "added",
+        "additions": 205,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 10957,
+          "sha256": "1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_bridge/test_git_bridge.py",
+        "blob": "035e5eaabbf60d72b870049715fa3ff571e25139",
+        "status": "added",
+        "additions": 125,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 5114,
+          "sha256": "0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/local_first_handoff.py",
+        "blob": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4",
+        "status": "added",
+        "additions": 135,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 7181,
+          "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/test_git_transport.py",
+        "blob": "843415074146d4fa7ada66e1a6da369da1b957da",
+        "status": "modified",
+        "additions": 90,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 9503,
+          "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e",
+          "git_blob_verified": true
+        }
+      },
+      {
+        "path": "tools/ci/test_local_first_handoff.py",
+        "blob": "6317ec0fc470cceef0cec66594b77d93ec049019",
+        "status": "added",
+        "additions": 176,
+        "deletions": 0,
+        "local_readback": {
+          "bytes": 9935,
+          "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127",
+          "git_blob_verified": true
+        }
+      }
+    ]
+  },
+  "archived_claude": {
+    "old_blob": "948e93a2b668350cd5e7700c79b4b53a4d929fa3",
+    "archive_blob": "948e93a2b668350cd5e7700c79b4b53a4d929fa3",
+    "contents_equal": true
+  }
+}

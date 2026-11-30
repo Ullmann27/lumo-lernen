@@ -1,5 +1,7 @@
 # Gemeinsamer nativer LUMO- und Android-Bauweg
 
+Aktuelle Fortsetzung und tatsächliche Artefaktzuordnung: [CONTINUITY_ZERO_STAND.md](../CONTINUITY_ZERO_STAND.md). Die Commit- und Statusangaben des folgenden ursprünglichen Architekturtexts bleiben historische Kontrollpunkte.
+
 Stand: 30.11.2026. Dieser Anschluss erhält den vollständigen Host aus dem
 Fortsetzungsstand `7861021b824f32a08d7e2fecbfb9fea4adf65432` einschließlich seiner
 13 Pflichtbereiche, Abschlussprüfungen und Konfliktauflösung. Er vergibt keine

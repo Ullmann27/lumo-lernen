@@ -10,6 +10,9 @@ dual-platform-source-provenance:
     - apt-get install -y --no-install-recommends git ca-certificates
     - python3 .gitlab/ci/checkout_canonical.py
   script:
+    - python3 -m unittest discover -s tools/ci -p test_git_transport.py -v
+    - python3 -m unittest discover -s tools/ci -p test_local_first_handoff.py -v
+    - python3 -m unittest discover -s tools/ci/local_first_bridge -p test_git_bridge.py -v
     - python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
     - >-
       python3 tools/ci/source_parity.py

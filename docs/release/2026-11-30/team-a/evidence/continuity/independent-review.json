@@ -1,0 +1,60 @@
+{
+  "schema": "lumo.independent-continuity-review/v1",
+  "reviewed_at": "2026-11-30T21:45:03.701349+00:00",
+  "reviewer": "/root/games_integration_audit",
+  "subject": {
+    "host": {
+      "commit": "cd0f473ef172707299dfc5d5035892950e0bfe3f",
+      "tree": "caac23319df162a81aaacee700d7ee736adc799d",
+      "base": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "merge_base": "2f8c667041303768eedf3cf308c98bc511a7101e"
+    },
+    "native": {
+      "commit": "6025663aac908667c3d4c58d0caf6af54eb5130e",
+      "tree": "eefa9da61f05600140c449936a819763eaa3f9dc",
+      "base": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "merge_base": "9616e292c468cea6022351d0eae527248b30d3bf"
+    }
+  },
+  "reviewed_diff_paths": 59,
+  "verified_materialized_text_blobs": 31,
+  "shared_helper_files_byte_identical": 8,
+  "ci_changes_additive_only": true,
+  "existing_gate_weakening_found": false,
+  "new_p0_p1_found": false,
+  "integration_condition": "Clarify historical checkpoints and current Render-first instruction; preserve all current runtime changes and gates in a three-way integration.",
+  "tests_passed": 39,
+  "skipped_tests": 0,
+  "remote_mutations": false,
+  "root_mutations": false,
+  "git_promisor_downloads": false,
+  "heavy_compilers": false,
+  "full_native_or_host_acceptance": false,
+  "release_accepted": false,
+  "files": {
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "f41176403925d19bb7b34287f02d1e26854dce0ee2e101d20120274cd6b0d19a",
+      "bytes": 9183
+    },
+    "exact-source-review-inputs.json": {
+      "sha256": "b123daadaca0c23475e689fbe58399da327dafbdd07aac7c681a6c21371dd436",
+      "bytes": 19789
+    },
+    "independent-test-results.json": {
+      "sha256": "f1d74dfc0b806fce0384adfb12193ccae12ca49b9344f058f6341b1335824794",
+      "bytes": 1317
+    },
+    "transport-independent-tests.log": {
+      "sha256": "ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1",
+      "bytes": 2365
+    },
+    "handoff-independent-tests.log": {
+      "sha256": "c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62",
+      "bytes": 2373
+    },
+    "vendor-independent-tests.log": {
+      "sha256": "516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944",
+      "bytes": 881
+    }
+  }
+}
