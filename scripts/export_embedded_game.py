@@ -519,6 +519,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=ROOT / 'build/godot-source')
     parser.add_argument('--godot', default=shutil.which('godot') or 'godot')
+    parser.add_argument('--native-candidate', type=Path,
+                        help='Import unchanged PCK bytes from the exact native candidate producer')
     args = parser.parse_args()
-    export(args.repo.resolve(), args.godot)
+    if args.native_candidate is not None:
+        from lumo_native_candidate import import_candidate
+        receipt = import_candidate(ROOT, args.repo, args.native_candidate)
+        bundle_notices(ROOT, args.repo.resolve())
+        print(json.dumps(receipt))
+    else:
+        export(args.repo.resolve(), args.godot)
 
