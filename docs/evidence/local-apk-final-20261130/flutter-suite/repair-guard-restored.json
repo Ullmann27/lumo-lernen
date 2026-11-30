@@ -1,0 +1,7 @@
+{
+  "finished_at": "2026-11-30T10:01:01.576323+00:00",
+  "exit_code": 0,
+  "sha256": "aec3ad4443ddaa4f988307bd5d5321c3d33c529e3dae60b4de941b70545a0413",
+  "source_base": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+  "change": "Remove optional legacy debug artifact uploader to match the existing unchanged repair guard."
+}

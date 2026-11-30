@@ -1,0 +1,41 @@
+00:00 +0: loading /workspace/library-files/lumo-production-a5882150/host/test/qa/lernmodul_pruefmatrix_test.dart
+00:00 +0: Prüfmatrix stimmt mit docs/qa überein
+00:00 +0 -1: Prüfmatrix stimmt mit docs/qa überein [E]
+  Expected: empty
+    Actual: [
+              '- Lernhub;1;Mathematik;Mengenvergleich;learning-unit-Mathematik-Mengenvergleich;ZahlenBis10Screen;eigenes Lernmodul;–;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Zahl in Worten;learning-unit-Mathematik-Zahl in Worten;Übung Mathematik/Zahl in Worten;MathTaskTemplates g1_number_word;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Zahlenstrahl;learning-unit-Mathematik-Zahlenstrahl;Übung Mathematik/Zahlenstrahl;MathTaskTemplates g1_number_line;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Größer, kleiner, gleich;learning-unit-Mathematik-Größer, kleiner, gleich;Übung Mathematik/Größer, kleiner, gleich;LumoAdventureTasks (abenteuer-Größer, kleiner, gleich);Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Plus bis 10;learning-unit-Mathematik-Plus bis 10;PlusBis10Screen;eigenes Lernmodul;–;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Minus bis 10;learning-unit-Mathematik-Minus bis 10;MinusBis10Screen;eigenes Lernmodul;–;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Plus bis 20;learning-unit-Mathematik-Plus bis 20;Übung Mathematik/Plus bis 20;MathTaskTemplates g1_add_20;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Minus bis 20;learning-unit-Mathematik-Minus bis 20;Übung Mathematik/Minus bis 20;MathTaskTemplates g1_sub_20;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Zahlenmauer;learning-unit-Mathematik-Zahlenmauer;Übung Mathematik/Zahlenmauer;LumoAdventureTasks (abenteuer-Zahlenmauer);Mathematik;ok;Vertiefung',
+              '- Lernhub;1;Mathematik;Geld;learning-unit-Mathematik-Geld;Übung Mathematik/Geld;MathTaskTemplates g1_money_more;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Marktstand;learning-unit-Mathematik-Marktstand;Übung Mathematik/Marktstand;LumoAdventureTasks (abenteuer-Marktstand);Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Zeit;learning-unit-Mathematik-Zeit;Übung Mathematik/Zeit;MathTaskTemplates g1_day_hours;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Geometrie Formen;learning-unit-Mathematik-Geometrie Formen;FormenScreen;eigenes Lernmodul;–;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Formen Nachzeichnen;learning-unit-Mathematik-Formen Nachzeichnen;Übung Mathematik/Formen Nachzeichnen;MathTaskTemplates g1_trace_square+g1_trace_circle+g1_trace_triangle;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Symmetrie;learning-unit-Mathematik-Symmetrie;Übung Mathematik/Symmetrie;MathTaskTemplates g1_symmetry;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Textaufgaben;learning-unit-Mathematik-Textaufgaben;Übung Mathematik/Textaufgaben;MathTaskTemplates g1_word_problem;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Rechengeschichten;learning-unit-Mathematik-Rechengeschichten;Übung Mathematik/Rechengeschichten;LumoAdventureTasks (abenteuer-Rechengeschichten);Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Mathematik;Platzhalter-Rätsel;learning-unit-Mathematik-Platzhalter-Rätsel;Übung Mathematik/Platzhalter-Rätsel;LumoAdventureTasks (abenteuer-Platzhalter-Rätsel);Mathematik;ok;Vertiefung',
+              '- Lernhub;1;Mathematik;Zahlenrätsel;learning-unit-Mathematik-Zahlenrätsel;Übung Mathematik/Zahlenrätsel;LumoAdventureTasks (abenteuer-Zahlenrätsel);Mathematik;ok;Vertiefung',
+              '- Lernhub;1;Mathematik;Strichlisten und Tabellen;learning-unit-Mathematik-Strichlisten und Tabellen;Übung Mathematik/Strichlisten und Tabellen;MathTaskTemplates g1_tally_to_table;Mathematik;ok;Schulwissen',
+              '- Lernhub;1;Deutsch;Buchstaben-Lautierung;learning-unit-Deutsch-Buchstaben-Lautierung;Übung Deutsch/Buchstaben-Lautierung;GermanTaskTemplates g1_letter_sound;Deutsch;ok;Schulwissen',
+              '- Lernhub;1;Deutsch;Reime;learning-unit-Deutsch-Reime;Übung Deutsch/Reime;GermanTaskTemplates g1_rhyme;Deutsch;ok;Schulwissen',
+              '- Lernhub;1;Deutsch;Anfangslaute;learning-unit-Deutsch-Anfangslaute;Übung Deutsch/Anfangslaute;GermanTaskTemplates g1_start_sound;Deutsch;ok;Schulwissen',
+              '- Lernhub;1;Deutsch;Endlaute;learning-unit-Deutsch-Endlaute;Übung Deutsch/Endlaute;GermanTaskTemplates g1_end_sound;Deutsch;ok;Schulwissen',
+              ...
+            ]
+  Kacheln oder Ziele haben sich geändert. Prüfen und die Matrix neu erzeugen (LUMO_UPDATE_PRUEFMATRIX=1).
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa/lernmodul_pruefmatrix_test.dart 704:5       main.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /workspace/library-files/lumo-production-a5882150/host/test/qa/lernmodul_pruefmatrix_test.dart: Prüfmatrix stimmt mit docs/qa überein

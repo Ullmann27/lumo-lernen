@@ -1,0 +1,10 @@
+00:00 +0: loading /workspace/library-files/lumo-production-a5882150/host/test/qa/lernmodul_pruefmatrix_test.dart
+00:00 +0: Lernhub Klasse 1: jede Kachel öffnet ihr Ziel
+00:05 +1: Lernhub Klasse 2: jede Kachel öffnet ihr Ziel
+00:07 +2: Lernhub Klasse 3: jede Kachel öffnet ihr Ziel
+00:09 +3: Lernhub Klasse 4: jede Kachel öffnet ihr Ziel
+00:11 +4: Tests-Bildschirm: jede Kategorie und Stufe
+00:14 +5: Schularbeit-Karten starten das versprochene Fach
+00:14 +6: Akademie-Themenkatalog und Lernspiel-Stufen
+00:14 +7: Prüfmatrix stimmt mit docs/qa überein
+00:14 +8: All tests passed!

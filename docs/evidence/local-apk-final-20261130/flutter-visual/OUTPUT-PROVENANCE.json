@@ -1,0 +1,37 @@
+{
+  "generated_by": "flutter test on b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+  "source_directory": "visual-evidence",
+  "relocated_without_byte_changes": true,
+  "files": [
+    {
+      "relative_path": "abc_premium_fold_cover_320x780.png",
+      "bytes": 575125,
+      "sha256": "2f070748f1c07327093ec22cb4c262e2d0637517741eb7f2b4e5fa607b0d18da"
+    },
+    {
+      "relative_path": "abc_premium_fold_open_840x760.png",
+      "bytes": 990812,
+      "sha256": "5ba031b501c7c277b31f3277edda74dfac888c7aa68fab8af084e9cd94cd533a"
+    },
+    {
+      "relative_path": "abc_premium_phone_390x844.png",
+      "bytes": 694352,
+      "sha256": "c9bdcaa467d1744aef1adb396c8551ddc2efab6e043e6b9c2e8a557dbf6e49c3"
+    },
+    {
+      "relative_path": "cross_grade_fold_cover_320x780.png",
+      "bytes": 563765,
+      "sha256": "d26a0f3929c8ebeebf292633de6e05b7882eb57fc9b54aae276595281b567a5f"
+    },
+    {
+      "relative_path": "cross_grade_fold_open_840x760.png",
+      "bytes": 1134030,
+      "sha256": "44da85a519cd1194336fc3e2b93d7147b490235368bcce175e11a4472e91e782"
+    },
+    {
+      "relative_path": "cross_grade_phone_390x844.png",
+      "bytes": 386305,
+      "sha256": "5bd5e7ae0e0ed624d9066ab7f913b7a775303699adab9258bdf989d7743fd582"
+    }
+  ]
+}

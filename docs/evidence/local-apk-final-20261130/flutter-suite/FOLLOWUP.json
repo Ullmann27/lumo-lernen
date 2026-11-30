@@ -1,0 +1,212 @@
+{
+  "schema": "lumo.local-flutter-validation-followup/v1",
+  "original_source_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+  "original_source_tree": "14ff4eedbaf8f2e751a323c27855a20189ec99f9",
+  "original_result": {
+    "file": "RESULT.json",
+    "sha256": "251c45b5787699c3ebbd8709886a722873612c9d405a67f43830cc786f968367",
+    "bytes": 2066,
+    "passed": false,
+    "source_unchanged": false,
+    "preserved_without_changes": true
+  },
+  "original_full_flutter_run": {
+    "passed": 4271,
+    "skipped": 193,
+    "failed": 1,
+    "exit_code": 1,
+    "log": "flutter-tests.log",
+    "log_sha256": "265339c7a55035056fc3df1cac3d6c21b9ee056c7785560a5a66dc4da7b6f2f3"
+  },
+  "matrix_followup": {
+    "original_failure": "docs/qa/lernmodul_pruefmatrix.csv was absent in the sparse working copy; the original full log preserves this failure.",
+    "restoration": "Parent restored the existing tracked original CSV without changing test source or generating a replacement expected matrix.",
+    "insufficient_retry": {
+      "log": "matrix-original-materialized.log",
+      "sha256": "a2621164e937a35a3c0d06cacf67039bec05cda751530dc7b216e9d55919a94f",
+      "valid_whole_file_result": false,
+      "reason": "Single-name selection omitted the preceding collection cases required by this file; its original failure remains preserved."
+    },
+    "complete_unchanged_file_retry": {
+      "test_file": "test/qa/lernmodul_pruefmatrix_test.dart",
+      "passed": 8,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "matrix-full-file-restored.log",
+      "log_sha256": "35c30633156e3785c2a83dee5a20fec0c29064e7dd947a5f0333affd9fa38748",
+      "record_sha256": "22462c6d0ca59e6d06c7995757b3bfd543487b3534cf493ec462ea134f71cab6"
+    },
+    "source_binding_limit": "The rerun receipt does not itself record a source commit; this follow-up preserves that limit and does not relabel the original full-suite run as successful."
+  },
+  "repair_guard_followup": {
+    "original_exit_code": 1,
+    "original_log": "repair-guard.log",
+    "original_log_sha256": "f44c76a2ef3f4634447d49315460e8ef888e2e03c7abce633dc50dd36363682a",
+    "issue": "Existing repair guard rejected the optional legacy actions/upload-artifact step in android-debug-apk.yml.",
+    "completed_retry_exit_code": 0,
+    "log": "repair-guard-restored.log",
+    "log_sha256": "aec3ad4443ddaa4f988307bd5d5321c3d33c529e3dae60b4de941b70545a0413",
+    "record_sha256": "14eaa93d1cd2ef866560c89245c1bc95e94ebdfac0d39d971d8235321d1e20dc",
+    "recorded_source_base": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+    "committed_followup_source_reported_by_parent": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "committed_followup_tree_reported_by_parent": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "change": "Remove optional legacy debug artifact uploader to match the existing unchanged repair guard."
+  },
+  "skipped_cases": {
+    "count": 193,
+    "counted_as_passed": false,
+    "classification": "Optional screenshot/capture test cases whose output-directory environment variables (or LUMO_SHOTS presence) were not provided.",
+    "source_analysis_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+    "source_derived_matrix": [
+      {
+        "file": "test/design/app_tour_capture_test.dart",
+        "count": 18,
+        "environment": "LUMO_TOUR_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/denkprofil_knobel_before_after_capture_test.dart",
+        "count": 6,
+        "environment": "LUMO_VISUAL_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/dorfwirtschaft_spielewelt_capture_test.dart",
+        "count": 6,
+        "environment": "LUMO_VILLAGE_CAPTURES",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/flutter_games_2013_capture_test.dart",
+        "count": 10,
+        "environment": "LUMO_FLUTTER_GAMES_CAPTURE",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/guided_learning_runtime_capture_test.dart",
+        "count": 6,
+        "environment": "LUMO_GUIDED_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/iq_capture_test.dart",
+        "count": 5,
+        "environment": "LUMO_TOUR_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/learning_adventure_capture_test.dart",
+        "count": 80,
+        "environment": "LUMO_LEARNING_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/lumo_companion_runtime_capture_test.dart",
+        "count": 2,
+        "environment": "LUMO_COMPANION_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/lumo_modernization_capture_test.dart",
+        "count": 36,
+        "environment": "LUMO_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/lumo_spatial_reading_capture_test.dart",
+        "count": 3,
+        "environment": "LUMO_SPATIAL_CAPTURES",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/memory_optik_capture_test.dart",
+        "count": 5,
+        "environment": "LUMO_STREAM_E_CAPTURE",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/nextgen_navigation_capture_test.dart",
+        "count": 10,
+        "environment": "LUMO_NAVIGATION_CAPTURES",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/design/teacher_demo_shots_test.dart",
+        "count": 3,
+        "environment": "LUMO_SHOTS",
+        "condition": "skip when environment lacks this key"
+      },
+      {
+        "file": "test/fox_living/lumo_rig_stress_capture_test.dart",
+        "count": 1,
+        "environment": "LUMO_RIG_STRESS",
+        "condition": "skip when capture-directory environment value is null"
+      },
+      {
+        "file": "test/tutoring/tutoring_flow_connection_test.dart",
+        "count": 2,
+        "environment": "LUMO_TUTORING_CAPTURE_DIR",
+        "condition": "skip when capture-directory environment value is null"
+      }
+    ],
+    "attribution_limit": "The concurrent expanded reporter can display another running test's label while its global skip counter advances. This classification is derived from the exact b58 test source and matches all 193 counts; it is not a fabricated individual-event attribution from those labels."
+  },
+  "limitations": [
+    "No new complete Flutter-suite rerun was performed.",
+    "Original RESULT.json passed=false and source_unchanged=false remain unchanged.",
+    "Eight repeated matrix cases and 193 skipped captures are not added to the 4271 original passing cases.",
+    "No Android device or cloud-provider acceptance, production APK build, or visual approval is established by these records."
+  ],
+  "original_files": [
+    {
+      "name": "RESULT.json",
+      "bytes": 2066,
+      "sha256": "251c45b5787699c3ebbd8709886a722873612c9d405a67f43830cc786f968367"
+    },
+    {
+      "name": "analyze.log",
+      "bytes": 67209,
+      "sha256": "9505b01255d917143aba717382d45cbd48a05be5eedc56c69b2eb441610311cd"
+    },
+    {
+      "name": "content-audit.log",
+      "bytes": 202,
+      "sha256": "6a5194efe0db288c4c8f2fa7933222a1feef8a69a9c1a861fe08b1c2b9f6df0c"
+    },
+    {
+      "name": "flutter-tests.log",
+      "bytes": 864659,
+      "sha256": "265339c7a55035056fc3df1cac3d6c21b9ee056c7785560a5a66dc4da7b6f2f3"
+    },
+    {
+      "name": "matrix-full-file-restored.json",
+      "bytes": 337,
+      "sha256": "22462c6d0ca59e6d06c7995757b3bfd543487b3534cf493ec462ea134f71cab6"
+    },
+    {
+      "name": "matrix-full-file-restored.log",
+      "bytes": 585,
+      "sha256": "35c30633156e3785c2a83dee5a20fec0c29064e7dd947a5f0333affd9fa38748"
+    },
+    {
+      "name": "matrix-original-materialized.log",
+      "bytes": 5109,
+      "sha256": "a2621164e937a35a3c0d06cacf67039bec05cda751530dc7b216e9d55919a94f"
+    },
+    {
+      "name": "repair-guard-restored.json",
+      "bytes": 323,
+      "sha256": "14eaa93d1cd2ef866560c89245c1bc95e94ebdfac0d39d971d8235321d1e20dc"
+    },
+    {
+      "name": "repair-guard-restored.log",
+      "bytes": 73085,
+      "sha256": "aec3ad4443ddaa4f988307bd5d5321c3d33c529e3dae60b4de941b70545a0413"
+    },
+    {
+      "name": "repair-guard.log",
+      "bytes": 4206,
+      "sha256": "f44c76a2ef3f4634447d49315460e8ef888e2e03c7abce633dc50dd36363682a"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "lumo.local-flutter-validation/v1",
+  "source_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+  "source_tree": "14ff4eedbaf8f2e751a323c27855a20189ec99f9",
+  "started_utc": "2026-11-30T09:39:14.926746+00:00",
+  "steps": [
+    {
+      "name": "content-audit",
+      "command": [
+        "dart",
+        "scripts/audit_content.dart"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-30T09:39:14.926764+00:00",
+      "completed_utc": "2026-11-30T09:39:19.753730+00:00",
+      "log": "content-audit.log",
+      "log_sha256": "6a5194efe0db288c4c8f2fa7933222a1feef8a69a9c1a861fe08b1c2b9f6df0c"
+    },
+    {
+      "name": "repair-guard",
+      "command": [
+        "bash",
+        "scripts/lumo_repair_guard.sh"
+      ],
+      "exit_code": 1,
+      "started_utc": "2026-11-30T09:39:19.754110+00:00",
+      "completed_utc": "2026-11-30T09:39:20.077802+00:00",
+      "log": "repair-guard.log",
+      "log_sha256": "f44c76a2ef3f4634447d49315460e8ef888e2e03c7abce633dc50dd36363682a"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "flutter",
+        "analyze",
+        "--no-fatal-infos",
+        "--no-fatal-warnings"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-30T09:39:20.080144+00:00",
+      "completed_utc": "2026-11-30T09:39:48.687418+00:00",
+      "log": "analyze.log",
+      "log_sha256": "9505b01255d917143aba717382d45cbd48a05be5eedc56c69b2eb441610311cd"
+    },
+    {
+      "name": "flutter-tests",
+      "command": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--reporter=expanded",
+        "--timeout=60s",
+        "--concurrency=2"
+      ],
+      "exit_code": 1,
+      "started_utc": "2026-11-30T09:39:48.688457+00:00",
+      "completed_utc": "2026-11-30T09:51:33.888377+00:00",
+      "log": "flutter-tests.log",
+      "log_sha256": "265339c7a55035056fc3df1cac3d6c21b9ee056c7785560a5a66dc4da7b6f2f3"
+    }
+  ],
+  "apk_build_executed": false,
+  "android_device_executed": false,
+  "source_unchanged": false,
+  "passed": false,
+  "completed_utc": "2026-11-30T09:51:33.934266+00:00"
+}

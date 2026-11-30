@@ -1,0 +1,6 @@
+{
+  "finished_at": "2026-11-30T09:59:13.845895+00:00",
+  "exit_code": 0,
+  "sha256": "35c30633156e3785c2a83dee5a20fec0c29064e7dd947a5f0333affd9fa38748",
+  "note": "Whole unchanged matrix file runs required collection tests before its final comparison. Prior single-name retry omitted collection cases and is not a valid suite result."
+}
