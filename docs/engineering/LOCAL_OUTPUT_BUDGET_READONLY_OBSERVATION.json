@@ -1,14 +1,14 @@
 {
-  "at": "2026-11-30T13:42:16.446454+00:00",
+  "at": "2026-11-30T13:49:50.947089+00:00",
   "scope": "Only read-only resource observation. No builder or Flutter command was executed.",
-  "plan_sha256": "5c5e24e69d3ef48b91122517b70091938d07763fa65a09f07cc356c2c501effb",
+  "plan_sha256": "677d4bd655dcc3fed1f917ebc5d2d8137b342f8338f0a674efe783f5a5423073",
   "observation": {
-    "at_monotonic": 15718.834801816,
-    "mem_available_bytes": 3000844288,
+    "at_monotonic": 16173.335806321,
+    "mem_available_bytes": 2980515840,
     "filesystems": {
       "workspace": {
         "device": 65040,
-        "free_bytes": 264740864,
+        "free_bytes": 263651328,
         "ram_backed": false,
         "reserve_bytes": 250000000
       },
@@ -64,7 +64,7 @@
         },
         "devices": {
           "65040": {
-            "free_bytes": 264740864,
+            "free_bytes": 263651328,
             "reserve_bytes": 250000000,
             "ram_backed": false,
             "remaining_growth_bytes": 84483584,
@@ -102,7 +102,7 @@
         },
         "devices": {
           "65040": {
-            "free_bytes": 264740864,
+            "free_bytes": 263651328,
             "reserve_bytes": 250000000,
             "ram_backed": false,
             "remaining_growth_bytes": 84483584,
@@ -140,7 +140,7 @@
         },
         "devices": {
           "65040": {
-            "free_bytes": 264740864,
+            "free_bytes": 263651328,
             "reserve_bytes": 250000000,
             "ram_backed": false,
             "remaining_growth_bytes": 84483584,
@@ -165,9 +165,10 @@
         "required_mem_available_bytes": 5822519808
       }
     ],
-    "observed_mem_available_bytes": 3000844288,
+    "observed_mem_available_bytes": 2980515840,
     "observed_own_rss_bytes": 0,
     "gradle_exit_observed": false,
+    "credited_private_process_bytes": 0,
     "release_accepted": false,
     "oom_diagnosis": "not_established"
   }

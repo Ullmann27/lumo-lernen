@@ -187,11 +187,15 @@ def observe(plan):
             "filesystems": fs, "allocated_bytes": sizes}
 
 
-def evaluate(plan, observation, phase, own_rss_bytes=0, gradle_exit_observed=False):
+def evaluate(plan, observation, phase, own_rss_bytes=0, gradle_exit_observed=False,
+             credited_process_bytes=0):
     """Reserve every remaining phase; keep Gradle alongside post-build work until observed exit."""
     validate(plan)
     require(phase in PHASES, "Unknown current build phase")
     integer(own_rss_bytes, "observed process RSS")
+    integer(credited_process_bytes, "measured private process memory credit")
+    require(credited_process_bytes <= own_rss_bytes,
+            "Physical process memory credit cannot exceed observed RSS")
     require(type(gradle_exit_observed) is bool, "JVM termination evidence must be explicit")
     require(not gradle_exit_observed or phase in ("verify", "deliver"),
             "A future compiler exit cannot be asserted before Flutter returns")
@@ -224,7 +228,9 @@ def evaluate(plan, observation, phase, own_rss_bytes=0, gradle_exit_observed=Fal
         if stage in ("verify", "deliver") and not gradle_exit_observed:
             process_peak += plan["process_peak_bytes"]["compile"]
         ram_growth = sum(v["remaining_growth_bytes"] for v in devices.values() if v["ram_backed"])
-        memory_required = ram_growth + max(0, process_peak - own_rss_bytes) + plan["memory_reserve_bytes"]
+        # RSS includes shared pages once per process. Only independently
+        # measured private (USS) bytes can reduce the remaining physical need.
+        memory_required = ram_growth + max(0, process_peak - credited_process_bytes) + plan["memory_reserve_bytes"]
         if observation["mem_available_bytes"] < memory_required:
             errors.append("insufficient_shared_ram:" + stage)
         for device, item in devices.items():
@@ -240,6 +246,7 @@ def evaluate(plan, observation, phase, own_rss_bytes=0, gradle_exit_observed=Fal
             "blockers": sorted(set(errors)), "future_phases": results,
             "observed_mem_available_bytes": observation["mem_available_bytes"],
             "observed_own_rss_bytes": own_rss_bytes, "gradle_exit_observed": gradle_exit_observed,
+            "credited_private_process_bytes": credited_process_bytes,
             "release_accepted": False, "oom_diagnosis": "not_established"}
 
 

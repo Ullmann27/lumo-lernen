@@ -28,6 +28,48 @@ def processes():
             continue
     return rows
 
+def private_memory_from_rollup(text, observed_rss):
+    values = {}
+    for line in text.splitlines():
+        fields = line.split()
+        if fields and fields[0] in ("Pss:", "Private_Clean:", "Private_Dirty:"):
+            budget.require(len(fields) == 3 and fields[2] == "kB", "Invalid smaps memory unit")
+            budget.require(fields[0] not in values, "Duplicate smaps memory field")
+            values[fields[0]] = int(fields[1]) * 1024
+    budget.require(set(values) == {"Pss:", "Private_Clean:", "Private_Dirty:"},
+                   "Missing smaps PSS/private-memory observation")
+    budget.require(all(v >= 0 for v in values.values()), "Negative smaps memory observation")
+    pss = values["Pss:"]
+    uss = values["Private_Clean:"] + values["Private_Dirty:"]
+    # USS excludes shared pages entirely. Cap at PSS and the same PID's sampled
+    # RSS as additional protection against non-atomic cross-process samples.
+    return {"pss_bytes": pss, "uss_bytes": uss,
+            "credited_bytes": min(uss, pss, observed_rss)}
+
+
+def process_start(pid):
+    text = Path("/proc", str(pid), "stat").read_text()
+    return int(text[text.rfind(")") + 2:].split()[19])
+
+
+def owned_memory_credit(rows, pids):
+    result = {"pss_bytes": 0, "uss_bytes": 0, "credited_bytes": 0,
+              "missing_pid_observations": []}
+    for pid in pids:
+        try:
+            expected = rows[pid]["start"]
+            budget.require(process_start(pid) == expected, "Process identity changed before smaps")
+            text = Path("/proc", str(pid), "smaps_rollup").read_text()
+            value = private_memory_from_rollup(text, rows[pid]["rss"])
+            budget.require(process_start(pid) == expected, "Process identity changed after smaps")
+            for key in ("pss_bytes", "uss_bytes", "credited_bytes"):
+                result[key] += value[key]
+        except (OSError, ValueError, KeyError, budget.BudgetError):
+            # Missing/inaccessible/recycled identities receive zero credit.
+            result["missing_pid_observations"].append(pid)
+    return result
+
+
 def resource_snapshot():
     memory = {}
     for line in Path("/proc/meminfo").read_text().splitlines():
@@ -76,6 +118,17 @@ def stop_owned(observed, child_pid, sig):
                 os.kill(pid, sig)
         except ProcessLookupError:
             pass
+
+def stop_original_child(child, observed, sig):
+    try:
+        stop_owned(observed, child.pid, sig)
+    finally:
+        # The actual Popen child remains our responsibility even if /proc was
+        # unavailable immediately after launch. Popen checks its own wait status;
+        # it must not be replaced with an unbound numeric-PID kill.
+        if child.poll() is None:
+            child.send_signal(sig)
+
 
 def start_original_builder(plan, command, cwd, env, log):
     # This admission check precedes the only Popen that starts the original builder.
@@ -151,13 +204,13 @@ def main():
     with (CONTROL / "build.log").open("xb", buffering=0) as log, \
          (CONTROL / "resources.jsonl").open("x") as resources:
         child = start_original_builder(plan, command, HOST, env, log)
-        root_identity = processes().get(child.pid)
-        budget.require(root_identity is not None and root_identity["ppid"] == os.getpid(),
-                       "Cannot bind the original child PID/start identity")
-        observed[child.pid] = root_identity["start"]
-        print(json.dumps({"status": "original_builder_started", "pid": child.pid,
-                          "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"]}), flush=True)
         try:
+            root_identity = processes().get(child.pid)
+            budget.require(root_identity is not None and root_identity["ppid"] == os.getpid(),
+                           "Cannot bind the original child PID/start identity")
+            observed[child.pid] = root_identity["start"]
+            print(json.dumps({"status": "original_builder_started", "pid": child.pid,
+                              "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"]}), flush=True)
             while True:
                 rows = processes()
                 pids = owned(rows, child.pid, observed)
@@ -175,6 +228,7 @@ def main():
                     "host_commit": CONFIG["host_commit"], "nonce": CONFIG["nonce"],
                     "seen_gradle_identities": sorted(seen_gradle)})
                 rss = sum(rows[pid]["rss"] for pid in pids)
+                memory_credit = owned_memory_credit(rows, pids)
                 peak = max(peak, rss)
                 minimum = min(minimum, sample["mem_available_bytes"])
                 try:
@@ -186,12 +240,14 @@ def main():
                     # remaining complete copies even while a destination is partial.
                     plan = budget.load_plan(args.budget_plan, args.budget_plan_sha256)
                     assessment = budget.evaluate(plan, budget.observe(plan), phase["phase"], rss,
-                                                 phase["gradle_exit_observed"])
+                                                 phase["gradle_exit_observed"],
+                                                 credited_process_bytes=memory_credit["credited_bytes"])
                 except (budget.BudgetError, OSError, ValueError, KeyError, TypeError) as error:
                     assessment = {"allowed": False, "blockers": ["budget_observation_invalid"],
                                   "error": str(error), "release_accepted": False}
                 sample.update({"at": now(), "own_observed_rss_bytes": rss,
-                               "own_observed_pids": sorted(pids), "output_budget": assessment})
+                               "own_observed_pids": sorted(pids), "process_memory_credit": memory_credit,
+                               "output_budget": assessment})
                 resources.write(json.dumps(sample) + "\n")
                 resources.flush()
                 if not phase_reported and (CONTROL / "native-consumed.json").is_file():
@@ -207,13 +263,13 @@ def main():
                     blocked = "remaining_output_or_process_budget_unavailable" if not assessment["allowed"] else "resource_floor_reached"
                     stopping_at = time.monotonic()
                     if not ended:
-                        stop_owned(observed, child.pid, signal.SIGTERM)
+                        stop_original_child(child, observed, signal.SIGTERM)
                     print(json.dumps({"status": "observed_budget_block", "reason": blocked,
                                       "builder_already_ended": ended, "resources": sample}), flush=True)
                 if ended:
                     break
                 if stopping_at is not None and time.monotonic() - stopping_at > 8:
-                    stop_owned(observed, child.pid, signal.SIGKILL)
+                    stop_original_child(child, observed, signal.SIGKILL)
                 if time.monotonic() - last_heartbeat >= 30:
                     last_heartbeat = time.monotonic()
                     print(json.dumps({"status": "observing", "own_rss_bytes": rss,
@@ -221,17 +277,17 @@ def main():
                                       "workspace_free_bytes": sample["free_bytes"]["/workspace"]}), flush=True)
                 time.sleep(2)
         except BaseException:
-            stop_owned(observed, child.pid, signal.SIGTERM)
+            stop_original_child(child, observed, signal.SIGTERM)
             raise
         finally:
             if child.poll() is None:
                 try:
                     child.wait(timeout=8)
                 except subprocess.TimeoutExpired:
-                    stop_owned(observed, child.pid, signal.SIGKILL)
+                    stop_original_child(child, observed, signal.SIGKILL)
                     child.wait(timeout=8)
             # Normal tool exit may leave an owned idle Kotlin/Gradle child.
-            stop_owned(observed, child.pid, signal.SIGTERM)
+            stop_original_child(child, observed, signal.SIGTERM)
     result = {"schema": "lumo.observed-original-apk-build/v1", "started_at": started,
               "finished_at": now(), "exit_code": child.returncode, "infrastructure_block": blocked,
               "observer_exit_code": monitored_exit_code(child.returncode, blocked),

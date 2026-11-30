@@ -275,6 +275,56 @@ class OutputBudgetTests(unittest.TestCase):
             monitor.stop_owned(observed, 42, 15)
             kill.assert_not_called()
 
+    def test_rss_without_private_memory_measurement_never_reduces_reserve(self):
+        plan, observed = fixture()
+        zero = budget.evaluate(plan, observed, "compile")
+        rss = budget.evaluate(plan, observed, "compile", own_rss_bytes=2_000_000_000)
+        self.assertEqual(zero["future_phases"][0]["required_mem_available_bytes"],
+                         rss["future_phases"][0]["required_mem_available_bytes"])
+        self.assertEqual(rss["credited_private_process_bytes"], 0)
+
+    def test_two_processes_cannot_credit_shared_pages_twice(self):
+        rows = {10: {"start": 1, "rss": 1024 * 1024}, 11: {"start": 1, "rss": 1024 * 1024}}
+        text = "Pss: 768 kB\nPrivate_Clean: 256 kB\nPrivate_Dirty: 256 kB\n"
+        with mock.patch.object(monitor, "process_start", return_value=1), \
+             mock.patch.object(monitor.Path, "read_text", return_value=text):
+            credit = monitor.owned_memory_credit(rows, {10, 11})
+        self.assertEqual(credit["pss_bytes"], 1536 * 1024)
+        self.assertEqual(credit["credited_bytes"], 1024 * 1024)
+        plan, observed = fixture()
+        baseline = budget.evaluate(plan, observed, "compile")
+        actual = budget.evaluate(plan, observed, "compile", own_rss_bytes=2 * 1024 * 1024,
+                                 credited_process_bytes=credit["credited_bytes"])
+        self.assertEqual(baseline["future_phases"][0]["required_mem_available_bytes"] -
+                         actual["future_phases"][0]["required_mem_available_bytes"], 1024 * 1024)
+
+    def test_inaccessible_smaps_gives_zero_credit(self):
+        with mock.patch.object(monitor, "process_start", return_value=1), \
+             mock.patch.object(monitor.Path, "read_text", side_effect=PermissionError):
+            credit = monitor.owned_memory_credit({10: {"start": 1, "rss": 1024}}, {10})
+        self.assertEqual(credit["credited_bytes"], 0)
+        self.assertEqual(credit["missing_pid_observations"], [10])
+
+    def test_process_identity_changed_during_smaps_gives_zero_credit(self):
+        text = "Pss: 1 kB\nPrivate_Clean: 1 kB\nPrivate_Dirty: 0 kB\n"
+        with mock.patch.object(monitor, "process_start", side_effect=[1, 2]), \
+             mock.patch.object(monitor.Path, "read_text", return_value=text):
+            credit = monitor.owned_memory_credit({10: {"start": 1, "rss": 1024}}, {10})
+        self.assertEqual(credit["credited_bytes"], 0)
+
+    def test_memory_credit_cannot_exceed_same_sample_rss(self):
+        plan, observed = fixture()
+        with self.assertRaises(budget.BudgetError):
+            budget.evaluate(plan, observed, "compile", own_rss_bytes=100,
+                            credited_process_bytes=101)
+
+    def test_unreadable_proc_cleanup_still_terminates_the_actual_popen_child(self):
+        child = mock.Mock(pid=42); child.poll.return_value = None
+        with mock.patch.object(monitor, "stop_owned", side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                monitor.stop_original_child(child, {}, 15)
+        child.send_signal.assert_called_once_with(15)
+
 
 if __name__ == "__main__":
     unittest.main()
