@@ -8,11 +8,12 @@ dual-platform-source-provenance:
   before_script:
     - apt-get update -q
     - apt-get install -y --no-install-recommends git ca-certificates
+    - python3 .gitlab/ci/checkout_canonical.py
   script:
     - python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
     - >-
       python3 tools/ci/source_parity.py
-      --expected-sha "$CI_COMMIT_SHA"
+      --expected-sha "$(git --no-replace-objects rev-parse HEAD)"
       --verify-github --metadata-only --provider gitlab
       --run-id "$CI_PIPELINE_ID"
       --run-url "$CI_PIPELINE_URL"
@@ -23,4 +24,5 @@ dual-platform-source-provenance:
     expire_in: 30 days
     paths:
       - artifacts/source-provenance/
+      - .ci-state/source/
 

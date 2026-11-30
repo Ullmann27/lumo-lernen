@@ -2,6 +2,8 @@
 """Bounded tests for source identity, private transport and provider adaptation."""
 from __future__ import annotations
 
+import copy
+import hashlib
 import importlib.util
 from contextlib import redirect_stderr, redirect_stdout
 import io
@@ -24,6 +26,61 @@ import toolchain
 
 
 class HostPortContracts(unittest.TestCase):
+    def bound_workflow_fixture(self, root, document=None):
+        """Rebind real workflow bytes so structural negatives reach the DAG guard."""
+        import yaml
+        content = (CI.parents[1] / '.github/workflows/lumo-intelligence-2-0.yml').read_bytes()
+        if document is not None:
+            content = yaml.safe_dump(document, sort_keys=False).encode()
+        path = root / '.github/workflows/lumo-intelligence-2-0.yml'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        contract = host_ci.read_contract()
+        contract.update(workflow_path=str(path.relative_to(root)),
+                        workflow_sha256=hashlib.sha256(content).hexdigest(),
+                        workflow_blob=hashlib.sha1(
+                            b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest())
+        return contract, yaml.safe_load(content)
+
+    def acceptance_fixture(self, root):
+        """Synthetic producer records exercise binding, never Android behavior."""
+        contract = host_ci.read_contract()
+        contract['version'] = '0.15.23+2107'
+        identity = {'provider': 'gitlab', 'project_id': contract['host_project_id'],
+                    'project_path': contract['host_project_path'], 'pipeline_id': '123',
+                    'pipeline_url': 'https://gitlab.com/example/pipelines/123',
+                    'job_id': '456', 'job_url': 'https://gitlab.com/example/jobs/456',
+                    'commit': 'c' * 40, 'source_commit': 'c' * 40,
+                    'source_tree': 'd' * 40, 'pipeline_config_commit': 'e' * 40}
+        for field in ('native_commit', 'native_tree', 'native_transport_mode',
+                      'native_transport_url', 'native_repository_migration_complete'):
+            identity[field] = contract[field]
+        keys = ['intelligence-tests', 'flutter-full', 'native-contracts',
+                *['native-qa-' + group for group in host_ci.GROUPS], 'apk', 'android-tour']
+        for key in keys:
+            result = {'status': 'PASS', 'group': key, **identity}
+            path = root / 'ci-evidence' / key / 'JOB-RESULT.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(result))
+        fleet = root / 'ci-evidence/apk/build-proof/fleet-pck/runtime_contract.json'
+        fleet.parent.mkdir(parents=True)
+        fleet.write_text('{"synthetic_fixture_only":true}\n')
+        release = root / 'release'
+        release.mkdir()
+        apk = release / 'Lumo-Lernen-Test-0.15.23-2107.apk'
+        apk.write_bytes(b'SYNTHETIC VERSION CONTRACT FIXTURE; NOT AN APK')
+        provenance = {'package': contract['package'], 'versionName': '0.15.23', 'versionCode': 2107,
+                      'flutter_source_commit': identity['commit'], 'abis': ['arm64-v8a'],
+                      'signingCertificateSha256': contract['signer_sha256'],
+                      'sha256': transport.digest(apk), 'bytes': apk.stat().st_size,
+                      'tracked_source_clean': True, 'godot': {'revision': contract['native_commit']}}
+        for name in ('BUILD-PROVENANCE.json', 'APK-VERIFICATION.json'):
+            (release / name).write_text(json.dumps(provenance))
+        (release / 'SHA256SUMS.txt').write_text(provenance['sha256'] + '  ' + apk.name + '\n')
+        with zipfile.ZipFile(release / 'LUMO-INTEGRATIONSBELEGE.zip', 'w'):
+            pass
+        return contract, identity, keys, provenance
+
     ANDROID_COMPILE_RESULT = (
         'test_real_saf_bridge_compiles_against_android_api '
         '(scripts.tests.test_local_backup_transaction.LocalBackupAndroidCompileTest.'
@@ -302,7 +359,8 @@ class HostPortContracts(unittest.TestCase):
         self.assertIn('/^(web|api)$/', rules[0]['if'])
         for row in rules[:2]:
             self.assertIn('"88341389"', row['if'])
-            self.assertIn('"integration/lumo-gitlab-2107-20261130"', row['if'])
+            version_code = transport.version_identity(host_ci.read_contract())[1]
+            self.assertIn(f'"integration/lumo-gitlab-{version_code}-20261130"', row['if'])
             self.assertNotIn('migration/', row['if'])
         self.assertEqual(rules[-1], {'when': 'never'})
         self.assertFalse(document['lumo-host']['trigger']['forward']['pipeline_variables'])
@@ -314,6 +372,150 @@ class HostPortContracts(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'workflow changed'):
                 host_ci.load_workflow(root, {'workflow_path': 'workflow.yml', 'workflow_blob': '0' * 40,
                                              'workflow_sha256': '0' * 64})
+
+    def test_reviewed_workflow_keeps_six_producers_and_distinct_provider_collectors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            contract, _ = self.bound_workflow_fixture(root)
+            workflow = host_ci.load_workflow(root, contract)
+            expected = ('intelligence-tests', 'flutter-full', 'native-contracts',
+                        'native-qa', 'apk', 'android-tour')
+            self.assertEqual(tuple(workflow['jobs']), (*expected, 'acceptance-proof'))
+            self.assertEqual(host_ci.JOBS, (*expected, 'publish'))
+            with self.assertRaisesRegex(RuntimeError, 'Unknown host job'):
+                host_ci.job_key('acceptance-proof')
+
+    def test_each_missing_github_producer_and_missing_collector_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, workflow = self.bound_workflow_fixture(root)
+            for name in workflow['jobs']:
+                with self.subTest(missing=name):
+                    changed = copy.deepcopy(workflow)
+                    del changed['jobs'][name]
+                    contract, _ = self.bound_workflow_fixture(root, changed)
+                    with self.assertRaisesRegex(RuntimeError, 'producer jobs.*incomplete'):
+                        host_ci.load_workflow(root, contract)
+
+    def test_legacy_publish_extra_job_and_invalid_job_definitions_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, workflow = self.bound_workflow_fixture(root)
+            legacy = copy.deepcopy(workflow)
+            legacy['jobs']['publish'] = legacy['jobs'].pop('acceptance-proof')
+            extra = copy.deepcopy(workflow)
+            extra['jobs']['unreviewed-producer'] = {'steps': []}
+            invalid = copy.deepcopy(workflow)
+            invalid['jobs']['apk'] = None
+            for label, changed, reason in (
+                    ('legacy publish', legacy, 'producer jobs.*incomplete'),
+                    ('unreviewed extra job', extra, 'producer jobs.*incomplete'),
+                    ('invalid job', invalid, 'Invalid reviewed GitHub job definition: apk')):
+                with self.subTest(change=label):
+                    contract, _ = self.bound_workflow_fixture(root, changed)
+                    with self.assertRaisesRegex(RuntimeError, reason):
+                        host_ci.load_workflow(root, contract)
+
+    def test_each_producer_dag_edge_and_collector_dependency_are_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, workflow = self.bound_workflow_fixture(root)
+            changes = []
+            cycle = copy.deepcopy(workflow)
+            cycle['jobs']['intelligence-tests']['needs'] = 'apk'
+            changes.append(('root cycle', cycle))
+            for name in ('flutter-full', 'native-contracts', 'native-qa', 'apk', 'android-tour'):
+                changed = copy.deepcopy(workflow)
+                del changed['jobs'][name]['needs']
+                changes.append((name + ' predecessor missing', changed))
+            for name in workflow['jobs']['acceptance-proof']['needs']:
+                changed = copy.deepcopy(workflow)
+                changed['jobs']['acceptance-proof']['needs'].remove(name)
+                changes.append(('collector predecessor missing: ' + name, changed))
+            for label, changed in changes:
+                with self.subTest(change=label):
+                    contract, _ = self.bound_workflow_fixture(root, changed)
+                    with self.assertRaisesRegex(RuntimeError, 'producer DAG changed'):
+                        host_ci.load_workflow(root, contract)
+
+    def test_foreign_duplicate_and_malformed_dag_edges_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, workflow = self.bound_workflow_fixture(root)
+            for needs in ('unreviewed', ['apk', 'apk'], ['native-qa'], {'apk': True}, [None], None):
+                with self.subTest(needs=needs):
+                    changed = copy.deepcopy(workflow)
+                    changed['jobs']['android-tour']['needs'] = needs
+                    contract, _ = self.bound_workflow_fixture(root, changed)
+                    with self.assertRaisesRegex(RuntimeError, 'producer DAG changed: android-tour'):
+                        host_ci.load_workflow(root, contract)
+
+    def test_apk_identity_step_drains_badging_and_preserves_failures(self):
+        """Execute the original Bash with large fake-tool output, not a real APK."""
+        import yaml
+        workflow = yaml.safe_load((CI.parents[1] / '.github/workflows/lumo-intelligence-2-0.yml').read_text())
+        matches = [step['run'] for step in workflow['jobs']['apk']['steps']
+                   if step.get('name') == 'Paketname und Signaturzertifikat gegen die installierte 2082 prüfen']
+        self.assertEqual(len(matches), 1)
+        command = matches[0]
+        signer = 'a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702'
+        aapt_script = (
+            '#!/usr/bin/env python3\n'
+            'import os, signal, sys\n'
+            'signal.signal(signal.SIGPIPE, signal.SIG_DFL)\n'
+            'assert sys.argv[1:3] == ["dump", "badging"]\n'
+            'package = os.environ.get("FIXTURE_PACKAGE", "dev.ullmann.lumo.lumo_lernen.coachpreview")\n'
+            'version = os.environ.get("FIXTURE_VERSION", "2107")\n'
+            'print("package: name=\'" + package + "\' versionCode=\'" + version + "\' versionName=\'0.15.23\'")\n'
+            'sys.stdout.flush()\n'
+            'for _ in range(512):\n'
+            '    sys.stdout.write("application-label: " + "x" * 4096 + "\\n")\n'
+            'sys.stdout.flush()\n'
+            'sys.exit(int(os.environ.get("FIXTURE_AAPT_EXIT", "0")))\n')
+        signer_script = (
+            '#!/usr/bin/env python3\n'
+            'import os, sys\n'
+            'assert sys.argv[1:3] == ["verify", "--print-certs"]\n'
+            'print("Signer #1 certificate SHA-256 digest: " + os.environ["FIXTURE_SIGNER"])\n'
+            'sys.exit(int(os.environ.get("FIXTURE_SIGNER_EXIT", "0")))\n')
+        cases = (
+            ('complete output', {}, 0),
+            ('aapt failure after complete output', {'FIXTURE_AAPT_EXIT': '9'}, 9),
+            ('wrong package', {'FIXTURE_PACKAGE': 'fixture.wrong.package'}, 1),
+            ('wrong version', {'FIXTURE_VERSION': '2106'}, 1),
+            ('wrong signer', {'FIXTURE_SIGNER': 'f' * 64}, 1),
+            ('signer command failure', {'FIXTURE_SIGNER_EXIT': '7'}, 7),
+        )
+        for label, overrides, expected_code in cases:
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                tools = root / 'sdk/build-tools/36.0.0'
+                tools.mkdir(parents=True)
+                for name, content in (('aapt', aapt_script), ('apksigner', signer_script)):
+                    executable = tools / name
+                    executable.write_text(content)
+                    executable.chmod(0o755)
+                (root / 'release').mkdir()
+                (root / 'release/fixture.apk').write_bytes(b'SYNTHETIC SHELL FIXTURE; NOT AN APK')
+                (root / 'build-proof').mkdir()
+                (root / 'build-proof/CANDIDATE-SOURCE.json').write_text('{"versionCode":2107}\n')
+                env = {'PATH': os.environ['PATH'], 'ANDROID_SDK_ROOT': str(root / 'sdk'),
+                       'LUMO_APK_NAME': 'fixture.apk', 'GITHUB_STEP_SUMMARY': str(root / 'SUMMARY.md'),
+                       'FIXTURE_SIGNER': signer, **overrides}
+                result = subprocess.run(['bash', '-e', '-o', 'pipefail'], input=command,
+                                        cwd=root, env=env, text=True, capture_output=True)
+                self.assertEqual(result.returncode, expected_code, result.stdout + result.stderr)
+                if expected_code == 0:
+                    full = root / 'build-proof/APK-BADGING-FULL.txt'
+                    self.assertGreater(full.stat().st_size, 2 * 1024 * 1024)
+                    first = (root / 'build-proof/APK-BADGING.txt').read_text()
+                    self.assertEqual(len(first.splitlines()), 1)
+                    self.assertEqual(first, full.read_text().splitlines()[0] + '\n')
+                    identity = (root / 'build-proof/APK-IDENTITY-ABSCHLUSS.txt').read_text()
+                    self.assertIn('versionCode=2107\n', identity)
+                    self.assertIn('cert_sha256=' + signer + '\n', identity)
+                else:
+                    self.assertFalse((root / 'build-proof/APK-IDENTITY-ABSCHLUSS.txt').exists())
 
     def test_unknown_condition_and_action_expression_fail_closed(self):
         with self.assertRaisesRegex(RuntimeError, 'condition'):
@@ -501,44 +703,148 @@ class HostPortContracts(unittest.TestCase):
         """Complete synthetic gate records isolate final version binding only."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            contract = host_ci.read_contract()
-            contract['version'] = '0.15.23+2107'
-            identity = {'pipeline_id': '123', 'commit': 'c' * 40, 'source_tree': 'd' * 40, 'pipeline_config_commit': 'e' * 40}
-            keys = ['intelligence-tests', 'flutter-full', 'native-contracts',
-                    *['native-qa-' + group for group in host_ci.GROUPS], 'apk', 'android-tour']
-            for key in keys:
-                result = {'status': 'PASS', 'group': key, 'provider': 'gitlab', **identity}
-                for field in ('native_commit', 'native_tree', 'native_transport_mode',
-                              'native_transport_url', 'native_repository_migration_complete'):
-                    result[field] = contract[field]
-                path = root / 'ci-evidence' / key / 'JOB-RESULT.json'
-                path.parent.mkdir(parents=True)
-                path.write_text(json.dumps(result))
-            fleet = root / 'ci-evidence/apk/build-proof/fleet-pck/runtime_contract.json'
-            fleet.parent.mkdir(parents=True)
-            fleet.write_text('{"synthetic_fixture_only":true}\n')
-            release = root / 'release'; release.mkdir()
-            apk = release / 'Lumo-Lernen-Test-0.15.23-2107.apk'
-            apk.write_bytes(b'SYNTHETIC VERSION CONTRACT FIXTURE; NOT AN APK')
-            provenance = {'package': contract['package'], 'versionName': '0.15.23', 'versionCode': 2107,
-                          'flutter_source_commit': identity['commit'], 'abis': ['arm64-v8a'],
-                          'signingCertificateSha256': contract['signer_sha256'],
-                          'sha256': transport.digest(apk), 'bytes': apk.stat().st_size,
-                          'tracked_source_clean': True, 'godot': {'revision': contract['native_commit']}}
-            for name in ('BUILD-PROVENANCE.json', 'APK-VERIFICATION.json'):
-                (release / name).write_text(json.dumps(provenance))
-            (release / 'SHA256SUMS.txt').write_text(provenance['sha256'] + '  ' + apk.name + '\n')
-            with zipfile.ZipFile(release / 'LUMO-INTEGRATIONSBELEGE.zip', 'w'):
-                pass
+            contract, identity, keys, provenance = self.acceptance_fixture(root)
+            release = root / 'release'
             host_ci.acceptance(root, contract, identity)
             accepted = json.loads((release / 'GITLAB-HOST-ACCEPTANCE.json').read_text())
-            self.assertEqual(accepted['apk'], apk.name)
+            self.assertEqual(accepted['apk'], 'Lumo-Lernen-Test-0.15.23-2107.apk')
             self.assertEqual(accepted['required_job_results'], keys)
+            self.assertEqual(accepted['status'], 'HOST_GATES_PASSED')
+            self.assertEqual(accepted['shared_proof_status'], 'pending')
+            self.assertIs(accepted['dual_platform_release_accepted'], False)
+            self.assertFalse(accepted['dual_platform_release_accepted'])
+            self.assertFalse(accepted['public_release_created'])
+            self.assertFalse(accepted['publish'])
+            self.assertEqual(accepted['github_validation_status'], 'requires independent same-source evidence')
+            self.assertEqual(accepted['commit'], 'c' * 40)
+            self.assertEqual(accepted['pipeline_config_commit'], 'e' * 40)
             provenance['versionCode'] = 2106
             for name in ('BUILD-PROVENANCE.json', 'APK-VERIFICATION.json'):
                 (release / name).write_text(json.dumps(provenance))
             with self.assertRaisesRegex(RuntimeError, 'Final actual ARM64 artifact differs'):
                 host_ci.acceptance(root, contract, identity)
+
+    def test_no_missing_producer_can_be_replaced_by_a_collector_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            contract, identity, keys, _ = self.acceptance_fixture(root)
+            for name in ('publish', 'acceptance-proof'):
+                collector = root / 'ci-evidence' / name / 'JOB-RESULT.json'
+                collector.parent.mkdir(parents=True)
+                collector.write_text(json.dumps({'status': 'PASS', 'group': name, **identity}))
+            for name in keys:
+                with self.subTest(missing=name):
+                    producer = root / 'ci-evidence' / name / 'JOB-RESULT.json'
+                    original = producer.read_bytes()
+                    producer.unlink()
+                    try:
+                        with self.assertRaises(FileNotFoundError):
+                            host_ci.acceptance(root, contract, identity)
+                        self.assertFalse((root / 'release/GITLAB-HOST-ACCEPTANCE.json').exists())
+                    finally:
+                        producer.write_bytes(original)
+
+    def test_producer_skip_success_synonyms_and_foreign_source_never_accept(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            contract, identity, keys, _ = self.acceptance_fixture(root)
+            changes = ({'status': 'success'}, {'status': 'SKIP'}, {'status': 'skipped'},
+                       {'provider': 'github'}, {'source_tree': 'f' * 40},
+                       {'pipeline_config_commit': 'f' * 40})
+            for name in keys:
+                producer = root / 'ci-evidence' / name / 'JOB-RESULT.json'
+                original = producer.read_bytes()
+                try:
+                    for change in changes:
+                        with self.subTest(producer=name, change=change):
+                            row = json.loads(original)
+                            row.update(change)
+                            producer.write_text(json.dumps(row))
+                            with self.assertRaisesRegex(RuntimeError, 'same-pipeline host gate: ' + name):
+                                host_ci.acceptance(root, contract, identity)
+                            self.assertFalse((root / 'release/GITLAB-HOST-ACCEPTANCE.json').exists())
+                finally:
+                    producer.write_bytes(original)
+
+    def collector_job_fixture(self, root, *, missing_producer=None, shared_proof_failure=False):
+        """Run the real GitLab collector path; prevent any GitHub shell execution."""
+        contract, identity, keys, _ = self.acceptance_fixture(root)
+        workflow_contract, _ = self.bound_workflow_fixture(root)
+        for field in ('workflow_path', 'workflow_blob', 'workflow_sha256'):
+            contract[field] = workflow_contract[field]
+        if missing_producer:
+            (root / 'ci-evidence' / missing_producer / 'JOB-RESULT.json').unlink()
+        env = {'CI_PROJECT_ID': contract['host_project_id'],
+               'CI_PROJECT_PATH': contract['host_project_path'],
+               'CI_PIPELINE_ID': identity['pipeline_id'], 'CI_JOB_ID': identity['job_id'],
+               'CI_COMMIT_SHA': identity['pipeline_config_commit'],
+               'LUMO_SOURCE_COMMIT': identity['commit'], 'LUMO_SOURCE_TREE': identity['source_tree'],
+               'PATH': os.environ['PATH']}
+        captured = io.StringIO()
+        commands = []
+        def setup_android(checkout, environment, proof):
+            self.assertEqual(checkout, root)
+            environment['ANDROID_HOME'] = environment['ANDROID_SDK_ROOT'] = str(root / 'synthetic-sdk')
+        def run_own_proof_tool(command, **arguments):
+            commands.append(command)
+            if command == ['bash', 'scripts/install_godot_for_build.sh']:
+                return subprocess.CompletedProcess(command, 0)
+            self.assertEqual(command, [sys.executable, '.gitlab/ci/collect_host_proof.py'],
+                             'No GitHub collector step may run in the GitLab job')
+            if shared_proof_failure:
+                raise subprocess.CalledProcessError(1, command)
+            path = root / 'dual-platform-proof/provenance.json'
+            path.parent.mkdir()
+            path.write_text(json.dumps({'source': {'commit': identity['commit']},
+                'validation': {'status': 'passed'}, 'fixture_scope': 'dispatch only; not an accepted APK'}))
+            return subprocess.CompletedProcess(command, 0)
+        with patch.dict(os.environ, env, clear=True), patch.object(host_ci, 'ROOT', root), \
+                patch.object(host_ci, 'read_contract', return_value=contract), \
+                patch.object(host_ci, 'verify_source_contract', return_value=identity), \
+                patch.object(toolchain, 'setup_android', side_effect=setup_android), \
+                patch.object(host_ci.subprocess, 'run', side_effect=run_own_proof_tool), \
+                redirect_stdout(captured), redirect_stderr(captured):
+            code = host_ci.run_job('publish')
+        self.assertEqual(len(commands), 0 if missing_producer else 2)
+        result = json.loads((root / '.ci-state/publish/JOB-RESULT.json').read_text())
+        return code, result, keys, captured.getvalue()
+
+    def test_gitlab_publish_executes_own_collector_without_github_steps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, result, keys, output = self.collector_job_fixture(root)
+            self.assertEqual(code, 0, output)
+            self.assertEqual(result['status'], 'PASS')
+            self.assertEqual(result['steps'], [])
+            self.assertFalse(result['dual_platform_release_accepted'])
+            self.assertFalse(result['public_release_created'])
+            accepted = json.loads((root / 'release/GITLAB-HOST-ACCEPTANCE.json').read_text())
+            self.assertEqual(accepted['required_job_results'], keys)
+            self.assertFalse(accepted['dual_platform_release_accepted'])
+
+    def test_gitlab_collector_job_fails_when_original_producer_is_absent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, result, _, output = self.collector_job_fixture(root, missing_producer='android-tour')
+            self.assertEqual(code, 1, output)
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertEqual(result['steps'], [])
+            self.assertFalse(result['dual_platform_release_accepted'])
+            self.assertFalse(result['public_release_created'])
+            self.assertIn('android-tour', result['error'])
+            self.assertFalse((root / 'release/GITLAB-HOST-ACCEPTANCE.json').exists())
+
+    def test_late_shared_proof_failure_never_leaves_a_final_host_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            code, result, _, output = self.collector_job_fixture(root, shared_proof_failure=True)
+            self.assertEqual(code, 1, output)
+            self.assertEqual(result['status'], 'FAIL')
+            accepted = json.loads((root / 'release/GITLAB-HOST-ACCEPTANCE.json').read_text())
+            self.assertEqual(accepted['status'], 'HOST_GATES_PASSED')
+            self.assertEqual(accepted['shared_proof_status'], 'pending')
+            self.assertFalse(accepted['dual_platform_release_accepted'])
+            self.assertFalse((root / 'dual-platform-proof/provenance.json').exists())
 
     def test_candidate_version_rejects_malformed_or_missing_binding(self):
         self.assertEqual(transport.version_identity({'version': '0.15.23+2107'}), ('0.15.23', 2107))

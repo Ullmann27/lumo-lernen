@@ -1,0 +1,35 @@
+{
+  "schema": "game.dual-ci-adoption/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "status": "host-reconciled-publication-enforced-runtime-acceptance-pending",
+  "source_of_record": "github",
+  "independent_provider": "gitlab",
+  "gitlab_projects": [
+    88341389
+  ],
+  "publication_entrypoints": [
+    ".github/workflows/dual-platform-complete-release.yml",
+    "tools/complete_dual_platform_release.py"
+  ],
+  "blockers": [
+    "Both complete provider proof archives for the same final host commit have not yet been executed and verified.",
+    "The consolidated native source must be bound to its actual verified GitHub commit; its completed native dual-provider acceptance and actual PCK checksum are still required.",
+    "config/godot-acceptance.json and ci/native-dual-platform-policy.json must come from the successful native acceptance; no final native evidence is invented.",
+    "The rebuilt APK, actual signer, extracted native PCK, Android offline update/backup and full emulator tour require a fresh execution after the final host/native binding.",
+    "An exact canonical checkout under a different GitLab scheduling commit remains diagnostic. Final acceptance requires actual provider commit equality and GitHub-first chronological execution."
+  ],
+  "completed_connections": [
+    "Fresh native QA executes in every GitHub acceptance run; prior successful proof caches are not reused.",
+    "A source-bound collector creates the original GitHub proof after every mandatory job succeeds.",
+    "A separate workflow_dispatch completion downloads original GitHub/GitLab archives, revalidates live completed runs and publishes only after both host and native acceptance and the committed publication order.",
+    "GitHub PR562 host source f6b139d1ee4f48ebbc18b61d7d8b47b0b64fcb4a retains the returned GitLab work; the historical base stays independently verified.",
+    "All original twelve required scopes plus intelligence-tests are mapped to the complete original jobs on both providers; actual APK and embedded PCK remain mandatory.",
+    "The aapt output consumer drains the complete producer before signer verification; genuine producer failures and exact package/version/certificate checks are preserved.",
+    "Both collectors bind original reports, all20/full-race/menu checks, actual APK-PCK checks and completed Android evidence; original report bytes are included in live archive binding.",
+    "The coordinated2108 version/reservation and requests32/88, distinct provider collectors, producer DAG checks, full aapt badging and software-render smoke gate from e52c014b are preserved."
+  ],
+  "candidate_version": "0.15.23+2108",
+  "intelligence_request": 32,
+  "test_request": 88,
+  "frozen_host_input": "e52c014b52d86ef64caa20f8ae911edc419e4d60"
+}

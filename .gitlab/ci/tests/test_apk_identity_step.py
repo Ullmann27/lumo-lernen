@@ -30,8 +30,11 @@ class ApkIdentityShellTests(unittest.TestCase):
         self.assertEqual(len(steps), 1)
         script = steps[0]['run']
         if original_filter:
-            self.assertIn("sed -n '1p'", script)
-            script = script.replace("sed -n '1p'", 'head -1', 1)
+            drained = ('"$BT/aapt" dump badging "$APK" > build-proof/APK-BADGING-FULL.txt\n'
+                       "sed -n '1p' build-proof/APK-BADGING-FULL.txt | tee build-proof/APK-BADGING.txt")
+            self.assertIn(drained, script)
+            script = script.replace(drained,
+                '"$BT/aapt" dump badging "$APK" | head -1 | tee build-proof/APK-BADGING.txt', 1)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             tools = root / 'sdk/build-tools/36.0.0'
