@@ -1,6 +1,6 @@
 # LUMO 2109 – geprüfte APK und koordinierte Wiederaufnahme
 
-Stand: 2026-11-30T11:14:13.862561+00:00.
+Abschlussnachtrag: 2026-11-30 11:29:49 UTC.
 
 ## Ergebnis
 
@@ -58,7 +58,11 @@ Der verfügbare GitHub-Anschluss bietet keinen Release-Asset-Upload. `gh auth st
 
 Die native Regel erlaubt einen ausdrücklich beauftragten, korrekt gekennzeichneten Testdownload über vorhandenen autorisierten HTTPS-Speicher. Der Host-Publisher verlangt weiter seine ursprünglichen Dual-Provider-/Android-/Native-/Veröffentlichungsnachweise. `NOT_RELEASE` ist kein Ersatz für diese Gates und kein bestätigter öffentlicher Download.
 
-Eine verlustfreie interne Wiederherstellungskopie wird zusätzlich vorbereitet, um die bereits gebauten Originalbytes zu erhalten. Sie ersetzt den angeforderten einzelnen direkten APK-Link nicht. Ihr endgültiger Sicherungsstatus steht separat in `delivery/RECOVERY-STATUS.json`, sobald vorhanden.
+Die beiden verlustfreien Wiederherstellungsteile sind erfolgreich als private Dateien gespeichert. Nach dem Laufzeitausfall wurden beide kanonischen Metadateneinträge erneut gelesen: Teil1 mit402655545Byte, Teil2 mit335692511Byte, jeweils Version0. Beide enthalten zusammen bytegenau die Original-APK; die tatsächlich ausgeführte Streaming-/CRC-Prüfung ist erhalten. Sie ersetzen den angeforderten einzelnen direkten APK-Link nicht. Einzelheiten: [delivery/RECOVERY-STATUS.json](delivery/RECOVERY-STATUS.json) und [delivery-backup/CHUNKED-BACKUP-VERIFICATION.json](delivery-backup/CHUNKED-BACKUP-VERIFICATION.json).
+
+Auch der einmalige Upload der vollständigen APK in den vorhandenen privaten Google-Drive-Ordner wurde vor der Übertragung wegen derselben536870912-Byte-Grenze abgelehnt. Es wurde dort keine APK erstellt. Siehe [delivery/DRIVE-APK-LIMIT.json](delivery/DRIVE-APK-LIMIT.json).
+
+Die genaue Zuordnung der beiden privaten Dateien ist in Heinz’ Gespräch durch die bestätigten Library-Links erhalten. Zur Wiederaufnahme die exakt benannten ZIPs und Größen aus RECOVERY-STATUS auflösen, beide Archive prüfen und ihre Rohteile in Reihenfolge zusammenführen. Ein zusätzlich geplantes CLI-Wiederherstellungsskript wurde vor dem Ausfall nicht mehr geschrieben oder ausgeführt; dafür wird kein Testpass behauptet.
 
 ## Zusammenarbeit mit dem vorherigen Chat
 
@@ -76,7 +80,9 @@ Der gemeinsame native Arbeitsordner `/workspace/scratch/a419059a55eb/lumo-native
 4. Den ausdrücklich vorgesehenen Testdownload nur über einen verfügbaren autorisierten Artefaktweg bereitstellen und echte Downloadbytes gegen obige SHA prüfen. Für einen regulären Release die bestehenden vollständigen Gates ausführen; keinen Fake-PASS, keine alte2110/2108-Provenienz auf2109 übertragen.
 5. Jede neue Produktänderung an ihren eigenen tatsächlichen Quellcommit und neuen Prüfbeleg binden. Main, historische Artefakte und fremde Arbeitsstände erhalten.
 
-## Lokale Wiederherstellung des Bauwerkzeugs
+## Beim Laufzeitausfall gesicherter Stand
+
+Die Ausführungsumgebung meldete vor Abschluss `exec-server transport disconnected` und anschließend `unavailable`. Die folgenden lokalen Pfade sind historische Arbeitsorte und derzeit nicht als erreichbar bestätigt. Quell-/Prüfbelege sind über GitHub und sämtliche APK-Bytes über die beiden bestätigten privaten Sicherungsdateien erhalten. Nach dem Ausfall erfolgte keine neue lokale Prüfung.
 
 Eigener Host: `/workspace/library-files/lumo-production-a5882150/host`.
 Original-APK: `/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk`.

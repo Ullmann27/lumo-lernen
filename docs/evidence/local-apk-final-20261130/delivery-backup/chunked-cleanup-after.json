@@ -1,0 +1,21 @@
+{
+  "schema": "lumo.authorized-backup-replacement/v1",
+  "recorded_utc": "2026-11-30T11:18:44.197140+00:00",
+  "removed_path": "/workspace/library-files/lumo-production-a5882150/delivery-backup/Lumo-Lernen-2109-arm64-3746b88d30ba-original-backup.zip",
+  "removed_count": 1,
+  "removed_path_exists": false,
+  "prior_verification_record_retained": true,
+  "prior_verification_record_now_historical": true,
+  "originals_retained": [
+    "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "/workspace/library-files/lumo-production-a5882150/host/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk",
+    "/workspace/library-files/lumo-production-a5882150/host/dist/SHA256SUMS.txt"
+  ],
+  "original_metadata_unchanged": true,
+  "available_bytes_after_cleanup": 1238601728,
+  "before_record": {
+    "path": "/workspace/library-files/lumo-production-a5882150/delivery-backup/chunked-cleanup-before.json",
+    "bytes": 2787,
+    "sha256": "4aa4b860aa8f42d705beb323e7dd9aeafae9c29ae914a57544627cf79f2a1605"
+  }
+}

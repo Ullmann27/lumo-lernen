@@ -1,0 +1,137 @@
+{
+  "schema": "lumo.private-original-apk-backup/v1",
+  "recorded_utc": "2026-11-30T11:15:24.346620+00:00",
+  "purpose": "Lossless internal recovery backup of the already verified APK; not a direct APK delivery or release acceptance",
+  "private_recovery_backup_only": true,
+  "direct_apk_delivery": false,
+  "release_accepted": false,
+  "upload_performed": false,
+  "source_before": {
+    "head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "tracked_status": ""
+  },
+  "source_after": {
+    "head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "tracked_status": ""
+  },
+  "apk_original_before": {
+    "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "inode": 283865,
+    "device": 65056,
+    "links": 1,
+    "uid": 1000,
+    "gid": 1000,
+    "mode": "0o100644",
+    "regular_file": true,
+    "symlink": false,
+    "mtime_ns": 1796035375477926538,
+    "ctime_ns": 1796035375477926538
+  },
+  "apk_original_after": {
+    "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "inode": 283865,
+    "device": 65056,
+    "links": 1,
+    "uid": 1000,
+    "gid": 1000,
+    "mode": "0o100644",
+    "regular_file": true,
+    "symlink": false,
+    "mtime_ns": 1796035375477926538,
+    "ctime_ns": 1796035375477926538
+  },
+  "apk_original_identity": {
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "streamed_apk_identity": {
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "streamed_zip_entry_crc_validated": true,
+  "apk_original_and_streamed_zip_byte_identity_verified": true,
+  "original_sums": {
+    "path": "/workspace/library-files/lumo-production-a5882150/host/dist/SHA256SUMS.txt",
+    "bytes": 86,
+    "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8",
+    "archived_bytes_identical": true,
+    "stat_before": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/SHA256SUMS.txt",
+      "bytes": 86,
+      "inode": 283866,
+      "device": 65056,
+      "links": 1,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o100644",
+      "regular_file": true,
+      "symlink": false,
+      "mtime_ns": 1796035375925928827,
+      "ctime_ns": 1796035375925928827
+    },
+    "stat_after": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/SHA256SUMS.txt",
+      "bytes": 86,
+      "inode": 283866,
+      "device": 65056,
+      "links": 1,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o100644",
+      "regular_file": true,
+      "symlink": false,
+      "mtime_ns": 1796035375925928827,
+      "ctime_ns": 1796035375925928827
+    }
+  },
+  "archive": {
+    "path": "/workspace/library-files/lumo-production-a5882150/delivery-backup/Lumo-Lernen-2109-arm64-3746b88d30ba-original-backup.zip",
+    "bytes": 722065376,
+    "sha256": "903d31fbf3d0d8875d92615a7e82880072c9e84c40808f49215907574da058db",
+    "compression": "ZIP_DEFLATED",
+    "compression_level": 6,
+    "entries": [
+      {
+        "name": "Lumo-Lernen-Neu.apk",
+        "bytes": 738343334,
+        "compressed_bytes": 722065056,
+        "compression_type": 8,
+        "crc32": "89a61279"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 86,
+        "compressed_bytes": 80,
+        "compression_type": 8,
+        "crc32": "d07653ca"
+      }
+    ]
+  },
+  "library_single_file_limit_bytes": 536870912,
+  "archive_within_single_file_limit": false,
+  "split_performed": false,
+  "authorized_cleanup": {
+    "removed_count": 1,
+    "removed_path": "/workspace/library-files/lumo-production-a5882150/host/build/app/outputs/apk/release/app-arm64-v8a-release.apk",
+    "original_dist_and_flutter_copies_retained": true,
+    "evidence": [
+      {
+        "path": "/workspace/library-files/lumo-production-a5882150/delivery-backup/cleanup-before.json",
+        "bytes": 2294,
+        "sha256": "c8139d16d2ab31c558869c12cf9ff4465749f74d1c406c0d85241dd568f80f88"
+      },
+      {
+        "path": "/workspace/library-files/lumo-production-a5882150/delivery-backup/cleanup-after.json",
+        "bytes": 1704,
+        "sha256": "2e8ae96266b1c0d7f2079da4ff2d80218a604f4fc58b40804ccead85356b6189"
+      }
+    ]
+  },
+  "filesystem_available_bytes_before_archive": 1238618112,
+  "filesystem_available_bytes_after_archive": 516546560,
+  "elapsed_seconds": 19.562
+}

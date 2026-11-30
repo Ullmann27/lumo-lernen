@@ -1,0 +1,59 @@
+{
+  "schema": "lumo.artifact-recovery-status/v1",
+  "status": "all_original_apk_bytes_preserved_in_two_owner_private_library_files",
+  "original_apk": {
+    "name": "Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+    "version": "0.15.23+2109",
+    "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687"
+  },
+  "release_accepted": false,
+  "direct_apk_download_available": false,
+  "archive_files": [
+    {
+      "file_name": "Lumo-Lernen-2109-arm64-original-backup-part01-of02.zip",
+      "size_bytes": 402655545,
+      "sha256": "af105686f840f760994574d733500b7045074949da88de382459f72dd7045da6",
+      "current_version": "0",
+      "created_at": "2026-11-30T11:22:31.952975+00:00",
+      "upload_finalized": true,
+      "local_metadata_applied": true,
+      "post_runtime_failure_library_metadata_readback": true
+    },
+    {
+      "file_name": "Lumo-Lernen-2109-arm64-original-backup-part02-of02.zip",
+      "size_bytes": 335692511,
+      "sha256": "cbcf8f4b8734ed49478043a2159803de3a00986735711877eaa759dd2997d19d",
+      "current_version": "0",
+      "created_at": "2026-11-30T11:20:21.887263+00:00",
+      "upload_finalized": true,
+      "local_metadata_applied": true,
+      "post_runtime_failure_library_metadata_readback": true
+    }
+  ],
+  "private_access": "Exact owner-authenticated Library links are provided to Heinz in the conversation. Resolve these exact filenames and sizes in the owner's Library; identities are not exposed in this public repository.",
+  "write_history": {
+    "initial_ordered_batch": {
+      "part01": "transfer_failed; not finalized in that invocation",
+      "part02": "succeeded and local metadata applied"
+    },
+    "one_retry_of_failed_part01": "succeeded and local metadata applied",
+    "both_canonical_library_metadata_items_confirmed_after_runtime_failure": true
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reported_error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "no_new_local_execution_claimed_after_failure": true
+  },
+  "recovery_steps": [
+    "Materialize the exact two saved ZIP files using the current Library workflow; verify each archive's byte count and SHA-256 against this record.",
+    "Each ZIP has one APK raw chunk, the identical BACKUP-MANIFEST.json and original SHA256SUMS.txt. Verify exact member names, their stated sizes/hashes and ZIP CRCs.",
+    "Stream Lumo-Lernen-Neu.apk.part01-of02 followed by Lumo-Lernen-Neu.apk.part02-of02 into a new temporary output. Do not extract unrelated paths or overwrite a different existing file.",
+    "Require reconstructed size 738343334 and SHA-256 3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2 before accepting the output as Lumo-Lernen-Neu.apk.",
+    "Run the existing cryptographic APK verifier against source a834 before delivery. Keep this 2109 binary distinct from the parallel 2110 candidate."
+  ],
+  "recovery_script_status": "A separate restore_apk_2109.py was not written or executed before the runtime failure. The actual ZIP production streaming/CRC verification is retained separately; no new CLI test is claimed.",
+  "scope": "Private lossless recovery copies; not an installable multipart APK, public Release, Android-device test, or substitute for the requested single direct APK link.",
+  "recorded_at_utc": "2026-11-30 11:29:49 UTC"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "lumo.artifact-delivery-attempt/v1",
+  "destination": "existing private Google Drive Lumo folder",
+  "status": "blocked_file_size_limit_before_upload",
+  "artifact": {
+    "name": "Lumo-Lernen-2109-arm64-Test.apk",
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+    "md5": "1b23b8f81833800fee1a4cfc1f56efea"
+  },
+  "reported_error": "file is too large: 738343334 bytes exceeds the limit of 536870912 bytes",
+  "maximum_file_bytes": 536870912,
+  "created_file_id": null,
+  "success_claimed": false,
+  "retries": 0,
+  "provenance": "Summary transcribed from the actual tool rejection. No local file original is claimed after runtime loss."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "lumo.chunked-original-apk-backup/v1",
+  "created_utc": "2026-11-30T11:18:44.194448+00:00",
+  "purpose": "Private lossless recovery backup; these ZIP archives are not installable APK downloads or release acceptance",
+  "private_recovery_backup_only": true,
+  "direct_apk_delivery": false,
+  "release_accepted": false,
+  "original": {
+    "name": "Lumo-Lernen-Neu.apk",
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "source": {
+    "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec"
+  },
+  "chunk_split_offset_bytes": 402653184,
+  "chunk_count": 2,
+  "chunk_encoding": "raw original APK byte ranges; concatenate extracted chunk contents in order",
+  "zip_compression": "ZIP_STORED",
+  "chunks": [
+    {
+      "order": 1,
+      "archive_name": "Lumo-Lernen-2109-arm64-original-backup-part01-of02.zip",
+      "entry_name": "Lumo-Lernen-Neu.apk.part01-of02",
+      "offset_bytes": 0,
+      "bytes": 402653184,
+      "sha256": "8e64d7a4fa2dbcd13e3e4d4a562ce254cf999587e4fff29c6907367ecf70d008"
+    },
+    {
+      "order": 2,
+      "archive_name": "Lumo-Lernen-2109-arm64-original-backup-part02-of02.zip",
+      "entry_name": "Lumo-Lernen-Neu.apk.part02-of02",
+      "offset_bytes": 402653184,
+      "bytes": 335690150,
+      "sha256": "79345e2df80bea725dfe0f3bccb250fde99874aef5c14fdf81d0f143f7d2e994"
+    }
+  ],
+  "original_checksums": {
+    "archive_entry": "SHA256SUMS.txt",
+    "bytes": 86,
+    "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8"
+  },
+  "restoration": "Read each listed chunk entry from its ZIP in ascending order and concatenate those decompressed bytes to Lumo-Lernen-Neu.apk. Verify each chunk size and SHA256, then the complete original size and SHA256. Do not concatenate the ZIP files themselves."
+}
