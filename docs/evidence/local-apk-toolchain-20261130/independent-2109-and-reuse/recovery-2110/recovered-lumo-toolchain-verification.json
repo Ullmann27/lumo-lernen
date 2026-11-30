@@ -1,0 +1,87 @@
+{
+  "schema": "lumo.existing-toolchain-readonly-verification/v1",
+  "observed_at": "2026-11-30T11:37:45.911115+00:00",
+  "source_root": "/workspace/library-files/lumo-production-a5882150",
+  "packages": [
+    {
+      "package": "jdk17",
+      "root": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17",
+      "manifest": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/jdk17-inventory.json",
+      "manifest_sha256": "fb6f9bfa4fa16132fe160dcd86e52aeacbee1ec914d17662541714f3058a5ae2",
+      "expected_entries": 543,
+      "files_hashed": 246,
+      "bytes_hashed": 332692615,
+      "mismatches": [],
+      "extra_paths": [],
+      "matches_expected": true
+    },
+    {
+      "package": "gradle-9.1.0",
+      "root": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0",
+      "manifest": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/gradle-9.1.0-inventory.json",
+      "manifest_sha256": "235df4e2cf87a718ce71a132671b6917b6df12aa5d26eeb960e52df39bd2a7f6",
+      "expected_entries": 313,
+      "files_hashed": 307,
+      "bytes_hashed": 149190038,
+      "mismatches": [],
+      "extra_paths": [],
+      "matches_expected": true
+    },
+    {
+      "package": "build-tools-36.0.0",
+      "root": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0",
+      "manifest": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/build-tools-36.0.0-inventory.json",
+      "manifest_sha256": "5b202f5025b3bb39bbe109a42485d3ade4c52177b0c99e2422a09aeffce98994",
+      "expected_entries": 196,
+      "files_hashed": 168,
+      "bytes_hashed": 153141817,
+      "mismatches": [],
+      "extra_paths": [
+        "package.xml"
+      ],
+      "matches_expected": true
+    },
+    {
+      "package": "ndk28.2",
+      "root": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/ndk/28.2.13676358",
+      "manifest": "/workspace/scratch/a419059a55eb/game-policy/toolchain-checkpoint/ndk28.2-file-manifest.json.gz",
+      "manifest_sha256": "2746094b42c57c3023ed17843c6760c3acebca9962f1374ba1d1d8dde27ff996",
+      "expected_entries": 8995,
+      "files_hashed": 8414,
+      "bytes_hashed": 2294132384,
+      "mismatches": [],
+      "extra_paths": [
+        "package.xml"
+      ],
+      "matches_expected": true
+    }
+  ],
+  "build_executed": false,
+  "external_files_modified": false,
+  "flutter_files": [
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/flutter.version.json",
+      "bytes": 559,
+      "sha256": "de4f76979b458fcab585006c27960ecd0bdb87565bc698ba064ed7d67f4fdeb1",
+      "matches_expected": true
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/dart-sdk/bin/dart",
+      "bytes": 5009992,
+      "sha256": "c03ad868b5c53e31461b0fef22dc6eb6aeb56b7567efff6ca488ce9c4a6f8a6a",
+      "matches_expected": true
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/artifacts/engine/android-arm64-release/flutter.jar",
+      "bytes": 42427411,
+      "sha256": "a3c4d457e4411b2f834085090b53412346beccba947884a12966c9cf63f9233c",
+      "matches_expected": true
+    },
+    {
+      "path": "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/artifacts/engine/android-arm64-release/linux-x64/gen_snapshot",
+      "bytes": 6112728,
+      "sha256": "3c1681e6389fbf2f60b3c8a04da4d36c637756471c9b3ee7bf32535094d4a7f5",
+      "matches_expected": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "lumo.host-checkout-recovery/v1",
+  "source_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "source_tree": "b7a986b03b8c5b696ffb0c740879a3ea32a46201",
+  "path": "/run/lumo-host-current-20261130",
+  "working_tree_clean": true,
+  "original_host": "/workspace/library-files/lumo-production-a5882150/host",
+  "original_head": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "original_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+  "original_index_sha256_before_after": "4e766821f1c148d739161741c9b083decb291afb1b624f7726ca6222a8962bcc",
+  "original_host_modified": false,
+  "git_objects": "read-only alternates to existing preserved LUMO host; own fetched e0a objects",
+  "sparse_patterns": "/*\n!/*/\n/docs/\n!/docs/*/\n/docs/evidence/\n!/docs/evidence/*/\n/.github/\n/.gitlab/\n/assets/\n/ci/\n/config/\n/docs/agent-network/\n/docs/architecture/\n/docs/engineering/\n/docs/evidence/portable-native-handoff-20261130/\n/docs/integration/\n/lib/\n/qa/\n/scripts/\n/server/\n/test/\n/tool/\n/tools/\n/docs/qa/lernmodul_pruefmatrix.csv\n",
+  "flutter_or_gradle_executed": false
+}

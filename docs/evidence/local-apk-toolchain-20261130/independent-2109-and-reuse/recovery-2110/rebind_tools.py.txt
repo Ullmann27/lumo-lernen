@@ -1,0 +1,19 @@
+from pathlib import Path
+import os,json,hashlib,datetime
+base=Path('/workspace/library-files/lumo-production-a5882150')
+proof=Path('/workspace/scratch/a419059a55eb/game-policy/recovered-lumo-toolchain-verification.json')
+x=json.loads(proof.read_text())
+if not all(p['matches_expected'] for p in x['packages']) or not all(p['matches_expected'] for p in x['flutter_files']):raise SystemExit('BLOCKED: tool identity mismatch')
+for p in x['packages']:
+ if set(p['extra_paths'])-{'package.xml'}:raise SystemExit('BLOCKED: unreviewed package extras')
+root=Path('/tmp/lumo-android-tools-20261130')
+if root.exists() or root.is_symlink():raise SystemExit('BLOCKED: private target already exists')
+root.mkdir()
+links={'jdk17':base/'toolchain/jdk17','gradle-9.1.0':base/'toolchain/gradle-9.1.0','android-sdk':base/'toolchain/sdk','flutter':base/'flutter'}
+for name,target in links.items():
+ if not target.is_dir() or target.is_symlink():raise SystemExit('BLOCKED: expected original tool directory missing')
+ (root/name).symlink_to(target,target_is_directory=True)
+ if (root/name).resolve(strict=True)!=target:raise SystemExit('BLOCKED: wrong tool link')
+environment={'JAVA_HOME':str(base/'toolchain/jdk17'),'ANDROID_HOME':str(base/'toolchain/sdk'),'ANDROID_SDK_ROOT':str(base/'toolchain/sdk'),'FLUTTER_ROOT':str(base/'flutter'),'PUB_CACHE':str(base/'pub-cache'),'GRADLE_USER_HOME':str(base/'gradle-user-home'),'LUMO_LOCAL_ARM64':'1'}
+r={'schema':'lumo.recovered-tool-paths/v1','observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'links':{str(root/name):str(target) for name,target in links.items()},'verification':str(proof),'verification_sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),'environment':environment,'shared_cache_writes':'authorized only during the coordinated LUMO build after verifying no other build runs; original host checkout/build/dist remain immutable','original_tool_files_modified':False,'flutter_or_gradle_executed':False}
+out=Path('/workspace/scratch/a419059a55eb/game-policy/recovered-lumo-tool-paths.json');out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

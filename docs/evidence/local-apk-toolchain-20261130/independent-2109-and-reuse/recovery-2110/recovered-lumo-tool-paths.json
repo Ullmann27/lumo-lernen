@@ -1,0 +1,24 @@
+{
+  "schema": "lumo.recovered-tool-paths/v1",
+  "observed_at": "2026-11-30T11:38:31.277593+00:00",
+  "links": {
+    "/tmp/lumo-android-tools-20261130/jdk17": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17",
+    "/tmp/lumo-android-tools-20261130/gradle-9.1.0": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0",
+    "/tmp/lumo-android-tools-20261130/android-sdk": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+    "/tmp/lumo-android-tools-20261130/flutter": "/workspace/library-files/lumo-production-a5882150/flutter"
+  },
+  "verification": "/workspace/scratch/a419059a55eb/game-policy/recovered-lumo-toolchain-verification.json",
+  "verification_sha256": "2ba2cceba8f0d064c746291934cbb5f48e13a5e8e4e0f802305167c32337b7c9",
+  "environment": {
+    "JAVA_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17",
+    "ANDROID_HOME": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+    "ANDROID_SDK_ROOT": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk",
+    "FLUTTER_ROOT": "/workspace/library-files/lumo-production-a5882150/flutter",
+    "PUB_CACHE": "/workspace/library-files/lumo-production-a5882150/pub-cache",
+    "GRADLE_USER_HOME": "/workspace/library-files/lumo-production-a5882150/gradle-user-home",
+    "LUMO_LOCAL_ARM64": "1"
+  },
+  "shared_cache_writes": "authorized only during the coordinated LUMO build after verifying no other build runs; original host checkout/build/dist remain immutable",
+  "original_tool_files_modified": false,
+  "flutter_or_gradle_executed": false
+}
