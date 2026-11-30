@@ -1,0 +1,60 @@
+{
+  "schema": "game.native-candidate/v1",
+  "status": "EXECUTION_BLOCKED",
+  "release_accepted": false,
+  "recorded_at": "2026-11-30",
+  "source_of_record": "github",
+  "native": {
+    "repository": "Ullmann27/lumo-godot",
+    "source_checkpoint": "45f9d4c81e0ccf8a973050c53dac14437af3f36f",
+    "source_tree": "ff0e654f6bd957a8180acc8d62969deda8180678",
+    "final_accepted_commit": null,
+    "engine_version": "4.6.3",
+    "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "pck": null,
+    "github_acceptance": null,
+    "gitlab_acceptance": null
+  },
+  "host": {
+    "repository": "Ullmann27/lumo-lernen",
+    "integration_branch": "integration/lumo-fleet-audio-2106-20261129",
+    "governance_commit": "ee0fb1d3c5c785d6450e21f26b2d81f03dc1dab5",
+    "transport_adapter_commit": "e764a33f14f4d567cd38bed5723ef72de8121267",
+    "active_native_pin_changed": false,
+    "native_acceptance_activated": false
+  },
+  "protected_gitlab_host_candidate": {
+    "project_id": 88341389,
+    "product_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+    "tree": "27d4aa241e74aeb275d2e233cd5c64e3f545eb85",
+    "execution_commit": "354a08661d903cb72ee25de8f7730773581f8458",
+    "status": "RETURN_INTEGRATION_PENDING"
+  },
+  "reported_local_product_failure": {
+    "capture_probe": "scripts/tests/kart_tail_fleet_capture.gd",
+    "capture_samples": 648,
+    "capture_status": "PASS",
+    "verifier": "tools/lumo_kart_art/review/verify_tail_fleet.py",
+    "verifier_status": "FAIL",
+    "affected_samples": 648,
+    "violations": 2457,
+    "designs": 24,
+    "details": "Driver/body and tail/body overlaps; no final visual diagnosis is claimed.",
+    "evidence_status": "Detailed evidence branch pending; native checkpoint commit message confirms unresolved full-fleet BVH failures."
+  },
+  "blockers": [
+    "The source checkpoint is preserved, but the complete final native source and PCK have not been accepted.",
+    "The complete native GitHub QA and subsequent fresh GitLab QA have not both completed successfully.",
+    "The full fleet driver/hull verification reports violations in all 648 evaluated samples.",
+    "No complete first-provider and independent second-provider proof archives exist for this checkpoint.",
+    "The GitLab-only host product candidate must be preserved and its reviewed improvements returned to GitHub.",
+    "The native provider producer and shared verifier compatibility must be fully tested together before handoff activation."
+  ],
+  "required_next_evidence": [
+    "A final immutable canonical native commit and tree.",
+    "Actual completed GitHub full-QA run, then fresh GitLab full-QA run of exactly that canonical source.",
+    "Original provider proof ZIPs including full source, resource, dependency and build environment manifests.",
+    "Exact accepted PCK byte count and SHA-256, original source sidecar, and game.native-handoff/v1 acceptance.",
+    "Host APK containing exactly the accepted PCK, with independently verified source provenance and original signer."
+  ]
+}
