@@ -193,6 +193,88 @@ class OutputBudgetTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):budget.atomic_record(root / "state.json", {})
             self.assertEqual(temp.read_text(), "preexisting")
 
+    def observed_fixture(self, root):
+        plan, _ = fixture()
+        for item in plan["filesystems"].values():
+            item.update(path=str(root), device=root.stat().st_dev, ram_backed=False)
+        for row in plan["outputs"]:
+            row.update(path=str(root / row["id"]), resolved_path=str(root / row["id"]))
+        return plan
+
+    def test_actual_copy_hardlink_alias_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); plan = self.observed_fixture(root)
+            (root / "raw_apk").write_bytes(b"real-file")
+            os.link(root / "raw_apk", root / "flutter_apk")
+            with mock.patch.object(budget, "mount_type", return_value="ext4"):
+                with self.assertRaisesRegex(budget.BudgetError, "share an inode"):
+                    budget.observe(plan)
+
+    def test_output_redirection_and_ram_misclassification_fail_before_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); plan = self.observed_fixture(root)
+            with mock.patch.object(budget, "mount_type", return_value="tmpfs"):
+                with self.assertRaisesRegex(budget.BudgetError, "RAM classification"):
+                    budget.observe(plan)
+            (root / "different").write_bytes(b"existing")
+            (root / "raw_apk").symlink_to(root / "different")
+            with mock.patch.object(budget, "mount_type", return_value="ext4"):
+                with self.assertRaisesRegex(budget.BudgetError, "destination changed"):
+                    budget.observe(plan)
+
+    def test_generated_directory_does_not_follow_unbudgeted_external_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); output = root / "generated"; output.mkdir()
+            external = root / "unbudgeted"; external.mkdir()
+            (output / "escape").symlink_to(external, target_is_directory=True)
+            with self.assertRaisesRegex(budget.BudgetError, "escapes budgeted roots"):
+                budget.allocated(output, set(), set(), (output,))
+
+    def test_nested_output_roots_require_explicit_exclusion(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); plan = self.observed_fixture(root)
+            plan["outputs"].append({"id": "all_outputs", "path": str(root),
+                "resolved_path": str(root), "kind": "directory", "filesystem": "workspace",
+                "peak_bytes": {p: 3_000_000_000 for p in budget.PHASES}})
+            with mock.patch.object(budget, "mount_type", return_value="ext4"):
+                with self.assertRaisesRegex(budget.BudgetError, "explicit inventory exclusion"):
+                    budget.observe(plan)
+
+    def test_reused_root_pid_and_session_never_gain_ownership(self):
+        observed = {42: 100, 43: 101}
+        rows = {42: {"start": 999, "session": 42, "ppid": 1},
+                44: {"start": 1000, "session": 42, "ppid": 42}}
+        self.assertEqual(monitor.owned(rows, 42, observed), set())
+        self.assertEqual(observed, {42: 100, 43: 101})
+
+    def test_reused_child_pid_does_not_overwrite_its_original_start_time(self):
+        observed = {42: 100, 43: 101}
+        rows = {42: {"start": 100, "session": 42, "ppid": 1},
+                43: {"start": 999, "session": 42, "ppid": 42},
+                44: {"start": 102, "session": 42, "ppid": 42}}
+        self.assertEqual(monitor.owned(rows, 42, observed), {42, 44})
+        self.assertEqual(observed[43], 101)
+        self.assertEqual(observed[44], 102)
+
+    def test_previously_owned_children_remain_known_after_root_exit(self):
+        observed = {42: 100, 43: 101}
+        rows = {43: {"start": 101, "session": 42, "ppid": 1},
+                44: {"start": 102, "session": 42, "ppid": 43}}
+        self.assertEqual(monitor.owned(rows, 42, observed), {43, 44})
+
+    def test_successful_child_cannot_hide_final_observed_budget_violation(self):
+        self.assertEqual(monitor.monitored_exit_code(0, "remaining_output_or_process_budget_unavailable"), 2)
+        self.assertEqual(monitor.monitored_exit_code(0, None), 0)
+        self.assertEqual(monitor.monitored_exit_code(17, "resource_floor_reached"), 17)
+
+    def test_stop_never_signals_a_recycled_root_process(self):
+        observed = {42: 100}
+        rows = {42: {"start": 999, "session": 42, "ppid": 1}}
+        with mock.patch.object(monitor, "processes", return_value=rows), \
+             mock.patch.object(monitor.os, "kill") as kill:
+            monitor.stop_owned(observed, 42, 15)
+            kill.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

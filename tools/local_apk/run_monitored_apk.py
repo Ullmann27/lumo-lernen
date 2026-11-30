@@ -40,19 +40,30 @@ def resource_snapshot():
     return {"mem_available_bytes": memory["MemAvailable"], "free_bytes": disks}
 
 def owned(rows, child_pid, observed):
-    selected = {pid for pid, row in rows.items()
-                if row["session"] == child_pid
-                or observed.get(pid) == row["start"]}
-    selected.add(child_pid)
+    # The root and every previously seen PID retain their original start time.
+    # A recycled PID/session number must never acquire new ownership here.
+    root = rows.get(child_pid)
+    root_live = root is not None and observed.get(child_pid) == root["start"]
+    selected = {pid for pid, row in rows.items() if observed.get(pid) == row["start"]}
+    if root_live:
+        selected |= {pid for pid, row in rows.items()
+                     if row["session"] == child_pid and pid not in observed}
     while True:
-        more = {pid for pid, row in rows.items() if row["ppid"] in selected}
+        more = {pid for pid, row in rows.items() if row["ppid"] in selected
+                and (pid not in observed or observed[pid] == row["start"])}
         if more <= selected:
             break
         selected |= more
-    selected &= rows.keys()
     for pid in selected:
-        observed[pid] = rows[pid]["start"]
+        observed.setdefault(pid, rows[pid]["start"])
     return selected
+
+
+def monitored_exit_code(child_returncode, blocked):
+    if blocked is not None and child_returncode == 0:
+        return 2
+    return child_returncode if child_returncode >= 0 else 128 - child_returncode
+
 
 def stop_owned(observed, child_pid, sig):
     rows = processes()
@@ -140,6 +151,10 @@ def main():
     with (CONTROL / "build.log").open("xb", buffering=0) as log, \
          (CONTROL / "resources.jsonl").open("x") as resources:
         child = start_original_builder(plan, command, HOST, env, log)
+        root_identity = processes().get(child.pid)
+        budget.require(root_identity is not None and root_identity["ppid"] == os.getpid(),
+                       "Cannot bind the original child PID/start identity")
+        observed[child.pid] = root_identity["start"]
         print(json.dumps({"status": "original_builder_started", "pid": child.pid,
                           "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"]}), flush=True)
         try:
@@ -183,8 +198,7 @@ def main():
                     phase_reported = True
                     print(json.dumps({"status": "paused_before_gradle",
                                       "phase": str(CONTROL / "native-consumed.json")}), flush=True)
-                if child.poll() is not None:
-                    break
+                ended = child.poll() is not None
                 limits = {"/workspace": 96 * 1024**2, "/run": 128 * 1024**2,
                           "/tmp": 128 * 1024**2, str(PRODUCTION): 64 * 1024**2}
                 low = not assessment["allowed"] or sample["mem_available_bytes"] < 768 * 1024**2 or any(
@@ -192,9 +206,12 @@ def main():
                 if low and blocked is None:
                     blocked = "remaining_output_or_process_budget_unavailable" if not assessment["allowed"] else "resource_floor_reached"
                     stopping_at = time.monotonic()
-                    stop_owned(observed, child.pid, signal.SIGTERM)
-                    print(json.dumps({"status": "stopping_owned_build", "reason": blocked,
-                                      "resources": sample}), flush=True)
+                    if not ended:
+                        stop_owned(observed, child.pid, signal.SIGTERM)
+                    print(json.dumps({"status": "observed_budget_block", "reason": blocked,
+                                      "builder_already_ended": ended, "resources": sample}), flush=True)
+                if ended:
+                    break
                 if stopping_at is not None and time.monotonic() - stopping_at > 8:
                     stop_owned(observed, child.pid, signal.SIGKILL)
                 if time.monotonic() - last_heartbeat >= 30:
@@ -217,6 +234,7 @@ def main():
             stop_owned(observed, child.pid, signal.SIGTERM)
     result = {"schema": "lumo.observed-original-apk-build/v1", "started_at": started,
               "finished_at": now(), "exit_code": child.returncode, "infrastructure_block": blocked,
+              "observer_exit_code": monitored_exit_code(child.returncode, blocked),
               "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"],
               "peak_observed_own_rss_bytes": peak, "minimum_mem_available_bytes": minimum,
               "phase_pause_observed": phase_reported, "release_accepted": False}
@@ -225,7 +243,7 @@ def main():
             result[name.replace(".", "_") + "_sha256"] = hashlib.file_digest(file, "sha256").hexdigest()
     (CONTROL / "build-result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
-    return child.returncode if child.returncode >= 0 else 128 - child.returncode
+    return monitored_exit_code(child.returncode, blocked)
 
 if __name__ == "__main__":
     raise SystemExit(main())

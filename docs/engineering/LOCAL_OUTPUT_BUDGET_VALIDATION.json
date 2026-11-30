@@ -1,0 +1,73 @@
+{
+  "task_id": "LUMO-20261130-LOCAL-OUTPUT-BUDGET",
+  "at": "2026-11-30T13:42:48.681274+00:00",
+  "canonical_host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "canonical_host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "canonical_tracked_source_clean": true,
+  "tests": {
+    "command": "python3 -B -m unittest discover -s tools/local_apk/tests -v",
+    "passed": 38,
+    "log_sha256": "03d36d373415f430e7233f4ff9c58f7c9496e3a1fec6a13d39349ad870cf8178"
+  },
+  "new_build_executed": false,
+  "new_engine_executed": false,
+  "kill_cause": "not_established",
+  "release_accepted": false,
+  "baseline_files": [
+    {
+      "path": "/workspace/scratch/a419059a55eb/game-policy/run_2110_monitored.py",
+      "sha256": "7a8a1d77e2a7050b2394cf46af91cb29c66eae281ccde81386ff0fcc34b6cae4"
+    },
+    {
+      "path": "/workspace/scratch/a419059a55eb/game-policy/flutter_phase_adapter.py",
+      "sha256": "ab30554f12f589caf19833ce4cd5791ab7a1d996cb5fd459430329d329402a7a"
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "config/local-output-budget-2110-reference.json",
+      "bytes": 7222,
+      "sha256": "5c5e24e69d3ef48b91122517b70091938d07763fa65a09f07cc356c2c501effb"
+    },
+    {
+      "path": "docs/engineering/LOCAL_OUTPUT_BUDGET_20261130.md",
+      "bytes": 12087,
+      "sha256": "2ffca478689739d64df5209b7f7f9b2619dcb3c7a16c37843d4b80e080dfc348"
+    },
+    {
+      "path": "docs/engineering/LOCAL_OUTPUT_BUDGET_READONLY_OBSERVATION.json",
+      "bytes": 5478,
+      "sha256": "5907478df8a88ab513a504e6c064c8ba9e4d1bd38efb60dd7d3e8db07ae6c004"
+    },
+    {
+      "path": "docs/engineering/LOCAL_OUTPUT_BUDGET_TESTS.log",
+      "bytes": 6411,
+      "sha256": "03d36d373415f430e7233f4ff9c58f7c9496e3a1fec6a13d39349ad870cf8178"
+    },
+    {
+      "path": "tools/local_apk/flutter_phase_adapter.py",
+      "bytes": 15017,
+      "sha256": "d62898f3a80bc9fb6fdd8e81e4fe3eb01cc614c91106d5a8f60744ff027c0a7e"
+    },
+    {
+      "path": "tools/local_apk/output_budget.py",
+      "bytes": 14939,
+      "sha256": "273a7d553b9b6c773100ee8f90fc80105847fd1b13a478afd6ad993cb41b5868"
+    },
+    {
+      "path": "tools/local_apk/run_monitored_apk.py",
+      "bytes": 13416,
+      "sha256": "1e872322866ff0343b8c932f375c59a76f9f28f7e2890363333c3ba4447940ca"
+    },
+    {
+      "path": "tools/local_apk/tests/test_output_budget.py",
+      "bytes": 16484,
+      "sha256": "592b63f52ef3b7ddbe35ecefd5c1105f9b94850c61b60c0d5f3ac61f3aeeab19"
+    },
+    {
+      "path": "tools/local_apk/tests/test_phase_integrity.py",
+      "bytes": 10153,
+      "sha256": "b1961e87a2a48401fa036fe800bc3a8833014b46440865e9ee4b71114bec64c3"
+    }
+  ]
+}

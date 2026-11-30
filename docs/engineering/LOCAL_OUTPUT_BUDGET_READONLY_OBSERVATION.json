@@ -1,0 +1,174 @@
+{
+  "at": "2026-11-30T13:42:16.446454+00:00",
+  "scope": "Only read-only resource observation. No builder or Flutter command was executed.",
+  "plan_sha256": "5c5e24e69d3ef48b91122517b70091938d07763fa65a09f07cc356c2c501effb",
+  "observation": {
+    "at_monotonic": 15718.834801816,
+    "mem_available_bytes": 3000844288,
+    "filesystems": {
+      "workspace": {
+        "device": 65040,
+        "free_bytes": 264740864,
+        "ram_backed": false,
+        "reserve_bytes": 250000000
+      },
+      "production": {
+        "device": 65056,
+        "free_bytes": 127234048,
+        "ram_backed": false,
+        "reserve_bytes": 100000000
+      },
+      "ram": {
+        "device": 40,
+        "free_bytes": 2013704192,
+        "ram_backed": true,
+        "reserve_bytes": 134217728
+      }
+    },
+    "allocated_bytes": {
+      "workspace_intermediates": 1377165312,
+      "raw_apk": 738353152,
+      "ram_intermediates": 833880064,
+      "flutter_apk": 0,
+      "dist_reports": 8192,
+      "dist_apk": 0,
+      "control_records": 221184,
+      "production_generated": 366899200
+    }
+  },
+  "assessment": {
+    "schema": "lumo.local-output-budget-observation/v1",
+    "phase": "compile",
+    "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+    "allowed": false,
+    "blockers": [
+      "insufficient_filesystem_space:compile:65040",
+      "insufficient_filesystem_space:deliver:65040",
+      "insufficient_filesystem_space:verify:65040",
+      "insufficient_shared_ram:compile",
+      "insufficient_shared_ram:deliver",
+      "insufficient_shared_ram:verify"
+    ],
+    "future_phases": [
+      {
+        "phase": "compile",
+        "remaining_outputs_bytes": {
+          "workspace_intermediates": 22834688,
+          "raw_apk": 61648896,
+          "ram_intermediates": 66121728,
+          "flutter_apk": 800002048,
+          "dist_reports": 10477568,
+          "dist_apk": 0,
+          "control_records": 8167424,
+          "production_generated": 26100800
+        },
+        "devices": {
+          "65040": {
+            "free_bytes": 264740864,
+            "reserve_bytes": 250000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 84483584,
+            "required_free_bytes": 334483584
+          },
+          "65056": {
+            "free_bytes": 127234048,
+            "reserve_bytes": 100000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 26100800,
+            "required_free_bytes": 126100800
+          },
+          "40": {
+            "free_bytes": 2013704192,
+            "reserve_bytes": 134217728,
+            "ram_backed": true,
+            "remaining_growth_bytes": 884768768,
+            "required_free_bytes": 1018986496
+          }
+        },
+        "process_peak_bytes": 2869313536,
+        "required_mem_available_bytes": 4754082304
+      },
+      {
+        "phase": "verify",
+        "remaining_outputs_bytes": {
+          "workspace_intermediates": 22834688,
+          "raw_apk": 61648896,
+          "ram_intermediates": 66121728,
+          "flutter_apk": 800002048,
+          "dist_reports": 10477568,
+          "dist_apk": 0,
+          "control_records": 8167424,
+          "production_generated": 26100800
+        },
+        "devices": {
+          "65040": {
+            "free_bytes": 264740864,
+            "reserve_bytes": 250000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 84483584,
+            "required_free_bytes": 334483584
+          },
+          "65056": {
+            "free_bytes": 127234048,
+            "reserve_bytes": 100000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 26100800,
+            "required_free_bytes": 126100800
+          },
+          "40": {
+            "free_bytes": 2013704192,
+            "reserve_bytes": 134217728,
+            "ram_backed": true,
+            "remaining_growth_bytes": 884768768,
+            "required_free_bytes": 1018986496
+          }
+        },
+        "process_peak_bytes": 3943055360,
+        "required_mem_available_bytes": 5827824128
+      },
+      {
+        "phase": "deliver",
+        "remaining_outputs_bytes": {
+          "workspace_intermediates": 22834688,
+          "raw_apk": 61648896,
+          "ram_intermediates": 66121728,
+          "flutter_apk": 800002048,
+          "dist_reports": 10477568,
+          "dist_apk": 800002048,
+          "control_records": 8167424,
+          "production_generated": 26100800
+        },
+        "devices": {
+          "65040": {
+            "free_bytes": 264740864,
+            "reserve_bytes": 250000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 84483584,
+            "required_free_bytes": 334483584
+          },
+          "65056": {
+            "free_bytes": 127234048,
+            "reserve_bytes": 100000000,
+            "ram_backed": false,
+            "remaining_growth_bytes": 26100800,
+            "required_free_bytes": 126100800
+          },
+          "40": {
+            "free_bytes": 2013704192,
+            "reserve_bytes": 134217728,
+            "ram_backed": true,
+            "remaining_growth_bytes": 1684770816,
+            "required_free_bytes": 1818988544
+          }
+        },
+        "process_peak_bytes": 3137748992,
+        "required_mem_available_bytes": 5822519808
+      }
+    ],
+    "observed_mem_available_bytes": 3000844288,
+    "observed_own_rss_bytes": 0,
+    "gradle_exit_observed": false,
+    "release_accepted": false,
+    "oom_diagnosis": "not_established"
+  }
+}
