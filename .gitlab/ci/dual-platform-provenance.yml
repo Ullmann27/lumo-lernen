@@ -1,0 +1,26 @@
+# Include alongside the existing GitLab build pipeline. This is source metadata,
+# not a replacement game, Android, asset, signing or device acceptance pipeline.
+dual-platform-source-provenance:
+  stage: .pre
+  image: python:3.12-slim-bookworm
+  timeout: 10m
+  interruptible: false
+  before_script:
+    - apt-get update -q
+    - apt-get install -y --no-install-recommends git ca-certificates
+  script:
+    - python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
+    - >-
+      python3 tools/ci/source_parity.py
+      --expected-sha "$CI_COMMIT_SHA"
+      --verify-github --metadata-only --provider gitlab
+      --run-id "$CI_PIPELINE_ID"
+      --run-url "$CI_PIPELINE_URL"
+      --output artifacts/source-provenance/gitlab-source.json
+  artifacts:
+    when: always
+    name: "gitlab-source-provenance-$CI_PIPELINE_ID"
+    expire_in: 30 days
+    paths:
+      - artifacts/source-provenance/
+

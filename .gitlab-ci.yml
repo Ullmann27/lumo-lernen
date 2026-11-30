@@ -1,3 +1,6 @@
+include:
+  - local: .gitlab/ci/dual-platform-provenance.yml
+
 workflow:
   auto_cancel:
     on_new_commit: none
@@ -12,6 +15,7 @@ stages: [host]
 # A subsequent commit never cancels an already running acceptance attempt.
 lumo-host:
   stage: host
+  needs: [dual-platform-source-provenance]
   resource_group: 'lumo-host-$CI_COMMIT_REF_SLUG'
   trigger:
     include:

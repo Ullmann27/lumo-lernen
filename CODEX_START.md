@@ -1,5 +1,7 @@
 # Lumo – Einstieg (für jede KI zuerst lesen)
 
+**Verbindlicher Qualitätsstandard, 30.11.2026:** Vor Änderungen `AGENTS.md`, `docs/DUAL_PLATFORM_RELEASE_STANDARD.md` und den technischen Zusatz `docs/engineering/SOURCE_PROVENANCE_CHECKS.md` lesen. Aktuelle Integrationszweige und fremde Arbeit erhalten. Der Quellen-Vorabcheck ersetzt keine vollständige Produkt- oder APK-Abnahme; historische Branch-, Versions- und Testangaben weiter unten sind kein aktueller Abnahmenachweis.
+
 **Aktuelle Fortsetzung vom 8. Oktober 2026:** Zuerst
 `docs/HANDOFF_2026-10-08_STAGE2_ANDROID.md`,
 `docs/HANDOFF_2026-10-08_OPUS.md` und den vollständigen
