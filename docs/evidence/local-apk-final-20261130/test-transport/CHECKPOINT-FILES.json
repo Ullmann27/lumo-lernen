@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-30T12:30:44.756250+00:00",
+  "status": "IMPLEMENTATION_FROZEN_LOCAL_VERIFICATION_COMPLETE",
+  "purpose": "Transport of one unchanged original 2109 APK as separately labelled NOT_RELEASE test download",
+  "source_sha256": "e42098e38ea9c0fd2b76cf7308a3e6581ce0e8576b5367ed374aed98d0378da4",
+  "product_source_unchanged": true,
+  "authentication_started": false,
+  "remote_mutations_performed": false,
+  "tests": {
+    "status": "PASS",
+    "count": 22,
+    "log": "evidence/transport-contract-tests-20261130T122703Z.log",
+    "metadata": "evidence/transport-contract-tests-20261130T122703Z.json"
+  },
+  "local_preflight": "evidence/preflight-20261130T122727Z-55f1cd26.json",
+  "local_preflight_log": "evidence/preflight-command-20261130T122724Z.log",
+  "independent_review": "evidence/final-independent-review.json",
+  "earlier_evidence_note": "The earlier 19-test and first preflight reports are preserved historical intermediate checks. The latest references above bind the final corrected code.",
+  "secret_review": "Only own implementation/notes/evidence files reviewed. No tokens, private keys, credential stores, environment dumps or signed redirect URLs found; the public signer digest is intentional.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8900,
+      "sha256": "99f4c5af6b1a30357e0539572089ff50eff83f728c5874c794f2f47978744648",
+      "git_blob": "ec81444370b6fd3b27149370ad70385ddeec65d7"
+    },
+    {
+      "path": "TEST-RELEASE-NOTES.md",
+      "bytes": 2823,
+      "sha256": "a39df2a6c732ca1b0b5d196b0cbd45268cf1a80cde4911de3c4e27c9d147ad6f",
+      "git_blob": "7fb23c1045f9b9a2a4f08902ccba470ef5fd1408"
+    },
+    {
+      "path": "evidence/final-independent-review.json",
+      "bytes": 904,
+      "sha256": "c8b1df09e8c6ada48a4b5de8cae2759519a07dd0ae82868ffb0fa61ae12f64a4",
+      "git_blob": "ec6a0732887c310a486b601f1bd0719a9aa8d831"
+    },
+    {
+      "path": "evidence/gh-2.46-draft-cleanup-contract.json",
+      "bytes": 1171,
+      "sha256": "13f84ff3e1069862d16579e092e50acedeb44a4044f8760b3d1b262ecae88d10",
+      "git_blob": "08b8519e9fcabe984fbc996f5d9f2f999ef182bf"
+    },
+    {
+      "path": "evidence/preflight-20261130T121614Z-f2e556a4.json",
+      "bytes": 5554,
+      "sha256": "44089a28c88f887a4ba6dfcb524855214a60a4f951ff345af8c55e3cd23eb0e7",
+      "git_blob": "64c25ffbb05c0642a95f5692f2736f2005ef51ba"
+    },
+    {
+      "path": "evidence/preflight-20261130T122727Z-55f1cd26.json",
+      "bytes": 5651,
+      "sha256": "fa48f5b2f06ac41aa1adc642a8948e3b9c4733ce635cb5998e06884f85d253f9",
+      "git_blob": "649e77d0e19dc512caba7d7bf965165059bb730d"
+    },
+    {
+      "path": "evidence/preflight-command-20261130T121610Z.json",
+      "bytes": 445,
+      "sha256": "eda28ecabc412d3aab760327f8e15cf94f0eef5941021efea02d9b376780ab77",
+      "git_blob": "6d4ac4a9bd99296af71b453ac5ce720bbf6b356b"
+    },
+    {
+      "path": "evidence/preflight-command-20261130T121610Z.log",
+      "bytes": 403,
+      "sha256": "33a5992d5666a607357f3858938450dc8bdd5260269e28bf74a047e2357fb6ac",
+      "git_blob": "02a6bc19b9fafdc2f9ad21b02108132709881451"
+    },
+    {
+      "path": "evidence/preflight-command-20261130T122724Z.json",
+      "bytes": 542,
+      "sha256": "0f9f57fb0d93c0c5188fb44a466cd61a3a5b25f9f7cd13c8d9f3b6128bcffb84",
+      "git_blob": "59ec94d5a6fb1a62b023a86a4deee10d7c932400"
+    },
+    {
+      "path": "evidence/preflight-command-20261130T122724Z.log",
+      "bytes": 403,
+      "sha256": "bf1fbb26741eda74c0326402518e6c6b724891bb36f14db46e68b2dae415ec23",
+      "git_blob": "1375f9c33d5cb8253228798ebdf8a66a14bb4516"
+    },
+    {
+      "path": "evidence/transport-contract-tests-20261130T121829Z.json",
+      "bytes": 640,
+      "sha256": "08ecb6a41540648dc652232806c387830acd6398c1ed2f35c8239b0e71bb3920",
+      "git_blob": "40d1920c259236d722a4b75ce6734ac9cef9f0e5"
+    },
+    {
+      "path": "evidence/transport-contract-tests-20261130T121829Z.log",
+      "bytes": 4560,
+      "sha256": "bfc9b83f8d6e414190808384ca2c58a52d02f6f66b4a3058eb79f405ac39bc2f",
+      "git_blob": "624cac0ab477a18acdd78ce06310e9cfbfad8592"
+    },
+    {
+      "path": "evidence/transport-contract-tests-20261130T122703Z.json",
+      "bytes": 640,
+      "sha256": "98c188fc8ad0df9fdff628662029053a6f3fc7f53f407acca35018de261239af",
+      "git_blob": "88fbe8490eacb8a42e91b4e7d656600eb9cddc57"
+    },
+    {
+      "path": "evidence/transport-contract-tests-20261130T122703Z.log",
+      "bytes": 7059,
+      "sha256": "91b281fbc0a431770d3d68bd49bc2225117b14d04a83925705f5ede00ae09ed8",
+      "git_blob": "060abf2ff7cfed514fa0ac2f3bd7b4c64085b4ab"
+    },
+    {
+      "path": "test_transport_test_apk.py",
+      "bytes": 19337,
+      "sha256": "f2533bc18daa2dee6bc9ad7e18256236ec9318f283d7cf0b96e1e100b54b13ae",
+      "git_blob": "8b1bf4b1759907220fffcde7a2f9080084914b5c"
+    },
+    {
+      "path": "transport_test_apk.py",
+      "bytes": 39486,
+      "sha256": "e42098e38ea9c0fd2b76cf7308a3e6581ce0e8576b5367ed374aed98d0378da4",
+      "git_blob": "17c5090d1348672c1f23593c3e0fd06ee257397d"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Checking the fixed source and original reports.
+Streaming original APK and embedded PCK hashes; no artifact copy.
+Verifying actual APK signatures and compiled Android metadata.
+LOCAL_PREFLIGHT_PASS: /workspace/library-files/lumo-production-a5882150/delivery-work/evidence/preflight-20261130T122727Z-55f1cd26.json
+No authentication or remote mutation attempted. Full product release remains NOT_RELEASE.

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "transport_test_apk.py"
+  ],
+  "started_at": "2026-11-30T12:27:24.916422+00:00",
+  "finished_at": "2026-11-30T12:27:27.098895+00:00",
+  "exit_code": 0,
+  "log": "/workspace/library-files/lumo-production-a5882150/delivery-work/evidence/preflight-command-20261130T122724Z.log",
+  "log_sha256": "bf1fbb26741eda74c0326402518e6c6b724891bb36f14db46e68b2dae415ec23",
+  "transport_source_sha256": "e42098e38ea9c0fd2b76cf7308a3e6581ce0e8576b5367ed374aed98d0378da4",
+  "remote_mutation_requested": false
+}

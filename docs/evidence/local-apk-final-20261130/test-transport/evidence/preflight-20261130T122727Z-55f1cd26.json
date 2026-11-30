@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "original-test-artifact-transport-preflight",
+  "started_at": "2026-11-30T12:27:24+00:00",
+  "completed_at": "2026-11-30T12:27:27+00:00",
+  "status": "LOCAL_PREFLIGHT_PASS",
+  "transport_source_sha256": "e42098e38ea9c0fd2b76cf7308a3e6581ce0e8576b5367ed374aed98d0378da4",
+  "remote_mutation_performed": false,
+  "release_accepted": false,
+  "repository": "Ullmann27/lumo-lernen",
+  "tag": "lumo-test-0.15.23-2109-local-a834dc6",
+  "host": {
+    "commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+    "tracked_source_clean": true
+  },
+  "apk": {
+    "bytes": 738343334,
+    "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+  },
+  "contents": {
+    "abis": [
+      "arm64-v8a"
+    ],
+    "godot": {
+      "repository": "https://github.com/Ullmann27/lumo-godot.git",
+      "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "engine": "4.6.3",
+      "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+      "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+      "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+      "bytes": 479104212,
+      "acceptance_status": "test-candidate-full-acceptance-blocked",
+      "release_accepted": false
+    },
+    "pck": {
+      "bytes": 479104212,
+      "sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4"
+    }
+  },
+  "signature_and_manifest": {
+    "signingCertificateSha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+    "manifest": {
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "versionCode": 2109,
+      "versionName": "0.15.23",
+      "minSdk": 24,
+      "targetSdk": 36,
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    "verifier_source_git_blob": "2267e553326a4034677a3a94c17fda71d7e543e0",
+    "java": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17/bin/java",
+    "apksigner_jar": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/lib/apksigner.jar",
+    "aapt": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0/aapt"
+  },
+  "reports": {
+    "APK-VERIFICATION.json": {
+      "bytes": 4147,
+      "sha256": "2e5990f207142d51b8551b6287b9895661e41c065dc2ec09415768317a0d624f"
+    },
+    "BUILD-PROVENANCE.json": {
+      "bytes": 9957,
+      "sha256": "88d4081094c65c795646d9fa5327d3b5cf234dba05fcea5c71b91f87a23fd293"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 86,
+      "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8"
+    },
+    "LAUNCHER-RESOURCES.json": {
+      "bytes": 5334,
+      "sha256": "81f394b1d7a1a7b8d4ec844c044ec15672e282fce4a9b143e90fd4ea57aeb160"
+    }
+  },
+  "assets": {
+    "Lumo-Lernen-Neu.apk": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+      "bytes": 738343334,
+      "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2"
+    },
+    "APK-VERIFICATION.json": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/APK-VERIFICATION.json",
+      "bytes": 4147,
+      "sha256": "2e5990f207142d51b8551b6287b9895661e41c065dc2ec09415768317a0d624f"
+    },
+    "BUILD-PROVENANCE.json": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/BUILD-PROVENANCE.json",
+      "bytes": 9957,
+      "sha256": "88d4081094c65c795646d9fa5327d3b5cf234dba05fcea5c71b91f87a23fd293"
+    },
+    "SHA256SUMS.txt": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/SHA256SUMS.txt",
+      "bytes": 86,
+      "sha256": "e6a2b9e5acb7f9fc95118996bded576bc7914f2275dbfa430c764975cd7bd4d8"
+    },
+    "LAUNCHER-RESOURCES.json": {
+      "path": "/workspace/library-files/lumo-production-a5882150/host/dist/LAUNCHER-RESOURCES.json",
+      "bytes": 5334,
+      "sha256": "81f394b1d7a1a7b8d4ec844c044ec15672e282fce4a9b143e90fd4ea57aeb160"
+    }
+  },
+  "file_fingerprints": {
+    "Lumo-Lernen-Neu.apk": [
+      65056,
+      283865,
+      738343334,
+      1796035375477926538,
+      1796035375477926538
+    ],
+    "APK-VERIFICATION.json": [
+      65056,
+      283864,
+      4147,
+      1796035373969918833,
+      1796035373969918833
+    ],
+    "BUILD-PROVENANCE.json": [
+      65056,
+      283867,
+      9957,
+      1796035375966598073,
+      1796035375966598073
+    ],
+    "SHA256SUMS.txt": [
+      65056,
+      283866,
+      86,
+      1796035375925928827,
+      1796035375925928827
+    ],
+    "LAUNCHER-RESOURCES.json": [
+      65056,
+      283382,
+      5334,
+      1796035053518413419,
+      1796035053518413419
+    ]
+  },
+  "open_gates": {
+    "full_product_release": "NOT_RELEASE; not accepted",
+    "request_manifests": "STALE_REQUEST: source retains requests 88/32 at 2108; intelligence native pin fcf371340b027d232197c82fdc7765d93cc39575 differs from this APK",
+    "android_runtime": "Installation, startup, tour and physical-device behavior not accepted for these exact bytes",
+    "upgrade_and_data": "Upgrade of the existing installation to 2109, profile/save/reward persistence, backup and restore not accepted for these exact bytes; installed starting version is not established",
+    "dual_provider_acceptance": "Complete source-bound GitHub AND GitLab acceptance not established",
+    "native_product_acceptance": "Complete bd7f66 geometry/visual/product acceptance not granted",
+    "device_performance_and_audio": "Physical-device 60 FPS and listening/touch acceptance not established"
+  }
+}
