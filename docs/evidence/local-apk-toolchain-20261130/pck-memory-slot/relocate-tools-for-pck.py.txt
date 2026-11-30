@@ -1,0 +1,59 @@
+from pathlib import Path
+import hashlib,json,os,shutil,stat,subprocess,time
+root=Path('/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130')
+old=Path('/tmp/lumo-android-tools-20261130')
+packages=[('jdk17',old/'jdk17'),('gradle-9.1.0',old/'gradle-9.1.0'),('build-tools-36.0.0',old/'android-sdk/build-tools/36.0.0')]
+reserve=160*1024*1024
+def digest(path):
+ with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def inventory(base):
+ rows=[]
+ for path in [base]+sorted(base.rglob('*'),key=lambda p:p.relative_to(base).as_posix()):
+  st=path.lstat(); row={'path':'.' if path==base else path.relative_to(base).as_posix(),'mode':stat.S_IMODE(st.st_mode)}
+  if stat.S_ISLNK(st.st_mode):
+   row.update(kind='symlink',target=os.readlink(path))
+   target=Path(os.readlink(path))
+   if not target.is_absolute() and not (path.parent/target).resolve().is_relative_to(base.resolve()):
+    raise RuntimeError('Relative symlink escapes package: '+str(path))
+  elif stat.S_ISDIR(st.st_mode): row['kind']='directory'
+  elif stat.S_ISREG(st.st_mode): row.update(kind='file',bytes=st.st_size,sha256=digest(path))
+  else: raise RuntimeError('Unexpected node: '+str(path))
+  rows.append(row)
+ return rows
+def capacity():
+ mem={line.split(':')[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemAvailable:','Shmem:'))}
+ return {'memory':mem,'filesystems':{p:dict(zip(['total','used','free'],shutil.disk_usage(p))) for p in ['/workspace','/tmp','/run']}}
+if root.exists() or root.is_symlink(): raise SystemExit('Fresh destination already exists')
+before=capacity(); manifests={}; allocated=0
+for name,src in packages:
+ if not src.is_dir() or src.is_symlink(): raise SystemExit('Expected own real package missing: '+str(src))
+ manifests[name]=inventory(src)
+ allocated+=sum(p.lstat().st_blocks*512 for p in [src]+list(src.rglob('*')))
+if shutil.disk_usage(root.parent).free < allocated+reserve: raise SystemExit('Not enough measured workspace for complete tools and 160MiB reserve')
+root.mkdir()
+record={'schema':'lumo.private-tool-relocation/v1','reason':'authorized sequential native PCK memory slot','before':before,'estimated_allocated_bytes':allocated,'packages':[],'build_executed':False}
+for name,src in packages:
+ dst=root/name; rows=manifests[name]; data=(json.dumps(rows,sort_keys=True,separators=(',',':'))+'\n').encode()
+ manifest=root/(name+'-inventory.json'); manifest.write_bytes(data)
+ shutil.copytree(src,dst,symlinks=True,copy_function=shutil.copy2)
+ if inventory(dst)!=rows: raise RuntimeError('Destination inventory mismatch: '+name)
+ if inventory(src)!=rows: raise RuntimeError('Source changed during copy: '+name)
+ shutil.rmtree(src)
+ src.symlink_to(dst,target_is_directory=True)
+ if inventory(src.resolve())!=rows: raise RuntimeError('Relocated path mismatch: '+name)
+ entry={'name':name,'original_path':str(src),'destination':str(dst),'original_path_is_private_symlink':True,'manifest':str(manifest),'manifest_sha256':hashlib.sha256(data).hexdigest(),'entries':len(rows),'file_bytes':sum(x.get('bytes',0) for x in rows),'verified_before_copy_after_copy_before_removal_after_link':True}
+ record['packages'].append(entry)
+ (root/'relocation-proof.json').write_text(json.dumps(record,indent=2)+'\n')
+ print(json.dumps(entry),flush=True)
+checks=[
+ ([str(old/'jdk17/bin/java'),'-version'],'java-version'),
+ ([str(old/'android-sdk/build-tools/36.0.0/aapt'),'version'],'aapt-version')
+]
+record['checks']=[]
+for command,label in checks:
+ run=subprocess.run(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ record['checks'].append({'name':label,'command':command,'return_code':run.returncode,'output':run.stdout})
+ if run.returncode: raise RuntimeError('Relocated tool version failed: '+label)
+record['after']=capacity()
+(root/'relocation-proof.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2),flush=True)
