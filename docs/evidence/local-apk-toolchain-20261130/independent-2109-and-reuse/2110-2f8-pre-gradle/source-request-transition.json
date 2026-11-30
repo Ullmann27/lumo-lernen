@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-30T12:40:19.337356+00:00",
+  "head": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "tracked_clean": true,
+  "update_method": "git fetch and git merge --ff-only 2f8c667041303768eedf3cf308c98bc511a7101e",
+  "old_paused_session": 70619,
+  "old_session_exit_code": 130,
+  "old_session_stopped_before_gradle": true,
+  "stop_reason": "actual original source gate rejects stale request on e0a",
+  "tests": [
+    {
+      "name": "2f8-source",
+      "command": [
+        "python3",
+        "scripts/verify_test_apk_candidate.py",
+        "source",
+        "--root",
+        "/run/lumo-host-current-20261130",
+        "--expected-commit",
+        "2f8c667041303768eedf3cf308c98bc511a7101e"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6c625f6bc558fa1e6a2447db32cd7a2ded5e3d50120419e1b4e7afd2f3d2daac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": ""
+    },
+    {
+      "name": "2f8-regressions",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_verify_test_apk_candidate.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "59f487fe2db619652d4de027e1bb175475ed8504ef1a0f956e39175c47c3379a",
+      "stderr_tail": "fied_sources_fail_before_build (test_verify_test_apk_candidate.TestApkCandidateTests.test_wrong_checkout_or_modified_sources_fail_before_build) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.342s\n\nOK\n"
+    }
+  ],
+  "release_accepted": false,
+  "new_apk_produced": false
+}

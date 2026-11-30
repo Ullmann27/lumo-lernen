@@ -1,0 +1,106 @@
+{
+  "schema": "lumo.generated-output-layout/v5",
+  "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "previous_stopped_control": "/run/lumo-host-2110-e0a-source-blocked",
+  "new_control": "/run/lumo-host-2110-control",
+  "model": {
+    "previous_v3_workspace_growth_bytes": 2386563072,
+    "dart_total_deduction_bytes": 116305920,
+    "native_debug_symbols_deduction_bytes": 13901824,
+    "additional_ram_outputs_deductions": [
+      {
+        "path": "jni",
+        "conservative_workspace_deduction_bytes": 23691264
+      },
+      {
+        "path": "app/generated",
+        "conservative_workspace_deduction_bytes": 21659648
+      },
+      {
+        "path": "app/outputs/mapping",
+        "conservative_workspace_deduction_bytes": 27299840
+      },
+      {
+        "path": "app/intermediates/merged_jni_libs",
+        "conservative_workspace_deduction_bytes": 21659648
+      },
+      {
+        "path": "shared_preferences_android",
+        "conservative_workspace_deduction_bytes": 11886592
+      },
+      {
+        "path": "google_mlkit_text_recognition",
+        "conservative_workspace_deduction_bytes": 9490432
+      },
+      {
+        "path": "app/intermediates/incremental",
+        "conservative_workspace_deduction_bytes": 4000000
+      },
+      {
+        "path": "app/intermediates/merged-not-compiled-resources",
+        "conservative_workspace_deduction_bytes": 3000000
+      },
+      {
+        "path": "app/intermediates/merged_res",
+        "conservative_workspace_deduction_bytes": 2000000
+      }
+    ],
+    "future_workspace_growth_bytes": 2131667904,
+    "workspace_remaining_reserve_bytes": 250000000,
+    "future_ram_small_outputs_budget_bytes": 140000000,
+    "dart_hooks_moved_off_ram_budget_bytes": 32210000,
+    "memory_reserve_bytes": 1000000000,
+    "required_compile_mem_available_bytes": 5286000000,
+    "original_measured_process_budget_unchanged": true,
+    "original_jvm_properties_sha256": "02cb956225628558e9eb34ca4d435df0a7fd859eae10b367fd42680932425f46",
+    "production_total_generated_output_cap_bytes": 393000000,
+    "production_remaining_reserve_bytes": 100000000,
+    "icon_environment": "Original temporary real Workspace directory during preparation; after complete consumption its independently inventoried files can be removed before compilation. Python venv correctly rejects a symlink at its root, so no symlink workaround is used.",
+    "required_compile_workspace_free_bytes": 2381667904
+  },
+  "new_production_outputs": {
+    "dart-flutter-build": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/dart-flutter-build",
+    "dart-hooks-runner": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/dart-hooks-runner",
+    "native-debug-symbols": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/native-debug-symbols"
+  },
+  "additional_ram_outputs": {
+    "jni": "/run/lumo-host-2110-output/jni",
+    "app/generated": "/run/lumo-host-2110-output/app-generated",
+    "app/outputs/mapping": "/run/lumo-host-2110-output/mapping",
+    "app/intermediates/merged_jni_libs": "/run/lumo-host-2110-output/merged-jni-libs",
+    "shared_preferences_android": "/run/lumo-host-2110-output/shared-preferences",
+    "google_mlkit_text_recognition": "/run/lumo-host-2110-output/text-recognition",
+    "app/intermediates/incremental": "/run/lumo-host-2110-output/incremental",
+    "app/intermediates/merged-not-compiled-resources": "/run/lumo-host-2110-output/merged-not-compiled-resources",
+    "app/intermediates/merged_res": "/run/lumo-host-2110-output/merged-res"
+  },
+  "unchanged_outputs": [
+    "regular host source assets/notices",
+    "real merged assets on Workspace",
+    "RAM compressed assets/flutter APK/dist/native_symbol_tables",
+    "own production Flutter intermediates"
+  ],
+  "genuine_wrapper_cache_reuse_receipt_sha256": "16fac90498d3d61fc53838695b1e7d2e343909dc856c32dcb60c0be04430c7b6",
+  "no_product_source_signer_versions_checks_modified": true,
+  "no_jvm_profile_changed": true,
+  "old_build_inode_audit": {
+    "repeated_inodes": 0,
+    "scope": "Complete retained historical build; no hidden hardlink deduplication in measured regular file allocation"
+  },
+  "resources_after_layout": {
+    "at": "2026-11-30T12:55:00.534277+00:00",
+    "mem_available_bytes": 3965919232,
+    "free_bytes": {
+      "/workspace": 2390089728,
+      "/run": 3011534848,
+      "/tmp": 1884499968,
+      "/workspace/library-files/lumo-production-a5882150": 349409280
+    }
+  },
+  "gradle_build_started": false,
+  "new_resume_created": false,
+  "release_accepted": false
+}

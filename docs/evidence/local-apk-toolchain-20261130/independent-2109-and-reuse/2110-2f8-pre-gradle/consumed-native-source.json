@@ -1,0 +1,24 @@
+{
+  "schema": "lumo.consumed-native-source-proof/v1",
+  "at": "2026-11-30T13:00:33.359866+00:00",
+  "temporary_checkout": "/run/lumo-native-source-9616-20261130",
+  "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+  "phase_sha256": "2a5a2479d91ac87d0ff0524d963bdc2c42fcebaa33c77b6821817f9ffe9486dc",
+  "manifest_path": "/run/lumo-native-candidate-9616e292/source-files.json",
+  "manifest_sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f",
+  "all_paths_verified": 10243,
+  "bytes_verified": 1326051579,
+  "checks": [
+    "every regular file SHA-256",
+    "every Git blob SHA-1 including blob header",
+    "every executable/symlink mode",
+    "exact Git HEAD/tree",
+    "clean tracked/untracked state",
+    "completed original import/notices/pub-get phase"
+  ],
+  "read_only_alternates": "/workspace/library-files/lumo-production-a5882150/native/.git/objects",
+  "cleanup_performed": false,
+  "history_scope": "Disposable exact-source shallow working copy, not an independent complete-history backup",
+  "release_accepted": false
+}

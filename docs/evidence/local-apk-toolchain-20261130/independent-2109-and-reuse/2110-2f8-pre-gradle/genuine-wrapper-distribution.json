@@ -1,0 +1,1893 @@
+{
+  "schema": "lumo.genuine-wrapper-distribution-verification/v1",
+  "at": "2026-11-30T12:48:32.478633+00:00",
+  "download": {
+    "path": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/gradle-wrapper-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0-bin.zip",
+    "bytes": 134528013,
+    "sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806"
+  },
+  "installed_distribution": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/gradle-wrapper-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0",
+  "retained_distribution": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0",
+  "entries_verified": 312,
+  "files_verified_identical": 307,
+  "all_file_bytes_identical": true,
+  "mode_differences": [
+    {
+      "path": "bin/gradle.bat",
+      "wrapper_mode": "0o644",
+      "retained_mode": "0o755"
+    }
+  ],
+  "mode_scope": "The original Java wrapper makes only bin/gradle executable on Linux; Windows gradle.bat content is identical but remains0644. No mode was changed to force equality.",
+  "marker_observed_after_successful_original_wrapper": {
+    "inode": 1071290,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "durable_archive_receipt_sha256": "35566c3c949e7de92da6070ddbd8ed127c841b1641a898e0af59522083874c1d",
+  "durable_archive_library_file_id": "libfile_fde3_f-d13da0ef77408191b0aae7a5c091398e_6ebd937ff63881919793f20afab4b8a6",
+  "installed_inventory": {
+    "LICENSE": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23645,
+      "sha256": "cf234c4188d773406f640bf89be680d9288f40ff96901c70d643fcea96ad46df"
+    },
+    "NOTICE": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 868,
+      "sha256": "c2de5fd9adc7ccc4e1382a0e1f38ec6e14f8ca6e28d3c20289fe80353b019aa1"
+    },
+    "README": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 976,
+      "sha256": "1a0f6ed37315884484084f5c46e0c19570b3ecafb0aa79134395b939b4b4d74d"
+    },
+    "bin": {
+      "mode": 493,
+      "type": "directory"
+    },
+    "bin/gradle": {
+      "mode": 493,
+      "type": "file",
+      "bytes": 8700,
+      "sha256": "0b088fd5c9c972089c80c691b28cc4c65def93e1b814fc9f60f0734493954caf"
+    },
+    "bin/gradle.bat": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2975,
+      "sha256": "e47017e1dceba1800add42eda2c1864213314b74bd80c3c5176c03aba5f675fb"
+    },
+    "init.d": {
+      "mode": 493,
+      "type": "directory"
+    },
+    "init.d/readme.txt": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 119,
+      "sha256": "16cf9450804c97d225bac3e2512583b628a139179fe9c6151d1a23166b66cd23"
+    },
+    "lib": {
+      "mode": 493,
+      "type": "directory"
+    },
+    "lib/agents": {
+      "mode": 493,
+      "type": "directory"
+    },
+    "lib/agents/gradle-instrumentation-agent-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1752,
+      "sha256": "fcc9522ec5e586efa9c69563ec0372a732094f04eac6dd94d0b7914079687f84"
+    },
+    "lib/annotations-24.0.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 30651,
+      "sha256": "61666dbce7e42e6c85b43c04fcfb8293a21dcb55b3c80e869270ce42c01a6b35"
+    },
+    "lib/ant-1.10.15.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2304360,
+      "sha256": "763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794"
+    },
+    "lib/ant-antlr-1.10.15.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12273,
+      "sha256": "619e361609d446fe6ab67d1d45b8656e68644cbd7c45bbed5c2c8816408d8dd5"
+    },
+    "lib/ant-launcher-1.10.15.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 18870,
+      "sha256": "5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b"
+    },
+    "lib/antlr4-runtime-4.7.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 337904,
+      "sha256": "4c518b87d4bdff8b44cd8cbc1af816e944b62a3fe5b80b781501cf1f4759bbc4"
+    },
+    "lib/asm-9.8.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 126113,
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+    },
+    "lib/asm-commons-9.8.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 73498,
+      "sha256": "3301a1c1cb4c59fcc5292648dac1d7c5aed4c0f067dfbe88873b8cdfe77404f4"
+    },
+    "lib/asm-tree-9.8.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 51934,
+      "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1"
+    },
+    "lib/commons-codec-1.18.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 373045,
+      "sha256": "ba005f304cef92a3dede24a38ad5ac9b8afccf0d8f75839d6c1338634cf7f6e4"
+    },
+    "lib/commons-compress-1.26.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1079377,
+      "sha256": "27bb5d40f37c3bb7205b4a0540247df057715e9f6cbbd97d626ab8b50318bb04"
+    },
+    "lib/commons-io-2.15.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 501218,
+      "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154"
+    },
+    "lib/commons-lang3-3.17.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 673587,
+      "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4"
+    },
+    "lib/error_prone_annotations-2.36.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19401,
+      "sha256": "77440e270b0bc9a249903c5a076c36a722c4886ca4f42675f2903a1c53ed61a5"
+    },
+    "lib/failureaccess-1.0.3.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 10763,
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+    },
+    "lib/fastutil-8.5.2-min.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1947492,
+      "sha256": "1f74261eacecf4da0f454ceb05ed85131395e959aea1a62e65db4b46bd69d524"
+    },
+    "lib/gradle-api-metadata-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 858,
+      "sha256": "7191e5f6ac19d1e33f4397fcfee69448688caae4e346d44aca9d5b7f83d3003e"
+    },
+    "lib/gradle-base-asm-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 15674,
+      "sha256": "7992f4e2f3efc95909c00f440e4e79b2bf6bfe9e63e4e79be7cf21ea660aa557"
+    },
+    "lib/gradle-base-diagnostics-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 109155,
+      "sha256": "2181e127e4829e22ebbedf8f67163f3e44fb53fc2af86f8a87d0613ae78bf6d2"
+    },
+    "lib/gradle-base-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 276922,
+      "sha256": "6a096fb26743dc7c5b4a46f97ab821b135396b5425c32b5f2d169d9975e7cc93"
+    },
+    "lib/gradle-base-services-groovy-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 29477,
+      "sha256": "9dd70c8dd86021a20d0e7c79e4893ca6d44c38222d3fd02218b337251438bb46"
+    },
+    "lib/gradle-build-cache-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 64478,
+      "sha256": "bdb8591d04dabb86709b33fbb09d9deacdddff0f89c4ce9ef0bcea71566e8faa"
+    },
+    "lib/gradle-build-cache-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7449,
+      "sha256": "10e4dc1215a642cd29698dcbec94dfb45f48ffa7c91bd5e775216ecc8688f049"
+    },
+    "lib/gradle-build-cache-local-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7462,
+      "sha256": "5e1e32d8c41bdf0a7439d246bfc008e9894376c9c988b2796275f8aac14f5bcf"
+    },
+    "lib/gradle-build-cache-packaging-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23563,
+      "sha256": "4c018ecc0053f50e79912abcf2948a78194fea90593580dee2c5bdc2a6bf48ae"
+    },
+    "lib/gradle-build-cache-spi-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3220,
+      "sha256": "c049d8993000d7633fbd6d517e914efeed8c05f80f51e58e9246fb039f754b99"
+    },
+    "lib/gradle-build-configuration-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 20212,
+      "sha256": "6d1eb7b1ba08585e0f53ea5691a5f65292c7ac28b683d0c6399d6cdcf5bfd890"
+    },
+    "lib/gradle-build-events-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 81649,
+      "sha256": "7114097c7100b3a5417094ed15e3a3466e311b3a9da9c3f0f50d2bea179929cb"
+    },
+    "lib/gradle-build-init-specs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5741,
+      "sha256": "6cc5aa0a1402d693586cc91684c0c052bd8d658c46683a55aa3286791a7bea1d"
+    },
+    "lib/gradle-build-init-specs-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3740,
+      "sha256": "157684d9b200eead27569302754cf0cbcac3812d3701ab21697ea1dabdacd39b"
+    },
+    "lib/gradle-build-operations-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 48714,
+      "sha256": "91fcec4cb489b08db9ed11b4c909ea74a6e51d2b607ef0d17d6d86ba2eff684c"
+    },
+    "lib/gradle-build-operations-trace-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 31831,
+      "sha256": "9dab35e1b70e2df47add1e66dec94e5e33acadb4544bd3beed86ba618898b554"
+    },
+    "lib/gradle-build-option-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 33955,
+      "sha256": "56b3dcdd9a08f8b5e4b0dfc5541e8b79bf42b661bc753d3ecdede6593949a069"
+    },
+    "lib/gradle-build-process-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 29216,
+      "sha256": "cbd7aee1907708adf80247158bec093c73c7ffcfb978ebc136e526241d4fe51f"
+    },
+    "lib/gradle-build-state-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 21944,
+      "sha256": "dcf4783e57f127d7d966528d6518822e0990c7b9bd96a4bd2697b2298eee4a5c"
+    },
+    "lib/gradle-classloaders-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 82972,
+      "sha256": "fe2bcba3b30cbe2477d7fb4124391b8dc1a85a9076c9a29410cad5536676e19a"
+    },
+    "lib/gradle-cli-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 28433,
+      "sha256": "cdd26fa6299cf3626d67e53ad4f0d736d89c885224f318c9d8192be6ec616185"
+    },
+    "lib/gradle-client-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 114491,
+      "sha256": "27485b6d2557352dbeec7d0c5233116eda4adb33b210f2509b129698b5a1bdef"
+    },
+    "lib/gradle-concurrent-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 25507,
+      "sha256": "468ba3a59affd6dd9ef99c22959a634f50ab34d6c77964f68418093e0d325807"
+    },
+    "lib/gradle-configuration-problems-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 167103,
+      "sha256": "39cef98c328ea9ded26360ebfbcbdfd698ccd59700c5bdeb50372ab3d4deda36"
+    },
+    "lib/gradle-core-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3068269,
+      "sha256": "f771a3bb64df6edda37f6b70af3a9169ae364d7788fc6fca7b20b6cba042c330"
+    },
+    "lib/gradle-core-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 508779,
+      "sha256": "ff3ca2cec231170be92a7650befd721ba9e6644fb65e22ad66e5aa0598b74960"
+    },
+    "lib/gradle-core-kotlin-extensions-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 15621,
+      "sha256": "d4612cdd9c1656036a11b0e2998db845346b2c40b19eb0d7d1458d0dc8494143"
+    },
+    "lib/gradle-daemon-main-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1948,
+      "sha256": "05d3301730674a8e22f78f158dd77583e06ab32dcaa0a5e41ae85b778fca1302"
+    },
+    "lib/gradle-daemon-protocol-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 99434,
+      "sha256": "6d39c09fe0c975345dbc6ac2140c2ccb28f543929fc1b3b3803bc131e4d45b49"
+    },
+    "lib/gradle-daemon-server-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7333,
+      "sha256": "adc389f5cdbfeaae45593ed42a6e1154ef752aea309e2b15ad7a1c40a871d5ae"
+    },
+    "lib/gradle-daemon-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 35452,
+      "sha256": "08859c8a89c7ad18669fd5fd5382ed0f4393dc95ecbdff80a6d4ea90442185d8"
+    },
+    "lib/gradle-declarative-dsl-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5491,
+      "sha256": "ccb693bf6df117a60f4571ea184e0f58c9fe731cc395c13d195ed9f065967a23"
+    },
+    "lib/gradle-declarative-dsl-core-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1519882,
+      "sha256": "61e0023e2248c1495de8228f7a88e44ab93c375221806280bb4d1b7284b73ede"
+    },
+    "lib/gradle-declarative-dsl-evaluator-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 143479,
+      "sha256": "05196e75d90bfc30d14620b80c33d72abeceece1ac132d57677262edff0592c6"
+    },
+    "lib/gradle-declarative-dsl-internal-utils-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 21764,
+      "sha256": "a4c7bf780b309d5330d8d703b41a9eed81d8ee68d5065fe34e32bad6f25620fb"
+    },
+    "lib/gradle-declarative-dsl-provider-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 285616,
+      "sha256": "a47f985f04e87495f26c83b9f3a9207b11903f47be4331c3d00b01778a2b629a"
+    },
+    "lib/gradle-declarative-dsl-tooling-models-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 82341,
+      "sha256": "2b4200867d84497938c88684cbfe5932eed13353dbd3b6cd140b92e5c71bf4e9"
+    },
+    "lib/gradle-enterprise-logging-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5117,
+      "sha256": "d1a416734045318319f78049a90c4adbfe3d848eab3b028ec1779f66db19c9e2"
+    },
+    "lib/gradle-enterprise-operations-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 109943,
+      "sha256": "c059d48c7cc88ad8ce5bbf3db3ffa7a6efe7840e2e1f59bfb93dbe11431874ec"
+    },
+    "lib/gradle-enterprise-workers-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 4738,
+      "sha256": "fbdc08e96867198cf31cde752e80796125a475b2c7b8089ace33f065f9dc4129"
+    },
+    "lib/gradle-execution-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 414409,
+      "sha256": "78c3333d2f33013d297e24ac8c5fcc6c0fc61c9fa2dcc8b5cf5b1a304f65bdc5"
+    },
+    "lib/gradle-file-collections-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 203207,
+      "sha256": "034864f8a60f7dc579ae3a87d03625c348d020b5452a61d87bc2440d36c12b2f"
+    },
+    "lib/gradle-file-operations-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 168366,
+      "sha256": "91564b0580623a5ea2eb425f4052052bea4b04112900a336e8279261c76d7257"
+    },
+    "lib/gradle-file-temp-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5510,
+      "sha256": "6d6dc5e971a85974057cc58c44563232f0a7c3cb64f68c2cb776fd95a0b908fb"
+    },
+    "lib/gradle-file-watching-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 110398,
+      "sha256": "23e125c46591ad88c64629c569182ca5603557865840a9b8e30c2e6a23785f76"
+    },
+    "lib/gradle-fileevents-0.2.8.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1429694,
+      "sha256": "3c3bf574fb524f083d5f402e0765cf10022e1b5b8909668ef8cac55f10dd1fef"
+    },
+    "lib/gradle-files-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 83602,
+      "sha256": "ece9ce3f470745144768a430b900b272f656bf09b231875d25b05dd442422ba0"
+    },
+    "lib/gradle-functional-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 50505,
+      "sha256": "0180e956224f70ca6e1de3f0a072d1c316100d929ce43b3abddd9bf2c137b88a"
+    },
+    "lib/gradle-gradle-cli-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 37919,
+      "sha256": "13db052df73aa8e18babdb941916f0d1bc932162006657b7a20321b8960066c8"
+    },
+    "lib/gradle-gradle-cli-main-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1970,
+      "sha256": "3529706ea8a3c02993aeae139d45836847acf8c220ec4eac763cca657f415bf6"
+    },
+    "lib/gradle-groovy-loader-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 9364,
+      "sha256": "6a2eaf0b6a2409227877186537d1462d61b258775dc3abe90153e3984c84bd90"
+    },
+    "lib/gradle-hashing-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 25378,
+      "sha256": "faa2ebca79d4e8c5c167c40f78d397eb437d5cbddcb49a2db00a64f020517b47"
+    },
+    "lib/gradle-input-tracking-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23794,
+      "sha256": "71f66531b65c08066dd168817505cab141c985bb7f80e0730afcd5e0f3e2be61"
+    },
+    "lib/gradle-installation-beacon-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1418,
+      "sha256": "ccec7fd62ec297982872f404de48058a7a0254ce00a5b764f8c8bab012696ee0"
+    },
+    "lib/gradle-instrumentation-agent-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 8525,
+      "sha256": "d3fc3b9a95cf6cc8e00046186e2a2c1d3846940731b9a3505422feebefddae77"
+    },
+    "lib/gradle-instrumentation-reporting-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12218,
+      "sha256": "2d43c527140e37f897fd3f510f84b26b974190aba1fa3202d78f2698da26a668"
+    },
+    "lib/gradle-internal-instrumentation-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 61494,
+      "sha256": "859a0c5d7fa06c611a5442a6e3c077cb36d1eb48fe076588ecf671011b28bea7"
+    },
+    "lib/gradle-io-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 17704,
+      "sha256": "39413ff39c765dca4c4a615f75ecd26b15a3a9c13c7a91fc385edab1cdc049bb"
+    },
+    "lib/gradle-java-api-extractor-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 34776,
+      "sha256": "ededf190950c51302ded4006a8ff871f65d69cdbb8e447e3257836c9706eb8e9"
+    },
+    "lib/gradle-jvm-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 118740,
+      "sha256": "46ca7aa8b4882155ab8a2a21bdcf3a006ceb85bfbc555b7ec89e939ba0dc9305"
+    },
+    "lib/gradle-kotlin-dsl-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2338183,
+      "sha256": "ffc4de5f927b068f62481fec6bf5727bd0bdc59f6e9064aafd7140d2f47376f7"
+    },
+    "lib/gradle-kotlin-dsl-extensions-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 153024,
+      "sha256": "bb3ad7a4f150f25d37f2589053d86c871787d4ed13d8150f08e55c8b839e11e4"
+    },
+    "lib/gradle-kotlin-dsl-shared-runtime-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 108561,
+      "sha256": "cf2b41df8c66f7e9dcdf744a2ea35ecd6908cd00254b95d092b9d6340355dc3a"
+    },
+    "lib/gradle-kotlin-dsl-tooling-models-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3983,
+      "sha256": "5391c6447f2159922b8ae4606d6f379546d1162881d0a7b63ef27d719a0e7913"
+    },
+    "lib/gradle-launcher-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 327918,
+      "sha256": "45c2a5c2393f48677b9013b04556af1efff0cced81c205d19438f826a0586a06"
+    },
+    "lib/gradle-logging-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 353955,
+      "sha256": "835424a47ce508416f729504d7c6074f2e7499316ca8d3b2909ac45fb03a8437"
+    },
+    "lib/gradle-logging-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7681,
+      "sha256": "eed289a442e70c91b6e932a6347607a1e5a5016864a4b3aba12d097746d81980"
+    },
+    "lib/gradle-messaging-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 155709,
+      "sha256": "4e0de6d2bc0057d2118a843643652232451747d301c082dafde26d639b046d82"
+    },
+    "lib/gradle-model-core-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1339812,
+      "sha256": "07172d8804cca12b73dc27406ae7a130bcf5c9abdd3711027e349007e4ed18b6"
+    },
+    "lib/gradle-model-groovy-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 34479,
+      "sha256": "88e89ca2de4e4dc2109dc20ba4b347af176b661f3a36ca2cf249c2f9a89a85fc"
+    },
+    "lib/gradle-model-reflect-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 96537,
+      "sha256": "4e9dc7518f7c022a9bc144f31427408b530af34d739fde2fcbdae155881ec7a8"
+    },
+    "lib/gradle-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 85519,
+      "sha256": "1e16ffbbc1ab9fd88f1bb579afd3f0506b20e41f1770663b0db74c9342a90e25"
+    },
+    "lib/gradle-normalization-java-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 64384,
+      "sha256": "70c9108300ea4a6506186a41e234ef4737e6d47ad14adfdfec66462b15507b11"
+    },
+    "lib/gradle-persistent-cache-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 262029,
+      "sha256": "c39effd52ffb76c8ffeb8d01c7bf1fc0915e6f60a4f41324c900a2f9c0377f6e"
+    },
+    "lib/gradle-problems-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 66819,
+      "sha256": "fd192250ed75d28675332731b17624601b804f49ec9ba7c1ea2576f0d340a7bc"
+    },
+    "lib/gradle-problems-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 113211,
+      "sha256": "76db89e864f42be54d4302ad9dd22572326fba6bbb14768cd3b6c387cfd6ee70"
+    },
+    "lib/gradle-problems-rendering-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 4149,
+      "sha256": "da60c65235cc5fded0175315f41e52a26b9115ff733e08124ffc925ac6383461"
+    },
+    "lib/gradle-process-memory-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 34985,
+      "sha256": "208894ed81af6e710fd2e436a39c60d0dcceee2395e676effca1561ebd64e541"
+    },
+    "lib/gradle-process-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7298,
+      "sha256": "eab0f611e478256ea90a9f47d3bef64d2bb81821d93dcaf287a04bd041fe932d"
+    },
+    "lib/gradle-report-rendering-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19947,
+      "sha256": "e20e141181876231ca79e446ac26884bfafe2bb1a1fd2002d8238d7e111ba1ec"
+    },
+    "lib/gradle-request-handler-worker-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14695,
+      "sha256": "fe839b6a605dc25e12e896e185e3c1c24c4d11bb46b3840292954e998b6dd081"
+    },
+    "lib/gradle-resources-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 88298,
+      "sha256": "243522dbef9c5167fe19b0e8154f8c8a644155f4e236fc74a78611bf0a7b2da1"
+    },
+    "lib/gradle-resources-http-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 77808,
+      "sha256": "afa13f0d37fb621ede18d43de188da9c4db540752474533fd73915ac12e33b7d"
+    },
+    "lib/gradle-runtime-api-info-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 32052,
+      "sha256": "6459208ec707060a62cc396a67a2c25a86452c6c5a1eed26d66f4a3d7ce1e5a4"
+    },
+    "lib/gradle-scoped-persistent-cache-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 8629,
+      "sha256": "d1333b2c6c1f80607bf653a64d7b6ef5a4a7f0f405b9bb2dbfe89b8e83ff12a5"
+    },
+    "lib/gradle-serialization-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 140371,
+      "sha256": "253ab0b80b43899936d3a78729cf57570521c8fe3770e6d53108d18565d64b38"
+    },
+    "lib/gradle-service-lookup-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 4600,
+      "sha256": "85f02f66dbf597382c3a350115e6dbb60c1e60fcebafebd217c31b5d3837e2b5"
+    },
+    "lib/gradle-service-provider-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7121,
+      "sha256": "450d1036ffedb139b23658d8a93bf6c8cbca19c81153d38166cc21c91c259b7e"
+    },
+    "lib/gradle-service-registry-builder-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3216,
+      "sha256": "0c6c6323e9225a4268d18a0d6388e567b31719a7857fb39863302b339e1e254a"
+    },
+    "lib/gradle-service-registry-impl-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 69105,
+      "sha256": "cedc09007b7b5a6450ae514b64ead89d76bfed9dc76df4503c030731adc5da33"
+    },
+    "lib/gradle-snapshots-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 193644,
+      "sha256": "24ac2887fafd0534c503c402b307e5ea6bd23dd91b9dbadfda5cc92694eb7b6f"
+    },
+    "lib/gradle-stdlib-java-extensions-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 52653,
+      "sha256": "c9a08269e1b002677ec9707289f013d228e625bacdc8308dbe2ceb08d22a5496"
+    },
+    "lib/gradle-stdlib-kotlin-extensions-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 15297,
+      "sha256": "a63521d2116166b1478e508ff9e259e7e5839e46cac9d5340f81b9e3facde79d"
+    },
+    "lib/gradle-time-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14527,
+      "sha256": "8a1b9f4f70e520bf75fc9abb5db391aaf3d070242e42a2acdb359ce7658978ec"
+    },
+    "lib/gradle-toolchains-jvm-shared-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 55530,
+      "sha256": "3e5373cad99b2740f8e299e913076914b317c35b4e4dcbb1ef2f1a28f6390ed1"
+    },
+    "lib/gradle-tooling-api-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 525963,
+      "sha256": "089c01c4a6aae60bf527dd8040d1be70cc46af13c41465c3cbd40b2576d80757"
+    },
+    "lib/gradle-tooling-api-provider-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7700,
+      "sha256": "93e4b05c766e7ff8f2210003a4b85076eac037a79ce2003363bbf951766496b2"
+    },
+    "lib/gradle-versioned-cache-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 13202,
+      "sha256": "71b7153d7440b9ee40b9ff00fcbdf41a3ad53d0e9e13c36dae2a41ad9fc61d9c"
+    },
+    "lib/gradle-worker-main-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 32776,
+      "sha256": "e13c49177fb327702a99dd31741f171b07dbd7f3d21e0930b290af1b052d2724"
+    },
+    "lib/gradle-wrapper-shared-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 35201,
+      "sha256": "8d03da468fd4b4000c4211038d7cbfbf3f32d64d7f185f706b12596ceae261a4"
+    },
+    "lib/groovy-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7712577,
+      "sha256": "d77164a44ab994837e61eecead64721bdb1794fa2bc6704ac6fe70cd32ef9dd3"
+    },
+    "lib/groovy-ant-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 72053,
+      "sha256": "cb2ce5da6c10b6e3d66a6b0beb6a90819ccb4e535f43c484ef8b97d6370f03ee"
+    },
+    "lib/groovy-astbuilder-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5908,
+      "sha256": "5d032c25103fa2f93e3bcfe53e2fb2e696f314039b6423c38ba2fc24f851601d"
+    },
+    "lib/groovy-datetime-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 15816,
+      "sha256": "44102534b10fdea98570c4657084f084b8ea988b4cde188140f00fc06b25dcd7"
+    },
+    "lib/groovy-dateutil-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7982,
+      "sha256": "ed61455aabbc702c742507b8efda187c2f875bf11030cf6521f00ac4ab40d3e1"
+    },
+    "lib/groovy-docgenerator-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 115244,
+      "sha256": "3ae9bb283b80563565e57ca94ceb5523b2005a8d2d6281fc4f3490cadbbf8665"
+    },
+    "lib/groovy-groovydoc-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 147662,
+      "sha256": "b8a048b29c56526338bfe6e83863c12503828367c0a96e8e9a1d3a9d40f644df"
+    },
+    "lib/groovy-json-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 131788,
+      "sha256": "edec45c85ff811f9a9baacdf5b020e34593a0055ac63c92fbf1233c3b2cc9cc6"
+    },
+    "lib/groovy-nio-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 16243,
+      "sha256": "e121484bf9c4c70eb49a80cbf1a177c91dcf059f18488b27b742c628501c02f5"
+    },
+    "lib/groovy-templates-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 93718,
+      "sha256": "5a6a1ce206405255e4275ebb3af5fcbe724c4d13b0de98f3823a444412c90d97"
+    },
+    "lib/groovy-xml-4.0.28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 216161,
+      "sha256": "68d230a8a1f7a171eb60ce1e5fb005a41940f27b8b421bf55fdbe3a5c2888ea0"
+    },
+    "lib/gson-2.13.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 286972,
+      "sha256": "94855942d4992f112946d3de1c334e709237b8126d8130bf07807c018a4a2120"
+    },
+    "lib/guava-33.4.6-jre.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3024894,
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716"
+    },
+    "lib/httpclient-4.5.14.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 785639,
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+    },
+    "lib/httpcore-4.4.14.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 328436,
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28"
+    },
+    "lib/jackson-annotations-2.16.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 78480,
+      "sha256": "a4730771e6a495dd3793a42cdb8ce6bddb96c77e15f40c98fd8d9a7ae09e7286"
+    },
+    "lib/jackson-core-2.16.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 578125,
+      "sha256": "f5f8ef90609e64fec82eb908e497dc7d81b2eb983fe509b870292a193cde4dfb"
+    },
+    "lib/jackson-databind-2.16.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1637611,
+      "sha256": "baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d"
+    },
+    "lib/jackson-datatype-jdk8-2.16.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 36119,
+      "sha256": "a9aa5c80f8dda77ad8f03500a5c021abf720acd60aae4e293a9e8c2885d6dc2b"
+    },
+    "lib/jackson-datatype-jsr310-2.16.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 128295,
+      "sha256": "6281970682a8da3ddbac54bb203c9badf1c26f507f3ecaa48ef10318579bc9ad"
+    },
+    "lib/jansi-1.18.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 287352,
+      "sha256": "109e64fc65767c7a1a3bd654709d76f107b0a3b39db32cbf11139e13a6f5229b"
+    },
+    "lib/javaparser-core-3.27.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1442091,
+      "sha256": "11b0deeaeb29f2496e1704c8c6f7593f14901f7253a671b81bdaa531bead779f"
+    },
+    "lib/javax.inject-1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2497,
+      "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+    },
+    "lib/jcifs-1.3.17.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 402249,
+      "sha256": "12603c9dfe7a3d16b2d7f1df8bf5b0168728b15be441382cb1a2b209fde0c553"
+    },
+    "lib/jcl-over-slf4j-2.0.17.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 18423,
+      "sha256": "affd06771589ebfe454bb11315a4f466ecaa135b95f3e7939534cf1d2fd7064c"
+    },
+    "lib/jsoup-1.15.3.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 438018,
+      "sha256": "e20a5e78b1372f2a4e620832db4442d5077e5cbde280b24c666a3770844999bc"
+    },
+    "lib/jspecify-1.0.0-no-module-annotation.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3813,
+      "sha256": "c66081ace5e23ebd554d73bfaa905494d794c7b5d5777c183a515fbaf0606c39"
+    },
+    "lib/jsr305-3.0.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19936,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    "lib/jul-to-slf4j-2.0.17.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 6349,
+      "sha256": "a7afcd23b9cfd1475e55c94f943b808c5922035e7e2c2a5c65a487a4106bc538"
+    },
+    "lib/kotlin-assignment-compiler-plugin-embeddable-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 50976,
+      "sha256": "71ac3c750b0ee451facdd49822740b2888b97fcaf3316aee3b17d3a4c4ef52ba"
+    },
+    "lib/kotlin-build-tools-impl-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 57925,
+      "sha256": "4a87f3c0272f17285d60e98643ec219f53e9b5ad5a23f3bc4c543a8644f86f17"
+    },
+    "lib/kotlin-compiler-embeddable-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 56255947,
+      "sha256": "b2f743ea5ba12f69e0f35e5d8d46069d74c8e2861087548a7e0e14a784bc4cf1"
+    },
+    "lib/kotlin-daemon-embeddable-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 345722,
+      "sha256": "a26cc8e2d8619197cc4d115bea7766e9aa8e0f1e7876ea044ee1b9f305654601"
+    },
+    "lib/kotlin-reflect-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3298629,
+      "sha256": "230d91c2e410e3cfca3a4dc73d255455f62ff52aac091a33397a6e30bde91bf7"
+    },
+    "lib/kotlin-sam-with-receiver-compiler-plugin-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 18517,
+      "sha256": "75623f2d557812415e59ecfe67359545d8066894a53227c7e4883b318fb25239"
+    },
+    "lib/kotlin-script-runtime-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 44759,
+      "sha256": "4ed97fd1e0c9bb1d0948ed5e63cc91456313a59518295b92b2c1514aef556150"
+    },
+    "lib/kotlin-scripting-common-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 198345,
+      "sha256": "7c9ac8499fa91b201ea7836537c625dd52a82549e57e6b3f175cc0c79e9ab604"
+    },
+    "lib/kotlin-scripting-compiler-embeddable-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 586453,
+      "sha256": "92c7d6ec7c5f05d8ac01c37e747ac677d892e99bac0de5e516683b8f3640772b"
+    },
+    "lib/kotlin-scripting-compiler-impl-embeddable-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 229734,
+      "sha256": "1d26cbddaeeb6ffd458085396ecea0b080fc228fe006dcf8303da57711f33745"
+    },
+    "lib/kotlin-scripting-jvm-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 149277,
+      "sha256": "60a8c742d61f44f2311fbdc8a86b767d171ba09d97be72d6ba450d37f7e3fdbf"
+    },
+    "lib/kotlin-scripting-jvm-host-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 83663,
+      "sha256": "9e9f89b7e68a2bcb82003bd9bac5fefe705267b0bf730bd5131299ed7c0a9d93"
+    },
+    "lib/kotlin-stdlib-2.2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1750373,
+      "sha256": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca"
+    },
+    "lib/kotlinx-coroutines-core-jvm-1.10.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1479317,
+      "sha256": "5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd"
+    },
+    "lib/kotlinx-serialization-core-jvm-1.9.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 399128,
+      "sha256": "1f0afa172110e45a7231ef1b44ae8fd84c1ebaff96f3fc3ad68ef8c48120b59c"
+    },
+    "lib/kotlinx-serialization-json-jvm-1.9.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 278414,
+      "sha256": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8"
+    },
+    "lib/kryo-2.24.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 339283,
+      "sha256": "7e56b32c635058f9aa2820f88919ab702d029cbcd15285da9992e36cc0ae52f2"
+    },
+    "lib/log4j-over-slf4j-2.0.17.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 26532,
+      "sha256": "cbf30eaf95357ab7babf9be123da9cc702f0fe83b23392b7a62589d60b5862d1"
+    },
+    "lib/minlog-1.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 4965,
+      "sha256": "a678cb1aa8f5d03d901c992c75741841d98a9bc3d55dad02e84d65315c4e60f2"
+    },
+    "lib/native-platform-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 124668,
+      "sha256": "ff4947814569376692b867e8905ddf8ba83a62929553aedc4f8e846e3be19a74"
+    },
+    "lib/native-platform-freebsd-amd64-libcpp-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19750,
+      "sha256": "88c670d679d37551bc7e799c854348aec3c0098ff52badbb9e3c246c4a023f56"
+    },
+    "lib/native-platform-linux-aarch64-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 11768,
+      "sha256": "8d984ab5612b95aa9d24ead48039742a318ef21a488e2d4eadc0478a0f27dc4f"
+    },
+    "lib/native-platform-linux-aarch64-ncurses5-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 8397,
+      "sha256": "a5a8908eb46d33708dfb052cc65ab9426624f88fb012faee3a5e1f3f42d3cd07"
+    },
+    "lib/native-platform-linux-aarch64-ncurses6-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 9069,
+      "sha256": "1ff2ee4b58a77916d3faec4204eaee795358ba342e5638d4c80c89298698e85f"
+    },
+    "lib/native-platform-linux-amd64-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 11250,
+      "sha256": "340c82470fcd12dff02c8a7cae0cf80dcbce447b1b6f9c3a8fd2df74a080b1ed"
+    },
+    "lib/native-platform-linux-amd64-ncurses5-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 8228,
+      "sha256": "6816b0bf9170f27a802682c9c8342c9abcfdac3cce0e6143cdbb04a2254cd6b7"
+    },
+    "lib/native-platform-linux-amd64-ncurses6-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7950,
+      "sha256": "49c7b6a93ba9a14482fada6e891e5d09a46411bb372235b8c8686182fe762061"
+    },
+    "lib/native-platform-osx-aarch64-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14261,
+      "sha256": "7cb8f8246c50a07f52e40b698f0a229271237e0bc59a4184e6b5ccc65d9f0847"
+    },
+    "lib/native-platform-osx-amd64-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12867,
+      "sha256": "61ab872b419deae8cdf37d1a0d5f6916b170ada1226129741fceb3ebd56b950f"
+    },
+    "lib/native-platform-windows-amd64-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 71157,
+      "sha256": "18803842185961617abf2a2f52da063daae6b440437b441d605a0002336963d0"
+    },
+    "lib/native-platform-windows-amd64-min-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 70274,
+      "sha256": "b2758b8593cb0f4b6d41edb89cdcbbacd4754f2f6469f3c66c43beee1a11cf22"
+    },
+    "lib/native-platform-windows-i386-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 62992,
+      "sha256": "81721cfed8ffe07be279adf876f1e3c86dfe9428a59e5fe7a713f8ccc7120a09"
+    },
+    "lib/native-platform-windows-i386-min-0.22-milestone-28.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 62076,
+      "sha256": "0f32b0012ebe1f52de052d2988773755f0c053248c7fd23cd88a93d63a69ecd4"
+    },
+    "lib/objenesis-2.6.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 55684,
+      "sha256": "5e168368fbc250af3c79aa5fef0c3467a2d64e5a7bd74005f25d8399aeb0708d"
+    },
+    "lib/plugins": {
+      "mode": 493,
+      "type": "directory"
+    },
+    "lib/plugins/aws-java-sdk-core-1.12.780.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1059551,
+      "sha256": "a1a381d1ff1674119b8602bde2dc1bc05a7bc5cd130cc985a2639765ba0216ce"
+    },
+    "lib/plugins/aws-java-sdk-kms-1.12.780.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 760919,
+      "sha256": "34cdd2c3e40f833d844d191054a30e308f380d23fee7185d7efef6aa85b48742"
+    },
+    "lib/plugins/aws-java-sdk-s3-1.12.780.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1279139,
+      "sha256": "aa3cacf1d904db8b08e3a20909e662e277e1846a05a31e98b79aeda4aa731cfe"
+    },
+    "lib/plugins/aws-java-sdk-sts-1.12.780.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 155896,
+      "sha256": "5798fb45896db0eebbdd18d8376b2a362d7c0ba12324bf4a796849a6b91ae83a"
+    },
+    "lib/plugins/bcpg-jdk18on-1.81.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 728364,
+      "sha256": "ac2ddae3a844c1e2378604616dbe7cc17c64caaf9115d8c9c3b29db8b2982411"
+    },
+    "lib/plugins/bcprov-jdk18on-1.81.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 8948201,
+      "sha256": "249f396412b0c0ce67f25c8197da757b241b8be3ec4199386c00704a2457459b"
+    },
+    "lib/plugins/bcutil-jdk18on-1.81.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 705888,
+      "sha256": "31a5fe3a7ba42e3457b83930f0ff8d679fb5b76eaadf2b51f5740c92a394bf52"
+    },
+    "lib/plugins/dd-plist-1.27.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 91995,
+      "sha256": "c9e29ebaada73dcf744687c3e75157b1cdfea8c09622720373b719594aac65c1"
+    },
+    "lib/plugins/google-api-client-1.34.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 299290,
+      "sha256": "40cfc42643746f8ca3c42911e17c4048dc080a2f12a79c927297b50665de7140"
+    },
+    "lib/plugins/google-api-services-storage-v1-rev20220705-1.32.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 189584,
+      "sha256": "51446cf0373f19afc1b07b9dd75f254dfca917a4833dfb3bac61b2cad54c3400"
+    },
+    "lib/plugins/google-http-client-1.42.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 292703,
+      "sha256": "97544ad0b0ae39b6ac14b1bcacc0f6c20c46c07ca05b9362ceb38f216c51e049"
+    },
+    "lib/plugins/google-http-client-apache-v2-1.42.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 10665,
+      "sha256": "949ae5257aa1774b00f4bff1e81fe7c6b8985aba390cccd0abeb79a8d290ab75"
+    },
+    "lib/plugins/google-http-client-gson-1.42.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 10580,
+      "sha256": "4fbeaf39f4fc12c10f45f1d4b8e45db6a0de4452d75da81f94926985b98f9637"
+    },
+    "lib/plugins/google-oauth-client-1.34.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 81086,
+      "sha256": "193edf97aefa28b93c5892bdc598bac34fa4c396588030084f290b1440e8b98a"
+    },
+    "lib/plugins/gradle-antlr-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 48742,
+      "sha256": "a6029dc970c46728e19926ff96735799674372ab0988d4c9bbe1c03e01345f76"
+    },
+    "lib/plugins/gradle-base-ide-plugins-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 16131,
+      "sha256": "c402865263e5f3a02306004248a1f14ca58654499da80e196dabdf7f98a56b59"
+    },
+    "lib/plugins/gradle-bean-serialization-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 40930,
+      "sha256": "3ec8202a301b08d8d5c3089331d3613141cabc49de81363eb68c89fb1d21480d"
+    },
+    "lib/plugins/gradle-build-cache-http-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 24613,
+      "sha256": "f78342af5e5150e712e088d0f0dc13d64b96b35238820cab511480e9e4cf0422"
+    },
+    "lib/plugins/gradle-build-init-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 340476,
+      "sha256": "9aeb9f02958dc6c39457ba3619fa9e4a6e45a3ef6a7a15f6c889aa22d24a2fe6"
+    },
+    "lib/plugins/gradle-build-profile-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 25764,
+      "sha256": "655cb00574fa6da0f37176c98b16535a5d2f1bd3bb43ff0246542b1575e7fc03"
+    },
+    "lib/plugins/gradle-code-quality-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 115484,
+      "sha256": "f88724b484fc40e9fd3230ca35d2055191df5a21e5250385e16a6b151177ac03"
+    },
+    "lib/plugins/gradle-composite-builds-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 84776,
+      "sha256": "617680afff6f8d64bd7e2e58eb4ca733d7ad43a0ced9021455a8b5d0cd93cb70"
+    },
+    "lib/plugins/gradle-configuration-cache-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1007271,
+      "sha256": "c46c5096faddee158dcb5b48cd22566c4e826c7da6edde5fee305f51ad7fa648"
+    },
+    "lib/plugins/gradle-configuration-cache-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23981,
+      "sha256": "a7ec5b8e21f0675e7e7a7c32bfd235f11e35804268790027716db799d5bf93dc"
+    },
+    "lib/plugins/gradle-core-serialization-codecs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 736559,
+      "sha256": "6a83f96b8d9b1e4a07391e323a7fb640dd1ffb125572b3d98b8e2acb144c965f"
+    },
+    "lib/plugins/gradle-daemon-server-worker-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 42379,
+      "sha256": "8c033ca811e1fcb42da71503edb98c192fe46decf25ef765ef1523b83cd43a2a"
+    },
+    "lib/plugins/gradle-declarative-dsl-tooling-builders-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 10903,
+      "sha256": "d26b7a7ee3d8ddf289685244d675878a967d2eb524315e581930d696f4496e0b"
+    },
+    "lib/plugins/gradle-dependency-management-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3168785,
+      "sha256": "6c46f3d5f571512c50b6a25cef0a5bd007eb3cc43e67da0cbb926ab838b449d1"
+    },
+    "lib/plugins/gradle-dependency-management-serialization-codecs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 176480,
+      "sha256": "426b5b716dcd7b9a722ae67934e0021e0b8de2b6d55de1af8173bae0c5b1027b"
+    },
+    "lib/plugins/gradle-ear-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 42032,
+      "sha256": "24f2782e7b0a1c98146408c1d1ecd08d16695c9e467f6bba7f1133b51f474606"
+    },
+    "lib/plugins/gradle-encryption-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 26880,
+      "sha256": "8cdf88965d76a9ea84fc04679ade673d233b453c5509537ed1d692265d1ac77b"
+    },
+    "lib/plugins/gradle-enterprise-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 79906,
+      "sha256": "bf368142869062e182493b4d9964fbf7806865c54258caae78293a95df9cd903"
+    },
+    "lib/plugins/gradle-flow-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 36545,
+      "sha256": "91671d8dd08d25bbd77914d690843fc4a902d0d5a193d5824b518dbebd0597b6"
+    },
+    "lib/plugins/gradle-graph-isolation-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19660,
+      "sha256": "4b51434b69726017665483ca6c1f5128fb4768317bbe5c349a059a625e778e62"
+    },
+    "lib/plugins/gradle-graph-serialization-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 209361,
+      "sha256": "46702a61f77c52926efa326fd67445424865bbb7aeed4859966e96a156bcef18"
+    },
+    "lib/plugins/gradle-guava-serialization-codecs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14130,
+      "sha256": "0c4e92d353df34178de9a493112002ac7b7664aa7bb88ad8f1d9e493aed837ae"
+    },
+    "lib/plugins/gradle-ide-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 299942,
+      "sha256": "525c2a399233c2b82b931fbb376e54b12fcf767c845a17ca5c14a644a1fb6c36"
+    },
+    "lib/plugins/gradle-ide-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 212129,
+      "sha256": "36e04345db130621706dce8292e08a879089b413acc909c81307df6546bc9529"
+    },
+    "lib/plugins/gradle-ide-plugins-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 192805,
+      "sha256": "13b7d7fd11931b77a811d3d068f8335b5409f2f934d75fdb14d3cfcd0c2c202b"
+    },
+    "lib/plugins/gradle-instrumentation-declarations-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2240,
+      "sha256": "f3e09c917ded476210143ca3a6c54072aafea5765bcb3059acde1f636db2af1f"
+    },
+    "lib/plugins/gradle-isolated-action-services-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 38814,
+      "sha256": "a83939e3061a5eeecc63a27311f605c60b897d1f3f05b37aa97f237438f9b558"
+    },
+    "lib/plugins/gradle-ivy-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 134610,
+      "sha256": "ac7aee3f279aaa9de29fa523df70c04b35d9f7e434d85e2feae2e6ef8b9dc318"
+    },
+    "lib/plugins/gradle-jacoco-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 94651,
+      "sha256": "9f3d8ec705ab47c5bc011d424ce09a8bac876a5327882b46d5af0f40da7d1753"
+    },
+    "lib/plugins/gradle-java-compiler-plugin-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12895,
+      "sha256": "d51b2f956ebeedf6e99e323feaeff64ec2766d1dd1244b4d4ee49eb86b0dfd2d"
+    },
+    "lib/plugins/gradle-java-platform-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 9038,
+      "sha256": "7657c94952b6d076bad59d0edb64b7e3b8b00756a39914b5fdbb88b9b42bd384"
+    },
+    "lib/plugins/gradle-javadoc-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 87857,
+      "sha256": "c10bc8944133cd22211e3eef68d88ebc8b575fae8a88f245369d7e4505f106a0"
+    },
+    "lib/plugins/gradle-kotlin-dsl-provider-plugins-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 199045,
+      "sha256": "4abd850a4b2d1335f3e6e58423276377b359374d9eb2879543331388b1f7ff8c"
+    },
+    "lib/plugins/gradle-kotlin-dsl-tooling-builders-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 140929,
+      "sha256": "8104c58bebbe2adef55d1fe773b4e7ae1b20ac58993a5d9ef3b5db7b0725fb53"
+    },
+    "lib/plugins/gradle-language-groovy-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 88726,
+      "sha256": "ff19b1dcdd3fa9326f694dc400a3612e95d744287df393b3537a59afec84afcd"
+    },
+    "lib/plugins/gradle-language-java-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 307680,
+      "sha256": "ace9d97d8b78ca56915d80bd1a802380c5f07564bccb1f369d2835829404c40f"
+    },
+    "lib/plugins/gradle-language-jvm-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 63897,
+      "sha256": "4f951535f184e3477a673eb7dc815962ceb016041d4e78370f0227c94802de51"
+    },
+    "lib/plugins/gradle-language-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 392160,
+      "sha256": "5f81ceb9ce8e51cc0bbd4ff319f31da6a9ef053a4a4e3f3275f8ad7f35f41d6c"
+    },
+    "lib/plugins/gradle-maven-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 155192,
+      "sha256": "b7eb55d51dd98a7d625801f782702bf1436591ced74fe64dd48037588a8e78fd"
+    },
+    "lib/plugins/gradle-platform-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 191408,
+      "sha256": "bf09965c6c66f7acb15f9d2556db53f213f3ef470764693930f7f6b695ed7c7c"
+    },
+    "lib/plugins/gradle-platform-jvm-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 66744,
+      "sha256": "cc60ab9b07518b7e29cec1dca3bdf00fd63e7ee45de7d7259ed8dd8b89ca2a18"
+    },
+    "lib/plugins/gradle-platform-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 573559,
+      "sha256": "dd1e3ac71636f5ab5e0ff7e6b0240904824bde4d1fb686dbe45255571ec917e3"
+    },
+    "lib/plugins/gradle-plugin-development-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 126723,
+      "sha256": "f70cf2efba5b56e5f438dae5662daa3fe4617af170cbc9c40859c3c7fbc1de0a"
+    },
+    "lib/plugins/gradle-plugin-use-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 92949,
+      "sha256": "538274e199679a9db142b04b8785843d8932e8d857cf1bd99d90bcb1637941ba"
+    },
+    "lib/plugins/gradle-plugins-application-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 63524,
+      "sha256": "b83be293d7430449b6c9add0c56e3d6280a917d442d606fe587b9d2f853b7fc1"
+    },
+    "lib/plugins/gradle-plugins-distribution-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12208,
+      "sha256": "e334fbdcfe05ee30274f1bcdaf0115433dbfa0de97d5b923d6424aa9a646193a"
+    },
+    "lib/plugins/gradle-plugins-groovy-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 20627,
+      "sha256": "ea0427d783adaef79af86bca193d52e7a0f001f7dd820719b26c0d17d87a49ba"
+    },
+    "lib/plugins/gradle-plugins-java-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 12898,
+      "sha256": "8e6457882d21369e69dba327f2951b2edcbe7de6a1270b31badaa8e09def4d65"
+    },
+    "lib/plugins/gradle-plugins-java-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 53457,
+      "sha256": "936b91b1327ef9b13271b5a15ec25c5aba09ffaf5d7cfa45affb92d01874ee9b"
+    },
+    "lib/plugins/gradle-plugins-java-library-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 6032,
+      "sha256": "5a8455fe8fd7cf82325846fa760a61237f9d491808ce8c629b4bbb7d5f04f128"
+    },
+    "lib/plugins/gradle-plugins-jvm-test-fixtures-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 5255,
+      "sha256": "532dd4eecb7387440734862d1eab4c97227d41716344133547a0ae27e2e3a7b6"
+    },
+    "lib/plugins/gradle-plugins-jvm-test-suite-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 31409,
+      "sha256": "9f587505722bba8f062125ffbb33dd0a7b0dc369a52f71b456decbe38f8b6838"
+    },
+    "lib/plugins/gradle-plugins-test-report-aggregation-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 7667,
+      "sha256": "5c43364413ff6918f76636c16f75fbf4e70b959e08af25d897ebf5a9ec3e0077"
+    },
+    "lib/plugins/gradle-plugins-version-catalog-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 19294,
+      "sha256": "4d66442dcda6957c8195d8b43983f6eb01eb98f12120f663193d9f61d30fb505"
+    },
+    "lib/plugins/gradle-publish-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 131362,
+      "sha256": "41997082704a0af46fc61e77db503c561fd3da1234e69cd1a81a8ae2364af3e9"
+    },
+    "lib/plugins/gradle-reporting-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 72145,
+      "sha256": "490e59363ac71cc5277115860ef43fd25327a9ada10515529be1feba588bade8"
+    },
+    "lib/plugins/gradle-resources-gcs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 18989,
+      "sha256": "e1e219e9a1c25663d815d792fb945cf1d2778347b0503f00e4a9456a4842fd04"
+    },
+    "lib/plugins/gradle-resources-s3-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 24399,
+      "sha256": "048f6f4991141c9cbf945f6a5420ed80da3e32d86f6a0a46601fb34feae9bae4"
+    },
+    "lib/plugins/gradle-resources-sftp-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 21399,
+      "sha256": "c147aafec52c50ae29b1f1c152483678f623d15595d7513c7bb913b4014a0008"
+    },
+    "lib/plugins/gradle-scala-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 112228,
+      "sha256": "1caa5e12a28af6c74a285aba4b17324bf56fe3587ad2b2e7ca9973428d6621f2"
+    },
+    "lib/plugins/gradle-security-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23297,
+      "sha256": "7b52a2a8eac79e2496d83279adad3317ae00cc41ad8d95dbc471f1c9a3e12e0d"
+    },
+    "lib/plugins/gradle-signing-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 78112,
+      "sha256": "54b9b9df95179b37281487a1f73328fd0f1aa63b4d874d7c27c0b44a2afba847"
+    },
+    "lib/plugins/gradle-software-diagnostics-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 262517,
+      "sha256": "535399faff891682dbbd7173b0be6974fca2fc31ea8c524df8511265f01c4e05"
+    },
+    "lib/plugins/gradle-stdlib-serialization-codecs-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 89074,
+      "sha256": "6aebbf92c9e981e754d6023438c7c654e955e4c500e9961da289a9cc947e7476"
+    },
+    "lib/plugins/gradle-test-kit-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 43277,
+      "sha256": "fd069d630837f979dd49ffda81ab070b07d25376a9530bdbc0dcff6005bc4832"
+    },
+    "lib/plugins/gradle-test-suites-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14383,
+      "sha256": "ec0245b61d026d352aa3e367dcde219b4c9eed25a778faf6d264b639bb66a636"
+    },
+    "lib/plugins/gradle-testing-base-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 312540,
+      "sha256": "c3c1da81f88a77a09a6c3f7908623f8ab9e012dd0223a83e2c01ac6c6d5d40d7"
+    },
+    "lib/plugins/gradle-testing-base-infrastructure-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 90630,
+      "sha256": "1777a479c532483907862e4059a7eb8f54c30f30c436663bd0cba592a887dbd9"
+    },
+    "lib/plugins/gradle-testing-junit-platform-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 20647,
+      "sha256": "11d0c847301cf66f76f9a1262f586947152e5e771b6b8eb568f42003586c5c82"
+    },
+    "lib/plugins/gradle-testing-jvm-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 108266,
+      "sha256": "68a6a8b89500f7d916769c42d314b8994ee467f4438e5fe6e442cb596dc6abb4"
+    },
+    "lib/plugins/gradle-testing-jvm-infrastructure-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 64561,
+      "sha256": "8d137f1dce1fd7c99fa96745557115b6061a4fa458b7f254d135ef3070dabf33"
+    },
+    "lib/plugins/gradle-testing-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 110625,
+      "sha256": "590a201e7fe847155b092a5ab2c7fabec90e69b9b88e5794cc8f8c988de7098a"
+    },
+    "lib/plugins/gradle-toolchains-jvm-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 56198,
+      "sha256": "1c60ef326b917f18efbbc61c50d3a4a5d13ad4f1c863dd183c0da82307516e17"
+    },
+    "lib/plugins/gradle-tooling-api-builders-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 103037,
+      "sha256": "4769ae89bd0f1f75df3310c5739fc4520300bd04f43dd2db58c582db905a2b10"
+    },
+    "lib/plugins/gradle-tooling-native-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 18819,
+      "sha256": "e4ca1e6c8b2ea4ee7b97c16d5a30d63dd8d931f05ff16028397fc1b5d8e1d368"
+    },
+    "lib/plugins/gradle-unit-test-fixtures-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 21032,
+      "sha256": "0ace04002908bbc2dfc50f3159709855f52a3e871237f9abfbef85cf88c09d1b"
+    },
+    "lib/plugins/gradle-version-control-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 67932,
+      "sha256": "a1de0dca88a492482a8aab418c0f98c4ed84e49663af2a923dcf86d801964c64"
+    },
+    "lib/plugins/gradle-war-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 17761,
+      "sha256": "d966721fdff80753c6e653f45198ef0bf7a620e54707592f4b9a2e85f44733e2"
+    },
+    "lib/plugins/gradle-workers-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 69506,
+      "sha256": "2c5ad3d01d406c100a66485245864b04c245f04bb78ec581a09252472bec28fc"
+    },
+    "lib/plugins/gradle-wrapper-main-9.1.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 44572,
+      "sha256": "7c6c71c124ca9d286903a3eea1b9d7fe66b5c973c6d913b5c9edb964a8aff3d7"
+    },
+    "lib/plugins/grpc-context-1.27.2.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 30073,
+      "sha256": "bcbf9055dff453fd6508bd7cca2a0aa2d5f059a9c94beed1f5fda1dc015607b8"
+    },
+    "lib/plugins/ivy-2.5.3.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1413203,
+      "sha256": "9502aa5aabf0b1484924a13ef4b5d24f121f7f91aab6768f11cc9d0906c0803b"
+    },
+    "lib/plugins/jatl-0.2.3.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 29422,
+      "sha256": "93ee3810f7275244f5f6311d50c587d8fe43ab5047dfa3291aa96fe50587501c"
+    },
+    "lib/plugins/jmespath-java-1.12.780.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 27587,
+      "sha256": "d5f0f1a8873eb81c3be49603dab3f0aeaf08dc47319b513f64e63ce635e8efc1"
+    },
+    "lib/plugins/jna-5.17.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 2002589,
+      "sha256": "b3a9408e7c51e08ef0e3bfcc08f443f6ec0f6191ba8cd7c18d53d2b22e5bdbc0"
+    },
+    "lib/plugins/jna-platform-5.17.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1378617,
+      "sha256": "b7e3d46c87bad2eb409b0e704916bcd81206168e357312dfddd0e253679cd9e0"
+    },
+    "lib/plugins/joda-time-2.14.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 639779,
+      "sha256": "1e2da6f9eb65f20a25d9a3186831ed2b3fb14f7a48e1ef8206135ee58cb143d3"
+    },
+    "lib/plugins/jsch-0.2.16.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 544457,
+      "sha256": "562165c28741df479de96fc492d66a7f33cd403d179df21d81734e93aa0942f1"
+    },
+    "lib/plugins/maven-builder-support-3.9.5.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 14320,
+      "sha256": "88abb6ca39b12caefadcf0ce9f3f9bc8516cfe01fa46039228e1047ccfd018a9"
+    },
+    "lib/plugins/maven-model-3.9.5.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 217191,
+      "sha256": "27a79004cae6d0f894489a8e48559c76ed197cf543ce07b24f25d26f4b8bf2fb"
+    },
+    "lib/plugins/maven-repository-metadata-3.9.5.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 28440,
+      "sha256": "bbddcd62140628a967f0cf795ff8516b430867c0e82bc789912c14166295707a"
+    },
+    "lib/plugins/maven-settings-3.9.5.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 44550,
+      "sha256": "cdf3d94994a5c0f4f7adccabdc4bc47aebdc1e705d42279d60ddaec367d43528"
+    },
+    "lib/plugins/maven-settings-builder-3.9.5.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 42245,
+      "sha256": "cb19f199d7f629b6c265b726221b7a5a47297d1bf47f5455870b46352d07dda3"
+    },
+    "lib/plugins/opencensus-api-0.31.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 355405,
+      "sha256": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382"
+    },
+    "lib/plugins/opencensus-contrib-http-util-0.31.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23415,
+      "sha256": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a"
+    },
+    "lib/plugins/org.eclipse.jgit-7.2.1.202505142326-r.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 3280286,
+      "sha256": "9f3b69423f695abd21ad2cca0e8caf108444750c32486bfafc1c101671ecd944"
+    },
+    "lib/plugins/org.eclipse.jgit.ssh.apache-7.2.1.202505142326-r.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 302691,
+      "sha256": "23fa7cd41bde9adbc926350671105972094f5977e0ec9b90896149ec3cc69ce5"
+    },
+    "lib/plugins/org.eclipse.jgit.ssh.apache.agent-7.2.1.202505142326-r.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 42514,
+      "sha256": "3bc32b8b337b09289ea8b5e3d4403313658ab0df5ff1f4551892566d5f31a941"
+    },
+    "lib/plugins/plexus-cipher-2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 13003,
+      "sha256": "9a7f1b5c5a9effd61eadfd8731452a2f76a8e79111fac391ef75ea801bea203a"
+    },
+    "lib/plugins/plexus-interpolation-1.26.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 85348,
+      "sha256": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662"
+    },
+    "lib/plugins/plexus-sec-dispatcher-2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 23604,
+      "sha256": "873139960c4c780176dda580b003a2c4bf82188bdce5bb99234e224ef7acfceb"
+    },
+    "lib/plugins/plexus-utils-3.5.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 269335,
+      "sha256": "86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b"
+    },
+    "lib/plugins/snakeyaml-2.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 334803,
+      "sha256": "880c9d896e4b74a06c549c15ca496450165d6909fa15d7e662bee8f6a66d7afa"
+    },
+    "lib/plugins/sshd-osgi-2.15.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 1904117,
+      "sha256": "3c8a183f81e176d9c452c9bb94007574bc8188446b4fc98b527aa79074cd0dda"
+    },
+    "lib/plugins/sshd-sftp-2.15.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 389984,
+      "sha256": "4dcf4f8cc123dca9802fa993b754308be388f13daa6d59148e38cf8d0673962b"
+    },
+    "lib/qdox-1.12.1.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 179818,
+      "sha256": "21fba22f830e9268f07cf4ab2d99e8181abbdcb0cb91ee0228eb3cb918dcdd1d"
+    },
+    "lib/slf4j-api-2.0.17.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 69908,
+      "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+    },
+    "lib/tomlj-1.0.0.jar": {
+      "mode": 420,
+      "type": "file",
+      "bytes": 157156,
+      "sha256": "32697c7567b2921c473678a820b13fc64700aa87bb14576eeb48d0ed5847cfd4"
+    }
+  }
+}

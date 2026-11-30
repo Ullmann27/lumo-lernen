@@ -1,0 +1,20 @@
+{
+  "schema": "lumo.genuine-wrapper-cache-cleanup/v1",
+  "at": "2026-11-30T12:48:33.111815+00:00",
+  "only_removed": "/workspace/library-files/lumo-production-a5882150/isolated-output-2110/gradle-wrapper-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0-bin.zip",
+  "zip_sha256": "a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806",
+  "archive_library_file_id": "libfile_fde3_f-d13da0ef77408191b0aae7a5c091398e_6ebd937ff63881919793f20afab4b8a6",
+  "second_original_wrapper_exit_code": 0,
+  "version": "Gradle 9.1.0",
+  "download_log_present": false,
+  "zip_recreated": false,
+  "original_marker_unchanged": true,
+  "complete_distribution_bytes_modes_links_unchanged": true,
+  "second_log_sha256": "125234d673fe72ad45f2fc803446761d30b256dd3a59907f5a491b6e0b0de082",
+  "distribution_verification_sha256": "d8ebe8f741d126cd7178ee169919350e1b0438915ae0d2c570f1e4513bf89b64",
+  "free_before": 214884352,
+  "free_after": 349421568,
+  "original_all_cache_modified": false,
+  "apk_build_started": false,
+  "no_heap_limit_changed": true
+}

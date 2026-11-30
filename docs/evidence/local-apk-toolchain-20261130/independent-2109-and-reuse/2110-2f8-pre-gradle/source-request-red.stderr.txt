@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/run/lumo-host-current-20261130/scripts/verify_test_apk_candidate.py", line 177, in <module>
+    main()
+  File "/run/lumo-host-current-20261130/scripts/verify_test_apk_candidate.py", line 162, in main
+    result = source_identity(args.root, args.expected_commit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run/lumo-host-current-20261130/scripts/verify_test_apk_candidate.py", line 46, in source_identity
+    require(requested.get('version') == f'{version_name}+{version_code}',
+  File "/run/lumo-host-current-20261130/scripts/verify_test_apk_candidate.py", line 27, in require
+    raise ValueError(message)
+ValueError: Test-APK request version differs from pubspec.yaml

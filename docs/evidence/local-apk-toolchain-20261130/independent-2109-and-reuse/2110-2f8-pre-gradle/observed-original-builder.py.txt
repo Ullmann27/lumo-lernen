@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Observe the existing LUMO builder and stop only owned processes on resource exhaustion."""
+from pathlib import Path
+import os, sys, json, time, signal, subprocess, hashlib
+from datetime import datetime, timezone
+
+CONTROL = Path("/run/lumo-host-2110-control")
+HOST = Path("/run/lumo-host-current-20261130")
+PRODUCTION = Path("/workspace/library-files/lumo-production-a5882150")
+CONFIG = json.loads((CONTROL / "phase-config.json").read_text())
+PAGE = os.sysconf("SC_PAGE_SIZE")
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def processes():
+    rows = {}
+    for path in Path("/proc").iterdir():
+        if not path.name.isdigit():
+            continue
+        try:
+            text = (path / "stat").read_text()
+            fields = text[text.rfind(")") + 2:].split()
+            rows[int(path.name)] = {
+                "ppid": int(fields[1]), "group": int(fields[2]),
+                "session": int(fields[3]), "start": int(fields[19]),
+                "rss": max(0, int(fields[21])) * PAGE,
+            }
+        except (FileNotFoundError, ProcessLookupError, PermissionError, ValueError, IndexError):
+            continue
+    return rows
+
+def resource_snapshot():
+    memory = {}
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        key, value = line.split(":", 1)
+        memory[key] = int(value.split()[0]) * 1024
+    disks = {}
+    for path in [Path("/workspace"), Path("/run"), Path("/tmp"), PRODUCTION]:
+        stat = os.statvfs(path)
+        disks[str(path)] = stat.f_bavail * stat.f_frsize
+    return {"mem_available_bytes": memory["MemAvailable"], "free_bytes": disks}
+
+def owned(rows, child_pid, observed):
+    selected = {pid for pid, row in rows.items()
+                if row["session"] == child_pid
+                or observed.get(pid) == row["start"]}
+    selected.add(child_pid)
+    while True:
+        more = {pid for pid, row in rows.items() if row["ppid"] in selected}
+        if more <= selected:
+            break
+        selected |= more
+    selected &= rows.keys()
+    for pid in selected:
+        observed[pid] = rows[pid]["start"]
+    return selected
+
+def stop_owned(observed, child_pid, sig):
+    rows = processes()
+    for pid in owned(rows, child_pid, observed):
+        if pid == os.getpid():
+            continue
+        try:
+            # A reused PID is never considered an owned child.
+            if processes().get(pid, {}).get("start") == observed[pid]:
+                os.kill(pid, sig)
+        except ProcessLookupError:
+            pass
+
+def main():
+    if Path.cwd().resolve() != HOST or CONFIG["host"] != str(HOST):
+        raise RuntimeError("Unexpected builder working directory")
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != CONFIG["host_commit"]:
+        raise RuntimeError("Host source differs from configured candidate")
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--"]).returncode:
+        raise RuntimeError("Tracked source is dirty")
+    source_gate = subprocess.run(
+        [sys.executable, "scripts/verify_test_apk_candidate.py", "source",
+         "--root", str(HOST), "--expected-commit", CONFIG["host_commit"]],
+        capture_output=True, text=True,
+    )
+    (CONTROL / "original-source-gate.stdout.log").write_text(source_gate.stdout)
+    (CONTROL / "original-source-gate.stderr.log").write_text(source_gate.stderr)
+    if source_gate.returncode:
+        raise RuntimeError("Original source request gate rejected this candidate before preparation")
+    env = dict(os.environ)
+    env.update(json.loads(Path("/workspace/scratch/a419059a55eb/game-policy/2110-build-environment.json").read_text()))
+    command = [sys.executable, str(PRODUCTION / "toolchain/run_with_current_java_network.py"),
+               "bash", "scripts/build_unified_apk.sh", "--repo", CONFIG["native"],
+               "--native-candidate", CONFIG["candidate"]]
+    initial = resource_snapshot()
+    if initial["mem_available_bytes"] < 2 * 1024**3:
+        raise RuntimeError("Insufficient memory for the original preparation stage")
+    started = now()
+    peak = 0
+    minimum = initial["mem_available_bytes"]
+    observed = {}
+    blocked = None
+    stopping_at = None
+    last_heartbeat = 0.0
+    phase_reported = False
+    child = None
+    with (CONTROL / "build.log").open("xb", buffering=0) as log, \
+         (CONTROL / "resources.jsonl").open("x") as resources:
+        child = subprocess.Popen(command, cwd=HOST, env=env, stdout=log,
+                                 stderr=subprocess.STDOUT, start_new_session=True)
+        print(json.dumps({"status": "original_builder_started", "pid": child.pid,
+                          "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"]}), flush=True)
+        try:
+            while True:
+                rows = processes()
+                pids = owned(rows, child.pid, observed)
+                sample = resource_snapshot()
+                rss = sum(rows[pid]["rss"] for pid in pids)
+                peak = max(peak, rss)
+                minimum = min(minimum, sample["mem_available_bytes"])
+                sample.update({"at": now(), "own_observed_rss_bytes": rss,
+                               "own_observed_pids": sorted(pids)})
+                resources.write(json.dumps(sample) + "\n")
+                resources.flush()
+                if not phase_reported and (CONTROL / "native-consumed.json").is_file():
+                    phase_reported = True
+                    print(json.dumps({"status": "paused_before_gradle",
+                                      "phase": str(CONTROL / "native-consumed.json")}), flush=True)
+                if child.poll() is not None:
+                    break
+                limits = {"/workspace": 96 * 1024**2, "/run": 128 * 1024**2,
+                          "/tmp": 128 * 1024**2, str(PRODUCTION): 64 * 1024**2}
+                low = sample["mem_available_bytes"] < 768 * 1024**2 or any(
+                    sample["free_bytes"][path] < floor for path, floor in limits.items())
+                if low and blocked is None:
+                    blocked = "resource_floor_reached"
+                    stopping_at = time.monotonic()
+                    stop_owned(observed, child.pid, signal.SIGTERM)
+                    print(json.dumps({"status": "stopping_owned_build", "reason": blocked,
+                                      "resources": sample}), flush=True)
+                if stopping_at is not None and time.monotonic() - stopping_at > 8:
+                    stop_owned(observed, child.pid, signal.SIGKILL)
+                if time.monotonic() - last_heartbeat >= 30:
+                    last_heartbeat = time.monotonic()
+                    print(json.dumps({"status": "observing", "own_rss_bytes": rss,
+                                      "mem_available_bytes": sample["mem_available_bytes"],
+                                      "workspace_free_bytes": sample["free_bytes"]["/workspace"]}), flush=True)
+                time.sleep(2)
+        except BaseException:
+            stop_owned(observed, child.pid, signal.SIGTERM)
+            raise
+        finally:
+            if child.poll() is None:
+                try:
+                    child.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    stop_owned(observed, child.pid, signal.SIGKILL)
+                    child.wait(timeout=8)
+            # Normal tool exit may leave an owned idle Kotlin/Gradle child.
+            stop_owned(observed, child.pid, signal.SIGTERM)
+    result = {"schema": "lumo.observed-original-apk-build/v1", "started_at": started,
+              "finished_at": now(), "exit_code": child.returncode, "infrastructure_block": blocked,
+              "host_commit": CONFIG["host_commit"], "native_commit": CONFIG["native_commit"],
+              "peak_observed_own_rss_bytes": peak, "minimum_mem_available_bytes": minimum,
+              "phase_pause_observed": phase_reported, "release_accepted": False}
+    for name in ["build.log", "resources.jsonl"]:
+        with (CONTROL / name).open("rb") as file:
+            result[name.replace(".", "_") + "_sha256"] = hashlib.file_digest(file, "sha256").hexdigest()
+    (CONTROL / "build-result.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result), flush=True)
+    return child.returncode if child.returncode >= 0 else 128 - child.returncode
+
+if __name__ == "__main__":
+    raise SystemExit(main())

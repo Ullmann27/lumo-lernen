@@ -1,0 +1,10 @@
+{
+  "flutter_source_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "versionName": "0.15.23",
+  "versionCode": 2110,
+  "godot": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "engine": "4.6.3"
+  }
+}
