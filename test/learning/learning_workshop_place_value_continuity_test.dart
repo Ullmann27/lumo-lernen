@@ -129,6 +129,7 @@ void main() {
 
         await workshopTap(tester, 'lumo-tens-block-0');
         expect(scene(tester).fact('counted'), 1);
+        expect(find.textContaining('Du hast 1 vollen Zehner gezählt.'), findsOneWidget);
         await workshopTap(tester, 'workshop-model-reset');
         expect(scene(tester).fact('counted'), 0);
         expect(representedValue(scene(tester)), 34);

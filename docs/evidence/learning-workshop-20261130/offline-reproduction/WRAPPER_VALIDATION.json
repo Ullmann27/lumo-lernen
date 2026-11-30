@@ -1,0 +1,190 @@
+{
+  "schema": "lumo.workshop-offline-wrapper-validation/v1",
+  "candidate_commit": "4011bacb65b48ce9d34ce59b58645c81cd89cd04",
+  "candidate_tree": "f1ef25947b229ee3965ae02ba5e4e7d153cfab14",
+  "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "python_fixture_run": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-p",
+      "test_workshop_offline_repro.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests": 17,
+    "seconds_reported_by_unittest": 1.204,
+    "log": "python-fixtures.log",
+    "log_sha256": "ac28da7b891a36019998719e01f2c2fad9272983f7a9c793afba6d28e711b872",
+    "fixtures": "Synthetic source files and real temporary local Git repositories; runner-command and timeout boundaries use explicit Python mocks.",
+    "dart_executed": false,
+    "flutter_executed": false,
+    "godot_executed": false,
+    "actual_3492_check_run_repeated": false
+  },
+  "production_git_tree_entries_checked_against_pins": [
+    {
+      "path": "docs/evidence/learning-workshop-20261130/clock-context-fix/SOURCE_BINDINGS.json",
+      "sha": "d0222fcb181f8f5a6f65f19556834f05bce48d54"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/clock-context-fix/COMPRESSED_EVIDENCE.json",
+      "sha": "69745a55da2e7f028a5ddc1bd15cb5a3dca0bdc7"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/clock-context-fix/authored-math-oracle.json.gz.base64",
+      "sha": "6fcd37c8f165945b214a3c8aefb27af54738bb25"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/clock-context-fix/execution.json",
+      "sha": "374463ca773ae72754049c9098dc5e129f4cbed1"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/integrated-93/check_workshop_continuity.dart",
+      "sha": "5a50e572b44d52cf77f2682b58eaecfcda8b8c14"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/integrated-93/run_pure_dart_check.py",
+      "sha": "239076ef4353884f2f2b2c26705e6427cac81733"
+    },
+    {
+      "path": "lib/core/adventure/adventure_word_data.dart",
+      "sha": "67963d39a40dd6bdf8fcbf1367ebc6145b9f43bc"
+    },
+    {
+      "path": "lib/core/adventure/lumo_adventure_tasks.dart",
+      "sha": "3f1ce0d82721cb10c8f15bb85daaf155ab64ca01"
+    },
+    {
+      "path": "lib/core/checked_task_patterns.dart",
+      "sha": "322881f2056711771b91c1972f8f7c6bcb807d14"
+    },
+    {
+      "path": "lib/core/curriculum/learning_level.dart",
+      "sha": "b5a2d4d96a6d0ee9b25b121450864c59e7a5da23"
+    },
+    {
+      "path": "lib/core/curriculum/math_unit_order.dart",
+      "sha": "438f56ebc72b53f50424c1149b05264c2e455778"
+    },
+    {
+      "path": "lib/core/curriculum/primary_activity_catalog.dart",
+      "sha": "696155b6c248850f808fd2133d944535c110acf2"
+    },
+    {
+      "path": "lib/core/data_chart_exercise.dart",
+      "sha": "2163d5ebb8696ccfec4a5dd779cefc4f63da418e"
+    },
+    {
+      "path": "lib/core/english_vocabulary_extensions.dart",
+      "sha": "9dcc1cb0e9a42f09c9e9f0bf49a290ed2b8cb476"
+    },
+    {
+      "path": "lib/core/german_curriculum_extensions.dart",
+      "sha": "c7eb4ddf2b28ff972b7ebd238c6e9c25c1683c81"
+    },
+    {
+      "path": "lib/core/german_task_templates.dart",
+      "sha": "65c0ea35ea0c38d33d32b98b2169feae45343853"
+    },
+    {
+      "path": "lib/core/holo_lesson_catalog.dart",
+      "sha": "0b34c5665226e9f34e67629f46614bbaad76b5d9"
+    },
+    {
+      "path": "lib/core/math_task_templates.dart",
+      "sha": "7f3e376c2653a281ccd7c1eea9fdf5851cc8159d"
+    },
+    {
+      "path": "lib/core/primary_school_word_data.dart",
+      "sha": "cf1fe1e66a1c587e998b86d7c651322a1806d3ec"
+    },
+    {
+      "path": "lib/core/reading_comprehension_data.dart",
+      "sha": "aa291022f1a84c376a332e04fa0aac918b3a6e91"
+    },
+    {
+      "path": "lib/core/school_exercise_generator.dart",
+      "sha": "38a9b73903d150917876b7ebf31aa21fe14ab5c8"
+    },
+    {
+      "path": "lib/core/science_quality_extension.dart",
+      "sha": "aeeb2d32a7239240afcb9da28838ea61bda1daa2"
+    },
+    {
+      "path": "lib/core/science_task_data.dart",
+      "sha": "8d5388d546dc27d8e64e8d25e89c0fab41568fe2"
+    },
+    {
+      "path": "lib/core/science_variety_extension.dart",
+      "sha": "ad3019f7122f722d1889aa056e651abe37716084"
+    },
+    {
+      "path": "lib/core/shape_question_data.dart",
+      "sha": "b92017bdd39e86f7d0783a93b190983330d9ae4b"
+    },
+    {
+      "path": "lib/core/spelling_context_data.dart",
+      "sha": "67c156bc81ebd0d7ad7f1974a7784187774460c2"
+    },
+    {
+      "path": "lib/core/task_quality_guard.dart",
+      "sha": "9c03650b010510efacae1358e884f13315a174e7"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_lab_catalog.dart",
+      "sha": "01ae53e9f580856884dc718e98bbcdc1afb802ca"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+      "sha": "4da641c8c9c3cc10d72fead294faa6a93a3cd4d3"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_guides.dart",
+      "sha": "d1cd744159570205aad3a55b23f3de3bd1509684"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+      "sha": "8c4c842fa3c28f76759e87bbc69ebfaeb7b3567c"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_continuity_guides.dart",
+      "sha": "79e20de659b5da9a0dea37cc2ff57cea69873c64"
+    }
+  ],
+  "actual_complete_production_checkout_reconstruction_executed": false,
+  "syntax_parsed": true,
+  "source_files": [
+    {
+      "path": "docs/engineering/WORKSHOP_OFFLINE_REPRODUCTION.md",
+      "bytes": 6672,
+      "sha256": "425f4f57b42daf1617a483254d6fa9035f78a17d41a01046150edf86b69ff4a8",
+      "git_blob": "fa5c879d2f3cc04d393ea28edbc26b7b8fc9f90d"
+    },
+    {
+      "path": "docs/evidence/learning-workshop-20261130/offline-reproduction/python-fixtures.log",
+      "bytes": 2933,
+      "sha256": "ac28da7b891a36019998719e01f2c2fad9272983f7a9c793afba6d28e711b872",
+      "git_blob": "985629af684cce8264f8a4927128e9edc7b23db5"
+    },
+    {
+      "path": "scripts/reproduce_workshop_catalog.py",
+      "bytes": 16132,
+      "sha256": "9a2c762c649fd21ff488bdc6e93c997be824d2aeb508aa486d8cb2afb3156eb1",
+      "git_blob": "364960590a83c6271eea62596c66fb5470d7d2cd"
+    },
+    {
+      "path": "scripts/tests/test_workshop_offline_repro.py",
+      "bytes": 14125,
+      "sha256": "879e56795b5e84c3738d5a3abef220f2b47adac43a43aa8f2e0e0ec5ee4d61e9",
+      "git_blob": "0715c1c27123800b1e10ab190e9c835de2e2ab54"
+    }
+  ],
+  "original_evidence_modified": false,
+  "release_accepted": false
+}
