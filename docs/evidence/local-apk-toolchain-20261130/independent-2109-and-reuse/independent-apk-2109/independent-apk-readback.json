@@ -1,0 +1,46 @@
+{
+  "schema": "lumo.independent-existing-apk-readback/v1",
+  "path": "/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk",
+  "bytes": 738343334,
+  "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+  "actual_manifest_lines": [
+    "package: name='dev.ullmann.lumo.lumo_lernen.coachpreview' versionCode='2109' versionName='0.15.23' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'24'",
+    "targetSdkVersion:'36'",
+    "native-code: 'arm64-v8a'"
+  ],
+  "actual_abis": [
+    "arm64-v8a"
+  ],
+  "signature_verify_exit_code": 0,
+  "actual_signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+  "actual_native_sidecar": {
+    "repository": "https://github.com/Ullmann27/lumo-godot.git",
+    "revision": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+    "tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+    "engine": "4.6.3",
+    "engine_version_full": "4.6.3.stable.official.7d41c59c4",
+    "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+    "bytes": 479104212,
+    "acceptance_status": "test-candidate-full-acceptance-blocked",
+    "release_accepted": false
+  },
+  "actual_pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+  "actual_pck_bytes": 479104212,
+  "original_apk_verification_hash_matches": true,
+  "original_producer_host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+  "android_install_or_start_executed": false,
+  "release_accepted": false,
+  "observed_at": "2026-11-30T10:57:30.658651+00:00",
+  "verification_logs": {
+    "apksigner-actual.txt": {
+      "sha256": "68c9a43e30955d242f5332da25a79bc8bcd60bc71ed4f450d714e8e85dad119b",
+      "bytes": 959
+    },
+    "aapt-badging-actual.txt": {
+      "sha256": "71b91a5fa253bb2f1786aaf241518486cfb4829d9be0405092b368fd83d76ca8",
+      "bytes": 5782
+    }
+  }
+}

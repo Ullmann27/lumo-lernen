@@ -1,0 +1,55 @@
+{
+  "schema": "lumo.private-host-relocation/v1",
+  "source": "/workspace/scratch/a419059a55eb/lumo-host-current",
+  "destination": "/run/lumo-host-current-20261130",
+  "source_state": {
+    "commit": "9508a2938cf76ea1dd1e90d1971df30dfedc9266",
+    "tree": "32882b0fcb7001450d318f0724eca3719996e0d6",
+    "branch": "integration/lumo-portable-apk-20261130",
+    "porcelain": " M scripts/prepare_android.py\n M scripts/tests/test_play_distribution_prepare.py\n M scripts/tests/test_prepare_android.py\n M scripts/tests/test_studio_learning_contract.py\n?? scripts/tests/test_gradle_distribution.py\n",
+    "tracked_diff_sha256": "5a3f30cacba4dc2ba8564ece106cbbdaca12dad594be890fa728a23bed67e281"
+  },
+  "source_and_destination_inventory_identical": true,
+  "entries": 3489,
+  "regular_file_bytes": 327268866,
+  "source_allocated_bytes": 335433728,
+  "manifest": "/workspace/scratch/a419059a55eb/game-policy/host-relocation-20261130-manifest.json.gz",
+  "manifest_sha256": "b0f703db898c6dafbf19f74e574215ccf106ad76c4b641949b4abfc05e0bac18",
+  "manifest_gz_sha256": "8787e2c1d7d4fc2bc2916c979a961eda1ae7102d3a47b3b49c66b584e93124d3",
+  "before_finalization": {
+    "workspace_free": 794767360,
+    "run_free": 4390408192,
+    "memory": {
+      "MemAvailable": 5619949568,
+      "Shmem": 3904425984
+    }
+  },
+  "git_readback_index_refresh": {
+    "path": ".git/index",
+    "original_sha256": "ab9a4d628165dbdd1b5283cd383c30febfdec6736c95fc0ea4a5707f2cf3705f",
+    "after_destination_git_readback_sha256": "afe694700e61f3b2cc6b2f1626d5f6d8e4be56d6a54e06ac95b9021ca3c3a9ad",
+    "semantic_index": {
+      "staged_entries": {
+        "sha256": "8ee7c45d3da4cb71e59804402c5cc7d4be54172bc332b68b88e84b8778023af5",
+        "bytes": 1146784,
+        "identical": true
+      },
+      "index_flags": {
+        "sha256": "c2f634d70eb12b5086a5f0b819f276adf4e66ac119cf791384e2ae6fcff61a5e",
+        "bytes": 695680,
+        "identical": true
+      }
+    },
+    "exact_original_index_restored_before_complete_byte_comparison": true
+  },
+  "old_copy_removed": true,
+  "flutter_or_gradle_executed": false,
+  "after": {
+    "workspace_free": 1130020864,
+    "run_free": 4390408192,
+    "memory": {
+      "MemAvailable": 5632069632,
+      "Shmem": 3904425984
+    }
+  }
+}

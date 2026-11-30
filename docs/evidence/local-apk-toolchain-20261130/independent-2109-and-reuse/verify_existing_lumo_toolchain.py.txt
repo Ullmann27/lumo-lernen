@@ -1,0 +1,46 @@
+from pathlib import Path
+import json,gzip,hashlib,os,stat,datetime
+base=Path('/workspace/library-files/lumo-production-a5882150')
+own=Path('/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130')
+jobs=[('jdk17',base/'toolchain/jdk17',own/'jdk17-inventory.json'),('gradle-9.1.0',base/'toolchain/gradle-9.1.0',own/'gradle-9.1.0-inventory.json'),('build-tools-36.0.0',base/'toolchain/sdk/build-tools/36.0.0',own/'build-tools-36.0.0-inventory.json'),('ndk28.2',base/'toolchain/sdk/ndk/28.2.13676358',Path('/workspace/scratch/a419059a55eb/game-policy/toolchain-checkpoint/ndk28.2-file-manifest.json.gz'))]
+report={'schema':'lumo.existing-toolchain-readonly-verification/v1','observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_root':str(base),'packages':[],'build_executed':False,'external_files_modified':False}
+for name,root,manifest in jobs:
+ raw=manifest.read_bytes(); data=json.loads(gzip.decompress(raw) if manifest.suffix=='.gz' else raw)
+ mismatches=[];files=0;bytes_checked=0;seen=set()
+ for row in data:
+  rel=row['path'];p=root/rel;seen.add(rel)
+  try: s=p.lstat()
+  except FileNotFoundError:mismatches.append({'path':rel,'reason':'missing'});continue
+  kind=row.get('kind',row.get('type'))
+  actual='symlink' if stat.S_ISLNK(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'file' if stat.S_ISREG(s.st_mode) else 'other'
+  if actual!=kind:mismatches.append({'path':rel,'reason':'kind','expected':kind,'actual':actual});continue
+  if stat.S_IMODE(s.st_mode)!=row['mode']:mismatches.append({'path':rel,'reason':'mode','expected':row['mode'],'actual':stat.S_IMODE(s.st_mode)})
+  if kind=='file':
+   with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+   files+=1;bytes_checked+=s.st_size
+   if s.st_size!=row['bytes'] or h!=row['sha256']:mismatches.append({'path':rel,'reason':'content','actual_bytes':s.st_size,'actual_sha256':h,'expected_sha256':row['sha256']})
+  elif kind=='symlink':
+   target=row.get('target',row.get('link_target'))
+   if os.readlink(p)!=target:mismatches.append({'path':rel,'reason':'symlink','expected':target,'actual':os.readlink(p)})
+ extras=[]
+ for current,dirs,files0 in os.walk(root,followlinks=False):
+  for leaf in dirs+files0:
+   rel=str((Path(current)/leaf).relative_to(root))
+   if rel not in seen:extras.append(rel)
+ result={'package':name,'root':str(root),'manifest':str(manifest),'manifest_sha256':hashlib.sha256(raw).hexdigest(),'expected_entries':len(data),'files_hashed':files,'bytes_hashed':bytes_checked,'mismatches':mismatches,'extra_paths':extras,'matches_expected':not mismatches}
+ report['packages'].append(result);print(json.dumps(result),flush=True)
+flutter={
+'bin/cache/flutter.version.json':('de4f76979b458fcab585006c27960ecd0bdb87565bc698ba064ed7d67f4fdeb1',559),
+'bin/cache/dart-sdk/bin/dart':('c03ad868b5c53e31461b0fef22dc6eb6aeb56b7567efff6ca488ce9c4a6f8a6a',5009992),
+'bin/cache/artifacts/engine/android-arm64-release/flutter.jar':('a3c4d457e4411b2f834085090b53412346beccba947884a12966c9cf63f9233c',42427411),
+'bin/cache/artifacts/engine/android-arm64-release/linux-x64/gen_snapshot':('3c1681e6389fbf2f60b3c8a04da4d36c637756471c9b3ee7bf32535094d4a7f5',6112728)}
+report['flutter_files']=[]
+for rel,(sha,size) in flutter.items():
+ p=base/'flutter'/rel
+ if not p.is_file():report['flutter_files'].append({'path':rel,'missing':True});continue
+ with p.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
+ report['flutter_files'].append({'path':str(p),'bytes':p.stat().st_size,'sha256':actual,'matches_expected':p.stat().st_size==size and actual==sha})
+out=Path('/workspace/scratch/a419059a55eb/game-policy/existing-lumo-toolchain-verification.json')
+out.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps({'output':str(out),'packages_match':all(x['matches_expected'] for x in report['packages']),'flutter_files':report['flutter_files']}),flush=True)
+

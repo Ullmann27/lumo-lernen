@@ -1,0 +1,37 @@
+from pathlib import Path
+import hashlib,json,subprocess,os,zipfile,re
+apk=Path('/workspace/library-files/lumo-production-a5882150/host/dist/Lumo-Lernen-Neu.apk')
+host=apk.parents[1]
+tools=Path('/tmp/lumo-android-tools-20261130')
+bt=tools/'android-sdk/build-tools/36.0.0'
+env=os.environ.copy();env['JAVA_HOME']=str(tools/'jdk17');env['PATH']=str(tools/'jdk17/bin')+os.pathsep+str(bt)+os.pathsep+env['PATH']
+with apk.open('rb') as f: apk_sha=hashlib.file_digest(f,'sha256').hexdigest()
+expected=json.loads((host/'dist/APK-VERIFICATION.json').read_text())
+if apk_sha!=expected['sha256'] or apk.stat().st_size!=expected['bytes']:raise SystemExit('Actual APK differs from original proof')
+signer=subprocess.run([str(bt/'apksigner'),'verify','--verbose','--print-certs',str(apk)],env=env,text=True,capture_output=True)
+if signer.returncode:raise SystemExit('Actual APK signature verification failed: '+signer.stderr[-1000:])
+certificate=re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)',signer.stdout)
+if certificate!=['a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702']:raise SystemExit('Actual signer differs')
+badging=subprocess.run([str(bt/'aapt'),'dump','badging',str(apk)],env=env,text=True,capture_output=True)
+if badging.returncode:raise SystemExit('Actual APK manifest read failed')
+identity=[x for x in badging.stdout.splitlines() if x.startswith(('package:','sdkVersion:','targetSdkVersion:','native-code:'))]
+with zipfile.ZipFile(apk) as archive:
+ with archive.open('assets/lumo_game.pck') as f:pck_sha=hashlib.file_digest(f,'sha256').hexdigest()
+ pck_info=archive.getinfo('assets/lumo_game.pck')
+ source=json.loads(archive.read('assets/lumo_game_source.json'))
+ abis=sorted({x.filename.split('/')[1] for x in archive.infolist() if x.filename.startswith('lib/') and x.filename.endswith('.so')})
+ duplicates=sorted({n for n in archive.namelist() if archive.namelist().count(n)>1})
+ if duplicates:raise SystemExit('Duplicate APK ZIP entries')
+ if pck_sha!=source['pck_sha256'] or pck_info.file_size!=source['bytes']:raise SystemExit('Actual packed native bytes differ')
+ if source['revision']!='bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf' or abis!=['arm64-v8a']:raise SystemExit('Actual source or ABI differs')
+record={'schema':'lumo.independent-existing-apk-readback/v1','path':str(apk),'bytes':apk.stat().st_size,'sha256':apk_sha,'actual_manifest_lines':identity,'actual_abis':abis,'signature_verify_exit_code':signer.returncode,'actual_signing_certificate_sha256':certificate[0],'actual_native_sidecar':source,'actual_pck_sha256':pck_sha,'actual_pck_bytes':pck_info.file_size,'original_apk_verification_hash_matches':True,'original_producer_host_commit':json.loads((host/'dist/BUILD-PROVENANCE.json').read_text())['flutter_source_commit'],'android_install_or_start_executed':False,'release_accepted':False}
+from datetime import datetime, timezone
+output=Path("/workspace/scratch/a419059a55eb/game-policy/independent-apk-2109")
+output.mkdir(parents=True,exist_ok=True)
+record['observed_at']=datetime.now(timezone.utc).isoformat()
+for name, content in [('apksigner-actual.txt',signer.stdout+signer.stderr),('aapt-badging-actual.txt',badging.stdout+badging.stderr)]:
+ (output/name).write_text(content)
+record['verification_logs']={name: {'sha256':hashlib.sha256((output/name).read_bytes()).hexdigest(),'bytes':(output/name).stat().st_size} for name in ['apksigner-actual.txt','aapt-badging-actual.txt']}
+(output/'independent-apk-readback.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2),flush=True)
+
