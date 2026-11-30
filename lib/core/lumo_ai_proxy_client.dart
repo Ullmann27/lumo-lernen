@@ -76,7 +76,8 @@ class LumoAiProxyClient {
       LumoAiContext.learningTutor ||
       LumoAiContext.mathCoach ||
       LumoAiContext.writingHelper ||
-      LumoAiContext.scienceExplorer => LumoAiLearningArea.taskHelp,
+      LumoAiContext.scienceExplorer =>
+        LumoAiLearningArea.taskHelp,
       _ => LumoAiLearningArea.chat,
     };
     if (!settings.lumoAiLearningAccess.allows(area) || baseUri == null) {
@@ -220,10 +221,8 @@ class LumoAiProxyClient {
       request.write(jsonEncode(payload));
 
       final response = await request.close().timeout(timeout);
-      final raw = await response
-          .transform(utf8.decoder)
-          .join()
-          .timeout(timeout);
+      final raw =
+          await response.transform(utf8.decoder).join().timeout(timeout);
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final reason = _safeErrorReason(_tryDecodeHealthJson(raw));
         return LumoAiProxyResponse(
@@ -314,18 +313,18 @@ class LumoAiProxyClient {
     // Include the complete profile label and individual name parts. Handle
     // common German/English possessives without matching unrelated word parts.
     return {name, ...parts}.any((part) => RegExp(
-      '(^|[^\\p{L}\\p{M}])${RegExp.escape(part)}(?:[\u0027\u2019]?s)?(?=\$|[^\\p{L}\\p{M}])',
-      caseSensitive: false,
-      unicode: true,
-    ).hasMatch(text));
+          '(^|[^\\p{L}\\p{M}])${RegExp.escape(part)}(?:[\u0027\u2019]?s)?(?=\$|[^\\p{L}\\p{M}])',
+          caseSensitive: false,
+          unicode: true,
+        ).hasMatch(text));
   }
 
   Uri _chatEndpoint(Uri baseUri) {
     final normalizedPath = baseUri.path.endsWith('/')
         ? '${baseUri.path}chat'
         : baseUri.path.isEmpty
-        ? '/chat'
-        : '${baseUri.path}/chat';
+            ? '/chat'
+            : '${baseUri.path}/chat';
     return baseUri.replace(path: normalizedPath, query: '');
   }
 
@@ -333,8 +332,8 @@ class LumoAiProxyClient {
     final normalizedPath = baseUri.path.endsWith('/')
         ? '${baseUri.path}health'
         : baseUri.path.isEmpty
-        ? '/health'
-        : '${baseUri.path}/health';
+            ? '/health'
+            : '${baseUri.path}/health';
     return baseUri.replace(path: normalizedPath, query: '');
   }
 
@@ -470,12 +469,11 @@ class LumoAiProxyClient {
     () async {
       try {
         final endpoint = _rootEndpoint(baseUri);
-        final request = await client
-            .getUrl(endpoint)
-            .timeout(const Duration(seconds: 4));
+        final request =
+            await client.getUrl(endpoint).timeout(const Duration(seconds: 4));
         final response = await request.close().timeout(
-          const Duration(seconds: 4),
-        );
+              const Duration(seconds: 4),
+            );
         await response.drain<void>();
       } catch (_) {
         // Wakeup ist best-effort.
@@ -547,15 +545,14 @@ class LumoAiProxyClient {
           replySnippet = reason != null
               ? aiErrorDescription(reason)
               : reply.length > 150
-              ? '${reply.substring(0, 150)}...'
-              : reply;
+                  ? '${reply.substring(0, 150)}...'
+                  : reply;
         }
       } catch (_) {
         replySnippet = 'Der Server hat keine lesbare KI-Antwort geliefert.';
       }
       return LumoAiSmokeTestResult(
-        success:
-            code >= 200 &&
+        success: code >= 200 &&
             code < 300 &&
             source == 'openai_proxy' &&
             !blocked &&
@@ -610,20 +607,17 @@ class LumoAiProxyClient {
   }) {
     final decoded = _tryDecodeHealthJson(raw);
     if (decoded == null) return null;
-    final ok =
-        _truthy(decoded['ok']) ||
+    final ok = _truthy(decoded['ok']) ||
         _truthy(decoded['healthy']) ||
         _truthy(decoded['ready']);
-    final openAi =
-        _truthy(decoded['openAiConfigured']) ||
+    final openAi = _truthy(decoded['openAiConfigured']) ||
         _truthy(decoded['openAIConfigured']) ||
         _truthy(decoded['openaiConfigured']) ||
         _truthy(decoded['open_ai_configured']) ||
         _truthy(decoded['openai']) ||
         _truthy(decoded['configured']);
     final upstreamStatus = decoded['upstreamStatus']?.toString();
-    final available =
-        openAi &&
+    final available = openAi &&
         (decoded['openAiAvailable'] == true || upstreamStatus == 'ready');
     final service = decoded['service']?.toString().toLowerCase() ?? '';
     final isLumoProxy = service.contains('lumo') && service.contains('proxy');
@@ -639,8 +633,8 @@ class LumoAiProxyClient {
         message: available
             ? '${prefix}Server erreichbar. Die letzte KI-Anfrage war erfolgreich.'
             : upstreamStatus != null && upstreamStatus != 'not_checked'
-            ? '${prefix}Server erreichbar. ${aiErrorDescription(upstreamStatus)}'
-            : '${prefix}Server erreichbar. KI-Schlüssel vorhanden; Verbindung noch nicht bestätigt. Bitte KI-Test ausführen.',
+                ? '${prefix}Server erreichbar. ${aiErrorDescription(upstreamStatus)}'
+                : '${prefix}Server erreichbar. KI-Schlüssel vorhanden; Verbindung noch nicht bestätigt. Bitte KI-Test ausführen.',
         statusCode: statusCode,
         endpoint: endpoint,
         service: service.isEmpty ? null : service,
@@ -706,8 +700,8 @@ class LumoAiProxyClient {
     final normalizedPath = baseUri.path.endsWith('/')
         ? '${baseUri.path}tasks'
         : baseUri.path.isEmpty
-        ? '/tasks'
-        : '${baseUri.path}/tasks';
+            ? '/tasks'
+            : '${baseUri.path}/tasks';
     return baseUri.replace(path: normalizedPath, query: '');
   }
 
@@ -719,8 +713,9 @@ class LumoAiProxyClient {
     int count = 10,
     String? childName,
   }) async {
-    if (!settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp))
+    if (!settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp)) {
       return const <LumoAiTaskDraft>[];
+    }
     final baseUri = _validatedBaseUri(settings.aiProxyUrl);
     if (baseUri == null) return const <LumoAiTaskDraft>[];
 
@@ -773,10 +768,8 @@ class LumoAiProxyClient {
       if (response.statusCode < 200 || response.statusCode >= 300) {
         return const <LumoAiTaskDraft>[];
       }
-      final raw = await response
-          .transform(utf8.decoder)
-          .join()
-          .timeout(timeout);
+      final raw =
+          await response.transform(utf8.decoder).join().timeout(timeout);
       final decoded = jsonDecode(raw);
       if (decoded is! Map) return const <LumoAiTaskDraft>[];
       final list = decoded['tasks'];
@@ -795,8 +788,9 @@ class LumoAiProxyClient {
         ];
         if (displayFields.any(
           (text) => !LumoChildSafetyFilter.inspect(text).allowed,
-        ))
+        )) {
           continue;
+        }
         out.add(draft);
       }
       return out;
@@ -835,24 +829,25 @@ String? _safeErrorReason(Map? decoded) {
 
 /// Allowlisted parent diagnostics; never show raw provider errors or credentials.
 String aiErrorDescription(String? reason) => switch (reason) {
-  'openai_rate_limited' =>
-    'OpenAI begrenzt gerade die Anfragen. Bitte kurz warten; bei wiederholtem Fehler die Projektlimits im OpenAI-Konto prüfen.',
-  'openai_quota_exceeded' =>
-    'Das OpenAI-Kontingent ist aufgebraucht. Bitte Guthaben und Abrechnung im OpenAI-Projekt prüfen.',
-  'openai_authentication_failed' =>
-    'Der hinterlegte OpenAI-Schlüssel wird abgelehnt. Bitte den Schlüssel am Server erneuern.',
-  'openai_key_missing' => 'Am Server fehlt der OpenAI-Schlüssel.',
-  'openai_model_unavailable' =>
-    'Das konfigurierte KI-Modell ist für dieses OpenAI-Projekt nicht verfügbar.',
-  'openai_configuration_error' =>
-    'OpenAI lehnt einen Modellparameter ab. Bitte die Serverkonfiguration prüfen.',
-  'message_too_long' || 'body_too_large' =>
-    'Die Anfrage ist zu lang. Bitte kürzen und erneut versuchen.',
-  'no_valid_tasks' =>
-    'Die KI hat keine fachlich geprüften Aufgaben geliefert. Lokale Aufgaben bleiben verfügbar.',
-  _ =>
-    'Die KI-Verbindung ist derzeit nicht bestätigt. Bitte später erneut testen.',
-};
+      'openai_rate_limited' =>
+        'OpenAI begrenzt gerade die Anfragen. Bitte kurz warten; bei wiederholtem Fehler die Projektlimits im OpenAI-Konto prüfen.',
+      'openai_quota_exceeded' =>
+        'Das OpenAI-Kontingent ist aufgebraucht. Bitte Guthaben und Abrechnung im OpenAI-Projekt prüfen.',
+      'openai_authentication_failed' =>
+        'Der hinterlegte OpenAI-Schlüssel wird abgelehnt. Bitte den Schlüssel am Server erneuern.',
+      'openai_key_missing' => 'Am Server fehlt der OpenAI-Schlüssel.',
+      'openai_model_unavailable' =>
+        'Das konfigurierte KI-Modell ist für dieses OpenAI-Projekt nicht verfügbar.',
+      'openai_configuration_error' =>
+        'OpenAI lehnt einen Modellparameter ab. Bitte die Serverkonfiguration prüfen.',
+      'message_too_long' ||
+      'body_too_large' =>
+        'Die Anfrage ist zu lang. Bitte kürzen und erneut versuchen.',
+      'no_valid_tasks' =>
+        'Die KI hat keine fachlich geprüften Aufgaben geliefert. Lokale Aufgaben bleiben verfügbar.',
+      _ =>
+        'Die KI-Verbindung ist derzeit nicht bestätigt. Bitte später erneut testen.',
+    };
 
 class _HealthHttpResult {
   const _HealthHttpResult({required this.statusCode, required this.rawBody});
@@ -937,9 +932,9 @@ class LumoAiChatTurn {
   final String content;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-    'role': role,
-    'content': content,
-  };
+        'role': role,
+        'content': content,
+      };
 }
 
 class LumoSafetyDecision {
@@ -1052,8 +1047,7 @@ class LumoChildSafetyFilter {
     final rules = _blockedTerms.entries.toList()
       ..sort((a, b) => _urgentRule(b.key).compareTo(_urgentRule(a.key)));
     for (final entry in rules) {
-      final compound =
-          entry.key == 'violence_war_weapons' &&
+      final compound = entry.key == 'violence_war_weapons' &&
           RegExp(
             r'(^|[^a-z])(?:[a-z]*krieg(?:e|en|er|s[a-z]*)?|[a-z]*waffen[a-z]*|[a-z]*waffe|[a-z]*(?:pistole|gewehr)[a-z]*|bomben[a-z]*|messer(?:stich|angriff|attacke)[a-z]*)(?=$|[^a-z])',
           ).hasMatch(text);
@@ -1085,54 +1079,56 @@ class LumoChildSafetyFilter {
 
   static String _normalizeReceiveVerbs(
     String source,
-  ) => source.replaceAllMapped(
-    RegExp(
-      r'\b(?:ab|hin|mit|auf|raus|rein|weg|zurecht)?krieg(?:e|en|st|t|te|ten|test|tet)\b',
-      caseSensitive: false,
-    ),
-    (match) {
-      final word = match[0]!;
-      if (!RegExp(r'^kriege(?:n)?$', caseSensitive: false).hasMatch(word))
-        return 'bekommen';
-      final before = source.substring(0, match.start);
-      final after = source.substring(match.end);
-      final tokens = RegExp(
-        r'[A-Za-zÄÖÜäöüß0-9]+',
-      ).allMatches(before).map((m) => m[0]!).toList();
-      var i = tokens.length - 1;
-      while (i >= 0 &&
-          RegExp(
-            r'^(?:den|der|diesen|jenen|solchen|[a-zäöüß]+(?:en|em|er|es|e))$',
-          ).hasMatch(tokens[i])) {
-        i--;
-      }
-      final nounPrefix = RegExp(
-        r'^(?:in|von|vor|nach|bei|aus|zu|mit|gegen|über|ueber|durch|für|fuer|ohne|trotz|während|waehrend|wegen|seit|zwischen|zwei|drei|vier|fünf|fuenf|\d+)$',
-        caseSensitive: false,
-      ).hasMatch(i >= 0 ? tokens[i] : '');
-      final nounPredicate = RegExp(
-        r'^\s+(?:sind|waren|beginnen|begannen|enden|endeten|dauern|dauerten|verursachen|fordern)\b',
-        caseSensitive: false,
-      ).hasMatch(after);
-      final explicitVerb =
-          RegExp(
-            r'\b(?:ich|wir|du|sie|ihr|er|es)\s*$',
+  ) =>
+      source.replaceAllMapped(
+        RegExp(
+          r'\b(?:ab|hin|mit|auf|raus|rein|weg|zurecht)?krieg(?:e|en|st|t|te|ten|test|tet)\b',
+          caseSensitive: false,
+        ),
+        (match) {
+          final word = match[0]!;
+          if (!RegExp(r'^kriege(?:n)?$', caseSensitive: false).hasMatch(word)) {
+            return 'bekommen';
+          }
+          final before = source.substring(0, match.start);
+          final after = source.substring(match.end);
+          final tokens = RegExp(
+            r'[A-Za-zÄÖÜäöüß0-9]+',
+          ).allMatches(before).map((m) => m[0]!).toList();
+          var i = tokens.length - 1;
+          while (i >= 0 &&
+              RegExp(
+                r'^(?:den|der|diesen|jenen|solchen|[a-zäöüß]+(?:en|em|er|es|e))$',
+              ).hasMatch(tokens[i])) {
+            i--;
+          }
+          final nounPrefix = RegExp(
+            r'^(?:in|von|vor|nach|bei|aus|zu|mit|gegen|über|ueber|durch|für|fuer|ohne|trotz|während|waehrend|wegen|seit|zwischen|zwei|drei|vier|fünf|fuenf|\d+)$',
             caseSensitive: false,
-          ).hasMatch(before) ||
-          RegExp(
-            r'^\s+(?:ich|wir|du|sie|ihr|er|es)\b',
+          ).hasMatch(i >= 0 ? tokens[i] : '');
+          final nounPredicate = RegExp(
+            r'^\s+(?:sind|waren|beginnen|begannen|enden|endeten|dauern|dauerten|verursachen|fordern)\b',
             caseSensitive: false,
-          ).hasMatch(after) ||
-          (word.toLowerCase() == 'kriegen' &&
-              RegExp(r'(?:^|[.!?]\s*)$').hasMatch(before) &&
-              RegExp(r'^\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*\b').hasMatch(after));
-      if (nounPrefix ||
-          nounPredicate ||
-          (word[0] == word[0].toUpperCase() && !explicitVerb))
-        return word;
-      return 'bekommen';
-    },
-  );
+          ).hasMatch(after);
+          final explicitVerb = RegExp(
+                r'\b(?:ich|wir|du|sie|ihr|er|es)\s*$',
+                caseSensitive: false,
+              ).hasMatch(before) ||
+              RegExp(
+                r'^\s+(?:ich|wir|du|sie|ihr|er|es)\b',
+                caseSensitive: false,
+              ).hasMatch(after) ||
+              (word.toLowerCase() == 'kriegen' &&
+                  RegExp(r'(?:^|[.!?]\s*)$').hasMatch(before) &&
+                  RegExp(r'^\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*\b').hasMatch(after));
+          if (nounPrefix ||
+              nounPredicate ||
+              (word[0] == word[0].toUpperCase() && !explicitVerb)) {
+            return word;
+          }
+          return 'bekommen';
+        },
+      );
 
   static String _redirectFor(String ruleId) {
     switch (ruleId) {
@@ -1177,8 +1173,9 @@ class LumoAiTaskDraft {
     if (raw['prompt'] is! String ||
         raw['answer'] is! String ||
         (raw['explanation'] != null && raw['explanation'] is! String) ||
-        (raw['visual'] != null && raw['visual'] is! String))
+        (raw['visual'] != null && raw['visual'] is! String)) {
       return null;
+    }
     final prompt = (raw['prompt'] as String?)?.trim() ?? '';
     final answer = (raw['answer'] as String?)?.trim() ?? '';
     final explanation = (raw['explanation'] as String?)?.trim() ?? '';
@@ -1189,21 +1186,24 @@ class LumoAiTaskDraft {
         answer.isEmpty ||
         answer.length > 160 ||
         explanation.length > 2400 ||
-        visual.length > 80)
+        visual.length > 80) {
       return null;
-    if (choicesRaw is! List || choicesRaw.length < 2 || choicesRaw.length > 8)
+    }
+    if (choicesRaw is! List || choicesRaw.length < 2 || choicesRaw.length > 8) {
       return null;
+    }
     final choices = <String>[];
     for (final c in choicesRaw) {
       if (c is! String && c is! num) return null;
       if (c is num && !c.isFinite) return null;
-      final v = c?.toString().trim() ?? '';
+      final v = c.toString().trim();
       if (v.isEmpty || v.length > 160) return null;
       choices.add(v);
     }
     if (choices.length < 2) return null;
-    if (!choices.any((c) => c.toLowerCase() == answer.toLowerCase()))
+    if (!choices.any((c) => c.toLowerCase() == answer.toLowerCase())) {
       return null;
+    }
     return LumoAiTaskDraft(
       prompt: prompt,
       answer: answer,
@@ -1214,19 +1214,18 @@ class LumoAiTaskDraft {
   }
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-    'prompt': prompt,
-    'answer': answer,
-    'choices': choices,
-    'explanation': explanation,
-    'visual': visual,
-  };
+        'prompt': prompt,
+        'answer': answer,
+        'choices': choices,
+        'explanation': explanation,
+        'visual': visual,
+      };
 
   factory LumoAiTaskDraft.fromJson(Map<String, dynamic> json) {
     return LumoAiTaskDraft(
       prompt: json['prompt'] as String? ?? '',
       answer: json['answer'] as String? ?? '',
-      choices:
-          (json['choices'] as List?)
+      choices: (json['choices'] as List?)
               ?.map((e) => e.toString())
               .toList(growable: false) ??
           const <String>[],

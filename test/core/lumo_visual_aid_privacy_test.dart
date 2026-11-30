@@ -8,15 +8,15 @@ import 'package:lumo_lernen/core/lumo_visual_aid_service.dart';
 import 'package:lumo_lernen/core/school_exercise_generator.dart';
 
 LumoTask task(String prompt, String answer) => LumoTask(
-  id: 'local-visual-test',
-  grade: 1,
-  subject: 'Mathematik',
-  unit: 'Plus bis 10',
-  prompt: prompt,
-  answer: answer,
-  choices: const [],
-  explanation: 'Eine lokale Erklärung.',
-);
+      id: 'local-visual-test',
+      grade: 1,
+      subject: 'Mathematik',
+      unit: 'Plus bis 10',
+      prompt: prompt,
+      answer: answer,
+      choices: const [],
+      explanation: 'Eine lokale Erklärung.',
+    );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -112,6 +112,15 @@ void main() {
               );
             }
             if (b == 0) expect(aid.explanation, contains('bleibt gleich'));
+            if (b == 1) {
+              expect(
+                  aid.steps[1].caption,
+                  contains(
+                      operator == '+' ? 'kommt dazu' : 'wird weggenommen'));
+            }
+            if (operator != '+' && result == 1) {
+              expect(aid.steps.last.caption, startsWith('3. Übrig bleibt 1 '));
+            }
           }
         }
       }

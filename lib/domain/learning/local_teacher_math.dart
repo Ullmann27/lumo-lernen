@@ -107,7 +107,7 @@ class LocalTeacherMath {
       final value = perimeter ? 2 * (a + b) : a * b;
       final unit = _unit(firstUnit ?? secondUnit, area: !perimeter);
       return perimeter
-          ? 'Ein Rechteck hat zwei lange und zwei kurze Seiten. '
+          ? 'Bei einem Rechteck sind gegenüberliegende Seiten gleich lang. '
               'Umfang = 2 × (Länge + Breite): '
               '2 × ($a + $b) = $value $unit.'
           : 'Flächeninhalt = Länge × Breite: '

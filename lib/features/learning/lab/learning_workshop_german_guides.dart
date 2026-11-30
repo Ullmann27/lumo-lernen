@@ -993,7 +993,7 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["gestern: ich habe gespielt"]),
       WorkshopStep(
           "Beide Teile behalten",
-          "Zum Perfekt gehört in diesem Beispiel habe und gespielt. Nur gespielt ergibt noch keinen vollständigen Satz.",
+          "Zum Perfekt gehören in diesem Beispiel die beiden Teile „habe“ und „gespielt“. Nur „gespielt“ ergibt noch keinen vollständigen Satz.",
           ["habe + gespielt"]),
     ],
     alternativeSteps: [
@@ -1122,11 +1122,11 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["Der Hund", "sieht", "den Ball"]),
       WorkshopStep(
           "Die Wer-Frage stellen",
-          "Wer sieht den Ball? Der Hund. Der Hund steht im Wer-Fall, dem Nominativ.",
+          "Wer sieht den Ball? Der Hund. „Der Hund“ steht im Wer-Fall, dem Nominativ.",
           ["Wer? der Hund"]),
       WorkshopStep(
           "Die Wen-Frage stellen",
-          "Wen oder was sieht der Hund? Den Ball. Den Ball steht im Wen-Fall, dem Akkusativ.",
+          "Wen oder was sieht der Hund? Den Ball. „den Ball“ steht im Wen-Fall, dem Akkusativ.",
           ["Wen oder was? den Ball"]),
     ],
     alternativeSteps: [
@@ -1136,13 +1136,13 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["Wer?", "Wen oder was?"]),
       WorkshopStep(
           "Mit einem anderen Nomen prüfen",
-          "Der Hund sieht den Hasen. Auch den Hasen beantwortet Wen oder was?",
+          "Der Hund sieht den Hasen. Auch „den Hasen“ beantwortet die Frage „Wen oder was?“",
           ["den Hasen → Akkusativ"]),
     ],
     mistake:
         "Benutze die Frage zum Satzteil im vollständigen Satz, nicht nur den einzelnen Begleiter.",
     challenge:
-        "Im Satz Der Hund sieht den Ball steht den Ball in welchem Fall: Nominativ oder Akkusativ?",
+        "Im Satz „Der Hund sieht den Ball“ steht „den Ball“ in welchem Fall: Nominativ oder Akkusativ?",
     answers: ["Akkusativ", "Wen-Fall", "Wenfall", "4. Fall", "vierter Fall"],
     answerExplanation:
         "Wen oder was sieht der Hund? Den Ball. Das ist der Akkusativ.",
@@ -1151,7 +1151,7 @@ const _germanWorkshopGuides = <WorkshopGuide>[
       WorkshopResponseHint(
           answers: ["Nominativ", "Wer-Fall"],
           message:
-              "Nominativ beantwortet hier Wer? Der Hund. Den Ball beantwortet Wen oder was?"),
+              "Nominativ beantwortet hier Wer? Der Hund. „den Ball“ beantwortet die Frage „Wen oder was?“"),
     ],
   ),
   WorkshopGuide(
@@ -1254,7 +1254,7 @@ const _germanWorkshopGuides = <WorkshopGuide>[
     steps: [
       WorkshopStep(
           "Den Satz lesen",
-          "Lies: Die Kinder lesen im Garten. Die Kinder beantwortet Wer liest?",
+          "Lies: Die Kinder lesen im Garten. „Die Kinder“ beantwortet die Frage „Wer liest?“",
           ["Die Kinder | lesen | im Garten"]),
       WorkshopStep(
           "Die Gruppe zusammenhalten",
@@ -1262,7 +1262,7 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["Im Garten lesen die Kinder."]),
       WorkshopStep(
           "Das Subjekt benennen",
-          "Die Kinder ist das Subjekt. Es nennt hier, wer etwas tut. Das Subjekt kann aus mehreren Wörtern bestehen.",
+          "„Die Kinder“ ist das Subjekt. Es nennt hier, wer etwas tut. Das Subjekt kann aus mehreren Wörtern bestehen.",
           ["Wer? die Kinder"]),
     ],
     alternativeSteps: [
@@ -1272,22 +1272,22 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["Wer oder was?"]),
       WorkshopStep(
           "Eine Umstellprobe machen",
-          "Stelle im Garten an den Anfang. Die Kinder bleibt eine zusammengehörige Gruppe.",
+          "Stelle im Garten an den Anfang. „Die Kinder“ bleibt eine zusammengehörige Gruppe.",
           ["Im Garten | lesen | die Kinder."]),
     ],
     mistake:
         "Nenne das vollständige Satzglied, nicht nur ein einzelnes Wort daraus.",
     challenge:
-        "Welches Satzglied beantwortet im Satz Die Kinder lesen im Garten die Frage Wer liest? Schreibe die ganze Wortgruppe.",
+        "Welches Satzglied beantwortet im Satz „Die Kinder lesen im Garten“ die Frage „Wer liest?“ Schreibe die ganze Wortgruppe.",
     answers: ["die Kinder"],
     answerExplanation:
-        "Die vollständige Wortgruppe die Kinder ist hier das Subjekt.",
+        "Die vollständige Wortgruppe „die Kinder“ ist hier das Subjekt.",
     caseSensitive: false,
     responseHints: [
       WorkshopResponseHint(
           answers: ["Kinder", "im Garten"],
           message:
-              "Kinder allein lässt den Begleiter weg. Das ganze Satzglied lautet die Kinder."),
+              "„Kinder“ allein lässt den Begleiter weg. Das ganze Satzglied lautet „die Kinder“."),
     ],
   ),
   WorkshopGuide(
@@ -1411,7 +1411,7 @@ const _germanWorkshopGuides = <WorkshopGuide>[
           ["Tischbein = Bein eines Tisches"]),
       WorkshopStep(
           "Mit Haustür vergleichen",
-          "Die Tür führt zu die Haustür. Auch hier kommt der Begleiter vom letzten Wortteil.",
+          "Aus „die Tür“ wird im zusammengesetzten Beispiel „die Haustür“. Auch hier kommt der Begleiter vom letzten Wortteil.",
           ["die Tür → die Haustür"]),
     ],
     mistake:

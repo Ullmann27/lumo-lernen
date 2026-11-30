@@ -59,7 +59,8 @@ void main() {
     '5 : 0': 'Durch 0 können wir nicht teilen',
     '2 - 7': '−5',
   }.entries) {
-    final actual = LocalTeacherMath.explain(entry.key)?.replaceAll('= -', '= −');
+    final actual =
+        LocalTeacherMath.explain(entry.key)?.replaceAll('= -', '= −');
     check('exact local explanation: ${entry.key}',
         actual != null && actual.contains(entry.value));
   }
@@ -89,8 +90,10 @@ void main() {
   }
   check('unavailable pictures are not replaced with the wrong motif',
       LocalTeacherPicture.forPrompt('Zeig mir einen Gletscher') == null);
-  check('a personal phrase never becomes an image URL',
-      LocalTeacherPicture.forPrompt('Ich heiße Frida. Zeig mir eine Katze')?.asset ==
+  check(
+      'a personal phrase never becomes an image URL',
+      LocalTeacherPicture.forPrompt('Ich heiße Frida. Zeig mir eine Katze')
+              ?.asset ==
           'assets/lumo_design/task_objects/katze.webp');
   for (final failure in failures) {
     stderr.writeln('FAIL: $failure');

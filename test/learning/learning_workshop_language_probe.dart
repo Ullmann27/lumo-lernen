@@ -18,8 +18,8 @@ Map<String, Object> runLanguageWorkshopChecks() {
       .where((guide) => guide.id.contains('-language-'))
       .toList();
   check(additions.length == 36, 'exact 36-guide addition');
-  check(WorkshopCatalog.guides.length == 164, 'exact 164-guide roster');
-  check(WorkshopCatalog.guides.map((guide) => guide.id).toSet().length == 164,
+  check(WorkshopCatalog.guides.length == 204, 'exact 204-guide roster');
+  check(WorkshopCatalog.guides.map((guide) => guide.id).toSet().length == 204,
       'unique guide identifiers');
   var covered = 0;
   for (var grade = 1; grade <= 4; grade++) {

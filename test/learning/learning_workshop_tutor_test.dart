@@ -118,14 +118,11 @@ void main() {
     );
     await workshopFrames(tester);
     addTearDown(() async {
-      debugPrint('B2 diagnostic: before teardown unmount');
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
-      debugPrint('B2 diagnostic: before teardown voice stop');
       final stopping = voice.stop();
       await workshopFrames(tester);
       await stopping;
-      debugPrint('B2 diagnostic: after teardown voice stop');
       LumoVoiceClips.debugSetFreeCatalog(null);
       app.dispose();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -181,31 +178,22 @@ void main() {
   _workshopTest('read, pause, repeat and a new step retire only page audio', (
     tester,
   ) async {
-    debugPrint('B2 diagnostic: before mount');
     await mount(tester);
-    debugPrint('B2 diagnostic: after mount');
     final starts = voice.startedPlaybackCount;
     await tutorTap(tester, 'workshop-tutor-slower');
-    debugPrint('B2 diagnostic: after slower tap');
     await speaking(tester);
-    debugPrint('B2 diagnostic: speaking');
     expect(voice.startedPlaybackCount, starts + 1);
     await tutorTap(tester, 'workshop-tutor-pause');
-    debugPrint('B2 diagnostic: paused');
     expect(voice.status.value, VoiceStatus.idle);
     await tutorTap(tester, 'workshop-tutor-repeat');
-    debugPrint('B2 diagnostic: repeat tapped');
     await speaking(tester);
-    debugPrint('B2 diagnostic: repeat speaking');
     expect(voice.startedPlaybackCount, starts + 2);
     await tutorTap(tester, 'workshop-step-next');
-    debugPrint('B2 diagnostic: next tapped');
     expect(voice.status.value, VoiceStatus.idle);
     await workshopShow(tester, 'workshop-tutor-card');
     expect(find.text('Schritt 2 von 2'), findsOneWidget);
     expect(find.byKey(const ValueKey('workshop-tutor-repeat')), findsNothing);
     expect(tester.takeException(), isNull);
-    debugPrint('B2 diagnostic: test completed');
   });
 
   _workshopTest('background and covering route pause without automatic replay',
@@ -215,11 +203,23 @@ void main() {
     await mount(tester);
     await tutorTap(tester, 'workshop-tutor-read');
     await speaking(tester);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
     await workshopFrames(tester);
     expect(voice.status.value, VoiceStatus.idle);
     final afterPause = voice.startedPlaybackCount;
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    for (final state in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
     await workshopFrames(tester);
     expect(voice.startedPlaybackCount, afterPause);
     await tutorTap(tester, 'workshop-tutor-repeat');
@@ -258,15 +258,44 @@ void main() {
     },
   );
 
+  _workshopTest('revoking voice preference stops reading and never replays',
+      (tester) async {
+    await mount(tester);
+    await tutorTap(tester, 'workshop-tutor-read');
+    await speaking(tester);
+    final starts = voice.startedPlaybackCount;
+    app.updateSettings(app.state.settings.copyWith(voiceEnabled: false));
+    await workshopFrames(tester);
+    expect(voice.status.value, VoiceStatus.idle);
+    expect(find.textContaining('Stimme ist ausgeschaltet'), findsOneWidget);
+    app.updateSettings(app.state.settings.copyWith(voiceEnabled: true));
+    await workshopFrames(tester);
+    expect(voice.startedPlaybackCount, starts);
+    expect(tester.takeException(), isNull);
+  });
+
+  _workshopTest('missing offline clip keeps the authored explanation readable',
+      (tester) async {
+    await mount(tester);
+    LumoVoiceClips.debugSetFreeCatalog({});
+    final starts = voice.startedPlaybackCount;
+    await tutorTap(tester, 'workshop-tutor-read');
+    expect(voice.startedPlaybackCount, starts);
+    expect(native.calls.where((call) => call.method == 'resume'), isEmpty);
+    expect(find.byKey(const ValueKey('workshop-tutor-audio-unavailable')),
+        findsOneWidget);
+    expect(find.text(firstText), findsOneWidget);
+    expect(native.retiredTtsCalls, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
   _workshopTest('closing old guide preserves a newer audio owner', (
     tester,
   ) async {
     await mount(tester);
     await tutorTap(tester, 'workshop-tutor-read');
     await speaking(tester);
-    final foreign = voice.speak(foreignText);
-    await workshopFrames(tester);
-    await foreign;
+    await tester.runAsync(() => voice.speak(foreignText));
     await speaking(tester);
     final foreignRevision = voice.requestRevision;
     await tester.pumpWidget(const SizedBox.shrink());
@@ -274,6 +303,7 @@ void main() {
     expect(voice.status.value, VoiceStatus.speaking);
     expect(voice.requestRevision, foreignRevision);
     expect(tester.takeException(), isNull);
+    await tester.runAsync(() => voice.stop());
   });
 
   for (final config in [

@@ -57,7 +57,7 @@ class _VisualTheme {
 /// an explicit picture request. A general chat opt-in is not image consent.
 class LumoVisualAidService {
   const LumoVisualAidService({LumoVisualAidMemory? memory})
-    : _memory = memory ?? const LumoVisualAidMemory();
+      : _memory = memory ?? const LumoVisualAidMemory();
 
   final LumoVisualAidMemory _memory;
 
@@ -239,9 +239,8 @@ class LumoVisualAidService {
       attemptCount: attemptCount,
     );
     if (math != null) return math;
-    final subject = task.subject.trim().isEmpty
-        ? 'Lernen'
-        : task.subject.trim();
+    final subject =
+        task.subject.trim().isEmpty ? 'Lernen' : task.subject.trim();
     final tone = attemptCount >= 3
         ? 'Wir wechseln die Erklärung. Du musst es nicht sofort können.'
         : 'Wir machen die Aufgabe sichtbar.';
@@ -391,17 +390,20 @@ class LumoVisualAidService {
   bool _isVisualTask(LumoTask task) {
     final subject = task.subject.toLowerCase();
     final prompt = task.prompt.toLowerCase();
-    if (subject.contains('mathe') || subject.contains('mathematik'))
+    if (subject.contains('mathe') || subject.contains('mathematik')) {
       return true;
+    }
     if (prompt.contains('+') ||
         prompt.contains('-') ||
-        prompt.contains('wie viele'))
+        prompt.contains('wie viele')) {
       return true;
+    }
     if (subject.contains('sachunterricht')) return true;
     if (task.unit.toLowerCase().contains('silben')) return true;
     if (task.unit.toLowerCase().contains('uhr') ||
-        task.unit.toLowerCase().contains('geld'))
+        task.unit.toLowerCase().contains('geld')) {
       return true;
+    }
     return false;
   }
 }

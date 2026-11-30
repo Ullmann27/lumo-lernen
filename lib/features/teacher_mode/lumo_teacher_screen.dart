@@ -17,6 +17,7 @@ import '../../core/lumo_brain.dart';
 import '../../core/lumo_learning_narration.dart';
 import '../../core/lumo_sulafat_client.dart';
 import '../../core/lumo_image_generator.dart';
+import '../../core/lumo_voice.dart';
 import '../../domain/learning/local_teacher_math.dart';
 import '../../theme/lumo_design_tokens.dart';
 import '../../theme/lumo_visual_tokens.dart';
@@ -55,12 +56,22 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
   final _narration = LumoLearningNarration();
   LumoSpeechCancellation? _cancellation;
   late final int _profileGeneration;
+  late (bool, String, String) _lastAiPolicy;
   int _requestRevision = 0;
   bool _profileChanged = false;
   bool _foreground = true;
   bool _routeActive = true;
   bool _systemReducedMotion = false;
   bool _loading = false;
+
+  (bool, String, String) get _aiPolicy {
+    final settings = widget.appState.state.settings;
+    return (
+      settings.aiProxyEnabled,
+      settings.aiLearningMode.name,
+      settings.aiProxyUrl.trim(),
+    );
+  }
 
   bool get _active =>
       mounted &&
@@ -79,14 +90,30 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
 
   void _watchProfile() {
     if (!mounted) return;
+    final changedAiPolicy = _lastAiPolicy != _aiPolicy;
+    _lastAiPolicy = _aiPolicy;
     if (widget.appState.profileGeneration != _profileGeneration) {
       _profileChanged = true;
       _retireInteraction();
       _messages.clear();
       _history.clear();
       _controller.clear();
-    } else if (!widget.appState.state.settings.voiceEnabled) {
-      unawaited(_narration.stop());
+    } else {
+      if (changedAiPolicy) {
+        final wasWaiting = _loading;
+        _retireInteraction();
+        _history.clear();
+        if (wasWaiting) {
+          _messages.add(_ChatMessage(
+            text: 'Die Einstellungen für Lumo wurden geändert. '
+                'Stell deine Frage bitte noch einmal.',
+            isLumo: true,
+          ));
+        }
+      }
+      if (!widget.appState.state.settings.voiceEnabled) {
+        unawaited(_narration.stop());
+      }
     }
     _syncMotion();
     setState(() {});
@@ -122,9 +149,13 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
     if (mounted) setState(() {});
   }
 
-  void _speak(String text) {
+  void _speak(String text, {int? expectedVoiceRevision}) {
     if (!_active || !widget.appState.state.settings.voiceEnabled) return;
-    unawaited(_narration.read(text).catchError((Object _) {}));
+    if (expectedVoiceRevision != null &&
+        LumoVoice.instance.requestRevision != expectedVoiceRevision) {
+      return;
+    }
+    unawaited(_narration.feedback(text).catchError((Object _) {}));
   }
 
   late final AnimationController _lumoPulseCtrl;
@@ -150,6 +181,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
   void initState() {
     super.initState();
     _profileGeneration = widget.appState.profileGeneration;
+    _lastAiPolicy = _aiPolicy;
     widget.appState.addListener(_watchProfile);
     WidgetsBinding.instance.addObserver(this);
     _foreground = WidgetsBinding.instance.lifecycleState == null ||
@@ -209,6 +241,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
     final trimmed = text.trim();
     if (trimmed.isEmpty || _loading || !_active) return;
     final revision = ++_requestRevision;
+    final voiceRevision = LumoVoice.instance.requestRevision;
     final cancellation = LumoSpeechCancellation();
     _cancellation = cancellation;
     HapticFeedback.lightImpact();
@@ -219,6 +252,15 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _controller.clear();
     });
     _scrollToBottom();
+    final safety = LumoChildSafetyFilter.inspect(trimmed);
+    if (!safety.allowed) {
+      setState(() {
+        _messages.add(_ChatMessage(text: safety.redirect, isLumo: true));
+        _loading = false;
+      });
+      _speak(safety.redirect, expectedVoiceRevision: voiceRevision);
+      return;
+    }
     if (LumoImageGenerator.seemsImageRequest(trimmed)) {
       _generateImage(trimmed);
       setState(() => _loading = false);
@@ -244,7 +286,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _history.add(LumoAiChatTurn(role: 'assistant', content: brainReply.text));
       _scrollToBottom();
       try {
-        _speak(brainReply.text);
+        _speak(brainReply.text, expectedVoiceRevision: voiceRevision);
       } catch (_) {}
       // Bild dazu wenn Brain einen Allowlist-Hint mitliefert
       if (brainReply.imageTopicHint != null) {
@@ -315,7 +357,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _scrollToBottom();
 
       try {
-        _speak(finalReply);
+        _speak(finalReply, expectedVoiceRevision: voiceRevision);
       } catch (_) {}
 
       // Heinz' Bildgenerator (strikt kindersicher):
@@ -410,7 +452,14 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollCtrl.hasClients) {
+      if (_active && _scrollCtrl.hasClients) {
+        final settings = widget.appState.state.settings;
+        if (_systemReducedMotion ||
+            settings.reduceAnimations ||
+            settings.calmMode) {
+          _scrollCtrl.jumpTo(_scrollCtrl.position.maxScrollExtent);
+          return;
+        }
         _scrollCtrl.animateTo(
           _scrollCtrl.position.maxScrollExtent,
           duration: const Duration(milliseconds: 320),
@@ -426,13 +475,30 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       backgroundColor: LumoVisualTokens.night,
       body: SafeArea(
         child: _profileChanged
-            ? const Center(
+            ? Center(
                 child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                    'Das Kinderprofil wurde gewechselt. '
-                    'Öffne Lumo für das neue Profil erneut.',
-                    style: TextStyle(color: Colors.white, fontSize: 18)),
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Das Kinderprofil wurde gewechselt. '
+                      'Öffne Lumo für das neue Profil erneut.',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                    if (Navigator.of(context).canPop()) ...[
+                      const SizedBox(height: 20),
+                      FilledButton.icon(
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        label: const Text('Zurück zur Themenwahl'),
+                      ),
+                    ],
+                  ],
+                ),
               ))
             : Column(
                 children: [
@@ -486,6 +552,10 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
           Row(
             children: [
               IconButton(
+                tooltip: 'Zurück zur Themenwahl',
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                ),
                 icon: const Icon(Icons.arrow_back_ios_new_rounded,
                     color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
@@ -902,32 +972,39 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
               ),
             ),
             const SizedBox(width: 8),
-            GestureDetector(
-              onTap: _loading ? null : () => _ask(_controller.text),
-              child: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: _loading
-                        ? [Colors.grey.shade300, Colors.grey.shade400]
-                        : widget.topic.gradient,
+            Semantics(
+              button: true,
+              label: 'Frage senden',
+              enabled: !_loading && _active,
+              child: InkWell(
+                onTap:
+                    _loading || !_active ? null : () => _ask(_controller.text),
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: _loading
+                          ? [Colors.grey.shade300, Colors.grey.shade400]
+                          : widget.topic.gradient,
+                    ),
+                    shape: BoxShape.circle,
+                    boxShadow: _loading
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: widget.topic.gradient[0].withOpacity(0.4),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                   ),
-                  shape: BoxShape.circle,
-                  boxShadow: _loading
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: widget.topic.gradient[0].withOpacity(0.4),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                ),
-                child: Icon(
-                  _loading ? Icons.hourglass_top_rounded : Icons.send_rounded,
-                  color: Colors.white,
-                  size: 22,
+                  child: Icon(
+                    _loading ? Icons.hourglass_top_rounded : Icons.send_rounded,
+                    color: Colors.white,
+                    size: 22,
+                  ),
                 ),
               ),
             ),
@@ -953,7 +1030,7 @@ class _ChatMessage {
   /// Wird gesetzt wenn _buildLocalFallback genutzt wurde.
   final bool isCloudOffline;
 
-  /// Wenn gesetzt: Image-Bubble wird im Chat angezeigt (Pollinations.ai URL).
+  /// Ein vorhandenes, lokal mitgeliefertes Lernbild.
   /// Heinz' Bildgenerator-Feature: nur kindersichere Inhalte.
   final LocalTeacherPicture? picture;
 }

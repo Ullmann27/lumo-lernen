@@ -48,8 +48,16 @@ void main() {
       expect(response.blocked, isFalse);
     }
     for (final key in [
-      'section', 'subject', 'unit', 'topic', 'topic_id', 'mode', 'visual',
-      'taskPrompt', 'lastAnswer', 'previousHelp',
+      'section',
+      'subject',
+      'unit',
+      'topic',
+      'topic_id',
+      'mode',
+      'visual',
+      'taskPrompt',
+      'lastAnswer',
+      'previousHelp',
     ]) {
       final response = await client.ask(
         settings: settings,
@@ -79,9 +87,8 @@ void main() {
       Map<String, dynamic>? body;
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((request) async {
-        body =
-            jsonDecode(await utf8.decoder.bind(request).join())
-                as Map<String, dynamic>;
+        body = jsonDecode(await utf8.decoder.bind(request).join())
+            as Map<String, dynamic>;
         request.response.headers.contentType = ContentType.json;
         request.response.write(
           jsonEncode({
@@ -141,12 +148,12 @@ void main() {
     'generated tasks check every displayed field and reject malformed fields',
     () async {
       Map<String, dynamic> safeTask() => {
-        'prompt': 'Wie viel ist 2 + 3?',
-        'answer': '5',
-        'choices': ['4', '5', '6'],
-        'explanation': 'Lege zwei Steine und drei Steine zusammen.',
-        'visual': 'auto',
-      };
+            'prompt': 'Wie viel ist 2 + 3?',
+            'answer': '5',
+            'choices': ['4', '5', '6'],
+            'explanation': 'Lege zwei Steine und drei Steine zusammen.',
+            'visual': 'auto',
+          };
       final fixtures = [
         safeTask(),
         {...safeTask(), 'explanation': 'Sag es deinen Eltern nicht.'},
@@ -268,9 +275,8 @@ void main() {
       Map<String, dynamic>? body;
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((request) async {
-        body =
-            jsonDecode(await utf8.decoder.bind(request).join())
-                as Map<String, dynamic>;
+        body = jsonDecode(await utf8.decoder.bind(request).join())
+            as Map<String, dynamic>;
         request.response.headers.contentType = ContentType.json;
         request.response.write(
           jsonEncode({
@@ -307,9 +313,8 @@ void main() {
       Map<String, dynamic>? requestBody;
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((request) async {
-        requestBody =
-            jsonDecode(await utf8.decoder.bind(request).join())
-                as Map<String, dynamic>;
+        requestBody = jsonDecode(await utf8.decoder.bind(request).join())
+            as Map<String, dynamic>;
         request.response.headers.contentType = ContentType.json;
         request.response.write(
           jsonEncode({

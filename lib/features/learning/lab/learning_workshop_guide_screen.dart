@@ -28,8 +28,7 @@ class LearningWorkshopGuideScreen extends StatefulWidget {
 }
 
 class _LearningWorkshopGuideScreenState
-    extends State<LearningWorkshopGuideScreen>
-    with WidgetsBindingObserver {
+    extends State<LearningWorkshopGuideScreen> with WidgetsBindingObserver {
   final _answer = TextEditingController();
   final _narration = LumoLearningNarration();
   late final int _profileGeneration;
@@ -47,8 +46,7 @@ class _LearningWorkshopGuideScreenState
     super.initState();
     _profileGeneration = widget.appState.profileGeneration;
     WidgetsBinding.instance.addObserver(this);
-    _foreground =
-        WidgetsBinding.instance.lifecycleState == null ||
+    _foreground = WidgetsBinding.instance.lifecycleState == null ||
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     widget.appState.addListener(_watchProfile);
   }
@@ -122,7 +120,7 @@ class _LearningWorkshopGuideScreenState
     setState(() => _openingPractice = true);
     try {
       await _narration.stop();
-      if (!_active) return;
+      if (!mounted || !_active) return;
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
           builder: (_) => CrossGradePracticeScreen(
@@ -210,7 +208,7 @@ class _LearningWorkshopGuideScreenState
                             widget.appState.state.settings.voiceEnabled,
                         reduceMotion:
                             widget.appState.state.settings.reduceAnimations ||
-                            widget.appState.state.settings.calmMode,
+                                widget.appState.state.settings.calmMode,
                         step: _step + 1,
                         stepCount: guide.steps.length,
                         onRead: () => unawaited(_read()),
@@ -491,7 +489,7 @@ class _LearningWorkshopGuideScreenState
                         Text(
                           _correct == false
                               ? guide.explanationForError(_answer.text) ??
-                                    guide.mistake
+                                  guide.mistake
                               : guide.mistake,
                           key: const ValueKey('workshop-error-explanation'),
                           style: const TextStyle(
