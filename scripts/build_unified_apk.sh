@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# This is an automated build. Skip Flutter's cloud-metadata bot autodetection.
+export BOT=true FLUTTER_SUPPRESS_ANALYTICS=true
 local_arm64="${LUMO_LOCAL_ARM64-0}"
 case "$local_arm64" in
   0|1) ;;

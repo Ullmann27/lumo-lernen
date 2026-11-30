@@ -193,3 +193,21 @@ Ein späterer x86_64-Emulatorlauf kann Installation, Start und Kernfunktionen de
 Universal-APK untersuchen. Er weist weder ARM64-Geräteperformance noch eine
 vollständige Gerätefreigabe nach. Ein neuer APK-Bau und diese Laufzeitprüfung
 sind in diesem Merge **nicht ausgeführt**; die Gesamtfreigabe bleibt offen.
+
+## Automatischer Flutterstart in einer lokalen ChatGPT-Laufzeit
+
+Beide vorhandenen Build-Einstiege setzen `BOT=true` und
+`FLUTTER_SUPPRESS_ANALYTICS=true`, bevor sie Flutter aufrufen. In der geprüften
+Flutter-Version 3.44.9 beendet der explizite Botstatus die Erkennung vor dem
+Azure-Metadatenzugriff in `packages/flutter_tools/lib/src/base/bot_detector.dart`.
+Der vorherige automatische Zugriff wurde von der Laufzeit-Sicherheitsprüfung
+abgewiesen. Der Build benötigt keine Instanzmetadaten oder Cloudzugangsdaten.
+Es wird weder ein GitHub-/GitLab-Lauf behauptet noch eine Provider-Prüfung
+ersetzt. Direkte vorbereitende Flutterbefehle brauchen dieselben beiden
+Umgebungsvariablen.
+
+Ein Laufzeitneustart kann lokale Werkzeuge, Caches und noch nicht gesicherte
+Prüfausgaben entfernen. Ein beschreibbares Dateivolumen ist kein Nachweis ihrer
+dauerhaften Sicherung. Quellen werden deshalb vor langen Läufen auf dem
+isolierten Integrationszweig gesichert; fertige Originalbelege und Artefakte
+werden gesondert gesichert und nach einer Wiederaufnahme erneut überprüft.

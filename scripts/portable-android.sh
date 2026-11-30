@@ -4,6 +4,8 @@
 set -Eeuo pipefail
 umask 077
 export PYTHONDONTWRITEBYTECODE=1
+# This is an automated build. Skip Flutter's cloud-metadata bot autodetection.
+export BOT=true FLUTTER_SUPPRESS_ANALYTICS=true
 
 # Toolchain pinned by the existing GitHub build (lumo-runtime-apk.yml) and
 # scripts/install_ndk_for_build.sh. A portable host must match it.
