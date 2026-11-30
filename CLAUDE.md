@@ -21,3 +21,19 @@ Begrüßung beim Start. Alle Lern- und Spielfunktionen bleiben erhalten.
 6. Kein Force-Push, kein Merge nach `main`, kein Release ohne Heinz.
 7. Nur Erfolge melden, die tatsächlich geprüft sind.
 8. Toten Code nicht wieder einführen: Jede Datei in `lib/` muss von `lib/main.dart` aus erreichbar sein.
+
+## APK-Produktion und direkte Auslieferung – 30.11.2026
+
+Vor APK-, Download- oder Sicherungsaufgaben den [gemeinsamen Produktions- und
+Auslieferungsstandard](docs/APK_PRODUCTION_AND_DELIVERY.md) und das
+[konkrete Projektprofil](PROJECT_APK_PROFILE.md) lesen. Der dort dokumentierte
+Ablauf gehört zur Projektgrundlage: vorhandenen geeigneten Bauweg und Signierer
+verwenden, unveränderte Originalbytes prüfen, den direkten APK-Download vollständig
+zurücklesen und Herkunft sowie unabhängige Sicherung nachvollziehbar festhalten.
+
+Bauanbieter, Downloadanbieter, Archivierung und Geräte-/Produktabnahme getrennt
+nachweisen. Eine Dateibereitstellung erklärt offene Entwicklungs- oder
+Qualitätsaufträge nicht für abgeschlossen. Alle bisherigen Quell-, Ressourcen-,
+Daten-, Signatur-, Kosten- und Branchschutzregeln bleiben erhalten. Dieser
+Dokumentationszusatz startet keinen Build, ändert keine Kandidatenpins und
+bewirkt keinen automatischen Merge oder eine automatische Handyinstallation.
