@@ -797,6 +797,7 @@ class _ZehnerWerkstattViewState extends State<ZehnerWerkstattView>
     final tens = scene.fact('tens');
     final ones = scene.fact('ones');
     final counted = scene.fact('counted');
+    final countedTens = counted == 1 ? '1 vollen Zehner' : '$counted volle Zehner';
     final complete = counted == tens;
     final cubes = scene.objects.where((o) => o.type == 'unit_cube').toList();
     return Column(
@@ -816,8 +817,8 @@ class _ZehnerWerkstattViewState extends State<ZehnerWerkstattView>
         const SizedBox(height: 8),
         Text(
           complete
-              ? 'Geschafft! Du hast $counted volle Zehner und $ones Einer gezählt.'
-              : 'Du hast $counted volle Zehner gezählt. Zähle weiter – in jeder Stange stecken zehn.',
+              ? 'Geschafft! Du hast $countedTens und $ones Einer gezählt.'
+              : 'Du hast $countedTens gezählt. Zähle weiter – in jeder Stange stecken zehn.',
           key: const ValueKey('lumo-place-value-feedback'),
         ),
         if (complete) ...[

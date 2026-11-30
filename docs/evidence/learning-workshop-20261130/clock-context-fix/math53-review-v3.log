@@ -1,0 +1,25 @@
+{
+  "schema": "lumo.workshop-math-content-review/v1",
+  "status": "PASS",
+  "host_base": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "scope": "Exact inventory coverage, source structure and separately authored arithmetic/content ledger; no Flutter/UI/engine run",
+  "guide_count": 53,
+  "grade_counts": {
+    "1": 17,
+    "2": 13,
+    "3": 10,
+    "4": 13
+  },
+  "main_steps": 159,
+  "alternative_steps": 106,
+  "challenge_oracles_checked": 53,
+  "worked_calculations_checked": 164,
+  "geometry_set_checks": 2,
+  "existing_guides_sha256": "8a84bc1be2494e0f150cb4ec5d723b7a9e0a4cb514994fd9ec21f538d67003e2",
+  "dart_source_sha256": "fecbef3b2ae77df882c8b2fc5685c5a9e5e9bad80b36a73cc8f60981000d8cc3",
+  "dart_source_bytes": 103657,
+  "independent_agent_content_review": "pending; coordinated by parent",
+  "human_pedagogical_review": "not performed",
+  "curriculum_completeness_claimed": false,
+  "ui_acceptance_claimed": false
+}

@@ -57,6 +57,20 @@ final class WorkshopGroupsModel extends WorkshopModelDefinition {
       groupSize <= 6;
 }
 
+final class WorkshopPlaceValueModel extends WorkshopModelDefinition {
+  const WorkshopPlaceValueModel({
+    required super.id,
+    required super.title,
+    required super.instruction,
+    required this.number,
+  });
+
+  final int number;
+
+  @override
+  bool get isValid => hasIdentity && number >= 10 && number <= 99;
+}
+
 final class WorkshopFractionModel extends WorkshopModelDefinition {
   const WorkshopFractionModel({
     required super.id,
@@ -203,6 +217,15 @@ class WorkshopClockTime {
 class WorkshopModels {
   WorkshopModels._();
 
+  static const placeValue = WorkshopPlaceValueModel(
+    id: 'place-value-thirty-four',
+    title: 'Zehner bündeln und wieder öffnen',
+    instruction:
+        'Entdecke die 34 mit Lumo. Eine Zehnerstange enthält zehn Einer. '
+        'Du kannst Bündel öffnen, Einer zusammenlegen und eine andere Zahl bauen.',
+    number: 34,
+  );
+
   static const bridge = WorkshopBridgeModel(
     id: 'ten-bridge-8-5',
     title: 'Baue über die Zehn',
@@ -286,6 +309,7 @@ class WorkshopModels {
   );
 
   static const all = <WorkshopModelDefinition>[
+    placeValue,
     bridge,
     times,
     division,

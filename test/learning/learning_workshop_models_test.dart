@@ -16,17 +16,17 @@ String modelText(WidgetTester tester, String key) => tester
 
 void main() {
   test(
-      'six explicit model types bind eight existing guides without text parsing',
+      'seven explicit model types bind nine existing guides without text parsing',
       () {
     final guides = WorkshopCatalog.guides.where((guide) => guide.model != null);
-    expect(guides.length, 8);
+    expect(guides.length, 9);
     expect(guides.map((guide) => guide.model!.id).toSet(),
         WorkshopModels.all.map((model) => model.id).toSet());
     expect(
-        WorkshopModels.all.map((model) => model.runtimeType).toSet().length, 6);
+        WorkshopModels.all.map((model) => model.runtimeType).toSet().length, 7);
     expect(WorkshopModels.all.every((model) => model.isValid), isTrue);
-    expect(WorkshopModels.all.map((model) => model.id).toSet().length, 8);
-    expect(WorkshopCatalog.guides.length, 40);
+    expect(WorkshopModels.all.map((model) => model.id).toSet().length, 9);
+    expect(WorkshopCatalog.guides.length, 93);
     expect(WorkshopModels.fraction.hasSameShare(6, 8), isTrue);
     expect(WorkshopModels.fraction.hasSameShare(3, 8), isFalse);
     expect(WorkshopModels.fraction.hasSameShare(0, 0), isFalse);

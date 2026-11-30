@@ -1,0 +1,14 @@
+[
+  {
+    "file": "v1/source-before.json.gz.base64",
+    "source": "source-before.json",
+    "source_bytes": 137462,
+    "source_sha256": "72f0fa5a1e99314e5fc4edca054c38bf93612e9f6fcf9d737c1f1e95e596316d"
+  },
+  {
+    "file": "v2/source-before.json.gz.base64",
+    "source": "source-before.json",
+    "source_bytes": 137462,
+    "source_sha256": "72f0fa5a1e99314e5fc4edca054c38bf93612e9f6fcf9d737c1f1e95e596316d"
+  }
+]

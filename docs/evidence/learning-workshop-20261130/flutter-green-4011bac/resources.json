@@ -1,0 +1,635 @@
+[
+  {
+    "elapsed_seconds": 0.0005458230007207021,
+    "available_bytes": 2807427072,
+    "output_bytes": 143151095,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 1908736,
+        "Pss": 631808
+      },
+      {
+        "pid": 6,
+        "start_ticks": "1722930",
+        "Rss": 901120,
+        "Pss": 331776
+      },
+      {
+        "pid": 7,
+        "start_ticks": "1722930",
+        "Rss": 782336,
+        "Pss": 253952
+      },
+      {
+        "pid": 8,
+        "start_ticks": "1722930",
+        "Rss": 790528,
+        "Pss": 258048
+      }
+    ],
+    "pss_bytes": 1475584,
+    "rss_bytes": 4382720
+  },
+  {
+    "elapsed_seconds": 0.7535729390001507,
+    "available_bytes": 2656497664,
+    "output_bytes": 143151095,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 108097536,
+        "Pss": 107203584
+      }
+    ],
+    "pss_bytes": 107203584,
+    "rss_bytes": 108097536
+  },
+  {
+    "elapsed_seconds": 1.5084972730001027,
+    "available_bytes": 2548736000,
+    "output_bytes": 143153461,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147918848,
+        "Pss": 147011584
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 107397120,
+        "Pss": 106541056
+      }
+    ],
+    "pss_bytes": 253552640,
+    "rss_bytes": 255315968
+  },
+  {
+    "elapsed_seconds": 2.2642324150001514,
+    "available_bytes": 2328559616,
+    "output_bytes": 143153461,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147918848,
+        "Pss": 147010560
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 323194880,
+        "Pss": 322336768
+      }
+    ],
+    "pss_bytes": 469347328,
+    "rss_bytes": 471113728
+  },
+  {
+    "elapsed_seconds": 3.021742572000221,
+    "available_bytes": 2129154048,
+    "output_bytes": 215438141,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147935232,
+        "Pss": 147026944
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 463736832,
+        "Pss": 462878720
+      }
+    ],
+    "pss_bytes": 609905664,
+    "rss_bytes": 611672064
+  },
+  {
+    "elapsed_seconds": 3.7803344540006947,
+    "available_bytes": 2061754368,
+    "output_bytes": 196102892,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 144490496,
+        "Pss": 143579136
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 474779648,
+        "Pss": 473921536
+      }
+    ],
+    "pss_bytes": 617500672,
+    "rss_bytes": 619270144
+  },
+  {
+    "elapsed_seconds": 4.539843153997936,
+    "available_bytes": 2044354560,
+    "output_bytes": 201597110,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 146161664,
+        "Pss": 145250304
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492646400,
+        "Pss": 491788288
+      }
+    ],
+    "pss_bytes": 637038592,
+    "rss_bytes": 638808064
+  },
+  {
+    "elapsed_seconds": 5.300034902000334,
+    "available_bytes": 1910173696,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147283968,
+        "Pss": 146367488
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492646400,
+        "Pss": 491783168
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 174702592,
+        "Pss": 173767680
+      }
+    ],
+    "pss_bytes": 811918336,
+    "rss_bytes": 814632960
+  },
+  {
+    "elapsed_seconds": 6.0591925789995,
+    "available_bytes": 1849274368,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147283968,
+        "Pss": 146367488
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492646400,
+        "Pss": 491783168
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 227639296,
+        "Pss": 226684928
+      }
+    ],
+    "pss_bytes": 864835584,
+    "rss_bytes": 867569664
+  },
+  {
+    "elapsed_seconds": 6.828187266997702,
+    "available_bytes": 1823727616,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147345408,
+        "Pss": 146428928
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492646400,
+        "Pss": 491783168
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 239161344,
+        "Pss": 238206976
+      }
+    ],
+    "pss_bytes": 876419072,
+    "rss_bytes": 879153152
+  },
+  {
+    "elapsed_seconds": 7.587230075998377,
+    "available_bytes": 1791385600,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147382272,
+        "Pss": 146465792
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492646400,
+        "Pss": 491783168
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 244011008,
+        "Pss": 243056640
+      }
+    ],
+    "pss_bytes": 881305600,
+    "rss_bytes": 884039680
+  },
+  {
+    "elapsed_seconds": 8.350453144998028,
+    "available_bytes": 1760477184,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147537920,
+        "Pss": 146621440
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492658688,
+        "Pss": 491784192
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 262709248,
+        "Pss": 261754880
+      }
+    ],
+    "pss_bytes": 900160512,
+    "rss_bytes": 902905856
+  },
+  {
+    "elapsed_seconds": 9.119002426999941,
+    "available_bytes": 1774612480,
+    "output_bytes": 256063086,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 147800064,
+        "Pss": 146871296
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492658688,
+        "Pss": 491784192
+      },
+      {
+        "pid": 71,
+        "start_ticks": "1723389",
+        "Rss": 259035136,
+        "Pss": 258064384
+      }
+    ],
+    "pss_bytes": 896719872,
+    "rss_bytes": 899493888
+  },
+  {
+    "elapsed_seconds": 9.878039908999199,
+    "available_bytes": 1989169152,
+    "output_bytes": 199497390,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 158642176,
+        "Pss": 157719552
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492658688,
+        "Pss": 491789312
+      }
+    ],
+    "pss_bytes": 649508864,
+    "rss_bytes": 651300864
+  },
+  {
+    "elapsed_seconds": 10.637653211000725,
+    "available_bytes": 1829376000,
+    "output_bytes": 256045854,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148496384,
+        "Pss": 147568640
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492666880,
+        "Pss": 491792384
+      },
+      {
+        "pid": 88,
+        "start_ticks": "1723927",
+        "Rss": 214016000,
+        "Pss": 213081088
+      }
+    ],
+    "pss_bytes": 852442112,
+    "rss_bytes": 855179264
+  },
+  {
+    "elapsed_seconds": 11.397720918001141,
+    "available_bytes": 1752682496,
+    "output_bytes": 256045854,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148496384,
+        "Pss": 147567616
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492666880,
+        "Pss": 491792384
+      },
+      {
+        "pid": 88,
+        "start_ticks": "1723927",
+        "Rss": 306466816,
+        "Pss": 305496064
+      }
+    ],
+    "pss_bytes": 944856064,
+    "rss_bytes": 947630080
+  },
+  {
+    "elapsed_seconds": 12.158043057999748,
+    "available_bytes": 1700962304,
+    "output_bytes": 256045854,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148496384,
+        "Pss": 147567616
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492666880,
+        "Pss": 491792384
+      },
+      {
+        "pid": 88,
+        "start_ticks": "1723927",
+        "Rss": 332701696,
+        "Pss": 331730944
+      }
+    ],
+    "pss_bytes": 971090944,
+    "rss_bytes": 973864960
+  },
+  {
+    "elapsed_seconds": 12.919156333999126,
+    "available_bytes": 1698639872,
+    "output_bytes": 256045854,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148496384,
+        "Pss": 147567616
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492666880,
+        "Pss": 491792384
+      },
+      {
+        "pid": 88,
+        "start_ticks": "1723927",
+        "Rss": 333787136,
+        "Pss": 332816384
+      }
+    ],
+    "pss_bytes": 972176384,
+    "rss_bytes": 974950400
+  },
+  {
+    "elapsed_seconds": 13.684661020997737,
+    "available_bytes": 1683673088,
+    "output_bytes": 256045854,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148500480,
+        "Pss": 147571712
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 492666880,
+        "Pss": 491792384
+      },
+      {
+        "pid": 88,
+        "start_ticks": "1723927",
+        "Rss": 350171136,
+        "Pss": 349200384
+      }
+    ],
+    "pss_bytes": 988564480,
+    "rss_bytes": 991338496
+  },
+  {
+    "elapsed_seconds": 14.448183025000617,
+    "available_bytes": 1955987456,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 148606976,
+        "Pss": 147680256
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499896320,
+        "Pss": 499022848
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 14385152,
+        "Pss": 13516800
+      }
+    ],
+    "pss_bytes": 660219904,
+    "rss_bytes": 662888448
+  },
+  {
+    "elapsed_seconds": 15.2074111059992,
+    "available_bytes": 1881239552,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 149565440,
+        "Pss": 148636672
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499896320,
+        "Pss": 499021824
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 188133376,
+        "Pss": 187182080
+      }
+    ],
+    "pss_bytes": 834840576,
+    "rss_bytes": 837595136
+  },
+  {
+    "elapsed_seconds": 15.970806094999716,
+    "available_bytes": 1839247360,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 149565440,
+        "Pss": 148636672
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499896320,
+        "Pss": 499021824
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 251965440,
+        "Pss": 250994688
+      }
+    ],
+    "pss_bytes": 898653184,
+    "rss_bytes": 901427200
+  },
+  {
+    "elapsed_seconds": 16.74658794199786,
+    "available_bytes": 1795293184,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 149561344,
+        "Pss": 148632576
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499892224,
+        "Pss": 499017728
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 272859136,
+        "Pss": 271888384
+      }
+    ],
+    "pss_bytes": 919538688,
+    "rss_bytes": 922312704
+  },
+  {
+    "elapsed_seconds": 17.51376180800071,
+    "available_bytes": 1744556032,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 149561344,
+        "Pss": 148632576
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499892224,
+        "Pss": 499017728
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 304820224,
+        "Pss": 303849472
+      }
+    ],
+    "pss_bytes": 951499776,
+    "rss_bytes": 954273792
+  },
+  {
+    "elapsed_seconds": 18.289188404000015,
+    "available_bytes": 1735655424,
+    "output_bytes": 256729070,
+    "processes": [
+      {
+        "pid": 5,
+        "start_ticks": "1722930",
+        "Rss": 149561344,
+        "Pss": 148632576
+      },
+      {
+        "pid": 42,
+        "start_ticks": "1723038",
+        "Rss": 499892224,
+        "Pss": 499017728
+      },
+      {
+        "pid": 100,
+        "start_ticks": "1724373",
+        "Rss": 326160384,
+        "Pss": 325189632
+      }
+    ],
+    "pss_bytes": 972839936,
+    "rss_bytes": 975613952
+  }
+]

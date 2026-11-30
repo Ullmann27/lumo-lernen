@@ -1,0 +1,1623 @@
+{
+  "schema": "lumo.workshop-math-content-review/v1",
+  "status": "PASS",
+  "host_base": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "scope": "Exact inventory coverage, source structure and separately authored arithmetic/content ledger; no Flutter/UI/engine run",
+  "guide_count": 53,
+  "grade_counts": {
+    "1": 17,
+    "2": 13,
+    "3": 10,
+    "4": 13
+  },
+  "main_steps": 159,
+  "alternative_steps": 106,
+  "challenge_oracles_checked": 53,
+  "worked_calculations_checked": 164,
+  "geometry_set_checks": 2,
+  "existing_guides_sha256": "8a84bc1be2494e0f150cb4ec5d723b7a9e0a4cb514994fd9ec21f538d67003e2",
+  "dart_source_sha256": "fecbef3b2ae77df882c8b2fc5685c5a9e5e9bad80b36a73cc8f60981000d8cc3",
+  "dart_source_bytes": 103657,
+  "independent_agent_content_review": "pending; coordinated by parent",
+  "human_pedagogical_review": "not performed",
+  "curriculum_completeness_claimed": false,
+  "ui_acceptance_claimed": false,
+  "lessons": [
+    {
+      "id": "guide-g1-continuity-mengenvergleich",
+      "grade": 1,
+      "unit": "Mengenvergleich",
+      "challenge": "Es liegen 7 blaue und 4 rote Steine da. Wie viele blaue Steine sind es mehr?",
+      "expected_answer": "3",
+      "accepted_answers": [
+        "3",
+        "drei"
+      ],
+      "challenge_expression": "7-4",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "5-3",
+          "expected": "2"
+        },
+        {
+          "expression": "3+2",
+          "expected": "5"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-zahlwort",
+      "grade": 1,
+      "unit": "Zahl in Worten",
+      "challenge": "Schreibe die Zahl 8 als Wort.",
+      "expected_answer": "acht",
+      "accepted_answers": [
+        "acht"
+      ],
+      "challenge_expression": "8",
+      "answer_mode": "word",
+      "worked_calculations": [
+        {
+          "expression": "5+2",
+          "expected": "7"
+        }
+      ],
+      "concept_note": "Die Ziffer 8 wird als deutsches Zahlwort acht geschrieben.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenstrahl",
+      "grade": 1,
+      "unit": "Zahlenstrahl",
+      "challenge": "Du startest bei 3 und springst 5 Einer-Sprünge nach rechts. Bei welcher Zahl landest du?",
+      "expected_answer": "8",
+      "accepted_answers": [
+        "8",
+        "acht"
+      ],
+      "challenge_expression": "3+5",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "2+4",
+          "expected": "6"
+        },
+        {
+          "expression": "6-2",
+          "expected": "4"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-vergleichen",
+      "grade": 1,
+      "unit": "Größer, kleiner, gleich",
+      "challenge": "Welches Zeichen fehlt: 6 __ 9? Schreibe <, > oder =.",
+      "expected_answer": "<",
+      "accepted_answers": [
+        "<",
+        "kleiner als"
+      ],
+      "challenge_expression": "(6,9)",
+      "answer_mode": "compare",
+      "worked_calculations": [
+        {
+          "expression": "7-4",
+          "expected": "3"
+        },
+        {
+          "expression": "4-4",
+          "expected": "0"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-minus20",
+      "grade": 1,
+      "unit": "Minus bis 20",
+      "challenge": "Wie viel ist 15 − 6?",
+      "expected_answer": "9",
+      "accepted_answers": [
+        "9",
+        "neun"
+      ],
+      "challenge_expression": "15-6",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "13-3",
+          "expected": "10"
+        },
+        {
+          "expression": "10-2",
+          "expected": "8"
+        },
+        {
+          "expression": "5+3",
+          "expected": "8"
+        },
+        {
+          "expression": "8+5",
+          "expected": "13"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenmauer",
+      "grade": 1,
+      "unit": "Zahlenmauer",
+      "challenge": "Unten in einer Zahlenmauer stehen 1, 3 und 2. Welche Zahl steht ganz oben?",
+      "expected_answer": "9",
+      "accepted_answers": [
+        "9",
+        "neun"
+      ],
+      "challenge_expression": "(1+3)+(3+2)",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "2+4",
+          "expected": "6"
+        },
+        {
+          "expression": "4+1",
+          "expected": "5"
+        },
+        {
+          "expression": "6+5",
+          "expected": "11"
+        },
+        {
+          "expression": "2+1+4+4",
+          "expected": "11"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-geld",
+      "grade": 1,
+      "unit": "Geld",
+      "challenge": "Du hast eine 2-Euro-Münze und zwei 1-Euro-Münzen. Wie viele Euro sind das zusammen?",
+      "expected_answer": "4",
+      "accepted_answers": [
+        "4",
+        "4 Euro",
+        "4 €",
+        "vier"
+      ],
+      "challenge_expression": "2+1+1",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "2+2",
+          "expected": "4"
+        },
+        {
+          "expression": "4+1",
+          "expected": "5"
+        },
+        {
+          "expression": "1+1+1+1+1",
+          "expected": "5"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-marktstand",
+      "grade": 1,
+      "unit": "Marktstand",
+      "challenge": "Ein Apfelbeutel kostet 2 Euro, ein Brot 4 Euro. Du gibst 10 Euro. Wie viele Euro bekommst du zurück?",
+      "expected_answer": "4",
+      "accepted_answers": [
+        "4",
+        "4 Euro",
+        "4 €",
+        "vier"
+      ],
+      "challenge_expression": "10-(2+4)",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3+2",
+          "expected": "5"
+        },
+        {
+          "expression": "10-5",
+          "expected": "5"
+        },
+        {
+          "expression": "5+5",
+          "expected": "10"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-zeit",
+      "grade": 1,
+      "unit": "Zeit",
+      "challenge": "Am Morgen steht der lange Zeiger auf 12, der kurze genau auf 7. Wie spät ist es?",
+      "expected_answer": "7",
+      "accepted_answers": [
+        "7",
+        "7 Uhr",
+        "7:00",
+        "07:00",
+        "sieben Uhr"
+      ],
+      "challenge_expression": "7",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3+1",
+          "expected": "4"
+        }
+      ],
+      "concept_note": "Die Frage nennt den Morgen ausdrücklich: kurzer Zeiger 7, langer Zeiger 12 bedeutet 7:00 und nicht 19:00.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-formen",
+      "grade": 1,
+      "unit": "Geometrie Formen",
+      "challenge": "Welche flache Form hat 3 Ecken und 3 gerade Seiten?",
+      "expected_answer": "Dreieck",
+      "accepted_answers": [
+        "Dreieck",
+        "ein Dreieck"
+      ],
+      "challenge_expression": "3",
+      "answer_mode": "shape",
+      "worked_calculations": [],
+      "concept_note": "Geschlossener ebener Polygonrand mit genau drei Seiten und drei Ecken: Dreieck.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-formen-nachzeichnen",
+      "grade": 1,
+      "unit": "Formen Nachzeichnen",
+      "challenge": "Wie viele gerade Seiten zeichnest du für ein geschlossenes Dreieck?",
+      "expected_answer": "3",
+      "accepted_answers": [
+        "3",
+        "drei"
+      ],
+      "challenge_expression": "3",
+      "answer_mode": "integer",
+      "worked_calculations": [],
+      "concept_note": "Ein Dreieck hat drei gerade Seiten. Quadratbeispiel verlangt zusätzlich rechte Winkel.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-symmetrie",
+      "grade": 1,
+      "unit": "Symmetrie",
+      "challenge": "Links von einer Spiegelachse stehen 2 Sterne. Wie viele Partnersterne brauchst du rechts?",
+      "expected_answer": "2",
+      "accepted_answers": [
+        "2",
+        "zwei"
+      ],
+      "challenge_expression": "2",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3+3",
+          "expected": "6"
+        }
+      ],
+      "concept_note": "Zwei Sterne links benötigen zwei Partner rechts; zusätzlich gelten gleiche Höhe und Achsabstand.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-textaufgaben",
+      "grade": 1,
+      "unit": "Textaufgaben",
+      "challenge": "Du hast 9 Stifte und gibst 3 davon ab. Wie viele Stifte bleiben dir?",
+      "expected_answer": "6",
+      "accepted_answers": [
+        "6",
+        "sechs",
+        "6 Stifte"
+      ],
+      "challenge_expression": "9-3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "6-2",
+          "expected": "4"
+        },
+        {
+          "expression": "2+4",
+          "expected": "6"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-rechengeschichten",
+      "grade": 1,
+      "unit": "Rechengeschichten",
+      "challenge": "Auf dem Teich sind 5 Enten. 2 Enten kommen dazu. Wie viele Enten sind es jetzt?",
+      "expected_answer": "7",
+      "accepted_answers": [
+        "7",
+        "sieben",
+        "7 Enten"
+      ],
+      "challenge_expression": "5+2",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "4+3",
+          "expected": "7"
+        },
+        {
+          "expression": "3+4",
+          "expected": "7"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-platzhalter",
+      "grade": 1,
+      "unit": "Platzhalter-Rätsel",
+      "challenge": "Welche Zahl gehört in das Kästchen: 4 + □ = 10?",
+      "expected_answer": "6",
+      "accepted_answers": [
+        "6",
+        "sechs"
+      ],
+      "challenge_expression": "10-4",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "8-3",
+          "expected": "5"
+        },
+        {
+          "expression": "5+3",
+          "expected": "8"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenraetsel",
+      "grade": 1,
+      "unit": "Zahlenrätsel",
+      "challenge": "Welche ganze Zahl ist größer als 7 und kleiner als 9?",
+      "expected_answer": "8",
+      "accepted_answers": [
+        "8",
+        "acht"
+      ],
+      "challenge_expression": "(7+1,9-1)",
+      "answer_mode": "same-neighbor",
+      "worked_calculations": [
+        {
+          "expression": "5+1",
+          "expected": "6"
+        },
+        {
+          "expression": "7-1",
+          "expected": "6"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g1-continuity-strichlisten",
+      "grade": 1,
+      "unit": "Strichlisten und Tabellen",
+      "challenge": "In einer Tabelle steht: rote Steine 4, blaue Steine 3. Wie viele Steine sind es zusammen?",
+      "expected_answer": "7",
+      "accepted_answers": [
+        "7",
+        "sieben",
+        "7 Steine"
+      ],
+      "challenge_expression": "4+3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3+2",
+          "expected": "5"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-gerade-ungerade",
+      "grade": 2,
+      "unit": "Gerade und ungerade",
+      "challenge": "Ist 27 gerade oder ungerade?",
+      "expected_answer": "ungerade",
+      "accepted_answers": [
+        "ungerade"
+      ],
+      "challenge_expression": "27%2",
+      "answer_mode": "parity",
+      "worked_calculations": [
+        {
+          "expression": "14/2",
+          "expected": "7"
+        },
+        {
+          "expression": "15%2",
+          "expected": "1"
+        },
+        {
+          "expression": "10/2",
+          "expected": "5"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-plus20",
+      "grade": 2,
+      "unit": "Plus bis 20",
+      "challenge": "Wie viel ist 8 + 7?",
+      "expected_answer": "15",
+      "accepted_answers": [
+        "15",
+        "fünfzehn"
+      ],
+      "challenge_expression": "8+7",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "7+3",
+          "expected": "10"
+        },
+        {
+          "expression": "10+3",
+          "expected": "13"
+        },
+        {
+          "expression": "6+6+1",
+          "expected": "13"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-minus20",
+      "grade": 2,
+      "unit": "Minus bis 20",
+      "challenge": "Wie viel ist 14 − 9?",
+      "expected_answer": "5",
+      "accepted_answers": [
+        "5",
+        "fünf"
+      ],
+      "challenge_expression": "14-9",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "15-5",
+          "expected": "10"
+        },
+        {
+          "expression": "10-3",
+          "expected": "7"
+        },
+        {
+          "expression": "2+5",
+          "expected": "7"
+        },
+        {
+          "expression": "7+8",
+          "expected": "15"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-plus100",
+      "grade": 2,
+      "unit": "Plus bis 100",
+      "challenge": "Wie viel ist 47 + 26?",
+      "expected_answer": "73",
+      "accepted_answers": [
+        "73",
+        "dreiundsiebzig"
+      ],
+      "challenge_expression": "47+26",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "38+20",
+          "expected": "58"
+        },
+        {
+          "expression": "58+5",
+          "expected": "63"
+        },
+        {
+          "expression": "38+2",
+          "expected": "40"
+        },
+        {
+          "expression": "25-2",
+          "expected": "23"
+        },
+        {
+          "expression": "40+23",
+          "expected": "63"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-minus100",
+      "grade": 2,
+      "unit": "Minus bis 100",
+      "challenge": "Wie viel ist 71 − 36?",
+      "expected_answer": "35",
+      "accepted_answers": [
+        "35",
+        "fünfunddreißig"
+      ],
+      "challenge_expression": "71-36",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "62-20",
+          "expected": "42"
+        },
+        {
+          "expression": "42-8",
+          "expected": "34"
+        },
+        {
+          "expression": "2+30+2",
+          "expected": "34"
+        },
+        {
+          "expression": "34+28",
+          "expected": "62"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-verdoppeln-halbieren",
+      "grade": 2,
+      "unit": "Verdoppeln und Halbieren",
+      "challenge": "Was ist die Hälfte von 16?",
+      "expected_answer": "8",
+      "accepted_answers": [
+        "8",
+        "acht"
+      ],
+      "challenge_expression": "16/2",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "18/2",
+          "expected": "9"
+        },
+        {
+          "expression": "9+9",
+          "expected": "18"
+        },
+        {
+          "expression": "10/2+8/2",
+          "expected": "9"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-einmaleins-vorbereitung",
+      "grade": 2,
+      "unit": "Einmaleins Vorbereitung",
+      "challenge": "Auf 5 Tellern liegen jeweils 3 Apfelstücke. Wie viele Apfelstücke sind es zusammen?",
+      "expected_answer": "15",
+      "accepted_answers": [
+        "15",
+        "fünfzehn",
+        "15 Apfelstücke"
+      ],
+      "challenge_expression": "5*3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "4+4+4",
+          "expected": "12"
+        },
+        {
+          "expression": "3*4",
+          "expected": "12"
+        },
+        {
+          "expression": "3+3+3+3",
+          "expected": "12"
+        },
+        {
+          "expression": "4*3",
+          "expected": "12"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-geld-wechseln",
+      "grade": 2,
+      "unit": "Geld wechseln",
+      "challenge": "Wie viele 20-Cent-Münzen brauchst du für genau 1 Euro?",
+      "expected_answer": "5",
+      "accepted_answers": [
+        "5",
+        "fünf",
+        "5 Münzen"
+      ],
+      "challenge_expression": "100/20",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "50+50",
+          "expected": "100"
+        },
+        {
+          "expression": "10*10",
+          "expected": "100"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-uhr-abenteuer",
+      "grade": 2,
+      "unit": "Uhr-Abenteuer",
+      "challenge": "Wie sagst du 9:30 mit dem Wort halb?",
+      "expected_answer": "halb zehn",
+      "accepted_answers": [
+        "halb zehn",
+        "halb 10"
+      ],
+      "challenge_expression": "9*60+30",
+      "answer_mode": "half-hour",
+      "worked_calculations": [
+        {
+          "expression": "8*60+30",
+          "expected": "510"
+        },
+        {
+          "expression": "9*60-30",
+          "expected": "510"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-laengen",
+      "grade": 2,
+      "unit": "Längen",
+      "challenge": "Ein Streifen beginnt bei 4 cm und endet bei 9 cm. Wie viele Zentimeter ist er lang?",
+      "expected_answer": "5",
+      "accepted_answers": [
+        "5",
+        "5 cm",
+        "5 Zentimeter",
+        "fünf"
+      ],
+      "challenge_expression": "9-4",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "8-2",
+          "expected": "6"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-formen-nachzeichnen",
+      "grade": 2,
+      "unit": "Formen Nachzeichnen",
+      "challenge": "Bei einem Rechteck ist die obere Seite 6 cm und die rechte Seite 3 cm lang. Wie lang ist die untere Seite?",
+      "expected_answer": "6",
+      "accepted_answers": [
+        "6",
+        "6 cm",
+        "6 Zentimeter",
+        "sechs"
+      ],
+      "challenge_expression": "6",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "4-4",
+          "expected": "0"
+        },
+        {
+          "expression": "2-2",
+          "expected": "0"
+        }
+      ],
+      "concept_note": "Im Rechteck sind gegenüberliegende Seiten gleich lang; obere und untere Seite haben 6 cm.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-textaufgaben",
+      "grade": 2,
+      "unit": "Textaufgaben",
+      "challenge": "Im Bus sitzen 18 Fahrgäste. 5 steigen aus, danach 3 ein. Wie viele Fahrgäste sitzen dann im Bus?",
+      "expected_answer": "16",
+      "accepted_answers": [
+        "16",
+        "sechzehn",
+        "16 Fahrgäste"
+      ],
+      "challenge_expression": "18-5+3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "24-7",
+          "expected": "17"
+        },
+        {
+          "expression": "17+5",
+          "expected": "22"
+        },
+        {
+          "expression": "24-(7-5)",
+          "expected": "22"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g2-continuity-datenwerkstatt",
+      "grade": 2,
+      "unit": "Datenwerkstatt",
+      "challenge": "Eine Eisumfrage ergibt: Erdbeere 5 Stimmen, Schoko 8, Vanille 3. Welche Sorte hat die meisten Stimmen?",
+      "expected_answer": "Schoko",
+      "accepted_answers": [
+        "Schoko",
+        "Schokolade",
+        "Schokoladeneis"
+      ],
+      "challenge_expression": "(5,8,3)",
+      "answer_mode": "largest-ice",
+      "worked_calculations": [
+        {
+          "expression": "6+4+2",
+          "expected": "12"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-plus100",
+      "grade": 3,
+      "unit": "Plus bis 100",
+      "challenge": "Wie viel ist 57 + 26?",
+      "expected_answer": "83",
+      "accepted_answers": [
+        "83",
+        "dreiundachtzig"
+      ],
+      "challenge_expression": "57+26",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "46+30",
+          "expected": "76"
+        },
+        {
+          "expression": "76-2",
+          "expected": "74"
+        },
+        {
+          "expression": "40+20",
+          "expected": "60"
+        },
+        {
+          "expression": "6+8",
+          "expected": "14"
+        },
+        {
+          "expression": "60+14",
+          "expected": "74"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-minus100",
+      "grade": 3,
+      "unit": "Minus bis 100",
+      "challenge": "Wie viel ist 92 − 58?",
+      "expected_answer": "34",
+      "accepted_answers": [
+        "34",
+        "vierunddreißig"
+      ],
+      "challenge_expression": "92-58",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "83-50",
+          "expected": "33"
+        },
+        {
+          "expression": "33+3",
+          "expected": "36"
+        },
+        {
+          "expression": "3+30+3",
+          "expected": "36"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-plus1000",
+      "grade": 3,
+      "unit": "Plus bis 1000",
+      "challenge": "Wie viel ist 468 + 257?",
+      "expected_answer": "725",
+      "accepted_answers": [
+        "725",
+        "siebenhundertfünfundzwanzig"
+      ],
+      "challenge_expression": "468+257",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "375+200",
+          "expected": "575"
+        },
+        {
+          "expression": "575+40",
+          "expected": "615"
+        },
+        {
+          "expression": "615+8",
+          "expected": "623"
+        },
+        {
+          "expression": "375+250-2",
+          "expected": "623"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-minus1000",
+      "grade": 3,
+      "unit": "Minus bis 1000",
+      "challenge": "Wie viel ist 804 − 356?",
+      "expected_answer": "448",
+      "accepted_answers": [
+        "448",
+        "vierhundertachtundvierzig"
+      ],
+      "challenge_expression": "804-356",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "703-200",
+          "expected": "503"
+        },
+        {
+          "expression": "503-60",
+          "expected": "443"
+        },
+        {
+          "expression": "443-8",
+          "expected": "435"
+        },
+        {
+          "expression": "32+400+3",
+          "expected": "435"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-einmaleins",
+      "grade": 3,
+      "unit": "Einmaleins",
+      "challenge": "Wie viel ist 6 × 9?",
+      "expected_answer": "54",
+      "accepted_answers": [
+        "54",
+        "vierundfünfzig"
+      ],
+      "challenge_expression": "6*9",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "5*8",
+          "expected": "40"
+        },
+        {
+          "expression": "2*8",
+          "expected": "16"
+        },
+        {
+          "expression": "40+16",
+          "expected": "56"
+        },
+        {
+          "expression": "10*8-3*8",
+          "expected": "56"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-schriftlich-minus",
+      "grade": 3,
+      "unit": "Schriftliche Subtraktion",
+      "challenge": "Wie viel ist 503 − 278?",
+      "expected_answer": "225",
+      "accepted_answers": [
+        "225",
+        "zweihundertfünfundzwanzig"
+      ],
+      "challenge_expression": "503-278",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3*100+10*10+2",
+          "expected": "402"
+        },
+        {
+          "expression": "3*100+9*10+12",
+          "expected": "402"
+        },
+        {
+          "expression": "12-8",
+          "expected": "4"
+        },
+        {
+          "expression": "9-7",
+          "expected": "2"
+        },
+        {
+          "expression": "3-1",
+          "expected": "2"
+        },
+        {
+          "expression": "402-178",
+          "expected": "224"
+        },
+        {
+          "expression": "22+200+2",
+          "expected": "224"
+        },
+        {
+          "expression": "4*100+9*10+13",
+          "expected": "503"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-brueche-vorbereitung",
+      "grade": 3,
+      "unit": "Brüche Vorbereitung",
+      "challenge": "Ein Streifen ist in 6 gleich große Teile geteilt. 4 sind gefärbt. Schreibe den Bruch mit 6 als unterer Zahl.",
+      "expected_answer": "4/6",
+      "accepted_answers": [
+        "4/6",
+        "4 / 6",
+        "vier Sechstel"
+      ],
+      "challenge_expression": "(4,6)",
+      "answer_mode": "fraction-pair",
+      "worked_calculations": [
+        {
+          "expression": "3/4",
+          "expected": "3/4"
+        }
+      ],
+      "concept_note": "Die Selbstfrage verlangt ausdrücklich Nenner 6; 2/3 wäre wertgleich, aber nicht die verlangte Darstellung.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-geld100",
+      "grade": 3,
+      "unit": "Geld bis 100 Euro",
+      "challenge": "Ein Einkauf kostet 6,70 Euro und 3,85 Euro. Du gibst 20 Euro. Wie viel Rückgeld bekommst du?",
+      "expected_answer": "9,45",
+      "accepted_answers": [
+        "9,45",
+        "9.45",
+        "9,45 Euro",
+        "9.45 Euro",
+        "9,45 €",
+        "9.45 €",
+        "9 Euro 45 Cent"
+      ],
+      "challenge_expression": "2000-(670+385)",
+      "answer_mode": "cents",
+      "worked_calculations": [
+        {
+          "expression": "80+45",
+          "expected": "125"
+        },
+        {
+          "expression": "780+245",
+          "expected": "1025"
+        },
+        {
+          "expression": "2000-1025",
+          "expected": "975"
+        },
+        {
+          "expression": "1100-1025",
+          "expected": "75"
+        },
+        {
+          "expression": "2000-1100+75",
+          "expected": "975"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-massen",
+      "grade": 3,
+      "unit": "Massen Kilogramm und Gramm",
+      "challenge": "Ein Paket wiegt 2 kg 300 g, ein weiteres 850 g. Wie viele Gramm wiegen beide zusammen?",
+      "expected_answer": "3150",
+      "accepted_answers": [
+        "3150",
+        "3 150",
+        "3150 g",
+        "3 150 g",
+        "3150 Gramm"
+      ],
+      "challenge_expression": "2*1000+300+850",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "1000+250",
+          "expected": "1250"
+        },
+        {
+          "expression": "1250+750",
+          "expected": "2000"
+        },
+        {
+          "expression": "250+750",
+          "expected": "1000"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g3-continuity-umfang",
+      "grade": 3,
+      "unit": "Umfang",
+      "challenge": "Ein Rechteck ist 8 cm lang und 5 cm breit. Wie viele Zentimeter beträgt sein Umfang?",
+      "expected_answer": "26",
+      "accepted_answers": [
+        "26",
+        "26 cm",
+        "26 Zentimeter",
+        "sechsundzwanzig"
+      ],
+      "challenge_expression": "2*(8+5)",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "6+4+6+4",
+          "expected": "20"
+        },
+        {
+          "expression": "2*(6+4)",
+          "expected": "20"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-vergleichen",
+      "grade": 4,
+      "unit": "Vergleichen",
+      "challenge": "Welches Zeichen fehlt: 64 230 __ 64 032? Schreibe <, > oder =.",
+      "expected_answer": ">",
+      "accepted_answers": [
+        ">",
+        "größer als",
+        "groesser als"
+      ],
+      "challenge_expression": "(64230,64032)",
+      "answer_mode": "compare",
+      "worked_calculations": [
+        {
+          "expression": "58240-57980",
+          "expected": "260"
+        },
+        {
+          "expression": "58240-58000",
+          "expected": "240"
+        },
+        {
+          "expression": "58000-57980",
+          "expected": "20"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-million",
+      "grade": 4,
+      "unit": "Zahlenraum bis 1 Million",
+      "challenge": "Welche Zahl besteht aus 6 Hunderttausendern, 3 Tausendern, 4 Zehnern und 2 Einern?",
+      "expected_answer": "603042",
+      "accepted_answers": [
+        "603042",
+        "603 042",
+        "603.042"
+      ],
+      "challenge_expression": "6*100000+3*1000+4*10+2",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "400000+7000+20+5",
+          "expected": "407025"
+        },
+        {
+          "expression": "407*1000+25",
+          "expected": "407025"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-plus10000",
+      "grade": 4,
+      "unit": "Plus bis 10000",
+      "challenge": "Wie viel ist 4 758 + 1 867?",
+      "expected_answer": "6625",
+      "accepted_answers": [
+        "6625",
+        "6 625",
+        "6.625"
+      ],
+      "challenge_expression": "4758+1867",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3687+2000",
+          "expected": "5687"
+        },
+        {
+          "expression": "5687+500",
+          "expected": "6187"
+        },
+        {
+          "expression": "6187+40",
+          "expected": "6227"
+        },
+        {
+          "expression": "6227+6",
+          "expected": "6233"
+        },
+        {
+          "expression": "7+6",
+          "expected": "13"
+        },
+        {
+          "expression": "8+4+1",
+          "expected": "13"
+        },
+        {
+          "expression": "6+5+1",
+          "expected": "12"
+        },
+        {
+          "expression": "3+2+1",
+          "expected": "6"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-minus10000",
+      "grade": 4,
+      "unit": "Minus bis 10000",
+      "challenge": "Wie viel ist 7 003 − 4 587?",
+      "expected_answer": "2416",
+      "accepted_answers": [
+        "2416",
+        "2 416",
+        "2.416"
+      ],
+      "challenge_expression": "7003-4587",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "6004-2000",
+          "expected": "4004"
+        },
+        {
+          "expression": "4004-700",
+          "expected": "3304"
+        },
+        {
+          "expression": "3304-80",
+          "expected": "3224"
+        },
+        {
+          "expression": "3224-6",
+          "expected": "3218"
+        },
+        {
+          "expression": "14+200+3000+4",
+          "expected": "3218"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-schriftlich-mal",
+      "grade": 4,
+      "unit": "Schriftliche Multiplikation",
+      "challenge": "Wie viel ist 326 × 4?",
+      "expected_answer": "1304",
+      "accepted_answers": [
+        "1304",
+        "1 304",
+        "1.304"
+      ],
+      "challenge_expression": "326*4",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3*6",
+          "expected": "18"
+        },
+        {
+          "expression": "4*6+1",
+          "expected": "25"
+        },
+        {
+          "expression": "2*6+2",
+          "expected": "14"
+        },
+        {
+          "expression": "200*6+40*6+3*6",
+          "expected": "1458"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-schriftlich-geteilt",
+      "grade": 4,
+      "unit": "Schriftliche Division",
+      "challenge": "Wie viel ist 936 : 3?",
+      "expected_answer": "312",
+      "accepted_answers": [
+        "312",
+        "dreihundertzwölf"
+      ],
+      "challenge_expression": "936/3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "8/4",
+          "expected": "2"
+        },
+        {
+          "expression": "6-4",
+          "expected": "2"
+        },
+        {
+          "expression": "2*10+4",
+          "expected": "24"
+        },
+        {
+          "expression": "24/4",
+          "expected": "6"
+        },
+        {
+          "expression": "800/4+64/4",
+          "expected": "216"
+        },
+        {
+          "expression": "216*4",
+          "expected": "864"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-brueche-erweitern",
+      "grade": 4,
+      "unit": "Brüche erweitern",
+      "challenge": "Erweitere 3/4 mit 3. Welcher Bruch entsteht? Schreibe ihn mit 12 als unterer Zahl.",
+      "expected_answer": "9/12",
+      "accepted_answers": [
+        "9/12",
+        "9 / 12",
+        "neun Zwölftel",
+        "neun zwoelftel"
+      ],
+      "challenge_expression": "(3*3,4*3)",
+      "answer_mode": "fraction-pair",
+      "worked_calculations": [
+        {
+          "expression": "2*2",
+          "expected": "4"
+        },
+        {
+          "expression": "3*2",
+          "expected": "6"
+        },
+        {
+          "expression": "2/3-4/6",
+          "expected": "0"
+        },
+        {
+          "expression": "3/4-9/12",
+          "expected": "0"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-zeit-dauer",
+      "grade": 4,
+      "unit": "Zeit Minuten und Stunden",
+      "challenge": "Ein Ausflug beginnt um 14:20 und endet am selben Tag um 16:05. Wie viele Minuten dauert er?",
+      "expected_answer": "105",
+      "accepted_answers": [
+        "105",
+        "105 Minuten",
+        "105 min",
+        "einhundertfünf",
+        "hundertfünf"
+      ],
+      "challenge_expression": "(16*60+5)-(14*60+20)",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "9*60-(8*60+45)",
+          "expected": "15"
+        },
+        {
+          "expression": "15+60+20",
+          "expected": "95"
+        },
+        {
+          "expression": "8*60+45",
+          "expected": "525"
+        },
+        {
+          "expression": "10*60+20",
+          "expected": "620"
+        },
+        {
+          "expression": "620-525",
+          "expected": "95"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-hohlmasse",
+      "grade": 4,
+      "unit": "Hohlmaße Liter und Milliliter",
+      "challenge": "Du hast 1 l 600 ml Saft und gießt 850 ml dazu. Wie viele Milliliter sind es zusammen?",
+      "expected_answer": "2450",
+      "accepted_answers": [
+        "2450",
+        "2 450",
+        "2450 ml",
+        "2 450 ml",
+        "2450 Milliliter"
+      ],
+      "challenge_expression": "1000+600+850",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "2*1000+350",
+          "expected": "2350"
+        },
+        {
+          "expression": "2350+750",
+          "expected": "3100"
+        },
+        {
+          "expression": "350+750",
+          "expected": "1100"
+        },
+        {
+          "expression": "2000+1100",
+          "expected": "3100"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-symmetrieachsen",
+      "grade": 4,
+      "unit": "Symmetrieachsen",
+      "challenge": "Wie viele Symmetrieachsen hat ein Quadrat?",
+      "expected_answer": "4",
+      "accepted_answers": [
+        "4",
+        "vier"
+      ],
+      "challenge_expression": "4",
+      "answer_mode": "integer",
+      "worked_calculations": [],
+      "concept_note": "Ein Quadrat besitzt zwei Mittellinien und zwei Diagonalen. Das 6×4-Rechteck besitzt nur zwei Mittellinien.",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-sachaufgaben-drei",
+      "grade": 4,
+      "unit": "Sachaufgaben drei Schritte",
+      "challenge": "In 4 Schachteln sind jeweils 18 Sticker. 12 Sticker werden weggegeben. Der Rest wird gleich auf 5 Kinder verteilt. Wie viele Sticker bekommt jedes Kind?",
+      "expected_answer": "12",
+      "accepted_answers": [
+        "12",
+        "zwölf",
+        "12 Sticker"
+      ],
+      "challenge_expression": "(4*18-12)/5",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "3*24",
+          "expected": "72"
+        },
+        {
+          "expression": "72-18",
+          "expected": "54"
+        },
+        {
+          "expression": "54/6",
+          "expected": "9"
+        },
+        {
+          "expression": "72/6",
+          "expected": "12"
+        },
+        {
+          "expression": "18/6",
+          "expected": "3"
+        },
+        {
+          "expression": "12-3",
+          "expected": "9"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-diagramme",
+      "grade": 4,
+      "unit": "Diagramme lesen",
+      "challenge": "In einem Diagramm bedeutet 1 Quadrat genau 3 Kinder. Beim Schwimmen stehen 4 Quadrate, beim Tanzen 2. Wie viele Kinder sind beim Schwimmen mehr?",
+      "expected_answer": "6",
+      "accepted_answers": [
+        "6",
+        "sechs",
+        "6 Kinder"
+      ],
+      "challenge_expression": "(4-2)*3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "4*2",
+          "expected": "8"
+        },
+        {
+          "expression": "3*2",
+          "expected": "6"
+        },
+        {
+          "expression": "2*2",
+          "expected": "4"
+        },
+        {
+          "expression": "8-6",
+          "expected": "2"
+        },
+        {
+          "expression": "(4-3)*2",
+          "expected": "2"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    },
+    {
+      "id": "guide-g4-continuity-mittelwert",
+      "grade": 4,
+      "unit": "Mittelwert",
+      "challenge": "Wie groß ist der Mittelwert der drei Zahlen 4, 8 und 9?",
+      "expected_answer": "7",
+      "accepted_answers": [
+        "7",
+        "sieben"
+      ],
+      "challenge_expression": "(4+8+9)/3",
+      "answer_mode": "integer",
+      "worked_calculations": [
+        {
+          "expression": "6+8+10",
+          "expected": "24"
+        },
+        {
+          "expression": "24/3",
+          "expected": "8"
+        },
+        {
+          "expression": "6+2",
+          "expected": "8"
+        },
+        {
+          "expression": "10-2",
+          "expected": "8"
+        }
+      ],
+      "concept_note": "",
+      "status": "PASS"
+    }
+  ]
+}
