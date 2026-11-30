@@ -1,0 +1,121 @@
+NATIVE_RESET_SOURCES MainActivity.kt=a4325c2c2b6861ad459d4f8adecb246c3ca02c030ce6cc0eaac08f3d3b480d86 LumoBackupTransaction.java=c42435439c7dbd5dba91b638fd97949ecc0fd76116ee8065cf0ae587958b418e
+test_complete_native_reset_removes_new_and_legacy_game_saves (test_native_game_reset.NativeGameResetTest.test_complete_native_reset_removes_new_and_legacy_game_saves) ... FAIL
+test_dangling_owned_symlink_is_preserved_and_reports_error (test_native_game_reset.NativeGameResetTest.test_dangling_owned_symlink_is_preserved_and_reports_error) ... FAIL
+test_delete_failure_is_reported_instead_of_success (test_native_game_reset.NativeGameResetTest.test_delete_failure_is_reported_instead_of_success) ... FAIL
+test_directory_with_save_filename_is_not_deleted_or_traversed (test_native_game_reset.NativeGameResetTest.test_directory_with_save_filename_is_not_deleted_or_traversed) ... FAIL
+test_event_store_failure_preserves_native_saves (test_native_game_reset.NativeGameResetTest.test_event_store_failure_preserves_native_saves) ... ok
+test_ghost_directory_symlink_is_preserved_without_traversal (test_native_game_reset.NativeGameResetTest.test_ghost_directory_symlink_is_preserved_without_traversal) ... FAIL
+test_ghost_file_symlink_is_preserved_without_following_it (test_native_game_reset.NativeGameResetTest.test_ghost_file_symlink_is_preserved_without_following_it) ... FAIL
+test_live_game_is_rejected_before_any_saved_file_changes (test_native_game_reset.NativeGameResetTest.test_live_game_is_rejected_before_any_saved_file_changes) ... ok
+test_owned_symlink_is_preserved_and_reports_storage_error (test_native_game_reset.NativeGameResetTest.test_owned_symlink_is_preserved_and_reports_storage_error) ... FAIL
+test_unrelated_files_and_directories_are_preserved (test_native_game_reset.NativeGameResetTest.test_unrelated_files_and_directories_are_preserved) ... ok
+test_unrelated_symlink_is_preserved (test_native_game_reset.NativeGameResetTest.test_unrelated_symlink_is_preserved) ... ok
+
+======================================================================
+FAIL: test_complete_native_reset_removes_new_and_legacy_game_saves (test_native_game_reset.NativeGameResetTest.test_complete_native_reset_removes_new_and_legacy_game_saves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 162, in test_complete_native_reset_removes_new_and_legacy_game_saves
+    self.assertEqual(remaining, [], 'full reset left supported native game saves behind')
+AssertionError: Lists differ: ['jump_child_grade.cfg', 'jump_child_grade[755 chars]tmp'] != []
+
+First list contains 28 additional elements.
+First extra element 0:
+'jump_child_grade.cfg'
+
+Diff is 891 characters long. Set self.maxDiff to None to see it. : full reset left supported native game saves behind
+
+======================================================================
+FAIL: test_dangling_owned_symlink_is_preserved_and_reports_error (test_native_game_reset.NativeGameResetTest.test_dangling_owned_symlink_is_preserved_and_reports_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 218, in test_dangling_owned_symlink_is_preserved_and_reports_error
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+======================================================================
+FAIL: test_delete_failure_is_reported_instead_of_success (test_native_game_reset.NativeGameResetTest.test_delete_failure_is_reported_instead_of_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 236, in test_delete_failure_is_reported_instead_of_success
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+======================================================================
+FAIL: test_directory_with_save_filename_is_not_deleted_or_traversed (test_native_game_reset.NativeGameResetTest.test_directory_with_save_filename_is_not_deleted_or_traversed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 224, in test_directory_with_save_filename_is_not_deleted_or_traversed
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+======================================================================
+FAIL: test_ghost_directory_symlink_is_preserved_without_traversal (test_native_game_reset.NativeGameResetTest.test_ghost_directory_symlink_is_preserved_without_traversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 192, in test_ghost_directory_symlink_is_preserved_without_traversal
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+======================================================================
+FAIL: test_ghost_file_symlink_is_preserved_without_following_it (test_native_game_reset.NativeGameResetTest.test_ghost_file_symlink_is_preserved_without_following_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 203, in test_ghost_file_symlink_is_preserved_without_following_it
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+======================================================================
+FAIL: test_owned_symlink_is_preserved_and_reports_storage_error (test_native_game_reset.NativeGameResetTest.test_owned_symlink_is_preserved_and_reports_storage_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 182, in test_owned_symlink_is_preserved_and_reports_storage_error
+    self.reset('storage-error')
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 140, in reset
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/scripts/tests/test_native_game_reset.py", line 125, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Exception in thread "main" java.lang.IllegalStateException: failed reset reported success: storage-error
+	at dev.ullmann.lumo.ResetContract.main(ResetContract.kt:64)
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.133s
+
+FAILED (failures=7)

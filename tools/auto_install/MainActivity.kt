@@ -284,21 +284,8 @@ class MainActivity : FlutterActivity() {
                     "clearGameEvents" -> {
                         try {
                             if (engineProcessRunning()) throw IllegalStateException("Game still open")
-                            GameEventStore.clear(this)
-                            // Only Godot's known progress/settings files belong to the reset.
-                            for (name in listOf("kart_sonnenhafen_session.cfg", "jump_session.cfg",
-                                "kart_records.cfg", "kart_holographic_records.cfg", "progress.cfg",
-                                "kart_preferences.cfg", "settings.cfg", "lumo_host_pending_rewards.cfg")) {
-                                for (suffix in listOf("", ".tmp")) {
-                                    val file = File(filesDir, name + suffix)
-                                    if (file.exists() && !file.delete()) throw IllegalStateException("Game reset failed")
-                                }
-                            }
-                            val creativeSave = Regex("(lumo_(build|puzzle|rhythm|treasure|world)_[A-Za-z0-9_-]+\\.(json|cfg)|kart_workshop_[A-Za-z0-9_-]+\\.cfg)(\\.tmp)?")
-                            for (file in filesDir.listFiles().orEmpty()) {
-                                if (file.isFile && creativeSave.matches(file.name) && !file.delete()) {
-                                    throw IllegalStateException("Creative game reset failed")
-                                }
+                            LumoBackupTransaction.clearOwnedFiles(filesDir) {
+                                GameEventStore.clear(this)
                             }
                             result.success(true)
                         } catch (error: Exception) { result.error("storage", "Spielstände konnten nicht zurückgesetzt werden.", null) }

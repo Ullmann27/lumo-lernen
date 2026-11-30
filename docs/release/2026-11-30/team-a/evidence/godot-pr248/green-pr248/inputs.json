@@ -1,0 +1,92 @@
+{
+  "source_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "regression_and_fixture_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "files": [
+    {
+      "path": "scripts/tests/kart_seated_root_regression.gd",
+      "bytes": 9737,
+      "sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad",
+      "git_blob": "61f725917ec5ed31064c9ad432ca78f7056ff1e8"
+    },
+    {
+      "path": "scripts/tests/fixtures/lumo_seated_root_reference.json",
+      "bytes": 1183,
+      "sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+      "git_blob": "e1d3ebf31a2a8b8ee6b955b018f52cda7d5fd263"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_rigged_actor.gd.uid",
+      "bytes": 20,
+      "sha256": "c27c2c00a55b15b9a7726504f41ae48b29e850220702a941a47557d4d2c5af79",
+      "git_blob": "137fcfc743a0506901976758306c9cc74b11f611"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd.uid",
+      "bytes": 20,
+      "sha256": "d35f3e24288debc5bae37de2da52ad2e12f72c5b6f876087e8ff27a5a0a9563e",
+      "git_blob": "2eb82cce7a44a3297f891919ba170d01a5880653"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_walk_locomotion.gd",
+      "bytes": 2736,
+      "sha256": "95366a2716a557b27383757771923ec73971a385651749c78da8f2cc14a24ec2",
+      "git_blob": "0f5f8f508cf6cfb6f67c8178a25e5522580a5e85"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_teacher_pose.gd",
+      "bytes": 5611,
+      "sha256": "202750b1b59c1c07f94024f100549b2cc3968eabba8a1cc8ba04ceaa4719a340",
+      "git_blob": "b65d03e860c5fed21ed654e16bd72b86fea2b563"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_rigged_actor.gd",
+      "bytes": 16484,
+      "sha256": "cd135879284d8ac7fd7a23889e6f8aff719c4a4d7fe4e0d5e6fd46434e547f47",
+      "git_blob": "39a955c3702433ab3cc4f70caa521d425111cbca"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_platform_pose.gd",
+      "bytes": 6362,
+      "sha256": "6cffe97d947067806e8d25589e159870f6b83da4e155f0ffa4030e31a76bae69",
+      "git_blob": "ee2b8ac81fea30a9476abb5741da335442ac5a75"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "bytes": 15785,
+      "sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+      "git_blob": "c8c8a0a8596bfa5252a4300ef0dab3c9075dfb10"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_facial_pose.gd",
+      "bytes": 6120,
+      "sha256": "2d89319ccb622cad1b54c36113bda8594706c024d77f2a0605ec057d51a0f6ef",
+      "git_blob": "91b8a8cd25f21dab84b77f178aa82d06673b54f9"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_body_space_pose.gd",
+      "bytes": 2902,
+      "sha256": "043d9eb3cbd1d56f2be4ad62aff71b99753540b524f3d4b69c030fc9217dcd9e",
+      "git_blob": "2b0c2f5b379535cbc4e54c9c1badca72c0f1bc19"
+    },
+    {
+      "path": "assets/characters/lumo_animated/lumo_studio_clips.gd",
+      "bytes": 196296,
+      "sha256": "c0b4be7f094b4f69942d92ad25d54c8c45f01b6cb8471c00e7d5a0513ee8df18",
+      "git_blob": "10b38ae0590626db40b24080e8a55edcb47ecf2b"
+    },
+    {
+      "path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb.import",
+      "bytes": 1341,
+      "sha256": "ea8637187b5af2f1315958c27117d05d594873c61727f6bdf0e2d910581dfb5a",
+      "git_blob": "0fc3016ba886172aaf2575db2984e81b5567455c"
+    },
+    {
+      "path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb",
+      "bytes": 8408740,
+      "sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+      "git_blob": "4d18f240a34a5aa6320ecd61c0ab0fa719c0b0ad"
+    }
+  ],
+  "project_godot_sha256": "4581beb65c4f4f192bf1c91427105de5d312b60eab7c408098bfe803d46fdeca",
+  "scope": "Isolated original scripts and original model import; no application autoloads, levels or vehicles loaded; no stubs."
+}

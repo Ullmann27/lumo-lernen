@@ -1,0 +1,17 @@
+NATIVE_RESET_SOURCES MainActivity.kt=5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2 LumoBackupTransaction.java=2e9a95013d41bf5aac09b53bcbe102b4d834fd8272d4f7aa6fe64c730e67eb55
+test_complete_native_reset_removes_new_and_legacy_game_saves (test_native_game_reset.NativeGameResetTest.test_complete_native_reset_removes_new_and_legacy_game_saves) ... ok
+test_dangling_owned_symlink_is_preserved_and_reports_error (test_native_game_reset.NativeGameResetTest.test_dangling_owned_symlink_is_preserved_and_reports_error) ... ok
+test_delete_failure_is_reported_instead_of_success (test_native_game_reset.NativeGameResetTest.test_delete_failure_is_reported_instead_of_success) ... ok
+test_directory_with_save_filename_is_not_deleted_or_traversed (test_native_game_reset.NativeGameResetTest.test_directory_with_save_filename_is_not_deleted_or_traversed) ... ok
+test_event_store_failure_preserves_native_saves (test_native_game_reset.NativeGameResetTest.test_event_store_failure_preserves_native_saves) ... ok
+test_ghost_directory_symlink_is_preserved_without_traversal (test_native_game_reset.NativeGameResetTest.test_ghost_directory_symlink_is_preserved_without_traversal) ... ok
+test_ghost_file_symlink_is_preserved_without_following_it (test_native_game_reset.NativeGameResetTest.test_ghost_file_symlink_is_preserved_without_following_it) ... ok
+test_live_game_is_rejected_before_any_saved_file_changes (test_native_game_reset.NativeGameResetTest.test_live_game_is_rejected_before_any_saved_file_changes) ... ok
+test_owned_symlink_is_preserved_and_reports_storage_error (test_native_game_reset.NativeGameResetTest.test_owned_symlink_is_preserved_and_reports_storage_error) ... ok
+test_unrelated_files_and_directories_are_preserved (test_native_game_reset.NativeGameResetTest.test_unrelated_files_and_directories_are_preserved) ... ok
+test_unrelated_symlink_is_preserved (test_native_game_reset.NativeGameResetTest.test_unrelated_symlink_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.563s
+
+OK

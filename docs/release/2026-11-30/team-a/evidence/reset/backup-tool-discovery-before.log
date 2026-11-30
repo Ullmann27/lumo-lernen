@@ -1,0 +1,6 @@
+test_real_saf_bridge_compiles_against_android_api (scripts.tests.test_local_backup_transaction.LocalBackupAndroidCompileTest.test_real_saf_bridge_compiles_against_android_api) ... skipped 'Android API36/JDK/Kotlin compiler toolchain not provisioned; strict acceptance rejects this skip'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK (skipped=1)

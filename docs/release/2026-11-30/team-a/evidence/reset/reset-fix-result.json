@@ -1,0 +1,56 @@
+{
+  "base_commit": "7c2e5b045c1f198fe418792fbb5779237269cc6b",
+  "scope": "Native full reset: actual Kotlin branch + Java helper; JVM filesystem and API36 compilation only",
+  "files": [
+    {
+      "path": "tools/auto_install/MainActivity.kt",
+      "before_sha256": "a4325c2c2b6861ad459d4f8adecb246c3ca02c030ce6cc0eaac08f3d3b480d86",
+      "after_sha256": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+      "bytes": 35277
+    },
+    {
+      "path": "tools/auto_install/LumoBackupTransaction.java",
+      "before_sha256": "c42435439c7dbd5dba91b638fd97949ecc0fd76116ee8065cf0ae587958b418e",
+      "after_sha256": "2e9a95013d41bf5aac09b53bcbe102b4d834fd8272d4f7aa6fe64c730e67eb55",
+      "bytes": 17710
+    },
+    {
+      "path": "scripts/tests/test_native_game_reset.py",
+      "before_sha256": null,
+      "after_sha256": "d4ee68fde8577aebfa1fb06dba146bc3a9de69abbed31be217cb91d165adbf6d",
+      "bytes": 11610
+    }
+  ],
+  "tests": {
+    "matched_final_reset": {
+      "red_failures": 7,
+      "red_tests": 11,
+      "green_failures": 0,
+      "green_tests": 11,
+      "test_sha256": "d4ee68fde8577aebfa1fb06dba146bc3a9de69abbed31be217cb91d165adbf6d",
+      "red_skipped": 0,
+      "green_skipped": 0,
+      "red_log": "native-reset-red-portable.log",
+      "green_log": "native-reset-green-portable.log",
+      "compiler_discovery": "GRADLE_HOME/lib; LUMO_KOTLIN_LIB_DIR unset"
+    },
+    "existing_backup_tests": {
+      "passed": 15,
+      "skipped": 0,
+      "includes_actual_api36_compile": true
+    },
+    "path_only_compiler_discovery": {
+      "passed": 2,
+      "skipped": 0,
+      "explicit_kotlin_and_gradle_environment_unset": true,
+      "includes_actual_permission_denial": true,
+      "log": "native-reset-path-toolchain.log"
+    }
+  },
+  "limitations": [
+    "No full MainActivity Android assembly",
+    "No emulator or physical device run",
+    "Reset is retryable, not an all-files atomic transaction; deletion errors report failure"
+  ],
+  "portability": "Same installed compiler search as speech contract: explicit libraries, GRADLE_HOME/lib, then gradle executable on PATH. An incapable permission-denial environment explicitly skips one case; release acceptance requires zero skips."
+}

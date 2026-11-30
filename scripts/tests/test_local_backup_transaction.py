@@ -200,11 +200,17 @@ class LocalBackupAndroidCompileTest(unittest.TestCase):
         configured = Path(os.environ.get('LUMO_ANDROID_API_JAR', '/nonexistent'))
         jars = [configured, *(root / 'platforms/android-36/android.jar' for root in android_roots)]
         android = next((path for path in jars if path.is_file()), None)
-        libraries = Path(os.environ.get('LUMO_KOTLIN_LIB_DIR', '/nonexistent'))
+        candidates = [Path(os.environ.get('LUMO_KOTLIN_LIB_DIR', '/nonexistent')),
+                      Path(os.environ.get('GRADLE_HOME', '/nonexistent')) / 'lib']
+        gradle = shutil.which('gradle')
+        if gradle:
+            candidates.append(Path(gradle).resolve().parents[1] / 'lib')
+        libraries = next((path for path in candidates
+                          if list(path.glob('kotlin-compiler-embeddable-*.jar'))), None)
         java_home = Path(os.environ.get('JAVA_HOME', '/nonexistent')) / 'bin'
         java = str(java_home / 'java') if (java_home / 'java').is_file() else shutil.which('java')
         javac = str(java_home / 'javac') if (java_home / 'javac').is_file() else shutil.which('javac')
-        if android is None or not list(libraries.glob('kotlin-compiler-embeddable-*.jar')) or not java or not javac:
+        if android is None or libraries is None or not java or not javac:
             self.skipTest(
                 'Android API36/JDK/Kotlin compiler toolchain not provisioned; '
                 'strict acceptance rejects this skip'

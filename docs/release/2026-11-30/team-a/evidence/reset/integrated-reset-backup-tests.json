@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-11-30T20:28:09.177650+00:00",
+  "seconds": 10.979,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "scripts.tests.test_native_game_reset",
+    "scripts.tests.test_local_backup_transaction",
+    "-v"
+  ],
+  "exitCode": 0,
+  "uid": 1000,
+  "toolDiscovery": "PATH-only Gradle; LUMO_KOTLIN_LIB_DIR and GRADLE_HOME unset",
+  "files": {
+    "tools/auto_install/MainActivity.kt": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+    "tools/auto_install/LumoBackupTransaction.java": "2e9a95013d41bf5aac09b53bcbe102b4d834fd8272d4f7aa6fe64c730e67eb55",
+    "scripts/tests/test_native_game_reset.py": "d4ee68fde8577aebfa1fb06dba146bc3a9de69abbed31be217cb91d165adbf6d",
+    "scripts/tests/test_local_backup_transaction.py": "b212b90d5fac6e430e40ae3a7323cb4876ea9fab2d6588569808ae2b5b7cbe8c"
+  },
+  "scope": "Actual JVM filesystem reset and original transaction tests; actual API36 Java/Kotlin compile. No installed Android UI or lifecycle test."
+}

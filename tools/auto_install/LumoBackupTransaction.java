@@ -57,6 +57,52 @@ public final class LumoBackupTransaction {
         return path.matches("(kart|run|skypost|jump)_[A-Za-z0-9_-]{1,180}\\.cfg") ||
             path.matches("lumo_(build|settlement|puzzle|rhythm|treasure|cards|chess|first_run|world)_[A-Za-z0-9_-]{1,160}\\.(json|cfg)");
     }
+    /**
+     * Parent-requested full reset uses the same ownership policy as backups.
+     * Inspect every candidate before the existing event-store reset; links and
+     * unexpected file types fail without following or removing them. Only the
+     * known ghost directory is inspected, one level deep. Archives, authority
+     * transports and unrelated files are not reset candidates.
+     */
+    public static void clearOwnedFiles(File filesRoot, Runnable resetEvents) throws IOException {
+        File root = filesRoot.getCanonicalFile();
+        File[] entries = root.listFiles();
+        if (entries == null) throw new IOException("Game directory unreadable");
+        List<File> candidates = new ArrayList<>();
+        for (File entry : entries) {
+            if (entry.getName().equals("kart_geister")) {
+                if (!entry.getCanonicalFile().equals(entry.getAbsoluteFile()) || !entry.isDirectory()) {
+                    throw new IOException("Unsafe ghost reset directory");
+                }
+                File[] ghosts = entry.listFiles();
+                if (ghosts == null) throw new IOException("Ghost directory unreadable");
+                for (File ghost : ghosts) {
+                    collectResetFile("kart_geister/" + ghost.getName(), ghost, candidates);
+                }
+            } else {
+                collectResetFile(entry.getName(), entry, candidates);
+            }
+        }
+        // Keep the original locked/atomic event-store write and its failure
+        // semantics. A failed write must not start deleting native saves.
+        resetEvents.run();
+        for (File file : candidates) {
+            requireResetFile(file);
+            if (!file.delete()) throw new IOException("Game reset failed");
+        }
+    }
+    private static void collectResetFile(String path, File file, List<File> candidates) throws IOException {
+        boolean owned = ownedPath(path) ||
+            (path.endsWith(".tmp") && ownedPath(path.substring(0, path.length() - 4)));
+        if (!owned) return;
+        requireResetFile(file);
+        candidates.add(file);
+    }
+    private static void requireResetFile(File file) throws IOException {
+        if (!file.getCanonicalFile().equals(file.getAbsoluteFile()) || !file.isFile()) {
+            throw new IOException("Unsafe game reset file");
+        }
+    }
     private File target(String path) throws IOException {
         if (!ownedPath(path)) throw new IOException("Unsupported backup path");
         File file = new File(filesRoot, path);
