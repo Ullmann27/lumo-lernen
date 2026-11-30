@@ -12,7 +12,7 @@ Das lokale PCK war zum Zeitpunkt dieser Übergabe noch nicht fertiggestellt. Dah
 
 ## Konkreter offener Produktbefund
 
-Der native Bearbeiter meldet folgenden lokalen Prüfablauf:
+Der [dauerhaft gesicherte BVH-Beleg](https://github.com/Ullmann27/lumo-godot/blob/861b5f0c2557409391fc39dd6844bc1e3a808b04/docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json) und die [zugehörige Erläuterung](https://github.com/Ullmann27/lumo-godot/blob/861b5f0c2557409391fc39dd6844bc1e3a808b04/docs/evidence/kart-driver-clearance-20261130/README.md) wurden über GitHub gelesen. Sie belegen folgenden lokalen Prüfablauf:
 
 | Prüfung | Ergebnis |
 | --- | --- |
@@ -21,7 +21,9 @@ Der native Bearbeiter meldet folgenden lokalen Prüfablauf:
 | Betroffene Bereiche | Fahrer-/Karosserie- und Schweif-/Karosserieüberschneidungen |
 | Visuelle Gesamtbeurteilung | Offen; aus dem geometrischen Befund folgt keine abschließende visuelle Diagnose |
 
-Die erfolgreiche Datenerfassung ist keine bestandene Geometrieprüfung. Der ausführliche BVH-Beleg wird im nativen Repository separat gesichert; der oben verlinkte Checkpoint nennt bereits die offenen Befunde aller 24 Designs. Infrastrukturprobleme, ein nicht gestarteter Runner oder ein abgebrochener Export werden getrennt von diesem tatsächlich gemeldeten Produktfehler geführt.
+Die erfolgreiche Datenerfassung ist keine bestandene Geometrieprüfung. Der Beleg enthält 72 Zeilen für 24 Designs × 3 Detailstufen mit jeweils neun Posen. Die separaten Kontaktgrenzen bestehen: maximal 0,980442 mm Handfehler, 0,000537 mm Fußfehler und 0,004566 mm Sohlenfehler. Freie Schweif-/Körper-Selbstkontakte sind null. Diese bestandenen Teilgrenzen heben die Karosseriefehler nicht auf.
+
+Die gesicherte R03-Werkzeugarbeit ist ausdrücklich ein unterbrochener, inaktiver Entwurf. Eine neue Kandidaten-GLB sowie die anschließende vollständige Kandidaten-BVH- und Renderprüfung wurden nicht bestätigt. Infrastrukturprobleme, ein nicht gestarteter Runner oder ein abgebrochener Export werden getrennt von dem nachgewiesenen Produktbefund geführt.
 
 ## Bereits im Host durchgesetzte Grenzen
 

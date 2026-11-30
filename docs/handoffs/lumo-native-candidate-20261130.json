@@ -40,7 +40,14 @@
     "violations": 2457,
     "designs": 24,
     "details": "Driver/body and tail/body overlaps; no final visual diagnosis is claimed.",
-    "evidence_status": "Detailed evidence branch pending; native checkpoint commit message confirms unresolved full-fleet BVH failures."
+    "evidence_status": "CONFIRMED_REMOTE_EVIDENCE",
+    "evidence_commit": "861b5f0c2557409391fc39dd6844bc1e3a808b04",
+    "evidence_path": "docs/evidence/kart-driver-clearance-20261130/full-fleet-bvh-summary.json",
+    "contact_max_m": {
+      "hand_error_m": 0.000980441458523273,
+      "foot_error_m": 5.36441802978516e-7,
+      "sole_error_m": 0.00000456583499908441
+    }
   },
   "blockers": [
     "The source checkpoint is preserved, but the complete final native source and PCK have not been accepted.",
