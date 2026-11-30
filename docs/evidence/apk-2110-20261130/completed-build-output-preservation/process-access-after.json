@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-11-30T14:31:57.565092+00:00",
+  "visible_processes_checked": 2,
+  "own_scan_pid": 2,
+  "active_references": [],
+  "unreadable_process_entries": [],
+  "transient_disappearances": 1,
+  "scope": "Processes exposed in this execution process namespace; no claim about inaccessible namespaces."
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "lumo.completed-output-cleanup/v1",
+  "status": "verified_only_no_deletion",
+  "root": "/run/lumo-host-2110-output",
+  "started_at": "2026-11-30T14:39:14.743665+00:00",
+  "apply_requested": false,
+  "deleted_files": 0,
+  "removed_directories": 0,
+  "archive_is_not_a_release_acceptance": true,
+  "library_file_id": "libfile_fde3_f-b257c380d6dc8191a061988bc34a3640_6ebd937ff63881919793f20afab4b8a6",
+  "proof_sha256": {
+    "source-inventory.json": "e421b448a6ff93a350da16a3c8b61fbb2f419e6c0254502a041c9e8e371c54fa",
+    "PRESERVATION_RESULT.json": "d86c33bcc05a716fd74c3dadad60e4488ce73936bcb00d5085b3d0384804c4e4",
+    "asset-jar-apk-comparison.json": "d51bc4555feadb2030caddedb001e2bdb0273b6444331505a02604d1d377d4c5",
+    "archive-readback.json": "897319468afc7ab84153f3d30be90aee220c7d97666c650b8600842108eb3f90",
+    "library-upload-execution.json": "c8604e4e83833c0cb8058a5b87737ad286b9397ebde597f4e246d47e8ebbbd6f",
+    "library-upload-result.json": "7f7d821bb3e2b5a402071f5c33bec3555fc8a166cfde39fe41f1fbc1fedc6254"
+  },
+  "protected_files_before": {
+    "/workspace/scratch/a419059a55eb/lumo-2110-recovered-candidate/Lumo-Lernen-0.15.23-2110-arm64-preview.apk": {
+      "bytes": 738346182,
+      "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "device": 65040,
+      "inode": 1062965,
+      "mode": 420,
+      "hardlinks": 3,
+      "mtime_ns": 1796044298572894302,
+      "ctime_ns": 1796044603478473837
+    },
+    "/run/lumo-native-candidate-9616e292/lumo3d.pck": {
+      "bytes": 479107220,
+      "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "device": 40,
+      "inode": 24670,
+      "mode": 420,
+      "hardlinks": 3,
+      "mtime_ns": 1796038714511492574,
+      "ctime_ns": 1796039888103697702
+    }
+  },
+  "complete_predelete_inventory_equal": true,
+  "source_inventory_sha256": "e421b448a6ff93a350da16a3c8b61fbb2f419e6c0254502a041c9e8e371c54fa",
+  "expected_file_count": 2421,
+  "expected_directory_count": 918,
+  "expected_logical_file_bytes": 827760050,
+  "expected_allocated_bytes": 833880064,
+  "run_free_before": 1836613632,
+  "process_gate_immediately_before": {
+    "observed_at": "2026-11-30T14:39:16.110875+00:00",
+    "visible_processes_checked": 2,
+    "own_scan_pid": 2,
+    "active_references": [],
+    "unreadable_process_entries": [],
+    "transient_disappearances": 1,
+    "scope": "Processes exposed in this execution process namespace; no claim about inaccessible namespaces.",
+    "visible_build_processes": []
+  },
+  "run_free_after": 1836613632,
+  "observed_run_free_delta": 0,
+  "finished_at": "2026-11-30T14:39:16.111055+00:00",
+  "elapsed_seconds": 1.367405182998482,
+  "peak_rss_kib": 22928
+}

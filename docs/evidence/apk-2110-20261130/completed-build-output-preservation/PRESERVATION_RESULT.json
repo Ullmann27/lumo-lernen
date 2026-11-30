@@ -1,0 +1,44 @@
+{
+  "schema": "lumo.completed-build-output-preservation/v1",
+  "status": "preserved_and_verified",
+  "source": "/run/lumo-host-2110-output",
+  "apk": "/workspace/scratch/a419059a55eb/lumo-2110-recovered-candidate/Lumo-Lernen-0.15.23-2110-arm64-preview.apk",
+  "started_at": "2026-11-30T14:31:45.917648+00:00",
+  "deletion_performed": false,
+  "source_files_modified": false,
+  "archive_is_not_an_apk_or_release_acceptance": true,
+  "file_count": 2421,
+  "directory_count": 918,
+  "total_file_bytes": 827760050,
+  "total_allocated_bytes": 833880064,
+  "asset_jar_count": 654,
+  "asset_jar_bytes": 688919265,
+  "remaining_file_count": 1767,
+  "remaining_file_bytes": 138840785,
+  "workspace_preflight": {
+    "free_bytes": 232275968,
+    "planned_maximum_archive_and_proof_growth": 155618001,
+    "preserved_free_reserve_bytes": 67108864
+  },
+  "apk_identity": {
+    "bytes": 738346182,
+    "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+    "device": 65040,
+    "inode": 1062965,
+    "hardlinks": 3
+  },
+  "source_metadata_unchanged": true,
+  "all_asset_jar_members_match_original_apk": true,
+  "remaining_archive": {
+    "path": "/workspace/scratch/a419059a55eb/apk2110-output-preservation-20261130/proof-v1/remaining-build-intermediates.zip",
+    "bytes": 44068099,
+    "sha256": "87cdd98894e6ae08c2b2646b45b8716a1cd10d3343637e4717262bc43a0924d1",
+    "entries_fully_read_back": 1767
+  },
+  "unexpected_key_or_secret_indicators": [],
+  "secret_scan_scope": "Filename extensions/names, JKS/JCEKS magic, PEM private-key headers and explicit credential assignment patterns in archived source bytes.",
+  "workspace_free_after": 185618432,
+  "finished_at": "2026-11-30T14:31:57.565524+00:00",
+  "elapsed_seconds": 11.647978035998676,
+  "peak_rss_kib": 24412
+}

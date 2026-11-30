@@ -1,0 +1,72 @@
+{
+  "schema": "lumo.evidence-archive/v1",
+  "files": [
+    {
+      "path": "source-inventory.json.gz",
+      "bytes": 176925,
+      "sha256": "90c3f4b7bf37e8428f61d322bd126d65d9ccb63a1a2548d006e5295ea95926c5",
+      "decoded_original": {
+        "path": "source-inventory.json",
+        "bytes": 1504891,
+        "sha256": "e421b448a6ff93a350da16a3c8b61fbb2f419e6c0254502a041c9e8e371c54fa"
+      },
+      "lossless": true
+    },
+    {
+      "path": "asset-jar-apk-comparison.json.gz",
+      "bytes": 82919,
+      "sha256": "6a4b7359082315d9b12d2ab945ff9554098e2e5f47ce7f2fc49dd633a591d6a3",
+      "decoded_original": {
+        "path": "asset-jar-apk-comparison.json",
+        "bytes": 578743,
+        "sha256": "d51bc4555feadb2030caddedb001e2bdb0273b6444331505a02604d1d377d4c5"
+      },
+      "lossless": true
+    },
+    {
+      "path": "archive-readback.json.gz",
+      "bytes": 92012,
+      "sha256": "7f522ab9c9d48caf23e595305fe8858642779779a6457f9a238a24195c087336",
+      "decoded_original": {
+        "path": "archive-readback.json",
+        "bytes": 483781,
+        "sha256": "897319468afc7ab84153f3d30be90aee220c7d97666c650b8600842108eb3f90"
+      },
+      "lossless": true
+    },
+    {
+      "path": "PRESERVATION_RESULT.json",
+      "bytes": 1787,
+      "sha256": "d86c33bcc05a716fd74c3dadad60e4488ce73936bcb00d5085b3d0384804c4e4",
+      "copied_unchanged": true
+    },
+    {
+      "path": "process-access-before.json",
+      "bytes": 316,
+      "sha256": "fd0e790382f0acb45fa1d761881a1ffd31c9434a49e8603b6a0f7c74ec105085",
+      "copied_unchanged": true
+    },
+    {
+      "path": "process-access-after.json",
+      "bytes": 316,
+      "sha256": "0cd9b2a7068c9f17e9e9f83059feae53099f02b964e1d079ae72a84ea80b6634",
+      "copied_unchanged": true
+    },
+    {
+      "path": "preserve_completed_outputs.py",
+      "bytes": 16033,
+      "sha256": "6fdbc123295fa31caa3c2867d963fa5e499630c3d7c90ad4afbd6a0f1ebcc81e",
+      "actual_executed_script": true
+    }
+  ],
+  "private_rest_archive_not_in_git": true,
+  "cleanup_journal": {
+    "original_path": "cleanup-v1/deletion-journal.jsonl",
+    "original_bytes": 817781,
+    "original_sha256": "d3a8949aa6ff432a936462fba329aa420ab0a97f30368c38e9bbe3ec5b6f55ca",
+    "stored_path": "deletion-journal.jsonl.gz",
+    "stored_bytes": 144788,
+    "stored_sha256": "14880c910cdd2fd2ed495b3184622a16cdbde76f0b3116cceb2da94f2d218232",
+    "decompressed_bytes_verified_equal": true
+  }
+}
