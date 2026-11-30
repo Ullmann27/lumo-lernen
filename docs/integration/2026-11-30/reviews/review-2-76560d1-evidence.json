@@ -1,0 +1,491 @@
+{
+  "review": "Independent final review 2",
+  "reviewed_at_utc": "2026-11-30T07:37:44.003804+00:00",
+  "status": "BLOCKED_FOR_RELEASE",
+  "scope": "Read-only source, UI wiring, profile/storage, source identity and release-evidence review; no production Android execution",
+  "source": {
+    "repository": "Ullmann27/lumo-lernen",
+    "commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+    "tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b",
+    "product_base_commit": "fca481f76bddcd1512cd18c3aac609b752b47bba",
+    "product_base_tree": "acacfd22b0c52f15c0986656bfb416b7f07c3d8a",
+    "base_to_source_changed_paths": [
+      ".gitlab/ci/source-contract.json"
+    ],
+    "native_commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+    "native_tree": "6d487baf422d991624b52b76ea15eade7d10a09f",
+    "version": "0.15.23+2108"
+  },
+  "gitlab_pipeline": {
+    "id": 3131132989,
+    "sha": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+    "status": "failed",
+    "source": "api",
+    "started_at": null,
+    "finished_at": "2026-11-30T07:30:45.898Z",
+    "web_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/pipelines/3131132989",
+    "yaml_errors": null
+  },
+  "gitlab_job": {
+    "id": 18478194985,
+    "name": "dual-platform-source-provenance",
+    "status": "failed",
+    "stage": ".pre",
+    "failure_reason": "ci_quota_exceeded",
+    "started_at": null,
+    "finished_at": "2026-11-30T07:30:45.632Z",
+    "runner": null,
+    "artifacts": [],
+    "web_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18478194985"
+  },
+  "tests": [
+    {
+      "command": "python3 -m unittest tools.tests.test_complete_dual_platform_release -q",
+      "passed": 31,
+      "failed": 0,
+      "scope": "Verifier/collector fixtures; not device proof"
+    },
+    {
+      "command": "python3 -m unittest tools.tests.test_dual_platform_provenance tools.tests.test_require_dual_platform_release -q",
+      "passed": 37,
+      "failed": 0,
+      "scope": "Provenance/publication fixtures; not device proof"
+    },
+    {
+      "command": "collect_github_dual_platform_proof.validate_plan(actual_policy, actual_plan)",
+      "result": "EXPECTED_REJECTION",
+      "missing_producers": [
+        "post-integration-three-sweeps"
+      ]
+    }
+  ],
+  "artifact_limit_review": {
+    "gitlab_com_limit": "1 GB compressed per archive",
+    "project_max_artifacts_size": null,
+    "current_collector_raw_default_bytes": 1900000000,
+    "recommended_existing_policy_value": {
+      "proof_bundle_max_bytes": 950000000
+    },
+    "applied_to_candidate": false,
+    "actual_final_proof_archive_bytes": null,
+    "docs": [
+      "https://docs.gitlab.com/user/gitlab_com/",
+      "https://docs.gitlab.com/ci/jobs/job_artifacts/"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": ".gitlab/ci/source-contract.json",
+      "git_blob": "4d5f0758b613662ffa695ca37c73b89e3877ce73",
+      "bytes": 1705,
+      "sha256": "7b2f79bd553242c8874e037a9d15036f39848fb539d34743e72dfd7e9ce6e517"
+    },
+    {
+      "path": ".gitlab/ci/source_identity.py",
+      "git_blob": "c37100a96bd2593364241d88cb7a1d529ac3f0a9",
+      "bytes": 3037,
+      "sha256": "a086dca46bb6d00172929df27cbfc0f019ad638f096be4ae35431b6abd47cf0c"
+    },
+    {
+      "path": ".gitlab/ci/checkout_canonical.py",
+      "git_blob": "6ed27d7d24326bf51ee42ddb687d71b3610c432f",
+      "bytes": 4339,
+      "sha256": "55cef6cbb805e21116a1aac7597134bb459b17841e38337ea74bf989a5b098e5"
+    },
+    {
+      "path": ".gitlab/ci/host_ci.py",
+      "git_blob": "bf5f97b2ee456a9db8dff5f4848d4e4be9d0ff09",
+      "bytes": 33430,
+      "sha256": "39ae9bed160718da5e090aa8dfd569dae98f3c55e4ef0c95947dbc2428a6cec3"
+    },
+    {
+      "path": ".gitlab/ci/artifact_transport.py",
+      "git_blob": "ce1358015d773759ab17cce849d14f0d8a5b90b2",
+      "bytes": 11195,
+      "sha256": "25f93907e7138094408a4de97af95bd3e48bd218a74b2fd5903a364a31a773ff"
+    },
+    {
+      "path": ".gitlab/ci/host.yml",
+      "git_blob": "a99942d69fb895946500335228ebf04218c1ea89",
+      "bytes": 3224,
+      "sha256": "188b919a9ff3f45fd119f261ac51d7c8436898248c4e9c01bb9d4d32b6c5a788"
+    },
+    {
+      "path": ".gitlab-ci.yml",
+      "git_blob": "11cf524ca31e30a679ff252cb1a320196d1eb6ab",
+      "bytes": 863,
+      "sha256": "b6f66a81b9fcc4e4f57e02002e9c59bf0434ed011f1ab61274e8acfa40a0d251"
+    },
+    {
+      "path": ".github/workflows/lumo-intelligence-2-0.yml",
+      "git_blob": "94e6bdc928b66eb43775d73289a0d3d055017849",
+      "bytes": 53168,
+      "sha256": "b80b35a5a08b91220a788e6e7e35409e68f499de7c2719e3b40bc5fbabcc3d58"
+    },
+    {
+      "path": ".github/workflows/dual-platform-complete-release.yml",
+      "git_blob": "ef8d900a205722d98a5ada10ed908ea66d187295",
+      "bytes": 6892,
+      "sha256": "dc51b05ffed20218af558bdac3f7d8a8ea53adf6b6c1ff577b86a91a0b44406a"
+    },
+    {
+      "path": "tools/collect_github_dual_platform_proof.py",
+      "git_blob": "a5390f506395d4494ddbec947d79a35a3a3dc237",
+      "bytes": 18051,
+      "sha256": "9c302ee11ea8e2ca01b6772ce4b4957a8393f03463dae276e39eb6866991353d"
+    },
+    {
+      "path": "tools/complete_dual_platform_release.py",
+      "git_blob": "4276bc092f6b8ede119bb0399cc4c03198fc0394",
+      "bytes": 25792,
+      "sha256": "4078f4b86eb04dafe5b7b98a1ee91a5b49e00f5e706e187b07d125263f53aaea"
+    },
+    {
+      "path": "tools/verify_dual_platform_provenance.py",
+      "git_blob": "33089a07910e5f5505f12ef829f9d6f353cbe422",
+      "bytes": 35810,
+      "sha256": "4f3bffc55ae37171e2303adb421eccdf84af5e533e71065415ecf26f43d5ffd9"
+    },
+    {
+      "path": "tools/require_dual_platform_release.py",
+      "git_blob": "89b83f39b9ef50c9c1f11881fd1d0af1c593aec3",
+      "bytes": 9367,
+      "sha256": "3646a33f136a0726e754d15ef27f618eb6c4db367169463f54d038e359b62081"
+    },
+    {
+      "path": "ci/dual-platform-policy.json",
+      "git_blob": "90dcbe07531beb1c81a0f810e55ce3ea5245e82e",
+      "bytes": 3915,
+      "sha256": "8a607c203f5871374c5e0b8eddc7b6d9dad64a202169637c2bfec015f23cdc0c"
+    },
+    {
+      "path": "ci/github-proof-plan.json",
+      "git_blob": "0e3dee5930c72ca55239b2ffb64b3760ff6e466b",
+      "bytes": 5255,
+      "sha256": "f6ebbdd41b048f9f79784510e62c59f20c5886fcb6c810c1908312b8e208f1f3"
+    },
+    {
+      "path": "ci/dual-platform-integration-status.json",
+      "git_blob": "f1247772ad1e39f6e90a01bc8dd407943774314a",
+      "bytes": 1744,
+      "sha256": "1b02dd4a3bd3ff4e6f6103e4ada088c9cd0b0cfeb8a2f70a0ab6a58ef54542d9"
+    },
+    {
+      "path": "config/godot-source.json",
+      "git_blob": "a1d175525ffed3cc90560e77264b0dd67f603437",
+      "bytes": 145,
+      "sha256": "5170aa41bd526189ea3f0bd8e8d2caa4e15225f6062de562b64f0359617ce4fd"
+    },
+    {
+      "path": "lib/features/games/spielwelt/spielwelt_hub.dart",
+      "git_blob": "8967315da5abe56e2f6518365506401a94f556f2",
+      "bytes": 32167,
+      "sha256": "bd9551b2fccc8126a9caae9454596333355d7ca6ac1249c147e545f700ee9a1b"
+    },
+    {
+      "path": "lib/features/games/spielwelt/spielwelt_routes.dart",
+      "git_blob": "386f3aea60a162e8b12f70c365566473184a156a",
+      "bytes": 7691,
+      "sha256": "7b564b4a425bbaa4607bd8f52094af7c2db3f8623c4859d82bad051cf7814d25"
+    },
+    {
+      "path": "lib/core/local_backup_repository.dart",
+      "git_blob": "83876fd51fdeb6730bd9f034529f1bf71e827fdc",
+      "bytes": 2464,
+      "sha256": "d210640ada87eeb51342c6bbcce80965e3ea3f0609d15d212eea718405bdda24"
+    },
+    {
+      "path": "lib/core/profile_repository.dart",
+      "git_blob": "35cfa44b277284cdb1310b778760367a331b5ebe",
+      "bytes": 3877,
+      "sha256": "0aec803483aecbf6b34ef95c8807c5895d859ceba8a0bfe404a2868ab85af6e8"
+    },
+    {
+      "path": "lib/core/native_profile_key_repository.dart",
+      "git_blob": "b6c61c6bcedda1765b8e4a2858cedd3646d9aa98",
+      "bytes": 10553,
+      "sha256": "27790a3fecd569a57a0c6fb6905636773bc95938fe22f9c8bbe84b677603471c"
+    },
+    {
+      "path": "lib/main.dart",
+      "git_blob": "24827cddf3f74940f190a9cddc6f50ed5eac08f5",
+      "bytes": 11784,
+      "sha256": "18165e5a4dcf064552482606d06db86bb131024984bd662d6874089edaec8d43"
+    },
+    {
+      "path": "lib/features/games/games_content.dart",
+      "git_blob": "894d77d073fe7c9784adcaad92bd7fe5a3e416e3",
+      "bytes": 65914,
+      "sha256": "fd6da3a66ead7c64ad80c5662d1a369866319379bd8316d4b863095ce85289cb"
+    },
+    {
+      "path": "lib/app/app_shell.dart",
+      "git_blob": "cda3f503c84bc48884b1ff96f41ffefafcd611ef",
+      "bytes": 43900,
+      "sha256": "0c9797bcbcde2ed5238e73ceb47b6afa8f3ce0c42058ce8854f44623dd1d609f"
+    },
+    {
+      "path": "lib/features/learning/lab/learning_lab_hub.dart",
+      "git_blob": "03102cf6d3888f9a0c17f87f33df059d530c337e",
+      "bytes": 23564,
+      "sha256": "8a0c410453fdea89db0b3d55178704e604ca7e6f2c7b233e073ca47bcf4ef469"
+    },
+    {
+      "path": "lib/features/backup/local_backup_card.dart",
+      "git_blob": "edbd0e111ed7c9078a1cfc73e1b2215f11a408e1",
+      "bytes": 10385,
+      "sha256": "20bd021749fe3a69428305845d23e6db940d1e8b23cad62c6d1422d15767d3a2"
+    },
+    {
+      "path": "lib/features/parents/lumo_insight_dashboard.dart",
+      "git_blob": "0a2653d56bfae768263494419dd06d91ee44b3fc",
+      "bytes": 35630,
+      "sha256": "ae4cfd40094511fad14f2db8a3e92571ccbff802ad33fcf93109a0776eb5399a"
+    },
+    {
+      "path": "lib/features/settings/settings_content.dart",
+      "git_blob": "06ab337b93b7febcf4a8fe61dcf55d2b43ac3cf5",
+      "bytes": 97600,
+      "sha256": "c84f29e9cac6711c5bb9b1940b7efe1c2d8f36c6a036c51bc6c56f23e1804f48"
+    },
+    {
+      "path": "lib/app/app_state.dart",
+      "git_blob": "3e435370874bbc7616a642726c23c5df24881f5e",
+      "bytes": 71664,
+      "sha256": "3ee965b0e613e4f8608ab40bffc8bc11b70eef39f0889c5a4c80a86528f6a269"
+    },
+    {
+      "path": "lib/features/lumo3d/lumo3d_launcher.dart",
+      "git_blob": "6ba4eee11c4f65b1dd7daa44b47a723c8912910d",
+      "bytes": 19914,
+      "sha256": "60bf16362904d75a17db2e03c3d250bdf5736eecae526aa7b1fbc36e63a9c7b6"
+    },
+    {
+      "path": "lib/features/learning/learning_navigation.dart",
+      "git_blob": "df81a17214fc8b962857f3768c880af1f4b4f0f4",
+      "bytes": 715,
+      "sha256": "3a75272cb508b31772b75ae0255b635e4f3d68c425172fe912a4610f11a52fe4"
+    },
+    {
+      "path": "lib/core/lumo_conversation_controller.dart",
+      "git_blob": "cf239948dc1025c95bad00bd386c71f4d001fa45",
+      "bytes": 25388,
+      "sha256": "132f14d4ea41b305a7ac7be3091d2610dbd82aa58f0a4a54dea1fa2db8943cb7"
+    },
+    {
+      "path": "lib/domain/games/game_world.dart",
+      "git_blob": "50f8faad50d563e5a87bdf7fc91ecc1be973435c",
+      "bytes": 7403,
+      "sha256": "6abf5476e12b003b007222618266858ac304ffc313e390f6addee1f3fc2254a6"
+    },
+    {
+      "path": "tools/auto_install/MainActivity.kt",
+      "git_blob": "1664ef14a80685dedad29deac6a39c8f626668b3",
+      "bytes": 36409,
+      "sha256": "a4325c2c2b6861ad459d4f8adecb246c3ca02c030ce6cc0eaac08f3d3b480d86"
+    },
+    {
+      "path": "tools/auto_install/LumoLocalBackupBridge.kt",
+      "git_blob": "d073c0aac3d017d47526a83e861beffd944a728d",
+      "bytes": 20327,
+      "sha256": "c69e2a45b4ed9e8aea055f68d65067fe9598fd3dd01b9091fa22378ea7dc6adc"
+    },
+    {
+      "path": "lib/features/teacher_mode/lumo_akademie_screen.dart",
+      "git_blob": "33b50e932b32ea2d2e96b70b63dcadcaa00c69ee",
+      "bytes": 52852,
+      "sha256": "6111127a28b28a6bbdf54e3e355f97200fc2aad078e5ced48e364e4272e36b47"
+    },
+    {
+      "path": "lib/features/sections/section_content.dart",
+      "git_blob": "dfd9aa3752848f00c8e43952d700cfe332369ff9",
+      "bytes": 42556,
+      "sha256": "557bacb18eaba5aa8295c1b609d7507c5e60e20c7010d29f27745e53865f6697"
+    },
+    {
+      "path": "lib/core/embedded_game_service.dart",
+      "git_blob": "3382cd89306df42e182b6e4c3b89e9e55b2c0dce",
+      "bytes": 4360,
+      "sha256": "7c5655f665b3dbdfa4333f12c37eab509cd66274dbbc66d352674d02d842cd7c"
+    },
+    {
+      "path": "lib/features/learning/widgets/lumo_tutoring_hour.dart",
+      "git_blob": "f42e5270d32f8615fe561617eb12d4ddaa4cdfb3",
+      "bytes": 11583,
+      "sha256": "ca2286934ec8a2a75b9e4d618a400f7975aa97034eb1c4af4537453e8911202d"
+    },
+    {
+      "path": "lib/widgets/fox/lumo_baby_conversation_avatar.dart",
+      "git_blob": "7cd6ee94445ac916a8e27c893f35930209bb36a5",
+      "bytes": 4213,
+      "sha256": "fc56bd19b66760a2c89c6a9f2bc4b945519726bbe11b3d67e00f0bc6c6228d78"
+    },
+    {
+      "path": "lib/features/learning/learning_content.dart",
+      "git_blob": "9d0bcff01c61773cee1b2b237104bfd3ac9371c9",
+      "bytes": 229216,
+      "sha256": "61280cf86432758c7ee1eb6100c18b44f231cd22e06c449c0ce6bbbd9c8b847d"
+    },
+    {
+      "path": "lib/features/settings/parent_report_card.dart",
+      "git_blob": "03c40c8fad6be3b0f8128892e4fff8069ec49d5f",
+      "bytes": 21724,
+      "sha256": "7b1b1edb6b98a8de13525806980a2ffb684c1039a11865fbd04fb4ee917d0567"
+    },
+    {
+      "path": "lib/widgets/fox/lumo_free_companion.dart",
+      "git_blob": "c662df4d75314997fd7959401257ed97ce4c1e0d",
+      "bytes": 27920,
+      "sha256": "fd444cd82e962591ccf11f5221a485be2b2410bf2c6fbae678c78a5677a793bc"
+    },
+    {
+      "path": "test/games/spielwelt_routing_test.dart",
+      "git_blob": "8081e476cd969532d686e2f8cb313113daf64d17",
+      "bytes": 11367,
+      "sha256": "6832b539655a2247dc325414caf8afa0ded2a5e11fdf2bb686b5cc00be8fc56c"
+    },
+    {
+      "path": "test/games/spielwelt_semantics_action_test.dart",
+      "git_blob": "7a276d60746d6822f4162cc5c710b80df0e9972d",
+      "bytes": 6383,
+      "sha256": "fc5c01baa4051547615c53aedf5035f9b2c921811954190eee33128f6a479b70"
+    },
+    {
+      "path": "test/lumo3d_launcher_lifecycle_test.dart",
+      "git_blob": "3895429c413a7ff33d6a12461dc29f25f79d20bd",
+      "bytes": 16900,
+      "sha256": "cebafd5ce9274d7008678ca9dc842768c75ce1e00410ce216f867e4c1a81e036"
+    },
+    {
+      "path": "test/local_backup_flow_test.dart",
+      "git_blob": "f7eac14250dfbc8ef75035df3d20c9851fc8e027",
+      "bytes": 13079,
+      "sha256": "3d631e068d9c18aa766a0697b8bef09fa38e690724aa2c30fe71cd1088e83113"
+    },
+    {
+      "path": ".github/probes/lumo_parent_insight_android_probe.py",
+      "git_blob": "2ee773fdc3f7d058905d1a11a98528f5527ca977",
+      "bytes": 17025,
+      "sha256": "c73e7f895be606e3302d48a5166829d68eab60c5bf5dd68ad805dfd5bb60b07c"
+    },
+    {
+      "path": "lib/widgets/fox/lumo_companion_requests.dart",
+      "git_blob": "bd9ccd915a71f9ac26b246ccafcab6efd6e18c71",
+      "bytes": 16028,
+      "sha256": "ebc746f5e9cc707d558e0bde74620b08a8fdaa724eff884d0b93117cd48c3607"
+    },
+    {
+      "path": "lib/app/lumo_companion_host.dart",
+      "git_blob": "577279f7fc5557a86f2d38d1fdb9d7a7675a142f",
+      "bytes": 13178,
+      "sha256": "0b0727ac6681dfbaa8c9ee5c85297480ff12b576647914735fac8545dda04afb"
+    },
+    {
+      "path": "lib/features/agent/lumo_agent_content.dart",
+      "git_blob": "aa342037fe26bef0c6239e1c12a2f206ce8e6331",
+      "bytes": 39320,
+      "sha256": "263607fdf36355aa43cc95a9c050e8e0886b65cbb0f68d6b3a01483e07faa2bb"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_world.webp",
+      "git_blob": "6264140663b7c9df65a88a8420d33c83619fca68",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_logic.webp",
+      "git_blob": "0fbee904ad6fd33bec45855e6d60dceb29729ecf",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_memory.jpg",
+      "git_blob": "cef22fdc6f5dfadf0dbe3a94262c6195e08844ff",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_cards.jpg",
+      "git_blob": "7f8899baa006a608d2c9b038d4ccff719a3a6e95",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/portal_puzzle.png",
+      "git_blob": "3960b677165f18b4666ca566575fc01c957bfd12",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_jump.jpg",
+      "git_blob": "81f72fc88c7a733f648e332af06a61976194c540",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_rhythm.jpg",
+      "git_blob": "733a85e216bdc4295609e5f9ff1ed873e09f6384",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_chess.jpg",
+      "git_blob": "d5172e10ad2e411331724dccaf26458eac17cb14",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_skypost.jpg",
+      "git_blob": "9047669b8686dfb9a6c9abbed8aed457b59868a8",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/icons/star_gold.png",
+      "git_blob": "f4071bb88f187894031b82e36c04c66ad6075fc5",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/gameplay/kart_sonnenhafen_preview.webp",
+      "git_blob": "bbce0350c70777e166b2a2ac4398ea8650765e36",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_connect.jpg",
+      "git_blob": "47952fd2173a20bae4593dc7286b0c683fa31438",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "path": "assets/lumo_design/spielwelt/cover_quiz.jpg",
+      "git_blob": "82b2379b84e87779eb8ae1860d43aec0a341af6f",
+      "scope": "path present in exact A; asset bytes/rendering not inspected here"
+    },
+    {
+      "repository": "Ullmann27/lumo-godot",
+      "commit": "8bb33fd06775b6bc00445ed3f3fa9c0c24631140",
+      "path": "scripts/tests/star_collect_durchspiel_regression.gd",
+      "git_blob": "bed85c84b79abfd304cc254f751db770128a4f84",
+      "bytes": 6493,
+      "sha256": "99786cb53dce0ad2af9050baf051509c571bd3476ed1673107acaa24ac1ae6ab"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": ".gitlab-ci.yml",
+      "commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "bytes": 1003,
+      "sha256": "b7a992524277badbfacc11e184f5b262e18414d1cbef12aef2b6adeebcf40be8",
+      "bound_source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "bound_source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b"
+    },
+    {
+      "path": ".gitlab/ci/host.yml",
+      "commit": "5486137942860d4f7c0dcf0cce664fcb0522b8b9",
+      "bytes": 3352,
+      "sha256": "a4def962ede36eb6f58482332b5cce756c8c91c748154b684e308ae0f7a2eed5",
+      "bound_source_commit": "76560d1d3212a1c2eb505922853b53a4ed36272e",
+      "bound_source_tree": "dcc04e3848e0c8cba16c671970cef52476a99a4b"
+    }
+  ],
+  "production_execution": {
+    "arm64_apk_built_in_this_review": false,
+    "installed_actual_arm64_apk": false,
+    "device_tour": false,
+    "audible_output_verified": false,
+    "full_three_sweeps_completed": false,
+    "functional_release_approved": false
+  },
+  "not_a_proof_producer": true,
+  "product_changes": []
+}
