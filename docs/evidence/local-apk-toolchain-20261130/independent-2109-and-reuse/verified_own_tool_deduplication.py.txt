@@ -1,0 +1,58 @@
+from pathlib import Path
+import hashlib,json,os,stat,subprocess,shutil,datetime,uuid
+owned=Path('/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130')
+prior=Path('/workspace/scratch/a419059a55eb/game-policy/existing-lumo-toolchain-verification.json')
+external=Path('/workspace/library-files/lumo-production-a5882150/toolchain')
+private=Path('/tmp/lumo-android-tools-20261130')
+plans=[('jdk17',owned/'jdk17',external/'jdk17',private/'jdk17'),('gradle-9.1.0',owned/'gradle-9.1.0',external/'gradle-9.1.0',private/'gradle-9.1.0'),('build-tools-36.0.0',owned/'build-tools-36.0.0',external/'sdk/build-tools/36.0.0',private/'android-sdk/build-tools/36.0.0')]
+record={'schema':'lumo.verified-own-tool-deduplication/v1','started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'prior_remote_verification_commit':'ce7d9c862d4c95f302b268724c3c1242aeb8f8bd','prior_report_sha256':hashlib.sha256(prior.read_bytes()).hexdigest(),'packages':[],'external_tool_files_modified':False,'native_tools_modified':False,'build_executed':False,'filesystem_before':shutil.disk_usage('/workspace')._asdict()}
+def verify(root,rows):
+ assert root.is_dir() and not root.is_symlink(),str(root)
+ allocated=0
+ for row in rows:
+  p=root/row['path'];s=p.lstat()
+  kind='symlink' if stat.S_ISLNK(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'file' if stat.S_ISREG(s.st_mode) else 'other'
+  assert kind==row['kind'] and stat.S_IMODE(s.st_mode)==row['mode'],str(p)
+  if kind=='file':
+   with p.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
+   assert actual==row['sha256'] and s.st_size==row['bytes'],str(p)
+   allocated+=s.st_blocks*512
+  elif kind=='symlink':assert os.readlink(p)==row['target'],str(p)
+ return allocated
+for proc in Path('/proc').iterdir():
+ if not proc.name.isdigit():continue
+ try:
+  cmd=(proc/'cmdline').read_bytes()
+  exe=os.readlink(proc/'exe')
+ except (OSError,PermissionError):continue
+ if exe.startswith(str(owned)+'/'):raise SystemExit('Owned tool executable is active; refusing cleanup')
+for name,source,dest,link in plans:
+ manifest=owned/(name+'-inventory.json');rows=json.loads(manifest.read_text())
+ assert link.is_symlink() and link.resolve(strict=True)==source and source.resolve(strict=True)==source
+ allocated=verify(source,rows);verify(dest,rows)
+ record['packages'].append({'name':name,'original_owned_directory':str(source),'private_link':str(link),'old_link_target':os.readlink(link),'verified_reuse_target':str(dest),'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),'expected_entries':len(rows),'regular_file_allocated_bytes':allocated,'all_bytes_modes_and_symlinks_equal':True})
+for name,source,dest,link in plans:
+ temp=link.with_name('.'+link.name+'.reuse-'+uuid.uuid4().hex)
+ try:
+  os.symlink(str(dest),temp);os.replace(temp,link)
+ finally:
+  if temp.is_symlink():temp.unlink()
+ assert link.resolve(strict=True)==dest
+env=os.environ.copy();env['JAVA_HOME']=str(private/'jdk17');env['PATH']=str(private/'jdk17/bin')+os.pathsep+env['PATH']
+checks=[]
+for cmd in [[str(private/'jdk17/bin/java'),'-version'],[str(private/'android-sdk/build-tools/36.0.0/aapt'),'version']]:
+ result=subprocess.run(cmd,env=env,text=True,capture_output=True,timeout=20)
+ assert result.returncode==0,result.stderr
+ checks.append({'command':cmd,'return_code':result.returncode,'output':result.stdout+result.stderr})
+record['checks']=checks
+for name,source,dest,link in plans:
+ rows=json.loads((owned/(name+'-inventory.json')).read_text())
+ verify(source,rows);verify(dest,rows)
+ assert link.resolve(strict=True)==dest and source.parent==owned and source.name in {'jdk17','gradle-9.1.0','build-tools-36.0.0'}
+ shutil.rmtree(source)
+ assert not source.exists() and link.is_symlink() and link.resolve(strict=True)==dest
+record['finished_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+record['filesystem_after']=shutil.disk_usage('/workspace')._asdict()
+out=Path('/workspace/scratch/a419059a55eb/game-policy/verified-own-tool-deduplication.json');out.write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2),flush=True)
+

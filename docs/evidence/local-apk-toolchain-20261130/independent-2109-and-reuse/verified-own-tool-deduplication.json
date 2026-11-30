@@ -1,0 +1,73 @@
+{
+  "schema": "lumo.verified-own-tool-deduplication/v1",
+  "started_at": "2026-11-30T11:05:11.689283+00:00",
+  "prior_remote_verification_commit": "ce7d9c862d4c95f302b268724c3c1242aeb8f8bd",
+  "prior_report_sha256": "f0d9b38c01d2f920cd7ac2ab7e7a705c3a49931620eafce840371f2fae0de69f",
+  "packages": [
+    {
+      "name": "jdk17",
+      "original_owned_directory": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/jdk17",
+      "private_link": "/tmp/lumo-android-tools-20261130/jdk17",
+      "old_link_target": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/jdk17",
+      "verified_reuse_target": "/workspace/library-files/lumo-production-a5882150/toolchain/jdk17",
+      "manifest_sha256": "fb6f9bfa4fa16132fe160dcd86e52aeacbee1ec914d17662541714f3058a5ae2",
+      "expected_entries": 543,
+      "regular_file_allocated_bytes": 333135872,
+      "all_bytes_modes_and_symlinks_equal": true
+    },
+    {
+      "name": "gradle-9.1.0",
+      "original_owned_directory": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/gradle-9.1.0",
+      "private_link": "/tmp/lumo-android-tools-20261130/gradle-9.1.0",
+      "old_link_target": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/gradle-9.1.0",
+      "verified_reuse_target": "/workspace/library-files/lumo-production-a5882150/toolchain/gradle-9.1.0",
+      "manifest_sha256": "235df4e2cf87a718ce71a132671b6917b6df12aa5d26eeb960e52df39bd2a7f6",
+      "expected_entries": 313,
+      "regular_file_allocated_bytes": 149815296,
+      "all_bytes_modes_and_symlinks_equal": true
+    },
+    {
+      "name": "build-tools-36.0.0",
+      "original_owned_directory": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/build-tools-36.0.0",
+      "private_link": "/tmp/lumo-android-tools-20261130/android-sdk/build-tools/36.0.0",
+      "old_link_target": "/workspace/scratch/a419059a55eb/android-tools-pck-slot-20261130/build-tools-36.0.0",
+      "verified_reuse_target": "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/build-tools/36.0.0",
+      "manifest_sha256": "5b202f5025b3bb39bbe109a42485d3ade4c52177b0c99e2422a09aeffce98994",
+      "expected_entries": 196,
+      "regular_file_allocated_bytes": 153497600,
+      "all_bytes_modes_and_symlinks_equal": true
+    }
+  ],
+  "external_tool_files_modified": false,
+  "native_tools_modified": false,
+  "build_executed": false,
+  "filesystem_before": {
+    "total": 20957446144,
+    "used": 19559632896,
+    "free": 307294208
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/lumo-android-tools-20261130/jdk17/bin/java",
+        "-version"
+      ],
+      "return_code": 0,
+      "output": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)\n"
+    },
+    {
+      "command": [
+        "/tmp/lumo-android-tools-20261130/android-sdk/build-tools/36.0.0/aapt",
+        "version"
+      ],
+      "return_code": 0,
+      "output": "Android Asset Packaging Tool, v0.2-13193326\n"
+    }
+  ],
+  "finished_at": "2026-11-30T11:05:15.270829+00:00",
+  "filesystem_after": {
+    "total": 20957446144,
+    "used": 18922659840,
+    "free": 944267264
+  }
+}

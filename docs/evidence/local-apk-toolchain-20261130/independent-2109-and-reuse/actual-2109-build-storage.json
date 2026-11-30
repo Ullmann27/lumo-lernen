@@ -1,0 +1,163 @@
+{
+  "directories": {
+    "build": {
+      "files": 13664,
+      "logical_bytes": 4011111269,
+      "allocated_unique_inode_bytes": 4046598144,
+      "largest": [
+        [
+          738343334,
+          "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+        ],
+        [
+          738343334,
+          "build/app/outputs/apk/release/app-arm64-v8a-release.apk"
+        ],
+        [
+          479104350,
+          "build/app/intermediates/compressed_assets/release/compressReleaseAssets/out/assets/lumo_game.pck.jar"
+        ],
+        [
+          479104212,
+          "build/app/intermediates/assets/release/mergeReleaseAssets/lumo_game.pck"
+        ],
+        [
+          163774472,
+          "build/app/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/arm64-v8a/libflutter.so"
+        ],
+        [
+          78400833,
+          "build/app/intermediates/assets/release/mergeReleaseAssets/lumo_offline_voice/vector_estimator.int8.onnx"
+        ],
+        [
+          73254912,
+          "build/app/intermediates/stripped_native_libs/release/stripReleaseDebugSymbols/out/lib/x86_64/libgodot_android.so"
+        ],
+        [
+          73254912,
+          "build/app/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/x86_64/libgodot_android.so"
+        ],
+        [
+          71856144,
+          "build/test_cache/build/5846cd4b36d3245dd278aabec0ee7e7d.cache.dill.track.dill"
+        ],
+        [
+          70322664,
+          "build/app/intermediates/stripped_native_libs/release/stripReleaseDebugSymbols/out/lib/arm64-v8a/libgodot_android.so"
+        ],
+        [
+          70322664,
+          "build/app/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/arm64-v8a/libgodot_android.so"
+        ],
+        [
+          66734823,
+          "build/app/intermediates/compressed_assets/release/compressReleaseAssets/out/assets/lumo_offline_voice/vector_estimator.int8.onnx.jar"
+        ]
+      ]
+    },
+    "dist": {
+      "files": 5,
+      "logical_bytes": 738362858,
+      "allocated_unique_inode_bytes": 738381824,
+      "largest": [
+        [
+          738343334,
+          "dist/Lumo-Lernen-Neu.apk"
+        ],
+        [
+          9957,
+          "dist/BUILD-PROVENANCE.json"
+        ],
+        [
+          5334,
+          "dist/LAUNCHER-RESOURCES.json"
+        ],
+        [
+          4147,
+          "dist/APK-VERIFICATION.json"
+        ],
+        [
+          86,
+          "dist/SHA256SUMS.txt"
+        ]
+      ]
+    },
+    "android": {
+      "files": 109,
+      "logical_bytes": 642167441,
+      "allocated_unique_inode_bytes": 642445312,
+      "largest": [
+        [
+          479104212,
+          "android/app/src/main/assets/lumo_game.pck"
+        ],
+        [
+          78400833,
+          "android/app/src/main/assets/lumo_offline_voice/vector_estimator.int8.onnx"
+        ],
+        [
+          36416150,
+          "android/app/src/main/assets/lumo_offline_voice/text_encoder.int8.onnx"
+        ],
+        [
+          25991073,
+          "android/app/src/main/assets/lumo_offline_voice/vocoder.int8.onnx"
+        ],
+        [
+          15212299,
+          "android/.gradle/9.1.0/executionHistory/executionHistory.bin"
+        ],
+        [
+          3700147,
+          "android/app/src/main/assets/lumo_offline_voice/duration_predictor.int8.onnx"
+        ],
+        [
+          1201721,
+          "android/.gradle/9.1.0/fileHashes/fileHashes.bin"
+        ],
+        [
+          517168,
+          "android/app/src/main/assets/lumo_offline_voice/voice.bin"
+        ],
+        [
+          262144,
+          "android/app/src/main/assets/lumo_offline_voice/unicode_indexer.bin"
+        ],
+        [
+          252401,
+          "android/.gradle/9.1.0/checksums/sha1-checksums.bin"
+        ],
+        [
+          165983,
+          "android/.gradle/buildOutputCleanup/outputFiles.bin"
+        ],
+        [
+          99819,
+          "android/app/src/main/res/mipmap-xxxhdpi/lumo_foreground.png"
+        ]
+      ]
+    }
+  },
+  "shared_files": [],
+  "free": {
+    "/workspace": {
+      "total": 20957446144,
+      "used": 19559583744,
+      "free": 307343360
+    },
+    "/run": {
+      "total": 5225713664,
+      "used": 838701056,
+      "free": 4387012608
+    },
+    "/tmp": {
+      "total": 5225713664,
+      "used": 3583184896,
+      "free": 1642528768
+    }
+  },
+  "memory": {
+    "MemTotal": "10206472 kB",
+    "MemAvailable": "2440624 kB"
+  }
+}
