@@ -1,0 +1,10 @@
+{
+  "schema": "lumo.workshop-widget-capture/v1",
+  "file": "place-value-interaction.png",
+  "width": 1260,
+  "height": 1500,
+  "pixel_ratio": 1.5,
+  "renderer": "original local Flutter test engine",
+  "android_device_capture": false,
+  "visual_acceptance": "requires separate image review"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "path": "independent_content_oracle.json",
+    "bytes": 19859,
+    "sha256": "d2a72d502218aaf20b13c589bd112a1cf4893a9b407f7477525c4abab2a5edff"
+  },
+  {
+    "path": "independent_math_review.py",
+    "bytes": 21624,
+    "sha256": "e875f100ed10fb7880cdbeee194ef83f58f96532f908213457f16a08d29a1e06"
+  },
+  {
+    "path": "parse_dart_guides.py",
+    "bytes": 3435,
+    "sha256": "8683a9401ac2a77e129b5bcb653d4268dd23b2c4e987a1e924b033d0df67b86b"
+  },
+  {
+    "path": "INDEPENDENT_MATH_REVIEW.md",
+    "bytes": 32589,
+    "sha256": "1400df825596ebeb0056d1974f07fbfed0dbce1b978c76b017e0fce018edb864"
+  },
+  {
+    "path": "independent-review.json",
+    "bytes": 130253,
+    "sha256": "e55f96186eb3754831bcbdfd9a010fcb867e59adcf5bb647b6243bcb59e4100b"
+  },
+  {
+    "path": "parsed-guides.json",
+    "bytes": 117090,
+    "sha256": "035e493f33dbf5ebdf48566674a604ed40c9ae253e8ff01f63528429935fcef2"
+  },
+  {
+    "path": "v2/parsed-guides.json",
+    "bytes": 117159,
+    "sha256": "ad4926d11a1c5c8a53fef0241ff922b9559c7636fee26bfa89d3d5390d4a4308"
+  },
+  {
+    "path": "v2/source-data-equality.json",
+    "bytes": 2595,
+    "sha256": "c4e12758d24ead2aad3c82e7f14acfab42fdd0fbdaa798f9c82a031bcd5cc677"
+  },
+  {
+    "path": "source-data-equality.json",
+    "bytes": 2595,
+    "sha256": "f2cf4b493e791da777903727b3c48dd74a2856d3801372dd70c18393ef089afc"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "scripts.tests.test_local_recognition_contract",
+    "scripts.tests.test_learning_conversation_contract",
+    "-v"
+  ],
+  "exit_code": 0,
+  "before_sha256": {
+    "lib/core/lumo_speech_listener.dart": "c05c85d68b95b77732bb48d52d371baec5516b189477813ab36c46f2c3d0c9fb",
+    "scripts/tests/fixtures/local_recognition/Activity.kt": "6c0d5f7f4aaa4da67ca9730bd93f8a1f2104db379361892704c975e2ce0f09ba",
+    "scripts/tests/fixtures/local_recognition/Channel.kt": "0ac630e1b4d8ea09fcfeb00e5739979876d25ccfbcc43f7b5486ed87da06c5c2",
+    "scripts/tests/fixtures/local_recognition/Intent.kt": "5c594ea8965ef572e8ccbb1e59554b58d3eca5466df2e4a7e8057ba01d96e8f3",
+    "scripts/tests/fixtures/local_recognition/LocalRecognitionContract.kt": "8c19d43822337767829fdbab7c24718bcd8903287c2f243174190c3115324d5a",
+    "scripts/tests/fixtures/local_recognition/Manifest.kt": "3290f83d05529ba831fc6e443f8c10ae5a7a8756f541cc08ea2149caa23e907c",
+    "scripts/tests/fixtures/local_recognition/Os.kt": "290219384d127060aaf5c001be25b3e8d942421d9e6bad2e83ef765382fcfac0",
+    "scripts/tests/fixtures/local_recognition/PackageManager.kt": "8ea1de839ad2dc5035c6038c45bf3691dfc3e8c87c6d82397bb3030790370840",
+    "scripts/tests/fixtures/local_recognition/Speech.kt": "b2c69894e56116bfd1eae2537475229c01e548389afe9d379ae07a6c3b689e96",
+    "scripts/tests/test_learning_conversation_contract.py": "6752c8d0ca9f1ba8880fb9cd87e74365322d87e9b1fecf06a1d0766dc0574568",
+    "scripts/tests/test_local_recognition_contract.py": "64cf7441fb51947513fcfd637200d19d6ca8ad65bcfe2b87fcf1c078888c28ac",
+    "tools/auto_install/LumoLearningConversation.kt": "f3a09318752f819e65be5c8de7486dba1287ae71b5ae5831aed17d5f298904fc",
+    "tools/auto_install/LumoLocalRecognition.kt": "637ef475067f234ec401225059cb3cf73e6bc81367ea1f9ea010ff0ee58ddc65",
+    "tools/auto_install/MainActivity.kt": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2"
+  },
+  "after_sha256": {
+    "lib/core/lumo_speech_listener.dart": "c05c85d68b95b77732bb48d52d371baec5516b189477813ab36c46f2c3d0c9fb",
+    "scripts/tests/fixtures/local_recognition/Activity.kt": "6c0d5f7f4aaa4da67ca9730bd93f8a1f2104db379361892704c975e2ce0f09ba",
+    "scripts/tests/fixtures/local_recognition/Channel.kt": "0ac630e1b4d8ea09fcfeb00e5739979876d25ccfbcc43f7b5486ed87da06c5c2",
+    "scripts/tests/fixtures/local_recognition/Intent.kt": "5c594ea8965ef572e8ccbb1e59554b58d3eca5466df2e4a7e8057ba01d96e8f3",
+    "scripts/tests/fixtures/local_recognition/LocalRecognitionContract.kt": "8c19d43822337767829fdbab7c24718bcd8903287c2f243174190c3115324d5a",
+    "scripts/tests/fixtures/local_recognition/Manifest.kt": "3290f83d05529ba831fc6e443f8c10ae5a7a8756f541cc08ea2149caa23e907c",
+    "scripts/tests/fixtures/local_recognition/Os.kt": "290219384d127060aaf5c001be25b3e8d942421d9e6bad2e83ef765382fcfac0",
+    "scripts/tests/fixtures/local_recognition/PackageManager.kt": "8ea1de839ad2dc5035c6038c45bf3691dfc3e8c87c6d82397bb3030790370840",
+    "scripts/tests/fixtures/local_recognition/Speech.kt": "b2c69894e56116bfd1eae2537475229c01e548389afe9d379ae07a6c3b689e96",
+    "scripts/tests/test_learning_conversation_contract.py": "6752c8d0ca9f1ba8880fb9cd87e74365322d87e9b1fecf06a1d0766dc0574568",
+    "scripts/tests/test_local_recognition_contract.py": "64cf7441fb51947513fcfd637200d19d6ca8ad65bcfe2b87fcf1c078888c28ac",
+    "tools/auto_install/LumoLearningConversation.kt": "f3a09318752f819e65be5c8de7486dba1287ae71b5ae5831aed17d5f298904fc",
+    "tools/auto_install/LumoLocalRecognition.kt": "637ef475067f234ec401225059cb3cf73e6bc81367ea1f9ea010ff0ee58ddc65",
+    "tools/auto_install/MainActivity.kt": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2"
+  },
+  "android_jar": "/workspace/scratch/4b4db79c455b/toolchain/sdk/platforms/android-36/android.jar",
+  "flutter_jar": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/artifacts/engine/android-x64/flutter.jar",
+  "scope": "Real production source compiled against existing Android36/Flutter JAR; JVM boundary tests do not establish device audio or OS service behavior"
+}

@@ -19,9 +19,18 @@ test cases have passed; these are not device tests. The new bundletool helper
 is ready to measure a real APKS but no actual LUMO Play size has been measured.
 The stale 2110 reservation is corrected from immutable original evidence.
 
-Next steps: finish transport-entrypoint and game-route checks, read the final
-Team B PR578 handoff again, selectively integrate its PR575 prerequisite and
-tested changes, then create the shared source/PCK checkpoint. Keep the optional
+PR575 at `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3` is now merged without
+conflicts from the confirmed common base `2f8c667`. The complete Flutter
+lib/test/assets/pubspec/lock scope is Git-identical to that prerequisite.
+All 677 original assets were independently blob-checked and reused locally.
+Offline locked dependency setup passed. A new integrated Flutter test has not
+started: the 2 GiB available-memory precheck blocked it; those attempts are not
+test failures or passes. See WORKSHOP_PR575_INTEGRATION.md.
+
+Next steps: finish transport-entrypoint and game-route fixes, read the final
+Team B PR578 handoff again and integrate its tested changes, run the pending
+affected Flutter tests when capacity permits, then create the shared source/PCK
+checkpoint. Keep the optional
 Kart-film checkpoint separate while its required action film is absent.
 Exact 4.6.3 and original native evidence are recovered; the large PCK has not
 been downloaded in the capacity-constrained shared environment. Do not remove

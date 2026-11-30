@@ -27,7 +27,7 @@ claimed. Both teams read the latest counterpart handoff before integration.
 | Native games, game return, persistence, runtime and visual QA | A games | Repair confirmed reset coverage defect; review seated-driver fix |
 | Android, AAB/APK, native libraries and signing | A Android | Connect proven local build path to Play builder; preserve verifier gates |
 | Build capacity, Render, artifact recovery and GitLab parity | A production | Reuse exact original artifacts; no paid changes or destructive redeploy |
-| Learning content, workshop, grading and pedagogy | B1 | Includes review of existing learning PR575, not yet integrated here |
+| Learning content, workshop, grading and pedagogy | B1 | PR575 prerequisite integrated into A; final B work still awaits handoff |
 | Baby LUMO, tutor, learning interaction and child-safe fallback | B2 | Preserve profiles, journal and writing trainer; coordinate native changes |
 | Data-flow, licenses, privacy and store content | B3 | Evidence-bound documents and genuine screenshots from final candidate |
 
@@ -45,7 +45,7 @@ does not require Heinz to approve routine reversible implementation choices.
 | Delivered preview 2110 native | `9616e292c468cea6022351d0eae527248b30d3bf` | Existing native baseline |
 | Host PR574 | `083b11b39b15cba265f6ccdad4113b974349ef5e` | Output budget changes present in baseline |
 | Host PR577 | `7c2e5b045c1f198fe418792fbb5779237269cc6b` | Production documentation present in baseline |
-| Host PR575 | `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3` | Learning extension: Team B review, not assumed integrated |
+| Host PR575 | `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3` | Conflict-free source integration in A; independent new Flutter run blocked before launch by available memory |
 | Host PR571 | `3b180b0e0f02fc0e893f2c04c1a6adf96714b7a3` | Black Kart handoff: matching native film remains absent; not integrated |
 | Host PR578 | `8046097e3bce3f1fb9852cac851163b7e385e78d` | Observed Team B work snapshot on PR575; final handoff/testing still in progress |
 | Host PR573 | `cd0f473ef172707299dfc5d5035892950e0bfe3f` | Continuity delta: review before integration |

@@ -282,6 +282,7 @@ const _workshopGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-place",
+    model: WorkshopModels.placeValue,
     grade: 2,
     subject: "Mathematik",
     unit: "Zehner und Einer",
@@ -306,6 +307,24 @@ const _workshopGuides = <WorkshopGuide>[
     challenge: "Welche Zahl besteht aus fünf Zehnern und zwei Einern?",
     answers: ["52", "zweiundfünfzig"],
     answerExplanation: "Fünf Zehner sind 50. Zwei Einer dazu ergeben 52.",
+    alternativeSteps: [
+      WorkshopStep(
+          "Dasselbe mit losen Einern",
+          "Öffne bei 34 eine Zehnerstange. Jetzt siehst du zwei Zehner und vierzehn Einer. Der Wert bleibt 34.",
+          ["3 Zehner + 4 Einer", "2 Zehner + 14 Einer"]),
+      WorkshopStep(
+          "Wieder bündeln und prüfen",
+          "Bündle zehn der vierzehn Einer wieder. Aus 20 + 14 wird 30 + 4. Beide Wege zeigen dieselbe Zahl.",
+          ["20 + 14 = 34", "30 + 4 = 34"]),
+    ],
+    responseHints: [
+      WorkshopResponseHint(
+          answers: ["25", "fünfundzwanzig"],
+          message: "25 hat zwei Zehner und fünf Einer. Gefragt sind fünf Zehner und zwei Einer. Prüfe, welche Ziffer zu welcher Stelle gehört."),
+      WorkshopResponseHint(
+          answers: ["7", "sieben"],
+          message: "Du hast fünf Bündel und zwei einzelne Teile. Jedes Zehnerbündel zählt aber zehn: fünf Zehner haben zusammen den Wert 50."),
+    ],
   ),
   WorkshopGuide(
     id: "guide-g2-times",

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
+import '../widgets/lumo_place_value_workshop.dart';
 import 'learning_manipulatives.dart';
 import 'learning_workshop_model_definitions.dart';
 
@@ -22,10 +23,13 @@ const _strong = TextStyle(
 const _actionText =
     TextStyle(fontFamily: 'Nunito', fontSize: 16, fontWeight: FontWeight.w800);
 
-/// A local experiment, independent of every profile, answer and reward writer.
+/// A local experiment with no writes to shared profiles, answers or rewards.
 /// Keep-alive preserves the child's arrangement while the guide is scrolled.
 class WorkshopVisualModel extends StatefulWidget {
-  const WorkshopVisualModel({super.key, required this.definition});
+  const WorkshopVisualModel({
+    super.key,
+    required this.definition,
+  });
   final WorkshopModelDefinition definition;
 
   @override
@@ -75,6 +79,12 @@ class _WorkshopVisualModelState extends State<WorkshopVisualModel>
         KeyedSubtree(
           key: ValueKey((model, _reset)),
           child: switch (model) {
+            WorkshopPlaceValueModel definition => LumoPlaceValueWorkshop(
+                number: definition.number,
+                reduceMotion: true,
+                // Local feedback stays in memory; no profile callback is set.
+                sounds: false,
+              ),
             WorkshopBridgeModel definition =>
               _BridgeExplorer(model: definition),
             WorkshopGroupsModel definition =>

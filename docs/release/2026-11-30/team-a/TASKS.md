@@ -11,7 +11,7 @@ Working status, 30 November 2026. This is not a complete product audit yet.
 | A-005 | P1 | Exact 2110 host/native commits unavailable in connected GitLab projects | Direct get_commit returned 404; Git transport credentials unavailable locally; exact synchronization pending |
 | A-006 | P0 release gate | Intended Play upload signing unavailable in this execution environment | Original signing preflight fails on four missing LUMO_PLAY_* inputs; existing global signing status unknown |
 | A-007 | P0 release gate | Final APK/AAB-derived Android installation, update, offline, fold and 16K runtime tests | Not executed; local emulator/AVD/KVM unavailable at initial inspection |
-| A-008 | P1 | Relevant open PRs remain separate | Current heads inventoried; selective integration and dependencies pending |
+| A-008 | P1 | Relevant open PRs remain separate | PR575 prerequisite merged without conflicts and source-bound; new Flutter rerun blocked before launch by shared RAM. Other deltas remain scoped separately |
 | A-009 | P0 release gate | Complete integrated source and final package with Team B work | PR578 observed at 8046097 on PR575; handoff still in progress. Re-read frozen handoff before integration; no whole-product completion claimed |
 | A-010 | P1 | Recover exact existing native candidate and engine | Exact 4.6.3 engine and original native proof archive recovered and hashed. Large PCK not yet rematerialized; complete source/import validation still required before reuse |
 | A-011 | P1 | Previous temporary Render delivery currently not ready | Live health returned ready=false; restore only verified original bytes, do not rebuild merely for transfer |
@@ -24,6 +24,8 @@ Working status, 30 November 2026. This is not a complete product audit yet.
 | A-018 | P1 integration | Optional new Kart opening depends on absent action film | Native a007bbf3 requires missing lumo_kart_action_v1.ogv. Host571 not activated; existing launch preserved. Complete media and native/Android tests required |
 | A-019 | P1 provenance | Historical version register still calls 2110 an unbuilt reservation | Corrected from immutable original package/provenance reports at4231478; no new version or fresh binary/device verification claimed |
 | A-020 | P0 release gate | Team B leaves external AI/task/speech transport suitability or candidate blocking open | Entrypoint audit in progress against exact source; no provider approval or effective release lock inferred from default-off preferences |
+| A-021 | P1 | Native games hub can enter World without the host's World learning-mission return flow | Actual unchanged JVM/plugin path reproduces rejection; bounded Hub-to-host regular World-entry fix in progress. Existing mission checks must remain strict |
+| A-022 | P1 verification | Confirm microphone input does not silently choose an online recognizer | Existing on-device-only code confirmed; 4 existing tests pass with actual API36/Flutter-JAR compile and 50+81 JVM boundary checks. Real device/OS service remains untested |
 
 Severity distinguishes an implementation defect from a required release gate.
 Missing runtime evidence does not itself prove a runtime defect. Missing local

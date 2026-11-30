@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-30T20:56:11.436439+00:00",
+  "memory": {
+    "MemTotal": "10206472 kB",
+    "MemAvailable": "1561048 kB",
+    "SwapTotal": "0 kB"
+  },
+  "freeBytes": {
+    "/tmp": 861016064,
+    "/dev/shm": 5051912192,
+    "/workspace": 139239424
+  }
+}

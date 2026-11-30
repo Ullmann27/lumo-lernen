@@ -4,6 +4,7 @@ import 'learning_lab_catalog.dart';
 import 'learning_workshop_model_definitions.dart';
 
 part 'learning_workshop_guides.dart';
+part 'learning_workshop_continuity_guides.dart';
 
 enum WorkshopKind { guided, explanation, interactive, activity, practice }
 
@@ -12,6 +13,14 @@ class WorkshopStep {
   final String title;
   final String text;
   final List<String> model;
+}
+
+/// A response-specific explanation, never a diagnosis of the learner.
+class WorkshopResponseHint {
+  const WorkshopResponseHint({required this.answers, required this.message});
+
+  final List<String> answers;
+  final String message;
 }
 
 /// Authored local guidance; reading or self-checking never awards mastery.
@@ -31,6 +40,8 @@ class WorkshopGuide {
     this.caseSensitive = false,
     this.extension = false,
     this.model,
+    this.alternativeSteps = const [],
+    this.responseHints = const [],
   });
 
   final String id, subject, unit, title, goal, mistake, challenge;
@@ -40,23 +51,38 @@ class WorkshopGuide {
   final List<String> answers;
   final bool caseSensitive, extension;
   final WorkshopModelDefinition? model;
+  final List<WorkshopStep> alternativeSteps;
+  final List<WorkshopResponseHint> responseHints;
+
+  String _clean(String value) {
+    var result = value.trim().replaceAll(RegExp(r'\s+'), ' ');
+    // An optional sentence ending should not invalidate a vocabulary or
+    // content answer. Writing checks retain their exact punctuation.
+    if (!caseSensitive && RegExp(r'[A-Za-zÀ-ÿ0-9]').hasMatch(result)) {
+      result = result.replaceFirst(RegExp(r'[.!?]+$'), '').trim();
+    }
+    return caseSensitive ? result : result.toLowerCase();
+  }
 
   bool accepts(String input) {
-    String clean(String value) {
-      var result = value.trim().replaceAll(RegExp(r'\s+'), ' ');
-      // An optional sentence ending should not invalidate a vocabulary or
-      // content answer. Writing checks retain their exact punctuation.
-      if (!caseSensitive && RegExp(r'[A-Za-zÀ-ÿ0-9]').hasMatch(result)) {
-        result = result.replaceFirst(RegExp(r'[.!?]+$'), '').trim();
-      }
-      return result;
-    }
-
-    final value = clean(input);
+    final value = _clean(input);
     if (value.isEmpty) return false;
-    return answers.any((answer) => caseSensitive
-        ? clean(answer) == value
-        : clean(answer).toLowerCase() == value.toLowerCase());
+    return answers.any((answer) => _clean(answer) == value);
+  }
+
+  String? explanationForError(String input) {
+    if (accepts(input)) return null;
+    final value = _clean(input);
+    if (value.isEmpty) {
+      return 'Schreibe zuerst deine Antwort. Du kannst vorher den Hinweis '
+          'ansehen.';
+    }
+    for (final hint in responseHints) {
+      if (hint.answers.any((answer) => _clean(answer) == value)) {
+        return hint.message;
+      }
+    }
+    return mistake;
   }
 }
 
@@ -125,7 +151,10 @@ class WorkshopCatalog {
       .replaceAll(RegExp(r'\bbruche\b'), 'bruch')
       .trim();
 
-  static const guides = _workshopGuides;
+  static const guides = <WorkshopGuide>[
+    ..._workshopGuides,
+    ..._continuityMathGuides,
+  ];
 
   static List<WorkshopEntry> forGrade(int grade, {required int enrolledGrade}) {
     final selected = grade.clamp(1, 4);

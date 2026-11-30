@@ -214,6 +214,62 @@ class _LearningWorkshopGuideScreenState
                         ],
                       ),
                     ),
+                    if (guide.alternativeSteps.isNotEmpty) ...[
+                      const SizedBox(height: 18),
+                      ExpansionTile(
+                        key: const ValueKey('workshop-alternative-path'),
+                        maintainState: true,
+                        minTileHeight: 56,
+                        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+                        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                        textColor: ink,
+                        collapsedTextColor: ink,
+                        iconColor: LumoVisualTokens.cyanBright,
+                        collapsedIconColor: LumoVisualTokens.cyanBright,
+                        title: const Text('Ein anderer Lösungsweg',
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w800)),
+                        children: [
+                          for (final alternative in guide.alternativeSteps)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Text(alternative.title,
+                                      style: const TextStyle(
+                                          color: ink,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w800)),
+                                  const SizedBox(height: 6),
+                                  Text(alternative.text,
+                                      style: const TextStyle(
+                                          color: secondary,
+                                          fontSize: 17,
+                                          height: 1.45)),
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      for (final part in alternative.model)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 4, vertical: 6),
+                                          child: Text(part,
+                                              style: const TextStyle(
+                                                  color: LumoVisualTokens.cyanBright,
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.w700)),
+                                        ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 24),
                     const Text('Jetzt probierst du es',
                         style: TextStyle(
@@ -272,7 +328,11 @@ class _LearningWorkshopGuideScreenState
                     ]),
                     if (_hintShown || _correct == false) ...[
                       const SizedBox(height: 12),
-                      Text(guide.mistake,
+                      Text(_correct == false
+                              ? guide.explanationForError(_answer.text) ??
+                                  guide.mistake
+                              : guide.mistake,
+                          key: const ValueKey('workshop-error-explanation'),
                           style: const TextStyle(
                               color: Color(0xFFFFD182),
                               fontSize: 17,

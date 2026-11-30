@@ -1,0 +1,59 @@
+{
+  "scope": "Original preparation and blocked-before-test receipts; repeated identical source manifests stored once. No new Flutter test executed.",
+  "files": [
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration/capacity-after-block.json",
+      "savedPath": "attempt-1/capacity-after-block.json",
+      "bytes": 256,
+      "sha256": "4e4d7b146ce7c3ec0d4c2c114ba9fb4faf5687766bc8b77f659be70b41fb0142"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration/execution.json",
+      "savedPath": "attempt-1/execution.json",
+      "bytes": 652,
+      "sha256": "a6fac56a8fcda74029d6fc0c6e61b29cef03d2a179fad1c3515de6ae3adb0c12"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration/source-before.json",
+      "savedPath": "source-before.json",
+      "bytes": 217390,
+      "sha256": "d031d60426c47f7221e16b433f25071b4e89fff3e94b8eba0fcd17438064bac4"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-attempt-2/execution.json",
+      "savedPath": "attempt-2/execution.json",
+      "bytes": 1782,
+      "sha256": "6145433fd03e95f9c9b35b14b45c1cf3cdef2eda9bcd95b1decfc8682d8ae393"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-attempt-2/pub-get-offline.json",
+      "savedPath": "attempt-2/pub-get-offline.json",
+      "bytes": 401,
+      "sha256": "0b2493a0a27b1dd4d1c3ef875d51dafdaa2254db47c930fef49373a415d559c7"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-attempt-2/pub-get-offline.log",
+      "savedPath": "attempt-2/pub-get-offline.log",
+      "bytes": 68,
+      "sha256": "d4cb7a3c68b4133b4f6e58c67ff5bfd13725d8021e930388cdc98da8a575919d"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-attempt-2/source-before.json",
+      "savedPath": "source-before.json",
+      "bytes": 217390,
+      "sha256": "d031d60426c47f7221e16b433f25071b4e89fff3e94b8eba0fcd17438064bac4"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-run/execution.json",
+      "savedPath": "attempt-3/execution.json",
+      "bytes": 1111,
+      "sha256": "939778d3ac25c9a161699e8b2d8a4eeed5f0891d19d0135b94e62a38399feec8"
+    },
+    {
+      "originalPath": "/tmp/lumo-release-a-20261130/root-evidence/workshop-integration-run/source-before.json",
+      "savedPath": "source-before.json",
+      "bytes": 217390,
+      "sha256": "d031d60426c47f7221e16b433f25071b4e89fff3e94b8eba0fcd17438064bac4"
+    }
+  ]
+}
