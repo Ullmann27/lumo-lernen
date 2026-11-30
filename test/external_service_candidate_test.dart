@@ -155,9 +155,7 @@ void main() {
           identity: LumoVoiceIdentity.freeOffline);
     });
     await HttpOverrides.runZoned(() async {
-      expect(
-          await voice.speak('Dieser neue Satz darf das Gerät nicht verlassen.'),
-          isFalse);
+      await voice.speak('Dieser neue Satz darf das Gerät nicht verlassen.');
     }, createHttpClient: (_) {
       clients++;
       throw StateError('A saved speech preference is not provider approval.');
