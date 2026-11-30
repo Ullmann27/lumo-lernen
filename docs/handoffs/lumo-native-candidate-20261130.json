@@ -21,7 +21,13 @@
     "governance_commit": "ee0fb1d3c5c785d6450e21f26b2d81f03dc1dab5",
     "transport_adapter_commit": "e764a33f14f4d567cd38bed5723ef72de8121267",
     "active_native_pin_changed": false,
-    "native_acceptance_activated": false
+    "native_acceptance_activated": false,
+    "verifier_core_sha256": "bf20e3f1e7a754c7bcb7fcaa1aa2d54e714472ea049470180e31729d65d89307",
+    "local_gate_regressions": {
+      "status": "PASS",
+      "tests": 58,
+      "scope": "Verifier and publication boundaries only; no native or Android acceptance"
+    }
   },
   "protected_gitlab_host_candidate": {
     "project_id": 88341389,
@@ -55,7 +61,7 @@
     "The full fleet driver/hull verification reports violations in all 648 evaluated samples.",
     "No complete first-provider and independent second-provider proof archives exist for this checkpoint.",
     "The GitLab-only host product candidate must be preserved and its reviewed improvements returned to GitHub.",
-    "The native provider producer and shared verifier compatibility must be fully tested together before handoff activation."
+    "The native producer still needs actual complete GitHub and fresh GitLab execution; 58 local Host gate regressions do not establish product acceptance."
   ],
   "required_next_evidence": [
     "A final immutable canonical native commit and tree.",

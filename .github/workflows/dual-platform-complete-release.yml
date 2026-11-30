@@ -37,7 +37,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
-      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      GITLAB_TOKEN: ${{ secrets.LUMO_GITLAB_READ_TOKEN || secrets.GITLAB_TOKEN }}
       SOURCE_COMMIT: ${{ inputs.source_commit }}
       GITHUB_QA_RUN: ${{ inputs.github_run_id }}
       GITLAB_QA_PROJECT: ${{ inputs.gitlab_project_id }}
