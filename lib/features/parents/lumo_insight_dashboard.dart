@@ -31,6 +31,8 @@ import '../report/learning_guidance_panel.dart';
 import '../report/learning_route_launcher.dart';
 import '../report/lernbericht_screen.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
+import '../settings/local_lumo_help_notice.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/premium/lumo_empty_error_state.dart';
 import '../../widgets/design/lumo_design_system.dart';
@@ -147,8 +149,8 @@ class _LumoInsightDashboardState extends State<LumoInsightDashboard> {
                     final data = snapshot.data;
                     if (data == null) {
                       return _notLoaded(
-                          loading: snapshot.connectionState !=
-                              ConnectionState.done);
+                          loading:
+                              snapshot.connectionState != ConnectionState.done);
                     }
                     return _content(data);
                   },
@@ -206,7 +208,8 @@ class _LumoInsightDashboardState extends State<LumoInsightDashboard> {
           // Themenübersicht aus den Themenzählern. Ohne Zähler, aber mit
           // Protokollantworten (z. B. Elternaufgaben) stünde dort fälschlich
           // „Noch keine Daten“; dann trägt „Auf einen Blick“ die Auswertung.
-          if (data.dna.skillObservations.isNotEmpty || data.metrics.isEmpty) ...[
+          if (data.dna.skillObservations.isNotEmpty ||
+              data.metrics.isEmpty) ...[
             LumoInsightHeatmap(entries: data.dna.skillObservations),
             const SizedBox(height: 16),
           ],
@@ -239,8 +242,10 @@ class _LumoInsightDashboardState extends State<LumoInsightDashboard> {
       // sie für einen anderen Bildschirm schon geladen hat.
       await owner.profile.load();
       final attempts = await app.attemptLog.load(studentId: owner.logStudentId);
-      if (!mounted || !identical(app, widget.appState) ||
-          generation != app.profileGeneration || !app.canUseLearningLease(owner)) {
+      if (!mounted ||
+          !identical(app, widget.appState) ||
+          generation != app.profileGeneration ||
+          !app.canUseLearningLease(owner)) {
         return null;
       }
       final asOf = DateTime.now();
@@ -851,6 +856,12 @@ class _LumoInsightDashboardState extends State<LumoInsightDashboard> {
   }
 
   Widget _aiAnalysisSection(LearningDna dna) {
+    if (LumoExternalServicePolicy.current.isCandidateLocked) {
+      return const Padding(
+        padding: EdgeInsets.all(14),
+        child: LocalLumoHelpNotice(),
+      );
+    }
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(

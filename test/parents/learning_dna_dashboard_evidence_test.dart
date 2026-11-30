@@ -15,6 +15,8 @@ import 'package:lumo_lernen/features/parents/lumo_insight_dashboard.dart';
 import 'package:lumo_lernen/features/parents/widgets/lumo_insight_heatmap.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/authorized_loopback_transport.dart';
+
 const boundaryKey = ValueKey('dna-evidence-capture');
 Future<void> frames(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
@@ -53,7 +55,7 @@ void main() {
           ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf')))
         .load();
   });
-  testWidgets(
+  authorizedLoopbackWidgetTest(
       'live dashboard replaces profile evidence and preserves AI permission',
       (tester) async {
     final app = LumoAppState();
@@ -107,7 +109,7 @@ void main() {
     expect(find.text('50% · 1 von 2 Antworten richtig'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets(
+  authorizedLoopbackWidgetTest(
       'observations show counts at large text size across phone and inner display widths',
       (tester) async {
     tester.view.devicePixelRatio = 1;

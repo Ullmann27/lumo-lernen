@@ -37,8 +37,12 @@ Future<bool> launchLumo3D(
   String? kartFriendGhost,
   Map<String, Object>? worldLearningReceipt,
   ValueChanged<Map<String, Object?>>? onWorldMission,
+  ValueChanged<LearningProfileLease>? onWorldHubRequest,
 }) async {
   if (!context.mounted || appState?.resetting == true) return false;
+  if (onWorldHubRequest != null && (scene != 'games' || appState == null)) {
+    return false;
+  }
   if ((worldLearningReceipt != null || onWorldMission != null) &&
       scene != 'world') {
     return false;
@@ -312,6 +316,17 @@ Future<bool> launchLumo3D(
       final mission =
           parseWorldMission(response?['worldMission'], grade: launchGrade);
       if (mission != null) onWorldMission(mission);
+    }
+    // The hub requests navigation only. World creates its own host session
+    // through the existing caller, which retains this captured profile lease.
+    if (scene == 'games' &&
+        destination == 'games' &&
+        response?.length == 2 &&
+        response?['openGame'] == 'world' &&
+        onWorldHubRequest != null &&
+        owner != null &&
+        currentOwner()) {
+      onWorldHubRequest(owner);
     }
     return true;
   } on NativeProfileKeyException catch (error) {

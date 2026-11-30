@@ -14,6 +14,10 @@ import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 
 class DeferredLessonProxy extends LumoAiProxyClient {
+  // This fixture supplies an approved response without using a transport.
+  @override
+  bool isConfigured(AppSettings settings) => settings.aiProxyEnabled;
+
   final replies = <Completer<LumoAiProxyResponse>>[];
   final requests = <LumoSpeechCancellation?>[];
   @override
@@ -153,7 +157,10 @@ void main() {
   test('Chat4 wording requests slower reading through the current task owner',
       () async {
     bus.publishTask(task(explaining: true));
-    for (final phrase in ['Nicht so schnell bitte', 'Das geht mir zu schnell']) {
+    for (final phrase in [
+      'Nicht so schnell bitte',
+      'Das geht mir zu schnell'
+    ]) {
       final reply = await conversation.ask(phrase);
       expect(reply.source, 'local_lesson_slower', reason: phrase);
       expect(bus.learningAction.value?.action, LumoLearningAction.slower);
@@ -194,7 +201,8 @@ void main() {
     expect(denied.source, 'local_action_unavailable');
     expect(denied.reply, isNot(contains('zehn Plätze')));
     expect(bus.learningPresentation.value, isNull);
-    expect(LumoLearningDialogueIntent.parse('Bitte Schritt zwei', null), isNull);
+    expect(
+        LumoLearningDialogueIntent.parse('Bitte Schritt zwei', null), isNull);
     expect(LumoLearningDialogueIntent.parse('Nicht anders zeigen', task()),
         isNull);
   });
@@ -338,8 +346,8 @@ void main() {
     expect((await conversation.ask('Noch einmal')).reply, isNot(why.reply));
     // The same task, once completed, does not repeat its old explanation.
     bus.publishTask(task(step: 'helped', answering: false));
-    expect((await conversation.ask('Nochmal')).reply,
-        contains('abgeschlossen'));
+    expect(
+        (await conversation.ask('Nochmal')).reply, contains('abgeschlossen'));
     // Another task never repeats help about the previous one.
     bus.publishTask(task(explaining: true));
     await conversation.ask('Warum zuerst zwei?');
@@ -372,8 +380,8 @@ void main() {
       'Keinen Tipp bitte',
       'Ohne Hilfe',
     ]) {
-      expect(LumoLearningDialogueIntent.parse(phrase, current)?.declinesHelp,
-          true,
+      expect(
+          LumoLearningDialogueIntent.parse(phrase, current)?.declinesHelp, true,
           reason: phrase);
     }
     for (final phrase in [
@@ -389,7 +397,8 @@ void main() {
     expect(LumoLearningDialogueIntent.parse('Hilf mir bitte', current)?.action,
         LumoLearningAction.hint);
     expect(
-        LumoLearningDialogueIntent.parse('Ich möchte es allein versuchen', null),
+        LumoLearningDialogueIntent.parse(
+            'Ich möchte es allein versuchen', null),
         isNull);
   });
 
@@ -405,8 +414,7 @@ void main() {
     expect(unclear.source, 'local_clarify');
     expect(unclear.reply, contains('Was genau meinst du?'));
     expect(bus.learningPresentation.value, isNull);
-    expect(bus.learningAction.value?.action,
-        isNot(LumoLearningAction.explain));
+    expect(bus.learningAction.value?.action, isNot(LumoLearningAction.explain));
     expect(bus.learningAction.value?.candidate, isNull);
     expect(app.state.solved, isEmpty);
     expect(app.state.stars, 0);
@@ -432,7 +440,8 @@ void main() {
     expect(single.source, 'local_clarify');
     expect(single.reply, startsWith('Was genau meinst du?'));
     expect(LumoLearningDialogueIntent.isAmbiguousReference('Diese zwei'), true);
-    expect(LumoLearningDialogueIntent.isAmbiguousReference('Das ist 13'), false);
+    expect(
+        LumoLearningDialogueIntent.isAmbiguousReference('Das ist 13'), false);
     expect(
         LumoLearningDialogueIntent.isAmbiguousReference('Die Antwort ist 13'),
         false);

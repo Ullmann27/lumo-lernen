@@ -43,6 +43,8 @@ class AppSettings {
 
   /// Parent-controlled transfer of the currently spoken text to the Sulafat TTS server.
   final bool cloudVoiceEnabled;
+  // Saved consent is preserved for migration. It cannot override the separate
+  // candidate/provider policy enforced before any online voice request.
 
   /// Adult assent to the local model's use terms. Never grants cloud, camera,
   /// microphone or premium consent; older saved settings safely default false.
@@ -218,12 +220,18 @@ class AppSettings {
     // Dart normalizes an explicit :0 away for unknown URI schemes. Parse the
     // authority as HTTPS first so an invalid port cannot turn into a default.
     final uri = Uri.tryParse(value.replaceFirst(securePrefix, 'https://'));
-    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty ||
-        uri.userInfo.isNotEmpty || uri.hasQuery || uri.hasFragment ||
+    if (uri == null ||
+        uri.scheme != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        uri.hasQuery ||
+        uri.hasFragment ||
         (uri.hasPort && (uri.port < 1 || uri.port > 65535))) {
       return '';
     }
-    return uri.replace(scheme: 'wss', path: uri.path.isEmpty ? '/ws' : uri.path).toString();
+    return uri
+        .replace(scheme: 'wss', path: uri.path.isEmpty ? '/ws' : uri.path)
+        .toString();
   }
 
   static bool _bool(dynamic value, {required bool fallback}) =>

@@ -68,6 +68,7 @@ internal class CardsLifecycleHeartbeat(
 /** Godot is part of this APK. Its engine has an isolated process for repeatable launches. */
 class LumoGameActivity : GodotActivity() {
     @Volatile private var returning = false
+    private var returningToWorld = false
     private var cardsEdgeToEdge = false
     @Volatile private var launchOptions = "{}"
     @Volatile private var learningSpeech: LumoLearningSpeech? = null
@@ -251,13 +252,29 @@ class LumoGameActivity : GodotActivity() {
     private fun callerReturnSession(): String? = try {
         val options = org.json.JSONObject(launchOptions)
         intent.getStringExtra(GameEventStore.CALLER_RETURN_SESSION)?.takeIf {
-            options.optString("game") in setOf("learning", "cards", "world") &&
+            options.optString("game") in setOf("learning", "cards", "world", "games") &&
                 options.optString("sessionId") == it && GameEventStore.validCallerSession(it)
         }
     } catch (_: Exception) { null }
 
     @Synchronized
     fun returnToLearningApp(destination: String, learningResult: String? = null, worldMission: String? = null): Boolean {
+        return finishReturn(destination, learningResult, worldMission)
+    }
+
+    /** A hub navigation request is not a school mission or a learning result. */
+    @Synchronized
+    fun requestWorldFromHub(session: String): Boolean {
+        val options = try { org.json.JSONObject(launchOptions) } catch (_: Exception) { return false }
+        if (options.optString("game") != "games" || callerReturnSession() != session) return false
+        if (returning) return returningToWorld
+        return finishReturn("games", openWorld = true)
+    }
+
+    // Both entry points hold the Activity monitor. Retain the original
+    // durable return, UI-thread result and isolated-process shutdown order.
+    private fun finishReturn(destination: String, learningResult: String? = null,
+                             worldMission: String? = null, openWorld: Boolean = false): Boolean {
         if (returning) return true
         val target = if (destination == "learn") "learn" else "games"
         val callerSession = callerReturnSession()
@@ -268,6 +285,7 @@ class LumoGameActivity : GodotActivity() {
             return false
         }
         returning = true
+        returningToWorld = openWorld
         learningSpeech?.stop()
         learningConversation?.stop()
         runOnUiThread {
@@ -280,6 +298,7 @@ class LumoGameActivity : GodotActivity() {
             // Holo-Lernraum: geprüfte Zusammenfassung für die Aufgabe in Flutter.
             if (learningResult != null) result.putExtra("learningResult", learningResult)
             if (worldMission != null && target == "learn") result.putExtra("worldMission", worldMission)
+            if (openWorld) result.putExtra("openGame", "world")
             setResult(Activity.RESULT_OK, result)
             finish()
             // Android receives finish/result first. Kill only :lumo_game, never Flutter.
@@ -302,6 +321,9 @@ class LumoHostPlugin(engine: Godot, private val host: LumoGameActivity) : GodotP
 
     @UsedByGodot
     fun getLaunchOptions(): String = host.options()
+
+    @UsedByGodot
+    fun requestWorldFromHub(session: String): Boolean = host.requestWorldFromHub(session)
 
     @UsedByGodot
     fun speakLearning(payload: String): Boolean = host.speakLearning(payload)

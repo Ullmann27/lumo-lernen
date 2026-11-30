@@ -440,7 +440,7 @@ class _LumoAgentContentState extends State<LumoAgentContent>
   @override
   Widget build(BuildContext context) {
     final settings = widget.appState.state.settings;
-    final proxyReady = settings.aiProxyEnabled && _verifiedCloudReply;
+    final proxyReady = _proxy.isConfigured(settings) && _verifiedCloudReply;
     return LumoSceneBackground(
         scene: LumoScene.learning,
         dimmed: true,
@@ -454,7 +454,7 @@ class _LumoAgentContentState extends State<LumoAgentContent>
                   children: [
                     _AgentHeader(
                         proxyReady: proxyReady,
-                        enabled: settings.aiProxyEnabled,
+                        enabled: _proxy.isConfigured(settings),
                         reduceMotion:
                             settings.reduceAnimations || settings.calmMode,
                         conversation: _conversation,

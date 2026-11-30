@@ -423,7 +423,7 @@ class GameReturnWiringTest(unittest.TestCase):
         # The card table (Sternenstich, Sternenleiter, Lumo-Quartett) keeps its
         # own rules and save in the game. It is opened like Kart and Lumo Lauf:
         # no round token from the app and a normal return to the games section.
-        self.assertIn('.takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world") }', launch)
+        self.assertIn('.takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world", "games") }', launch)
         self.assertNotIn('"invalid_cards"', launch)
         self.assertNotIn('cardsToken', launch)
         self.assertRegex(launch, r'"kart", "jump", "run", "skypost", "puzzle"')
@@ -442,7 +442,8 @@ class GameReturnWiringTest(unittest.TestCase):
         self.assertLess(returning.index('WorldMissionContract.returnRequest('), returning.index('if (!reward(payload))'))
         self.assertIn('WorldMissionContract.receipt(game, options.getInt("grade"), receipt)', main)
         self.assertIn('if (callerOwned && destination == "learn")', main)
-        self.assertIn('options.optString("game") in setOf("learning", "cards", "world")', game)
+        self.assertIn('options.optString("game") in setOf("learning", "cards", "world", "games")', game)
+        self.assertIn('options.optString("game") != "games" || callerReturnSession() != session', game)
 
     def test_native_persists_fallback_before_return_and_retains_process_shutdown(self):
         text = (ROOT / 'tools/auto_install/LumoGameActivity.kt').read_text()

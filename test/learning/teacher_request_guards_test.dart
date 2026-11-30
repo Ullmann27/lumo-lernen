@@ -15,9 +15,11 @@ import 'package:lumo_lernen/features/teacher_mode/lumo_akademie_screen.dart';
 import 'package:lumo_lernen/features/teacher_mode/lumo_teacher_screen.dart';
 
 import '../helpers/lumo_native_audio_harness.dart';
+import '../support/authorized_loopback_transport.dart';
 
 const _delayedReply = 'Mit dieser Antwort lernen wir gemeinsam weiter.';
 const _foreignText = 'Diese Aufnahme gehört zu einer anderen Ansicht.';
+const _teacherEndpoint = 'http://127.0.0.1:48321';
 
 /// Deterministic transport/native-player contracts. The delayed mock continues
 /// returning a response after close(force:true) to test stale-response rejection
@@ -85,7 +87,7 @@ void main() {
       app.updateSettings(AppSettings(
         aiProxyEnabled: aiEnabled,
         aiLearningMode: AiLearningMode.learningHelp,
-        aiProxyUrl: 'https://teacher-guards.invalid',
+        aiProxyUrl: _teacherEndpoint,
         voiceEnabled: voiceEnabled,
         autoReadEnabled: false,
         reduceAnimations: true,
@@ -169,7 +171,8 @@ void main() {
   }
 
   for (final revocation in ['disabled', 'chatOnly', 'readingHelp']) {
-    testWidgets('revoking $revocation cancels and rejects a late teacher reply',
+    authorizedLoopbackWidgetTest(
+        'revoking $revocation cancels and rejects a late teacher reply',
         (tester) async {
       final transport = _DelayedTransport();
       await withTeacher(tester, transport, (app) async {
@@ -196,7 +199,8 @@ void main() {
     }, timeout: const Timeout(Duration(seconds: 30)));
   }
 
-  testWidgets('late teacher response preserves a newer foreign audio owner',
+  authorizedLoopbackWidgetTest(
+      'late teacher response preserves a newer foreign audio owner',
       (tester) async {
     final transport = _DelayedTransport();
     await withTeacher(tester, transport, (app) async {
@@ -220,7 +224,8 @@ void main() {
     }, voiceEnabled: true);
   }, timeout: const Timeout(Duration(seconds: 30)));
 
-  testWidgets('an unchanged current teacher request may read its own answer',
+  authorizedLoopbackWidgetTest(
+      'an unchanged current teacher request may read its own answer',
       (tester) async {
     final transport = _DelayedTransport();
     await withTeacher(tester, transport, (app) async {
@@ -255,10 +260,7 @@ class _GuardClient implements HttpClient {
 
   @override
   Future<HttpClientRequest> postUrl(Uri url) async {
-    if (url.scheme != 'https' ||
-        url.host != 'teacher-guards.invalid' ||
-        url.path != '/chat' ||
-        url.query.isNotEmpty) {
+    if (url != Uri.parse('$_teacherEndpoint/chat')) {
       throw StateError('Unexpected teacher endpoint: $url');
     }
     return _GuardRequest(transport);
@@ -266,6 +268,11 @@ class _GuardClient implements HttpClient {
 
   @override
   set connectionTimeout(Duration? value) {}
+
+  @override
+  set findProxy(String Function(Uri url)? value) {
+    expect(value?.call(Uri.parse('$_teacherEndpoint/chat')), 'DIRECT');
+  }
 
   @override
   void close({bool force = false}) {
@@ -283,6 +290,11 @@ class _GuardRequest implements HttpClientRequest {
 
   @override
   HttpHeaders get headers => _GuardHeaders();
+
+  @override
+  set followRedirects(bool value) {
+    expect(value, isFalse);
+  }
 
   @override
   void write(Object? value) {
