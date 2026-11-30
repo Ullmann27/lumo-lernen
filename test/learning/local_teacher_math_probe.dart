@@ -51,6 +51,7 @@ void main() {
     'Was ist der Umfang eines Quadrats mit Seitenlänge 5 cm?': '20 cm',
     'Fläche Quadrat Seite 5 cm': '25 cm²',
     'Umfang Rechteck Seiten 3 cm und 5 cm': '16 cm',
+    'Umfang Rechteck Seiten 3 cm und 3 cm': '12 cm',
     'Flächeninhalt Rechteck 3 und 5 m': '15 m²',
     'Die Hälfte von 5': '2,5 + 2,5 = 5',
     'Halbiere 8': '4 + 4 = 8',
@@ -64,6 +65,10 @@ void main() {
     check('exact local explanation: ${entry.key}',
         actual != null && actual.contains(entry.value));
   }
+  check(
+      'square-shaped rectangle has no false long/short-side claim',
+      LocalTeacherMath.explain('Umfang Rechteck Seiten 3 cm und 3 cm')!
+          .contains('gegenüberliegende Seiten gleich lang'));
   for (final question in [
     'Umfang Quadrat Seite 2,5 cm',
     'Fläche Quadrat Seite -5',

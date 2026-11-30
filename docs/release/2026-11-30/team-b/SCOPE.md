@@ -1,38 +1,50 @@
-# LUMO Team B – Zuständigkeiten
+# LUMO Team B – Zuständigkeiten und geprüfte Ausgangspunkte
 
-Stand: 30. November 2026, Europe/Vienna. Status: in Bearbeitung.
+Stand: 30. November 2026, Europe/Vienna. Umsetzung und abschließende Teilprüfung.
 
-## Verbindlicher Ausgangspunkt
+## Konkrete Zusammenarbeit
 
-- Repository: https://github.com/Ullmann27/lumo-lernen
-- Basis: `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3`, offener PR #575,
-  `feature/lumo-workshop-continuity-20261130`.
-- Eigener Arbeitszweig: `release/team-b-learning-tutor-store-20261130`.
-- Die Basis enthält 93 Workshop-Führungen. Die Referenz-APK 2110 enthält die
-  späteren Workshop-Commits laut bestehender Übergabe noch nicht.
-- Team A hat seinen vollständigen Parallelauftrag für Team B am 30. November
-  schriftlich bereitgestellt. Die Rollen wurden gegen diesen Auftrag und den
-  vom Nutzer übermittelten Screenshot abgeglichen. Es wird keine direkte
-  Steuerung einer anderen Chat-Sitzung behauptet.
+Heinz hat die Arbeitsteilung mit dem anderen Chat und die Übernahme der übrigen
+Bereiche beauftragt. Der vollständige schriftliche Parallelauftrag von Team A
+wurde gelesen. Drei tatsächlich ausgeführte Fachagenten bearbeiten Lerninhalte,
+Baby LUMO/Tutor und Store-/Datenfluss-/Lizenzunterlagen. Die Koordination erfolgt
+über Dateien und GitHub; es wird kein direkter Livezugriff auf den anderen Chat
+behauptet.
 
-## Aktive Arbeitsteilung
+- Team B: [PR #578](https://github.com/Ullmann27/lumo-lernen/pull/578),
+  `release/team-b-learning-tutor-store-20261130`.
+- Team-B-Basis: `6ca8a0182dd932994e0e6cdadb49e6eb3df894e3`,
+  [Workshop-PR #575](https://github.com/Ullmann27/lumo-lernen/pull/575).
+- Zuletzt gelesener Team-A-Stand: [PR #579](https://github.com/Ullmann27/lumo-lernen/pull/579),
+  `release/team-a-store-readiness-20261130`,
+  `68aa5a25c08ff8d4b3d4d92d3492f1bc4a82f0d8`.
+  Sein PR-Text weist Lerninhalte, Tutor und Storeunterlagen ausdrücklich PR #578 zu.
+- Team As `COORDINATION.md`, `team-a/HANDOFF.md` und `team-a/TASKS.md` wurden an
+  dieser exakten Revision gelesen. Der Dateivergleich zeigte keine überlappenden
+  Änderungen. Diese Momentaufnahme ist kein Nachweis einer ausgeführten Integration.
+  Beleg: `evidence/team-a-coordination.json`.
 
-| Verantwortung | Tatsächlicher Dateibereich | Abnahme |
+## Tatsächlich bearbeitete Bereiche
+
+| Verantwortung | Dateien | Ergebnisumfang |
 | --- | --- | --- |
-| B1 Lerninhalte | `lib/features/learning/lab/learning_workshop_catalog.dart`, neue fachliche Guide-Part-Datei, zugehörige `test/learning/`-Prüfungen | Eindeutige Aufgaben, richtige und falsche Antworten, vorhandene Guides erhalten, fachliche Stichproben und Kataloginventar |
-| B2 Baby LUMO/Tutor | `lib/core/lumo_learning_narration.dart`, `lib/core/lumo_visual_aid_service.dart`, Workshop-Führung, neue Tutor-Karte und zugehörige Tests | Lokaler Hilfeweg, keine unfreigegebene Remote-Bildhilfe, Audio-/Profilbesitz, Lifecycle, Bedienbarkeit |
-| B3 Store/Datenschutz/Lizenzen | `docs/release/2026-11-30/team-b/store/` | Quellengebundene Datenfluss-/Lizenzregister, DE/EN Storetexte, belegte und offene Formularangaben |
-| Koordination | Diese Übergabedateien, gezielte Prüfung und Review | Vollständige Commit-IDs, echte Testprotokolle, gegengeprüfte Änderungen |
+| B1 Lernwerkstatt | `lib/features/learning/lab/learning_workshop_catalog.dart`, neue `learning_workshop_language_guides.dart`, `learning_workshop_german_guides.dart`, `learning_workshop_writing_guides.dart`, fachliche Tests | Vorhandene Architektur und alte Führungen erhalten; neue konkrete Erklärwege, Antwortprüfungen, Rückmeldungen und sieben interaktive Sprachmodelle |
+| B2 Baby LUMO | `lib/core/lumo_learning_narration.dart`, `learning_workshop_guide_screen.dart`, neue `learning_workshop_tutor_card.dart`, zugehörige Tests | Originalfigur, explizite Sprachausgabe, Tempo/Pause/Wiederholung, Profil-/Routen-/Audiobesitz, zugängliche Bedienflächen |
+| B2 Lernhilfe/Transport | `lib/core/lumo_visual_aid_service.dart`, `lib/core/lumo_ai_proxy_client.dart`, Transport-/Datenschutztests | Lokale Bildhilfe, geprüfte Inhalte und begrenzte Kontextdaten; keine behauptete universelle Anonymisierung |
+| B3 Sachunterricht | `learning_workshop_science_guides.dart`, `SCIENCE_GUIDES.md` | Fachlich gegengelesene, lokal nutzbare Beispiele zu den vorhandenen Einheiten |
+| B3 Store | `docs/release/2026-11-30/team-b/store/` | Vollständige Entwürfe, offizielle Quellen, Datenfluss-/Medien-/Lizenzinventare, noch offene externe Voraussetzungen |
+| Koordination/Lehrer | `lib/core/lumo_brain.dart`, neue `lib/domain/learning/local_teacher_math.dart`, `lib/features/teacher_mode/local_teacher_picture.dart`, `lumo_teacher_screen.dart`, dazugehörige Tests | Ganze, eindeutig unterstützte Rechenfragen; originale lokale Bilder; Profil-/Freigabe-/Audiobesitzschutz |
+| Übergabe | `SCOPE.md`, `TASKS.md`, `EVIDENCE.md`, `HANDOFF.md`, `evidence/`, schmale ergänzende Hinweise in `STATUS.md` und `CONTINUE.md` | Nachvollziehbare Quellen, echte Protokolle und Fortsetzung |
 
-Team A behält Android/Gradle/Manifest, Signierung, Version, Lockfiles,
-Werkzeugversionen, Godot/Spiele, native Brücke, zentrale Navigation,
-Produktionsskripte, Gesamtintegration, GitLab-Gegenprüfung und APK/AAB-Lieferung.
-Team B startet keine konkurrierende Produktion und verändert keine fremden
-Arbeitskopien. Gemeinsame Dateianforderungen gehen konkret an Team A.
+## Abgrenzung zu Team A
 
-## Erhaltungsregeln
+Android-/Gradle-/Manifestdateien, Paketkennung, Version, Signierung, Lockfiles,
+SDK-/Engine-Konfiguration, Godot/Spiele, native Brücke, zentrale Navigation,
+Produktionsskripte, finale Quellintegration, GitLab-Gegenprüfung und APK/AAB
+bleiben bei Team A. Team B startet keine konkurrierende Produktion.
 
-Bestehende Profile, Lernstände, Belohnungen, Schreibtrainer und Journal bleiben
-erhalten. Kein Main-Merge, kein Force-Push, kein Austausch der Originalfigur,
-keine neue kostenpflichtige Schnittstelle. Neue Nachweise gelten ausschließlich
-für ihren tatsächlichen Quellstand und Prüfumfang.
+Bestehende Profile, Lernstände, Belohnungen, Schreibtrainer und Journal werden
+nicht ersetzt. Originalressourcen werden eingebunden, nicht umgezeichnet.
+Kein Main-Merge, kein Force-Push, keine kostenpflichtige Schnittstelle und keine
+Storeeinreichung. Die vollständige Katalogabdeckung, soweit nachgewiesen, ist
+keine vollständige österreichische Lehrplanabdeckung.

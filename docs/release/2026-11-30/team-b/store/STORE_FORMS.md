@@ -26,7 +26,7 @@ GP03 unterscheidet die lokale Verarbeitung von Daten, die das Gerät verlassen. 
 
 | Datenkategorie / mögliche Zuordnung | Codebefund | Zulässige Vorbereitung |
 |---|---|---|
-| Name / persönliche Informationen | Lokaler Profilname; Baseline-Bildhilfe übertrug ihn, reparierter Bildhilfeweg muss im Kandidaten enthalten sein. Freie Eingaben können Namen enthalten. | Lokal allein kein Erhebungs-Ja; bei Chat/Spielaustausch separate Prüfung. Kein allgemeines Nein vor Abschlussabgleich. |
+| Name / persönliche Informationen | Lokaler Profilname; Baseline-Bildhilfe enthielt einen möglichen Namens-Upload, den der konkrete Lernscreen bereits deaktivierte. Der latente Servicepfad wurde entfernt. Freie Eingaben können Namen enthalten. | Lokal allein kein Erhebungs-Ja; bei Chat/Spielaustausch separate Prüfung. Kein allgemeines Nein vor Abschlussabgleich. |
 | Nachrichten / sonstige nutzergenerierte Inhalte | Optionaler Proxychat sendet Text und Verlauf; Aufgabenextras enthalten ggf. eigene Eingaben. | Bei aktivem Weg: Verarbeitung als Appfunktion dokumentieren; tatsächlichen Formtyp anhand des finalen Fragebogens wählen. Dienstleisterrolle/Weitergabe, Retention und Löschung belegen. |
 | Fotos und Videos | Scanner verarbeitet lokale Bilddatei; Code enthält keinen Bild-Upload. | Für den OCR-Inhalt keine Serverübertragung aus diesem Code ableiten; Cache und SDK-Diagnostik getrennt prüfen. |
 | Audio | Host fordert lokale Spracherkennung; SDK besitzt Standard-Fallback. | Kein globales „Audio verlässt nie das Gerät“ bis native Auswahl und Fehlerfälle geprüft sind. Cloud-TTS überträgt Text, nicht automatisch Mikrofonaufnahmen. |

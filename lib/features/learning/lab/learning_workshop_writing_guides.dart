@@ -258,7 +258,8 @@ const _writingWorkshopGuides = <WorkshopGuide>[
     subject: "Rechtschreibung",
     unit: "Haeufige Woerter",
     title: "Heute als Merkwort",
-    goal: "Du schreibst ein häufiges Zeitwort nach seiner richtigen Vorlage.",
+    goal:
+        "Du schreibst ein häufiges Wort für die Zeit nach seiner richtigen Vorlage.",
     steps: [
       WorkshopStep(
           "Die Bedeutung lesen",
@@ -280,7 +281,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
           ["h e u t e"]),
       WorkshopStep(
           "In einen Satz einsetzen",
-          "Lies: Wir lesen heute. Das Wort wird hier klein geschrieben, weil es mitten in diesem Satz steht.",
+          "Lies: Wir lesen heute. Hier steht „heute“ nicht am Satzanfang und ist kein Namenwort. Deshalb bleibt es klein.",
           ["Wir lesen heute."]),
     ],
     mistake: "Für den Laut in der Mitte braucht dieses Wort eu, nicht ei.",
@@ -323,7 +324,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
           "Verbessere freund, indem du f durch F ersetzt.",
           ["freund → Freund"]),
     ],
-    mistake: "Hier wird nur der Anfang des Namenworts groß geschrieben.",
+    mistake: "Hier wird nur der Anfang des Namenworts großgeschrieben.",
     challenge:
         "Schreibe freund als Namenwort: erster Buchstabe groß, alle anderen klein.",
     answers: ["Freund"],
@@ -553,7 +554,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
     steps: [
       WorkshopStep(
           "Eine Tätigkeit nennen",
-          "In Kinder spielen ist spielen ein Verb und klein geschrieben.",
+          "In Kinder spielen ist spielen ein Verb und kleingeschrieben.",
           ["Kinder spielen."]),
       WorkshopStep(
           "Als Namenwort verwenden",
@@ -690,7 +691,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
           ["Rad: Fahrrad", "Rat: Tipp"]),
       WorkshopStep(
           "Das Wort verlängern",
-          "Die Mehrzahl Räder zeigt das d von Rad. Für Rat helfen die Formen raten oder Ratschläge im Zusammenhang.",
+          "Die Mehrzahl Räder zeigt das d von Rad. Für Rat hilft das verwandte Wort raten: Jemandem einen Rat geben heißt auch, jemandem etwas zu raten.",
           ["Rad → Räder"]),
       WorkshopStep(
           "Die Bedeutung beachten",
@@ -1062,7 +1063,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
       WorkshopResponseHint(
           answers: ["maus", "Mus", "MAUS"],
           message:
-              "Vergleiche jeden Buchstaben mit Maus. Nur M ist groß geschrieben."),
+              "Vergleiche jeden Buchstaben mit Maus. Nur M ist großgeschrieben."),
     ],
   ),
   WorkshopGuide(
@@ -1070,7 +1071,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
     grade: 1,
     subject: "Schreiben",
     unit: "Satz abschreiben",
-    title: "Drei Wörter und ein Punkt",
+    title: "Zwei Wörter und ein Punkt",
     goal: "Du überträgst eine kurze Satzvorlage mit Abständen.",
     steps: [
       WorkshopStep("Den Satz lesen",
@@ -1249,7 +1250,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
           "Lies Bäume. Der Umlaut ä gehört zu dieser Mehrzahlform.", ["Bäume"]),
       WorkshopStep(
           "Die schwierige Stelle beachten",
-          "Übertrage B, ä, u, m und e. Lasse die Umlautpunkte nicht bewusst aus.",
+          "Übertrage B, ä, u, m und e. Achte auch auf die Umlautpunkte.",
           ["B | ä | u | m | e"]),
       WorkshopStep(
           "Die getippte Form prüfen",
@@ -1444,7 +1445,7 @@ const _writingWorkshopGuides = <WorkshopGuide>[
           ["tür ← Haus"]),
     ],
     mistake:
-        "Das zusammengesetzte Nomen wird zusammen geschrieben und beginnt nur am Wortanfang groß.",
+        "Das zusammengesetzte Nomen wird zusammengeschrieben und beginnt nur am Wortanfang groß.",
     challenge: "Schreibe die Vorlage genau ab, ohne Satzzeichen: Haustür",
     answers: ["Haustür"],
     answerExplanation:

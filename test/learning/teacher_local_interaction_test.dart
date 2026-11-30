@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -47,14 +46,7 @@ void main() {
     topics: [topic],
   );
 
-  setUpAll(() async {
-    await loadLumoCaptureFonts();
-    final fonts = FontLoader('Nunito');
-    for (final name in ['Regular', 'Bold', 'ExtraBold', 'Black']) {
-      fonts.addFont(rootBundle.load('assets/fonts/Nunito-$name.ttf'));
-    }
-    await fonts.load();
-  });
+  setUpAll(loadLumoCaptureFonts);
 
   Future<void> frames(WidgetTester tester) async {
     for (var i = 0; i < 4; i++) {

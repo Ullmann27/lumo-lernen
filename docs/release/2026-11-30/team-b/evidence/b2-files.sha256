@@ -8,8 +8,11 @@ b9ddd6adb4937da0d36dd587e904290c9d589edf9ad5850b9a65fea1be7289f7  test/core/lumo
 1120ec313eb91a01b40e6efb5908e4879a06af50779ec9ed4b705d7376cf8237  test/ai_transport_regression_test.dart
 fd6aa0d65154a0cfe34d9c27791aa6bf83f7ac7fe16f58db1d344813eab8fb0d  test/learning/learning_workshop_tutor_test.dart
 084a72039b0bf5a6f4042d9e7ee39108058b5a939e7edde836b57cb825b85626  test/design/learning_workshop_tutor_capture_test.dart
-1fac5a37357fceeb4d232bfad30b05f58dd1c118a635a4acfc3a10a610b93597  docs/release/2026-11-30/team-b/TUTOR.md
+517f3ba053e286a2a823d6eeb97bd9c2800505ac114a2aabaaaa3d57249152f9  docs/release/2026-11-30/team-b/TUTOR.md
 a088797af415884a2c1aa3c899a46d9c00d119341e2862b0e93812619a1c3bdd  docs/release/2026-11-30/team-b/evidence/b2-final-tests.log
 2dd33855585e77aaed0aafc4a1fedb696738cf296c3eb7b9c7374b679ffe660f  docs/release/2026-11-30/team-b/evidence/b2-final-analysis.log
 8dd429dc799003a034a6106707320bf5de15b9d5d356d7462fce0d7ba3315cb3  docs/release/2026-11-30/team-b/evidence/tutor-phone.png
 94ce9d3f123bad6c40ef442e1216355d4c3f624a639bc57e5e1b418c738af259  docs/release/2026-11-30/team-b/evidence/tutor-fold-open.png
+e4e1f14f810e2173fa69d1163112db8ece65d8434f35cddbb912ef8e3885d293  test/learning/teacher_request_guards_test.dart
+75dc77387b27a235282bf6f8855769772fe16c31f2e78e6c47ea541e2ab83130  docs/release/2026-11-30/team-b/evidence/b2-teacher-guards-tests.log
+47f1b430e704bbc8f6a574d173b33ba8ae2fcd76f8677334a0ad10359ff1afd6  docs/release/2026-11-30/team-b/evidence/b2-teacher-guards-analysis.log

@@ -1,8 +1,8 @@
 // ════════════════════════════════════════════════════════════════════════
-// LUMO TEACHER SCREEN — ChatGPT-Lehrer-Modus
+// LUMO TEACHER SCREEN — lokaler und optionaler Online-Lernbegleiter
 // ════════════════════════════════════════════════════════════════════════
-// Lumo erklärt ein Thema. Kind kann Fragen stellen. ChatGPT antwortet
-// als kindgerechter Volksschul-Lehrer.
+// Lumo erklärt ein Thema mit vorhandenen lokalen Hilfen. Online-Anfragen
+// verwenden die bestehenden, bereichsgebundenen Elternfreigaben.
 // ════════════════════════════════════════════════════════════════════════
 
 import 'dart:async';
@@ -267,13 +267,9 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       return;
     }
 
-    // ── HEINZ-WUNSCH: LumoBrain als FIRST-LINE-Responder ──────────────
-    // Bevor wir ChatGPT belaesten, fragen wir Lumo's lokales Gehirn:
-    // - Bei einfachen Fragen (Mathe, Tiere, Koerper, Wetter, Geografie)
-    //   antwortet LumoBrain SOFORT ohne Internet.
-    // - Bei komplexen Fragen sagt LumoBrain "ich weiss es nicht"
-    //   (confident=false) - dann erst ChatGPT.
-    // -> spart Render-Tokens, schneller fuer das Kind, funktioniert offline.
+    // Ohne konfigurierten Online-Proxy antwortet vorhandenes lokales Wissen
+    // unmittelbar. Der optionale Proxy prüft anschließend seine Bereichs-
+    // freigabe; bei fehlender Freigabe/Verbindung greift der lokale Fallback.
     final brainReply =
         LumoBrain.instance.ask(trimmed, topicId: widget.topic.id);
     if (!_ai.isConfigured(widget.appState.state.settings) &&

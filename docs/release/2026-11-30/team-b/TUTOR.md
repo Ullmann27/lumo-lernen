@@ -117,3 +117,31 @@ Die Audioquittungen verwenden simulierte native Playerereignisse. Reale Lautspre
 B1 prüfte Narration/Lifecycle, mathematische Bildgrenzen und Proxyfelder. Dabei wurden die zunächst noch offenen aktuellen Namens-/Kontextfelder sowie Singularformulierungen gefunden und innerhalb B2 repariert. B2 prüfte die neuen Sprach-/Logik- und Deutsch-Guides fachlich. Die gemeldeten eindeutigen Antwort-/Formulierungsverbesserungen wurden zur Bearbeitung an B1 übergeben; B2 hat deren Inhaltsdateien nicht verändert.
 
 Die Datenflussbelege und verbleibenden Cloudfragen wurden mit B3 anhand der aktuellen Codepfade abgeglichen. Die gemeinsame Übergabe muss die finale Integration und die Store-/Gerätesperren getrennt bestätigen.
+
+## Nachtrag: unabhängiger Teacher-Gegenreview und neun Guardtests
+
+Der Koordinator bat B2 anschließend um eine unabhängige Prüfung seiner Teacher-/Bild-/Rechenänderungen. Vier konkrete Befunde wurden gemeldet und **vom Koordinator in dessen Dateien** behoben:
+
+1. Die vorhandene lokale Sicherheitsentscheidung muss vor dem Bild-Sofortzweig und dem Offline-Brain laufen. Andernfalls konnte eine akute Hilfebotschaft mit angehängtem Bildwunsch nur ein Hundebild auslösen.
+2. Der Widerruf beziehungsweise die Änderung der KI-Freigabe während einer wartenden Anfrage muss den Transport schließen und eine trotzdem eintreffende Antwort verwerfen.
+3. Eine verspätete automatische Teacher-Antwort darf keine inzwischen neu beanspruchte fremde Audioquelle unterbrechen. Der zentrale Requestinhaber wird vor dem automatischen Sprechen erneut geprüft; nicht unterbrechendes Feedback nutzt den vorhandenen Narrator.
+4. Die Rechteckerklärung muss auch gleiche Seitenlängen korrekt beschreiben. Die korrigierte Formulierung benennt gleich lange gegenüberliegende Seiten.
+
+B2 ergänzte ausschließlich `test/learning/teacher_request_guards_test.dart`, keine weiteren Teacher-Produktänderungen. **Neun zusätzliche Widgettests bestanden, Exit 0, zwei Sekunden:** vier Sicherheitsfälle (Bild/Brain, KI an/aus), drei laufende Freigabewiderrufe (`disabled`, `chatOnly`, `readingHelp`), ein fremder Audioinhaber und eine positive Kontrolle, dass die unveränderte eigene Anfrage weiterhin ihre Antwort vorlesen kann.
+
+Der HTTP-Mock zeichnet `close(force:true)` auf und liefert anschließend absichtlich trotzdem eine verspätete Response. Dadurch werden sowohl die Transportabbruchanforderung als auch die unabhängige UI-/Sprach-Abweisung geprüft. Dies ist ein deterministischer Clientvertrag, kein Live-Providerbeleg. Der erste Lauf musste seinen Mock-URI-Vergleich korrigieren: `/chat?` mit leerer Query bezeichnet denselben getesteten Endpunkt wie `/chat`. Die Produktassertionen wurden beibehalten.
+
+Eine weitere statische Analyse des neuen Guardtests und des Rastertests ergab **„No issues found!“, Exit 0**. Die oben dokumentierten 90 Tests und diese neun zusätzlichen Tests wurden in getrennten Läufen ausgeführt; die Testmengen sind disjunkt.
+
+```bash
+BOT=true FLUTTER_SUPPRESS_ANALYTICS=true flutter test --no-pub \
+  --concurrency=1 --reporter=expanded \
+  test/learning/teacher_request_guards_test.dart
+BOT=true FLUTTER_SUPPRESS_ANALYTICS=true flutter analyze --no-pub \
+  test/learning/teacher_request_guards_test.dart \
+  test/design/learning_workshop_tutor_capture_test.dart
+```
+
+- [Teacher-Guard-Testprotokoll](evidence/b2-teacher-guards-tests.log)
+- [Teacher-Guard-/Raster-Analyse](evidence/b2-teacher-guards-analysis.log)
+- [Dateihashes der B2-Übergabe](evidence/b2-files.sha256)
