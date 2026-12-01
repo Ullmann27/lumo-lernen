@@ -92,6 +92,23 @@ void main() {
     await open('quest-start-sternenkristalle');
     expect(find.text('Der erste Kristall'), findsOneWidget);
     expect(find.text('Die Sternenfolge'), findsNothing);
+
+    // An open route must never expose or update a previous child's state.
+    await appState.school.setActiveStudent('stellar-child-b');
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    });
+    await tester.pump();
+    expect(find.text('Das Abenteuer gehört zum vorherigen Kinderprofil.'),
+        findsOneWidget);
+    expect(find.text('Der erste Kristall'), findsNothing);
+    expect(find.byKey(const ValueKey('stellar-choice-0')), findsNothing);
+    expect(await StellarCrystalProgressStore().load(
+      profileId: 'stellar-child-b',
+      grade: 2,
+      mission: stellarCrystalMission,
+    ), isNull);
     expect(tester.takeException(), isNull);
   });
 }
