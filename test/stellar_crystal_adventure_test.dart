@@ -44,6 +44,8 @@ void main() {
       await tester.tap(button);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
+      // Aufgaben-Reaktionen folgen erst nach onRevealed (LumoTaskReveal, 300 ms).
+      await tester.pump(const Duration(milliseconds: 300));
     }
     LumoAnimatedFox fox() => tester.widget<LumoAnimatedFox>(find.byKey(
       const ValueKey('stellar-original-baby-lumo')));

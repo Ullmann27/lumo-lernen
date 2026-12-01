@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../widgets/design/lumo_design_system.dart';
+import '../../widgets/design/lumo_task_motion.dart';
 import 'baby_lumo_reactions.dart';
 import 'stellar_crystal_graph.dart';
 
@@ -26,22 +27,35 @@ class _LumoStellarCrystalAdventureState
   late final StellarCrystalSession _session = StellarCrystalSession(
       grade: widget.grade, mission: widget.mission);
   final ScrollController _scroll = ScrollController();
+  // Darstellung von Baby-LUMO; fachliche Wahrheit bleibt in [_session].
+  late final BabyLumoReactionController _lumo = BabyLumoReactionController(
+      babyLumoReactionForCue(_session.node.motionCue));
 
   @override
   void dispose() {
+    _lumo.dispose();
     _scroll.dispose();
     super.dispose();
   }
 
   void _advance(int revision, int index) {
     if (!_session.choose(revision, index)) return;
+    _lumo.enterCue(_session.node.motionCue);
     setState(() {});
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _restart() {
     setState(_session.restart);
+    _lumo.enterCue(_session.node.motionCue);
     if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  /// Bot A meldet „Aufgabe fertig eingeblendet“ (onRevealed). Veraltete
+  /// Meldungen eines schon verlassenen Knotens werden verworfen.
+  void _taskRevealed(int revision) {
+    if (!mounted || revision != _session.revision) return;
+    _lumo.taskRevealed(_session.node.motionCue);
   }
 
   @override
@@ -50,7 +64,6 @@ class _LumoStellarCrystalAdventureState
     final revision = _session.revision;
     final reduced = MediaQuery.of(context).disableAnimations;
     final progressText = 'Kristalle: ' + _session.crystals.toString() + ' von 3';
-    final reaction = babyLumoReactionForCue(node.motionCue);
     final active = ModalRoute.of(context)?.isCurrent ?? true;
     return Scaffold(
       backgroundColor: const Color(0xFF102841),
@@ -135,12 +148,15 @@ class _LumoStellarCrystalAdventureState
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Center(
-                                child: BabyLumoReactionAvatar(
-                                  foxKey: const ValueKey('stellar-original-baby-lumo'),
-                                  size: 132,
-                                  active: active,
-                                  reducedMotion: reduced,
-                                  reaction: reaction,
+                                child: ValueListenableBuilder<BabyLumoReaction>(
+                                  valueListenable: _lumo,
+                                  builder: (context, reaction, _) => BabyLumoReactionAvatar(
+                                    foxKey: const ValueKey('stellar-original-baby-lumo'),
+                                    size: 132,
+                                    active: active,
+                                    reducedMotion: reduced,
+                                    reaction: reaction,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -161,23 +177,34 @@ class _LumoStellarCrystalAdventureState
                           ),
                       ),
                       const SizedBox(height: 16),
-                      for (var index = 0; index < node.choices.length; index++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: FilledButton(
-                            key: ValueKey('stellar-choice-' + index.toString()),
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size(48, 56),
-                              backgroundColor: const Color(0xFF285A83),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                              textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                      LumoTaskReveal(
+                        key: const ValueKey('stellar-task-reveal'),
+                        revealKey: revision,
+                        reduced: reduced,
+                        onRevealed: () => _taskRevealed(revision),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                          for (var index = 0; index < node.choices.length; index++)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: FilledButton(
+                                key: ValueKey('stellar-choice-' + index.toString()),
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(48, 56),
+                                  backgroundColor: const Color(0xFF285A83),
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                  textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                                ),
+                                onPressed: () => _advance(revision, index),
+                                child: Text(node.choices[index].label, textAlign: TextAlign.center),
+                              ),
                             ),
-                            onPressed: () => _advance(revision, index),
-                            child: Text(node.choices[index].label, textAlign: TextAlign.center),
-                          ),
+                          ],
                         ),
+                      ),
                       if (_session.completed) ...[
                         const Text('Alle drei Kristalle leuchten!',
                           textAlign: TextAlign.center,
