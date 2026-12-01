@@ -65,6 +65,7 @@ class LumoTaskReveal extends StatefulWidget {
     this.duration = LumoTaskMotion.item,
     this.from = const Offset(0, .14),
     this.fromScale = .94,
+    this.onRevealed,
   });
 
   /// Jede Änderung startet die Bewegung neu.
@@ -80,6 +81,13 @@ class LumoTaskReveal extends StatefulWidget {
   final Offset from;
   final double fromScale;
 
+  /// Optional: „Aufgabe fertig eingeblendet“. Wird je Einblendung (je
+  /// [revealKey]) genau einmal aufgerufen, sobald die Bewegung abgeschlossen
+  /// ist; bei reduzierter Bewegung sofort nach dem ersten Frame. Nach
+  /// dispose oder einem neuen [revealKey] verfällt ein ausstehender Aufruf.
+  /// Ohne Callback ändert sich nichts am Verhalten.
+  final VoidCallback? onRevealed;
+
   @override
   State<LumoTaskReveal> createState() => _LumoTaskRevealState();
 }
@@ -90,7 +98,27 @@ class _LumoTaskRevealState extends State<LumoTaskReveal>
       AnimationController(vsync: this, duration: _total);
   late Animation<double> _curve;
 
+  /// Zählt Einblendungen; alte Abschlussmeldungen verfallen.
+  int _run = 0;
+
   Duration get _total => widget.delay + widget.duration;
+
+  void _reveal(bool reduced) {
+    final run = ++_run;
+    if (reduced) {
+      _ctrl.value = 1;
+      if (widget.onRevealed != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _notify(run));
+      }
+    } else {
+      _ctrl.forward(from: 0).then((_) => _notify(run));
+    }
+  }
+
+  void _notify(int run) {
+    if (!mounted || run != _run) return;
+    widget.onRevealed?.call();
+  }
 
   bool _reduced(BuildContext context) =>
       widget.reduced || LumoMotion.reduced(context);
@@ -114,11 +142,7 @@ class _LumoTaskRevealState extends State<LumoTaskReveal>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_ctrl.isAnimating || _ctrl.isCompleted) return;
-    if (_reduced(context)) {
-      _ctrl.value = 1;
-    } else {
-      _ctrl.forward(from: 0);
-    }
+    _reveal(_reduced(context));
   }
 
   @override
@@ -130,11 +154,7 @@ class _LumoTaskRevealState extends State<LumoTaskReveal>
       _buildCurve();
     }
     if (oldWidget.revealKey != widget.revealKey) {
-      if (_reduced(context)) {
-        _ctrl.value = 1;
-      } else {
-        _ctrl.forward(from: 0);
-      }
+      _reveal(_reduced(context));
     }
   }
 
@@ -213,6 +233,7 @@ class LumoEquationReveal extends StatefulWidget {
     this.reduced = false,
     this.textAlign = TextAlign.start,
     this.duration = LumoTaskMotion.equation,
+    this.onRevealed,
   });
 
   /// Aufgabentext mit „?“ als Platzhalter, z. B. „7 − 3 = ?“.
@@ -224,6 +245,12 @@ class LumoEquationReveal extends StatefulWidget {
   final bool reduced;
   final TextAlign textAlign;
   final Duration duration;
+
+  /// Optional: „Rechnung fertig aufgebaut“. Wird je Aufbau (je [text])
+  /// genau einmal aufgerufen, sobald alle Bausteine stehen; bei reduzierter
+  /// Bewegung sofort nach dem ersten Frame. Die Verwandlung „?“ → Lösung
+  /// meldet nichts. Ohne Callback ändert sich nichts am Verhalten.
+  final VoidCallback? onRevealed;
 
   /// Text, der nach Abschluss sichtbar ist.
   static String shownText(String text, String? solution) =>
@@ -243,15 +270,33 @@ class _LumoEquationRevealState extends State<LumoEquationReveal>
   bool _reduced(BuildContext context) =>
       widget.reduced || LumoMotion.reduced(context);
 
+  /// Zählt Aufbauten; alte Abschlussmeldungen verfallen.
+  int _run = 0;
+  int _notifiedRun = 0;
+
+  void _assemble(bool reduced) {
+    final run = ++_run;
+    if (reduced) {
+      _build.value = 1;
+      if (widget.onRevealed != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _notify(run));
+      }
+    } else {
+      _build.forward(from: 0).then((_) => _notify(run));
+    }
+  }
+
+  void _notify(int run) {
+    if (!mounted || run != _run || run == _notifiedRun) return;
+    _notifiedRun = run;
+    widget.onRevealed?.call();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_build.isAnimating || _build.isCompleted) return;
-    if (_reduced(context)) {
-      _build.value = 1;
-    } else {
-      _build.forward(from: 0);
-    }
+    _assemble(_reduced(context));
     _solve.value = 1;
   }
 
@@ -262,16 +307,16 @@ class _LumoEquationRevealState extends State<LumoEquationReveal>
     final reduced = _reduced(context);
     if (oldWidget.text != widget.text) {
       _solve.value = 1;
-      if (reduced) {
-        _build.value = 1;
-      } else {
-        _build.forward(from: 0);
-      }
+      _assemble(reduced);
     } else if (oldWidget.solution == null && widget.solution != null) {
       if (reduced) {
         _solve.value = 1;
       } else {
+        // Eine Antwort während des Aufbaus beendet ihn sofort; das zählt als
+        // abgeschlossene Einblendung (höchstens einmal je Aufbau).
+        final interrupted = !_build.isCompleted;
         _build.value = 1;
+        if (interrupted) _notify(_run);
         _solve.forward(from: 0);
       }
     } else if (widget.solution == null) {
