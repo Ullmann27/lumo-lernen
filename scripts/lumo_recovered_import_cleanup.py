@@ -47,8 +47,12 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     'fcf371340b027d232197c82fdc7765d93cc39575',
     # Compact menu recovery: verified original resources unchanged.
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0',
+    # Shared 2112/2113 track repair; identical original asset tree.
+    'eaf73bcee7e65f8c2de7121e483e73f9871f0a93',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
+    'eaf73bcee7e65f8c2de7121e483e73f9871f0a93': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '8bb33fd06775b6bc00445ed3f3fa9c0c24631140': (

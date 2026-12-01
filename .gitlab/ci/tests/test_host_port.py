@@ -356,13 +356,18 @@ class HostPortContracts(unittest.TestCase):
         import yaml
         document = yaml.safe_load((CI.parents[1] / '.gitlab-ci.yml').read_text())
         rules = document['workflow']['rules']
-        self.assertIn('/^(web|api)$/', rules[0]['if'])
-        for row in rules[:2]:
-            self.assertIn('"88341389"', row['if'])
-            version_code = transport.version_identity(host_ci.read_contract())[1]
-            self.assertIn(f'"integration/lumo-gitlab-{version_code}-20261130"', row['if'])
-            self.assertNotIn('migration/', row['if'])
-        self.assertEqual(rules[-1], {'when': 'never'})
+        # These are controller branches. A new product version does not authorize a new runner.
+        branches = ('integration/lumo-gitlab-2107-20261130',
+                    'integration/lumo-gitlab-2108-20261130',
+                    'integration/lumo-pipeline-continuation-20261130')
+        branch_guard = ' || '.join(f'$CI_COMMIT_BRANCH == "{branch}"' for branch in branches)
+        guard = f'$CI_PROJECT_ID == "88341389" && ({branch_guard})'
+        self.assertEqual(rules, [
+            {'if': f'{guard} && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'},
+            {'if': f'{guard} && $CI_PIPELINE_SOURCE == "push"'},
+            {'when': 'never'},
+        ])
+        self.assertEqual(document['workflow']['auto_cancel']['on_new_commit'], 'none')
         self.assertFalse(document['lumo-host']['trigger']['forward']['pipeline_variables'])
 
     def test_changed_workflow_rejected_before_any_command(self):

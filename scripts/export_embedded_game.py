@@ -205,6 +205,8 @@ GROUNDED_GATE_ALLOWED_REVISIONS = frozenset((
     'ec702dad29def7ea3db6f62f2ead7b8ca6bca2bb',
     # Compact menu recovery: entire native assets tree matches the verified 2112 source.
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0',
+    # Shared 2112/2113 track repair; identical original asset tree.
+    'eaf73bcee7e65f8c2de7121e483e73f9871f0a93',
 ))
 GROUNDED_GATE_GLB_SHA256 = '8c8891062888eda5b553ae77390eda1a733368fc0bf73b86aefe2a7a666a565d'
 GROUNDED_GATE_FILE = 'assets/kart/gates/lumo_kart_start_finish_gate_mobile.glb'
