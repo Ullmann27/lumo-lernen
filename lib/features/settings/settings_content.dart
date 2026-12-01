@@ -361,6 +361,12 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         _updateInfo = info;
         _updateError = info.error;
       });
+      if (info.managedByDirect) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(AppUpdateService.directUpdateInstructions)),
+        );
+        return;
+      }
       if (info.managedBySamsung) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -2001,6 +2007,7 @@ class _AppUpdateCard extends StatelessWidget {
     final hasUpdate = info?.available == true;
     final playManaged = info?.managedByPlay == true;
     final samsungManaged = info?.managedBySamsung == true;
+    final directManaged = info?.managedByDirect == true;
     const familyPreview = AppUpdateService.isFamilyPreview;
     // Wenn Update verfuegbar: gruener Akzent. Sonst: orange wie der Rest.
     final accent = hasUpdate ? const Color(0xFF22C55E) : LumoColors.orange;
@@ -2063,7 +2070,9 @@ class _AppUpdateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      samsungManaged
+                      directManaged
+                          ? 'Aktualisierungen über den Kaufkanal'
+                          : samsungManaged
                           ? 'Aktualisierungen über den Galaxy Store'
                           : playManaged
                               ? 'Aktualisierungen über Google Play'
@@ -2083,7 +2092,9 @@ class _AppUpdateCard extends StatelessWidget {
                     Text(
                       info == null
                           ? 'Aktuell: Build ${AppUpdateService.currentBuildNumber} (${AppUpdateService.currentVersionName})'
-                          : samsungManaged
+                          : directManaged
+                              ? AppUpdateService.directUpdateInstructions
+                              : samsungManaged
                               ? AppUpdateService.samsungUpdateInstructions
                               : playManaged
                                   ? 'Google Play prüft, ob ein Update verfügbar ist.'
@@ -2169,7 +2180,7 @@ class _AppUpdateCard extends StatelessWidget {
                     ? progress != null
                         ? 'Lade Update…'
                         : 'Prüfe…'
-                    : samsungManaged
+                    : (samsungManaged || directManaged)
                         ? 'Update-Hinweis anzeigen'
                         : playManaged
                             ? 'Google Play öffnen'

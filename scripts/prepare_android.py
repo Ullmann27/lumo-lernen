@@ -83,21 +83,26 @@ android {
 // END LUMO STABLE SIGNING'''
 
 
+DIRECT_SIGNING_BLOCK = SAMSUNG_SIGNING_BLOCK.replace('Samsung', 'Direct').replace('SAMSUNG', 'DIRECT')
+
+
 def store_signing_profile(distribution: str) -> tuple[str, str]:
     if distribution == 'play':
         return 'LUMO_PLAY', 'Play upload'
     if distribution == 'samsung':
         return 'LUMO_SAMSUNG', 'Samsung release'
-    raise ValueError('Store distribution must be play or samsung')
+    if distribution == 'direct':
+        return 'LUMO_DIRECT', 'Direct release'
+    raise ValueError('Store distribution must be play, samsung or direct')
 
 
 def validate_distribution(root: Path, distribution: str, side_by_side: bool):
     """Reject an incomplete store setup before changing the generated host."""
-    if distribution not in ('family', 'play', 'samsung'):
-        raise ValueError('Distribution must be family or play or samsung')
+    if distribution not in ('family', 'play', 'samsung', 'direct'):
+        raise ValueError('Distribution must be family, play, samsung or direct')
     if distribution == 'family':
         return
-    label = 'Play' if distribution == 'play' else 'Samsung'
+    label = {'play': 'Play', 'samsung': 'Samsung', 'direct': 'Direct'}[distribution]
     if side_by_side:
         raise ValueError(label + ' distribution cannot use the family preview package')
     if not (root / 'android/app/build.gradle.kts').is_file():
@@ -236,7 +241,7 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
             doc.remove(duplicate)
         entry.attrib.clear()
         entry.set(attr('name'), 'android.permission.REQUEST_INSTALL_PACKAGES')
-        if distribution in ('play', 'samsung'):
+        if distribution in ('play', 'samsung', 'direct'):
             # Remove dependency declarations during manifest merging as well.
             entry.set(f'{{{TOOLS}}}node', 'remove')
     permissions = ['INTERNET', 'CAMERA', 'RECORD_AUDIO']
@@ -315,7 +320,7 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
     if not match:
         raise ValueError('Android namespace missing; application identity must be preserved')
     namespace = match.group(1)
-    application_id = namespace + ('.coachpreview' if side_by_side else '')
+    application_id = namespace + ('.coachpreview' if side_by_side else '.direct' if distribution == 'direct' else '')
     gradle_text, count = re.subn(
         r'(\bapplicationId\s*(?:=\s*)?)([\"\x27])[^\"\x27]+\2',
         lambda match: f'{match.group(1)}{match.group(2)}{application_id}{match.group(2)}',
@@ -324,7 +329,8 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
     if count != 1:
         raise ValueError('Expected exactly one literal applicationId in the generated Android host')
     signing_block = {'family': SIGNING_BLOCK, 'play': PLAY_SIGNING_BLOCK,
-                     'samsung': SAMSUNG_SIGNING_BLOCK}[distribution]
+                     'samsung': SAMSUNG_SIGNING_BLOCK,
+                     'direct': DIRECT_SIGNING_BLOCK}[distribution]
     if SIGNING_START in gradle_text or SIGNING_END in gradle_text:
         if gradle_text.count(SIGNING_START) != 1 or gradle_text.count(SIGNING_END) != 1:
             raise ValueError('Stable signing block markers are invalid')
@@ -396,7 +402,7 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--side-by-side', action='store_true', help='Build Lumo Lernen Neu beside the existing app')
-    parser.add_argument('--distribution', choices=('family', 'play', 'samsung'), default='family',
+    parser.add_argument('--distribution', choices=('family', 'play', 'samsung', 'direct'), default='family',
                         help='Store channels disable APK self-updates and require their own external signing')
     args = parser.parse_args()
     prepare(Path(__file__).resolve().parent.parent, Path(os.environ['HOME']) / '.android',

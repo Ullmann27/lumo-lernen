@@ -116,18 +116,27 @@ def validate_offline_voice(archive: zipfile.ZipFile, abis: set[str],
 
 def verify(path: Path, expected_abis: set[str] | None = None, *,
            expectations_repository: Path | None = None,
-           expectations_revision: str | None = None):
-    certificate = verify_apk(path)
-    if certificate.lower() != EXPECTED_SIGNING_CERT_SHA256:
-        raise RuntimeError(
-            'Signing certificate SHA-256 does not match the installed family app '
-            f'({EXPECTED_SIGNING_CERT_SHA256})'
-        )
+           expectations_revision: str | None = None,
+           direct_certificate: str | None = None):
+    if direct_certificate is None:
+        certificate = verify_apk(path)
+        if certificate.lower() != EXPECTED_SIGNING_CERT_SHA256:
+            raise RuntimeError('Signing certificate SHA-256 does not match the installed family app')
+        expected_package = 'dev.ullmann.lumo.lumo_lernen.coachpreview'
+    else:
+        if not re.fullmatch(r'[a-f0-9]{64}', direct_certificate) or direct_certificate == EXPECTED_SIGNING_CERT_SHA256:
+            raise RuntimeError('Direct release requires an independent pinned signing certificate')
+        signed = subprocess.check_output([find_apksigner(), 'verify', '--verbose', '--print-certs', str(path)], text=True)
+        signers = re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([a-fA-F0-9:]+)', signed)
+        if len(signers) != 1 or signers[0].replace(':', '').lower() != direct_certificate or 'CN=Android Debug' in signed:
+            raise RuntimeError('Direct release signer mismatch or debug certificate')
+        certificate = direct_certificate
+        expected_package = 'dev.ullmann.lumo.lumo_lernen.direct'
     tools = Path(find_apksigner()).parent
     badging = subprocess.check_output([str(tools / 'aapt'), 'dump', 'badging', str(path)], text=True)
     package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
-    if package is None or package.group(1) != 'dev.ullmann.lumo.lumo_lernen.coachpreview':
-        raise RuntimeError('Wrong package: this delivery must safely update the Build 274 parallel app')
+    if package is None or package.group(1) != expected_package:
+        raise RuntimeError('Wrong package for the selected distribution channel')
     expectations, expectations_source = load_expectations(expectations_repository, expectations_revision)
     version = re.search(r'^version:\s*([^\s+]+)\+(\d+)\s*$',
                         expectations['pubspec.yaml'].decode('utf-8'), re.MULTILINE)
@@ -211,6 +220,11 @@ def verify(path: Path, expected_abis: set[str] | None = None, *,
         raise RuntimeError('Private embedded game activity missing')
     if re.search(r'android:debuggable[^\n]*0xffffffff', xml):
         raise RuntimeError('Release APK is debuggable')
+    if direct_certificate is not None:
+        if 'android.permission.REQUEST_INSTALL_PACKAGES' in xml or re.search(r'android:testOnly[^\n]*0xffffffff', xml):
+            raise RuntimeError('Direct APK cannot self-install updates or be testOnly')
+        if not re.search(r'android:name[^\n]*"dev\.ullmann\.lumo\.DISTRIBUTION"[^\n]*\n[^\n]*android:value[^\n]*"direct"', xml):
+            raise RuntimeError('Direct distribution metadata is missing')
     result = {'package': package.group(1), 'versionCode': int(package.group(2)), 'versionName': package.group(3),
               'minSdk': 24, 'targetSdk': 36, 'abis': sorted(abis),
               'elf16KiBAligned': True, 'resourcesArscAligned': True, 'bytes': path.stat().st_size,
@@ -232,9 +246,11 @@ if __name__ == '__main__':
                         help='Git checkout containing an explicitly pinned historical expectation commit.')
     parser.add_argument('--expectations-revision',
                         help='Full commit SHA supplying version, Godot pin and voice metadata; current guards remain.')
+    parser.add_argument('--direct-certificate', help='Pinned commercial signer SHA-256; selects the separate direct package.')
     args = parser.parse_args()
     if (args.expectations_repository is None) != (args.expectations_revision is None):
         parser.error('--expectations-repository and --expectations-revision must be supplied together')
     verify(args.apk, set(args.abi) if args.abi else None,
            expectations_repository=args.expectations_repository,
-           expectations_revision=args.expectations_revision)
+           expectations_revision=args.expectations_revision,
+           direct_certificate=args.direct_certificate)

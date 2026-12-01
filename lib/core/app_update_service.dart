@@ -33,6 +33,8 @@ class AppUpdateInfo {
 
   bool get managedBySamsung => distribution == AppDistribution.samsung;
 
+  bool get managedByDirect => distribution == AppDistribution.direct;
+
   bool get hasUsableDownload => apkUrl.toString().isNotEmpty;
 }
 
@@ -44,6 +46,9 @@ class AppUpdateService {
   final AppInstallHelper _installer;
   static final Uri playStoreUrl = Uri.https('play.google.com',
       '/store/apps/details', {'id': 'dev.ullmann.lumo.lumo_lernen'});
+  static const String directUpdateInstructions =
+      'Öffne deinen Kaufbeleg oder deine Käuferbibliothek beim Verkäufer. '
+      'Installiere dort die freigegebene neue Version, ohne Lumo vorher zu deinstallieren.';
   static const String samsungUpdateInstructions =
       'Öffne den Galaxy Store selbst und suche dort nach Lumo Lernen. '
       'Prüfe dort, ob ein Update verfügbar ist.';
@@ -154,7 +159,9 @@ class AppUpdateService {
             ? 'Aktualisierungen über Google Play'
             : distribution == AppDistribution.samsung
                 ? 'Aktualisierungen über den Galaxy Store'
-                : 'Updatekanal nicht verfügbar',
+                : distribution == AppDistribution.direct
+                    ? 'Aktualisierungen über den Kaufkanal'
+                    : 'Updatekanal nicht verfügbar',
         commitSha: '',
         distribution: distribution,
         error: distribution == AppDistribution.unavailable
@@ -404,7 +411,9 @@ class AppUpdateService {
             ? 'Bitte aktualisiere Lumo über Google Play.'
             : distribution == AppDistribution.samsung
                 ? samsungUpdateInstructions
-                : 'Der Updatekanal konnte nicht sicher ermittelt werden.',
+                : distribution == AppDistribution.direct
+                    ? directUpdateInstructions
+                    : 'Der Updatekanal konnte nicht sicher ermittelt werden.',
       );
     }
     if (!Platform.isAndroid) {
