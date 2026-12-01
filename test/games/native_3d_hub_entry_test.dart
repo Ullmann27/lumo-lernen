@@ -67,6 +67,9 @@ void _worldHandoffTest({required bool changeOwner}) {
       await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 300)));
       await tester.pump(const Duration(milliseconds: 700));
+      // The new route first lays out offstage, then becomes visible on the
+      // following frame. Assert the visible school after that real transition.
+      await tester.pump();
       expect(calls, hasLength(changeOwner ? 1 : 2));
       expect((calls.first.arguments as Map)['scene'], 'games');
       if (changeOwner) {

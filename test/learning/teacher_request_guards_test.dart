@@ -260,7 +260,9 @@ class _GuardClient implements HttpClient {
 
   @override
   Future<HttpClientRequest> postUrl(Uri url) async {
-    if (url != Uri.parse('$_teacherEndpoint/chat')) {
+    // The client clears any query with replace(query: ''). Dart preserves
+    // that explicit empty query marker, so the exact mock endpoint is /chat?.
+    if (url != Uri.parse('$_teacherEndpoint/chat?')) {
       throw StateError('Unexpected teacher endpoint: $url');
     }
     return _GuardRequest(transport);

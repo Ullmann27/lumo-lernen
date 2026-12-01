@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/app/app_theme.dart';
 import 'package:lumo_lernen/core/ai_task_cache.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
@@ -101,14 +102,15 @@ void main() {
       var clients = 0;
       await HttpOverrides.runZoned(() async {
         final child = switch (screen) {
-          'settings' => SettingsContent(appState: app),
+          'settings' => Scaffold(body: SettingsContent(appState: app)),
           'report' => Scaffold(
               body: SingleChildScrollView(
                   child: ParentReportCard(appState: app))),
           _ => LumoInsightDashboard(appState: app),
         };
-        await tester.pumpWidget(
-            MaterialApp(home: RepaintBoundary(key: _capture, child: child)));
+        await tester.pumpWidget(MaterialApp(
+            theme: LumoAppTheme.light(),
+            home: RepaintBoundary(key: _capture, child: child)));
         await _frames(tester);
         expect(find.byType(LocalLumoHelpNotice), findsWidgets);
         for (final text in [
@@ -149,6 +151,7 @@ void main() {
     var clients = 0;
     await HttpOverrides.runZoned(() async {
       await tester.pumpWidget(MaterialApp(
+          theme: LumoAppTheme.light(),
           home: RepaintBoundary(
               key: _capture,
               child: Scaffold(
@@ -196,6 +199,7 @@ void main() {
     var clients = 0;
     await HttpOverrides.runZoned(() async {
       await tester.pumpWidget(MaterialApp(
+          theme: LumoAppTheme.light(),
           home: Scaffold(body: LearningContent(appState: app, taskSeed: 42))));
       await _frames(tester, 50);
       final renderer = tester
