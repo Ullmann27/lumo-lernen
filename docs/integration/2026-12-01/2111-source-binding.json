@@ -1,0 +1,42 @@
+{
+  "scope": "Source metadata only, not build or runtime acceptance",
+  "host_parent": "3d1df304db6180b658028b7d9053b1953665ffe4",
+  "native_commit": "c1468c5bccabf61eae1cb50920d47f685f40180e",
+  "native_tree": "2207f7497bec6e33af7893a33787c8e0e1d451c5",
+  "version": "0.15.23+2111",
+  "original_assets": [
+    [
+      "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      4998144
+    ],
+    [
+      "assets/creative/lumo_world/meshy/market_stall.glb",
+      "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      3894360
+    ],
+    [
+      "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      6012864
+    ],
+    [
+      "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "9bee187219a8a131e97fca4588ce1f7349a31987",
+      1109
+    ]
+  ],
+  "original_asset_reference": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "gate_reference": "ec702dad29def7ea3db6f62f2ead7b8ca6bca2bb",
+  "gate_blob": "46e1a6d2246f150c60410885dbaa11153a53a627",
+  "native_notice_blobs": [
+    "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+    "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+    "50f43591977dc46683fe8c547bbba2fa6e73f216",
+    "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba"
+  ],
+  "pending_draft_pr571": "Matching native film not confirmed; preserve separate draft, do not activate unverified black-only handoff.",
+  "gitlab_exact_commit_available": false,
+  "apk_built": false,
+  "device_accepted": false
+}

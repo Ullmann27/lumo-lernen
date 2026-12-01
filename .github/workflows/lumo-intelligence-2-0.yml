@@ -8,7 +8,7 @@ name: "Lumo Intelligence 2.0 – Integration und Android-Abnahme"
 on:
   workflow_dispatch:
   push:
-    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129, integration/lumo-dual-ci-20261130, integration/lumo-pipeline-continuation-20261130]
+    branches: [opus/lumo-intelligence-2-0-20261126, integration/lumo-final-release-20261126, integration/lumo-completeness-2094-20261126, refresh/lumo-nextgen-20261129, fix/kart-audio-2105-20261129, integration/lumo-fleet-audio-2106-20261129, integration/lumo-dual-ci-20261130, integration/lumo-pipeline-continuation-20261130, integration/lumo-2111-combined-20261201]
     paths:
       - config/intelligence-2-0-apk-request.json
 

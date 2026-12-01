@@ -97,6 +97,16 @@
       "native_tree": "0946a7136d48194c3da65f3903da2561c0f077f1",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2113",
+      "status": "reserved_for_release_quality_candidate_pending_2112_success_and_integration_audit",
+      "github_branch": "integration/lumo-2113-release-candidate-20261201",
+      "host_parent_commit": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
+      "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+      "native_tree": "0946a7136d48194c3da65f3903da2561c0f077f1",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
@@ -125,9 +135,9 @@
   },
   "current_candidate_check": {
     "date": "2026-12-01",
-    "github_branch_search_2112": [],
-    "gitlab_branch_search_2112": [],
-    "previous_2111_preserved": true,
-    "scope": "Candidate reservation only; both provider and device gates pending."
+    "github_branch_search_2113": [],
+    "gitlab_branch_search_2113": [],
+    "previous_2111_and_2112_preserved": true,
+    "scope": "Reservation; recent release list and exact branch search checked; final all-branch audit, device and provider gates pending. No automatic 2113 launch."
   }
 }
