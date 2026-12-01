@@ -40,7 +40,12 @@ class _LumoStellarCrystalAdventureState
 
   void _advance(int revision, int index) {
     if (!_session.choose(revision, index)) return;
-    _lumo.enterCue(_session.node.motionCue);
+    if (_session.showingErrorHelp) {
+      // Fehlerhilfe: immer ermutigen, egal welcher Cue im Graphen steht.
+      _lumo.report(BabyLumoEvent.answerIncorrect);
+    } else {
+      _lumo.enterCue(_session.node.motionCue);
+    }
     setState(() {});
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
@@ -55,6 +60,8 @@ class _LumoStellarCrystalAdventureState
   /// Meldungen eines schon verlassenen Knotens werden verworfen.
   void _taskRevealed(int revision) {
     if (!mounted || revision != _session.revision) return;
+    // Die Ermutigung einer Fehlerhilfe wird nicht durch „erklären“ ersetzt.
+    if (_session.showingErrorHelp) return;
     _lumo.taskRevealed(_session.node.motionCue);
   }
 

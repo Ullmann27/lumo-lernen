@@ -143,8 +143,14 @@ class StellarCrystalSession {
   late String _nodeId;
   int _revision = 0;
   final Set<int> _crystals = <int>{};
+  bool _errorHelp = false;
 
   String get nodeId => _nodeId;
+
+  /// true, wenn der aktuelle Knoten nach einer falschen Antwort erreicht
+  /// wurde (Fehlerhilfe): eine Nachbarantwort hätte einen Kristall gebracht,
+  /// diese nicht. Unabhängig vom Graph-Cue des Hilfeknotens.
+  bool get showingErrorHelp => _errorHelp;
   int get revision => _revision;
   StellarNode get node => _nodes[_nodeId]!;
   int get crystals => _crystals.length;
@@ -162,6 +168,8 @@ class StellarCrystalSession {
     if (target == mission.endId && crystals != mission.crystalCount) {
       return false;
     }
+    _errorHelp = next.rewardSlot == 0 &&
+        node.choices.any((c) => (_nodes[c.target]?.rewardSlot ?? 0) > 0);
     _nodeId = target;
     if (next.rewardSlot > 0) _crystals.add(next.rewardSlot);
     _revision++;
@@ -170,6 +178,7 @@ class StellarCrystalSession {
 
   void restart() {
     _nodeId = mission.startId;
+    _errorHelp = false;
     _crystals.clear();
     _revision++;
   }

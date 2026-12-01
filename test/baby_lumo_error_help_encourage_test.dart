@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/features/story/baby_lumo_reactions.dart';
 import 'package:lumo_lernen/features/story/stellar_crystal_adventure.dart';
 import 'package:lumo_lernen/features/story/stellar_crystal_graph.dart';
 import 'package:lumo_lernen/features/story/stellar_observatory_graph.dart';
@@ -100,9 +101,11 @@ void main() {
               reason: '${mission.id}/$grade/$help');
           expect(find.bySemanticsLabel('Baby Lumo ermutigt dich'), findsOneWidget,
               reason: '${mission.id}/$grade/$help');
-          // Zurück zur Aufgabe: wieder erklären, Fehlerzustand verfällt.
+          // Zurück zur Aufgabe: wieder deren Reaktion, Fehlerzustand verfällt.
           await tap(tester, nodes[help]!.choices.single.label);
-          expect(fox(tester), LumoFoxExpression.explain);
+          expect(fox(tester),
+              babyLumoReactionForCue(nodes[question]!.motionCue).expression,
+              reason: '${mission.id}/$grade/$question');
         }
         expect(tester.takeException(), isNull);
       });
