@@ -1,0 +1,111 @@
+{
+  "format": "lumo-additive-lines-v1",
+  "purpose": "Tested standalone visual-tutor variant of V6; archive only, not the canonical V7 catalog build. No existing V7 files overwritten.",
+  "base_sha256": "71295a170827909d8fee485e9b29bf4d501af04cbba90131ddf322715e633d6a",
+  "target_sha256": "f23a13de132af539c86ef168e5eb41c176785d1734ed5592e4d014b0ff9dfd75",
+  "target_git_blob": "bff7328ea52a06be6058751e4f1fae2389882603",
+  "target_bytes": 6417209,
+  "insertions": [
+    {
+      "before_line": 149,
+      "lines": [
+        "<style id=\"lumo-v7-css\">",
+        "/* Additive V7: Lernlabor, visuelle Nachhilfe, Kart-Showcase. */",
+        ".v7-lab{isolation:isolate;position:relative;overflow:hidden;padding:clamp(18px,4vw,36px);border:1px solid #73e7ff80;border-radius:24px;background:radial-gradient(ellipse at 85% 0,#294b8566,transparent 58%),linear-gradient(145deg,#102f5b,#071b3a);color:#effaff;margin:24px 2.4%;box-shadow:0 12px 35px #02091665;min-width:0}",
+        ".v7-lab h1,.v7-lab h2{color:#f5fbff;text-wrap:balance;line-height:1.15;margin:0 0 12px}.v7-lab p{color:#d4e5f6;line-height:1.6}.v7-lab img{display:block;width:100%;height:auto;border-radius:16px;object-fit:cover}.v7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.v7-tile{min-width:0;padding:clamp(16px,2.5vw,25px);background:#102e55;border:1px solid #76dcff55;border-radius:18px}.v7-tile h2{font-size:clamp(1.25rem,2.4vw,1.8rem)}.v7-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;align-items:center}.v7-controls button,.v7-controls a{min-height:48px;white-space:normal;max-width:100%;text-align:center;justify-content:center}.v7-controls button[aria-pressed=true]{border-color:#b3f4ff;background:#1f6389;box-shadow:0 0 14px #59dcff29}.v7-lab output{display:block;margin:12px 0 0;padding:12px 15px;min-height:52px;color:#e5f5ff;background:#071e3f;border:1px solid #73e7ff4a;border-radius:12px;line-height:1.5}.v7-visual{margin:0;min-width:0;padding:14px 16px;border:1px solid #83e9ff64;border-radius:16px;background:radial-gradient(ellipse at top,#20558b70,#091e40);color:#eaf7ff}.v7-visual figcaption{font-size:.87rem;font-weight:650;margin-top:8px;line-height:1.5;color:#d4e5f6}.v7-dotrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}.v7-dotrow b{font-size:.86rem;min-width:44px}.v7-dot{width:clamp(13px,3vw,23px);height:clamp(13px,3vw,23px);display:inline-block;background:#75e3ff;border-radius:50%;box-shadow:0 2px 6px #0005}.v7-dot.alt{background:#c2a8ff}.v7-chiprow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.v7-chip{display:grid;place-items:center;min-height:40px;min-width:40px;padding:8px 11px;background:#1b4778;border:1px solid #86ddff7a;border-radius:10px;font-weight:800;text-align:center}.v7-circle,.v7-triangle{display:inline-block;width:29px;height:29px;background:#75e3ff;vertical-align:middle}.v7-circle{border-radius:50%}.v7-triangle{background:#ffcf6d;clip-path:polygon(50% 0,100% 100%,0 100%)}.v7-stage{min-height:140px;display:grid;place-items:center;margin-top:15px;padding:15px;background:#0a2144;border-radius:15px;border:1px solid #76dcff55}.v7-water{width:112px;height:100px;border-radius:16px;display:grid;place-items:center;border:1px solid #b1f3ff;background:#369ed8;color:#061e35;font-weight:800;transition:background .3s,border-radius .3s,transform .3s}.v7-water[data-phase=ice]{border-radius:10px;transform:rotate(-5deg);background:repeating-linear-gradient(135deg,#d9f6ff 0 14px,#9dd8ed 14px 25px)}.v7-water[data-phase=vapor]{border-radius:50%;background:#c7e9f2;border-style:dashed;transform:scale(1.08)}.v7-shape-pattern{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.v7-kart-image{aspect-ratio:16/9;object-fit:cover;max-height:300px}.v7-enter{animation:v7-enter .35s cubic-bezier(.2,.8,.2,1) both}@keyframes v7-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.v7-motion-off .v7-enter{animation:none!important}.v7-motion-off .v7-water{transition:none!important}",
+        "@media(max-width:680px){.v7-grid{grid-template-columns:minmax(0,1fr)}.v7-lab{margin:20px 12px;padding:18px 14px}.v7-tile{padding:15px}.v7-controls{gap:8px}.v7-controls button{flex:1 1 130px}}",
+        "@media(prefers-reduced-motion:reduce){.v7-enter{animation:none!important}.v7-water{transition:none!important}}",
+        "</style>"
+      ]
+    },
+    {
+      "before_line": 559,
+      "lines": [
+        "/* V7 additions */",
+        "/* Requires the original V6 router and tutor. No network, persistence or tracking. */",
+        "(()=>{'use strict';",
+        "const root=document.getElementById('content');",
+        "if(!root||typeof pages!=='object'||!window.__lumoV6)throw Error('V7 requires the complete LUMO V6.');",
+        "const lab='wissenswelt';",
+        "let motionOff=false;",
+        "const button7=(label,action,value='')=>`<button type=\"button\" class=\"btn blue small\" data-v7-action=\"${action}\" data-v7-value=\"${value}\">${label}</button>`;",
+        "const link7=(label,route)=>`<a class=\"btn blue\" href=\"#${route}\">${label}</a>`;",
+        "const escape7=s=>String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));",
+        "const labPromo=()=>`<section class=\"v7-lab\"><p class=\"v6-kicker\">Neu in der Website-Vorschau · Wissenswelt</p><h2>Entdecken. Ausprobieren. Verstehen.</h2><p>Untersuche Wasser, erkenne Formen und erkläre, was du beobachtest. Die Übungen laufen lokal und ohne Zeitdruck.</p><div class=\"v7-controls\">${link7('Wissenswelt öffnen',lab)}${link7('Nachhilfe ausprobieren','nachhilfe')}</div></section>`;",
+        "const kartPromo=()=>`<section class=\"v7-lab\"><p class=\"v6-kicker\">LUMO Kart · Konzeptschau</p><h2>Vom Fahrzeug bis zur Rennstrecke</h2><div class=\"v7-grid\"><img class=\"v7-kart-image\" src=\"assets/kart.jpg\" alt=\"LUMO Kart – vorhandene Spielvisualisierung\" loading=\"lazy\"><div><p>Wähle einen Bereich und entdecke die geplanten Spielmechaniken. Die Abbildung stammt aus der vorhandenen Website und ist keine aktuelle Gameplay-Aufnahme.</p><div class=\"v7-controls\">${button7('Garage','kart','garage')}${button7('Rennen','kart','race')}${button7('Strecken','kart','tracks')}</div><output data-v7-kart>Wähle einen Bereich, um mehr zu erfahren.</output></div></div><p class=\"v6-note\">Dies ist eine interaktive Konzeptschau, kein neuer Film. Der bestehende 28-Sekunden-Trailer bleibt auf der Startseite erhalten.</p><div class=\"v7-controls\">${link7('Zum vorhandenen Trailer','start')}</div></section>`;",
+        "const shape=(kind)=>`<span class=\"v7-${kind}\" role=\"img\" aria-label=\"${kind==='circle'?'Kreis':'Dreieck'}\"></span>`;",
+        "pages[lab]=()=>`<section class=\"v7-lab\"><p class=\"v6-kicker\">LUMO · Wissenswelt</p><h1>Dein interaktives Wissenslabor</h1><p>Beobachten, vermuten und ausprobieren. Zwei kurze, lokal programmierte Website-Experimente – keine Leistungsbewertung und keine Speicherung.</p><div class=\"v7-controls\">${button7('Animationen ausschalten','motion')}${link7('Zum Lernkompass','lernrhythmus')}</div><div class=\"v7-grid\"><article class=\"v7-tile\"><h2>Wasser verändert sich</h2><p>Wähle eine Umgebung. Wie verändert sich Wasser bei sehr kalter, warmer oder sehr heißer Temperatur?</p><div class=\"v7-stage\"><div class=\"v7-water\" data-phase=\"liquid\">Wasser</div></div><div class=\"v7-controls\">${button7('−10 °C','water','ice')}${button7('20 °C','water','liquid')}${button7('110 °C','water','vapor')}</div><output data-v7-water>Bei 20 °C ist Wasser unter gewöhnlichem Luftdruck flüssig.</output><p class=\"v6-note\">Vereinfachtes Modell für reines Wasser bei gewöhnlichem Luftdruck. Der Übergang dauert in Wirklichkeit eine gewisse Zeit. Kein Experiment mit heißem Wasser nachmachen.</p></article><article class=\"v7-tile\"><h2>Welche Form kommt als Nächstes?</h2><p>Erkenne die Regel und setze das Muster fort.</p><div class=\"v7-stage\"><div class=\"v7-shape-pattern\">${shape('triangle')}${shape('circle')}${shape('triangle')}${shape('circle')}<span class=\"v7-chip\" data-v7-next-shape aria-label=\"Unbekannte Form\">?</span></div></div><div class=\"v7-controls\">${button7('Kreis','pattern','circle')}${button7('Dreieck','pattern','triangle')}${button7('Neustart','pattern','reset')}</div><output data-v7-pattern>Betrachte jeweils zwei aufeinanderfolgende Formen.</output></article></div><div class=\"v7-controls\">${link7('Weitere Aufgaben in der Nachhilfe','nachhilfe')}${link7('Lernplan erstellen','lernrhythmus')}</div></section>`;",
+        "titles[lab]='Wissenswelt';",
+        "for(const r of ['start','lernen','lernrhythmus']){const old=pages[r];pages[r]=()=>old()+labPromo();}",
+        "for(const r of ['spielen','welt']){const old=pages[r];pages[r]=()=>old()+kartPromo();}",
+        "const footer=document.querySelector('.legal-footer');if(footer)footer.insertAdjacentHTML('beforeend',`<a href=\"#${lab}\">Wissenswelt</a>`);",
+        "const dots=(n,alt=false)=>`<div class=\"v7-dotrow\"><b>${n}</b>${Array.from({length:n},()=>`<span class=\"v7-dot${alt?' alt':''}\" aria-hidden=\"true\"></span>`).join('')}</div>`;",
+        "const chip=(v)=>`<span class=\"v7-chip\">${escape7(v)}</span>`;",
+        "const chipRow=arr=>`<div class=\"v7-chiprow\">${arr.map(chip).join('')}</div>`;",
+        "function visualFor(subject,index){",
+        " if(subject==='Mathematik'){",
+        "  if(index<2){const [a,b]=index===0?[8,7]:[9,6];return [dots(a)+dots(b,true),'Zähle beide Gruppen oder ergänze zuerst auf zehn.'];}",
+        "  return [chipRow(['24','→','25','26','27','28','29','30']),'Zähle die Schritte von 24 bis 30.'];",
+        " }",
+        " if(subject==='Deutsch')return [chipRow(index===0?['Hören','Klatschen','Silben']:index===1?['Wer?','Was?','Wo?']:['Ding','Tier','Tätigkeit']),'Nutze die Begriffe als Denkstütze.'];",
+        " if(subject==='Englisch')return [chipRow(index===2?['Morgen','Mittag','Abend']:['Wort','Bedeutung','Beispiel']),'Denke an die Bedeutung und sprich das Wort langsam aus.'];",
+        " if(subject==='Sachunterricht')return [chipRow(index===0?['Lebensraum','Wasser','Land']:index===1?['Pflanze','Umgebung','Wachstum']:['Kalt','Wärmer','Veränderung']),'Überlege, wie die Dinge zusammenhängen.'];",
+        " if(subject==='Logik'){",
+        "  if(index===1)return [`<div class=\"v7-chiprow\">${shape('triangle')}${shape('circle')}${shape('triangle')}${shape('circle')}${chip('?')}</div>`,'Schau, welche zwei Formen sich wiederholen.'];",
+        "  return [chipRow(index===0?['2','4','6','8','?']:['Position 1','Position 2','Position 3']),'Erkenne die Regel oder ordne die Namen in Gedanken zu.'];",
+        " }",
+        " return null;",
+        "}",
+        "function decorate(){",
+        " const question=root.querySelector('#v6-task .v6-question');",
+        " if(question&&!question.dataset.v7Ready){question.dataset.v7Ready='1';const q=root.querySelector('#v6-task .v6-kicker')?.textContent||'';const subject=root.querySelector('#v6-subject')?.value;const match=q.match(/Beispiel\\s+(\\d+)/i);const visual=match&&visualFor(subject,Number(match[1])-1);if(visual){question.insertAdjacentHTML('afterend',`<figure class=\"v7-visual v7-enter\">${visual[0]}<figcaption>${escape7(visual[1])}</figcaption></figure>`);}question.classList.add('v7-enter');root.querySelector('.v6-answers')?.classList.add('v7-enter');}",
+        " const motion=root.querySelector('[data-v7-action=\"motion\"]');if(motion){const label=motionOff?'Animationen einschalten':'Animationen ausschalten';if(motion.textContent!==label)motion.textContent=label;motion.setAttribute('aria-pressed',String(motionOff));}",
+        "}",
+        "const observer=new MutationObserver(decorate);observer.observe(root,{childList:true,subtree:true});",
+        "// Only write the motion label if it actually changed, avoiding observer feedback loops.",
+        "const water={ice:['Eis','Bei −10 °C ist Wasser unter gewöhnlichem Luftdruck im Gleichgewicht fest (Eis).'],liquid:['Wasser','Bei 20 °C ist Wasser unter gewöhnlichem Luftdruck flüssig.'],vapor:['Dampf','Bei 110 °C ist Wasser unter gewöhnlichem Luftdruck im Gleichgewicht gasförmig (Wasserdampf).']};",
+        "const kart={garage:'In der Garage werden Fahrer und Fahrzeuge ausgewählt. Die konkrete Auswahl hängt vom installierten App-Stand ab.',race:'Im Rennen geht es um Kurven, Steuerung, passende Hilfen und sichere Streckenführung. Die Website-Schau ist keine spielbare Rennsimulation.',tracks:'Sonnenhafen und weitere Streckenkonzepte verbinden unterschiedliche Umgebungen und Herausforderungen. Der genaue Umfang hängt vom installierten Release ab.'};",
+        "root.addEventListener('click',e=>{const b=e.target.closest('button[data-v7-action]');if(!b)return;const {v7Action:action,v7Value:value}=b.dataset;",
+        " if(action==='motion'){motionOff=!motionOff;document.documentElement.classList.toggle('v7-motion-off',motionOff);decorate();return;}",
+        " if(action==='water'&&Object.hasOwn(water,value)){const tile=b.closest('.v7-tile'),model=tile.querySelector('.v7-water');model.dataset.phase=value;model.textContent=water[value][0];tile.querySelector('[data-v7-water]').textContent=water[value][1];tile.querySelectorAll('[data-v7-action=\"water\"]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));}",
+        " if(action==='pattern'){const tile=b.closest('.v7-tile'),out=tile.querySelector('[data-v7-pattern]'),next=tile.querySelector('[data-v7-next-shape]');if(value==='reset'){next.innerHTML='?';next.setAttribute('aria-label','Unbekannte Form');out.textContent='Betrachte jeweils zwei aufeinanderfolgende Formen.';return;}if(value==='triangle'){next.innerHTML=shape('triangle');next.setAttribute('aria-label','Dreieck');out.textContent='Richtig! Dreieck und Kreis wechseln sich ab.';}else{out.textContent='Noch nicht ganz. Beginne beim ersten Symbol und vergleiche die Paare.';}}",
+        " if(action==='kart'&&Object.hasOwn(kart,value)){const section=b.closest('.v7-lab');section.querySelector('[data-v7-kart]').textContent=kart[value];section.querySelectorAll('[data-v7-action=\"kart\"]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));}",
+        "});",
+        "window.__lumoV7=Object.freeze({route:lab,originalRoutes:Object.keys(pages).filter(r=>r!==lab),visualFor});",
+        "decorate();",
+        "})();",
+        ""
+      ]
+    }
+  ],
+  "validation": {
+    "routes": 25,
+    "viewports": [
+      [
+        360,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        840,
+        960
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "route_viewport_checks": 100,
+    "javascript_exceptions": 0,
+    "external_http_requests": 0,
+    "tutor_task_renders": 15,
+    "water_phases": 3,
+    "pattern_feedback_and_reset": true,
+    "motion_toggle": true,
+    "kart_concept_selection": true,
+    "limitations": "Chromium DOM tests, not device QA, no external trailer playback, no local voice verification."
+  }
+}
