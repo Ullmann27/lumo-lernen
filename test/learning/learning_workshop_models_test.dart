@@ -29,7 +29,7 @@ void main() {
     expect(WorkshopModels.all.every((model) => model.isValid), isTrue);
     expect(WorkshopModels.all.map((model) => model.id).toSet().length, 9);
     expect(WorkshopCatalog.guides.where((guide) => guide.model != null).length,
-        18);
+        20);
     expect(WorkshopCatalog.guides.length, 238);
     expect(WorkshopModels.fraction.hasSameShare(6, 8), isTrue);
     expect(WorkshopModels.fraction.hasSameShare(3, 8), isFalse);

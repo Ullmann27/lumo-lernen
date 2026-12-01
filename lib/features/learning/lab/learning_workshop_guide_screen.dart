@@ -237,6 +237,7 @@ class _LearningWorkshopGuideScreenState
                         WorkshopVisualModel(
                           key: ValueKey('workshop-visual-${guide.model!.id}'),
                           definition: guide.model!,
+                          reduceMotion: widget.appState.state.settings.reduceAnimations || widget.appState.state.settings.calmMode,
                         ),
                         const SizedBox(height: 24),
                       ],
