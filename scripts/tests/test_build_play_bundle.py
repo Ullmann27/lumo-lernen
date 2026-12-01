@@ -97,8 +97,8 @@ from support import record
 name = Path(__file__).name
 args = sys.argv[1:]
 record(name, args)
-if name == "prepare_android.py" and args != ["--distribution", "play"]:
-    raise SystemExit("the builder did not select Play")
+if name == "prepare_android.py" and args != ["--distribution", os.environ.get("PLAY_TEST_DISTRIBUTION", "play")]:
+    raise SystemExit("the builder did not select the expected store")
 if name == "prepare_launcher_icons.py":
     if len(args) != 2 or args[0] != "--report-dir":
         raise SystemExit("expected a separate launcher report directory")
@@ -131,8 +131,11 @@ parser.add_argument("bundle", nargs="?")
 parser.add_argument("--preflight", action="store_true")
 parser.add_argument("--bundletool", required=True)
 parser.add_argument("--output-json")
+parser.add_argument("--distribution", choices=("play", "samsung"), default="play")
 args = parser.parse_args()
 record("preflight" if args.preflight else "verify", sys.argv[1:])
+if args.distribution != os.environ.get("PLAY_TEST_DISTRIBUTION", "play"):
+    raise SystemExit("verifier did not receive the selected store")
 if args.preflight:
     if args.bundle or args.output_json:
         raise SystemExit("invalid preflight call")
@@ -145,6 +148,7 @@ else:
     report.write_text(json.dumps({
         "scope": "Orchestration fixture only: no real AAB or signing",
         "bundle": args.bundle,
+        "distribution": args.distribution,
     }))
     if os.environ.get("PLAY_TEST_VERIFY_FAIL") == "1":
         raise SystemExit(41)
@@ -200,7 +204,7 @@ class PlayBundleBuilderTest(unittest.TestCase):
 
     def invoke(self, extra=(), *, environment=None, output=True, raw=None):
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("LUMO_PLAY_", "PLAY_TEST_"))
+               if not key.startswith(("LUMO_PLAY_", "LUMO_SAMSUNG_", "PLAY_TEST_"))
                and key not in ("LUMO_BUILD_NUMBER", "LUMO_VERSION_NAME")}
         env.update(
             PATH=str(self.bin) + os.pathsep + env.get("PATH", ""),
@@ -255,6 +259,78 @@ class PlayBundleBuilderTest(unittest.TestCase):
         self.assertEqual([event["tool"] for event in self.events()], ["preflight"])
         self.assert_no_preparation()
         self.assertFalse((self.repo / "build").exists())
+
+    def test_samsung_reuses_candidate_pipeline_with_separate_channel_and_outputs(self):
+        native, candidate = self.candidate_inputs()
+        (self.bin / 'godot').unlink()
+        result = self.invoke(extra=(
+            '--distribution', 'samsung', '--native-candidate', str(candidate),
+            '--godot-source', str(native),
+        ), environment={'PLAY_TEST_DISTRIBUTION': 'samsung'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        events = self.events()
+        self.assertEqual(events[0]['tool'], 'preflight')
+        for event in events:
+            if event['tool'] in ('preflight', 'prepare_android.py', 'verify'):
+                index = event['args'].index('--distribution')
+                self.assertEqual(event['args'][index + 1], 'samsung')
+        exports = [event for event in events if event['tool'] == 'export_embedded_game.py']
+        self.assertEqual(len(exports), 1)
+        self.assertEqual(exports[0]['args'], ['--repo', str(native),
+                                             '--native-candidate', str(candidate)])
+        self.assert_candidate_inputs_preserved(native, candidate)
+        self.assertTrue((self.output / 'Lumo-Lernen-Samsung.aab').is_file())
+        report = json.loads((self.output / 'SAMSUNG-BUNDLE-PROVENANCE.json').read_text())
+        self.assertEqual(report['distribution'], 'samsung')
+        self.assertEqual(Path(report['bundle']).name, 'Lumo-Lernen-Samsung.aab')
+        self.assertFalse((self.output / 'Lumo-Lernen-Play.aab').exists())
+        self.assertFalse((self.output / 'PLAY-BUNDLE-PROVENANCE.json').exists())
+        self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_samsung_failure_stages_preserve_inputs_and_do_not_leave_success_evidence(self):
+        for flag, exit_code in (('PLAY_TEST_PREFLIGHT_FAIL', 37),
+                                ('PLAY_TEST_NATIVE_FAIL', 43),
+                                ('PLAY_TEST_BUILD_FAIL', 23),
+                                ('PLAY_TEST_VERIFY_FAIL', 41)):
+            with self.subTest(flag=flag):
+                other = type(self)('runTest')
+                try:
+                    other.setUp()
+                    native, candidate = other.candidate_inputs()
+                    result = other.invoke(extra=(
+                        '--distribution', 'samsung', '--native-candidate', str(candidate),
+                        '--godot-source', str(native),
+                    ), environment={'PLAY_TEST_DISTRIBUTION': 'samsung', flag: '1'})
+                    self.assertEqual(result.returncode, exit_code, result.stdout + result.stderr)
+                    self.assertFalse((other.output / 'SAMSUNG-BUNDLE-PROVENANCE.json').exists())
+                    self.assertFalse((other.output / 'PLAY-BUNDLE-PROVENANCE.json').exists())
+                    other.assert_candidate_inputs_preserved(native, candidate)
+                    self.assertEqual(list(other.work.iterdir()), [])
+                    if flag == 'PLAY_TEST_PREFLIGHT_FAIL':
+                        self.assertEqual([event['tool'] for event in other.events()], ['preflight'])
+                        other.assert_no_preparation()
+                finally:
+                    other.doCleanups()
+
+    def test_samsung_default_output_name_is_separate_and_distribution_is_not_inferred(self):
+        result = self.invoke(extra=('--distribution', 'samsung'), output=False,
+                             environment={'PLAY_TEST_DISTRIBUTION': 'samsung'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        outputs = list((self.repo / 'dist').iterdir())
+        self.assertEqual(len(outputs), 1)
+        self.assertTrue(outputs[0].name.startswith('samsung-'))
+        self.assertTrue((outputs[0] / 'SAMSUNG-BUNDLE-PROVENANCE.json').is_file())
+
+    def test_invalid_or_duplicate_store_options_stop_before_preflight(self):
+        for extra in (('--distribution',), ('--distribution', 'unknown'),
+                      ('--distribution', 'Samsung'),
+                      ('--distribution', 'play', '--distribution', 'samsung'),
+                      ('--distribution', 'samsung', '--distribution', 'samsung')):
+            with self.subTest(extra=extra):
+                result = self.invoke(extra=extra)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.events(), [])
+                self.assert_no_preparation()
 
     def test_all_flutter_commands_disable_metadata_detection_and_analytics(self):
         result = self.invoke(environment={

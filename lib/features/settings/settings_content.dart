@@ -361,6 +361,14 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         _updateInfo = info;
         _updateError = info.error;
       });
+      if (info.managedBySamsung) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(AppUpdateService.samsungUpdateInstructions),
+          ),
+        );
+        return;
+      }
       if (info.managedByPlay) {
         final opened = await service.openUpdate(info);
         if (!mounted) return;
@@ -1992,6 +2000,7 @@ class _AppUpdateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasUpdate = info?.available == true;
     final playManaged = info?.managedByPlay == true;
+    final samsungManaged = info?.managedBySamsung == true;
     const familyPreview = AppUpdateService.isFamilyPreview;
     // Wenn Update verfuegbar: gruener Akzent. Sonst: orange wie der Rest.
     final accent = hasUpdate ? const Color(0xFF22C55E) : LumoColors.orange;
@@ -2054,13 +2063,15 @@ class _AppUpdateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      playManaged
-                          ? 'Aktualisierungen über Google Play'
-                          : hasUpdate
-                              ? 'Neue Version verfügbar'
-                              : familyPreview
-                                  ? 'Lumo Familien-Testversion'
-                                  : 'App-Version',
+                      samsungManaged
+                          ? 'Aktualisierungen über den Galaxy Store'
+                          : playManaged
+                              ? 'Aktualisierungen über Google Play'
+                              : hasUpdate
+                                  ? 'Neue Version verfügbar'
+                                  : familyPreview
+                                      ? 'Lumo Familien-Testversion'
+                                      : 'App-Version',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 15,
@@ -2072,15 +2083,17 @@ class _AppUpdateCard extends StatelessWidget {
                     Text(
                       info == null
                           ? 'Aktuell: Build ${AppUpdateService.currentBuildNumber} (${AppUpdateService.currentVersionName})'
-                          : playManaged
-                              ? 'Google Play prüft, ob ein Update verfügbar ist.'
-                              : info!.error != null
-                                  ? 'Die Updateprüfung wurde nicht abgeschlossen.'
-                                  : hasUpdate
-                                      ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
-                                      : familyPreview
-                                          ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
-                                          : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
+                          : samsungManaged
+                              ? AppUpdateService.samsungUpdateInstructions
+                              : playManaged
+                                  ? 'Google Play prüft, ob ein Update verfügbar ist.'
+                                  : info!.error != null
+                                      ? 'Die Updateprüfung wurde nicht abgeschlossen.'
+                                      : hasUpdate
+                                          ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
+                                          : familyPreview
+                                              ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
+                                              : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 12,
@@ -2156,11 +2169,13 @@ class _AppUpdateCard extends StatelessWidget {
                     ? progress != null
                         ? 'Lade Update…'
                         : 'Prüfe…'
-                    : playManaged
-                        ? 'Google Play öffnen'
-                        : hasUpdate
-                            ? 'Jetzt aktualisieren'
-                            : 'Auf Update prüfen',
+                    : samsungManaged
+                        ? 'Update-Hinweis anzeigen'
+                        : playManaged
+                            ? 'Google Play öffnen'
+                            : hasUpdate
+                                ? 'Jetzt aktualisieren'
+                                : 'Auf Update prüfen',
                 style: const TextStyle(
                   fontFamily: 'Nunito',
                   fontSize: 15,

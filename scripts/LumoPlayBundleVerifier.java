@@ -29,7 +29,7 @@ public final class LumoPlayBundleVerifier {
 
     private static String variable(String name) {
         String value = System.getenv(name);
-        require(value != null && !value.isEmpty(), "Missing required Play signing input: " + name);
+        require(value != null && !value.isEmpty(), "Missing required store signing input: " + name);
         return value;
     }
 
@@ -39,15 +39,18 @@ public final class LumoPlayBundleVerifier {
             MessageDigest.getInstance("SHA-256").digest(certificate.getEncoded()));
     }
 
-    private static void preflight() throws Exception {
-        Path path = Path.of(variable("LUMO_PLAY_STORE_FILE"));
+    private static void preflight(String distribution) throws Exception {
+        require(distribution.equals("play") || distribution.equals("samsung"),
+            "Store distribution must be play or samsung");
+        String prefix = distribution.equals("play") ? "LUMO_PLAY_" : "LUMO_SAMSUNG_";
+        Path path = Path.of(variable(prefix + "STORE_FILE"));
         require(path.isAbsolute() && Files.isRegularFile(path),
-            "Play upload keystore must be an existing absolute file");
-        String alias = variable("LUMO_PLAY_KEY_ALIAS");
+            "Store signing keystore must be an existing absolute file");
+        String alias = variable(prefix + "KEY_ALIAS");
         require(!alias.equalsIgnoreCase("androiddebugkey"),
-            "The standard Android debug alias cannot sign a Play release");
-        char[] storePassword = variable("LUMO_PLAY_STORE_PASSWORD").toCharArray();
-        char[] keyPassword = variable("LUMO_PLAY_KEY_PASSWORD").toCharArray();
+            "The standard Android debug alias cannot sign a store release");
+        char[] storePassword = variable(prefix + "STORE_PASSWORD").toCharArray();
+        char[] keyPassword = variable(prefix + "KEY_PASSWORD").toCharArray();
         try {
             KeyStore store = KeyStore.getInstance(path.toFile(), storePassword);
             require(store.entryInstanceOf(alias, KeyStore.PrivateKeyEntry.class),
@@ -58,7 +61,7 @@ public final class LumoPlayBundleVerifier {
                 "The upload alias has no X.509 signing certificate");
             String digest = certificateDigest((X509Certificate) store.getCertificate(alias));
             require(!digest.equals(FAMILY_CERT),
-                "The public family test certificate cannot sign a Play release");
+                "The public family test certificate cannot sign a store release");
             System.out.println("{\"uploadCertificateSha256\":\"" + digest
                 + "\",\"privateKeyReadable\":true,\"javaFeature\":"
                 + Runtime.version().feature() + "}");
@@ -118,18 +121,20 @@ public final class LumoPlayBundleVerifier {
         try {
             require(Runtime.version().feature() >= 17, "JDK 17 or later is required");
             if (arguments.length == 1 && arguments[0].equals("preflight")) {
-                preflight();
+                preflight("play");
+            } else if (arguments.length == 2 && arguments[0].equals("preflight")) {
+                preflight(arguments[1]);
             } else if (arguments.length == 3 && arguments[0].equals("verify")) {
                 verify(Path.of(arguments[1]), arguments[2]);
             } else {
-                throw new CheckFailed("Expected preflight or verify BUNDLE CERT_SHA256");
+                throw new CheckFailed("Expected preflight or verify BUNDLE CERT_SHA256; preflight accepts play or samsung");
             }
         } catch (CheckFailed error) {
             System.err.println(error.getMessage());
             System.exit(1);
         } catch (Exception error) {
             // Provider errors can include file paths or credential diagnostics.
-            System.err.println("Play signing verification failed (" +
+            System.err.println("Store signing verification failed (" +
                 error.getClass().getSimpleName() + ")");
             System.exit(1);
         }

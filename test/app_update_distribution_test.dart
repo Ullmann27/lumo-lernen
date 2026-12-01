@@ -39,7 +39,11 @@ void main() {
     commitSha: '',
   );
 
-  for (final channel in [AppDistribution.play, AppDistribution.unavailable]) {
+  for (final channel in [
+    AppDistribution.play,
+    AppDistribution.samsung,
+    AppDistribution.unavailable,
+  ]) {
     test('$channel checks and downloads never contact the APK endpoint',
         () async {
       final service = AppUpdateService(installer: _ChannelInstaller(channel));
@@ -52,6 +56,12 @@ void main() {
           expect(info.managedByPlay, isTrue);
           expect(info.error, isNull);
           expect(info.releaseUrl, AppUpdateService.playStoreUrl);
+        } else if (channel == AppDistribution.samsung) {
+          expect(info.managedBySamsung, isTrue);
+          expect(info.managedByPlay, isFalse);
+          expect(info.error, isNull);
+          expect(info.releaseUrl.toString(), isEmpty);
+          expect(info.releaseName, 'Aktualisierungen über den Galaxy Store');
         } else {
           expect(info.error, isNotNull);
           expect(info.releaseUrl.toString(), isEmpty);
@@ -71,6 +81,55 @@ void main() {
         installer: _ChannelInstaller(AppDistribution.unavailable));
     expect(await service.openUpdate(oldFamilyRelease), isFalse);
   });
+
+  test(
+    'Samsung keeps every update action local even with stale store URLs',
+    () async {
+      const service = AppUpdateService(
+        installer: _ChannelInstaller(AppDistribution.samsung),
+      );
+      var launchCalls = 0;
+      var httpClients = 0;
+      const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(launcher, (call) async {
+        launchCalls++;
+        throw StateError('Samsung must not invoke an external launcher');
+      });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(launcher, null),
+      );
+      final oldPlayRelease = AppUpdateInfo(
+        available: true,
+        currentBuildNumber: 2020,
+        latestBuildNumber: 9999,
+        releaseUrl: AppUpdateService.playStoreUrl,
+        apkUrl: Uri(),
+        releaseName: 'Previously loaded Play update',
+        commitSha: '',
+        distribution: AppDistribution.play,
+      );
+      await HttpOverrides.runZoned(
+        () async {
+          final current = await service.checkLatest();
+          for (final info in [oldFamilyRelease, oldPlayRelease, current]) {
+            expect(await service.openUpdate(info), isFalse);
+            final result = await service.downloadAndInstall(info);
+            expect(result.success, isFalse);
+            expect(result.needsPermission, isFalse);
+            expect(result.error, AppUpdateService.samsungUpdateInstructions);
+          }
+        },
+        createHttpClient: (_) {
+          httpClients++;
+          throw StateError('Samsung must not construct an update HTTP client');
+        },
+      );
+      expect(httpClients, 0);
+      expect(launchCalls, 0);
+    },
+  );
 
   test('Play browser fallback opens only the canonical store listing',
       () async {

@@ -31,6 +31,8 @@ class AppUpdateInfo {
 
   bool get managedByPlay => distribution == AppDistribution.play;
 
+  bool get managedBySamsung => distribution == AppDistribution.samsung;
+
   bool get hasUsableDownload => apkUrl.toString().isNotEmpty;
 }
 
@@ -42,6 +44,9 @@ class AppUpdateService {
   final AppInstallHelper _installer;
   static final Uri playStoreUrl = Uri.https('play.google.com',
       '/store/apps/details', {'id': 'dev.ullmann.lumo.lumo_lernen'});
+  static const String samsungUpdateInstructions =
+      'Öffne den Galaxy Store selbst und suche dort nach Lumo Lernen. '
+      'Prüfe dort, ob ein Update verfügbar ist.';
 
   /// Build-Nummer wird zur Compile-Zeit ueber --dart-define gesetzt.
   /// Der Release-Workflow uebergibt:
@@ -147,7 +152,9 @@ class AppUpdateService {
         apkUrl: Uri(),
         releaseName: distribution == AppDistribution.play
             ? 'Aktualisierungen über Google Play'
-            : 'Updatekanal nicht verfügbar',
+            : distribution == AppDistribution.samsung
+                ? 'Aktualisierungen über den Galaxy Store'
+                : 'Updatekanal nicht verfügbar',
         commitSha: '',
         distribution: distribution,
         error: distribution == AppDistribution.unavailable
@@ -359,6 +366,9 @@ class AppUpdateService {
 
   Future<bool> openUpdate(AppUpdateInfo info) async {
     final distribution = await _installer.distribution();
+    // Galaxy Store updates are explained locally. Even a stale family update
+    // must not open another app, a browser or an APK installer in this channel.
+    if (distribution == AppDistribution.samsung) return false;
     if (distribution == AppDistribution.play) {
       return launchUrl(playStoreUrl, mode: LaunchMode.externalApplication);
     }
@@ -392,7 +402,9 @@ class AppUpdateService {
         success: false,
         error: distribution == AppDistribution.play
             ? 'Bitte aktualisiere Lumo über Google Play.'
-            : 'Der Updatekanal konnte nicht sicher ermittelt werden.',
+            : distribution == AppDistribution.samsung
+                ? samsungUpdateInstructions
+                : 'Der Updatekanal konnte nicht sicher ermittelt werden.',
       );
     }
     if (!Platform.isAndroid) {

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-01T05:31:18.461113+00:00",
+  "source_commit": "f09e9b3874c9409670cba4f9aaa59764d87237ae",
+  "archive": "host-full-stages-and-samsung-fixtures.tar.gz",
+  "bytes": 7110659,
+  "sha256": "320b8f0834604cdd05f5e97bff75b7684e8561b27e6b9fb1ad6cfe847602c97e",
+  "files": [
+    {
+      "path": "host-stages/original-android-qa-f09/execution.json",
+      "bytes": 1782,
+      "sha256": "eb608c679b5eba384e92686dcd5c4feaac343644419de2cc3e8cb77b21528004"
+    },
+    {
+      "path": "host-stages/original-android-qa-f09/pipeline.log",
+      "bytes": 16558,
+      "sha256": "5fe0b3115e8aad71b727d8db11edbe1ce1dbf21a3bfd44095330ec68880a715b"
+    },
+    {
+      "path": "host-stages/original-android-qa-f09/resources.jsonl",
+      "bytes": 18384,
+      "sha256": "b79d4b654775f0fc3582321e31120bd6be588baea6d641fc70e87b333d95f1af"
+    },
+    {
+      "path": "host-stages/original-android-qa-f09/source-before.json",
+      "bytes": 2224675,
+      "sha256": "ddae6af9d272d1cbd4cddc1b47fb5f76460db61238c90c12b06b05e86f03a9e8"
+    },
+    {
+      "path": "host-stages/original-content-f09/execution.json",
+      "bytes": 1699,
+      "sha256": "27bbdebbe50295e169155fd1e6aef80dc65a87797bfa8c42584784ddb7c5efd0"
+    },
+    {
+      "path": "host-stages/original-content-f09/pipeline.log",
+      "bytes": 202,
+      "sha256": "6a5194efe0db288c4c8f2fa7933222a1feef8a69a9c1a861fe08b1c2b9f6df0c"
+    },
+    {
+      "path": "host-stages/original-content-f09/resources.jsonl",
+      "bytes": 880,
+      "sha256": "63d4966f63cf05149da91c915973b12ba01a4603125d0236886b5713fcea79d8"
+    },
+    {
+      "path": "host-stages/original-content-f09/source-before.json",
+      "bytes": 2224675,
+      "sha256": "ddae6af9d272d1cbd4cddc1b47fb5f76460db61238c90c12b06b05e86f03a9e8"
+    },
+    {
+      "path": "host-stages/original-repair-f09/execution.json",
+      "bytes": 1701,
+      "sha256": "742dd8797aef19db079248758146aea038efb6c7388c04037d46155aff54d74e"
+    },
+    {
+      "path": "host-stages/original-repair-f09/pipeline.log",
+      "bytes": 77293,
+      "sha256": "f43f8b8d84d570910aaa0bf7ca4da05ebc67ee23003c784f53682568038b6738"
+    },
+    {
+      "path": "host-stages/original-repair-f09/resources.jsonl",
+      "bytes": 5939,
+      "sha256": "b9ac8805138fa42de097b925209e402831a1c5abaf87c3e2f1a5a65c45a5bb07"
+    },
+    {
+      "path": "host-stages/original-repair-f09/source-before.json",
+      "bytes": 2224675,
+      "sha256": "ddae6af9d272d1cbd4cddc1b47fb5f76460db61238c90c12b06b05e86f03a9e8"
+    },
+    {
+      "path": "host-stages/original-analyze-f09/execution.json",
+      "bytes": 1735,
+      "sha256": "68d36e69ef73293c734a746caf1f8b540c19a3f19f27610bd295f5f103d0b5c9"
+    },
+    {
+      "path": "host-stages/original-analyze-f09/pipeline.log",
+      "bytes": 71415,
+      "sha256": "14c87cf95955d0ded8c23002e9638ff867bacdbf92d1c0a2709c141d26535439"
+    },
+    {
+      "path": "host-stages/original-analyze-f09/resources.jsonl",
+      "bytes": 1406,
+      "sha256": "864d95448f076a55e7918736ce8b116bb8b13cb8e965cd9ff0f6e41b21f4fea8"
+    },
+    {
+      "path": "host-stages/original-analyze-f09/source-before.json",
+      "bytes": 2224675,
+      "sha256": "ddae6af9d272d1cbd4cddc1b47fb5f76460db61238c90c12b06b05e86f03a9e8"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/GENERATED_CAPTURE_FILES.json",
+      "bytes": 1054,
+      "sha256": "6ed6812681783224fc22a5bacfc15ff13f20a4ff4b7408e29db1074f209ea082"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/REVIEW.json",
+      "bytes": 710,
+      "sha256": "7f1e834d93b03ed40a0e11a0adc492d8c6bbc02deda2b48c14b5f718487482c2"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/execution.json",
+      "bytes": 1769,
+      "sha256": "9cffbf5c4aba42d061668dedfe69398cd19733eb05d951ee7d0aeaacccaa3abe"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/pipeline.log",
+      "bytes": 922152,
+      "sha256": "ba82ea59c9ef34b48d6a4ad1897187d41e7ce64f41739498b1af5b10385e3ba7"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/resources.jsonl",
+      "bytes": 105568,
+      "sha256": "2ec8a4470a30ebd52795fee89a5772af0a73789fc30f5c7944c3cdb5ee7e23e9"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/source-before.json",
+      "bytes": 2224675,
+      "sha256": "ddae6af9d272d1cbd4cddc1b47fb5f76460db61238c90c12b06b05e86f03a9e8"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/abc_premium_fold_cover_320x780.png",
+      "bytes": 575125,
+      "sha256": "2f070748f1c07327093ec22cb4c262e2d0637517741eb7f2b4e5fa607b0d18da"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/abc_premium_fold_open_840x760.png",
+      "bytes": 990812,
+      "sha256": "5ba031b501c7c277b31f3277edda74dfac888c7aa68fab8af084e9cd94cd533a"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/abc_premium_phone_390x844.png",
+      "bytes": 694352,
+      "sha256": "c9bdcaa467d1744aef1adb396c8551ddc2efab6e043e6b9c2e8a557dbf6e49c3"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/cross_grade_fold_cover_320x780.png",
+      "bytes": 563567,
+      "sha256": "fb51163ec865f2ed01de211b8b963b3fc7846447167debe22f91139bf0557883"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/cross_grade_fold_open_840x760.png",
+      "bytes": 1136006,
+      "sha256": "4a1f856d3e32e9cde2a66a09a15d1d093c57f0997db03e9a2e11106367b2fcbf"
+    },
+    {
+      "path": "host-stages/original-full-flutter-f09/test-generated-visual-evidence/cross_grade_phone_390x844.png",
+      "bytes": 386190,
+      "sha256": "e7430d6de8d1a8715f38c55c2071cba518fa2a0f65926931c25928d4ac518ae5"
+    },
+    {
+      "path": "samsung-channel/PATCH_MANIFEST.json",
+      "bytes": 4325,
+      "sha256": "6de9848455a4d6ad0122454c9fa6017ebb176e79579cbd129d6593c87cbd5c51"
+    },
+    {
+      "path": "samsung-channel/python-fixture-tests.json",
+      "bytes": 2406,
+      "sha256": "764bb7c0bd353d4c5d9dd172959beb8b32d9af5fdae902e7380b382360ad2a1b"
+    },
+    {
+      "path": "samsung-channel/INDEPENDENT_REVIEW.json",
+      "bytes": 3688,
+      "sha256": "4d1ccf064222e4b4dd457b5c11d16122a4e3a439432093920a9a065ae510f0e4"
+    }
+  ],
+  "roundtrip_all_files_verified": true,
+  "scope": "Original independent Host stages and Samsung synthetic channel tests. Original whole-pipeline failure is preserved; no APK, Android, Store or final release acceptance. Samsung fixtures use isolated 60a-based patch; native independent review separately verifies exact patch."
+}

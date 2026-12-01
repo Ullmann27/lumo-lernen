@@ -48,10 +48,16 @@ class PlayDistributionPreparationTest(unittest.TestCase):
             'LUMO_PLAY_KEY_ALIAS': 'fixture-upload',
             'LUMO_PLAY_KEY_PASSWORD': 'fixture-key-secret',
         }
+        self.samsung_environment = {
+            name.replace('LUMO_PLAY_', 'LUMO_SAMSUNG_'): value
+            for name, value in self.environment.items()
+        }
         self.key_directory = self.directory / 'android-user'
 
     def prepare(self, distribution='play', **kwargs):
-        with patch.dict(os.environ, self.environment, clear=True):
+        environment = (self.samsung_environment if distribution == 'samsung'
+                       else self.environment)
+        with patch.dict(os.environ, environment, clear=True):
             PREPARE.prepare(self.root, self.key_directory,
                             distribution=distribution, **kwargs)
 
@@ -145,6 +151,89 @@ class PlayDistributionPreparationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'canonical Lumo'):
             self.prepare()
         self.assertEqual(self.snapshot(), before)
+
+    def test_samsung_has_its_own_signer_and_removes_installer_permission(self):
+        self.prepare('samsung')
+        first = self.snapshot()
+        self.prepare('samsung')
+        self.assertEqual(first, self.snapshot())
+        document = ET.parse(self.manifest).getroot()
+        for tag in ('uses-permission', 'uses-permission-sdk-23'):
+            entries = [entry for entry in document.findall(tag)
+                       if entry.get(PREPARE.attr('name')) ==
+                       'android.permission.REQUEST_INSTALL_PACKAGES']
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0].get(f'{{{PREPARE.TOOLS}}}node'), 'remove')
+        channel = next(entry for entry in document.findall('application/meta-data')
+                       if entry.get(PREPARE.attr('name')) == PREPARE.DISTRIBUTION_METADATA)
+        self.assertEqual(channel.get(PREPARE.attr('value')), 'samsung')
+        gradle = self.gradle.read_text()
+        self.assertIn('signingConfigs.getByName("lumoSamsung")', gradle)
+        for name in self.samsung_environment:
+            self.assertIn(name, gradle)
+        for forbidden in ('LUMO_PLAY_', 'lumoPlay', 'lumo-debug.keystore', '.coachpreview'):
+            self.assertNotIn(forbidden, gradle)
+        for value in self.samsung_environment.values():
+            self.assertNotIn(value, gradle)
+        self.assertFalse(self.key_directory.exists())
+
+    def test_samsung_does_not_borrow_complete_play_credentials(self):
+        before = self.snapshot()
+        for missing in self.samsung_environment:
+            with self.subTest(missing=missing):
+                environment = {**self.environment,
+                               **{key: value for key, value in self.samsung_environment.items()
+                                  if key != missing}}
+                with patch.dict(os.environ, environment, clear=True):
+                    with self.assertRaisesRegex(ValueError, 'Samsung release signing is missing'):
+                        PREPARE.prepare(self.root, self.key_directory, distribution='samsung')
+                self.assertEqual(self.snapshot(), before)
+                self.assertFalse(self.key_directory.exists())
+
+    def test_samsung_rejects_family_keys_preview_and_wrong_namespace_before_mutation(self):
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'family preview package'):
+            self.prepare('samsung', side_by_side=True)
+        self.assertEqual(self.snapshot(), before)
+        for change, message in (
+            ({'LUMO_SAMSUNG_KEY_ALIAS': 'AnDrOiDdEbUgKeY'}, 'public family test key'),
+            ({'LUMO_SAMSUNG_STORE_FILE': str(self.family_key)}, 'outside the repository'),
+            ({'LUMO_SAMSUNG_STORE_FILE': 'relative.key'}, 'existing absolute file'),
+        ):
+            with self.subTest(change=tuple(change)):
+                with patch.dict(self.samsung_environment, change):
+                    with self.assertRaisesRegex(ValueError, message):
+                        self.prepare('samsung')
+                self.assertEqual(self.snapshot(), before)
+        self.upload_key.write_bytes(self.family_key.read_bytes())
+        with self.assertRaisesRegex(ValueError, 'public family test key'):
+            self.prepare('samsung')
+        self.assertEqual(self.snapshot(), before)
+        self.gradle.write_text(self.gradle.read_text().replace(
+            'dev.ullmann.lumo.lumo_lernen', 'example.unrelated'))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'canonical Lumo'):
+            self.prepare('samsung')
+        self.assertEqual(self.snapshot(), before)
+
+    def test_family_play_samsung_transitions_replace_only_selected_signing_block(self):
+        for distribution, signing in (('family', 'debug'), ('samsung', 'lumoSamsung'),
+                                      ('play', 'lumoPlay'), ('samsung', 'lumoSamsung'),
+                                      ('family', 'debug')):
+            with self.subTest(distribution=distribution):
+                self.prepare(distribution, side_by_side=distribution == 'family')
+                gradle = self.gradle.read_text()
+                self.assertEqual(gradle.count(PREPARE.SIGNING_START), 1)
+                self.assertEqual(gradle.count(PREPARE.SIGNING_END), 1)
+                self.assertIn(f'signingConfigs.getByName("{signing}")', gradle)
+                for other in {'debug', 'lumoPlay', 'lumoSamsung'} - {signing}:
+                    self.assertNotIn(f'signingConfigs.getByName("{other}")', gradle)
+                document = ET.parse(self.manifest).getroot()
+                channel = next(entry for entry in document.findall('application/meta-data')
+                               if entry.get(PREPARE.attr('name')) == PREPARE.DISTRIBUTION_METADATA)
+                self.assertEqual(channel.get(PREPARE.attr('value')), distribution)
+        self.assertEqual((self.key_directory / 'debug.keystore').read_bytes(),
+                         self.family_key.read_bytes())
 
 
 if __name__ == '__main__':

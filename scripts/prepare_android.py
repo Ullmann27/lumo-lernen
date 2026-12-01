@@ -63,42 +63,79 @@ android {
 }
 // END LUMO STABLE SIGNING'''
 
+SAMSUNG_SIGNING_BLOCK = '''// BEGIN LUMO STABLE SIGNING
+// Samsung release credentials stay outside the repository and generated source.
+android {
+    signingConfigs {
+        create("lumoSamsung") {
+            storeFile = file(requireNotNull(System.getenv("LUMO_SAMSUNG_STORE_FILE")))
+            storePassword = requireNotNull(System.getenv("LUMO_SAMSUNG_STORE_PASSWORD"))
+            keyAlias = requireNotNull(System.getenv("LUMO_SAMSUNG_KEY_ALIAS"))
+            keyPassword = requireNotNull(System.getenv("LUMO_SAMSUNG_KEY_PASSWORD"))
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("lumoSamsung")
+        }
+    }
+}
+// END LUMO STABLE SIGNING'''
+
+
+def store_signing_profile(distribution: str) -> tuple[str, str]:
+    if distribution == 'play':
+        return 'LUMO_PLAY', 'Play upload'
+    if distribution == 'samsung':
+        return 'LUMO_SAMSUNG', 'Samsung release'
+    raise ValueError('Store distribution must be play or samsung')
+
 
 def validate_distribution(root: Path, distribution: str, side_by_side: bool):
-    """Reject an incomplete Play setup before changing the generated host."""
-    if distribution not in ('family', 'play'):
-        raise ValueError('Distribution must be family or play')
-    if distribution != 'play':
+    """Reject an incomplete store setup before changing the generated host."""
+    if distribution not in ('family', 'play', 'samsung'):
+        raise ValueError('Distribution must be family or play or samsung')
+    if distribution == 'family':
         return
+    label = 'Play' if distribution == 'play' else 'Samsung'
     if side_by_side:
-        raise ValueError('Play distribution cannot use the family preview package')
+        raise ValueError(label + ' distribution cannot use the family preview package')
     if not (root / 'android/app/build.gradle.kts').is_file():
-        raise ValueError('Play distribution requires the generated Kotlin Gradle host')
+        raise ValueError(label + ' distribution requires the generated Kotlin Gradle host')
     gradle = (root / 'android/app/build.gradle.kts').read_text(encoding='utf-8')
     namespace = re.search(r'namespace\s*=\s*"([^"]+)"', gradle)
     if namespace is None or namespace.group(1) != 'dev.ullmann.lumo.lumo_lernen':
-        raise ValueError('Play distribution requires the canonical Lumo application namespace')
-    validate_play_signing(root)
+        raise ValueError(label + ' distribution requires the canonical Lumo application namespace')
+    validate_store_signing(root, distribution)
 
 
 def validate_play_signing(root: Path):
+    validate_store_signing(root, 'play')
+
+
+def validate_samsung_signing(root: Path):
+    validate_store_signing(root, 'samsung')
+
+
+def validate_store_signing(root: Path, distribution: str):
     """Validate external signing inputs before an Android scaffold is created."""
-    required = ('LUMO_PLAY_STORE_FILE', 'LUMO_PLAY_STORE_PASSWORD',
-                'LUMO_PLAY_KEY_ALIAS', 'LUMO_PLAY_KEY_PASSWORD')
+    prefix, label = store_signing_profile(distribution)
+    required = tuple(prefix + suffix for suffix in
+                     ('_STORE_FILE', '_STORE_PASSWORD', '_KEY_ALIAS', '_KEY_PASSWORD'))
     missing = [name for name in required if not os.environ.get(name)]
     if missing:
-        raise ValueError('Play upload signing is missing: ' + ', '.join(missing))
-    keystore = Path(os.environ['LUMO_PLAY_STORE_FILE'])
+        raise ValueError(label + ' signing is missing: ' + ', '.join(missing))
+    keystore = Path(os.environ[prefix + '_STORE_FILE'])
     if not keystore.is_absolute() or not keystore.is_file():
-        raise ValueError('LUMO_PLAY_STORE_FILE must name an existing absolute file')
+        raise ValueError(prefix + '_STORE_FILE must name an existing absolute file')
     if keystore.resolve().is_relative_to(root.resolve()):
-        raise ValueError('The Play upload keystore must be outside the repository')
+        raise ValueError('The ' + label + ' keystore must be outside the repository')
     family_key = root / 'tools/lumo-debug.keystore'
-    if os.environ['LUMO_PLAY_KEY_ALIAS'].lower() == 'androiddebugkey' or (
+    if os.environ[prefix + '_KEY_ALIAS'].lower() == 'androiddebugkey' or (
             family_key.is_file() and
             hashlib.sha256(keystore.read_bytes()).digest() ==
             hashlib.sha256(family_key.read_bytes()).digest()):
-        raise ValueError('The public family test key cannot sign a Play release')
+        raise ValueError('The public family test key cannot sign a ' + distribution + ' release')
 
 
 def attr(name):
@@ -199,7 +236,7 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
             doc.remove(duplicate)
         entry.attrib.clear()
         entry.set(attr('name'), 'android.permission.REQUEST_INSTALL_PACKAGES')
-        if distribution == 'play':
+        if distribution in ('play', 'samsung'):
             # Remove dependency declarations during manifest merging as well.
             entry.set(f'{{{TOOLS}}}node', 'remove')
     permissions = ['INTERNET', 'CAMERA', 'RECORD_AUDIO']
@@ -286,7 +323,8 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
     )
     if count != 1:
         raise ValueError('Expected exactly one literal applicationId in the generated Android host')
-    signing_block = PLAY_SIGNING_BLOCK if distribution == 'play' else SIGNING_BLOCK
+    signing_block = {'family': SIGNING_BLOCK, 'play': PLAY_SIGNING_BLOCK,
+                     'samsung': SAMSUNG_SIGNING_BLOCK}[distribution]
     if SIGNING_START in gradle_text or SIGNING_END in gradle_text:
         if gradle_text.count(SIGNING_START) != 1 or gradle_text.count(SIGNING_END) != 1:
             raise ValueError('Stable signing block markers are invalid')
@@ -358,8 +396,8 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--side-by-side', action='store_true', help='Build Lumo Lernen Neu beside the existing app')
-    parser.add_argument('--distribution', choices=('family', 'play'), default='family',
-                        help='Play disables APK self-updates and requires external upload signing')
+    parser.add_argument('--distribution', choices=('family', 'play', 'samsung'), default='family',
+                        help='Store channels disable APK self-updates and require their own external signing')
     args = parser.parse_args()
     prepare(Path(__file__).resolve().parent.parent, Path(os.environ['HOME']) / '.android',
             side_by_side=args.side_by_side, distribution=args.distribution)

@@ -64,6 +64,55 @@ def required_entries():
 
 
 class PreflightContracts(unittest.TestCase):
+    def test_samsung_missing_inputs_never_fall_back_to_play_or_run_tools(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'source'
+            root.mkdir()
+            environment = {
+                'LUMO_PLAY_STORE_FILE': str(Path(directory) / 'play-key'),
+                'LUMO_PLAY_STORE_PASSWORD': 'synthetic-only',
+                'LUMO_PLAY_KEY_ALIAS': 'synthetic-only',
+                'LUMO_PLAY_KEY_PASSWORD': 'synthetic-only',
+            }
+            with patch.dict(os.environ, environment, clear=True), \
+                    patch.object(verifier, 'run_tool') as run:
+                with self.assertRaisesRegex(ValueError, 'Samsung release signing is missing'):
+                    verifier.preflight(root, root / 'missing.jar', 'samsung')
+                with self.assertRaisesRegex(ValueError, 'play or samsung'):
+                    verifier.preflight(root, root / 'missing.jar', 'family')
+            run.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_samsung_preflight_selects_explicit_java_profile_in_fixture_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            root = parent / 'source'
+            root.mkdir()
+            key = parent / 'synthetic-invalid-key'
+            key.write_bytes(b'Not a real keystore; Java is mocked in this orchestration test')
+            bundletool = parent / 'synthetic-tool.jar'
+            with zipfile.ZipFile(bundletool, 'w') as archive:
+                archive.writestr('fixture.txt', 'Not executable bundletool')
+            environment = {
+                'LUMO_SAMSUNG_STORE_FILE': str(key),
+                'LUMO_SAMSUNG_STORE_PASSWORD': 'synthetic-store-only',
+                'LUMO_SAMSUNG_KEY_ALIAS': 'synthetic-alias-only',
+                'LUMO_SAMSUNG_KEY_PASSWORD': 'synthetic-key-only',
+            }
+            evidence = {'privateKeyReadable': True, 'javaFeature': 21,
+                        'uploadCertificateSha256': '1' * 64}
+            with patch.dict(os.environ, environment, clear=True), \
+                    patch.object(verifier, 'find_java_tool', return_value='/synthetic/java'), \
+                    patch.object(verifier, 'java_json', return_value=evidence) as java, \
+                    patch.object(verifier, 'run_tool', return_value='1.18.2'):
+                result = verifier.preflight(root, bundletool, 'samsung')
+            java.assert_called_once_with('/synthetic/java', ['preflight', 'samsung'],
+                                         'Upload-key preflight')
+            self.assertEqual(result['kind'], 'samsung-build-preflight')
+            self.assertEqual(result['distribution'], 'samsung')
+            self.assertFalse(result['artifactBuilt'])
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_missing_signing_inputs_fail_before_any_tool_or_scaffold(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'source'
@@ -133,6 +182,34 @@ class PreflightContracts(unittest.TestCase):
 
 
 class ManifestContracts(unittest.TestCase):
+    def test_exact_store_channels_are_separate_and_keep_all_manifest_guards(self):
+        for selected in ('play', 'samsung'):
+            xml = synthetic_manifest().replace('android:value="play"',
+                                               f'android:value="{selected}"')
+            with self.subTest(selected=selected):
+                result = verifier.validate_manifest(xml, '1.2.3', 7, selected)
+                self.assertEqual(result['distribution'], selected)
+                for other in {'family', 'play', 'samsung', 'unknown'} - {selected}:
+                    with self.subTest(wrong=other), self.assertRaisesRegex(
+                            RuntimeError, 'distribution metadata'):
+                        verifier.validate_manifest(xml.replace(
+                            f'android:value="{selected}"', f'android:value="{other}"'),
+                            '1.2.3', 7, selected)
+                for old, new in (
+                    ('android:targetSdkVersion="36"', 'android:targetSdkVersion="35"'),
+                    ('android:debuggable="false"', 'android:debuggable="true"'),
+                    ('android:process=":lumo_game"', 'android:process=":other"'),
+                    ('package="dev.ullmann.lumo.lumo_lernen"',
+                     'package="dev.ullmann.lumo.lumo_lernen.coachpreview"'),
+                ):
+                    with self.subTest(attribute=old), self.assertRaises(RuntimeError):
+                        verifier.validate_manifest(xml.replace(old, new), '1.2.3', 7, selected)
+                for tag in ('uses-permission', 'uses-permission-sdk-23'):
+                    permission = f'<{tag} android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>'
+                    with self.subTest(tag=tag), self.assertRaisesRegex(RuntimeError, 'installer permission'):
+                        verifier.validate_manifest(xml.replace('<application ', permission + '<application '),
+                                                   '1.2.3', 7, selected)
+
     def test_reviewed_synthetic_manifest_and_version_are_accepted_by_parser_only(self):
         result = verifier.validate_manifest(synthetic_manifest(), '1.2.3', 7)
         self.assertEqual(result['package'], verifier.PACKAGE)
@@ -359,7 +436,7 @@ class RealJdkRejectionContracts(unittest.TestCase):
                            'LUMO_PLAY_KEY_PASSWORD': 'synthetic-key-secret'}
             result = self.java_call('preflight', environment=environment)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('Play signing verification failed (', result.stderr)
+        self.assertIn('Store signing verification failed (', result.stderr)
         self.assertNotIn('synthetic-store-secret', result.stderr)
         self.assertNotIn('synthetic-key-secret', result.stderr)
         self.assertEqual(result.stdout, '')
@@ -377,6 +454,47 @@ class RealJdkRejectionContracts(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('standard Android debug alias', result.stderr)
         self.assertNotIn('synthetic-secret', result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_actual_java_samsung_profile_does_not_read_play_credentials(self):
+        environment = {key: value for key, value in os.environ.items()
+                       if not key.startswith(('LUMO_PLAY_', 'LUMO_SAMSUNG_'))}
+        environment.update({
+            'LUMO_PLAY_STORE_FILE': '/synthetic/play-only',
+            'LUMO_PLAY_STORE_PASSWORD': 'synthetic-play-secret',
+            'LUMO_PLAY_KEY_ALIAS': 'synthetic-play-alias',
+            'LUMO_PLAY_KEY_PASSWORD': 'synthetic-play-secret',
+        })
+        result = self.java_call('preflight', 'samsung', environment=environment)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Missing required store signing input: LUMO_SAMSUNG_STORE_FILE', result.stderr)
+        self.assertNotIn('synthetic-play-secret', result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_actual_java_samsung_rejects_debug_alias_and_invalid_keystore(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'explicit-invalid-key'
+            path.write_bytes(b'No key generated; invalid fixture only')
+            environment = {**os.environ,
+                           'LUMO_SAMSUNG_STORE_FILE': str(path),
+                           'LUMO_SAMSUNG_STORE_PASSWORD': 'synthetic-samsung-store-secret',
+                           'LUMO_SAMSUNG_KEY_ALIAS': 'androiddebugkey',
+                           'LUMO_SAMSUNG_KEY_PASSWORD': 'synthetic-samsung-key-secret'}
+            result = self.java_call('preflight', 'samsung', environment=environment)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('standard Android debug alias', result.stderr)
+            environment['LUMO_SAMSUNG_KEY_ALIAS'] = 'synthetic-upload'
+            result = self.java_call('preflight', 'samsung', environment=environment)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Store signing verification failed (', result.stderr)
+        self.assertNotIn('synthetic-samsung-store-secret', result.stderr)
+        self.assertNotIn('synthetic-samsung-key-secret', result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_actual_java_rejects_unknown_signing_distribution(self):
+        result = self.java_call('preflight', 'family')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Store distribution must be play or samsung', result.stderr)
         self.assertEqual(result.stdout, '')
 
 

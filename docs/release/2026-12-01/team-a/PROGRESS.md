@@ -184,3 +184,59 @@ gesonderten Samsungkanal und die nativen Korrekturen integrieren; danach
 neuen Pin und Version festlegen und die tatsächlichen Paketbauer ausführen.
 Der Originalgesamteinstieg bleibt bis zum echten erfolgreichen Durchlauf
 offen. Die drei abschließenden Gesamtabnahmen sind weiterhin nicht begonnen.
+
+## Vollständige Hostsammlung und Samsungkanal – 05:25 UTC
+
+Auf dem sauberen Hostcommit `f09e9b3874c9409670cba4f9aaa59764d87237ae`
+wurden die noch offenen Originalstufen einzeln ohne Änderungen an ihren
+Argumenten ausgeführt. Alle 10.014 gebundenen Quelldateien blieben gleich.
+
+- Android-QA-Helfer: 1.528 Tests bestanden, null Fehler und Skips.
+- Inhaltsaudit: 43.691 erzeugte beziehungsweise angeleitete Aufgaben sowie
+  31 geführte Antwortschritte bestanden die vorhandenen Richtigkeits-,
+  Auswahl-, Zahlenbereichs- und Rechenwegprüfungen.
+- Originaler Repair-Guard: Exit 0. Die getrennte Flutter-Analyse meldete
+  null Fehler, sieben Warnungen und 323 Hinweise. Historische Belegdateien
+  werden nicht verändert, um deren Diagnosewarnungen zu verstecken.
+- Die vollständige Flutter-Sammlung bestand mit 4.364 Fällen, null Fehlern
+  und 193 standardmäßig ausgeschalteten optionalen Bildaufnahmen. Exit 0,
+  592,606 Sekunden. Skips gelten nicht als bestanden. Sechs tatsächlich
+  erzeugte Hostbilder wurden unverändert gesichert; es sind keine
+  Android-Storeaufnahmen. Die restlichen Bildgeneratoren werden gesondert
+  mit ihren originalen Umgebungsoptionen ausgeführt.
+
+Der zuvor fehlgeschlagene vollständige Portable-Einstieg wird durch diese
+Einzelergebnisse nicht nachträglich als bestanden geführt. Die drei echten
+AF_UNIX-Berechtigungsfehler bleiben bis zur Ausführung in einer geeigneten
+Umgebung offen. Die drei früher fehlenden Original-Testabhängigkeiten sind
+inzwischen vorhanden; ihre vollständige Python-Gesamtwiederholung steht aus.
+
+### Getrennter Samsungkanal
+
+Der bestehende AAB-Bauer und seine strengen Prüfer unterstützen jetzt einen
+expliziten Samsungkanal mit eigenen externen `LUMO_SAMSUNG_*`-Signierwerten.
+Play bleibt unveränderter Standard. Weder der andere Store noch der öffentliche
+Familienschlüssel dienen als Ersatz. Paketkennung, native Metadaten,
+Installationsberechtigung, Payload- und Signaturprüfungen bleiben verbindlich.
+
+Die Samsung-App zeigt einen lokalen Hinweis zur manuellen Suche im Galaxy
+Store. Der Updateweg startet weder Browser noch andere App, HTTP-Abfrage oder
+APK-Installation, auch bei alten gespeicherten Family-/Play-Updateobjekten.
+Die übrigen Kanäle behalten ihr getrenntes Verhalten.
+
+57 synthetische Python-/Bash-Orchestrierungsfälle bestanden sowohl beim
+Implementierungsagenten als auch in einer unabhängigen temporären
+Patchanwendung: jeweils null Fehler und Skips. Root prüfte die Produktänderungen
+und wendete exakt denselben Patch auf f09 an. Die neuen JVM-/Flutterfälle und
+vor allem ein tatsächlich signiertes AAB sind hier noch nicht ausgeführt.
+
+`evidence/HOST_FULL_STAGES_ARCHIVE.json` bindet alle unveränderten
+Originalprotokolle, Ressourcen- und Quellbelege sowie die sechs Hostbilder.
+Der neue native Quellfix wurde separat als `c1468c5bccabf61eae1cb50920d47f685f40180e`
+gesichert; sein vollständiger Validator und sein eigener PCK-Produzent laufen
+noch. Pin und Version bleiben bis zum passenden Produktionsnachweis unverändert.
+
+Zusätzlich wird eine konkrete Godot-Identitätsabweichung untersucht: das bisher
+gepinnte 4.6.3-Binary meldet `7d41c59c4`, während der aktuell gelesene offizielle
+4.6.3-Tag auf `35e80b3…` zeigt. Bestehende geprüfte Archive bleiben erhalten.
+Eine ungeklärte Quellen-/Binary-Entsprechung ist kein Release-PASS.
