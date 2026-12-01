@@ -253,6 +253,15 @@ class NativeLearningActivity {
           ? data['takeAway'] ?? data['right']
           : data['right'];
       if (a is! int || b is! int || a < 0 || b < 1) return null;
+      // Die Zähl-Szenen „addition“ und „subtract_ten“ gehören zum Zahlenraum
+      // bis 20. Eine Aufgabe aus einer größeren Lerneinheit (z. B. „Plus bis
+      // 100“ mit 10 + 8) bleibt in ihrer echten Flutter-Lernansicht, statt je
+      // nach zufällig kleinen Zahlen eine fremde 3D-Szene anzubieten.
+      final unitLimit = int.tryParse(RegExp(r'bis (\d+)\b')
+              .firstMatch('${task.parameters['unit'] ?? ''}')
+              ?.group(1) ??
+          '');
+      final countingRange = unitLimit == null || unitLimit <= 20;
       if (data['operation'] == 'multiplication' &&
           a >= 1 &&
           a <= 6 &&
@@ -278,7 +287,8 @@ class NativeLearningActivity {
           'b': b,
         });
       }
-      if (data['operation'] == 'addition' &&
+      if (countingRange &&
+          data['operation'] == 'addition' &&
           a <= 10 &&
           b <= 10 &&
           a + b <= 20 &&
@@ -303,7 +313,8 @@ class NativeLearningActivity {
           'b': b,
         });
       }
-      if (data['operation'] == 'subtraction' &&
+      if (countingRange &&
+          data['operation'] == 'subtraction' &&
           a <= 20 &&
           b <= a &&
           task.correctAnswer == a - b) {
