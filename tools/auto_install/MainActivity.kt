@@ -548,6 +548,22 @@ class MainActivity : FlutterActivity() {
             val returnedSession = data?.getStringExtra(GameEventStore.CALLER_RETURN_SESSION)
             if (returnedSession != null && returnedSession != callerSession) {
                 Log.w("LumoHost", "Ignoring a return from another launch session")
+                val startId = pendingStartId
+                pendingStartId = null
+                if (startId != null) journal {
+                    GameStartJournal.finish(this, startId, System.currentTimeMillis(),
+                        "invalid_return", "caller_session_mismatch")
+                }
+                try {
+                    GameEventStore.discardCallerReturn(this, returnedSession)
+                } catch (error: Exception) {
+                    Log.e("LumoHost", "Could not discard an invalid game return", error)
+                }
+                pendingGame = null
+                pendingGameScene = null
+                pendingCallerReturnSession = null
+                callback.error("invalid_game_return_session",
+                    "Die Spielrückkehr gehört nicht zu diesem Start.", null)
                 return
             }
             // A canceled/crashed Activity must not be reported as a normal
