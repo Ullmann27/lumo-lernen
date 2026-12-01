@@ -13,7 +13,7 @@ Test: `test/tutoring/einmaleins_verstehen_test.dart`
 | --- | --- |
 | Mal als wiederholtes Plus | `wiederholtesPlus(a, b)`: Reihe für Reihe kommt b dazu (`ReiheHinzufuegen`, Rechnung (i−1)·b + b) |
 | Felder und Arrays | alle Schritte zeigen das Punktefeld a Reihen × b Punkte (`FeldZeigen`, Nachhilfe-Konvention) |
-| Tauschaufgaben | Weg `tauschen`: Feld drehen (`Tauschen`), dann mit b Reihen zu je a weiter |
+| Tauschaufgaben | Weg `tauschen`: Feld drehen (gedrehtes `FeldZeigen`, b sichtbare Reihen zu je a – dasselbe Bild wie in der Nachhilfe), dann mit b Reihen zu je a weiter |
 | Kernaufgaben ·1, ·2, ·5, ·10 | 1 Reihe zählen; Doppelte (b + b); Hälfte von 10 · b; b Zehner |
 | abgeleitete Aufgaben | 3 = 2 + 1 Reihe, 4 = 5 − 1, 6 = 5 + 1, 7 = 5 + 2, 8 = 10 − 2, 9 = 10 − 1 (Standard, Weg `kernaufgabe`) und zusätzlich `malVerdoppeln` (4·, 8·) und `malZehnerMinus` (·9) |
 
@@ -52,9 +52,11 @@ erwartete Antwort ist immer das Ergebnis der Zwischenrechnung des Schritts.
 - Die Schritte entsprechen den Nachhilfe-Plänen: Für alle 100 Produkte, alle
   Wege, Stufe Vorzeigen und Üben (am jeweiligen Zwilling der Nachhilfe) sind
   Schritt-ids, Mitmach-Antworten und `toNachhilfeAktion()` gleich wie im
-  Nachhilfe-Plan. Ausnahme: Der Drehschritt `drehen` ist hier ein
-  typisiertes `Tauschen`; seine Aktion zeigt das Feld mit allen a Reihen
-  gedreht, die Nachhilfe zeigt dort b sichtbare Reihen.
+  Nachhilfe-Plan, ohne Ausnahme. Auch der Drehschritt `drehen` zeigt wie
+  die Nachhilfe das gedrehte Feld mit b sichtbaren Reihen
+  (`FeldZeigen(zeilen: a, spalten: b, sichtbar: b, gedreht: true)`;
+  Entscheidung Leitung 15:44). Das typisierte `Tauschen` wird hier deshalb
+  nicht verwendet; B erkennt den Drehschritt an der id `drehen`.
 - Die Sprechtexte sind eigene, kürzere Sätze; die Fehlerhilfen sind die der
   Nachhilfe.
 - Die Erklärung ist die Quelle; `toNachhilfePlan()` ist eine Einbahn
@@ -62,10 +64,10 @@ erwartete Antwort ist immer das Ergebnis der Zwischenrechnung des Schritts.
 
 ## Teststand (lokal, kein CI)
 
-- `flutter test test/tutoring/einmaleins_verstehen_test.dart`: 13 von 13
+- `flutter test test/tutoring/einmaleins_verstehen_test.dart`: 14 von 14
   bestanden (jeder Test läuft über alle 100 Produkte bzw. alle 10 Reihen)
 - Alle 24 Testdateien, die die Nachhilfe oder das Schrittmodell berühren:
-  281 von 281 bestanden
+  282 von 282 bestanden
 - `flutter analyze lib/domain/tutoring lib/features/tutoring` + neue Tests:
   keine Fehler, keine Warnungen; 2 bestehende Infos in der unveränderten
   Datei `guided_language_nature_illustration.dart`
@@ -73,5 +75,3 @@ erwartete Antwort ist immer das Ergebnis der Zwischenrechnung des Schritts.
 ## Offen
 
 - Einbau in die UI (Einmaleins-Screen) und Abspielen durch B.
-- Ob der Drehschritt im Feld wie in der Nachhilfe nur b sichtbare Reihen
-  zeigen soll (heute alle a Reihen gedreht).

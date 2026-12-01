@@ -100,9 +100,9 @@ void main() {
                   if (s.frage != null) s.frage!,
               ], reason: label);
             }
-            // Punktefelder gleich (außer dem typisierten Drehschritt).
+            // Punktefelder gleich, auch der Drehschritt.
             for (final s in plan.schritte) {
-              if (s.aktion.art == 'ergebnis' || s.id == 'drehen') continue;
+              if (s.aktion.art == 'ergebnis') continue;
               final m = e.geordnet.firstWhere((k) => k.id == s.id);
               expect(m.bild.toNachhilfeAktion().toJson(), s.aktion.toJson(),
                   reason: '$label ${s.id}');
@@ -147,10 +147,8 @@ void main() {
         anzahl++;
         expect(a, isNot(b));
         final drehen = t.geordnet.firstWhere((s) => s.id == 'drehen');
-        expect(drehen.bild, isA<Tauschen>());
-        final tb = drehen.bild as Tauschen;
-        expect(
-            [tb.links, tb.rechts, tb.rechenart], [a, b, ErklaerRechenart.mal]);
+        expect(drehen.bild,
+            FeldZeigen(zeilen: a, spalten: b, sichtbar: b, gedreht: true));
         expect(drehen.sprechtext, contains('$a · $b ist dasselbe wie $b · $a'));
         // Nach dem Drehen wird mit b Reihen zu je a gerechnet.
         final nachher = t.geordnet
@@ -160,6 +158,46 @@ void main() {
         expect(nachher.last.ergebnis, a * b);
       }
       expect(anzahl, greaterThan(0));
+    });
+
+    test('Tauschbild 1:1 wie in der Nachhilfe (alle 100 Produkte)', () {
+      var verglichen = 0;
+      for (final (a, b) in produkte) {
+        final x = NachhilfeAufgabe.mal(a, b)!;
+        if (!tutor.wegeFuer(x).contains(NachhilfeWeg.tauschen)) {
+          expect(ev.tauschaufgabe(a, b), isNull, reason: x.text);
+          continue;
+        }
+        // Direkt gegen den Nachhilfe-Vertrag (gedreht(b, 0, 0)) und gegen
+        // die Nachhilfe-Pläne Vorzeigen/Üben am jeweiligen Zwilling.
+        final eigenes = ev
+            .tauschaufgabe(a, b)!
+            .geordnet
+            .firstWhere((s) => s.id == 'drehen')
+            .bild
+            .toNachhilfeAktion()
+            .toJson();
+        expect(
+            eigenes,
+            NachhilfeAktion.punkte(
+                    zeilen: a, spalten: b, sichtbar: b, gedreht: true)
+                .toJson(),
+            reason: x.text);
+        for (final stufe in [NachhilfeStufe.vorzeigen, NachhilfeStufe.ueben]) {
+          final plan = tutor.plan(x, NachhilfeWeg.tauschen, stufe);
+          if (plan.weg != NachhilfeWeg.tauschen) continue;
+          final z = plan.aufgabe;
+          final nh = plan.schritte.firstWhere((s) => s.id == 'drehen');
+          final m = ev
+              .erklaerung(z.a, z.b, NachhilfeWeg.tauschen)
+              .geordnet
+              .firstWhere((s) => s.id == 'drehen');
+          expect(m.bild.toNachhilfeAktion().toJson(), nh.aktion.toJson(),
+              reason: '${x.text} ${stufe.name} → ${z.text}');
+          verglichen++;
+        }
+      }
+      expect(verglichen, greaterThan(0));
     });
   });
 

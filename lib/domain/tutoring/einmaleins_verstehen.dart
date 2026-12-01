@@ -4,7 +4,8 @@
 /// - Mal als wiederholtes Plus: Reihe für Reihe kommt b dazu
 ///   ([EinmaleinsVerstehen.wiederholtesPlus], [EinmaleinsReihe.aufbau]),
 /// - Felder/Arrays: „a · b“ heißt a Reihen mit je b Punkten ([FeldZeigen]),
-/// - Tauschaufgaben: das Feld drehen ([Tauschen], Weg [NachhilfeWeg.tauschen]),
+/// - Tauschaufgaben: das Feld drehen (gedrehtes [FeldZeigen] wie in der
+///   Nachhilfe, Weg [NachhilfeWeg.tauschen]),
 /// - Kernaufgaben ·1, ·2, ·5, ·10 und daraus abgeleitet die schweren
 ///   Aufgaben – mit genau den Rechenwegen der Lumo-Nachhilfe
 ///   ([NachhilfeWeg.kernaufgabe], [NachhilfeWeg.punktefeld],
@@ -135,13 +136,13 @@ class EinmaleinsVerstehen {
         s = [
           _S('start', _feld(a, b)(a, 0, 0),
               '$a · $b heißt: ${_reihen(a)} mit je ${_punkte(b)}.'),
+          // Drehschritt: dasselbe Bild wie in der Nachhilfe (gedreht(b, 0, 0)),
+          // also b sichtbare Reihen mit je a Punkten.
           _S(
               'drehen',
-              Tauschen(links: a, rechts: b, rechenart: _mal),
+              gedreht(b, 0, 0),
               'Ich drehe das Feld. Jetzt sind es ${_reihen(b)} mit je ${_punkte(a)}. '
                   'Es sind gleich viele Punkte: $a · $b ist dasselbe wie $b · $a.'),
-          // Der Drehschritt zeigt das gedrehte Feld; die Aktion dazu ist
-          // in der Nachhilfe gedreht(b, 0, 0).
           ..._anker(b, a, gedreht, mitStart: false),
         ];
       case NachhilfeWeg.malVerdoppeln when a == 4 || a == 8:
