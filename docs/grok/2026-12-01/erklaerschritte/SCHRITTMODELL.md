@@ -140,16 +140,42 @@ an eine Zwillingsaufgabe.
 | --- | --- | --- | --- |
 | `plus_8_7_zehner` | 8 + 7 | `zerlegen` | 10 − 8 = 2, 7 − 2 = 5, 8 + 2 = 10, 10 + 5 = 15 |
 | `minus_15_7_zehner` | 15 − 7 | `zerlegen` | 7 − 5 = 2, 15 − 5 = 10, 10 − 2 = 8 |
-| `mal_4_6_verdoppeln` | 4 · 6 | `kernaufgabe` | 2 · 6 = 12, 12 + 12 = 24 |
+| `mal_4_6_verdoppeln` | 4 · 6 | `malVerdoppeln` | 2 · 6 = 12, 12 + 12 = 24 |
 | `mal_5_7_halbieren` | 5 · 7 | `kernaufgabe` | 10 · 7 = 70, 70 : 2 = 35 |
-| `mal_8_9_zehnMinus` | 8 · 9 | `kernaufgabe` | 8 · 10 = 80, 8 · 1 = 8, 80 − 8 = 72 |
+| `mal_8_9_zehnMinus` | 8 · 9 | `malZehnerMinus` | 8 · 10 = 80, 8 · 1 = 8, 80 − 8 = 72 |
 
 Der letzte Schritt jeder Erklärung trägt die Aufgabe selbst als Rechnung
 (z. B. 8 + 7 = 15).
 
-Hinweis: Die bestehende Nachhilfe leitet 4 · 6 über 5 · 6 − 6 und 8 · 9 über
-10 · 9 − 2 · 9 ab. Die Beispiele zeigen bewusst die im Auftrag genannten Wege
-(Verdoppeln von 2 · 6, 8 · 10 − 8). An der Nachhilfe ändert das nichts.
+## Weitere Einmaleins-Wege in der Nachhilfe (Freigabe Leitung 15:25)
+
+In `lumo_nachhilfe.dart` / `nachhilfe_rechenwege.dart` gibt es zwei neue
+`NachhilfeWeg`-Werte. Sie kommen in `wegeFuer` immer **nach** allen
+bisherigen Wegen; der bisherige Standard bleibt der erste Weg.
+
+| Weg | gilt für | Rechnung | bisheriger Standard (unverändert zuerst) |
+| --- | --- | --- | --- |
+| `malVerdoppeln` | 4er- und 8er-Reihe, b ≥ 2 | 4 · b: 2 · b, dann verdoppeln; 8 · b: 2 · b → 4 · b → 8 · b | 4 · b = 5 · b − b; 8 · b = 10 · b − 2 · b |
+| `malZehnerMinus` | a · 9 mit 2 ≤ a ≤ 9 | a · 10, in jeder Reihe 1 zu viel (a), a · 10 − a | `kernaufgabe` (z. B. 10 · 9 − 2 · 9) |
+
+5 · 7 als Hälfte von 10 · 7 ist schon der bestehende Kernaufgaben-Weg der
+5er-Reihe; dafür war nichts Neues nötig.
+
+Erreichbar sind die neuen Wege wie jeder weitere Weg: über „Anders zeigen“
+(`naechsterWeg`) und über den Methodenwechsel (`wegFuer(schonVersucht: …)`),
+wenn der bisherige Weg nicht geholfen hat. Ohne Fehlermuster startet die
+Nachhilfe weiter beim bisherigen Weg.
+
+Zwillingsaufgaben: Für die bisherigen Wege werden genau dieselben Zwillinge
+gewählt wie vorher (die Zwillingssuche vergleicht nur die bisherigen Wege).
+Geprüft: Alle Pläne der bisherigen Wege (Einmaleins vollständig, Plus/Minus
+bis 20 vollständig, bis 100 als Stichprobe; alle Stufen, 10 158 Zeilen JSON)
+sind vor und nach der Änderung byte-gleich. Für die neuen Wege bleibt der
+Zwilling in derselben Reihe bzw. bei · 9.
+
+Einschränkung: Das Punktefeld kennt keine gedachten Spalten (Vertrag
+`spalten == b`). Beim Weg `malZehnerMinus` wird der zehnte Punkt jeder Reihe
+deshalb nur vorgestellt; das Feld zeigt weiter a Reihen zu je 9.
 
 ## Anschluss für B
 
@@ -170,9 +196,15 @@ Hinweis: Die bestehende Nachhilfe leitet 4 · 6 über 5 · 6 − 6 und 8 · 9 ü
 
 - `flutter analyze lib/domain/tutoring/erklaer_schritte.dart lib/domain/tutoring/erklaer_beispiele.dart test/tutoring/erklaer_schritte_test.dart`: No issues found
 - `flutter test test/tutoring/erklaer_schritte_test.dart`: 35 von 35 bestanden
+- `flutter test test/tutoring/nachhilfe_mal_wege_test.dart`: 15 von 15 bestanden
+- Alle 22 Testdateien, die die Nachhilfe berühren (inkl. der beiden neuen):
+  254 von 254 bestanden
+- `flutter analyze lib/domain/tutoring lib/features/tutoring` + neue Tests:
+  keine Fehler, keine Warnungen; 2 bestehende Infos in der unveränderten
+  Datei `guided_language_nature_illustration.dart`
 
 ## Offen
 
-- Welche Wege die Beispiele später in der Nachhilfe ergänzen sollen
-  (Verdoppeln, 8 · 10 − 8), entscheidet die Leitung bzw. Heinz.
+- Ob B für `malZehnerMinus` eine gedachte zehnte Spalte zeichnen soll
+  (bräuchte eine Erweiterung von `NachhilfeAktion.punkte`).
 - Die Tutor-Frage „Tauschen oder Rechenrahmen zuerst“ bleibt unberührt.

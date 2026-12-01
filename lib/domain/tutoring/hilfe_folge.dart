@@ -45,6 +45,8 @@ abstract final class HilfeFolge {
         NachhilfeWeg.stangen => 'mit Zehnerstangen',
         NachhilfeWeg.punktefeld => 'mit dem Punktefeld',
         NachhilfeWeg.kernaufgabe => 'mit einer Kernaufgabe',
+        NachhilfeWeg.malVerdoppeln => 'mit Verdoppeln',
+        NachhilfeWeg.malZehnerMinus => 'mit der Zehnerreihe',
       };
 
   static String titelFuerWeg(NachhilfeWeg weg) =>
