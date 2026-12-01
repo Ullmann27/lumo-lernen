@@ -49,6 +49,26 @@ class MediaTests(unittest.TestCase):
         report = audit(self.root, {'items': [self.item]}, {'items': [self.evidence()]})
         self.assertTrue(report['ready_for_manual_acceptance'])
 
+    def test_original_identity_requires_matching_inputs_and_manual_review(self):
+        self.image()
+        refs = {'fox_avatar.png': 'a' * 40, 'fox_point_side.png': 'b' * 40}
+        record = self.evidence()
+        manifest = {'items': [dict(self.item, reference_files=list(refs))],
+                    'identity_policy': {'required': True, 'reference_files': [
+                        {'path': path, 'git_blob_sha': sha} for path, sha in refs.items()]}}
+        def status():
+            return audit(self.root, manifest, {'items': [record]})['items'][0]['status']
+        self.assertEqual(status(), 'review_pending')
+        record['input_reference_blobs'] = refs
+        self.assertEqual(status(), 'review_pending')
+        record['original_identity_reviewed'] = True
+        self.assertEqual(status(), 'evidence_complete')
+        record['input_reference_blobs'] = dict(refs, **{'fox_avatar.png': 'c' * 40})
+        self.assertEqual(status(), 'review_pending')
+        manifest['items'][0]['reference_files'].pop()
+        with self.assertRaises(ValueError):
+            status()
+
     def test_digest_change(self):
         self.image()
         evidence = self.evidence()
