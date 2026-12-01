@@ -16,3 +16,9 @@ python3 "$NATIVE/tools/cloud/lumo_candidate.py" pck --commit bf49931c0354a4b97c7
 cd "$HOST"
 LUMO_LOCAL_ARM64=1 bash scripts/build_unified_apk.sh --repo "$NATIVE" --native-candidate "$CANDIDATE_DIR"
 ```
+
+## Korrektur nach GitLab-Job 18534813007
+
+2112 compact-layout recovery: job 18534813007 failed all six compact selection cases because the drawer was shorter than the kart cards (40/76.25/80.57dp versus 72/90dp). The new native pin fcfef4b398e876bc0c7a0805d671e46e1e1681c0, tree 4f0941954ec16de05305285992cef74ac210f498, moves the inspection/parts controls into the navigation row on short wide landscapes and keeps the original card minima and all 24 vehicles. Adds actual safe-area, non-overlap and 48dp touch assertions. The native asset tree is unchanged (fd0d25cfd197bc7fae83e04d000f58fb1c407bc1). Preserve prior failed evidence, version 2112, package/signature and every full regression gate; no runtime or APK acceptance yet.
+
+Der oben dokumentierte alte Pin ist historisch. Der korrigierte Kandidat verwendet ausschließlich den neuen Pin.
