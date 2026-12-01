@@ -74,3 +74,15 @@ Die Änderungen in den gemeinsamen Dateien sind additiv (ein Block im Guide-Scre
 ## Rollback
 
 Revert der A06-Commits. Ohne den Block im Guide-Screen ist die neue Datei ungenutzt; `motion` am Brett ist standardmäßig aus.
+
+## Lokale Prüfung (echte Läufe, kein CI – GitHub Actions gesperrt)
+
+Toolchain: Flutter 3.44.9 stable (Framework `6b182d2c75`), Dart 3.12.2, Linux-Box, `flutter pub get --offline`.
+
+| Lauf | Stand | Ergebnis |
+| --- | --- | --- |
+| `flutter test` – 10 Dateien: `test/design/lumo_task_motion_test.dart`, `test/learning/learning_workshop_ten_bridge_test.dart` (neu), `learning_workshop_models_test`, `learning_workshop_place_value_continuity_test`, `learning_workshop_catalog_test`, `learning_workshop_math_coverage_test`, `test/learning_lab_manipulatives_test.dart`, `nextgen_lab_boards_test`, `nextgen_lab_bus_integration_test`, `lab_conversation_return_test` | Commit `30236a47` | **104 bestanden, 0 fehlgeschlagen, 0 übersprungen**, Exit 0 |
+| `flutter analyze` – ganzes Projekt | Code-Stand `b6a46e3a` (danach nur Tests/Doku geändert) | 330 Hinweise: 0 Fehler, 7 Warnungen, 323 Infos – **alle in nicht von A06 berührten Dateien** (z. B. `home_content.dart`, `lumo_magic_hub_screen.dart`, `tools/`) |
+| `flutter analyze` – `lib/features/learning/lab` + neuer Test | Commit `30236a47` | No issues found |
+
+Kein vollständiger Gesamt-Testlauf aller Testdateien. Keine Geräteprüfung, kein Profiling, keine APK.
