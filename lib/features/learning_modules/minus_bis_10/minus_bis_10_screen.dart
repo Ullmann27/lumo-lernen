@@ -11,6 +11,7 @@ import '../../../widgets/design/lumo_answer_crystal.dart';
 // ════════════════════════════════════════════════════════════════════════
 
 import '../../../widgets/design/lumo_learning_module_frame.dart';
+import '../../../widgets/design/lumo_task_motion.dart';
 import '../../learning/widgets/lumo_quantity_workbenches.dart';
 import '../../learning/nextgen/module_task_scope.dart';
 import '../../../theme/lumo_visual_tokens.dart';
@@ -79,6 +80,13 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
   late List<int> _answers;
 
   int get _correct => _a - _b;
+
+  /// After a correct answer the "?" in the task turns into the solution.
+  String? get _solvedText =>
+      _answered && _selectedAnswer == _correct ? '$_correct' : null;
+
+  bool get _reducedMotion =>
+      LumoLessonStyle.reducedMotion(context, widget.appState);
 
   @override
   void initState() {
@@ -390,7 +398,12 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
               task: Column(children: [
                 _buildTaskHeader(),
                 const SizedBox(height: 12),
-                _buildBonbonsVisualization(),
+                LumoTaskReveal(
+                  revealKey: _taskIdx,
+                  reduced: _reducedMotion,
+                  delay: LumoTaskMotion.materialDelay,
+                  child: _buildBonbonsVisualization(),
+                ),
               ]),
               answers: Column(children: [
                 if (_guided) ...[
@@ -451,7 +464,10 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
                 offset: const Offset(0, 4))
           ],
         ),
-        child: Text('$_a − $_b = ?',
+        child: LumoEquationReveal(
+            text: '$_a − $_b = ?',
+            solution: _solvedText,
+            reduced: _reducedMotion,
             style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 42,
@@ -473,7 +489,15 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
     // The compact lesson grid caps cells at 68–84 dp and flattens the body
     // and pedestal. Reserve the existing crystal grid's full material height.
     return LumoCrystalAnswerGrid(
-      children: _answers.map((a) => _buildAnswerButton(a)).toList(),
+      children: [
+        for (var i = 0; i < _answers.length; i++)
+          LumoTaskReveal(
+            revealKey: _taskIdx,
+            reduced: _reducedMotion,
+            delay: LumoTaskMotion.answerDelay(i),
+            child: _buildAnswerButton(_answers[i]),
+          ),
+      ],
     );
   }
 

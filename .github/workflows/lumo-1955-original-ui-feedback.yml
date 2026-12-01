@@ -77,9 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get -o Acquire::Retries=2 update -qq
-          sudo apt-get -o Acquire::Retries=2 install -y tesseract-ocr tesseract-ocr-deu tesseract-ocr-eng ripgrep
+          sudo apt-get -o Acquire::Retries=2 install -y tesseract-ocr tesseract-ocr-deu tesseract-ocr-eng ripgrep ffmpeg
           python3 -m venv .qa-venv
-          .qa-venv/bin/python -m pip install --disable-pip-version-check Pillow==12.3.0
+          .qa-venv/bin/python -m pip install --disable-pip-version-check Pillow==12.3.0 PyYAML==6.0.2
           .qa-venv/bin/python -m unittest discover -s tools/android_qa/tests -p 'test_*.py'
           .qa-venv/bin/python -m unittest discover -s scripts/tests
   apk:

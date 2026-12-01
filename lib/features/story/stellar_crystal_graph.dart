@@ -96,15 +96,51 @@ Map<String, StellarNode> stellarCrystalNodesForGrade(int grade) {
   }
 }
 
+/// Describes one local mission that uses the shared [StellarNode] model.
+/// Added by Lumo B (B08) so further missions reuse this graph contract
+/// instead of introducing a second, incompatible quest system.
+class StellarMission {
+  const StellarMission({
+    required this.id,
+    required this.title,
+    required this.place,
+    required this.nodesForGrade,
+    this.startId = 'welcome',
+    this.endId = 'end',
+    this.crystalCount = 3,
+  });
+
+  /// Stable mission id, used for keys and the graph handoff export.
+  final String id;
+  final String title;
+  /// Upper-case location label shown in the progress card header.
+  final String place;
+  final Map<String, StellarNode> Function(int grade) nodesForGrade;
+  final String startId;
+  final String endId;
+  final int crystalCount;
+}
+
+/// The original #580 mission. Its behaviour is unchanged.
+const stellarCrystalMission = StellarMission(
+  id: 'sternenkristalle',
+  title: 'Die Sternenkristalle',
+  place: 'STERNENINSEL',
+  nodesForGrade: stellarCrystalNodesForGrade,
+);
+
 /// A single in-memory mission. Crystals are not profile-wide stars or XP.
 class StellarCrystalSession {
-  StellarCrystalSession({int grade = 2})
+  StellarCrystalSession({int grade = 2, this.mission = stellarCrystalMission})
       : grade = grade.clamp(2, 4).toInt(),
-        _nodes = stellarCrystalNodesForGrade(grade);
+        _nodes = mission.nodesForGrade(grade.clamp(2, 4).toInt()) {
+    _nodeId = mission.startId;
+  }
 
   final int grade;
+  final StellarMission mission;
   final Map<String, StellarNode> _nodes;
-  String _nodeId = 'welcome';
+  late String _nodeId;
   int _revision = 0;
   final Set<int> _crystals = <int>{};
 
@@ -113,7 +149,8 @@ class StellarCrystalSession {
   StellarNode get node => _nodes[_nodeId]!;
   int get crystals => _crystals.length;
   bool hasCrystal(int slot) => _crystals.contains(slot);
-  bool get completed => _nodeId == 'end' && crystals == 3;
+  bool get completed =>
+      _nodeId == mission.endId && crystals == mission.crystalCount;
 
   /// Rejects stale taps, invalid choices and duplicate transitions.
   bool choose(int expectedRevision, int choiceIndex) {
@@ -122,7 +159,9 @@ class StellarCrystalSession {
     final target = node.choices[choiceIndex].target;
     final next = _nodes[target];
     if (next == null) return false;
-    if (target == 'end' && crystals != 3) return false;
+    if (target == mission.endId && crystals != mission.crystalCount) {
+      return false;
+    }
     _nodeId = target;
     if (next.rewardSlot > 0) _crystals.add(next.rewardSlot);
     _revision++;
@@ -130,7 +169,7 @@ class StellarCrystalSession {
   }
 
   void restart() {
-    _nodeId = 'welcome';
+    _nodeId = mission.startId;
     _crystals.clear();
     _revision++;
   }
