@@ -8,6 +8,7 @@ import '../../domain/tutoring/native_learning_activity.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
 import 'nachhilfe_material.dart';
+import 'rechnen_visuell/lumo_rechenweg_visuell_seite.dart';
 
 /// Ergebnis der Verständnisprüfung (Stufe 5) an einer ähnlichen Aufgabe.
 /// [selbststaendig] ist nur wahr, wenn das Kind sie beim ersten Versuch ohne
@@ -59,6 +60,7 @@ class LumoNachhilfeScreen extends StatefulWidget {
     this.startWeg,
     this.schonVersucht = const {},
     this.onWegGesehen,
+    this.rechenwegVisuell = false,
   });
 
   final NachhilfeAufgabe aufgabe;
@@ -90,6 +92,11 @@ class LumoNachhilfeScreen extends StatefulWidget {
 
   /// Meldet jeden gezeigten Weg (für den Methodenwechsel der Übung).
   final ValueChanged<NachhilfeWeg>? onWegGesehen;
+
+  /// Zuschaltbare Erweiterung (Lumo B): derselbe Plan langsam, Schritt für
+  /// Schritt, mit Stimme, Material-Animation und Baby-LUMO. Standard aus;
+  /// ohne Schalter bleibt die Nachhilfe exakt wie bisher.
+  final bool rechenwegVisuell;
 
   @override
   State<LumoNachhilfeScreen> createState() => _LumoNachhilfeScreenState();
@@ -612,6 +619,12 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
                 const SizedBox(height: 14),
               ],
               _lumoBlase(s),
+              if (widget.rechenwegVisuell &&
+                  !_pruefPhase &&
+                  _plan.schritte.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _rechenwegVisuellKnopf(),
+              ],
               if (_rueckmeldung != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -919,6 +932,27 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         NachhilfeWeg.punktefeld => Icons.grid_on_rounded,
         NachhilfeWeg.kernaufgabe => Icons.star_rounded,
       };
+
+  /// Öffnet die zuschaltbare Schritt-für-Schritt-Ansicht desselben Plans.
+  Widget _rechenwegVisuellKnopf() => Center(
+        child: OutlinedButton.icon(
+          key: const ValueKey('nachhilfe-rechenweg-visuell'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFFFFE08A),
+            side: const BorderSide(color: Color(0xFFFFC94A), width: 2),
+            minimumSize: const Size(48, 48),
+          ),
+          onPressed: () {
+            // Laufende Nachhilfe-Stimme anhalten; die Erweiterung nutzt
+            // eigene Audiodateien bzw. Text-only (kein Geräte-TTS).
+            widget.onStopSpeech?.call();
+            lumoRechenwegVisuellStarten(context, _plan,
+                reduceMotion: widget.reduceMotion);
+          },
+          icon: const Icon(Icons.slow_motion_video_rounded),
+          label: const Text('Schritt für Schritt mit Lumo ansehen'),
+        ),
+      );
 
   Widget _lumoBlase(NachhilfeSchritt? s) {
     final text = _pruefPhase
