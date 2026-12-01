@@ -45,8 +45,12 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # Final continuation: the exact originals remain byte-identical.
     # See native-2108-continuation-binding.json; no new cleanup paths.
     'fcf371340b027d232197c82fdc7765d93cc39575',
+    # 2111: four exact original Git blobs verified (see 2111-source-binding.json).
+    'c1468c5bccabf61eae1cb50920d47f685f40180e',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
+    'c1468c5bccabf61eae1cb50920d47f685f40180e': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '8bb33fd06775b6bc00445ed3f3fa9c0c24631140': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'fcf371340b027d232197c82fdc7765d93cc39575': (

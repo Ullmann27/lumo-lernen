@@ -77,6 +77,16 @@
       ],
       "metadata_corrected_at": "2026-11-30T20:37:49.279832+00:00",
       "correction_scope": "Read back immutable original package/provenance reports; no fresh binary download, build, signature verification or Android runtime acceptance. Original whole-builder exit remains 1; valid completed packaging stage was recovered without recompilation."
+    },
+    {
+      "version": "0.15.23+2111",
+      "status": "reserved_for_integrated_test_candidate",
+      "github_branch": "integration/lumo-2111-combined-20261201",
+      "host_parent_commit": "3d1df304db6180b658028b7d9053b1953665ffe4",
+      "native_commit": "c1468c5bccabf61eae1cb50920d47f685f40180e",
+      "native_tree": "2207f7497bec6e33af7893a33787c8e0e1d451c5",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
