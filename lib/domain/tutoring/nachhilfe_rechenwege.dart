@@ -93,6 +93,9 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
           NachhilfeWeg.kernaufgabe,
           if (a >= 3 && a <= 5) NachhilfeWeg.punktefeld,
           if (drehen && !erstDrehen) NachhilfeWeg.tauschen,
+          // Weitere Wege (Auftrag 2026-12-01): kommen nach den bisherigen.
+          if ((a == 4 || a == 8) && b >= 2) NachhilfeWeg.malVerdoppeln,
+          if (b == 9 && a >= 2 && a <= 9) NachhilfeWeg.malZehnerMinus,
         ];
     }
   }
@@ -198,7 +201,7 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
   }
 
   NachhilfeAufgabe _zwillingNeu(NachhilfeAufgabe x, int variante) {
-    final wege = wegeFuer(x).map((w) => w.name).join(',');
+    final wege = _wegeOhneNeue(x).map((w) => w.name).join(',');
     final signatur = _signatur(x);
     List<(NachhilfeAufgabe, int)> suche(int radius, {required bool streng}) {
       final gefunden = <(NachhilfeAufgabe, int)>[];
@@ -208,7 +211,7 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
           if (k == null || k.ergebnis == x.ergebnis) continue;
           if (streng &&
               (_signatur(k) != signatur ||
-                  wegeFuer(k).map((w) => w.name).join(',') != wege)) {
+                  _wegeOhneNeue(k).map((w) => w.name).join(',') != wege)) {
             continue;
           }
           gefunden.add((k, da.abs() + db.abs()));
@@ -226,14 +229,53 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
     return kandidaten[variante.abs() % kandidaten.length].$1;
   }
 
+  /// Wege ohne die weiteren Einmaleins-Wege vom 2026-12-01. Die Suche nach
+  /// Zwillingsaufgaben vergleicht nur diese, damit die bisherigen Wege
+  /// genau dieselben Zwillinge bekommen wie vorher.
+  List<NachhilfeWeg> _wegeOhneNeue(NachhilfeAufgabe x) => [
+        for (final w in wegeFuer(x))
+          if (w != NachhilfeWeg.malVerdoppeln &&
+              w != NachhilfeWeg.malZehnerMinus)
+            w,
+      ];
+
+  /// Zwilling für die weiteren Einmaleins-Wege: gleiche Reihe (Verdoppeln)
+  /// bzw. wieder · 9 (Zehnerreihe minus), anderes Ergebnis. Für alle anderen
+  /// Wege null – dann gilt unverändert [zwilling].
+  NachhilfeAufgabe? _zwillingMitWeg(
+      NachhilfeAufgabe x, NachhilfeWeg weg, int variante) {
+    if (x.typ != NachhilfeTyp.einmaleins) return null;
+    final List<NachhilfeAufgabe> kandidaten;
+    if (weg == NachhilfeWeg.malVerdoppeln && (x.a == 4 || x.a == 8)) {
+      kandidaten = [
+        for (var b = 2; b <= 10; b++)
+          if (b != x.b) NachhilfeAufgabe.mal(x.a, b)!,
+      ];
+    } else if (weg == NachhilfeWeg.malZehnerMinus && x.b == 9) {
+      kandidaten = [
+        for (var a = 2; a <= 9; a++)
+          if (a != x.a) NachhilfeAufgabe.mal(a, 9)!,
+      ];
+    } else {
+      return null;
+    }
+    int abstand(NachhilfeAufgabe k) => (k.a - x.a).abs() + (k.b - x.b).abs();
+    kandidaten.sort((p, q) => abstand(p) != abstand(q)
+        ? abstand(p).compareTo(abstand(q))
+        : (p.a * 1000 + p.b).compareTo(q.a * 1000 + q.b));
+    return kandidaten[variante.abs() % kandidaten.length];
+  }
+
   // ---------------------------------------------------------------------
   // Pläne der fünf Stufen.
 
   NachhilfePlan _planNeu(
       NachhilfeAufgabe original, NachhilfeWeg weg, NachhilfeStufe stufe) {
     final aufgabe = switch (stufe) {
-      NachhilfeStufe.vorzeigen => zwilling(original),
-      NachhilfeStufe.ueben => zwilling(original, variante: 1),
+      NachhilfeStufe.vorzeigen =>
+        _zwillingMitWeg(original, weg, 0) ?? zwilling(original),
+      NachhilfeStufe.ueben =>
+        _zwillingMitWeg(original, weg, 1) ?? zwilling(original, variante: 1),
       _ => original,
     };
     final wege = wegeFuer(aufgabe);
@@ -428,6 +470,12 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
             zeilen: r, spalten: c, sichtbar: s, markiert: m, geister: g);
         if (w == NachhilfeWeg.punktefeld) {
           return [..._kernReihen(r, c, feld), erg];
+        }
+        if (w == NachhilfeWeg.malVerdoppeln && (r == 4 || r == 8)) {
+          return [..._kernVerdoppeln(r, c, feld), erg];
+        }
+        if (w == NachhilfeWeg.malZehnerMinus && c == 9 && r >= 2) {
+          return [..._kernZehnerMinus(r, c, feld), erg];
         }
         if (w == NachhilfeWeg.tauschen && r != c) {
           NachhilfeAktion gedreht(int s, int m, int g) =>
@@ -1013,6 +1061,94 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
   }
 
   // ---------------------------------------------------------------------
+  // Weitere Einmaleins-Wege (nach der Kernaufgabe, Auftrag 2026-12-01).
+
+  /// 4 · c = 2 · c verdoppelt; 8 · c = 2 · c, verdoppelt zu 4 · c, nochmal
+  /// verdoppelt. [feld] zeichnet das Feld der Aufgabe (r Reihen zu je c).
+  List<_Kern> _kernVerdoppeln(int r, int c, _Feld feld) {
+    final zwei = 2 * c, vier = 4 * c, acht = 8 * c;
+    String hilfe(int n) => n >= 10
+        ? 'Verdopple zuerst die Zehner, dann die Einer.'
+        : 'Zähl von $n aus noch $n weiter.';
+    return [
+      _Kern('start',
+          kind: '$r · $c heißt: ${_reihenWort(r)} mit je ${_punkteWort(c)}.',
+          lumo: '$r · $c heißt: ${_reihenWort(r)} mit je ${_punkteWort(c)}.',
+          aktion: feld(r, 0, 0),
+          nurLumo: true),
+      _Kern('kern',
+          kind: 'Die ersten 2 Reihen kennst du: 2 · $c. Wie viel ist 2 · $c?',
+          lumo: 'Die ersten 2 Reihen kenne ich: 2 · $c = $zwei.',
+          frage: zwei,
+          hilfe: '2 · $c ist das Doppelte: $c + $c.',
+          auftrag: 'Die ersten 2 Reihen sind 2 · $c.',
+          aktion: feld(r, 2, 0)),
+      _Kern('doppel',
+          kind:
+              'Die nächsten 2 Reihen sind genauso lang. Verdopple: Wie viel ist $zwei + $zwei?',
+          lumo:
+              'Die nächsten 2 Reihen sind genauso lang. Ich verdopple: $zwei + $zwei = $vier.',
+          frage: vier,
+          hilfe: hilfe(zwei),
+          auftrag: 'Verdopple die $zwei: $zwei + $zwei.',
+          aktion: feld(r, 4, 0)),
+      if (r == 8)
+        _Kern('doppel2',
+            kind:
+                'Unten sind noch einmal 4 Reihen, genauso viele wie oben. Verdopple: Wie viel ist $vier + $vier?',
+            lumo:
+                'Unten sind noch einmal 4 Reihen. Ich verdopple: $vier + $vier = $acht.',
+            frage: acht,
+            hilfe: hilfe(vier),
+            auftrag: 'Verdopple die $vier: $vier + $vier.',
+            aktion: feld(8, 8, 0)),
+    ];
+  }
+
+  /// r · 9 = r · 10 − r: jede Reihe mit 10 Punkten denken, dann in jeder
+  /// Reihe den gedachten Punkt wieder wegnehmen.
+  List<_Kern> _kernZehnerMinus(int r, int c, _Feld feld) {
+    final zehn = 10 * r, e = r * c;
+    // Das Punktefeld kennt keine gedachten Spalten (Vertrag: spalten == b).
+    // Der zehnte Punkt jeder Reihe wird deshalb nur vorgestellt.
+    final zehnerFeld = feld(r, 0, 0);
+    return [
+      _Kern('start',
+          kind: '$r · $c heißt: ${_reihenWort(r)} mit je ${_punkteWort(c)}.',
+          lumo: '$r · $c heißt: ${_reihenWort(r)} mit je ${_punkteWort(c)}.',
+          aktion: feld(r, 0, 0),
+          nurLumo: true),
+      _Kern('zehn',
+          kind:
+              'Stell dir vor, jede Reihe hätte einen Punkt mehr, also 10 Punkte. Wie viel ist $r · 10?',
+          lumo:
+              'Ich stelle mir vor, jede Reihe hätte 10 Punkte: $r · 10 = $zehn.',
+          frage: zehn,
+          hilfe: '$r · 10 sind $r Zehner. Hänge an die $r eine 0 an.',
+          auftrag: 'Stell dir vor, jede Reihe hätte 10 Punkte: $r · 10.',
+          aktion: zehnerFeld),
+      _Kern('zuviel',
+          kind:
+              'Jede Reihe hat aber nur $c Punkte. Wir haben in jeder Reihe einen zu viel gedacht. Wie viele sind das in ${_reihenWort(r)}?',
+          lumo:
+              'Jede Reihe hat aber nur $c Punkte. Wir haben in jeder Reihe einen zu viel gedacht: Das sind $r Punkte.',
+          frage: r,
+          hilfe: 'In jeder Reihe einer: Zähl die Reihen.',
+          auftrag: 'In jeder Reihe ist einer zu viel gedacht: $r Punkte.',
+          aktion: zehnerFeld),
+      _Kern('weg',
+          kind:
+              'Nimm die $r gedachten Punkte wieder weg: Wie viel ist $zehn − $r?',
+          lumo:
+              'Ich nehme die $r gedachten Punkte wieder weg: $zehn − $r = $e.',
+          frage: e,
+          hilfe: 'Geh von $zehn aus $r zurück.',
+          auftrag: 'Nimm die $r gedachten Punkte wieder weg: $zehn − $r.',
+          aktion: feld(r, r, 0)),
+    ];
+  }
+
+  // ---------------------------------------------------------------------
   // Stufe 1: kleiner Denkanstoß, konkret mit den Zahlen der Aufgabe.
 
   String _ankerTipp(int r, int c) => switch (r) {
@@ -1086,6 +1222,11 @@ extension _NachhilfeRechenwege on LumoNachhilfe {
             'Dreh das Punktefeld: $a · $b ist dasselbe wie $b · $a. ${_ankerTipp(b, a)}',
           NachhilfeWeg.punktefeld =>
             '$a · $b heißt: $a Reihen mit je $b Punkten. Zähl Reihe für Reihe in ${b}er-Schritten weiter.',
+          NachhilfeWeg.malVerdoppeln => a == 8
+              ? '8 · $b ist das Doppelte von 4 · $b, und 4 · $b ist das Doppelte von 2 · $b. Kennst du 2 · $b?'
+              : '4 · $b ist das Doppelte von 2 · $b. Kennst du 2 · $b?',
+          NachhilfeWeg.malZehnerMinus =>
+            'Stell dir vor, jede Reihe hat 10 Punkte: $a · 10. Dann ist in jeder Reihe einer zu viel.',
           _ => _ankerTipp(a, b),
         };
     }

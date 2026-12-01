@@ -1745,6 +1745,7 @@ class _LearningContentState extends State<LearningContent>
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => LumoNachhilfeScreen(
         aufgabe: aufgabe,
+        rechenwegVisuell: true,
         fehler: fehler,
         antwort: _lastGivenAnswer,
         startStufe: stufe,
