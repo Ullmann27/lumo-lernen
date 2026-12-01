@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/design/lumo_task_motion.dart';
 import 'baby_lumo_reactions.dart';
 import 'stellar_crystal_graph.dart';
+import 'stellar_crystal_progress_store.dart';
 
 /// Local, opt-in quest. Does not read or write a child's global profile.
 class LumoStellarCrystalAdventure extends StatefulWidget {
@@ -11,11 +14,14 @@ class LumoStellarCrystalAdventure extends StatefulWidget {
     super.key,
     this.grade = 2,
     this.mission = stellarCrystalMission,
+    this.profileId,
   });
 
   final int grade;
+
   /// Defaults to the original #580 mission; B08 adds further missions.
   final StellarMission mission;
+  final String? profileId;
 
   @override
   State<LumoStellarCrystalAdventure> createState() =>
@@ -24,12 +30,89 @@ class LumoStellarCrystalAdventure extends StatefulWidget {
 
 class _LumoStellarCrystalAdventureState
     extends State<LumoStellarCrystalAdventure> {
-  late final StellarCrystalSession _session = StellarCrystalSession(
-      grade: widget.grade, mission: widget.mission);
+  late StellarCrystalSession _session;
+  final StellarCrystalProgressStore _progressStore =
+      StellarCrystalProgressStore();
   final ScrollController _scroll = ScrollController();
   // Darstellung von Baby-LUMO; fachliche Wahrheit bleibt in [_session].
-  late final BabyLumoReactionController _lumo = BabyLumoReactionController(
-      babyLumoReactionForCue(_session.node.motionCue));
+  late final BabyLumoReactionController _lumo;
+  bool _loadingProgress = false;
+  int _restoreGeneration = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _session = StellarCrystalSession(
+        grade: widget.grade, mission: widget.mission);
+    _lumo = BabyLumoReactionController(
+        babyLumoReactionForCue(_session.node.motionCue));
+    _restoreForCurrentOwner();
+  }
+
+  @override
+  void didUpdateWidget(covariant LumoStellarCrystalAdventure oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.profileId == widget.profileId &&
+        oldWidget.grade == widget.grade &&
+        oldWidget.mission.id == widget.mission.id) {
+      return;
+    }
+    _restoreGeneration++;
+    _session = StellarCrystalSession(
+        grade: widget.grade, mission: widget.mission);
+    _lumo.enterCue(_session.node.motionCue);
+    _restoreForCurrentOwner();
+  }
+
+  void _restoreForCurrentOwner() {
+    final profileId = widget.profileId?.trim();
+    if (profileId == null || profileId.isEmpty) {
+      _loadingProgress = false;
+      return;
+    }
+    _loadingProgress = true;
+    final generation = ++_restoreGeneration;
+    unawaited(_restoreProgress(profileId, generation));
+  }
+
+  Future<void> _restoreProgress(String profileId, int generation) async {
+    StellarCrystalSession? restored;
+    try {
+      restored = await _progressStore.load(
+        profileId: profileId,
+        grade: widget.grade,
+        mission: widget.mission,
+      );
+    } catch (_) {
+      // Keep the mission playable if local storage is temporarily unavailable.
+    }
+    if (!mounted || generation != _restoreGeneration) return;
+    setState(() {
+      if (restored != null) _session = restored;
+      _loadingProgress = false;
+    });
+    if (restored != null) _lumo.enterCue(restored.node.motionCue);
+  }
+
+  void _saveProgress() {
+    final profileId = widget.profileId?.trim();
+    if (profileId == null || profileId.isEmpty) return;
+    unawaited(_persistProgress(profileId, _session));
+  }
+
+  Future<void> _persistProgress(
+      String profileId, StellarCrystalSession session) async {
+    try {
+      await _progressStore.save(profileId: profileId, session: session);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('Der Abenteuerstand konnte nicht gespeichert werden.'),
+        ),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -47,12 +130,14 @@ class _LumoStellarCrystalAdventureState
       _lumo.enterCue(_session.node.motionCue);
     }
     setState(() {});
+    _saveProgress();
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _restart() {
     setState(_session.restart);
     _lumo.enterCue(_session.node.motionCue);
+    _saveProgress();
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
@@ -84,7 +169,21 @@ class _LumoStellarCrystalAdventureState
         dimmed: true,
         child: SafeArea(
           top: false,
-          child: LayoutBuilder(
+          child: _loadingProgress
+              ? const Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CircularProgressIndicator(
+                        key: ValueKey('stellar-progress-loading'),
+                      ),
+                      SizedBox(height: 12),
+                      Text('Abenteuer wird fortgesetzt…',
+                          style: TextStyle(color: Colors.white)),
+                    ],
+                  ),
+                )
+              : LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
               controller: _scroll,
               padding: const EdgeInsets.all(16),

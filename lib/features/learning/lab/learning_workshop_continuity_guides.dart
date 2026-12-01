@@ -99,6 +99,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g1-continuity-zahlenstrahl",
+    model: WorkshopNumberLineModel(
+      id: 'vier-einerspruenge', title: 'Vier Sprünge von der Zwei',
+      instruction: 'Tippe jeweils auf die nächste Zahl oder gehe mit den Tasten vor. Jeder Bogen zählt als ein Sprung.',
+      start: 2, change: 4, maximum: 10, unitHops: true,
+    ),
     grade: 1,
     subject: "Mathematik",
     unit: "Zahlenstrahl",
@@ -898,6 +903,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-continuity-minus20",
+    model: WorkshopNumberLineModel(
+      id: 'rueckweg-ueber-zehn', title: 'Von der 15 über die Zehn',
+      instruction: 'Gehe acht Schritte zurück: erst bis zur Zehn, dann den Rest. Die Bögen zeigen deinen Weg.',
+      start: 15, change: -8,
+    ),
     grade: 2,
     subject: "Mathematik",
     unit: "Minus bis 20",
