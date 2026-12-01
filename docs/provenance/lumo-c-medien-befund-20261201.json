@@ -1,0 +1,172 @@
+{
+  "base_commit": "3d1df304db6180b658028b7d9053b1953665ffe4",
+  "branch": "lumo-c/medien-klasse3-4",
+  "date": "2026-12-01",
+  "target_format": {
+    "width": 768,
+    "height": 576,
+    "type": "webp"
+  },
+  "generated_images": [],
+  "reused_images": [
+    {
+      "slot": "_s3Buecherei",
+      "asset": "assets/lumo_design/task_objects/story3d_buecherei.webp",
+      "sha256": "731714ebc2d9587592b9ccc8f6a4464ff15ae9bd13b43ab64b4c3df518a1faaf",
+      "already_used_by": "Kl. 1/2 'Im Regal stehen' und Kl. 3 'In der Bücherei stehen # Bilderbücher'",
+      "rights_status_in_repo": "asset_specific_grant_and_package_membership_require_review (docs/release/2026-11-30/team-b/store/asset_inventory.json)"
+    }
+  ],
+  "slots": [
+    {
+      "group": "k3",
+      "id": "_s2Papier",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2058,
+      "target": "assets/lumo_design/task_objects/story3d_k3_papier.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k3",
+      "id": "_s2Sessel",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2073,
+      "target": "assets/lumo_design/task_objects/story3d_k3_sessel.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k3",
+      "id": "_s2Sticker",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2085,
+      "target": "assets/lumo_design/task_objects/story3d_k3_sticker.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Obstkiste",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2111,
+      "target": "assets/lumo_design/task_objects/story3d_k4_obstkiste.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Sterne",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2118,
+      "target": "assets/lumo_design/task_objects/story3d_k4_sterne.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Flaschen",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2129,
+      "target": "assets/lumo_design/task_objects/story3d_k4_flaschen.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Buecherei",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2142,
+      "target": "assets/lumo_design/task_objects/story3d_buecherei.webp",
+      "status": "gefuellt_wiederverwendung"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Sportfest",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2152,
+      "target": "assets/lumo_design/task_objects/story3d_k4_sportfest.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Einkauf",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2163,
+      "target": "assets/lumo_design/task_objects/story3d_k4_einkauf.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Karten",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2177,
+      "target": "assets/lumo_design/task_objects/story3d_k4_karten.webp",
+      "status": "offen"
+    },
+    {
+      "group": "k4",
+      "id": "_s3Zug",
+      "file": "lib/core/math_task_templates.dart",
+      "line": 2190,
+      "target": "assets/lumo_design/task_objects/story3d_k4_zug.webp",
+      "status": "offen"
+    },
+    {
+      "group": "quest",
+      "id": "q1_apfelgarten",
+      "file": "lib/core/lumo_quest_library.dart",
+      "line": 57,
+      "target": "assets/lumo_design/quest_scenes/q1_apfelgarten.webp",
+      "status": "offen"
+    },
+    {
+      "group": "quest",
+      "id": "q2_baeckerei",
+      "file": "lib/core/lumo_quest_library.dart",
+      "line": 122,
+      "target": "assets/lumo_design/quest_scenes/q2_baeckerei.webp",
+      "status": "offen"
+    },
+    {
+      "group": "quest",
+      "id": "q3_schatzhoehle",
+      "file": "lib/core/lumo_quest_library.dart",
+      "line": 193,
+      "target": "assets/lumo_design/quest_scenes/q3_schatzhoehle.webp",
+      "status": "offen"
+    },
+    {
+      "group": "quest",
+      "id": "q4_sternenflug",
+      "file": "lib/core/lumo_quest_library.dart",
+      "line": 264,
+      "target": "assets/lumo_design/quest_scenes/q4_sternenflug.webp",
+      "status": "offen"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "Blender 4.2.3",
+      "available": true,
+      "output_license_documentable": true,
+      "style_match": false,
+      "used": false
+    },
+    {
+      "tool": "Pillow/SVG aus Projekt-Assets",
+      "available": true,
+      "output_license_documentable": true,
+      "style_match": false,
+      "used": false
+    },
+    {
+      "tool": "eingebauter Bildgenerator des Bots",
+      "available": true,
+      "output_license_documentable": false,
+      "style_match": true,
+      "used": false
+    },
+    {
+      "tool": "Runway/Higgsfield/Meshy",
+      "available": false,
+      "note": "nicht angemeldet bzw. kostenpflichtig; keine Credits gekauft",
+      "used": false
+    }
+  ],
+  "decision": "Keine neuen Bilder: kein Werkzeug vereint belegbare freie Lizenz und Stiltreue zum Original-Design."
+}

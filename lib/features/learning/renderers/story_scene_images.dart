@@ -103,6 +103,11 @@ final List<_SceneRule> _rules = <_SceneRule>[
       const StorySceneImage('$_dir/story3d_k3_gebaeck.webp', 'Mama und Sohn bekommen beim Bäcker ein Sackerl')),
   _SceneRule(RegExp(r'^In der Garderobe hängen \d+ Jacken'),
       const StorySceneImage('$_dir/story3d_k3_garderobe.webp', 'Ein Bub zieht in der Schulgarderobe seine Jacke an')),
+  // Klasse 4: Drei-Schritt-Geschichte „Bücherei“ nutzt dasselbe vorhandene
+  // Büchereibild (keine zählbaren Bücher). Die übrigen sieben Geschichten
+  // haben noch kein lizenzgeprüftes Bild und zeigen das Themen-Symbol.
+  _SceneRule(RegExp(r'^In der Bücherei stehen \d+ Bücher\. Am Montag'),
+      const StorySceneImage('$_dir/story3d_buecherei.webp', 'Ein Kind geht mit der Büchertasche aus der Bücherei')),
 ];
 
 /// Alle Szenenbilder, die eine Geschichte auslösen kann.

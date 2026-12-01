@@ -94,4 +94,30 @@ void main() {
     expect(withImage.length, greaterThanOrEqualTo(9), reason: '$withImage');
     expect(without.length, lessThanOrEqualTo(3), reason: '$without');
   });
+
+  test('Klasse 4: Bücherei-Geschichte nutzt das vorhandene Büchereibild', () {
+    final threeStep = MathTaskTemplates.templates
+        .where((t) => t.kind == MathTemplateKind.wordProblemThreeStep)
+        .toList();
+    expect(threeStep, isNotEmpty);
+    var library = 0;
+    for (final template in threeStep) {
+      for (var seed = 0; seed < 400; seed++) {
+        final prompt = template.concretize(seed).prompt;
+        final scene = storySceneImageFor(prompt);
+        if (scene == null) continue;
+        expect(scene.fitsAmounts(prompt), isTrue, reason: prompt);
+        expect(File(scene.asset).existsSync(), isTrue, reason: scene.asset);
+        expect(prompt, startsWith('In der Bücherei stehen'), reason: prompt);
+        expect(scene.asset, endsWith('story3d_buecherei.webp'));
+        library++;
+      }
+    }
+    expect(library, greaterThan(0));
+    // Die Klasse-3-Bücherei (Bilderbücher) bleibt bei ihrer eigenen Regel.
+    expect(
+        storySceneImageFor('In der Bücherei stehen 30 Bilderbücher. 4 kommen neu dazu, 6 werden ausgeliehen.')
+            ?.asset,
+        endsWith('story3d_buecherei.webp'));
+  });
 }
