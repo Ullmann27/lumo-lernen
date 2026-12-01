@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
+import '../../tutoring/guided_number_line.dart';
 import '../widgets/lumo_place_value_workshop.dart';
 import 'learning_manipulatives.dart';
 import 'learning_workshop_model_definitions.dart';
@@ -29,8 +30,10 @@ class WorkshopVisualModel extends StatefulWidget {
   const WorkshopVisualModel({
     super.key,
     required this.definition,
+    this.reduceMotion = false,
   });
   final WorkshopModelDefinition definition;
+  final bool reduceMotion;
 
   @override
   State<WorkshopVisualModel> createState() => _WorkshopVisualModelState();
@@ -79,6 +82,15 @@ class _WorkshopVisualModelState extends State<WorkshopVisualModel>
         KeyedSubtree(
           key: ValueKey((model, _reset)),
           child: switch (model) {
+            WorkshopNumberLineModel definition => Theme(
+              data: Theme.of(context).copyWith(
+                textTheme: Theme.of(context).textTheme.apply(bodyColor: _ink, displayColor: _ink),
+                iconTheme: const IconThemeData(color: _ink),
+                colorScheme: Theme.of(context).colorScheme.copyWith(primary: _cyan)),
+              child: DefaultTextStyle.merge(style: _body, child: GuidedNumberLine(
+                start: definition.start, change: definition.change,
+                maximum: definition.maximum, unitHops: definition.unitHops,
+                reduceMotion: widget.reduceMotion))),
             WorkshopPlaceValueModel definition => LumoPlaceValueWorkshop(
                 number: definition.number,
                 reduceMotion: true,
