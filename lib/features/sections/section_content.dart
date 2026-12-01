@@ -891,14 +891,6 @@ class _AgentPageState extends State<_AgentPage> {
   LumoReply? _lastReply;
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.appState.state.settings.microphoneEnabled) {
-      _speech.initialize();
-    }
-  }
-
-  @override
   void dispose() {
     _speech.dispose();
     _controller.dispose();
