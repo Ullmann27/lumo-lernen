@@ -302,19 +302,31 @@ def _read_showroom_action(png: bytes, caption: str, out: Path, tag: str) -> tupl
             if remaining <= 0:
                 raise TimeoutError('Showroom caption observation deadline exceeded')
             crop = screen.crop(tuple(box))
-            buffer = io.BytesIO()
-            crop.resize((crop.width * 3, crop.height * 3),
-                        Image.Resampling.LANCZOS).save(buffer, 'PNG')
-            result = subprocess.run(
-                ['tesseract', 'stdin', 'stdout', '--psm', '7', '-l', 'deu+eng'],
-                input=buffer.getvalue(), capture_output=True,
-                timeout=min(10, remaining), check=True)
-            observed = result.stdout.decode('utf-8', 'replace').strip()
-            evidence['components'].append({'bounds': box, 'observed_caption': observed})
-            # Whole single-line text: an instruction containing the requested
-            # words is not a control. Ignore punctuation from a button border.
-            if _simplify(observed) == _simplify(caption):
-                evidence['matches'].append(box)
+            component = {'bounds': box}
+            evidence['components'].append(component)
+            # Run 45443374270 showed the amber „Teile wechseln“ control fully
+            # visible, but colour OCR read „rete wechatn“. The same pixels as
+            # luminance read correctly, so a missed colour read is repeated
+            # once on the identical crop in greyscale. Both reads are kept.
+            for field, image in (('observed_caption', crop),
+                                 ('observed_luminance_caption', crop.convert('L'))):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError('Showroom caption observation deadline exceeded')
+                buffer = io.BytesIO()
+                image.resize((crop.width * 3, crop.height * 3),
+                             Image.Resampling.LANCZOS).save(buffer, 'PNG')
+                result = subprocess.run(
+                    ['tesseract', 'stdin', 'stdout', '--psm', '7', '-l', 'deu+eng'],
+                    input=buffer.getvalue(), capture_output=True,
+                    timeout=min(10, remaining), check=True)
+                observed = result.stdout.decode('utf-8', 'replace').strip()
+                component[field] = observed
+                # Whole single-line text: an instruction containing the requested
+                # words is not a control. Ignore punctuation from a button border.
+                if _simplify(observed) == _simplify(caption):
+                    evidence['matches'].append(box)
+                    break
         if time.monotonic() >= deadline:
             raise TimeoutError('Showroom caption observation deadline exceeded')
         if len(evidence['matches']) > 1:

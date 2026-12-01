@@ -1,0 +1,20 @@
+{
+  "run_id": 45443374270,
+  "job_id": 138645735109,
+  "source_commit": "7ece88343c005920be850b3413a3bb342c42746c",
+  "source": "Artifact lumo-unified-android-tour (id 14950636130), file 22_rueckkehr_garage.png",
+  "source_kind": "Unchanged original 2400x1080 Android emulator screenshot PNG",
+  "failure": {
+    "step": "showroom-after-race",
+    "ok": false,
+    "error": "RuntimeError: Schaltfläche auf Android fehlt: Teile wechseln"
+  },
+  "local_reproduction_before_fix": "_read_showroom_action returned None; tesseract read the visible amber control as 'rete wechatn' (colour crop)",
+  "files": [
+    {
+      "file": "22_rueckkehr_garage.png",
+      "bytes": 691496,
+      "sha256": "e32f4019033272983029260212641fffface6c11a147bd79ccdf12242091d58a"
+    }
+  ]
+}
