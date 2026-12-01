@@ -163,7 +163,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     if (mounted) setState(() => _saving = false);
   }
 
-  Future<void> _saveMissionSettings(AppSettings next) async {
+  Future<void> _saveLearningSettings(AppSettings next) async {
     if (_saving) return;
     setState(() => _saving = true);
     try {
@@ -363,7 +363,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       });
       if (info.managedByDirect) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(AppUpdateService.directUpdateInstructions)),
+          const SnackBar(
+              content: Text(AppUpdateService.directUpdateInstructions)),
         );
         return;
       }
@@ -662,7 +663,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                           'Optional: Erst die drei Lernstationen abschließen. '
                           'Auch richtig gelöste Aufgaben mit Hilfe zählen.',
                       value: _settings.requireDailyMissionForGames,
-                      onChanged: (value) => _saveMissionSettings(_settings
+                      onChanged: (value) => _saveLearningSettings(_settings
                           .copyWith(requireDailyMissionForGames: value)),
                     ),
                     const SizedBox(height: 10),
@@ -677,7 +678,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                             selected: _settings.missionTasksPerStation == count,
                             onSelected: _saving
                                 ? null
-                                : (_) => _saveMissionSettings(_settings
+                                : (_) => _saveLearningSettings(_settings
                                     .copyWith(missionTasksPerStation: count)),
                           ),
                       ],
@@ -685,7 +686,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     const SizedBox(height: 12),
                     _DailyGoalSelector(
                       value: _settings.dailyGoal,
-                      onChanged: (v) => _save(_settings.copyWith(dailyGoal: v)),
+                      onChanged: (v) => _saveLearningSettings(
+                          _settings.copyWith(dailyGoal: v)),
                     ),
                     const SizedBox(height: 12),
                     _ModeSelector(
@@ -2073,14 +2075,14 @@ class _AppUpdateCard extends StatelessWidget {
                       directManaged
                           ? 'Aktualisierungen über den Kaufkanal'
                           : samsungManaged
-                          ? 'Aktualisierungen über den Galaxy Store'
-                          : playManaged
-                              ? 'Aktualisierungen über Google Play'
-                              : hasUpdate
-                                  ? 'Neue Version verfügbar'
-                                  : familyPreview
-                                      ? 'Lumo Familien-Testversion'
-                                      : 'App-Version',
+                              ? 'Aktualisierungen über den Galaxy Store'
+                              : playManaged
+                                  ? 'Aktualisierungen über Google Play'
+                                  : hasUpdate
+                                      ? 'Neue Version verfügbar'
+                                      : familyPreview
+                                          ? 'Lumo Familien-Testversion'
+                                          : 'App-Version',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 15,
@@ -2095,16 +2097,16 @@ class _AppUpdateCard extends StatelessWidget {
                           : directManaged
                               ? AppUpdateService.directUpdateInstructions
                               : samsungManaged
-                              ? AppUpdateService.samsungUpdateInstructions
-                              : playManaged
-                                  ? 'Google Play prüft, ob ein Update verfügbar ist.'
-                                  : info!.error != null
-                                      ? 'Die Updateprüfung wurde nicht abgeschlossen.'
-                                      : hasUpdate
-                                          ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
-                                          : familyPreview
-                                              ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
-                                              : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
+                                  ? AppUpdateService.samsungUpdateInstructions
+                                  : playManaged
+                                      ? 'Google Play prüft, ob ein Update verfügbar ist.'
+                                      : info!.error != null
+                                          ? 'Die Updateprüfung wurde nicht abgeschlossen.'
+                                          : hasUpdate
+                                              ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
+                                              : familyPreview
+                                                  ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
+                                                  : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 12,
