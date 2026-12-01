@@ -350,6 +350,43 @@ void main() {
       expect(find.text('8 + 7 = 15'), findsOneWidget);
     });
 
+    // QA C (5367f909): „Hilfe“ in der Einführung darf den 900-ms-Timer
+    // nicht neu starten; der Timer läuft höchstens einmal pro Phase.
+    testWidgets('Hilfe in der Einführung verlängert die Antwort-Sperre nicht',
+        (tester) async {
+      await tester.pumpWidget(_host(WorkshopTenBridgeFlow(tasks: _tasks)));
+      await tester.pump();
+      final c = _state(tester).controller;
+      expect(c.phase, TenBridgePhase.introduce);
+      await tester.pump(const Duration(milliseconds: 400));
+      await _tapKey(tester, 'ten-bridge-hint');
+      expect(c.hintLevel, 1, reason: 'Hilfe bleibt in der Einführung nutzbar');
+      await tester.pump(const Duration(milliseconds: 200));
+      await _tapKey(tester, 'ten-bridge-hint');
+      expect(c.hintLevel, 2);
+      // 400 + 2 Pumps + 200 + 2 Pumps < 900 ms: noch Einführung.
+      expect(c.phase, TenBridgePhase.introduce);
+      // Rest bis 900 ms ab Beginn der Einführung (plus Puffer).
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(c.phase, TenBridgePhase.interactive,
+          reason: 'nach 900 ms ab Einführungsbeginn interaktiv');
+      expect(c.canAnswer, isTrue);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('Eltern-Rebuild in der Einführung startet keinen neuen Timer',
+        (tester) async {
+      await tester.pumpWidget(_host(WorkshopTenBridgeFlow(tasks: _tasks)));
+      await tester.pump();
+      final c = _state(tester).controller;
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpWidget(_host(WorkshopTenBridgeFlow(tasks: _tasks)));
+      expect(c.phase, TenBridgePhase.introduce);
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(c.phase, TenBridgePhase.interactive);
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('Abbau während der Einführung hinterlässt keinen Timer',
         (tester) async {
       await tester.pumpWidget(_host(WorkshopTenBridgeFlow(tasks: _tasks)));
