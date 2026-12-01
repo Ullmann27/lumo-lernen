@@ -118,6 +118,8 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
   String _eingabe = '';
   bool _wertet = false;
   String? _hilfeText;
+  BabyLumoReaction? _reaktionRueckmeldung;
+  Timer? _reaktionTimer;
   LumoErklaerSzene _szene = LumoErklaerSzene.start;
   int _revision = 0;
 
@@ -151,9 +153,30 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
   @override
   void dispose() {
     _generation++;
+    _reaktionTimer?.cancel();
     unawaited(widget.stimme.stopp());
     _eigenerBaby?.dispose();
     super.dispose();
+  }
+
+  void _zeigeReaktionKurz(BabyLumoReaction reaktion,
+      {required Duration dauer, bool danachZuhoeren = false}) {
+    _reaktionTimer?.cancel();
+    setState(() => _reaktionRueckmeldung = reaktion);
+    _reaktionTimer = Timer(dauer, () {
+      _reaktionTimer = null;
+      if (!mounted) return;
+      if (danachZuhoeren && _phase == _Phase.wartetAntwort) {
+        _baby.report(BabyLumoEvent.childInteracting);
+      }
+      setState(() => _reaktionRueckmeldung = null);
+    });
+  }
+
+  void _beendeKurzreaktion() {
+    _reaktionTimer?.cancel();
+    _reaktionTimer = null;
+    _reaktionRueckmeldung = null;
   }
 
   void _spaeterStarten() {
@@ -287,6 +310,7 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
     if (s == null || _phase != _Phase.wartetAntwort || _wertet) return;
     final gen = ++_generation;
     unawaited(widget.stimme.stopp());
+    _beendeKurzreaktion();
     _versuch++;
     setState(() => _wertet = true);
     _baby.report(BabyLumoEvent.answerSubmitted);
@@ -305,11 +329,15 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
         _eingabe = '';
         _hilfeText = hilfe;
       });
+      _zeigeReaktionKurz(BabyLumoReaction.encourage,
+          dauer: const Duration(milliseconds: 1800), danachZuhoeren: true);
       if (hilfe != null) await _sprich('${_schluessel(s)}/hilfe', hilfe, gen);
       return;
     }
     if (r == LumoMitmachRueckmeldung.richtig) {
       _baby.report(BabyLumoEvent.answerCorrect);
+      _zeigeReaktionKurz(BabyLumoReaction.cheer,
+          dauer: const Duration(milliseconds: 1000));
     }
     if (s.akteur == NachhilfeAkteur.kind) {
       _zeigeBild(s.bild);
@@ -345,7 +373,9 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
                 style: TextStyle(
                     color: Color(0xFFFFC94A), fontWeight: FontWeight.w800)),
           Text(
-            s == null ? 'Fertig' : 'Schritt ${_index + 1} von ${_schritte.length}',
+            s == null
+                ? 'Fertig'
+                : 'Schritt ${_index + 1} von ${_schritte.length}',
             key: const ValueKey('rechenweg-fortschritt'),
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -354,66 +384,142 @@ class LumoRechenwegPlayerState extends State<LumoRechenwegPlayer> {
                 fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              if (widget.zeigeBabyLumo)
-                ValueListenableBuilder<BabyLumoReaction>(
-                  valueListenable: _baby,
-                  builder: (context, reaktion, _) => BabyLumoReactionAvatar(
-                    key: const ValueKey('rechenweg-baby-lumo'),
-                    reaction: reaktion,
-                    size: schmal ? 72 : 96,
-                    reducedMotion: widget.reduceMotion,
+          ValueListenableBuilder<BabyLumoReaction>(
+            valueListenable: _baby,
+            builder: (context, basisReaktion, _) {
+              final reaktion = _reaktionRueckmeldung ?? basisReaktion;
+              final status = switch (reaktion) {
+                BabyLumoReaction.explain => (
+                    'Lumo zeigt auf den Schritt',
+                    Icons.north_east_rounded,
+                    const Color(0xFF17658A),
+                    const Color(0xFFDDF4FF),
                   ),
-                ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF0F9FF),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: _phase == _Phase.wartetAntwort
-                            ? const Color(0xFFFFC94A)
-                            : const Color(0xFF73D4ED),
-                        width: 3),
+                BabyLumoReaction.listen => (
+                    'Lumo hört dir zu',
+                    Icons.hearing_rounded,
+                    const Color(0xFF176B66),
+                    const Color(0xFFE0F7F2),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(text,
-                          key: const ValueKey('rechenweg-text'),
-                          style: const TextStyle(
-                              color: Color(0xFF12366A),
-                              fontSize: 19,
-                              height: 1.3,
-                              fontWeight: FontWeight.w600)),
-                      if (frage != null &&
-                          frage.frage.trim() != text.trim()) ...[
-                        const SizedBox(height: 6),
-                        Text(frage.frage,
-                            key: const ValueKey('rechenweg-frage'),
-                            style: const TextStyle(
-                                color: Color(0xFF187CAD),
-                                fontSize: 19,
-                                fontWeight: FontWeight.w800)),
-                      ],
-                      if (_hilfeText != null) ...[
-                        const SizedBox(height: 6),
-                        Text(_hilfeText!,
-                            key: const ValueKey('rechenweg-hilfe'),
-                            style: const TextStyle(
-                                color: Color(0xFF8A5A00),
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700)),
-                      ],
-                    ],
+                BabyLumoReaction.think => (
+                    'Lumo überlegt',
+                    Icons.psychology_alt_rounded,
+                    const Color(0xFF684A91),
+                    const Color(0xFFF0E9FF),
                   ),
-                ),
-              ),
-            ],
+                BabyLumoReaction.encourage => (
+                    'Wir probieren es gemeinsam',
+                    Icons.volunteer_activism_rounded,
+                    const Color(0xFF8A5A00),
+                    const Color(0xFFFFF2CF),
+                  ),
+                BabyLumoReaction.cheer => (
+                    'Richtig – der Schritt stimmt!',
+                    Icons.check_circle_rounded,
+                    const Color(0xFF256B42),
+                    const Color(0xFFE1F5E8),
+                  ),
+                BabyLumoReaction.greet || BabyLumoReaction.rest => null,
+              };
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (widget.zeigeBabyLumo)
+                    BabyLumoReactionAvatar(
+                      key: const ValueKey('rechenweg-baby-lumo'),
+                      reaction: reaktion,
+                      size: schmal ? 72 : 96,
+                      reducedMotion: widget.reduceMotion,
+                    ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF0F9FF),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                            color: _phase == _Phase.wartetAntwort
+                                ? const Color(0xFFFFC94A)
+                                : const Color(0xFF73D4ED),
+                            width: 3),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (widget.zeigeBabyLumo && status != null)
+                            AnimatedSwitcher(
+                              duration: widget.reduceMotion
+                                  ? Duration.zero
+                                  : const Duration(milliseconds: 160),
+                              child: Container(
+                                key:
+                                    ValueKey('baby-lumo-feedback-${status.$1}'),
+                                margin: const EdgeInsets.only(bottom: 8),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: status.$4,
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(status.$2, size: 17, color: status.$3),
+                                    const SizedBox(width: 6),
+                                    Flexible(
+                                      child: Semantics(
+                                        liveRegion: true,
+                                        child: Text(
+                                          status.$1,
+                                          key: const ValueKey(
+                                              'baby-lumo-feedback-label'),
+                                          style: TextStyle(
+                                            color: status.$3,
+                                            fontSize: 13,
+                                            height: 1.15,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          Text(text,
+                              key: const ValueKey('rechenweg-text'),
+                              style: const TextStyle(
+                                  color: Color(0xFF12366A),
+                                  fontSize: 19,
+                                  height: 1.3,
+                                  fontWeight: FontWeight.w600)),
+                          if (frage != null &&
+                              frage.frage.trim() != text.trim()) ...[
+                            const SizedBox(height: 6),
+                            Text(frage.frage,
+                                key: const ValueKey('rechenweg-frage'),
+                                style: const TextStyle(
+                                    color: Color(0xFF187CAD),
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w800)),
+                          ],
+                          if (_hilfeText != null) ...[
+                            const SizedBox(height: 6),
+                            Text(_hilfeText!,
+                                key: const ValueKey('rechenweg-hilfe'),
+                                style: const TextStyle(
+                                    color: Color(0xFF8A5A00),
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w700)),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           LumoErklaerBildAnimation(
