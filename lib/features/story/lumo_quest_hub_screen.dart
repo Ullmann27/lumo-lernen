@@ -17,6 +17,7 @@ import '../../core/lumo_quest_library.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'lumo_story_reader_screen.dart';
 import 'stellar_crystal_adventure.dart';
+import 'stellar_observatory_graph.dart';
 
 class LumoQuestHubScreen extends StatelessWidget {
   const LumoQuestHubScreen({super.key, required this.appState});
@@ -94,6 +95,25 @@ class LumoQuestHubScreen extends StatelessWidget {
                 trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
                   builder: (_) => LumoStellarCrystalAdventure(grade: grade),
+                )),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              color: const Color(0xF0233F69),
+              child: ListTile(
+                key: const ValueKey('quest-start-sternenobservatorium'),
+                contentPadding: const EdgeInsets.all(16),
+                leading: const Icon(Icons.travel_explore_rounded, color: Color(0xFFFFD873), size: 32),
+                title: const Text('Das Sternenobservatorium',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                subtitle: Text(
+                  '$grade. Klasse · Muster, Formen, Zeit und kluge Hinweise.',
+                  style: const TextStyle(color: Color(0xFFD4EAF5))),
+                trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => LumoStellarCrystalAdventure(
+                    grade: grade, mission: stellarObservatoryMission),
                 )),
               ),
             ),
