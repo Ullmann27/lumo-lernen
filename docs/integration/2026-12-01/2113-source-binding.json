@@ -2,8 +2,8 @@
   "scope": "Git tree identity check only; no current APK, runtime or provider acceptance",
   "host_2112": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
   "host_2111": "1407cb669dbd7f3d115bd8ed2457649fdc6d93a0",
-  "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
-  "native_tree": "0946a7136d48194c3da65f3903da2561c0f077f1",
+  "native_commit": "d406333c88fd9d4dd701b34ef15bbf46263110ac",
+  "native_tree": "481e71dfe644cf1d3a27a245d49059a249947d16",
   "version": "0.15.23+2113",
   "original_assets": [
     [
@@ -35,5 +35,11 @@
   "original_identity_reference": "docs/integration/2026-12-01/2111-source-binding.json",
   "native_pin_final": false,
   "build_started": false,
-  "release_accepted": false
+  "release_accepted": false,
+  "native_previous": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+  "native_assets_tree": "fd0d25cfd197bc7fae83e04d000f58fb1c407bc1",
+  "native_scripts_tree": "78ad4b8e1306a1a9538748019f7c0facf997dfb9",
+  "changed_native_paths": [
+    "tools/validate_project.sh"
+  ]
 }

@@ -49,8 +49,12 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     'c1468c5bccabf61eae1cb50920d47f685f40180e',
     # 2113: the same four original blobs were read from the exact current tree; no new cleanup paths.
     'bf49931c0354a4b97c7b35b6dcfa682201c73cd7',
+    # 2113 validator-only follow-up: the complete assets tree is identical.
+    'd406333c88fd9d4dd701b34ef15bbf46263110ac',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
+    'd406333c88fd9d4dd701b34ef15bbf46263110ac': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'bf49931c0354a4b97c7b35b6dcfa682201c73cd7': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'c1468c5bccabf61eae1cb50920d47f685f40180e': (
