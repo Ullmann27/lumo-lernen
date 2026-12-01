@@ -219,6 +219,16 @@ object ReturnRegression {
                 check(!GameEventStore.completeCallerReturn(context, "learn", OWNER), "stale callback consumed newer return")
                 check(disk().getString(GameEventStore.CALLER_RETURN_SESSION) == OTHER, "newer session lost")
             }
+            "discard-foreign-return" -> {
+                reward("earned")
+                GameEventStore.recordReturn(context, "games", OWNER)
+                check(!GameEventStore.discardCallerReturn(context, OTHER), "foreign owner discarded current return")
+                check(disk().getString(GameEventStore.CALLER_RETURN_SESSION) == OWNER, "current return was lost")
+                GameEventStore.recordReturn(context, "learn", OTHER)
+                check(GameEventStore.discardCallerReturn(context, OTHER), "invalid return was retained")
+                check(!disk().has("destination") && !disk().has(GameEventStore.CALLER_RETURN_SESSION), "invalid navigation remained")
+                check(count() == 1, "discarding navigation changed earned rewards")
+            }
             "stale-ack-and-rewards" -> {
                 reward("first"); reward("second"); reward("first")
                 GameEventStore.recordReturn(context, "learn", OWNER)
@@ -393,6 +403,7 @@ class GameReturnStoreTest(unittest.TestCase):
     def test_cold_recreated_host_preserves_fallback(self): self.scenario('cold-recreated')
     def test_2017_events_and_legacy_kart(self): self.scenario('legacy-2017')
     def test_foreign_stale_and_wrong_destination(self): self.scenario('foreign-stale-and-destination')
+    def test_mismatched_return_discards_only_its_navigation(self): self.scenario('discard-foreign-return')
     def test_stale_ack_keeps_return_and_unacknowledged_rewards(self): self.scenario('stale-ack-and-rewards')
     def test_new_launch_supersedes_only_stale_navigation(self): self.scenario('new-launch-stale-navigation')
     def test_failed_commit_retains_fallback_and_explicit_reset_still_works(self): self.scenario('storage-failure-and-reset')
@@ -458,13 +469,20 @@ class GameReturnWiringTest(unittest.TestCase):
         returned = text.split('override fun onActivityResult', 1)[1].split('override fun onTrimMemory', 1)[0]
         self.assertIn('val callback = pendingGame ?: return', returned)
         self.assertIn('returnedSession != null && returnedSession != callerSession', returned)
+        mismatch = returned.split('if (returnedSession != null && returnedSession != callerSession)', 1)[1].split('\n            }', 1)[0]
+        self.assertIn('GameEventStore.discardCallerReturn(this, returnedSession)', mismatch)
+        self.assertIn('callback.error("invalid_game_return_session"', mismatch)
+        self.assertLess(mismatch.index('GameEventStore.discardCallerReturn'), mismatch.index('callback.error'))
+        for field in ('pendingGame = null', 'pendingGameScene = null', 'pendingCallerReturnSession = null'):
+            self.assertIn(field, mismatch)
         self.assertIn('isDestroyed || pendingGame !== callback || pendingCallerReturnSession != callerSession', returned)
         self.assertIn('engineProcessRunning(pid) && attempt < 100', returned)
         self.assertIn('resultCode == RESULT_OK && (it == "learn" || it == "games")', returned)
         self.assertIn('destination != null -> "returned"', returned)
         self.assertIn('val response = destination?.let', returned)
+        success_path = returned.split('val response = destination?.let', 1)[1]
         self.assertLess(returned.index('GameEventStore.completeCallerReturn'), returned.index('callback.success'))
-        self.assertLess(returned.index('callback.success'), returned.index('pendingGame = null'))
+        self.assertLess(success_path.index('callback.success(response)'), success_path.index('pendingGame = null'))
         self.assertIn('postDelayed({ completeWhenStopped(attempt) }, 1000)', returned)
         destroyed = text.split('override fun onDestroy()', 1)[1]
         self.assertLess(destroyed.index('pendingGame = null'), destroyed.index('super.onDestroy()'))
