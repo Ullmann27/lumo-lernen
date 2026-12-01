@@ -20,6 +20,8 @@ Status `missing`: Bild fehlt. `invalid`: technische Anforderung verletzt. `revie
 
 In `provenance.json` wird nach der tatsächlichen Produktion und Sichtprüfung genau ein Objekt pro ID aufgenommen: `id`, `sha256` (der finalen WebP-Datei), `tool`, `tool_version`, `prompt`, `rights_basis`, `rights_source_url` (HTTPS), `created_on` (ISO-Datum), `reviewer`, `count_safe`, `style_match`, `rights_reviewed`. Die letzten drei Felder dürfen nur nach tatsächlicher Prüfung `true` sein. Bei neuer Bildversion muss der Hash neu ermittelt und die Freigabe erneut durchgeführt werden. Rechtedokumentation und Originaldateien zusätzlich dauerhaft sichern.
 
+Für Original-LUMO-Motive zusätzlich die tatsächlich beim Erzeugen übergebenen Referenzbilder als `input_reference_blobs` (Pfad → Git-Blob-ID) belegen und `original_identity_reviewed` erst nach einer manuellen Gegenprüfung setzen. Eine passende Stilbewertung oder ein Prompt mit dem Namen des Fuchses allein genügt nicht. Das Werkzeug prüft diese Belege, nicht das Aussehen der Figur.
+
 ## Abgrenzung
 
 Kein Runway-Generierungsauftrag ausgelöst (verfügbares Guthaben: ein Credit); keine kostenpflichtige Serienproduktion. Keine Bilder als freigegeben markiert. Bestehende Figma-Website unverändert. Kein neuer APK-Build und kein GitLab-Import durch dieses Paket.
