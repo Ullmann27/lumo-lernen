@@ -149,7 +149,8 @@ class TenBridgeTask {
                 '$rest übrig. Leg sie neben die Zehn: 10 + $rest.',
           TenBridgeFeedbackKind.addendAfterTen =>
             'Du hast nach der Zehn noch alle $addend dazugezählt. $gap davon '
-                'stecken schon in der Zehn. Es bleiben nur $rest übrig.',
+                '${gap == 1 ? "steckt" : "stecken"} schon in der Zehn. Es '
+                'bleiben nur $rest übrig.',
           TenBridgeFeedbackKind.offByOne =>
             'Ganz knapp! Zähle die Plättchen neben dem vollen Zehnerfeld noch '
                 'einmal genau: Es sind $rest.',
@@ -166,8 +167,9 @@ class TenBridgeTask {
   /// Beispiel mit anderen Zahlen).
   List<String> hints(WorkshopBridgeModel example) => [
         'Wie viele Plättchen fehlen der $start noch bis zur 10?',
-        'Schau auf die goldenen freien Plätze im Zehnerfeld: Dort passen '
-            'genau $gap hinein. Zerlege die $addend in $gap und $rest.',
+        'Schau auf die goldenen freien Plätze im Zehnerfeld: Dort '
+            '${gap == 1 ? "passt" : "passen"} genau $gap hinein. Zerlege die '
+            '$addend in $gap und $rest.',
         'Ein Beispiel mit anderen Zahlen: ${example.start} + ${example.addend}. '
             '${example.start} + ${example.gap} = 10. Von der ${example.addend} '
             'bleiben ${example.addend - example.gap}: 10 + '
