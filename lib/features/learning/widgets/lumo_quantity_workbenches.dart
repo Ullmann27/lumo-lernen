@@ -44,10 +44,16 @@ class LumoSubtractionWorkbench extends StatelessWidget {
         const Text('Selbst wegnehmen', style: _title),
         const SizedBox(height: 6),
         Text(
-            'Hier liegen $start Bonbons. Nimm $takeAway weg. '
-            'Tippe noch einmal, um einen zurückzulegen.',
+            takeAway == 0
+                ? 'Hier liegen $start Bonbons. Nimm nichts weg.'
+                : 'Hier liegen $start Bonbons. Nimm $takeAway weg. '
+                    'Tippe noch einmal, um einen zurückzulegen.',
             style: _caption),
         const SizedBox(height: 14),
+        if (start == 0)
+          const Center(
+            child: Text('Hier ist kein Bonbon: 0.', style: _title),
+          ),
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 8,

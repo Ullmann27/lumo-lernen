@@ -27,6 +27,7 @@ import '../../learning/widgets/lumo_mistake_help_card.dart';
 import '../lumo_phrases.dart';
 import '../learning_module_progress.dart';
 import '../learning_module_rounds.dart';
+import 'minus_bis_10_deck.dart';
 
 class MinusBis10Screen extends StatefulWidget {
   const MinusBis10Screen({
@@ -91,10 +92,7 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
   @override
   void initState() {
     super.initState();
-    _round = [
-      for (var a = 3; a <= 10; a++)
-        for (var b = 1; b < a; b++) (a, b),
-    ]..shuffle(math.Random());
+    _round = MinusBis10Deck.round(math.Random());
     _progress = LearningModuleProgress(
       appState: widget.appState,
       subject: 'Mathematik',
@@ -124,10 +122,8 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
   }
 
   void _generateTask() {
-    // _a in 3..10, _b in 1.._a-1 -> Ergebnis 1..9 (nie 0 oder negativ)
-    // Tests may inject a seeded RNG to exercise each visible quantity.
-    // Keep that deterministic accessibility probe unchanged. Real child
-    // sessions (no injected RNG) use the unique shuffled problem deck.
+    // Production rounds cover both zero boundaries. Keep the existing
+    // injected visual-probe operands so prior captures remain reproducible.
     if (widget.taskRandom != null) {
       _a = 3 + _rng.nextInt(8);
       _b = 1 + _rng.nextInt(_a - 1);
@@ -136,16 +132,7 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
       _a = problem.$1;
       _b = problem.$2;
     }
-    final correct = _correct;
-    final wrongOptions = <int>{};
-    while (wrongOptions.length < 3) {
-      final delta = _rng.nextInt(5) - 2; // -2..+2
-      final cand = correct + delta;
-      if (cand >= 0 && cand <= 10 && cand != correct) {
-        wrongOptions.add(cand);
-      }
-    }
-    _answers = [correct, ...wrongOptions]..shuffle(_rng);
+    _answers = MinusBis10Deck.answers(_correct, _rng);
     _answered = false;
     _selectedAnswer = null;
     _wrongAttempts = 0;
@@ -375,8 +362,11 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
           onConfirmChoice: (index) => _onAnswer(_answers[index]),
           helpSteps: [
             'Bei Minus nimmst du etwas von der Startmenge weg.',
-            'Tippe $_b Bonbons an. Sie werden durchgestrichen. '
-                'Ein zweites Antippen legt einen Bonbon zurück.',
+            if (_b == 0)
+              'Du nimmst nichts weg. Lass alle Bonbons liegen.'
+            else
+              'Tippe $_b Bonbons an. Sie werden durchgestrichen. '
+                  'Ein zweites Antippen legt einen Bonbon zurück.',
             'Prüfe zuerst: Hast du genau $_b weggenommen? '
                 'Zähle dann nur die Bonbons ohne Kreuz.',
           ],
@@ -410,8 +400,13 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
                   LumoWorkedSolutionCard(
                     steps: [
                       'Du hast $_a Bonbons.',
-                      'Nimm $_b davon weg. Zähle, wie viele ohne Kreuz '
-                          'bleiben.',
+                      if (_b == 0)
+                        'Nimm nichts weg. Alle Bonbons bleiben liegen.'
+                      else if (_a == _b)
+                        'Nimm alle Bonbons weg. Es bleibt kein Bonbon übrig.'
+                      else
+                        'Nimm $_b davon weg. Zähle, wie viele ohne Kreuz '
+                            'bleiben.',
                       'Es bleiben $_correct. Also: $_a − $_b = $_correct.',
                     ],
                     callToAction: 'Tippe jetzt die $_correct an.',
@@ -422,8 +417,10 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
                   LumoMistakeFeedbackCard(
                     message: _mistakeMessage!,
                     recognised: _mistakeRecognised,
-                    hint: 'Tippe $_b Bonbons an: Sie werden durchgestrichen. '
-                        'Zähle dann nur die Bonbons ohne Kreuz.',
+                    hint: _b == 0
+                        ? 'Lass alle Bonbons liegen und zähle sie.'
+                        : 'Tippe $_b Bonbons an: Sie werden durchgestrichen. '
+                            'Zähle dann nur die Bonbons ohne Kreuz.',
                     hintVisible: _hintShown,
                     onShowHint: () {
                       _progress.notePresentationHelp();
