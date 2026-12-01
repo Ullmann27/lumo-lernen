@@ -117,3 +117,20 @@ Profile-Mode-Nachweis** (FrameTiming P50/P95/P99 fehlt). Siehe auch `docs/handov
 - Rokoko/articy anmelden (Heinz), dann B07/B09: echter articy-Export gegen das JSON-Schema oben prüfen.
 - Verdrahtung Lernwerkstatt ↔ Controller nach Zustimmung von Bot A.
 - Fold7-Profiling durch C/Team A auf einem abgestimmten Testbuild.
+
+## 7. Nachtrag 01.12.2026, 14:30 (Wiener Zeit): Anbindung an `onRevealed` (#592) umgesetzt
+Branch `lumo-b/baby-lumo-revealed` (Basis #592-Head `d969af98`, enthält #583). Bot A's `LumoTaskReveal` ruft
+`onRevealed` je `revealKey` genau einmal nach Ende der Bewegung auf, bei Reduced Motion nach dem ersten Frame,
+bei Abbruch oder dispose nicht. Lumo B ruft das Widget nur auf und ändert es nicht.
+
+- `BabyLumoReactionController.enterCue(cue)`: Rückmeldungen (`welcome_wave`, `farewell`, `celebrate`, `encourage`)
+  erscheinen sofort. Aufgaben-Cues (`babyLumoRevealCues` = `explain`, `point`, `listen`, `think`) behalten die
+  bisherige Reaktion.
+- `BabyLumoReactionController.taskRevealed(cue)`: wird bei `onRevealed` aufgerufen, dann folgt erklären/zeigen,
+  zuhören (Lesetext) oder nachdenken (Logik).
+- `stellar_crystal_adventure.dart`: Die Antwortwahlen stecken in `LumoTaskReveal(revealKey: revision,
+  reduced: …, onRevealed: …)`. Eine Meldung mit veralteter Revision wird verworfen.
+- Der Blick auf die Aufgabe ist in der 2D-Figur nicht steuerbar. „Erklären“ zeigt die vorhandene Zeigepfote.
+- `LumoEquationReveal` wird im Missionsbildschirm nicht benutzt, weil es dort keine Rechenzeile gibt. Die
+  Lernwerkstatt-/Modulbildschirme von Bot A sind noch nicht angebunden (deren Dateien gehören Bot A).
+- Test: `test/baby_lumo_revealed_binding_test.dart`.
