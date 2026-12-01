@@ -2,8 +2,8 @@
   "scope": "Git tree identity check only; no current APK, runtime or provider acceptance",
   "host_2112": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
   "host_2111": "1407cb669dbd7f3d115bd8ed2457649fdc6d93a0",
-  "native_commit": "d406333c88fd9d4dd701b34ef15bbf46263110ac",
-  "native_tree": "481e71dfe644cf1d3a27a245d49059a249947d16",
+  "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+  "native_tree": "4f0941954ec16de05305285992cef74ac210f498",
   "version": "0.15.23+2113",
   "original_assets": [
     [
@@ -36,10 +36,12 @@
   "native_pin_final": false,
   "build_started": false,
   "release_accepted": false,
-  "native_previous": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+  "native_previous": "d406333c88fd9d4dd701b34ef15bbf46263110ac",
   "native_assets_tree": "fd0d25cfd197bc7fae83e04d000f58fb1c407bc1",
-  "native_scripts_tree": "78ad4b8e1306a1a9538748019f7c0facf997dfb9",
   "changed_native_paths": [
-    "tools/validate_project.sh"
-  ]
+    "tools/validate_project.sh",
+    "scripts/games/kart_spatial_menu.gd",
+    "scripts/tests/kart_compact_selection_regression.gd"
+  ],
+  "host_2112_recovery": "c5655a96149054eb8e4e8f21aaed73e7519fe655"
 }

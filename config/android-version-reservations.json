@@ -90,21 +90,35 @@
     },
     {
       "version": "0.15.23+2112",
-      "status": "reserved_for_integrated_test_candidate",
+      "status": "reserved_for_corrected_test_candidate",
       "github_branch": "integration/lumo-star-flight-20261201",
       "host_parent_commit": "de09c8ee6d6e725263757726c349470d15bad5bc",
-      "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
-      "native_tree": "0946a7136d48194c3da65f3903da2561c0f077f1",
+      "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+      "native_tree": "4f0941954ec16de05305285992cef74ac210f498",
       "binary_exists": false,
-      "release_accepted": false
+      "release_accepted": false,
+      "previous_failed_attempts": [
+        {
+          "pipeline": 3138491382,
+          "job": 18533994939,
+          "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+          "reason": "rendered pause-layout watchdog exit 124; no APK"
+        },
+        {
+          "pipeline": 3138589248,
+          "job": 18534813007,
+          "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+          "reason": "compact fleet selection clipping; no APK"
+        }
+      ]
     },
     {
       "version": "0.15.23+2113",
       "status": "reserved_for_release_quality_candidate_pending_2112_success_and_integration_audit",
       "github_branch": "integration/lumo-2113-release-candidate-20261201",
       "host_parent_commit": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
-      "native_commit": "d406333c88fd9d4dd701b34ef15bbf46263110ac",
-      "native_tree": "481e71dfe644cf1d3a27a245d49059a249947d16",
+      "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+      "native_tree": "4f0941954ec16de05305285992cef74ac210f498",
       "binary_exists": false,
       "release_accepted": false
     }

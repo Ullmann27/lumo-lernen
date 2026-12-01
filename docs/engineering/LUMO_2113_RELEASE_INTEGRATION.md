@@ -25,3 +25,9 @@ The script passed a local real-Git fixture for ancestor, identical independently
 
 ## Acceptance
 No 2113 APK production until 2112 success and the full relevant-branch review is complete. Require exact native/host pins; complete existing Flutter, Godot, package/signature, device, save/update and provider gates; release-quality evidence and appropriate store/privacy/signing review. Do not represent preparation as a final release.
+
+## 2112 compact selection recovery (new checkpoint)
+
+2113 inherits actual 2112 compact fleet layout correction (c5655a96149054eb8e4e8f21aaed73e7519fe655, native fcfef4b398e876bc0c7a0805d671e46e1e1681c0, tree 4f0941954ec16de05305285992cef74ac210f498). Failure job 18534813007 showed clipped kart cards in six cases; the new shared toolbar frees drawer height and retains all 24 cards and 48/72/90dp minima. Test assertions extended, no bypass. All native assets unchanged. Corrected 2112 pipeline 3138742587 is running; 2113 release audit must be rebound to current heads and no 2113 APK before 2112 success and closure of relevant branch differences.
+
+Earlier audit pipeline 3138657128 applies to older heads only; its results cannot approve this revision.
