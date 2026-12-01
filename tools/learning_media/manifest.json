@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "figma_board": "https://www.figma.com/design/0JFJoDxz7rZNKVNAvNYqxx?node-id=29-289",
+  "size": [
+    768,
+    576
+  ],
+  "max_bytes": 163840,
+  "items": [
+    {
+      "id": "k3_papier",
+      "grade": 3,
+      "title": "Bastelpapier",
+      "asset": "assets/lumo_design/task_objects/story3d_k3_papier.webp",
+      "prompt": "Warm beleuchteter Basteltisch im Klassenzimmer. Geschlossene Papiermappen in Rot, Blau und Gelb; Papierbögen vollständig verdeckt. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k3_sessel",
+      "grade": 3,
+      "title": "Sessel",
+      "asset": "assets/lumo_design/task_objects/story3d_k3_sessel.webp",
+      "prompt": "Schultür zum Turnsaal, angeschnittener Sessel im Vordergrund; keine sichtbaren Sitzreihen, Tischgruppen oder zählbaren Personen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k3_sticker",
+      "grade": 3,
+      "title": "Sticker",
+      "asset": "assets/lumo_design/task_objects/story3d_k3_sticker.webp",
+      "prompt": "Anna und Ben im altersgerechten österreichischen Schulalltag vergleichen geschlossene Stickeralben. Keine Stickerflächen oder zählbaren Sticker sichtbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_obstkiste",
+      "grade": 4,
+      "title": "Obstkisten",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_obstkiste.webp",
+      "prompt": "Obststand mit zugedeckten Kisten; keine einzelnen Äpfel oder Birnen erkennbar, auch keine bildlichen Mengenangaben. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_sterne",
+      "grade": 4,
+      "title": "Papiersterne",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_sterne.webp",
+      "prompt": "Bastelwerkstatt mit geschlossenem Behälter für fertige Sterne; keine zählbaren Sterne oder Bastelmaterialmengen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_flaschen",
+      "grade": 4,
+      "title": "Saftflaschen",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_flaschen.webp",
+      "prompt": "Ein Getränkestand beim Schulfest mit verdeckten Getränkekisten; keine Flaschen, Stückzahlen oder zählbaren Kistenreihen sichtbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_sportfest",
+      "grade": 4,
+      "title": "Sportfest",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_sportfest.webp",
+      "prompt": "Sportplatz mit Startlinie und Zielbereich. Teilnehmergruppen bleiben außerhalb des Bildausschnitts; keine zählbaren Kinder oder Gruppen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_einkauf",
+      "grade": 4,
+      "title": "Einkauf",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_einkauf.webp",
+      "prompt": "Tim an der Kassa im Papiergeschäft, Einkauf in einem geschlossenen Sackerl. Keine sichtbaren Preise, Mengen oder Ziffern. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_karten",
+      "grade": 4,
+      "title": "Sammelkarten",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_karten.webp",
+      "prompt": "Kinder am Tisch mit geschlossenem Kartenetui. Keine sichtbaren Einzelkarten, Anzahl der Kinder nicht vollständig erkennbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "k4_zug",
+      "grade": 4,
+      "title": "Zug",
+      "asset": "assets/lumo_design/task_objects/story3d_k4_zug.webp",
+      "prompt": "Bahnsteig mit angeschnittenem Zug und geöffnetem Einstiegsbereich. Keine vollständige Waggonreihe oder zählbare Fahrgäste, keine Zahlen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "q1_apfelgarten",
+      "grade": 1,
+      "title": "Apfelgarten",
+      "asset": "assets/lumo_design/quest_scenes/q1_apfelgarten.webp",
+      "prompt": "Original-LUMO im warmen Apfelgarten. Früchte durch Blätter verdeckt, keine zählbaren Aufgabengegenstände. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "q2_baeckerei",
+      "grade": 2,
+      "title": "Bäckerei",
+      "asset": "assets/lumo_design/quest_scenes/q2_baeckerei.webp",
+      "prompt": "Original-LUMO in einer gemütlichen Bäckerei, Gebäck in geschlossenem Brotkorb, keine zählbaren Stücke. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "q3_schatzhoehle",
+      "grade": 3,
+      "title": "Schatzhöhle",
+      "asset": "assets/lumo_design/quest_scenes/q3_schatzhoehle.webp",
+      "prompt": "Original-LUMO mit Laterne in einer freundlichen, warm beleuchteten Schatzhöhle; Schatz in geschlossener Truhe. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    },
+    {
+      "id": "q4_sternenflug",
+      "grade": 4,
+      "title": "Sternenflug",
+      "asset": "assets/lumo_design/quest_scenes/q4_sternenflug.webp",
+      "prompt": "Original-LUMO im Cockpit eines Raumschiffs, diffuse Sternennebel statt einzelner zählbarer Sterne, keine Zahlenanzeigen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+    }
+  ]
+}
