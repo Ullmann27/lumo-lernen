@@ -1,0 +1,34 @@
+{
+  "412": {
+    "routes": 27,
+    "catalog_quizzes": 46,
+    "models": 4,
+    "kart_count": 12,
+    "js_errors": [],
+    "external_requests": []
+  },
+  "841": {
+    "routes": 27,
+    "catalog_quizzes": 2,
+    "models": 4,
+    "kart_count": 12,
+    "js_errors": [],
+    "external_requests": []
+  },
+  "1280": {
+    "routes": 27,
+    "catalog_quizzes": 2,
+    "models": 4,
+    "kart_count": 12,
+    "js_errors": [],
+    "external_requests": []
+  },
+  "360": {
+    "routes": 27,
+    "catalog_quizzes": 2,
+    "models": 4,
+    "kart_count": 12,
+    "js_errors": [],
+    "external_requests": []
+  }
+}
