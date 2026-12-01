@@ -112,5 +112,51 @@ class KartShowroomCaptionTests(unittest.TestCase):
         self.assertEqual((self.out / '22_rueckkehr_garage.png').read_bytes(), self.frame)
 
 
+
+FIXTURES_2081 = Path(__file__).with_name('fixtures') / 'kart-showroom-2081'
+
+
+@unittest.skipUnless(shutil.which('tesseract'), 'tesseract OCR is required')
+class KartShowroomColourMisreadTests(unittest.TestCase):
+    """Original PNG of run 45443374270: visible amber control, colour OCR misread."""
+
+    @classmethod
+    def setUpClass(cls):
+        proof = json.loads((FIXTURES_2081 / 'provenance.json').read_text())
+        if (proof['run_id'] != 45443374270 or proof['job_id'] != 138645735109
+                or proof['source_commit'] != '7ece88343c005920be850b3413a3bb342c42746c'):
+            raise AssertionError('Actual failing screenshot lost its source binding')
+        row = proof['files'][0]
+        cls.frame = (FIXTURES_2081 / row['file']).read_bytes()
+        if len(cls.frame) != row['bytes'] or hashlib.sha256(cls.frame).hexdigest() != row['sha256']:
+            raise AssertionError('CI artifact bytes changed')
+
+    def setUp(self):
+        import tempfile
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.out = Path(self.folder.name)
+
+    def read(self, caption='Teile wechseln'):
+        return tour._read_showroom_action(self.frame, caption, self.out, 'parts')
+
+    def test_visible_amber_action_is_found_in_its_own_component(self):
+        point = self.read()
+        self.assertIsNotNone(point)
+        # Visible bounds of the control in this 2400x1080 frame (fixture only).
+        self.assertTrue(512 <= point[0] <= 832 and 396 <= point[1] <= 540)
+        report = json.loads((self.out / 'parts-component-caption.json').read_text())
+        self.assertEqual(report['status'], 'OBSERVED')
+        self.assertEqual(len(report['matches']), 1)
+        self.assertTrue(any('Teile wechseln' in row.get('observed_luminance_caption', '')
+                            or 'Teile wechseln' in row['observed_caption']
+                            for row in report['components']))
+
+    def test_absent_action_is_still_not_found(self):
+        self.assertIsNone(self.read('Teile verkaufen'))
+        report = json.loads((self.out / 'parts-component-caption.json').read_text())
+        self.assertEqual(report['status'], 'NOT_FOUND')
+
+
 if __name__ == '__main__':
     unittest.main()
