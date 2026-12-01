@@ -15,7 +15,7 @@ No release, no store publication, no main merge. 2112 must finish successfully b
 - Host #530: newer #588 documented equivalent tutor functionality; current visual tutoring code is newer. #557: original Baby-LUMO conversation avatar and controller present, current playbackRequestRevision guard stronger; verify remaining paths before closing.
 - Native checkpoint/team-a-native-preparation-20261201 differs only in historical evidence documents; retain them, do not claim new runtime acceptance.
 - Host #571 and native checkpoint/lumo-offline-intro-20261130 are divergent paired cinematic work. Native frame rendering succeeded, but film quality/full release not accepted. Do not enable a black-only handoff or treat it as ready. Needs actual compatible integrated native/host checks and visual acceptance.
-- prep/lumo-direct-launch-20261201 has independent direct package, private certificate requirements and purchase-channel updates. Review separately and preserve family preview identity. No release signer was supplied or created.
+- prep/lumo-direct-launch-20261201 integrated into the 2113 history: all five existing file blobs exactly matched its original parent and three new files were absent; all eight source blobs and original file modes copied without overwriting newer work. The direct package and private certificate remain opt-in, never activate in the family preview build. No release signer supplied or created. Full Flutter/Android and direct-channel security checks remain pending.
 - Website branches are separate web deliverables, not Android gameplay changes; no silent replacement or deletion.
 
 ## Full-history audit
