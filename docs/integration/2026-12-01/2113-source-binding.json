@@ -2,8 +2,8 @@
   "scope": "Git tree identity check only; no current APK, runtime or provider acceptance",
   "host_2112": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
   "host_2111": "1407cb669dbd7f3d115bd8ed2457649fdc6d93a0",
-  "native_commit": "eaf73bcee7e65f8c2de7121e483e73f9871f0a93",
-  "native_tree": "eadd068b9ad1e1e374295f937c8ed4a6e1bc67cd",
+  "native_commit": "b909e402bd202de0e8440fe2f40a3ca454209675",
+  "native_tree": "3f4c302676da1e468bd58ce0eeba49b112c8c876",
   "version": "0.15.23+2113",
   "original_assets": [
     [
@@ -36,17 +36,10 @@
   "native_pin_final": false,
   "build_started": false,
   "release_accepted": false,
-  "native_previous": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+  "native_previous": "eaf73bcee7e65f8c2de7121e483e73f9871f0a93",
   "native_assets_tree": "fd0d25cfd197bc7fae83e04d000f58fb1c407bc1",
   "changed_native_paths": [
-    "scripts/games/kart_action_course.gd",
-    "scripts/games/kart_adventure_routes.gd",
-    "scripts/games/kart_record_revision.gd",
-    "scripts/games/kart_roadside_lasso.gd",
-    "scripts/games/kart_track_maps.gd",
-    "scripts/games/kart_track_thrills.gd",
-    "scripts/tests/kart_courses_driving_regression.gd",
-    "scripts/tests/kart_record_revision_regression.gd"
+    "scripts/tests/kart_intro_regression.gd"
   ],
   "host_2112_recovery": "c5655a96149054eb8e4e8f21aaed73e7519fe655",
   "host_2112_track_repair": "473d0153515eab6fa8a69be4d6cd8709c4274a9c"
