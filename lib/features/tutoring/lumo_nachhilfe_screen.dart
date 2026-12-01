@@ -943,21 +943,11 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
             minimumSize: const Size(48, 48),
           ),
           onPressed: () {
+            // Laufende Nachhilfe-Stimme anhalten; die Erweiterung nutzt
+            // eigene Audiodateien bzw. Text-only (kein Geräte-TTS).
             widget.onStopSpeech?.call();
-            final speak = widget.onSpeak;
-            final stop = widget.onStopSpeech;
-            lumoRechenwegVisuellStarten(
-              context,
-              _plan,
-              reduceMotion: widget.reduceMotion,
-              sprecher: speak == null
-                  ? null
-                  : (text) async {
-                      await speak(text);
-                      return true;
-                    },
-              sprechStopp: stop == null ? null : () async => stop(),
-            );
+            lumoRechenwegVisuellStarten(context, _plan,
+                reduceMotion: widget.reduceMotion);
           },
           icon: const Icon(Icons.slow_motion_video_rounded),
           label: const Text('Schritt für Schritt mit Lumo ansehen'),

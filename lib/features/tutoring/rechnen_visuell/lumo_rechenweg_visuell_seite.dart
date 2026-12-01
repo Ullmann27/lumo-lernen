@@ -1,41 +1,51 @@
 // Zuschaltbare Erweiterung der vorhandenen Lumo-Nachhilfe (Lumo B, 01.12.2026):
-// derselbe Nachhilfe-Plan (Rechenweg aus `LumoNachhilfe.plan`, unverändert)
-// wird hier langsam, Schritt für Schritt, mit Stimme und Baby-LUMO gezeigt.
-// Die Seite ersetzt nichts; das Kind kehrt danach in die Nachhilfe zurück.
+// derselbe Nachhilfe-Plan wird über A's Adapter `Erklaerung.ausPlan`
+// (PR #599) langsam, Schritt für Schritt, mit Animation, Stimme (Audiodateien
+// oder Text-only) und Baby-LUMO gezeigt. Die Seite ersetzt nichts; das Kind
+// kehrt danach in die Nachhilfe zurück.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../domain/tutoring/erklaer_schritte.dart';
 import '../../../domain/tutoring/lumo_nachhilfe.dart';
 import '../../story/baby_lumo_reactions.dart';
+import 'lumo_erklaer_audio.dart';
 import 'lumo_rechenweg_player.dart';
 
-/// Prüft eine Mitmach-Antwort gegen das, was der Plan selbst erwartet
-/// (`NachhilfeSchritt.frage` bzw. die richtige Option bei „ergebnis“).
-/// Keine eigene Didaktik: nur derselbe Vergleich wie in der Nachhilfe.
-LumoMitmachRueckmeldung lumoNachhilfeAntwortPruefen(
-    NachhilfeSchritt schritt, int wert) {
-  final erwartet = schritt.frage ??
-      (schritt.aktion.art == 'ergebnis' ? schritt.aktion.wert('richtig') : null);
-  if (erwartet == null) return LumoMitmachRueckmeldung.weiter;
-  return wert == erwartet
-      ? LumoMitmachRueckmeldung.richtig
-      : LumoMitmachRueckmeldung.nochmal;
+/// Prüfung durch den Aufrufer, nur mit dem, was das Modell selbst erwartet:
+/// `MitmachFrage.pruefe` (A) bzw. die richtige Option einer bestehenden
+/// Nachhilfe-Aktion „ergebnis“. Keine eigene Didaktik.
+LumoMitmachRueckmeldung lumoErklaerAntwortPruefen(
+    ErklaerSchritt schritt, int wert) {
+  final frage = schritt.mitmachFrage;
+  if (frage != null) {
+    return frage.pruefe(wert)
+        ? LumoMitmachRueckmeldung.richtig
+        : LumoMitmachRueckmeldung.nochmal;
+  }
+  final bild = schritt.bild;
+  if (bild is BestehendeAktion && bild.aktion.art == 'ergebnis') {
+    return wert == bild.aktion.wert('richtig')
+        ? LumoMitmachRueckmeldung.richtig
+        : LumoMitmachRueckmeldung.nochmal;
+  }
+  return LumoMitmachRueckmeldung.weiter;
 }
 
 class LumoRechenwegVisuellSeite extends StatefulWidget {
   const LumoRechenwegVisuellSeite({
     super.key,
-    required this.plan,
+    required this.erklaerung,
     this.reduceMotion = false,
-    this.sprecher,
-    this.sprechStopp,
+    this.stimme = const LumoErklaerStimmeStumm(),
+    this.platzhalter = false,
   });
 
-  final NachhilfePlan plan;
+  final Erklaerung erklaerung;
   final bool reduceMotion;
-  final LumoErklaerSprecher? sprecher;
-  final LumoErklaerSprechStopp? sprechStopp;
+  final LumoErklaerStimme stimme;
+  final bool platzhalter;
 
   @override
   State<LumoRechenwegVisuellSeite> createState() =>
@@ -44,17 +54,6 @@ class LumoRechenwegVisuellSeite extends StatefulWidget {
 
 class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
   final BabyLumoReactionController _baby = BabyLumoReactionController();
-  late List<LumoErklaerSchritt> _schritte = _ausPlan();
-
-  List<LumoErklaerSchritt> _ausPlan() => [
-        for (final s in widget.plan.schritte) LumoErklaerSchritt.ausNachhilfe(s)
-      ];
-
-  @override
-  void didUpdateWidget(covariant LumoRechenwegVisuellSeite oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.plan, widget.plan)) _schritte = _ausPlan();
-  }
 
   @override
   void dispose() {
@@ -64,13 +63,13 @@ class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
 
   @override
   Widget build(BuildContext context) {
-    final plan = widget.plan;
+    final e = widget.erklaerung;
     return Scaffold(
       backgroundColor: const Color(0xFF03193F),
       appBar: AppBar(
         backgroundColor: const Color(0xFF03193F),
         foregroundColor: Colors.white,
-        title: Text('${plan.aufgabe.text} – Schritt für Schritt'),
+        title: Text('${e.aufgabe.text} – Schritt für Schritt'),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -80,16 +79,12 @@ class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
               constraints: const BoxConstraints(maxWidth: 720),
               child: LumoRechenwegPlayer(
                 key: const ValueKey('rechenweg-player'),
-                schritte: _schritte,
-                aufgabe: plan.aufgabe,
-                einleitung: plan.einleitung,
-                abschluss: '${plan.lob} ${plan.abschluss}',
+                erklaerung: e,
                 babyLumo: _baby,
+                stimme: widget.stimme,
                 reduceMotion: widget.reduceMotion,
-                sprecher: widget.sprecher,
-                sprechStopp: widget.sprechStopp,
-                onAntwort: (a) => lumoNachhilfeAntwortPruefen(
-                    plan.schritte[a.schrittIndex], a.wert),
+                platzhalter: widget.platzhalter,
+                onAntwort: (a) => lumoErklaerAntwortPruefen(a.schritt, a.wert),
               ),
             ),
           ),
@@ -99,30 +94,15 @@ class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
   }
 }
 
-/// Öffnet die Erweiterung für [plan]; stoppt vorher die laufende Stimme.
-Future<void> zeigeLumoRechenwegVisuell(
-  BuildContext context, {
-  required NachhilfePlan plan,
-  bool reduceMotion = false,
-  LumoErklaerSprecher? sprecher,
-  LumoErklaerSprechStopp? sprechStopp,
-}) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => LumoRechenwegVisuellSeite(
-        plan: plan,
-        reduceMotion: reduceMotion,
-        sprecher: sprecher,
-        sprechStopp: sprechStopp,
-      ),
-    ));
-
-/// Sichert, dass ungenutzte Futures keine Warnung erzeugen.
+/// Öffnet die Erweiterung für einen bestehenden Nachhilfe-Plan.
 void lumoRechenwegVisuellStarten(BuildContext context, NachhilfePlan plan,
-        {bool reduceMotion = false,
-        LumoErklaerSprecher? sprecher,
-        LumoErklaerSprechStopp? sprechStopp}) =>
-    unawaited(zeigeLumoRechenwegVisuell(context,
-        plan: plan,
-        reduceMotion: reduceMotion,
-        sprecher: sprecher,
-        sprechStopp: sprechStopp));
+    {bool reduceMotion = false,
+    LumoErklaerStimme stimme = const LumoErklaerStimmeStumm()}) {
+  unawaited(Navigator.of(context).push(MaterialPageRoute<void>(
+    builder: (_) => LumoRechenwegVisuellSeite(
+      erklaerung: Erklaerung.ausPlan(plan),
+      reduceMotion: reduceMotion,
+      stimme: stimme,
+    ),
+  )));
+}
