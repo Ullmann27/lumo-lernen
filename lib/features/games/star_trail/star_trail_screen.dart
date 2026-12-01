@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'star_trail_rules.dart';
+import 'star_trail_flight.dart';
 import '../../../app/app_state.dart';
 import '../../../widgets/fox/lumo_character.dart';
 import '../../../widgets/design/lumo_design_system.dart' show LumoDesignFoxPose, LumoScene, LumoSceneBackground;
@@ -23,6 +24,12 @@ class _LumoStarTrailScreenState extends State<LumoStarTrailScreen> {
   static const gold = Color(0xFFFFD981);
   late StarTrailState state;
   bool _rewardGiven = false;
+  bool _flightMode = false;
+  bool _flightOpen = false;
+
+  bool get _calm => MediaQuery.disableAnimationsOf(context) ||
+      (widget.appState?.state.settings.reduceAnimations ?? false) ||
+      (widget.appState?.state.settings.calmMode ?? false);
 
   @override
   void initState() {
@@ -35,8 +42,19 @@ class _LumoStarTrailScreenState extends State<LumoStarTrailScreen> {
         seed: DateTime.now().millisecondsSinceEpoch & 0x7fffffff);
   }
 
-  void _choose(int index) {
-    if (!state.canPlay(index)) return;
+  Future<void> _choose(int index) async {
+    if (_flightOpen || !state.canPlay(index)) return;
+    if (_flightMode && !_calm) {
+      final before = state;
+      _flightOpen = true;
+      final proceed = await showDialog<bool>(
+        context: context,
+        builder: (_) => StarTrailFlight(seed: before.seed, turn: before.turn),
+      );
+      if (!mounted) return;
+      _flightOpen = false;
+      if (proceed != true || !identical(before, state)) return;
+    }
     HapticFeedback.selectionClick();
     final next = state.play(index);
     setState(() => state = next);
@@ -80,6 +98,20 @@ class _LumoStarTrailScreenState extends State<LumoStarTrailScreen> {
                     horizontal: compact ? 12 : 28, vertical: 14),
                 children: [
                   _intro(),
+                  const SizedBox(height: 10),
+                  Card(
+                    color: const Color(0xFF20365C),
+                    child: SwitchListTile(
+                      title: const Text('Sternenflug · selber steuern',
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                      subtitle: Text(_calm
+                          ? 'Im Ruhemodus bleibt der Kartenweg aktiv.'
+                          : 'Sterne einsammeln, Meteoriten ausweichen. Dein Kartenweg bleibt sicher.',
+                          style: const TextStyle(color: Color(0xFFD8ECFF))),
+                      value: _flightMode && !_calm,
+                      onChanged: _calm ? null : (value) => setState(() => _flightMode = value),
+                    ),
+                  ),
                   const SizedBox(height: 16),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     _stat('🏝️', 'Inseln',
@@ -261,7 +293,7 @@ class _LumoStarTrailScreenState extends State<LumoStarTrailScreen> {
     final completed = index < state.distance;
     final current = index == state.distance;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 320),
+      duration: _calm ? Duration.zero : const Duration(milliseconds: 320),
       width: width,
       height: compact ? 65 : 88,
       decoration: BoxDecoration(

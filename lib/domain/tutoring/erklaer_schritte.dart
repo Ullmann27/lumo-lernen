@@ -8,8 +8,13 @@
 ///   [NachhilfeStufe], wer handelt ein [NachhilfeAkteur],
 /// - jedes [ErklaerBild] lässt sich in eine [NachhilfeAktion] übersetzen,
 ///   jeder [ErklaerSchritt] in einen [NachhilfeSchritt] und jede
-///   [Erklaerung] in einen [NachhilfePlan] – und umgekehrt
-///   ([Erklaerung.ausPlan]).
+///   [Erklaerung] in einen [NachhilfePlan].
+///
+/// Richtung: Die [Erklaerung] ist die Quelle. [Erklaerung.toNachhilfePlan]
+/// ist eine vereinfachende Einbahn für die bestehenden Nachhilfe-Widgets;
+/// dabei gehen Felder verloren und mehrere Bildarten fallen auf dieselbe
+/// [NachhilfeAktion] zusammen (siehe [Erklaerung.toNachhilfePlan]).
+/// Verlustfrei ist nur Plan → Erklärung → Plan ([Erklaerung.ausPlan]).
 ///
 /// Neu gegenüber [NachhilfeSchritt] sind nur: eine eindeutige Reihenfolge,
 /// typisierte Bilder/Aktionen mit Wertgleichheit, eine Zwischenrechnung, die
@@ -94,9 +99,10 @@ class Zwischenrechnung {
 
 /// Was im Schritt zu sehen ist bzw. am Material passiert.
 ///
-/// Jede Unterklasse hat eine feste Übersetzung in die bestehende
-/// [NachhilfeAktion] ([toNachhilfeAktion]); [BestehendeAktion] nimmt eine
-/// vorhandene [NachhilfeAktion] verlustfrei auf.
+/// Jede Unterklasse hat eine feste, vereinfachende Übersetzung in die
+/// bestehende [NachhilfeAktion] ([toNachhilfeAktion]). Diese ist nicht
+/// umkehrbar: verschiedene Bilder können dieselbe Aktion ergeben.
+/// [BestehendeAktion] nimmt eine vorhandene [NachhilfeAktion] verlustfrei auf.
 sealed class ErklaerBild {
   const ErklaerBild();
 
@@ -113,7 +119,11 @@ sealed class ErklaerBild {
           ..sort((x, y) => x.key.compareTo(y.key)))) ...[e.key, e.value],
       ];
 
-  /// Übersetzung in den bestehenden Material-Vertrag der Nachhilfe.
+  /// Vereinfachende Übersetzung (Einbahn) in den Material-Vertrag der
+  /// Nachhilfe. Zusammenfallend: [Huepfen] und [Abziehen] → `huepfen`;
+  /// [Hervorheben], [Tauschen] bei Plus/Minus und [PlaettchenLegen] mit
+  /// Summe über 20 → `zeigen`; [FeldZeigen], [ReiheHinzufuegen],
+  /// [Verdoppeln], [Halbieren] und [Tauschen] beim Mal → `punkte`.
   NachhilfeAktion toNachhilfeAktion();
 
   Map<String, Object> toJson() => <String, Object>{'art': art, ...werte};
@@ -514,7 +524,12 @@ class ErklaerSchritt {
   /// Kleinere Hilfe genau für diesen Schritt.
   final String? hilfe;
 
-  /// Übersetzung in den bestehenden [NachhilfeSchritt].
+  /// Vereinfachende Übersetzung (Einbahn) in den bestehenden
+  /// [NachhilfeSchritt]. Verloren gehen: das typisierte [bild] (nur die
+  /// [NachhilfeAktion] bleibt), [rechnung], [MitmachFrage.frage] (der
+  /// Schritt hat nur [sprechtext]), [MitmachFrage.rechnung] und die
+  /// Trennung von [MitmachFrage.fehlerHilfe] und [hilfe] (es bleibt
+  /// `fehlerHilfe ?? hilfe`). [reihenfolge] bleibt nur als Listenposition.
   NachhilfeSchritt toNachhilfeSchritt() => NachhilfeSchritt(
         id: id,
         akteur: akteur,
@@ -524,7 +539,8 @@ class ErklaerSchritt {
         hilfe: mitmachFrage?.fehlerHilfe ?? hilfe,
       );
 
-  /// Übernimmt einen vorhandenen [NachhilfeSchritt] verlustfrei.
+  /// Übernimmt einen vorhandenen [NachhilfeSchritt]; zurück per
+  /// [toNachhilfeSchritt] ergibt sich wieder derselbe Schritt.
   static ErklaerSchritt ausNachhilfeSchritt(
           NachhilfeSchritt schritt, int reihenfolge) =>
       ErklaerSchritt(
@@ -568,7 +584,8 @@ class ErklaerSchritt {
 }
 
 /// Eine Erklärung: eine Aufgabe, ein Weg, eine Stufe, geordnete Schritte.
-/// Erweitert [NachhilfePlan]; [toNachhilfePlan] und [ausPlan] übersetzen.
+/// Erweitert [NachhilfePlan] und ist die Quelle: [toNachhilfePlan] ist eine
+/// vereinfachende Einbahn, nur [ausPlan] → [toNachhilfePlan] ist verlustfrei.
 class Erklaerung {
   const Erklaerung({
     required this.id,
@@ -639,7 +656,12 @@ class Erklaerung {
         ],
       ];
 
-  /// Übersetzung in den bestehenden [NachhilfePlan].
+  /// Vereinfachende Übersetzung (Einbahn) in den bestehenden [NachhilfePlan].
+  /// Verloren gehen: [id], alles, was [ErklaerSchritt.toNachhilfeSchritt]
+  /// verliert, und die Unterscheidung „nicht gesetzt“ bei [einleitung] und
+  /// [abschluss] (werden `''`) sowie bei [lob] (wird das Standard-Lob
+  /// [LumoNachhilfe.lobFuer]). Wer die Erklärung braucht, behält sie;
+  /// [ausPlan] dieses Plans liefert eine andere Erklärung.
   NachhilfePlan toNachhilfePlan() => NachhilfePlan(
         original: original,
         aufgabe: aufgabe,
@@ -654,6 +676,8 @@ class Erklaerung {
 
   /// Übernimmt einen vorhandenen [NachhilfePlan] (z. B. aus
   /// `LumoNachhilfe().plan(...)`) als Erklärung, ohne ihn zu verändern.
+  /// Verlustfrei in dieser Richtung: `ausPlan(p).toNachhilfePlan()` hat
+  /// dasselbe JSON wie `p`. Die [id] wird aus Aufgabe, Weg und Stufe gebildet.
   static Erklaerung ausPlan(NachhilfePlan plan) => Erklaerung(
         id: '${plan.aufgabe.typ.schluessel}_${plan.aufgabe.a}_'
             '${plan.aufgabe.b}_${plan.weg.name}_${plan.stufe.name}',

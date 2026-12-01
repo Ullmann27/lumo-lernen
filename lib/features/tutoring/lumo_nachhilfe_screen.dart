@@ -8,6 +8,7 @@ import '../../domain/tutoring/native_learning_activity.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
 import 'nachhilfe_material.dart';
+import 'rechnen_visuell/lumo_rechenweg_visuell_seite.dart';
 
 /// Ergebnis der Verständnisprüfung (Stufe 5) an einer ähnlichen Aufgabe.
 /// [selbststaendig] ist nur wahr, wenn das Kind sie beim ersten Versuch ohne
@@ -60,6 +61,7 @@ class LumoNachhilfeScreen extends StatefulWidget {
     this.schonVersucht = const {},
     this.onWegGesehen,
     this.antwort,
+    this.rechenwegVisuell = false,
   });
 
   final NachhilfeAufgabe aufgabe;
@@ -95,6 +97,9 @@ class LumoNachhilfeScreen extends StatefulWidget {
   /// Letzte Antwort des Kindes (optional): erlaubt eine genauere Rückmeldung,
   /// z. B. „noch 4“ bei 6 + 8 → 10.
   final Object? antwort;
+
+  /// Optionale Schritt-für-Schritt-Visualisierung desselben Nachhilfe-Plans.
+  final bool rechenwegVisuell;
 
   @override
   State<LumoNachhilfeScreen> createState() => _LumoNachhilfeScreenState();
@@ -510,6 +515,8 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         NachhilfeWeg.stangen => 'mit Zehnerstangen',
         NachhilfeWeg.punktefeld => 'mit dem Punktefeld',
         NachhilfeWeg.kernaufgabe => 'mit einer Kernaufgabe',
+        NachhilfeWeg.malVerdoppeln => 'mit Verdoppeln',
+        NachhilfeWeg.malZehnerMinus => 'mit der Zehnerreihe',
       };
 
   void _stufeWaehlen(NachhilfeStufe stufe) {
@@ -618,6 +625,12 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
                 const SizedBox(height: 14),
               ],
               _lumoBlase(s),
+              if (widget.rechenwegVisuell &&
+                  !_pruefPhase &&
+                  _plan.schritte.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _rechenwegVisuellKnopf(),
+              ],
               if (_rueckmeldung != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -924,7 +937,28 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         NachhilfeWeg.stangen => Icons.view_week_rounded,
         NachhilfeWeg.punktefeld => Icons.grid_on_rounded,
         NachhilfeWeg.kernaufgabe => Icons.star_rounded,
+        NachhilfeWeg.malVerdoppeln => Icons.filter_2_rounded,
+        NachhilfeWeg.malZehnerMinus => Icons.exposure_neg_1_rounded,
       };
+
+  Widget _rechenwegVisuellKnopf() => Center(
+        child: OutlinedButton.icon(
+          key: const ValueKey('nachhilfe-rechenweg-visuell'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFFFFE08A),
+            side: const BorderSide(color: Color(0xFFFFC94A), width: 2),
+            minimumSize: const Size(48, 48),
+          ),
+          onPressed: () {
+            widget.onStopSpeech?.call();
+            lumoRechenwegVisuellStarten(context, _plan,
+                reduceMotion: widget.reduceMotion,
+                recordedVoice: widget.onSpeak != null);
+          },
+          icon: const Icon(Icons.slow_motion_video_rounded),
+          label: const Text('Schritt für Schritt mit Lumo ansehen'),
+        ),
+      );
 
   Widget _lumoBlase(NachhilfeSchritt? s) {
     final text = _pruefPhase
