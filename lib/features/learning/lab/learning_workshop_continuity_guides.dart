@@ -1697,6 +1697,14 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-brueche-vorbereitung",
+    model: WorkshopFractionModel(
+      id: "pizza-viertel",
+      title: "Eine Pizza, gleich große Stücke",
+      instruction: "Markiere drei von vier Stücken. Halbiere jedes Stück: Was bleibt gleich? Was ändert sich?",
+      numerator: 3,
+      denominator: 4,
+      divisions: [4, 6, 8],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Brüche Vorbereitung",
@@ -2167,6 +2175,14 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-brueche-erweitern",
+    model: WorkshopFractionModel(
+      id: "drittel-in-sechstel",
+      title: "Aus Dritteln werden Sechstel",
+      instruction: "Markiere zwei Drittel. Wie viele Sechstel bedecken dieselbe Fläche? Halbiere jedes Stück und prüfe deine Vermutung.",
+      numerator: 2,
+      denominator: 3,
+      divisions: [3, 6],
+    ),
     grade: 4,
     subject: "Mathematik",
     unit: "Brüche erweitern",

@@ -405,7 +405,7 @@ class _FractionExplorerState extends State<_FractionExplorer> {
       ]),
       const SizedBox(height: 10),
       const Text(
-          'Bei einer neuen Teilung beginnst du ohne Markierung. '
+          'Wählst du oben eine andere Teilezahl, beginnst du ohne Markierung. '
           'Die Größe des Ganzen bleibt gleich.',
           style: _body),
       const SizedBox(height: 14),
@@ -416,6 +416,24 @@ class _FractionExplorerState extends State<_FractionExplorer> {
         onChanged: (value) => setState(() => _selected = value),
       ),
       const SizedBox(height: 12),
+      if (model.divisions.contains(_denominator * 2)) ...[
+        OutlinedButton(
+          key: const ValueKey('workshop-fraction-halve-pieces'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            foregroundColor: _ink,
+            textStyle: _actionText,
+          ),
+          onPressed: () => setState(() {
+            _selected = {
+              for (final piece in _selected) ...{2 * piece, 2 * piece + 1},
+            };
+            _denominator *= 2;
+          }),
+          child: const Text('Jedes Stück halbieren'),
+        ),
+        const SizedBox(height: 12),
+      ],
       _Result(
         '$count von $_denominator gleich großen Teilen sind markiert: '
         '$count/$_denominator'

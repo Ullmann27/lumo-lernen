@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:lumo_lernen/features/learning/lab/learning_manipulatives.dart';
 import 'package:lumo_lernen/features/learning/lab/learning_workshop_visuals.dart';
 
 import '../helpers/learning_workshop_model_harness.dart';
@@ -11,6 +12,34 @@ import '../helpers/lumo_capture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadLumoCaptureFonts);
+
+  testWidgets('refining the marked thirds preserves the coloured area',
+      (tester) async {
+    await mountWorkshopGuide(tester, 'guide-g4-continuity-brueche-erweitern',
+        size: const Size(412, 915));
+    await workshopTap(tester, 'fraction-piece-0');
+    await workshopTap(tester, 'fraction-piece-2');
+    await workshopTap(tester, 'workshop-fraction-halve-pieces');
+    final board =
+        tester.widget<FractionBuildBoard>(find.byType(FractionBuildBoard));
+    expect(board.denominator, 6);
+    expect(board.selected, {0, 1, 4, 5});
+    expect(find.text('Gleicher Anteil am selben Ganzen: 4/6 = 2/3.'),
+        findsOneWidget);
+    await workshopShow(tester, 'workshop-fraction-equivalent');
+    expect(tester.takeException(), isNull);
+    final directory = Platform.environment['LUMO_WORKSHOP_MODEL_CAPTURES'];
+    if (directory != null) {
+      await captureLumoBoundary(tester, workshopModelCaptureKey,
+          '$directory/workshop-model-thirds-phone.png');
+    }
+    await workshopTap(tester, 'workshop-fraction-divide-3');
+    expect(
+        tester
+            .widget<FractionBuildBoard>(find.byType(FractionBuildBoard))
+            .selected,
+        isEmpty);
+  });
 
   testWidgets('real guide clock shows half past three on a phone',
       (tester) async {
