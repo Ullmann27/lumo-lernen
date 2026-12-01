@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
+import '../../tutoring/guided_number_line.dart';
 import '../widgets/lumo_place_value_workshop.dart';
 import 'learning_manipulatives.dart';
 import 'learning_workshop_model_definitions.dart';
@@ -29,8 +30,10 @@ class WorkshopVisualModel extends StatefulWidget {
   const WorkshopVisualModel({
     super.key,
     required this.definition,
+    this.reduceMotion = false,
   });
   final WorkshopModelDefinition definition;
+  final bool reduceMotion;
 
   @override
   State<WorkshopVisualModel> createState() => _WorkshopVisualModelState();
@@ -79,6 +82,15 @@ class _WorkshopVisualModelState extends State<WorkshopVisualModel>
         KeyedSubtree(
           key: ValueKey((model, _reset)),
           child: switch (model) {
+            WorkshopNumberLineModel definition => Theme(
+              data: Theme.of(context).copyWith(
+                textTheme: Theme.of(context).textTheme.apply(bodyColor: _ink, displayColor: _ink),
+                iconTheme: const IconThemeData(color: _ink),
+                colorScheme: Theme.of(context).colorScheme.copyWith(primary: _cyan)),
+              child: DefaultTextStyle.merge(style: _body, child: GuidedNumberLine(
+                start: definition.start, change: definition.change,
+                maximum: definition.maximum, unitHops: definition.unitHops,
+                reduceMotion: widget.reduceMotion))),
             WorkshopPlaceValueModel definition => LumoPlaceValueWorkshop(
                 number: definition.number,
                 reduceMotion: true,
@@ -717,11 +729,40 @@ class _ClockExplorerState extends State<_ClockExplorer> {
   void _move(int minutes) => setState(() => _time =
       WorkshopClockTime.fromMinutes(_time.minutesSinceTwelve + minutes));
 
+  void _setMinute(int minute) => setState(() => _time =
+      WorkshopClockTime.fromMinutes(_time.hour24 * 60 + minute));
+
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          WorkshopClockFace(time: _time),
+          Container(
+            key: const ValueKey('workshop-clock-task'),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF09233C),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withValues(alpha: .65)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Deine Mitmachaufgabe',
+                    style: TextStyle(
+                        color: _gold,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15)),
+                const SizedBox(height: 4),
+                Text(
+                  'Stell ${WorkshopClockTime.fromMinutes(widget.model.targetMinutes).digital} Uhr ein. '
+                  'Tippe auf die passende Minute oder ziehe den blauen Zeiger.',
+                  style: _body,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          WorkshopClockFace(time: _time, onMinuteSelected: _setMinute),
           const SizedBox(height: 12),
           _Result(_time.digital, key: const ValueKey('workshop-clock-digital')),
           const SizedBox(height: 10),
@@ -741,6 +782,8 @@ class _ClockExplorerState extends State<_ClockExplorer> {
             final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
             return Wrap(spacing: 10, runSpacing: 10, children: [
               for (final action in <(String, String, int)>[
+                ('minus-minute', '1 Minute zurück', -1),
+                ('plus-minute', '1 Minute weiter', 1),
                 ('minus-quarter', '15 Minuten zurück', -15),
                 ('plus-quarter', '15 Minuten weiter', 15),
                 ('minus-hour', '1 Stunde zurück', -60),
@@ -762,35 +805,76 @@ class _ClockExplorerState extends State<_ClockExplorer> {
           }),
           if (_time.minutesSinceTwelve == widget.model.targetMinutes) ...[
             const SizedBox(height: 12),
-            Text(widget.model.targetExplanation,
-                key: const ValueKey('workshop-clock-target'), style: _body),
+            Semantics(
+              liveRegion: true,
+              child: Text(widget.model.targetExplanation,
+                  key: const ValueKey('workshop-clock-target'), style: _body),
+            ),
           ],
           const SizedBox(height: 10),
-          const Text('Das ist eine 12-Stunden-Uhr.', style: _body),
+          const Text(
+              'Der kurze Zeiger zeigt die Stunde, der lange die Minuten. '
+              'Die digitale Anzeige nutzt 24 Stunden.',
+              style: _body),
         ],
       );
 }
 
 class WorkshopClockFace extends StatelessWidget {
-  const WorkshopClockFace({super.key, required this.time});
+  const WorkshopClockFace({
+    super.key,
+    required this.time,
+    this.onMinuteSelected,
+  });
   final WorkshopClockTime time;
+  final ValueChanged<int>? onMinuteSelected;
+
+  int _minuteAt(Offset position, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final offset = position - center;
+    var turns =
+        (math.atan2(offset.dy, offset.dx) + math.pi / 2) / (2 * math.pi);
+    turns = (turns % 1 + 1) % 1;
+    return (turns * 60).round() % 60;
+  }
 
   @override
   Widget build(BuildContext context) => Semantics(
         image: true,
-        label: 'Analoge Uhr: ${time.hour} Uhr ${time.minute}. '
+        label: 'Analoge Uhr zu ${time.digital}: '
+            '${time.hour} Uhr ${time.minute} Minuten. '
             'Kurzer goldener Stundenzeiger, langer blauer Minutenzeiger.',
+        hint: onMinuteSelected == null
+            ? null
+            : 'Tippe oder ziehe auf dem Zifferblatt, um die Minute einzustellen. '
+                'Die Minutenknöpfe sind eine Alternative.',
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 276),
             child: AspectRatio(
               aspectRatio: 1,
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _ClockPainter(
-                      time, MediaQuery.textScalerOf(context).scale(16) / 16),
-                ),
-              ),
+              child: LayoutBuilder(builder: (context, constraints) {
+                final size = constraints.biggest;
+                return GestureDetector(
+                  key: const ValueKey('workshop-clock-face-interactive'),
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: onMinuteSelected == null
+                      ? null
+                      : (details) =>
+                          onMinuteSelected!(_minuteAt(details.localPosition, size)),
+                  onPanUpdate: onMinuteSelected == null
+                      ? null
+                      : (details) =>
+                          onMinuteSelected!(_minuteAt(details.localPosition, size)),
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      size: size,
+                      painter: _ClockPainter(time,
+                          MediaQuery.textScalerOf(context).scale(16) / 16),
+                    ),
+                  ),
+                );
+              }),
             ),
           ),
         ),
