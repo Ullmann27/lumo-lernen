@@ -116,3 +116,18 @@ Keine Texte wurden geändert.
 ## 7. Lokale Prüfungen
 
 Siehe Abschnitt „Prüfergebnisse“ unten (echte lokale Läufe, Flutter 3.44.9).
+
+## Prüfergebnisse (lokal, 01.12.2026, Europe/Vienna)
+
+Flutter 3.44.9 (SDK `/tmp/flutter-sdk-a06`), `pub get --offline`, kein Build.
+
+- `flutter analyze` auf die 3 neuen Testdateien sowie `lumo_nachhilfe.dart`,
+  `lumo_nachhilfe_screen.dart`, `learning_workshop_tutor_card.dart`:
+  **No issues found**.
+- `flutter test` für `lumo_nachhilfe_plus20_entry_test.dart`,
+  `lumo_nachhilfe_plus20_stufen_test.dart`, `lumo_nachhilfe_rollen_test.dart`,
+  `lumo_nachhilfe_entry_test.dart`, `lumo_nachhilfe_screen_stufen_test.dart`,
+  `lumo_nachhilfe_test.dart`, `lumo_nachhilfe_stufen_test.dart`,
+  `learning/learning_workshop_tutor_test.dart`: **75/75 grün** (davon 12 neu).
+  Ausgangsstand ohne neue Tests: 63/63 grün.
+- NICHT gelaufen: volle Testsuite, APK, Gerät, Godot-3D, CI.
