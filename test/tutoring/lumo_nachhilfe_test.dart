@@ -147,6 +147,50 @@ void main() {
       expect(NachhilfeFehlermuster.zehnerVergessen.fehlerart,
           ErrorType.tenTransitionWeak);
     });
+
+    // QA C (5367f909): „Zehn voll, Rest vergessen“ – nur bis zum Zehner
+    // gerechnet (6 + 8 → 10) – ist ebenfalls zehnerVergessen. Die übrigen
+    // Muster bleiben unverändert.
+    test('Antwort 10 beim Zehnerübergang: zehnerVergessen (6 + 8 u. a.)', () {
+      final sechsPlusAcht = NachhilfeAufgabe.addition(6, 8)!;
+      expect(tutor.erkenneFehler(sechsPlusAcht, 10),
+          NachhilfeFehlermuster.zehnerVergessen);
+      expect(tutor.erkenneFehler(sechsPlusAcht, '10'),
+          NachhilfeFehlermuster.zehnerVergessen);
+      // Bestehende Diagnosen bei 6 + 8 bleiben.
+      expect(tutor.erkenneFehler(sechsPlusAcht, 4),
+          NachhilfeFehlermuster.zehnerVergessen);
+      expect(tutor.erkenneFehler(sechsPlusAcht, 24),
+          NachhilfeFehlermuster.zehnerVergessen);
+      expect(tutor.erkenneFehler(sechsPlusAcht, 2),
+          NachhilfeFehlermuster.rechenzeichen);
+      expect(tutor.erkenneFehler(sechsPlusAcht, 13),
+          NachhilfeFehlermuster.einsDaneben);
+      expect(tutor.erkenneFehler(sechsPlusAcht, 15),
+          NachhilfeFehlermuster.einsDaneben);
+      expect(tutor.erkenneFehler(sechsPlusAcht, 41),
+          NachhilfeFehlermuster.zifferndreher);
+      // Weitere Aufgaben mit Zehnerübergang.
+      for (final (a, b) in [(8, 7), (9, 5), (7, 6), (8, 5), (5, 7), (4, 9)]) {
+        final aufgabe = NachhilfeAufgabe.addition(a, b)!;
+        expect(aufgabe.zehnerUebergang, isTrue, reason: '$a + $b');
+        expect(tutor.erkenneFehler(aufgabe, 10),
+            NachhilfeFehlermuster.zehnerVergessen,
+            reason: '$a + $b = 10 (Rest vergessen)');
+      }
+      // 9 + 2 = 11: 10 bleibt „um eins daneben“ (Vorrang wie bisher).
+      expect(tutor.erkenneFehler(NachhilfeAufgabe.addition(9, 2)!, 10),
+          NachhilfeFehlermuster.einsDaneben);
+      // Ohne Zehnerübergang bleibt 10 ohne Muster.
+      expect(tutor.erkenneFehler(NachhilfeAufgabe.addition(3, 4)!, 10),
+          NachhilfeFehlermuster.keines);
+      // Der Tutor-Weg (Tauschen zuerst bei 6 + 8) bleibt unverändert.
+      expect(tutor.wegeFuer(sechsPlusAcht).first, NachhilfeWeg.tauschen);
+      expect(
+          tutor.wegFuer(sechsPlusAcht,
+              fehler: tutor.erkenneFehler(sechsPlusAcht, 10)),
+          NachhilfeWeg.zerlegen);
+    });
   });
 
   group('Hilfestufen', () {

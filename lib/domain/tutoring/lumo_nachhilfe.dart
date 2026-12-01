@@ -132,7 +132,8 @@ enum NachhilfeFehlermuster {
   /// Minus statt plus gerechnet.
   rechenzeichen,
 
-  /// Den Zehner beim Übergang vergessen oder doppelt gezählt.
+  /// Den Zehner beim Übergang vergessen oder doppelt gezählt, oder nur bis
+  /// zum Zehner gerechnet und den Rest vergessen (6 + 8 → 10).
   zehnerVergessen,
 
   /// Ziffern vertauscht (31 statt 13).
@@ -601,6 +602,11 @@ class LumoNachhilfe {
       return NachhilfeFehlermuster.zehnerVergessen;
     }
     if ((wert - richtig).abs() == 1) return NachhilfeFehlermuster.einsDaneben;
+    // Nur bis zum Zehner gerechnet, Rest vergessen (6 + 8 → 10). Steht nach
+    // allen anderen Mustern, damit keine bestehende Diagnose verdrängt wird.
+    if (aufgabe.zehnerUebergang && wert == 10) {
+      return NachhilfeFehlermuster.zehnerVergessen;
+    }
     return NachhilfeFehlermuster.keines;
   }
 
