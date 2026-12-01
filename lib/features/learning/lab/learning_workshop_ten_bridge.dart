@@ -421,6 +421,11 @@ class WorkshopTenBridgeFlowState extends State<WorkshopTenBridgeFlow> {
   );
   Timer? _timer;
 
+  /// Für welche (Generation, Phase) der laufende [_timer] gestellt wurde.
+  /// Hilfe-Tippen oder Eltern-Rebuilds in derselben Phase starten ihn
+  /// dadurch nicht neu (QA C 5367f909).
+  (int, TenBridgePhase)? _timerFor;
+
   /// Einführung: Rechnung (560 ms) und Material stehen nach ≤ 0,9 s.
   static const introDuration = Duration(milliseconds: 900);
 
@@ -464,19 +469,29 @@ class WorkshopTenBridgeFlowState extends State<WorkshopTenBridgeFlow> {
           controller.introduce();
         });
       case TenBridgePhase.introduce:
+        if (_timerFor == (generation, TenBridgePhase.introduce) &&
+            (_timer?.isActive ?? false)) {
+          return;
+        }
         _timer?.cancel();
         if (_reduced) {
           controller.introduced(generation);
         } else {
+          _timerFor = (generation, TenBridgePhase.introduce);
           _timer = Timer(introDuration, () {
             if (mounted) controller.introduced(generation);
           });
         }
       case TenBridgePhase.feedback when controller.feedback?.correct ?? false:
+        if (_timerFor == (generation, TenBridgePhase.feedback) &&
+            (_timer?.isActive ?? false)) {
+          return;
+        }
         _timer?.cancel();
         if (_reduced) {
           controller.complete(generation);
         } else {
+          _timerFor = (generation, TenBridgePhase.feedback);
           // Das „?“ verwandelt sich erst in die Lösung, dann Abschluss.
           _timer = Timer(LumoTaskMotion.solve, () {
             if (mounted) controller.complete(generation);
