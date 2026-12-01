@@ -66,7 +66,22 @@ void main() {
     tester.widget<ChoiceChip>(six).onSelected!(true);
     await tester.pump();
     expect((await SettingsRepository.load()).missionTasksPerStation, 6);
+
+    final fiveTasks = find.widgetWithText(ChoiceChip, '5 Aufgaben');
+    store.reject = true;
+    tester.widget<ChoiceChip>(fiveTasks).onSelected!(true);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
     expect(app.state.settings.dailyGoal, 3);
+    expect((await SettingsRepository.load()).dailyGoal, 3);
+    expect(tester.takeException(), isNull);
+
+    store.reject = false;
+    tester.widget<ChoiceChip>(fiveTasks).onSelected!(true);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(app.state.settings.dailyGoal, 5);
+    expect((await SettingsRepository.load()).dailyGoal, 5);
     // Other controls cannot overwrite a parental decision still being saved.
     store.pause = Completer<void>();
     tester.widget<SwitchListTile>(toggle).onChanged!(false);
