@@ -12,6 +12,8 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 
+import 'lumo_erklaer_aufnahmen.dart';
+
 /// Austauschbare Sprachausgabe einer Erklärung.
 abstract interface class LumoErklaerStimme {
   /// Spielt die Aufnahme zu [schluessel] (z. B. „erklaerung/schritt“) ab.
@@ -42,6 +44,11 @@ class LumoErklaerStimmeStumm implements LumoErklaerStimme {
 class LumoErklaerStimmeAssets implements LumoErklaerStimme {
   LumoErklaerStimmeAssets(this.dateien, {AudioPlayer? player})
       : _playerVorgabe = player;
+
+  /// Offline mit Piper (de_DE-thorsten-medium, CC0) erzeugte Aufnahmen zu
+  /// A's Beispielen; Herkunft siehe docs/handover/…-AUDIO-HERKUNFT-….md.
+  factory LumoErklaerStimmeAssets.beispiele({AudioPlayer? player}) =>
+      LumoErklaerStimmeAssets(lumoErklaerBeispielAufnahmen, player: player);
 
   final Map<String, String> dateien;
   final AudioPlayer? _playerVorgabe;

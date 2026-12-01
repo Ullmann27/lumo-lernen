@@ -4,6 +4,8 @@
 // PR #599) und unverändert übernommene Nachhilfe-Pläne
 // (`Erklaerung.ausPlan(LumoNachhilfe().plan(...))`). [_platzhalter] ist ein
 // klar markiertes Test-BEISPIEL ohne didaktischen Anspruch.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/domain/tutoring/erklaer_beispiele.dart';
@@ -12,6 +14,7 @@ import 'package:lumo_lernen/domain/tutoring/lumo_nachhilfe.dart';
 import 'package:lumo_lernen/features/story/baby_lumo_reactions.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_nachhilfe_screen.dart';
 import 'package:lumo_lernen/features/tutoring/rechnen_visuell/lumo_erklaer_audio.dart';
+import 'package:lumo_lernen/features/tutoring/rechnen_visuell/lumo_erklaer_aufnahmen.dart';
 import 'package:lumo_lernen/features/tutoring/rechnen_visuell/lumo_erklaer_bild_animation.dart';
 import 'package:lumo_lernen/features/tutoring/rechnen_visuell/lumo_rechenweg_player.dart';
 import 'package:lumo_lernen/features/tutoring/rechnen_visuell/lumo_rechenweg_visuell_seite.dart';
@@ -364,6 +367,24 @@ void main() {
     expect(s.material, LumoErklaerMaterial.punkte);
     expect(s.vorher?.wert('zeilen'), 2);
     expect(s.aktion?.wert('zeilen'), 4);
+  });
+
+  test('Aufnahmen: jede Datei existiert, jeder Beispiel-Schritt hat eine', () {
+    for (final pfad in lumoErklaerBeispielAufnahmen.values) {
+      expect(File('assets/$pfad').existsSync(), isTrue, reason: pfad);
+    }
+    for (final e in ErklaerBeispiele.alle) {
+      for (final s in e.geordnet) {
+        expect(lumoErklaerBeispielAufnahmen, contains('${e.id}/${s.id}'));
+      }
+    }
+    final herkunft = File(
+            'docs/handover/LUMO-B-RECHNEN-VISUELL-AUDIO-HERKUNFT-20261201.md')
+        .readAsStringSync();
+    for (final pfad in lumoErklaerBeispielAufnahmen.values) {
+      expect(herkunft, contains(pfad.split('/').last));
+    }
+    expect(LumoErklaerStimmeAssets.beispiele().hatAufnahme('x/y'), isFalse);
   });
 
   group('Erweiterung der vorhandenen Nachhilfe', () {
