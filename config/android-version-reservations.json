@@ -77,6 +77,26 @@
       ],
       "metadata_corrected_at": "2026-11-30T20:37:49.279832+00:00",
       "correction_scope": "Read back immutable original package/provenance reports; no fresh binary download, build, signature verification or Android runtime acceptance. Original whole-builder exit remains 1; valid completed packaging stage was recovered without recompilation."
+    },
+    {
+      "version": "0.15.23+2111",
+      "status": "reserved_for_integrated_test_candidate",
+      "github_branch": "integration/lumo-2111-combined-20261201",
+      "host_parent_commit": "3d1df304db6180b658028b7d9053b1953665ffe4",
+      "native_commit": "c1468c5bccabf61eae1cb50920d47f685f40180e",
+      "native_tree": "2207f7497bec6e33af7893a33787c8e0e1d451c5",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2112",
+      "status": "reserved_for_integrated_test_candidate",
+      "github_branch": "integration/lumo-star-flight-20261201",
+      "host_parent_commit": "de09c8ee6d6e725263757726c349470d15bad5bc",
+      "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+      "native_tree": "0946a7136d48194c3da65f3903da2561c0f077f1",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
@@ -102,5 +122,12 @@
     "gitlab_canonical_host_version": "0.15.23+2108",
     "gitlab_configuration_pubspec_version": "0.15.23+2107",
     "scope": "All GitHub branch refs, current open pull requests and active host pubspec files, current releases and workflow runs, all eleven GitLab branches dated 20261130, latest pipelines and explicit 2110 branch search. Independent local 2109 binary verification is recorded separately. This is a package-specific reservation, not Android runtime or full release acceptance."
+  },
+  "current_candidate_check": {
+    "date": "2026-12-01",
+    "github_branch_search_2112": [],
+    "gitlab_branch_search_2112": [],
+    "previous_2111_preserved": true,
+    "scope": "Candidate reservation only; both provider and device gates pending."
   }
 }
