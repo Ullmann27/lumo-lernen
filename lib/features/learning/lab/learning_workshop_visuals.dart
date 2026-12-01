@@ -164,6 +164,9 @@ class _BridgeExplorerState extends State<_BridgeExplorer> {
         addend: model.addend,
         moved: _moved,
         reduceMotion: true,
+        // A06: Plättchen gleiten sanft ein; Ruhemodus/„Animationen
+        // entfernen“ zeigen sie sofort (LumoMotion.reduced).
+        motion: true,
         onChanged: (value) => setState(() => _moved = value),
       ),
       const SizedBox(height: 12),

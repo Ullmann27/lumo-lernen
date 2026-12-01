@@ -66,7 +66,8 @@ class QuantityBridgeBoard extends StatelessWidget {
   /// Opt-in (A06): Die Startplättchen legen sich gestaffelt ins Feld, die
   /// Vorratssteine gleiten danach herein, und jeder verschobene Stein
   /// gleitet von unten (aus dem Vorrat) an seinen Platz. Nur Transform und
-  /// Opacity; Eingaben bleiben immer möglich. Ohne [motion] verhält sich
+  /// Opacity; Eingaben bleiben immer möglich. Ruhemodus, „Animationen
+  /// reduzieren“ und System „Animationen entfernen“ zeigen alles sofort. Ohne [motion] verhält sich
   /// das Brett exakt wie bisher (Lernlabor, bestehende Werkstatt-Tests).
   final bool motion;
 
@@ -81,12 +82,15 @@ class QuantityBridgeBoard extends StatelessWidget {
     final placed = moved.clamp(0, limit);
     final inFrame = math.min(placed, 10 - initial);
     final overflow = placed - inFrame;
-    final still =
-        !motion || reduceMotion || LumoMotion.reduced(context);
+    // [reduceMotion] steuert weiterhin nur die Tastenreaktion (wie bisher);
+    // der Einflug folgt [motion] und den App-/System-Einstellungen.
+    final still = !motion || LumoMotion.reduced(context);
     final entryKey = motionKey ?? (start, addend);
 
     // Einflug: Lernobjekte 300 ms, Staffelung 30 ms (Masterauftrag 6.3).
-    Widget enter(Widget child, {required Object key, Duration? delay,
+    Widget enter(Widget child,
+            {required Object key,
+            Duration? delay,
             Offset from = const Offset(0, .5)}) =>
         still
             ? child
