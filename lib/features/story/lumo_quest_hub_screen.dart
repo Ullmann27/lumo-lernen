@@ -9,6 +9,8 @@
 // eine Quest-Karte oeffnet den bestehenden LumoStoryReaderScreen direkt.
 // Filter: Quests passend zur Klassenstufe des Kindes (+/- 1 Klasse).
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
@@ -17,6 +19,7 @@ import '../../core/lumo_quest_library.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'lumo_story_reader_screen.dart';
 import 'stellar_crystal_adventure.dart';
+import 'stellar_crystal_graph.dart';
 import 'stellar_observatory_graph.dart';
 
 class LumoQuestHubScreen extends StatelessWidget {
@@ -41,10 +44,16 @@ class LumoQuestHubScreen extends StatelessWidget {
         title: const Row(children: [
           Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD873)),
           SizedBox(width: 8),
-          Expanded(child: Text('Lumo Quest',
-            maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontFamily: 'Nunito', fontSize: 22,
-                fontWeight: FontWeight.w900, color: Colors.white),
+          Expanded(
+              child: Text(
+            'Lumo Quest',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: Colors.white),
           )),
         ]),
       ),
@@ -53,102 +62,146 @@ class LumoQuestHubScreen extends StatelessWidget {
         scene: LumoScene.library,
         dimmed: true,
         child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        children: [
-          Container(
-            key: const ValueKey('quest-compact-progress'),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: const Color(0xF0183656),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFF67D9E5).withOpacity(.5)),
-            ),
-            child: Row(children: [
-              const Icon(Icons.auto_stories_rounded,
-                  color: Color(0xFF67D9E5), size: 27),
-              const SizedBox(width: 10),
-              Expanded(child: Text('Lernabenteuer · $grade. Klasse',
-                style: const TextStyle(color: Colors.white, fontFamily: 'Nunito',
-                  fontSize: 16, fontWeight: FontWeight.w900))),
-              const Icon(Icons.star_rounded, color: Color(0xFFFFCB62), size: 21),
-              const SizedBox(width: 4),
-              Text('${appState.state.stars}',
-                style: const TextStyle(color: Colors.white,
-                  fontFamily: 'Nunito', fontWeight: FontWeight.w900)),
-            ]),
-          ),
-          const SizedBox(height: 8),
-          _intro(grade),
-          const SizedBox(height: 16),
-          if (grade >= 2) ...[
-            Card(
-              color: const Color(0xF0233F69),
-              child: ListTile(
-                key: const ValueKey('quest-start-sternenkristalle'),
-                contentPadding: const EdgeInsets.all(16),
-                leading: const Icon(Icons.diamond_rounded, color: Color(0xFFFFD873), size: 32),
-                title: const Text('Die Sternenkristalle',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-                subtitle: Text(
-                  '$grade. Klasse · Wähle deinen Weg und sammle drei Kristalle.',
-                  style: const TextStyle(color: Color(0xFFD4EAF5))),
-                trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => LumoStellarCrystalAdventure(grade: grade),
-                )),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          children: [
+            Container(
+              key: const ValueKey('quest-compact-progress'),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: const Color(0xF0183656),
+                borderRadius: BorderRadius.circular(18),
+                border:
+                    Border.all(color: const Color(0xFF67D9E5).withOpacity(.5)),
               ),
+              child: Row(children: [
+                const Icon(Icons.auto_stories_rounded,
+                    color: Color(0xFF67D9E5), size: 27),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: Text('Lernabenteuer · $grade. Klasse',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'Nunito',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900))),
+                const Icon(Icons.star_rounded,
+                    color: Color(0xFFFFCB62), size: 21),
+                const SizedBox(width: 4),
+                Text('${appState.state.stars}',
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Nunito',
+                        fontWeight: FontWeight.w900)),
+              ]),
             ),
-            const SizedBox(height: 12),
-            Card(
-              color: const Color(0xF0233F69),
-              child: ListTile(
-                key: const ValueKey('quest-start-sternenobservatorium'),
-                contentPadding: const EdgeInsets.all(16),
-                leading: const Icon(Icons.travel_explore_rounded, color: Color(0xFFFFD873), size: 32),
-                title: const Text('Das Sternenobservatorium',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-                subtitle: Text(
-                  '$grade. Klasse · Muster, Formen, Zeit und kluge Hinweise.',
-                  style: const TextStyle(color: Color(0xFFD4EAF5))),
-                trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => LumoStellarCrystalAdventure(
-                    grade: grade, mission: stellarObservatoryMission),
-                )),
+            const SizedBox(height: 8),
+            _intro(grade),
+            const SizedBox(height: 16),
+            if (grade >= 2) ...[
+              Card(
+                color: const Color(0xF0233F69),
+                child: ListTile(
+                  key: const ValueKey('quest-start-sternenkristalle'),
+                  contentPadding: const EdgeInsets.all(16),
+                  leading: const Icon(Icons.diamond_rounded,
+                      color: Color(0xFFFFD873), size: 32),
+                  title: const Text('Die Sternenkristalle',
+                      style: TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w900)),
+                  subtitle: Text(
+                      '$grade. Klasse · Wähle deinen Weg und sammle drei Kristalle.',
+                      style: const TextStyle(color: Color(0xFFD4EAF5))),
+                  trailing:
+                      const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
+                  onTap: () => _openStellarMission(
+                      context, grade, stellarCrystalMission),
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
+              Card(
+                color: const Color(0xF0233F69),
+                child: ListTile(
+                  key: const ValueKey('quest-start-sternenobservatorium'),
+                  contentPadding: const EdgeInsets.all(16),
+                  leading: const Icon(Icons.travel_explore_rounded,
+                      color: Color(0xFFFFD873), size: 32),
+                  title: const Text('Das Sternenobservatorium',
+                      style: TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w900)),
+                  subtitle: Text(
+                      '$grade. Klasse · Muster, Formen, Zeit und kluge Hinweise.',
+                      style: const TextStyle(color: Color(0xFFD4EAF5))),
+                  trailing:
+                      const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
+                  onTap: () => _openStellarMission(
+                      context, grade, stellarObservatoryMission),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            for (final q in primaryQuests) ...[
+              _QuestCard(quest: q, appState: appState),
+              const SizedBox(height: 12),
+            ],
+            if (inGrade.isNotEmpty &&
+                quests.any((quest) => quest.gradeLevel != grade))
+              Card(
+                color: const Color(0xF0183656),
+                child: ExpansionTile(
+                  key: const PageStorageKey<String>('quest-other-grades'),
+                  title: const Text('Abenteuer anderer Klassen',
+                      style: TextStyle(
+                          fontFamily: 'Nunito',
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white)),
+                  subtitle: const Text('Weitere Geschichten freiwillig öffnen',
+                      style: TextStyle(color: Color(0xFFD4EAF5))),
+                  leading: const Icon(Icons.library_books_rounded,
+                      color: Color(0xFF67D9E5)),
+                  children: [
+                    for (final q
+                        in quests.where((quest) => quest.gradeLevel != grade))
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
+                        child: _QuestCard(quest: q, appState: appState),
+                      ),
+                  ],
+                ),
+              ),
+            if (quests.isEmpty) _noQuestsForGrade(),
           ],
-          for (final q in primaryQuests) ...[
-            _QuestCard(quest: q, appState: appState),
-            const SizedBox(height: 12),
-          ],
-          if (inGrade.isNotEmpty && quests.any((quest) => quest.gradeLevel != grade))
-            Card(
-              color: const Color(0xF0183656),
-              child: ExpansionTile(
-                key: const PageStorageKey<String>('quest-other-grades'),
-                title: const Text('Abenteuer anderer Klassen',
-                  style: TextStyle(fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w900, color: Colors.white)),
-                subtitle: const Text('Weitere Geschichten freiwillig öffnen',
-                  style: TextStyle(color: Color(0xFFD4EAF5))),
-                leading: const Icon(Icons.library_books_rounded,
-                    color: Color(0xFF67D9E5)),
-                children: [
-                  for (final q in quests.where((quest) => quest.gradeLevel != grade))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
-                      child: _QuestCard(quest: q, appState: appState),
-                    ),
-                ],
-              ),
-            ),
-          if (quests.isEmpty) _noQuestsForGrade(),
-        ],
-      ), // close ListView
+        ), // close ListView
       ), // close LumoMagicBackground
     );
+  }
+
+  void _openStellarMission(
+      BuildContext context, int grade, StellarMission mission) {
+    unawaited(_resolveAndOpenStellarMission(context, grade, mission));
+  }
+
+  Future<void> _resolveAndOpenStellarMission(
+      BuildContext context, int grade, StellarMission mission) async {
+    try {
+      final owner = await appState.captureLearningProfile();
+      if (!context.mounted || !appState.isCurrentLearningLease(owner)) return;
+      unawaited(Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => LumoStellarCrystalAdventure(
+            grade: grade,
+            mission: mission,
+            profileId: owner.studentId,
+          ),
+        ),
+      ));
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('Das Kinderprofil konnte nicht geladen werden.'),
+        ),
+      );
+    }
   }
 
   Widget _intro(int grade) {
@@ -243,7 +296,8 @@ class _QuestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = _gradeAccents[quest.gradeLevel] ?? LumoColors.orange;
-    final exerciseCount = quest.story.pages.where((p) => p.exercise != null).length;
+    final exerciseCount =
+        quest.story.pages.where((p) => p.exercise != null).length;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -285,7 +339,8 @@ class _QuestCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(LumoRadius.md),
                 ),
                 alignment: Alignment.center,
-                child: const LumoFoxPose(pose: LumoDesignFoxPose.bookPoint, size: 62),
+                child: const LumoFoxPose(
+                    pose: LumoDesignFoxPose.bookPoint, size: 62),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -298,10 +353,12 @@ class _QuestCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
                             color: accent.withOpacity(0.20),
-                            borderRadius: BorderRadius.circular(LumoRadius.pill),
+                            borderRadius:
+                                BorderRadius.circular(LumoRadius.pill),
                           ),
                           child: Text(
                             'Klasse ${quest.gradeLevel}',
@@ -355,7 +412,8 @@ class _QuestCard extends StatelessWidget {
                         children: [
                           for (final k in quest.story.keyPoints)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
                                 color: const Color(0xFF274967),
                                 borderRadius: BorderRadius.circular(6),
