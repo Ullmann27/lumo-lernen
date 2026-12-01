@@ -17,14 +17,26 @@ sealed class WorkshopModelDefinition {
 }
 
 final class WorkshopNumberLineModel extends WorkshopModelDefinition {
-  const WorkshopNumberLineModel({required super.id, required super.title, required super.instruction,
-    required this.start, required this.change, this.unitHops = false, this.maximum = 20});
+  const WorkshopNumberLineModel(
+      {required super.id,
+      required super.title,
+      required super.instruction,
+      required this.start,
+      required this.change,
+      this.unitHops = false,
+      this.maximum = 20});
   final int start, change, maximum;
   final bool unitHops;
   @override
-  bool get isValid => hasIdentity && maximum > 0 && maximum <= 20 &&
-      start >= 0 && start <= maximum && change != 0 &&
-      start + change >= 0 && start + change <= maximum;
+  bool get isValid =>
+      hasIdentity &&
+      maximum > 0 &&
+      maximum <= 20 &&
+      start >= 0 &&
+      start <= maximum &&
+      change != 0 &&
+      start + change >= 0 &&
+      start + change <= maximum;
 }
 
 final class WorkshopBridgeModel extends WorkshopModelDefinition {
@@ -191,38 +203,40 @@ final class WorkshopClockModel extends WorkshopModelDefinition {
 
   final int startHour, startMinute, targetHour, targetMinute;
   final String targetExplanation;
-  int get initialMinutes => (startHour % 12) * 60 + startMinute;
-  int get targetMinutes => (targetHour % 12) * 60 + targetMinute;
+  int get initialMinutes => startHour * 60 + startMinute;
+  int get targetMinutes => targetHour * 60 + targetMinute;
 
   @override
   bool get isValid =>
       hasIdentity &&
       targetExplanation.trim().isNotEmpty &&
-      startHour >= 1 &&
-      startHour <= 12 &&
-      targetHour >= 1 &&
-      targetHour <= 12 &&
+      startHour >= 0 &&
+      startHour <= 23 &&
+      targetHour >= 0 &&
+      targetHour <= 23 &&
       startMinute >= 0 &&
       startMinute < 60 &&
       targetMinute >= 0 &&
-      targetMinute < 60 &&
-      (targetMinute - startMinute) % 15 == 0;
+      targetMinute < 60;
 }
 
-/// One explicit clock value drives both hands, the digital display and speech
-/// semantics. It is a twelve-hour clock and makes no morning/evening claim.
+/// One explicit day-time value drives the 24-hour display and 12-hour hands.
 class WorkshopClockTime {
   const WorkshopClockTime._(this.minutesSinceTwelve);
   factory WorkshopClockTime.fromMinutes(int value) =>
-      WorkshopClockTime._((value % 720 + 720) % 720);
+      WorkshopClockTime._((value % 1440 + 1440) % 1440);
 
+  // Absolute minutes within a day. Keep the legacy getter for callers.
   final int minutesSinceTwelve;
-  int get minute => minutesSinceTwelve % 60;
-  int get hour => minutesSinceTwelve ~/ 60 == 0 ? 12 : minutesSinceTwelve ~/ 60;
+  int get minutesSinceMidnight => minutesSinceTwelve;
+  int get minute => minutesSinceMidnight % 60;
+  int get hour24 => minutesSinceTwelve ~/ 60;
+  int get hour => hour24 % 12 == 0 ? 12 : hour24 % 12;
   int get nextHour => hour == 12 ? 1 : hour + 1;
-  double get hourTurns => minutesSinceTwelve / 720;
+  double get hourTurns => ((hour24 % 12) * 60 + minute) / 720;
   double get minuteTurns => minute / 60;
-  String get digital => '$hour:${minute.toString().padLeft(2, '0')}';
+  String get digital =>
+      '${hour24.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 }
 
 class WorkshopModels {
@@ -309,14 +323,28 @@ class WorkshopModels {
     id: 'clock-half-past-three',
     title: 'Zwei Zeiger, dieselbe Zeit',
     instruction:
-        'Stelle 3:30 ein. Beobachte, wie der kurze Zeiger mitwandert, wenn du eine Viertelstunde weitergehst.',
+        'Stelle 03:30 ein. Beobachte, wie der kurze Zeiger mitwandert, wenn du eine Viertelstunde weitergehst.',
     startHour: 3,
     startMinute: 0,
     targetHour: 3,
     targetMinute: 30,
     targetExplanation:
-        '3:30 heißt halb vier. Die nächste volle Stunde ist vier. '
+        '03:30 heißt halb vier. Die nächste volle Stunde ist vier. '
         'Beide Darstellungen zeigen dieselbe Zeit.',
+  );
+
+  static const clockPrecision = WorkshopClockModel(
+    id: 'clock-minute-1520',
+    title: 'Stelle die Uhr selbst ein',
+    instruction:
+        'Stelle 15:20 ein. Tippe auf das Zifferblatt oder ziehe den langen blauen Zeiger direkt zur Minute.',
+    startHour: 15,
+    startMinute: 0,
+    targetHour: 15,
+    targetMinute: 20,
+    targetExplanation:
+        'Geschafft: 15:20! Der lange Zeiger steht bei 20 Minuten; '
+        'der kurze Zeiger ist schon ein Stück nach der Drei.',
   );
 
   static const all = <WorkshopModelDefinition>[

@@ -2240,6 +2240,7 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-zeit-dauer",
+    model: WorkshopModels.clockPrecision,
     grade: 4,
     subject: "Mathematik",
     unit: "Zeit Minuten und Stunden",
