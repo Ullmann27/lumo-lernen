@@ -93,8 +93,8 @@
       "status": "reserved_for_corrected_test_candidate",
       "github_branch": "integration/lumo-star-flight-20261201",
       "host_parent_commit": "de09c8ee6d6e725263757726c349470d15bad5bc",
-      "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
-      "native_tree": "4f0941954ec16de05305285992cef74ac210f498",
+      "native_commit": "eaf73bcee7e65f8c2de7121e483e73f9871f0a93",
+      "native_tree": "eadd068b9ad1e1e374295f937c8ed4a6e1bc67cd",
       "binary_exists": false,
       "release_accepted": false,
       "previous_failed_attempts": [
@@ -109,6 +109,12 @@
           "job": 18534813007,
           "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
           "reason": "compact fleet selection clipping; no APK"
+        },
+        {
+          "pipeline": 3138742587,
+          "job": 18536092201,
+          "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+          "reason": "TrackActionRefresh: two tracks did not fit both actions; no APK (operator-provided job evidence)"
         }
       ]
     },
@@ -117,8 +123,8 @@
       "status": "reserved_for_release_quality_candidate_pending_2112_success_and_integration_audit",
       "github_branch": "integration/lumo-2113-release-candidate-20261201",
       "host_parent_commit": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
-      "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
-      "native_tree": "4f0941954ec16de05305285992cef74ac210f498",
+      "native_commit": "eaf73bcee7e65f8c2de7121e483e73f9871f0a93",
+      "native_tree": "eadd068b9ad1e1e374295f937c8ed4a6e1bc67cd",
       "binary_exists": false,
       "release_accepted": false
     }
