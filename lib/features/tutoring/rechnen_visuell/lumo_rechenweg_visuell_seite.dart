@@ -8,6 +8,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../domain/tutoring/erklaer_schritte.dart';
+import '../../../domain/tutoring/erklaer_beispiele.dart';
+import '../../../domain/tutoring/einmaleins_verstehen.dart';
 import '../../../domain/tutoring/lumo_nachhilfe.dart';
 import '../../story/baby_lumo_reactions.dart';
 import 'lumo_erklaer_audio.dart';
@@ -40,12 +42,14 @@ class LumoRechenwegVisuellSeite extends StatefulWidget {
     this.reduceMotion = false,
     this.stimme = const LumoErklaerStimmeStumm(),
     this.platzhalter = false,
+    this.disposeStimme = false,
   });
 
   final Erklaerung erklaerung;
   final bool reduceMotion;
   final LumoErklaerStimme stimme;
   final bool platzhalter;
+  final bool disposeStimme;
 
   @override
   State<LumoRechenwegVisuellSeite> createState() =>
@@ -58,6 +62,10 @@ class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
   @override
   void dispose() {
     _baby.dispose();
+    final stimme = widget.stimme;
+    if (widget.disposeStimme && stimme is LumoErklaerStimmeAssets) {
+      unawaited(stimme.dispose());
+    }
     super.dispose();
   }
 
@@ -94,15 +102,49 @@ class _LumoRechenwegVisuellSeiteState extends State<LumoRechenwegVisuellSeite> {
   }
 }
 
+/// Use the richer typed data only for a fully explained twin. The original
+/// exercise and all hint/independent-practice modes keep the existing plan.
+Erklaerung lumoVisuelleErklaerung(NachhilfePlan plan) {
+  final fallback = Erklaerung.ausPlan(plan);
+  if (plan.stufe != NachhilfeStufe.vorzeigen ||
+      plan.aufgabe == plan.original) return fallback;
+  Erklaerung? rich;
+  for (final example in ErklaerBeispiele.alle) {
+    if (example.aufgabe == plan.aufgabe && example.weg == plan.weg) {
+      rich = example;
+      break;
+    }
+  }
+  if (rich == null && plan.aufgabe.typ == NachhilfeTyp.einmaleins) {
+    const data = EinmaleinsVerstehen();
+    if (data.wegeFuer(plan.aufgabe.a, plan.aufgabe.b).contains(plan.weg)) {
+      rich = data.erklaerung(plan.aufgabe.a, plan.aufgabe.b, plan.weg);
+    }
+  }
+  if (rich == null || rich.pruefe().isNotEmpty) return fallback;
+  final candidate = Erklaerung(
+    id: rich.id, aufgabe: rich.aufgabe, original: plan.original,
+    weg: rich.weg, stufe: plan.stufe, schritte: rich.schritte,
+    einleitung: rich.einleitung, lob: rich.lob, abschluss: rich.abschluss,
+  );
+  return candidate.pruefe().isEmpty ? candidate : fallback;
+}
+
 /// Öffnet die Erweiterung für einen bestehenden Nachhilfe-Plan.
 void lumoRechenwegVisuellStarten(BuildContext context, NachhilfePlan plan,
-    {bool reduceMotion = false,
+    {bool reduceMotion = false, bool recordedVoice = false,
     LumoErklaerStimme stimme = const LumoErklaerStimmeStumm()}) {
+  final explanation = lumoVisuelleErklaerung(plan);
+  final useRecordings = recordedVoice &&
+      stimme is LumoErklaerStimmeStumm &&
+      ErklaerBeispiele.alle.any((example) => example.id == explanation.id);
+  final voice = useRecordings ? LumoErklaerStimmeAssets.beispiele() : stimme;
   unawaited(Navigator.of(context).push(MaterialPageRoute<void>(
     builder: (_) => LumoRechenwegVisuellSeite(
-      erklaerung: Erklaerung.ausPlan(plan),
+      erklaerung: explanation,
       reduceMotion: reduceMotion,
-      stimme: stimme,
+      stimme: voice,
+      disposeStimme: useRecordings,
     ),
   )));
 }

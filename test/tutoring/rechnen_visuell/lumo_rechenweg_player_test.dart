@@ -385,6 +385,16 @@ void main() {
       expect(herkunft, contains(pfad.split('/').last));
     }
     expect(LumoErklaerStimmeAssets.beispiele().hatAufnahme('x/y'), isFalse);
+    expect(lumoErklaerAufnahmeTexte.keys.toSet(),
+        lumoErklaerBeispielAufnahmen.keys.toSet());
+  });
+
+  test('Unpassender Aufnahmetext darf niemals abgespielt werden', () async {
+    final voice = LumoErklaerStimmeAssets.beispiele();
+    final key = lumoErklaerBeispielAufnahmen.keys.first;
+    expect(await voice.sprich(key, 'Nicht der aufgenommene Satz'), isFalse);
+    await voice.dispose();
+    expect(await voice.sprich(key, lumoErklaerAufnahmeTexte[key]!), isFalse);
   });
 
   group('Erweiterung der vorhandenen Nachhilfe', () {

@@ -42,30 +42,39 @@ class LumoErklaerStimmeStumm implements LumoErklaerStimme {
 /// (audioplayers-Konvention, z. B. `audio/voice/erklaer/plus_8_7_zehner/start.ogg`).
 /// Fehlt ein Schlüssel, wird nichts gespielt (Text-only).
 class LumoErklaerStimmeAssets implements LumoErklaerStimme {
-  LumoErklaerStimmeAssets(this.dateien, {AudioPlayer? player})
+  LumoErklaerStimmeAssets(this.dateien, {AudioPlayer? player, this.erwarteteTexte})
       : _playerVorgabe = player;
 
   /// Offline mit Piper (de_DE-thorsten-medium, CC0) erzeugte Aufnahmen zu
   /// A's Beispielen; Herkunft siehe docs/handover/…-AUDIO-HERKUNFT-….md.
   factory LumoErklaerStimmeAssets.beispiele({AudioPlayer? player}) =>
-      LumoErklaerStimmeAssets(lumoErklaerBeispielAufnahmen, player: player);
+      LumoErklaerStimmeAssets(lumoErklaerBeispielAufnahmen,
+          player: player, erwarteteTexte: lumoErklaerAufnahmeTexte);
 
   final Map<String, String> dateien;
+  final Map<String, String>? erwarteteTexte;
+  int _generation = 0;
+  bool _disposed = false;
   final AudioPlayer? _playerVorgabe;
   AudioPlayer? _player;
   Completer<bool>? _laufend;
   StreamSubscription<void>? _ende;
 
-  AudioPlayer get _p => _player ??= _playerVorgabe ??
-      AudioPlayer(playerId: 'lumo-erklaer-schritte');
+  AudioPlayer get _p => _player ??= _playerVorgabe ?? AudioPlayer();
 
   bool hatAufnahme(String schluessel) => dateien.containsKey(schluessel);
 
   @override
   Future<bool> sprich(String schluessel, String text) async {
     final pfad = dateien[schluessel];
-    if (pfad == null) return false;
-    await stopp();
+    if (_disposed || pfad == null ||
+        (erwarteteTexte != null && erwarteteTexte![schluessel] != text)) {
+      return false;
+    }
+    final stopping = stopp();
+    final generation = _generation;
+    await stopping;
+    if (_disposed || generation != _generation) return false;
     final fertig = Completer<bool>();
     _laufend = fertig;
     try {
@@ -78,11 +87,15 @@ class LumoErklaerStimmeAssets implements LumoErklaerStimme {
     } catch (_) {
       if (!fertig.isCompleted) fertig.complete(false);
     }
-    return fertig.future;
+    return fertig.future.timeout(const Duration(seconds: 30), onTimeout: () {
+      if (identical(_laufend, fertig)) unawaited(stopp());
+      return false;
+    });
   }
 
   @override
   Future<void> stopp() async {
+    _generation++;
     final c = _laufend;
     _laufend = null;
     if (c != null && !c.isCompleted) c.complete(false);
@@ -92,6 +105,8 @@ class LumoErklaerStimmeAssets implements LumoErklaerStimme {
   }
 
   Future<void> dispose() async {
+    if (_disposed) return;
+    _disposed = true;
     await stopp();
     await _ende?.cancel();
     _ende = null;

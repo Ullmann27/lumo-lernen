@@ -952,7 +952,8 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
           onPressed: () {
             widget.onStopSpeech?.call();
             lumoRechenwegVisuellStarten(context, _plan,
-                reduceMotion: widget.reduceMotion);
+                reduceMotion: widget.reduceMotion,
+                recordedVoice: widget.onSpeak != null);
           },
           icon: const Icon(Icons.slow_motion_video_rounded),
           label: const Text('Schritt für Schritt mit Lumo ansehen'),
