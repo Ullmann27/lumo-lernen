@@ -59,6 +59,7 @@ class LumoNachhilfeScreen extends StatefulWidget {
     this.startWeg,
     this.schonVersucht = const {},
     this.onWegGesehen,
+    this.antwort,
   });
 
   final NachhilfeAufgabe aufgabe;
@@ -90,6 +91,10 @@ class LumoNachhilfeScreen extends StatefulWidget {
 
   /// Meldet jeden gezeigten Weg (für den Methodenwechsel der Übung).
   final ValueChanged<NachhilfeWeg>? onWegGesehen;
+
+  /// Letzte Antwort des Kindes (optional): erlaubt eine genauere Rückmeldung,
+  /// z. B. „noch 4“ bei 6 + 8 → 10.
+  final Object? antwort;
 
   @override
   State<LumoNachhilfeScreen> createState() => _LumoNachhilfeScreenState();
@@ -141,7 +146,8 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
     _stufe = widget.startStufe;
     _starte();
     if (widget.fehler != NachhilfeFehlermuster.keines) {
-      _rueckmeldung = widget.fehler.rueckmeldung;
+      _rueckmeldung = widget.tutor
+          .rueckmeldungFuer(widget.aufgabe, widget.fehler, widget.antwort);
     }
   }
 
@@ -444,7 +450,7 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
       _rueckmeldung = _pruefVersuche >= 2
           ? 'Noch nicht. Wir rechnen sie jetzt Schritt für Schritt zusammen.'
           : (fehler != NachhilfeFehlermuster.keines
-              ? fehler.rueckmeldung
+              ? widget.tutor.rueckmeldungFuer(aufgabe, fehler, wert)
               : 'Noch nicht. Rechne noch einmal in Ruhe.');
       unawaited(_sprich(_rueckmeldung!));
     });
