@@ -103,8 +103,8 @@ class SyllableTask {
     if (accepts(order)) {
       return SyllableFeedback(
         SyllableFeedbackKind.correct,
-        'Richtig: $chain. ${syllables.length} Sprechstücke ergeben '
-        '$article $word.',
+        'Richtig: $chain. Die ${syllables.length} Sprechstücke ergeben '
+        'das Wort $word.',
         const {},
       );
     }
@@ -148,7 +148,7 @@ class SyllableTask {
             'hörst du, und welches kommt zuerst?',
         'Schau auf die Silbenbögen: $word hat ${syllables.length} '
             'Sprechstücke. Das erste ist „${syllables.first}“.',
-        'Ein Beispiel mit einem anderen Wort: ${example.word} – '
+        'Ein Beispiel mit einem anderen Wort: ${example.word} sprichst du '
             '${example.chain}. Zuerst „${example.syllables.first}“, dann '
             '${example.syllables.skip(1).map((s) => '„$s“').join(', dann ')}. '
             'Mach es mit $word genauso.',
