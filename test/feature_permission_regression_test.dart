@@ -12,6 +12,7 @@ import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/features/live/lumo_live_pro_screen.dart';
 import 'package:lumo_lernen/features/photo_lesson/lumo_photo_lesson_screen.dart';
+import 'package:lumo_lernen/features/sections/section_content.dart';
 import 'package:lumo_lernen/widgets/scan_screen.dart';
 
 class _CameraPicker extends ImagePickerPlatform {
@@ -507,6 +508,40 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets(
+      'opening the Lumo agent does not initialize the microphone before a tap',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1600));
+    SharedPreferences.setMockInitialValues({
+      'lumo_app_settings_v1': jsonEncode(const AppSettings(
+        microphoneEnabled: true,
+        scannerEnabled: false,
+        voiceEnabled: false,
+      ).toJson()),
+    });
+    final state = LumoAppState();
+    await state.ensureSettingsLoaded();
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      state.dispose();
+      await tester.binding.setSurfaceSize(null);
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SectionContent(
+          appState: state,
+          section: LumoSection.agent,
+          onSection: (_) {},
+        ),
+      ),
+    ));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(sensorCalls.where((call) => call.method == 'initialize'), isEmpty);
+  });
 
   testWidgets(
       'Photo lesson checks saved camera consent before opening the scanner',

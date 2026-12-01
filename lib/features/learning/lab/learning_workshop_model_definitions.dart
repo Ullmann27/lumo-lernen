@@ -16,6 +16,17 @@ sealed class WorkshopModelDefinition {
   bool get isValid;
 }
 
+final class WorkshopNumberLineModel extends WorkshopModelDefinition {
+  const WorkshopNumberLineModel({required super.id, required super.title, required super.instruction,
+    required this.start, required this.change, this.unitHops = false, this.maximum = 20});
+  final int start, change, maximum;
+  final bool unitHops;
+  @override
+  bool get isValid => hasIdentity && maximum > 0 && maximum <= 20 &&
+      start >= 0 && start <= maximum && change != 0 &&
+      start + change >= 0 && start + change <= maximum;
+}
+
 final class WorkshopBridgeModel extends WorkshopModelDefinition {
   const WorkshopBridgeModel({
     required super.id,
