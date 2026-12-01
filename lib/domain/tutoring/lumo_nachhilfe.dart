@@ -99,6 +99,16 @@ enum NachhilfeWeg {
 
   /// Einmaleins: von einer Kernaufgabe (1·, 2·, 5·, 10·) ableiten.
   kernaufgabe,
+
+  /// Einmaleins, weiterer Weg nach der Kernaufgabe: von 2 · b aus
+  /// verdoppeln (4 · 6 = 2 · 6 + 2 · 6; 8 · b über 4 · b). Nur 4er- und
+  /// 8er-Reihe; kommt in [LumoNachhilfe.wegeFuer] nach den bisherigen Wegen.
+  malVerdoppeln,
+
+  /// Einmaleins, weiterer Weg nach der Kernaufgabe: a · 9 als a · 10 − a
+  /// (8 · 9 = 80 − 8). Kommt in [LumoNachhilfe.wegeFuer] nach den
+  /// bisherigen Wegen.
+  malZehnerMinus,
 }
 
 /// Abgestufte Hilfe in der Reihenfolge der Hilfeleiter.
@@ -163,6 +173,8 @@ extension NachhilfeWegInfo on NachhilfeWeg {
         NachhilfeWeg.stangen => 'Zehnerstangen',
         NachhilfeWeg.punktefeld => 'Reihe für Reihe',
         NachhilfeWeg.kernaufgabe => 'Kernaufgabe',
+        NachhilfeWeg.malVerdoppeln => 'Verdoppeln',
+        NachhilfeWeg.malZehnerMinus => 'Von 10 zurück',
       };
 
   String get schluessel => name;
@@ -177,6 +189,8 @@ extension NachhilfeWegInfo on NachhilfeWeg {
         NachhilfeWeg.stangen => RechentricksKind.stepByStep,
         NachhilfeWeg.punktefeld => RechentricksKind.stepByStep,
         NachhilfeWeg.kernaufgabe => RechentricksKind.neighborTask,
+        NachhilfeWeg.malVerdoppeln => RechentricksKind.neighborTask,
+        NachhilfeWeg.malZehnerMinus => RechentricksKind.neighborTask,
       };
 
   /// Passende lokale Visualisierung aus dem Tutor-Vertrag.
@@ -189,6 +203,8 @@ extension NachhilfeWegInfo on NachhilfeWeg {
         NachhilfeWeg.stangen => LumoTutorVisualType.quantityDots,
         NachhilfeWeg.punktefeld => LumoTutorVisualType.quantityDots,
         NachhilfeWeg.kernaufgabe => LumoTutorVisualType.quantityDots,
+        NachhilfeWeg.malVerdoppeln => LumoTutorVisualType.quantityDots,
+        NachhilfeWeg.malZehnerMinus => LumoTutorVisualType.quantityDots,
       };
 }
 
@@ -824,6 +840,10 @@ class LumoNachhilfe {
           'Super! Du hast Reihe für Reihe weitergezählt.',
         NachhilfeWeg.kernaufgabe =>
           'Clever! Du hast eine Malaufgabe benutzt, die du schon kennst.',
+        NachhilfeWeg.malVerdoppeln =>
+          'Stark verdoppelt! Aus 2 Reihen, die du kennst, hast du doppelt so viele gemacht.',
+        NachhilfeWeg.malZehnerMinus =>
+          'Schlau! Du hast mit 10 gerechnet und das, was zu viel war, wieder weggenommen.',
       };
 
   String _einleitung(NachhilfeAufgabe original, NachhilfeAufgabe aufgabe,
@@ -837,6 +857,8 @@ class LumoNachhilfe {
       NachhilfeWeg.stangen => 'mit Zehnerstangen',
       NachhilfeWeg.punktefeld => 'mit dem Punktefeld',
       NachhilfeWeg.kernaufgabe => 'mit einer Kernaufgabe',
+      NachhilfeWeg.malVerdoppeln => 'mit Verdoppeln',
+      NachhilfeWeg.malZehnerMinus => 'mit der Zehnerreihe',
     };
     return switch (stufe) {
       NachhilfeStufe.andereErklaerung ||
@@ -874,6 +896,8 @@ class LumoNachhilfe {
       NachhilfeWeg.stangen ||
       NachhilfeWeg.punktefeld ||
       NachhilfeWeg.kernaufgabe =>
+        'Fang mit der größeren Zahl an.',
+      NachhilfeWeg.malVerdoppeln || NachhilfeWeg.malZehnerMinus =>
         'Fang mit der größeren Zahl an.',
     };
   }
@@ -927,6 +951,8 @@ class LumoNachhilfe {
       case NachhilfeWeg.stangen:
       case NachhilfeWeg.punktefeld:
       case NachhilfeWeg.kernaufgabe:
+      case NachhilfeWeg.malVerdoppeln:
+      case NachhilfeWeg.malZehnerMinus:
         // Gibt es bei Plus bis 20 nicht (siehe wegeFuer).
         return _kernSchritte(aufg, NachhilfeWeg.rechenrahmen);
       case NachhilfeWeg.tauschen:

@@ -510,6 +510,8 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         NachhilfeWeg.stangen => 'mit Zehnerstangen',
         NachhilfeWeg.punktefeld => 'mit dem Punktefeld',
         NachhilfeWeg.kernaufgabe => 'mit einer Kernaufgabe',
+        NachhilfeWeg.malVerdoppeln => 'mit Verdoppeln',
+        NachhilfeWeg.malZehnerMinus => 'mit der Zehnerreihe',
       };
 
   void _stufeWaehlen(NachhilfeStufe stufe) {
@@ -924,6 +926,8 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         NachhilfeWeg.stangen => Icons.view_week_rounded,
         NachhilfeWeg.punktefeld => Icons.grid_on_rounded,
         NachhilfeWeg.kernaufgabe => Icons.star_rounded,
+        NachhilfeWeg.malVerdoppeln => Icons.filter_2_rounded,
+        NachhilfeWeg.malZehnerMinus => Icons.exposure_neg_1_rounded,
       };
 
   Widget _lumoBlase(NachhilfeSchritt? s) {

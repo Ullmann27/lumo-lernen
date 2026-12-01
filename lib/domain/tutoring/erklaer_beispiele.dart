@@ -159,7 +159,7 @@ abstract final class ErklaerBeispiele {
   static final Erklaerung vierMalSechs = Erklaerung(
     id: 'mal_4_6_verdoppeln',
     aufgabe: NachhilfeAufgabe.mal(4, 6)!,
-    weg: NachhilfeWeg.kernaufgabe,
+    weg: NachhilfeWeg.malVerdoppeln,
     stufe: NachhilfeStufe.vorzeigen,
     einleitung: 'Wir rechnen 4 · 6 mit der Kernaufgabe 2 · 6.',
     schritte: const [
@@ -261,7 +261,7 @@ abstract final class ErklaerBeispiele {
   static final Erklaerung achtMalNeun = Erklaerung(
     id: 'mal_8_9_zehnMinus',
     aufgabe: NachhilfeAufgabe.mal(8, 9)!,
-    weg: NachhilfeWeg.kernaufgabe,
+    weg: NachhilfeWeg.malZehnerMinus,
     stufe: NachhilfeStufe.vorzeigen,
     einleitung: 'Wir rechnen 8 · 9 mit der Kernaufgabe 8 · 10.',
     schritte: const [
