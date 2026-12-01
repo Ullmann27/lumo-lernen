@@ -1,8 +1,9 @@
 /// Beispiel-Erklärungen im Schrittmodell ([Erklaerung]) – nur Daten.
 ///
-/// Noch nirgends in der UI eingebaut. Alle Zwischenrechnungen und
-/// erwarteten Antworten sind in `test/tutoring/erklaer_schritte_test.dart`
-/// nachgerechnet. Punktefelder folgen der Nachhilfe-Konvention:
+/// Der visuelle Player verwendet passende Beispiele für vollständig gezeigte
+/// Zwillingsaufgaben; andere Pläne bleiben beim bestehenden Adapter. Alle
+/// Zwischenrechnungen und Antworten sind getestet. Punktefelder folgen der
+/// Nachhilfe-Konvention:
 /// „a · b“ heißt a Reihen mit je b Punkten.
 ///
 /// Stufe ist überall [NachhilfeStufe.vorzeigen]: Die Beispiele rechnen bis

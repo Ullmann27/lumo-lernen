@@ -219,8 +219,8 @@ void main() {
     )));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    FilledButton knopf() =>
-        tester.widget<FilledButton>(find.byKey(const ValueKey('rechenweg-weiter')));
+    FilledButton knopf() => tester
+        .widget<FilledButton>(find.byKey(const ValueKey('rechenweg-weiter')));
     expect(knopf().onPressed, isNull, reason: 'Bewegung läuft noch');
     await tester.pump(LumoRechenwegPlayerState.bewegung);
     await tester.pump();
@@ -272,7 +272,8 @@ void main() {
                   reduceMotion: reduce,
                   babyLumo: baby,
                   stimme: stimme,
-                  onAntwort: (a) => lumoErklaerAntwortPruefen(a.schritt, a.wert),
+                  onAntwort: (a) =>
+                      lumoErklaerAntwortPruefen(a.schritt, a.wert),
                 ),
               ),
             ),
@@ -350,8 +351,8 @@ void main() {
   });
 
   test('Szene: Bilder aus A\'s Modell landen im passenden Material', () {
-    var s = LumoErklaerSzene.start.weiter(
-        const PlaettchenLegen(liegen: 0, dazu: 8));
+    var s = LumoErklaerSzene.start
+        .weiter(const PlaettchenLegen(liegen: 0, dazu: 8));
     expect(s.material, LumoErklaerMaterial.plaettchen);
     s = s.weiter(const Hervorheben(ziel: 'luecke', wert: 2));
     expect(s.material, LumoErklaerMaterial.plaettchen);
@@ -373,14 +374,24 @@ void main() {
     for (final pfad in lumoErklaerBeispielAufnahmen.values) {
       expect(File('assets/$pfad').existsSync(), isTrue, reason: pfad);
     }
+    final aufnahmePfade = lumoErklaerBeispielAufnahmen.values.toSet();
+    final dateien = Directory('assets/audio/voice/erklaer')
+        .listSync()
+        .whereType<File>()
+        .where((datei) => datei.path.endsWith('.m4a'))
+        .map((datei) => datei.path.replaceFirst('assets/', ''))
+        .toSet();
+    expect(lumoErklaerBeispielAufnahmen.length, 55);
+    expect(aufnahmePfade.length, 55);
+    expect(dateien, aufnahmePfade);
     for (final e in ErklaerBeispiele.alle) {
       for (final s in e.geordnet) {
         expect(lumoErklaerBeispielAufnahmen, contains('${e.id}/${s.id}'));
       }
     }
-    final herkunft = File(
-            'docs/handover/LUMO-B-RECHNEN-VISUELL-AUDIO-HERKUNFT-20261201.md')
-        .readAsStringSync();
+    final herkunft =
+        File('docs/handover/LUMO-B-RECHNEN-VISUELL-AUDIO-HERKUNFT-20261201.md')
+            .readAsStringSync();
     for (final pfad in lumoErklaerBeispielAufnahmen.values) {
       expect(herkunft, contains(pfad.split('/').last));
     }
@@ -431,6 +442,60 @@ void main() {
       nav.pop();
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(LumoRechenwegPlayer), findsNothing);
+      expect(find.byKey(const ValueKey('nachhilfe-text')), findsOneWidget);
+    });
+
+    testWidgets('8 + 7: Zwillingsaufgabe, gezielte Hilfe und Rückkehr',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(412, 892));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(MaterialApp(
+        home: LumoNachhilfeScreen(
+          aufgabe: NachhilfeAufgabe.addition(9, 8)!,
+          startWeg: NachhilfeWeg.zerlegen,
+          startStufe: NachhilfeStufe.vorzeigen,
+          reduceMotion: true,
+          rechenwegVisuell: true,
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 50));
+
+      await _tippe(tester, const ValueKey('nachhilfe-rechenweg-visuell'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(LumoRechenwegPlayer), findsOneWidget);
+      expect(
+        tester
+            .widget<LumoRechenwegVisuellSeite>(
+                find.byType(LumoRechenwegVisuellSeite))
+            .erklaerung
+            .aufgabe
+            .text,
+        '8 + 7',
+      );
+      expect(find.text('8 + 7 – Schritt für Schritt'), findsOneWidget);
+      expect(find.text('Im Zehnerfeld liegen 8 Plättchen.'), findsOneWidget);
+
+      await _tippe(tester, const ValueKey('rechenweg-weiter'));
+      expect(find.text('Wie viele fehlen noch bis 10?'), findsOneWidget);
+      await _eintippen(tester, 3);
+      await tester.pump();
+      expect(find.text('Zähl die leeren Felder.'), findsOneWidget);
+
+      await _eintippen(tester, 2);
+      await tester.pump();
+      expect(find.text('Die 7 sind 2 und wie viele noch?'), findsOneWidget);
+      await _eintippen(tester, 5);
+      await tester.pump();
+      expect(
+          find.text('8 und 2 sind 10. Der Zehner ist voll!'), findsOneWidget);
+
+      final nav =
+          Navigator.of(tester.element(find.byType(LumoRechenwegPlayer)));
+      nav.pop();
+      await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(find.byType(LumoRechenwegPlayer), findsNothing);
       expect(find.byKey(const ValueKey('nachhilfe-text')), findsOneWidget);
