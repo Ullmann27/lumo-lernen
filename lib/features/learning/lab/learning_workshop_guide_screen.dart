@@ -8,6 +8,7 @@ import '../../../core/school_exercise_generator.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../cross_grade_practice_screen.dart';
 import 'learning_workshop_catalog.dart';
+import 'learning_workshop_ten_bridge.dart';
 import 'learning_workshop_tutor_card.dart';
 import 'learning_workshop_visuals.dart';
 
@@ -221,6 +222,20 @@ class _LearningWorkshopGuideScreenState
                         WorkshopVisualModel(
                           key: ValueKey('workshop-visual-${guide.model!.id}'),
                           definition: guide.model!,
+                        ),
+                        const SizedBox(height: 24),
+                      ],
+                      // A06: Zehnerübergang 8 + 7 als geführter Ablauf mit
+                      // Einflug, Zehnerbündel, Hilfen 1–3 und Rückmeldung.
+                      if (WorkshopTenBridgeTasks.forGuide(guide)
+                          case final tasks?) ...[
+                        WorkshopTenBridgeFlow(
+                          key: ValueKey('workshop-ten-bridge-${guide.id}'),
+                          tasks: tasks,
+                          enabled: _active,
+                          reduceMotion:
+                              widget.appState.state.settings.reduceAnimations ||
+                                  widget.appState.state.settings.calmMode,
                         ),
                         const SizedBox(height: 24),
                       ],
