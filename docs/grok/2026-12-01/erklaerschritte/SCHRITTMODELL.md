@@ -37,15 +37,46 @@ Das Schrittmodell verwendet die vorhandenen Typen statt eigener Kopien:
 | Fehlerdiagnose | `NachhilfeFehlermuster`, `LumoNachhilfe.erkenneFehler`, `wegFuer` | – (unverändert nutzen) |
 | Material / Handgriff | `NachhilfeAktion` | `ErklaerBild` (typisiert, mit `==`), übersetzt per `toNachhilfeAktion()` |
 | Schritt | `NachhilfeSchritt` | `ErklaerSchritt` (+ `reihenfolge`, `rechnung`, `mitmachFrage`), `toNachhilfeSchritt()` |
-| Ablauf | `NachhilfePlan` | `Erklaerung`, `toNachhilfePlan()` / `Erklaerung.ausPlan(plan)` |
+| Ablauf | `NachhilfePlan` | `Erklaerung`, `toNachhilfePlan()` (Einbahn) / `Erklaerung.ausPlan(plan)` |
+
+### Richtung: die Erklärung ist die Quelle
+
+- **Erklärung → Plan (`toNachhilfePlan`) ist eine vereinfachende Einbahn**
+  für die bestehenden Nachhilfe-Widgets. Wer die Erklärung braucht (B für
+  Animation, Stimme, Mitmachfragen), arbeitet mit der `Erklaerung` selbst,
+  nicht mit dem daraus gebauten Plan.
+- **Verlustfrei ist nur Plan → Erklärung → Plan** (`ausPlan(p).toNachhilfePlan()`
+  hat dasselbe JSON wie `p`).
+- **Erklärung → Plan → Erklärung verliert:**
+  - die `id` der Erklärung (`ausPlan` bildet sie neu aus Aufgabe, Weg, Stufe),
+  - das typisierte Bild (zurück kommt nur `BestehendeAktion`),
+  - die Zwischenrechnung (`rechnung`) jedes Schritts,
+  - den Text der Mitmachfrage (`MitmachFrage.frage`; zurück steht dort der
+    Sprechtext) und `MitmachFrage.rechnung`,
+  - die Trennung `fehlerHilfe` / `hilfe` (es bleibt `fehlerHilfe ?? hilfe`,
+    zurück als allgemeine `hilfe`),
+  - „nicht gesetzt“ bei `lob` (wird das Standard-Lob `lobFuer(weg)`) sowie
+    bei `einleitung` und `abschluss` (werden `''`).
+- **Zusammenfallende Bilder** in `toNachhilfeAktion()`:
+  - `Huepfen` und `Abziehen` → `huepfen`,
+  - `Hervorheben`, `Tauschen` bei Plus/Minus und `PlaettchenLegen` mit Summe
+    über 20 → `zeigen`,
+  - `FeldZeigen`, `ReiheHinzufuegen`, `Verdoppeln`, `Halbieren` und
+    `Tauschen` beim Mal → `punkte`, teils mit identischem Ergebnis (z. B.
+    `Verdoppeln(zeilen: 2, spalten: 6)` = `FeldZeigen(zeilen: 4, spalten: 6, markiert: 2)`),
+  - `PlaettchenLegen` beschreibt den Zielzustand: `(liegen: 8, dazu: 2)` und
+    `(liegen: 0, dazu: 10)` ergeben dieselben Perlen.
+
+Festgehalten in `test/tutoring/erklaer_schritte_einbahn_test.dart`.
 
 Abbildung im Detail:
 
 - `ErklaerSchritt.toNachhilfeSchritt()`: `id`→`id`, `akteur`→`akteur`,
   `sprechtext`→`text`, `bild.toNachhilfeAktion()`→`aktion`,
   `mitmachFrage.erwartet`→`frage`, `mitmachFrage.fehlerHilfe ?? hilfe`→`hilfe`.
-- `ErklaerSchritt.ausNachhilfeSchritt(s, reihenfolge)`: umgekehrt; das Bild
-  wird `BestehendeAktion(s.aktion)`, `s.frage` wird eine `MitmachFrage`.
+- `ErklaerSchritt.ausNachhilfeSchritt(s, reihenfolge)`: übernimmt einen
+  vorhandenen Schritt; das Bild wird `BestehendeAktion(s.aktion)`, `s.frage`
+  wird eine `MitmachFrage` mit dem Schritttext als Frage.
 - `Erklaerung.ausPlan(LumoNachhilfe().plan(aufgabe, weg, stufe))` übernimmt
   jeden bestehenden Nachhilfe-Plan. Getestet: für 8+7, 6+8, 15−7, 37+25,
   62−25, 4·6 und 8·9 mit allen Wegen aus `wegeFuer` und allen fünf Stufen
@@ -55,6 +86,8 @@ Abbildung im Detail:
 
 Damit kann B dieselbe Darstellung für beides nutzen: für bestehende
 Nachhilfe-Pläne (über `ausPlan`) und für neue Erklärungen wie die Beispiele.
+Neue Erklärungen bleiben dabei als `Erklaerung` die Quelle; ihren Plan nur
+für die bestehenden Widgets bilden, nie zurückübersetzen.
 
 ## Klassen und Felder
 
@@ -190,15 +223,18 @@ deshalb nur vorgestellt; das Feld zeigt weiter a Reihen zu je 9.
   liefert dieselbe Struktur; Bilder kommen dann als `BestehendeAktion`.
   Weg und Stufe wählt weiterhin `LumoNachhilfe` (`erkenneFehler`, `wegFuer`,
   `startStufe`, `naechsteStufe`).
-- Für die vorhandenen Material-Widgets reicht `s.bild.toNachhilfeAktion()`.
+- Für die vorhandenen Material-Widgets reicht `s.bild.toNachhilfeAktion()`;
+  für Animation und Stimme das typisierte `s.bild` verwenden, weil die
+  Aktion mehrere Bildarten zusammenfasst.
 
 ## Teststand (lokal, kein CI)
 
 - `flutter analyze lib/domain/tutoring/erklaer_schritte.dart lib/domain/tutoring/erklaer_beispiele.dart test/tutoring/erklaer_schritte_test.dart`: No issues found
 - `flutter test test/tutoring/erklaer_schritte_test.dart`: 35 von 35 bestanden
 - `flutter test test/tutoring/nachhilfe_mal_wege_test.dart`: 15 von 15 bestanden
-- Alle 22 Testdateien, die die Nachhilfe berühren (inkl. der beiden neuen):
-  254 von 254 bestanden
+- `flutter test test/tutoring/erklaer_schritte_einbahn_test.dart`: 14 von 14 bestanden
+- Alle 23 Testdateien, die die Nachhilfe berühren (inkl. der drei neuen):
+  268 von 268 bestanden
 - `flutter analyze lib/domain/tutoring lib/features/tutoring` + neue Tests:
   keine Fehler, keine Warnungen; 2 bestehende Infos in der unveränderten
   Datei `guided_language_nature_illustration.dart`
