@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../widgets/design/lumo_design_system.dart';
-import '../../widgets/fox/lumo_animated_fox.dart';
+import 'baby_lumo_reactions.dart';
 import 'stellar_crystal_graph.dart';
 
 /// Local, opt-in quest. Does not read or write a child's global profile.
 class LumoStellarCrystalAdventure extends StatefulWidget {
-  const LumoStellarCrystalAdventure({super.key, this.grade = 2});
+  const LumoStellarCrystalAdventure({
+    super.key,
+    this.grade = 2,
+    this.mission = stellarCrystalMission,
+  });
 
   final int grade;
+  /// Defaults to the original #580 mission; B08 adds further missions.
+  final StellarMission mission;
 
   @override
   State<LumoStellarCrystalAdventure> createState() =>
@@ -17,7 +23,8 @@ class LumoStellarCrystalAdventure extends StatefulWidget {
 
 class _LumoStellarCrystalAdventureState
     extends State<LumoStellarCrystalAdventure> {
-  late final StellarCrystalSession _session = StellarCrystalSession(grade: widget.grade);
+  late final StellarCrystalSession _session = StellarCrystalSession(
+      grade: widget.grade, mission: widget.mission);
   final ScrollController _scroll = ScrollController();
 
   @override
@@ -43,22 +50,14 @@ class _LumoStellarCrystalAdventureState
     final revision = _session.revision;
     final reduced = MediaQuery.of(context).disableAnimations;
     final progressText = 'Kristalle: ' + _session.crystals.toString() + ' von 3';
-    final expression = const <String, LumoFoxExpression>{
-      'welcome_wave': LumoFoxExpression.greet,
-      'farewell': LumoFoxExpression.greet,
-      'celebrate': LumoFoxExpression.celebrate,
-      'encourage': LumoFoxExpression.comfort,
-      'explain': LumoFoxExpression.explain,
-      'point': LumoFoxExpression.explain,
-      'listen': LumoFoxExpression.idle,
-    }[node.motionCue] ?? LumoFoxExpression.idle;
+    final reaction = babyLumoReactionForCue(node.motionCue);
     final active = ModalRoute.of(context)?.isCurrent ?? true;
     return Scaffold(
       backgroundColor: const Color(0xFF102841),
       appBar: AppBar(
         backgroundColor: const Color(0xFF102841),
         foregroundColor: Colors.white,
-        title: const Text('Die Sternenkristalle'),
+        title: Text(widget.mission.title),
       ),
       body: LumoSceneBackground(
         scene: LumoScene.library,
@@ -84,7 +83,7 @@ class _LumoStellarCrystalAdventureState
                         ),
                         child: Column(
                           children: [
-                            Text('STERNENINSEL · ${_session.grade}. KLASSE',
+                            Text('${widget.mission.place} · ${_session.grade}. KLASSE',
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.cyan.shade100,
                                 fontWeight: FontWeight.w800)),
@@ -135,23 +134,13 @@ class _LumoStellarCrystalAdventureState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Semantics(
-                                image: true,
-                                label: 'Baby Lumo',
-                                child: ExcludeSemantics(
-                                  child: Center(
-                                    child: LumoAnimatedFox(
-                                      key: const ValueKey('stellar-original-baby-lumo'),
-                                      size: 132,
-                                      moving: false,
-                                      active: active,
-                                      reducedMotion: reduced,
-                                      expression: expression,
-                                      voiceEnabled: false,
-                                      mouthOverride: 0.0,
-                                      conversationPerformance: true,
-                                    ),
-                                  ),
+                              Center(
+                                child: BabyLumoReactionAvatar(
+                                  foxKey: const ValueKey('stellar-original-baby-lumo'),
+                                  size: 132,
+                                  active: active,
+                                  reducedMotion: reduced,
+                                  reaction: reaction,
                                 ),
                               ),
                               const SizedBox(height: 10),
