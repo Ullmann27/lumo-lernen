@@ -48,7 +48,7 @@ Wörter: **Ma-ma, Son-ne, Ba-na-ne**, Transfer **Ma-ril-le** (österreichisch, g
 | Zulässige Antwort | genau die hinterlegte Silbenfolge (Text-Vergleich, Groß-/Kleinschreibung zählt) |
 | Fehlvorstellungen → Rückmeldung | Groß-/Kleinschreibung vertauscht (ma – Ma): „Die Laute stimmen schon! Mama ist ein Namenwort und beginnt groß …“ · Anfang richtig, Rest vertauscht (Ba-ne-na): „Der Anfang „Ba“ passt. Lies weiter …“ · falscher Anfang (ne-Son): „Gut, alle Stücke liegen schon da. Lies deine Reihe laut … Hör genau auf den Anfang des Wortes.“ |
 | Hint 1 (Impuls) | „Sprich Banane langsam und klatsche dazu. Wie viele Sprechstücke hörst du, und welches kommt zuerst?“ |
-| Hint 2 (visuelles Modell) | Silbenbögen über allen Plätzen, erstes Stück schwach eingeblendet: „Banane hat 3 Sprechstücke. Das erste ist „Ba“.“ (automatisch nach dem 2. Fehlversuch) |
+| Hint 2 (visuelles Modell) | Silbenbögen unter allen Plätzen, erstes Stück schwach eingeblendet: „Banane hat 3 Sprechstücke. Das erste ist „Ba“.“ (automatisch nach dem 2. Fehlversuch) |
 | Hint 3 (angeleitetes Beispiel) | anderes Wort aus dem Wortschatz: „Hase sprichst du Ha – se. Zuerst „Ha“, dann „se“. Mach es mit Banane genauso.“ |
 | Transfer | Marille (Ma-ril-le) |
 | Wiederholung | „Von vorn“; Banane-Modell und Lernlabor-Wortwerkstatt bleiben |
