@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from datetime import date
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
@@ -60,7 +61,7 @@ def evidence_issues(evidence, digest):
     return issues
 
 
-def inspect(root, item, evidence):
+def inspect(root, item, evidence, reference_blobs=None):
     asset = safe_asset(root, item['asset'])
     result = {'id': item['id'], 'asset': item['asset']}
     if not asset.is_file():
@@ -91,6 +92,11 @@ def inspect(root, item, evidence):
     except (OSError, ValueError, UnidentifiedImageError, Image.DecompressionBombError):
         return dict(result, status='invalid', issues=['image_decode_failed'])
     issues = evidence_issues(evidence, digest)
+    if item.get('requires_identity_review') or reference_blobs:
+        if not reference_blobs or (evidence or {}).get('input_reference_blobs') != reference_blobs:
+            issues.append('original_reference_inputs_unconfirmed')
+        if (evidence or {}).get('original_identity_reviewed') is not True:
+            issues.append('original_identity_not_reviewed')
     return dict(result, status='review_pending' if issues else 'evidence_complete', issues=issues)
 
 
@@ -101,7 +107,19 @@ def audit(root, manifest, provenance):
     paths = [item['asset'] for item in planned.values()]
     if len(set(paths)) != len(paths):
         raise ValueError('Duplicate asset path')
-    rows = [inspect(root, item, evidence.get(key)) for key, item in planned.items()]
+    policy = manifest.get('identity_policy', {})
+    reference_blobs = {}
+    if policy.get('required'):
+        for ref in policy['reference_files']:
+            path, blob = ref['path'], ref['git_blob_sha']
+            if path in reference_blobs or not re.fullmatch(r'[0-9a-f]{40}', blob):
+                raise ValueError('Invalid or duplicate original character reference')
+            reference_blobs[path] = blob
+        if not reference_blobs or any(
+                set(item.get('reference_files', ())) != reference_blobs.keys()
+                for item in planned.values()):
+            raise ValueError('Media prompts must use the pinned original character references')
+    rows = [inspect(root, item, evidence.get(key), reference_blobs) for key, item in planned.items()]
     counts = {status: sum(row['status'] == status for row in rows) for status in
               ('missing', 'invalid', 'review_pending', 'evidence_complete')}
     return {'counts': counts, 'unknown_provenance_ids': unknown, 'items': rows,

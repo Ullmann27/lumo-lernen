@@ -90,7 +90,7 @@ Map<String, Object> runScienceWorkshopChecks() {
       .where((guide) => guide.model != null)
       .map((guide) => guide.model!)
       .toList();
-  check(models.length == 16, 'nine original plus seven additional models');
+  check(models.length == 18, 'nine original, seven language and two fraction models');
   check(models.every((model) => model.isValid), 'all model metadata valid');
 
   for (final guide in additions) {
