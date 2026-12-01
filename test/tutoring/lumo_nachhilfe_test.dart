@@ -151,6 +151,37 @@ void main() {
     // QA C (5367f909): „Zehn voll, Rest vergessen“ – nur bis zum Zehner
     // gerechnet (6 + 8 → 10) – ist ebenfalls zehnerVergessen. Die übrigen
     // Muster bleiben unverändert.
+    test('Rückmeldung: Antwort 10 bekommt eigenen Satz, 4 den bisherigen',
+        () {
+      final sechsPlusAcht = NachhilfeAufgabe.addition(6, 8)!;
+      const bisher =
+          'Die volle Zehnerreihe ist wichtig. Wir machen sie zusammen voll.';
+      expect(
+          tutor.rueckmeldungFuer(
+              sechsPlusAcht, NachhilfeFehlermuster.zehnerVergessen, 10),
+          'Den Zehner hast du schon voll – super! Jetzt fehlt noch der Rest: noch 4.');
+      expect(
+          tutor.rueckmeldungFuer(
+              sechsPlusAcht, NachhilfeFehlermuster.zehnerVergessen, 4),
+          bisher);
+      expect(NachhilfeFehlermuster.zehnerVergessen.rueckmeldung, bisher);
+      // Rest konkret je Aufgabe.
+      expect(
+          tutor.rueckmeldungFuer(NachhilfeAufgabe.addition(8, 7)!,
+              NachhilfeFehlermuster.zehnerVergessen, 10),
+          'Den Zehner hast du schon voll – super! Jetzt fehlt noch der Rest: '
+          'noch 5.');
+      // Andere Muster und fehlende Antwort: unverändert.
+      for (final m in NachhilfeFehlermuster.values) {
+        if (m == NachhilfeFehlermuster.zehnerVergessen) continue;
+        expect(tutor.rueckmeldungFuer(sechsPlusAcht, m, 10), m.rueckmeldung);
+      }
+      expect(
+          tutor.rueckmeldungFuer(
+              sechsPlusAcht, NachhilfeFehlermuster.zehnerVergessen, null),
+          bisher);
+    });
+
     test('Antwort 10 beim Zehnerübergang: zehnerVergessen (6 + 8 u. a.)', () {
       final sechsPlusAcht = NachhilfeAufgabe.addition(6, 8)!;
       expect(tutor.erkenneFehler(sechsPlusAcht, 10),

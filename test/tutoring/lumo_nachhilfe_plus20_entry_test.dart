@@ -130,6 +130,12 @@ void main() {
       NachhilfeFehlermuster.zehnerVergessen,
       'Die volle Zehnerreihe ist wichtig. Wir machen sie zusammen voll.'
     ),
+    // QA C (5367f909): nur bis zum Zehner gerechnet → eigener Satz mit Rest.
+    (
+      10,
+      NachhilfeFehlermuster.zehnerVergessen,
+      'Den Zehner hast du schon voll – super! Jetzt fehlt noch der Rest: noch 4.'
+    ),
     (
       2,
       NachhilfeFehlermuster.rechenzeichen,

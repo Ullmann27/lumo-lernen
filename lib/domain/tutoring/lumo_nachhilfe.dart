@@ -610,6 +610,24 @@ class LumoNachhilfe {
     return NachhilfeFehlermuster.keines;
   }
 
+  /// Rückmeldung zum erkannten [fehler]. Hat das Kind beim Zehnerübergang
+  /// nur bis zum Zehner gerechnet (6 + 8 → 10), bekommt es einen eigenen Satz
+  /// mit dem konkreten Rest; sonst bleibt [NachhilfeFehlermusterInfo.rueckmeldung].
+  String rueckmeldungFuer(NachhilfeAufgabe aufgabe,
+      NachhilfeFehlermuster fehler, Object? antwort) {
+    final wert = antwort is int
+        ? antwort
+        : int.tryParse('${antwort ?? ''}'.trim());
+    if (fehler == NachhilfeFehlermuster.zehnerVergessen &&
+        aufgabe.typ == NachhilfeTyp.additionBis20 &&
+        aufgabe.zehnerUebergang &&
+        wert == 10) {
+      return 'Den Zehner hast du schon voll – super! Jetzt fehlt noch der '
+          'Rest: noch ${aufgabe.ergebnis - 10}.';
+    }
+    return fehler.rueckmeldung;
+  }
+
   /// Wählt den Weg, der zur erkannten Fehlvorstellung passt.
   /// [schonVersucht] überspringt Wege, die das Kind bereits gesehen hat.
   NachhilfeWeg wegFuer(

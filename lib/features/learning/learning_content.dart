@@ -1746,6 +1746,7 @@ class _LearningContentState extends State<LearningContent>
       builder: (_) => LumoNachhilfeScreen(
         aufgabe: aufgabe,
         fehler: fehler,
+        antwort: _lastGivenAnswer,
         startStufe: stufe,
         startWeg: startWeg,
         tutor: tutor,
