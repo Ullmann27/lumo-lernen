@@ -12,98 +12,187 @@
       "grade": 3,
       "title": "Bastelpapier",
       "asset": "assets/lumo_design/task_objects/story3d_k3_papier.webp",
-      "prompt": "Warm beleuchteter Basteltisch im Klassenzimmer. Geschlossene Papiermappen in Rot, Blau und Gelb; Papierbögen vollständig verdeckt. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO steht neben einem Basteltisch mit geschlossenen roten, blauen und gelben Papiermappen. Keine sichtbaren Papierbögen. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k3_sessel",
       "grade": 3,
       "title": "Sessel",
       "asset": "assets/lumo_design/task_objects/story3d_k3_sessel.webp",
-      "prompt": "Schultür zum Turnsaal, angeschnittener Sessel im Vordergrund; keine sichtbaren Sitzreihen, Tischgruppen oder zählbaren Personen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO zeigt auf die Tür zum Turnsaal. Kein zählbarer Sesselbestand, keine sichtbaren Tisch- oder Sitzreihen. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k3_sticker",
       "grade": 3,
       "title": "Sticker",
       "asset": "assets/lumo_design/task_objects/story3d_k3_sticker.webp",
-      "prompt": "Anna und Ben im altersgerechten österreichischen Schulalltag vergleichen geschlossene Stickeralben. Keine Stickerflächen oder zählbaren Sticker sichtbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO erklärt geschlossene Stickeralben auf einem Tisch. Anna und Ben werden nicht als Figuren dargestellt. Keine sichtbaren einzelnen Sticker. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_obstkiste",
       "grade": 4,
       "title": "Obstkisten",
       "asset": "assets/lumo_design/task_objects/story3d_k4_obstkiste.webp",
-      "prompt": "Obststand mit zugedeckten Kisten; keine einzelnen Äpfel oder Birnen erkennbar, auch keine bildlichen Mengenangaben. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO zeigt auf zugedeckte Obstkisten. Keine einzelnen Äpfel oder Birnen erkennbar. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_sterne",
       "grade": 4,
       "title": "Papiersterne",
       "asset": "assets/lumo_design/task_objects/story3d_k4_sterne.webp",
-      "prompt": "Bastelwerkstatt mit geschlossenem Behälter für fertige Sterne; keine zählbaren Sterne oder Bastelmaterialmengen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO steht in der Bastelwerkstatt neben einem geschlossenen neutralen Behälter. Keine sichtbaren Sterne, auch nicht als Dekoration. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_flaschen",
       "grade": 4,
       "title": "Saftflaschen",
       "asset": "assets/lumo_design/task_objects/story3d_k4_flaschen.webp",
-      "prompt": "Ein Getränkestand beim Schulfest mit verdeckten Getränkekisten; keine Flaschen, Stückzahlen oder zählbaren Kistenreihen sichtbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO steht am Schulfest-Getränkestand mit vollständig verhüllten Getränkekisten. Keine Flaschen oder zählbaren Kistenreihen sichtbar. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_sportfest",
       "grade": 4,
       "title": "Sportfest",
       "asset": "assets/lumo_design/task_objects/story3d_k4_sportfest.webp",
-      "prompt": "Sportplatz mit Startlinie und Zielbereich. Teilnehmergruppen bleiben außerhalb des Bildausschnitts; keine zählbaren Kinder oder Gruppen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO zeigt als Lernbegleiter am Rand eines leeren Sportplatzes auf die Ziellinie. Keine Teilnehmer oder Gruppen. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_einkauf",
       "grade": 4,
       "title": "Einkauf",
       "asset": "assets/lumo_design/task_objects/story3d_k4_einkauf.webp",
-      "prompt": "Tim an der Kassa im Papiergeschäft, Einkauf in einem geschlossenen Sackerl. Keine sichtbaren Preise, Mengen oder Ziffern. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO zeigt an der Kassa im Papiergeschäft auf ein geschlossenes Sackerl. Tim wird nicht als Figur dargestellt. Keine sichtbaren Preise, Ziffern oder zählbaren Hefte. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_karten",
       "grade": 4,
       "title": "Sammelkarten",
       "asset": "assets/lumo_design/task_objects/story3d_k4_karten.webp",
-      "prompt": "Kinder am Tisch mit geschlossenem Kartenetui. Keine sichtbaren Einzelkarten, Anzahl der Kinder nicht vollständig erkennbar. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO erklärt ein geschlossenes Kartenetui auf einem Tisch. Keine weiteren Figuren oder sichtbaren Karten. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "k4_zug",
       "grade": 4,
       "title": "Zug",
       "asset": "assets/lumo_design/task_objects/story3d_k4_zug.webp",
-      "prompt": "Bahnsteig mit angeschnittenem Zug und geöffnetem Einstiegsbereich. Keine vollständige Waggonreihe oder zählbare Fahrgäste, keine Zahlen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "LUMO steht am Bahnsteig vor einem angeschnittenen Zug. Keine erkennbaren Fahrgäste, vollständigen Waggonreihen, Ziffern oder Preise. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "q1_apfelgarten",
       "grade": 1,
       "title": "Apfelgarten",
       "asset": "assets/lumo_design/quest_scenes/q1_apfelgarten.webp",
-      "prompt": "Original-LUMO im warmen Apfelgarten. Früchte durch Blätter verdeckt, keine zählbaren Aufgabengegenstände. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "Original-LUMO im warmen Apfelgarten. Früchte durch Blätter verdeckt, keine zählbaren Aufgabengegenstände. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "q2_baeckerei",
       "grade": 2,
       "title": "Bäckerei",
       "asset": "assets/lumo_design/quest_scenes/q2_baeckerei.webp",
-      "prompt": "Original-LUMO in einer gemütlichen Bäckerei, Gebäck in geschlossenem Brotkorb, keine zählbaren Stücke. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "Original-LUMO in einer gemütlichen Bäckerei, Gebäck in geschlossenem Brotkorb, keine zählbaren Stücke. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "q3_schatzhoehle",
       "grade": 3,
       "title": "Schatzhöhle",
       "asset": "assets/lumo_design/quest_scenes/q3_schatzhoehle.webp",
-      "prompt": "Original-LUMO mit Laterne in einer freundlichen, warm beleuchteten Schatzhöhle; Schatz in geschlossener Truhe. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "Original-LUMO mit Laterne in einer freundlichen, warm beleuchteten Schatzhöhle; Schatz in geschlossener Truhe. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     },
     {
       "id": "q4_sternenflug",
       "grade": 4,
       "title": "Sternenflug",
       "asset": "assets/lumo_design/quest_scenes/q4_sternenflug.webp",
-      "prompt": "Original-LUMO im Cockpit eines Raumschiffs, diffuse Sternennebel statt einzelner zählbarer Sterne, keine Zahlenanzeigen. Einheitlicher hochwertiger 3D-Animationsfilm-Look nach den bestehenden LUMO-Szenen; warmes Licht, klarer Fokus, kindgerecht, ohne Schrift, Wasserzeichen oder Marken Dritter. 4:3-Komposition. Bei LUMO-Szenen verbindlich die vorhandene Originalfigur als Referenz verwenden."
+      "prompt": "Original-LUMO im Cockpit eines Raumschiffs, diffuse Sternennebel statt einzelner zählbarer Sterne, keine Zahlenanzeigen. VERBINDLICHE IDENTITÄT: Verwende die tatsächlich angehängten Originaldateien fox_avatar.png und fox_point_side.png als Bildreferenzen, niemals nur eine Textbeschreibung. Genau derselbe orange-weiße LUMO-Fuchs mit braunen Augen, blauer Fliegerbrille, dunkelblauer Jacke, cyanfarbenem L, charakteristischer Schnauze, Ohren, Pfoten und buschigem Schweif. Keine Menschen, keine anderen Figuren, keine Ersatzmaskottchen, keine Änderung der Identität, Kleidung oder Proportionen. LUMO ist der Lernbegleiter, nicht eine zählbare Menge der Rechnung. Warmer hochwertiger 3D-Animationsfilm-Look; keine Schrift, keine Wasserzeichen, keine Marken Dritter; 4:3.",
+      "reference_files": [
+        "assets/lumo_design/fox/fox_avatar.png",
+        "assets/lumo_design/fox/fox_point_side.png"
+      ],
+      "requires_identity_review": true
     }
-  ]
+  ],
+  "identity_policy": {
+    "required": true,
+    "reference_commit": "d36e2432f07cae6dff2833a17ba4664c944fba57",
+    "reference_files": [
+      {
+        "path": "assets/lumo_design/fox/fox_avatar.png",
+        "git_blob_sha": "2528db26b4288d89e905c03ec1015ac7b8798538"
+      },
+      {
+        "path": "assets/lumo_design/fox/fox_point_side.png",
+        "git_blob_sha": "233ba2e28ad008769b2051560d0ea04e201f425a"
+      }
+    ],
+    "reference_images_must_be_attached": true,
+    "allow_humans": false,
+    "allow_other_characters": false,
+    "manual_identity_review_required": true,
+    "description": "Original-LUMO in jedem neu produzierten Lernmotiv. Keine Neugenerierung ohne tatsächliche Originalreferenzen und genehmigtes Creditbudget."
+  }
 }

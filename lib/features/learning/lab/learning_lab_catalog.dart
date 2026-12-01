@@ -133,10 +133,10 @@ class LabProblem {
     if (mode == LabMode.bridge) {
       final number = int.tryParse(input);
       if (number == start) return 'start_instead_of_sum';
+      if (number == 10) return 'remainder_missing';
       if (number == start + addend - 1 || number == start + addend + 1) {
         return 'one_off';
       }
-      if (number == 10) return 'remainder_missing';
     }
     if (mode == LabMode.fraction) {
       final parts = input.replaceAll(' ', '').split('/');
@@ -197,6 +197,7 @@ class LabCatalog {
       _bridge(7, 6),
       _bridge(9, 5),
       _bridge(6, 6),
+      _bridge(8, 7),
     ]),
     LabTopic('words', 'Die Wortwerkstatt', 'Deutsch', 'Silben', 1, LabMode.word,
         'Wörter aus Sprechstücken bauen und selbst schreiben.', [

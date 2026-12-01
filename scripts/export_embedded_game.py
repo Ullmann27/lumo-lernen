@@ -203,10 +203,17 @@ GROUNDED_GATE_ALLOWED_REVISIONS = frozenset((
     '332307fafa2f68a1aa3667d81b7c90d3683c5c45',
     # Same independently verified gate bytes after bounded native QA/layout fixes.
     'ec702dad29def7ea3db6f62f2ead7b8ca6bca2bb',
-    # Compact menu recovery: entire native assets tree matches the verified 2112 source.
+    # 2111: identical trusted gate GLB, existing output checks mandatory.
+    'c1468c5bccabf61eae1cb50920d47f685f40180e',
+    # 2113: exact gate Git blob checked on the current native tree; SHA-256 checks stay mandatory.
+    'bf49931c0354a4b97c7b35b6dcfa682201c73cd7',
+    # 2113 native validator-only follow-up: the complete assets tree is identical.
+    'd406333c88fd9d4dd701b34ef15bbf46263110ac',
+    # Compact menu recovery: complete original assets tree unchanged.
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0',
     # Shared 2112/2113 track repair; identical original asset tree.
     'eaf73bcee7e65f8c2de7121e483e73f9871f0a93',
+    'b909e402bd202de0e8440fe2f40a3ca454209675',
     # Rendered menu regression only; verified original asset tree unchanged.
     '5e3e136ce99c2c44db27152b911281de4909200c',
 ))

@@ -15,9 +15,7 @@ String modelText(WidgetTester tester, String key) => tester
     .data!;
 
 void main() {
-  test(
-      'seven original model types still bind their nine original guides',
-      () {
+  test('seven original model types still bind their nine original guides', () {
     final originalIds = WorkshopModels.all.map((model) => model.id).toSet();
     final guides = WorkshopCatalog.guides.where((guide) =>
         guide.model != null && originalIds.contains(guide.model!.id));
@@ -29,27 +27,30 @@ void main() {
     expect(WorkshopModels.all.every((model) => model.isValid), isTrue);
     expect(WorkshopModels.all.map((model) => model.id).toSet().length, 9);
     expect(WorkshopCatalog.guides.where((guide) => guide.model != null).length,
-        16);
+        21);
     expect(WorkshopCatalog.guides.length, 238);
     expect(WorkshopModels.fraction.hasSameShare(6, 8), isTrue);
     expect(WorkshopModels.fraction.hasSameShare(3, 8), isFalse);
     expect(WorkshopModels.fraction.hasSameShare(0, 0), isFalse);
   });
 
-  test('clock has a moving hour hand and wraps forward and backward at twelve',
-      () {
+  test('clock keeps moving hands while the digital day wraps at 24 hours', () {
     final halfPastThree = WorkshopClockTime.fromMinutes(210);
-    expect(halfPastThree.digital, '3:30');
+    expect(halfPastThree.digital, '03:30');
     expect(halfPastThree.minuteTurns, .5);
     expect(halfPastThree.hourTurns, closeTo(3.5 / 12, .00001));
     expect(halfPastThree.hourTurns, isNot(3 / 12));
-    expect(WorkshopClockTime.fromMinutes(765 + 15).digital, '1:00');
-    expect(WorkshopClockTime.fromMinutes(60 - 15).digital, '12:45');
-    expect(WorkshopClockTime.fromMinutes(-15).digital, '11:45');
+    expect(WorkshopClockTime.fromMinutes(765 + 15).digital, '13:00');
+    expect(WorkshopClockTime.fromMinutes(60 - 15).digital, '00:45');
+    expect(WorkshopClockTime.fromMinutes(-15).digital, '23:45');
+    final afterNoon = WorkshopClockTime.fromMinutes(15 * 60 + 20);
+    expect(afterNoon.digital, '15:20');
+    expect(afterNoon.hour, 3);
+    expect(afterNoon.hourTurns, closeTo(200 / 720, .00001));
   });
 
   test(
-      'invalid token orders and unreachable clock targets fail metadata validation',
+      'invalid token orders and out-of-range clock times fail metadata validation',
       () {
     const tokens = WorkshopTokensModel(
       id: 'invalid-word',
@@ -66,8 +67,8 @@ void main() {
       startHour: 3,
       startMinute: 0,
       targetHour: 3,
-      targetMinute: 1,
-      targetExplanation: 'Nicht in Viertelstundenschritten erreichbar.',
+      targetMinute: 60,
+      targetExplanation: 'Die Minute liegt außerhalb der Uhr.',
     );
     expect(tokens.isValid, isFalse);
     expect(clock.isValid, isFalse);
@@ -281,24 +282,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-      'clock taps update both actual hand values and the displayed time',
-      (tester) async {
+  testWidgets('original half past three exercise remains playable', (tester) async {
     await mountWorkshopModel(tester, WorkshopModels.clock);
+    expect(modelText(tester, 'workshop-clock-digital'), '03:00');
     await workshopTap(tester, 'workshop-clock-plus-quarter');
     await workshopTap(tester, 'workshop-clock-plus-quarter');
+    expect(modelText(tester, 'workshop-clock-digital'), '03:30');
+    expect(find.byKey(const ValueKey('workshop-clock-target')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'clock face sets exact minutes and existing minute/hour controls still work',
+      (tester) async {
+    await mountWorkshopModel(tester, WorkshopModels.clockPrecision);
+    expect(modelText(tester, 'workshop-clock-digital'), '15:00');
+    await workshopTap(tester, 'workshop-clock-plus-minute');
+    expect(modelText(tester, 'workshop-clock-digital'), '15:01');
+    await workshopTap(tester, 'workshop-clock-minus-minute');
+    expect(modelText(tester, 'workshop-clock-digital'), '15:00');
+    await workshopTap(tester, 'workshop-clock-plus-quarter');
+    expect(modelText(tester, 'workshop-clock-digital'), '15:15');
+    await workshopTap(tester, 'workshop-clock-minus-quarter');
+    expect(modelText(tester, 'workshop-clock-digital'), '15:00');
+    final dial = tester
+        .getRect(find.byKey(const ValueKey('workshop-clock-face-interactive')));
+    await tester
+        .tapAt(dial.center + Offset(dial.width * .31, dial.height * .18));
+    await tester.pumpAndSettle();
     final face =
         tester.widget<WorkshopClockFace>(find.byType(WorkshopClockFace));
-    expect(face.time.digital, '3:30');
-    expect(face.time.minuteTurns, .5);
-    expect(face.time.hourTurns, closeTo(3.5 / 12, .00001));
-    expect(modelText(tester, 'workshop-clock-digital'), '3:30');
+    expect(face.time.digital, '15:20');
+    expect(face.time.minuteTurns, closeTo(20 / 60, .00001));
+    expect(face.time.hourTurns, closeTo(200 / 720, .00001));
+    expect(modelText(tester, 'workshop-clock-digital'), '15:20');
     expect(find.textContaining('zwischen 3 und 4'), findsOneWidget);
     expect(find.byKey(const ValueKey('workshop-clock-target')), findsOneWidget);
     await workshopTap(tester, 'workshop-clock-minus-hour');
-    expect(modelText(tester, 'workshop-clock-digital'), '2:30');
+    expect(modelText(tester, 'workshop-clock-digital'), '14:20');
     await workshopTap(tester, 'workshop-model-reset');
-    expect(modelText(tester, 'workshop-clock-digital'), '3:00');
+    expect(modelText(tester, 'workshop-clock-digital'), '15:00');
     expect(tester.takeException(), isNull);
   });
 

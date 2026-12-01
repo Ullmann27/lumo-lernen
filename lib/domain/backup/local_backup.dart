@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import '../../core/app_settings.dart';
 import '../../core/reward_wallet_repository.dart';
 import '../../features/journal/journal_repository.dart';
+import '../../features/story/stellar_crystal_progress_store.dart';
 import '../logic/logic_learning_profile.dart';
 import '../logic/trail_puzzle.dart';
 
@@ -180,6 +181,10 @@ class LocalBackupPolicy {
         throw const FormatException(
             'Ein Pfotenpfad-Spielstand ist dem falschen Kinderprofil zugeordnet.');
       }
+    }
+    for (final key in prefs.keys) {
+      if (!key.startsWith(StellarCrystalProgressStore.preferencePrefix)) continue;
+      StellarCrystalProgressStore.validateBackupEntry(key, document(key));
     }
     if (prefs.containsKey('lumo_active_profile')) {
       final value = document('lumo_active_profile');

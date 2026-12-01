@@ -9,6 +9,8 @@
 // eine Quest-Karte oeffnet den bestehenden LumoStoryReaderScreen direkt.
 // Filter: Quests passend zur Klassenstufe des Kindes (+/- 1 Klasse).
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
@@ -17,6 +19,7 @@ import '../../core/lumo_quest_library.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'lumo_story_reader_screen.dart';
 import 'stellar_crystal_adventure.dart';
+import 'stellar_crystal_graph.dart';
 import 'stellar_observatory_graph.dart';
 
 class LumoQuestHubScreen extends StatelessWidget {
@@ -93,9 +96,8 @@ class LumoQuestHubScreen extends StatelessWidget {
                   '$grade. Klasse · Wähle deinen Weg und sammle drei Kristalle.',
                   style: const TextStyle(color: Color(0xFFD4EAF5))),
                 trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => LumoStellarCrystalAdventure(grade: grade),
-                )),
+                onTap: () => _openStellarMission(
+                    context, grade, stellarCrystalMission),
               ),
             ),
             const SizedBox(height: 12),
@@ -111,10 +113,8 @@ class LumoQuestHubScreen extends StatelessWidget {
                   '$grade. Klasse · Muster, Formen, Zeit und kluge Hinweise.',
                   style: const TextStyle(color: Color(0xFFD4EAF5))),
                 trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => LumoStellarCrystalAdventure(
-                    grade: grade, mission: stellarObservatoryMission),
-                )),
+                onTap: () => _openStellarMission(
+                    context, grade, stellarObservatoryMission),
               ),
             ),
             const SizedBox(height: 12),
@@ -149,6 +149,42 @@ class LumoQuestHubScreen extends StatelessWidget {
       ), // close ListView
       ), // close LumoMagicBackground
     );
+  }
+
+  void _openStellarMission(
+      BuildContext context, int grade, StellarMission mission) {
+    unawaited(_resolveAndOpenStellarMission(context, grade, mission));
+  }
+
+  Future<void> _resolveAndOpenStellarMission(
+      BuildContext context, int grade, StellarMission mission) async {
+    try {
+      final owner = await appState.captureLearningProfile();
+      if (!context.mounted || !appState.canUseLearningLease(owner)) return;
+      await appState.prepareLearningLease(owner);
+      if (!context.mounted || !appState.isCurrentLearningLease(owner) ||
+          appState.backupBusy || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+        return;
+      }
+      unawaited(Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => LumoStellarCrystalAdventure(
+            grade: grade,
+            mission: mission,
+            profileId: owner.studentId,
+            appState: appState,
+            owner: owner,
+          ),
+        ),
+      ));
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('Das Kinderprofil konnte nicht geladen werden.'),
+        ),
+      );
+    }
   }
 
   Widget _intro(int grade) {

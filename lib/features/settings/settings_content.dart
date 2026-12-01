@@ -163,7 +163,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     if (mounted) setState(() => _saving = false);
   }
 
-  Future<void> _saveMissionSettings(AppSettings next) async {
+  Future<void> _saveLearningSettings(AppSettings next) async {
     if (_saving) return;
     setState(() => _saving = true);
     try {
@@ -361,6 +361,12 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         _updateInfo = info;
         _updateError = info.error;
       });
+      if (info.managedByDirect) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(AppUpdateService.directUpdateInstructions)),
+        );
+        return;
+      }
       if (info.managedBySamsung) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -656,7 +662,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                           'Optional: Erst die drei Lernstationen abschließen. '
                           'Auch richtig gelöste Aufgaben mit Hilfe zählen.',
                       value: _settings.requireDailyMissionForGames,
-                      onChanged: (value) => _saveMissionSettings(_settings
+                      onChanged: (value) => _saveLearningSettings(_settings
                           .copyWith(requireDailyMissionForGames: value)),
                     ),
                     const SizedBox(height: 10),
@@ -671,7 +677,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                             selected: _settings.missionTasksPerStation == count,
                             onSelected: _saving
                                 ? null
-                                : (_) => _saveMissionSettings(_settings
+                                : (_) => _saveLearningSettings(_settings
                                     .copyWith(missionTasksPerStation: count)),
                           ),
                       ],
@@ -679,7 +685,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     const SizedBox(height: 12),
                     _DailyGoalSelector(
                       value: _settings.dailyGoal,
-                      onChanged: (v) => _save(_settings.copyWith(dailyGoal: v)),
+                      onChanged: (v) => _saveLearningSettings(
+                          _settings.copyWith(dailyGoal: v)),
                     ),
                     const SizedBox(height: 12),
                     _ModeSelector(
@@ -2001,6 +2008,7 @@ class _AppUpdateCard extends StatelessWidget {
     final hasUpdate = info?.available == true;
     final playManaged = info?.managedByPlay == true;
     final samsungManaged = info?.managedBySamsung == true;
+    final directManaged = info?.managedByDirect == true;
     const familyPreview = AppUpdateService.isFamilyPreview;
     // Wenn Update verfuegbar: gruener Akzent. Sonst: orange wie der Rest.
     final accent = hasUpdate ? const Color(0xFF22C55E) : LumoColors.orange;
@@ -2063,7 +2071,9 @@ class _AppUpdateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      samsungManaged
+                      directManaged
+                          ? 'Aktualisierungen über den Kaufkanal'
+                          : samsungManaged
                           ? 'Aktualisierungen über den Galaxy Store'
                           : playManaged
                               ? 'Aktualisierungen über Google Play'
@@ -2083,7 +2093,9 @@ class _AppUpdateCard extends StatelessWidget {
                     Text(
                       info == null
                           ? 'Aktuell: Build ${AppUpdateService.currentBuildNumber} (${AppUpdateService.currentVersionName})'
-                          : samsungManaged
+                          : directManaged
+                              ? AppUpdateService.directUpdateInstructions
+                              : samsungManaged
                               ? AppUpdateService.samsungUpdateInstructions
                               : playManaged
                                   ? 'Google Play prüft, ob ein Update verfügbar ist.'
@@ -2169,7 +2181,7 @@ class _AppUpdateCard extends StatelessWidget {
                     ? progress != null
                         ? 'Lade Update…'
                         : 'Prüfe…'
-                    : samsungManaged
+                    : (samsungManaged || directManaged)
                         ? 'Update-Hinweis anzeigen'
                         : playManaged
                             ? 'Google Play öffnen'

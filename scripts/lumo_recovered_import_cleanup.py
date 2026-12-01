@@ -45,18 +45,33 @@ NATIVE_ALLOWED_REVISIONS = frozenset((
     # Final continuation: the exact originals remain byte-identical.
     # See native-2108-continuation-binding.json; no new cleanup paths.
     'fcf371340b027d232197c82fdc7765d93cc39575',
-    # Compact menu recovery: verified original resources unchanged.
+    # 2111: four exact original Git blobs verified (see 2111-source-binding.json).
+    'c1468c5bccabf61eae1cb50920d47f685f40180e',
+    # 2113: the same four original blobs were read from the exact current tree; no new cleanup paths.
+    'bf49931c0354a4b97c7b35b6dcfa682201c73cd7',
+    # 2113 validator-only follow-up: the complete assets tree is identical.
+    'd406333c88fd9d4dd701b34ef15bbf46263110ac',
+    # Compact menu recovery: complete original assets tree unchanged.
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0',
     # Shared 2112/2113 track repair; identical original asset tree.
     'eaf73bcee7e65f8c2de7121e483e73f9871f0a93',
+    'b909e402bd202de0e8440fe2f40a3ca454209675',
     '5e3e136ce99c2c44db27152b911281de4909200c',
 ))
 PINNED_ACTOR_IMPORT_IDENTITIES = {
     '5e3e136ce99c2c44db27152b911281de4909200c': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    'b909e402bd202de0e8440fe2f40a3ca454209675': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'eaf73bcee7e65f8c2de7121e483e73f9871f0a93': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     'fcfef4b398e876bc0c7a0805d671e46e1e1681c0': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    'd406333c88fd9d4dd701b34ef15bbf46263110ac': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    'bf49931c0354a4b97c7b35b6dcfa682201c73cd7': (
+        1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    'c1468c5bccabf61eae1cb50920d47f685f40180e': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
     '8bb33fd06775b6bc00445ed3f3fa9c0c24631140': (
         1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),

@@ -99,6 +99,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g1-continuity-zahlenstrahl",
+    model: WorkshopNumberLineModel(
+      id: 'vier-einerspruenge', title: 'Vier Sprünge von der Zwei',
+      instruction: 'Tippe jeweils auf die nächste Zahl oder gehe mit den Tasten vor. Jeder Bogen zählt als ein Sprung.',
+      start: 2, change: 4, maximum: 10, unitHops: true,
+    ),
     grade: 1,
     subject: "Mathematik",
     unit: "Zahlenstrahl",
@@ -898,6 +903,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-continuity-minus20",
+    model: WorkshopNumberLineModel(
+      id: 'rueckweg-ueber-zehn', title: 'Von der 15 über die Zehn',
+      instruction: 'Gehe acht Schritte zurück: erst bis zur Zehn, dann den Rest. Die Bögen zeigen deinen Weg.',
+      start: 15, change: -8,
+    ),
     grade: 2,
     subject: "Mathematik",
     unit: "Minus bis 20",
@@ -1697,6 +1707,14 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-brueche-vorbereitung",
+    model: WorkshopFractionModel(
+      id: "pizza-viertel",
+      title: "Eine Pizza, gleich große Stücke",
+      instruction: "Markiere drei von vier Stücken. Halbiere jedes Stück: Was bleibt gleich? Was ändert sich?",
+      numerator: 3,
+      denominator: 4,
+      divisions: [4, 6, 8],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Brüche Vorbereitung",
@@ -2167,6 +2185,14 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-brueche-erweitern",
+    model: WorkshopFractionModel(
+      id: "drittel-in-sechstel",
+      title: "Aus Dritteln werden Sechstel",
+      instruction: "Markiere zwei Drittel. Wie viele Sechstel bedecken dieselbe Fläche? Halbiere jedes Stück und prüfe deine Vermutung.",
+      numerator: 2,
+      denominator: 3,
+      divisions: [3, 6],
+    ),
     grade: 4,
     subject: "Mathematik",
     unit: "Brüche erweitern",
@@ -2214,6 +2240,7 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-zeit-dauer",
+    model: WorkshopModels.clockPrecision,
     grade: 4,
     subject: "Mathematik",
     unit: "Zeit Minuten und Stunden",

@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-01",
+  "provider": "Higgsfield",
+  "model": "gpt_image_2_6",
+  "approved_credits": 10,
+  "observed_credits_before": 95,
+  "observed_credits_after": 85,
+  "charged_credits": 10,
+  "production_approved": false,
+  "reason": "Benutzer hat die fehlende Originalfigur unmittelbar beanstandet. Keine Aktivierung, keine weiteren bezahlten Aufträge.",
+  "items": [
+    {
+      "id": "k3_papier",
+      "job_id": "5cc79de4-4ca3-4158-9541-bd9fcef39499",
+      "archive": "docs/learning_media/rejected_20261201/k3_papier.webp",
+      "optimized_git_blob_sha": "93faff89966ddf74596b09327a35c77790e6d6a0",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 75280,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Fuchs fehlt; Umgebung ohne Menschen"
+    },
+    {
+      "id": "k3_sessel",
+      "job_id": "08dea5f2-5d3d-471a-8117-298ba089b58b",
+      "archive": "docs/learning_media/rejected_20261201/k3_sessel.webp",
+      "optimized_git_blob_sha": "08dabb4d980747df0e4c254215e7c75e9c49f325",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 55024,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Fuchs fehlt; Turnsaal-Hintergrund"
+    },
+    {
+      "id": "k3_sticker",
+      "job_id": "3b4c1a27-a5a0-4a7f-bc34-eff39962c17d",
+      "archive": "docs/learning_media/rejected_20261201/k3_sticker.webp",
+      "optimized_git_blob_sha": "362ac8b1b0d08b55f1e888d4ef157bb627716f31",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 96370,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figuren statt LUMO"
+    },
+    {
+      "id": "k4_obstkiste",
+      "job_id": "c2f43491-3f8d-4b5a-ab96-74a38522d8c3",
+      "archive": "docs/learning_media/rejected_20261201/k4_obstkiste.webp",
+      "optimized_git_blob_sha": "8e3c0c9e95ed459e5c395924dae738131712eb4f",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 128250,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figur statt LUMO"
+    },
+    {
+      "id": "k4_sterne",
+      "job_id": "70ad60f3-862b-402d-9570-06374e7a92f3",
+      "archive": "docs/learning_media/rejected_20261201/k4_sterne.webp",
+      "optimized_git_blob_sha": "3ebcce925d24f8e528f32decb564110fb31e541c",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 100280,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figur statt LUMO; sichtbare Sterne"
+    },
+    {
+      "id": "k4_flaschen",
+      "job_id": "841305a1-2480-48a9-9096-9f4a66095bdf",
+      "archive": "docs/learning_media/rejected_20261201/k4_flaschen.webp",
+      "optimized_git_blob_sha": "085cd70f5867b0802560ee9d81f9261747700079",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 112006,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figuren statt LUMO"
+    },
+    {
+      "id": "k4_sportfest",
+      "job_id": "ccc86c4e-b1b5-4f5a-8461-15249900251d",
+      "archive": "docs/learning_media/rejected_20261201/k4_sportfest.webp",
+      "optimized_git_blob_sha": "a9f82323a1f3be443899f1c194f6d3d8dad04ae4",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 129466,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Fuchs fehlt; leerer Sportplatz"
+    },
+    {
+      "id": "k4_einkauf",
+      "job_id": "4dd27752-823f-44ce-9d9b-890a6cb9b799",
+      "archive": "docs/learning_media/rejected_20261201/k4_einkauf.webp",
+      "optimized_git_blob_sha": "ae9b27b9651cefb7519060bb787030e3a30d3f7b",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 98232,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figuren statt LUMO"
+    },
+    {
+      "id": "k4_karten",
+      "job_id": "d231a124-6fe4-41c3-92bd-1692499e0843",
+      "archive": "docs/learning_media/rejected_20261201/k4_karten.webp",
+      "optimized_git_blob_sha": "d133b8dc9d1bf2f8269eff21479bafc527e1c092",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 91246,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Menschliche Figuren statt LUMO; zählbare Kindergruppe"
+    },
+    {
+      "id": "k4_zug",
+      "job_id": "ffc4c379-c14e-48ed-af58-e85530658f18",
+      "archive": "docs/learning_media/rejected_20261201/k4_zug.webp",
+      "optimized_git_blob_sha": "fea504e8fe26194db9dbca31588b334554eb2b40",
+      "size": [
+        768,
+        576
+      ],
+      "bytes": 100568,
+      "quality": 90,
+      "identity_pass": false,
+      "review_status": "rejected_for_production",
+      "reason": "Fuchs fehlt; Bahnsteig-Hintergrund"
+    }
+  ]
+}
