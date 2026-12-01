@@ -371,6 +371,54 @@ void main() {
     });
   });
 
+  group('QuantityBridgeBoard-Einflug (opt-in)', () {
+    Finder moving() => find.descendant(
+        of: find.byType(LumoTaskReveal),
+        matching: find.byType(FractionalTranslation));
+
+    Future<void> board(WidgetTester tester, {required bool motion}) async {
+      var moved = 0;
+      await tester.pumpWidget(_host(StatefulBuilder(
+          builder: (context, setState) => QuantityBridgeBoard(
+                start: 8,
+                addend: 7,
+                moved: moved,
+                motion: motion,
+                onChanged: (v) => setState(() => moved = v),
+              ))));
+    }
+
+    testWidgets('ohne motion unverändert (Lernlabor, Bestand)', (tester) async {
+      await board(tester, motion: false);
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.byType(LumoTaskReveal), findsNothing);
+    });
+
+    testWidgets('mit motion: Plättchen gleiten ein, verschobener Stein auch',
+        (tester) async {
+      await board(tester, motion: true);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(moving(), findsWidgets);
+      await tester.pumpAndSettle();
+      expect(moving(), findsNothing);
+      await _tapKey(tester, 'quantity-add');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(moving(), findsOneWidget, reason: 'der neue Stein gleitet ein');
+      await tester.pumpAndSettle();
+      expect(moving(), findsNothing);
+      expect(find.byKey(const ValueKey('quantity-placed-0')), findsOneWidget);
+    });
+
+    testWidgets('System „Animationen entfernen“ schaltet den Einflug ab',
+        (tester) async {
+      await tester.pumpWidget(_host(
+          QuantityBridgeBoard(
+              start: 8, addend: 7, moved: 1, motion: true, onChanged: (_) {}),
+          disableAnimations: true));
+      expect(find.byType(LumoTaskReveal), findsNothing);
+    });
+  });
+
   group('Anschluss an die Lernwerkstatt (#575)', () {
     testWidgets('Führung „Plus bis 20“ zeigt den Ablauf über der Übung',
         (tester) async {
