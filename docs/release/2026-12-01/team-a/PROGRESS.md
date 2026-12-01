@@ -94,8 +94,93 @@ erste fehlgeschlagene Lauf bleibt vollständig als solcher erhalten. Die
 ausgeschlossenen PNGs werden nicht als Android-Storeaufnahmen dargestellt.
 Weitere unabhängige Werkzeug-/Produktionsbelege sind getrennt archiviert.
 
-Als Nächstes: eingefrorene gemeinsame Flutterprüfung, vollständige Analyse und
-verbindliche weitere Tests, originaler vollständiger nativer Kandidat, erst
-danach neuer Hostpin und Versionsvergabe sowie die vorhandenen Paketbauer.
-Die drei abschließenden Gesamtabnahmen setzen den tatsächlichen Kandidaten
-voraus und sind weiterhin nicht begonnen.
+## Nachgewiesene Fortsetzung bis 05:05 UTC
+
+Die ursprüngliche 44-Dateien-Auswahl bestand auf `60a511ee…` vollständig:
+328 sichtbare Fälle, null Fehler, null Skips, Exit 0 und finales
+`done.success=true`, 80,657 Sekunden. Alle 1.929 gebundenen Dateien blieben
+unverändert. Die sieben gesicherten Bilder sind Flutter-Hostdarstellungen,
+keine Android- oder Storeaufnahmen.
+
+Anschließend wurde der originale vollständige Einstieg
+`bash scripts/portable-android.sh tests` tatsächlich ausgeführt. Er endete nach
+311,701 Sekunden mit Exit 1; alle 10.009 Quelldateien blieben unverändert.
+Pub-Auflösung und 35 Proxytests bestanden. Die Pythonstufe führte 1.389 Fälle
+aus, meldete einen Fehlerfall, zehn Ausführungsfehler und drei Skips und stoppte
+den vollständigen Einstieg korrekt vor den nachfolgenden Prüfungen.
+
+Neun Ausführungsfehler betrafen den zu langen temporären Unix-Socketpfad des
+äußeren Laufbeobachters. Mit einem privaten kürzeren Pfad bestanden zwölf der
+15 unveränderten Console-Fälle; drei scheitern jetzt am tatsächlichen
+`PermissionError: Operation not permitted` bereits beim Anlegen eines
+AF_UNIX-Sockets. Es wurden weder Prüfungen übersprungen noch Quellcode oder
+Assertions dafür abgeschwächt. Die Ursache ist eine konkrete Laufzeitgrenze,
+keine nachgewiesene bestandene Console-Abnahme.
+
+Die zwei JSON/JVM-Fehler wurden auf die fehlende explizite Bindung des
+vorhandenen Original-JARs zurückgeführt. Mit dessen geprüfter SHA-256 bestanden
+die vier ursprünglichen Fälle in 11,575 Sekunden, einschließlich echter
+Android-36-API-Kompilierung und 50 beziehungsweise 81 synthetischen
+JVM-Grenzprüfungen. Das belegt keine Mikrofon- oder Wiedergabelaufzeit auf
+Android. Die drei vollständigen Suite-Skips sind noch gesondert zu schließen.
+
+### Neue Produktänderungen dieses Checkpoints
+
+- Eine lokale, verständliche Datenseite ist vor der Profilanlage und aus den
+  Einstellungen erreichbar. Sie beschreibt lokale Lernstände, die feste
+  KI-Sperre, gerätelokale Spracheingabe, mögliche ML-Kit-Diagnosedaten,
+  bewusste Exporte sowie die Grenzen eines lokalen Resets. Sie öffnet keine
+  Webseite und fordert keine Berechtigung an. Fehlende öffentliche Betreiber-
+  und Kontaktdaten werden nicht erfunden; eine vollständige öffentliche
+  Datenschutzerklärung bleibt eine Veröffentlichungsvoraussetzung.
+- Die Lern-App sperrt Kart-Internet- und LAN-Verbindungen unveränderlich,
+  unabhängig von alten gespeicherten Freigaben. Der Startvertrag übergibt
+  weder aktive Serveradresse noch Profilnamen. Einstellungen und Spielstände
+  bleiben gespeichert. Die UI zeigt die tatsächliche Sperre.
+- Die passende native Sperre und neutrale Exportnamen für alte Geisterrennen
+  werden getrennt ergänzt. Der Hostpatch allein ist keine vollständige
+  Netzwerk- oder Spielefreigabe.
+
+Alle fünf betroffenen Flutterdateien bestanden gemeinsam: 37 Fälle, null
+Fehler und Skips, Exit 0, finales `done.success=true`, 9,954 Sekunden. Die
+Datenseite wurde außerdem bei 320×640 mit zweifacher Schriftgröße sowie bei
+360×800 und 840×1100 geprüft; die gesicherten Bilder zeigen Host-Widgetläufe.
+Alle 1.467 gebundenen Quelldateien blieben während dieser Prüfungen unverändert.
+Zwei getrennte lesende Gegenprüfungen fanden keinen zusätzlichen konkreten
+Host-Policyfehler; sie ersetzen keine Ausführung der finalen APK.
+
+### Native Produktion und Werkzeuge
+
+Der originale vollständige a21-Produzent mit unveränderter Godot-4.6.3-Engine
+erzeugte tatsächlich eine PCK mit 479.120.216 Bytes und SHA-256
+`931ad8149f1f3ff1fc3d20970999726588dddd65bc4dd3b03e3895b045643dea`.
+Alle 28 PCK-Bootprüfungen bestanden; Quell- und Ressourcenbindung wurden
+bestätigt. Datei und Metadaten wurden gesichert und vollständig unabhängig
+zurückgeladen und gehasht. Die 49 geforderten Providerprüfungen sind damit
+ausdrücklich noch nicht erfüllt. Nach den geplanten nativen Änderungen muss
+der echte Produzent einen neuen gebundenen Kandidaten erzeugen.
+
+Die lokale native Gesamtsuite fand außerdem zwei veraltete statische
+Prüfhelfer-Pins und einen mit Signal 9 beendeten Kart-Test. Der unveränderte
+isolierte Kart-Test bestand anschließend in 22,651 Sekunden innerhalb seines
+originalen 120-Sekunden-Limits. Sein tatsächlicher RSS-Bedarf lag bei ungefähr
+2,2 GiB. Die Ursache des früheren Signals ist nicht bewiesen; die gesamte
+native Suite ist dadurch nicht nachträglich bestanden.
+
+Android SDK 34 und 35 sowie CMake 3.22.1 wurden über das originale sdkmanager
+ergänzt. SDK 36, NDK 28.2, Gradle 9.1 und das genaue Godot-AAR waren bereits
+vorhanden. Bestehende Lizenzdateien wurden unverändert wiederverwendet.
+Eine Xvfb-Grafikprüfung konnte noch keine nutzbare Anzeige öffnen.
+
+`evidence/HOST_PRIVACY_KART_ARCHIVE.json` bindet 36 verlustfrei zurückgeprüfte
+Dateien mit Originalprotokollen, Quelldigests, tatsächlichen Fehlern,
+Korrekturbelegen, Gegenprüfungen und Hostdarstellungen. Das Archiv und die
+vorherigen Fehllaufarchive behalten ihre historischen Quellbezüge.
+
+Als Nächstes: die nach dem fehlgeschlagenen Originaleinstieg noch nicht
+ausgeführten Android-QA-, Inhalts-, Repair-Guard-, Analyse- und vollständigen
+Flutterprüfungen einzeln unter unveränderten Bedingungen ausführen; den
+gesonderten Samsungkanal und die nativen Korrekturen integrieren; danach
+neuen Pin und Version festlegen und die tatsächlichen Paketbauer ausführen.
+Der Originalgesamteinstieg bleibt bis zum echten erfolgreichen Durchlauf
+offen. Die drei abschließenden Gesamtabnahmen sind weiterhin nicht begonnen.

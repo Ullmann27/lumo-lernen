@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_settings.dart';
+import '../../core/lumo_external_service_policy.dart';
 
-/// Adult-only setup. Opening this card never connects to the game relay.
+/// Shows the effective game-network policy without changing saved preferences.
 class KartOnlineSettingsCard extends StatefulWidget {
   const KartOnlineSettingsCard({
     super.key,
@@ -38,7 +39,7 @@ class _KartOnlineSettingsCardState extends State<KartOnlineSettingsCard> {
   }
 
   Future<void> _save({bool? enabled}) async {
-    if (_saving) return;
+    if (_saving || !LumoExternalServicePolicy.current.kartOnlineAllowed) return;
     final raw = _address.text.trim();
     final address = AppSettings.sanitizeKartOnlineUrl(raw);
     if ((raw.isNotEmpty && address.isEmpty) ||
@@ -58,7 +59,9 @@ class _KartOnlineSettingsCardState extends State<KartOnlineSettingsCard> {
         kartOnlineUrl: address,
       ));
     } catch (_) {
-      if (mounted) setState(() => _error = 'Speichern nicht möglich. Bitte erneut versuchen.');
+      if (mounted)
+        setState(
+            () => _error = 'Speichern nicht möglich. Bitte erneut versuchen.');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -66,8 +69,39 @@ class _KartOnlineSettingsCardState extends State<KartOnlineSettingsCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (!LumoExternalServicePolicy.current.kartOnlineAllowed) {
+      return Card(
+        key: const ValueKey('kartOnlineSettingsCard'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Lumo Kart · Lokal spielen',
+                  style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              const Text(
+                'Online-Rennen sind in dieser Version nicht freigeschaltet. '
+                'Gespeicherte Serveradressen oder frühere Freigaben öffnen '
+                'keine Spielserver-Verbindung. Einzelrennen und Zeitfahren '
+                'bleiben verfügbar.',
+                key: ValueKey('kartOnlineCandidateNotice'),
+              ),
+              const SwitchListTile.adaptive(
+                key: ValueKey('kartOnlineConsent'),
+                contentPadding: EdgeInsets.zero,
+                title: Text('Online-Rennen erlauben'),
+                value: false,
+                onChanged: null,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     final configured =
-        AppSettings.sanitizeKartOnlineUrl(widget.settings.kartOnlineUrl).isNotEmpty;
+        AppSettings.sanitizeKartOnlineUrl(widget.settings.kartOnlineUrl)
+            .isNotEmpty;
     return Card(
       key: const ValueKey('kartOnlineSettingsCard'),
       child: Padding(
@@ -94,7 +128,7 @@ class _KartOnlineSettingsCardState extends State<KartOnlineSettingsCard> {
               contentPadding: EdgeInsets.zero,
               title: const Text('Online-Rennen erlauben'),
               subtitle: Text(configured
-                  ? 'Verbindet erst, wenn im Kart „Online“ geöffnet wird.'
+                  ? 'Bereits eingerichtete Spielkonten können sich beim Kart-Start verbinden.'
                   : 'Der Spielserver muss zuerst eingerichtet werden.'),
               value: widget.settings.kartOnlineEnabled,
               onChanged: _saving ? null : (value) => _save(enabled: value),
@@ -138,7 +172,8 @@ class _KartOnlineSettingsCardState extends State<KartOnlineSettingsCard> {
                 liveRegion: true,
                 child: Text(_error!,
                     key: const ValueKey('kartOnlineSettingsError'),
-                    style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error)),
               ),
           ],
         ),

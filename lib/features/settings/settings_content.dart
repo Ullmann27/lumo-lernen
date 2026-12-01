@@ -30,6 +30,7 @@ import 'writing_report_card.dart';
 import 'lumo_voice_diagnostics_card.dart';
 import 'local_voice_license_dialog.dart';
 import 'local_lumo_help_notice.dart';
+import 'lumo_privacy_screen.dart';
 import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
@@ -631,6 +632,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                                 : 'Keine Cloud-KI aktiv',
                             'Keine Werbung',
                           ],
+                          action: const LumoPrivacyButton(),
                         ),
                       ],
                     );
@@ -814,19 +816,23 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   title: 'WLAN und Geister-Duell',
                   children: [
                     const Text(
-                        'Ohne Konto, ohne Chat, ohne Internet-Server. Beides ist aus, bis ihr es hier '
-                        'erlaubt. Geteilt werden dann nur der Vorname, das gewählte Kart und die '
-                        'Fahrlinie einer Kart-Strecke – sonst nichts.'),
+                        'WLAN-Rennen sind in dieser Version nicht freigeschaltet. '
+                        'Eine Bestfahrt könnt ihr weiterhin als Geist-Datei öffnen oder über '
+                        'das Teilen-Menü weitergeben. Die Datei enthält einen neutralen '
+                        'Fahrernamen, Kart, Strecke, Rundenzeit und Fahrlinie. '
+                        'Die ausgewählte Empfänger-App kann dafür das Internet verwenden.'),
                     const SizedBox(height: 12),
                     _SwitchRow(
                       title: 'Gemeinsam spielen im WLAN erlauben',
                       subtitle:
-                          'Zwei Geräte im selben WLAN fahren in Lumo Kart zusammen ein Rennen. '
-                          'Ein Gerät zeigt einen vierstelligen Raumcode, das andere gibt ihn ein. '
-                          'Nur im eigenen Netz, keine Verbindung zu Fremden.',
-                      value: _settings.lanPlayEnabled,
-                      onChanged: (v) =>
-                          _save(_settings.copyWith(lanPlayEnabled: v)),
+                          'In dieser Version gesperrt. Eine frühere WLAN-Freigabe '
+                          'öffnet keine Verbindung. Einzelrennen und Zeitfahren bleiben nutzbar.',
+                      value: LumoExternalServicePolicy.current.kartLanAllowed &&
+                          _settings.lanPlayEnabled,
+                      onChanged: LumoExternalServicePolicy
+                              .current.kartLanAllowed
+                          ? (v) => _save(_settings.copyWith(lanPlayEnabled: v))
+                          : null,
                     ),
                     _SwitchRow(
                       title: 'Geister-Duell erlauben',
@@ -1195,11 +1201,13 @@ class _InfoCard extends StatelessWidget {
     required this.title,
     required this.emoji,
     required this.lines,
+    this.action,
   });
   final double width;
   final String title;
   final String emoji;
   final List<String> lines;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -1243,6 +1251,10 @@ class _InfoCard extends StatelessWidget {
               ),
             ),
           ),
+          if (action != null) ...[
+            const SizedBox(height: 8),
+            action!,
+          ],
         ],
       ),
     );
@@ -1259,7 +1271,7 @@ class _SwitchRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool value;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
 
   @override
   Widget build(BuildContext context) {

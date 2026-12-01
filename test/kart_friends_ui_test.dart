@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/app/app_theme.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/features/kart_friends/kart_friend_ghost.dart';
@@ -25,12 +26,12 @@ void main() {
     expect(AppSettings.fromJson(on.toJson()).ghostDuelEnabled, isFalse);
   });
 
-  test('Geister-Duell ist ohne Elternfreigabe aus und unabhängig vom WLAN-Spiel',
+  test(
+      'Geister-Duell ist ohne Elternfreigabe aus und unabhängig vom WLAN-Spiel',
       () {
     expect(const AppSettings().ghostDuelEnabled, isFalse);
     expect(AppSettings.fromJson(const {}).ghostDuelEnabled, isFalse);
-    expect(
-        AppSettings.fromJson(const {'ghostDuelEnabled': 1}).ghostDuelEnabled,
+    expect(AppSettings.fromJson(const {'ghostDuelEnabled': 1}).ghostDuelEnabled,
         isFalse);
     final on = const AppSettings().copyWith(ghostDuelEnabled: true);
     expect(AppSettings.fromJson(on.toJson()).ghostDuelEnabled, isTrue);
@@ -58,17 +59,22 @@ void main() {
         isTrue);
   });
 
-  testWidgets('Elternbereich erklärt, was geteilt wird, und schaltet WLAN frei',
+  testWidgets(
+      'Elternbereich sperrt altes WLAN und erhält manuelle Geist-Dateien',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final app = LumoAppState();
     addTearDown(app.dispose);
     app.updateSettings(const AppSettings(
-        voiceEnabled: false, autoReadEnabled: false, reduceAnimations: true));
+        voiceEnabled: false,
+        autoReadEnabled: false,
+        reduceAnimations: true,
+        lanPlayEnabled: true));
     LumoVoice.instance.isEnabled = false;
     await tester.binding.setSurfaceSize(const Size(430, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(MaterialApp(
+      theme: LumoAppTheme.light(),
       home: Scaffold(body: SettingsContent(appState: app)),
     ));
     await tester.runAsync(
@@ -81,7 +87,7 @@ void main() {
         find.descendant(
             of: card,
             matching: find.textContaining(
-                'Vorname, das gewählte Kart und die Fahrlinie')),
+                'neutralen Fahrernamen, Kart, Strecke, Rundenzeit und Fahrlinie')),
         findsOneWidget);
     final open = find.byKey(const ValueKey('openFriendGhostFile'));
     expect(open, findsOneWidget);
@@ -90,7 +96,8 @@ void main() {
     final toggle = find.widgetWithText(
         SwitchListTile, 'Gemeinsam spielen im WLAN erlauben');
     expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
-    tester.widget<SwitchListTile>(toggle).onChanged!(true);
+    expect(tester.widget<SwitchListTile>(toggle).onChanged, isNull);
+    expect(find.textContaining('Eine frühere WLAN-Freigabe'), findsOneWidget);
     await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)));
     await tester.pump();

@@ -25,6 +25,12 @@ final class LumoExternalServicePolicy {
 
   bool get isCandidateLocked => !_loopbackTest || !_debugTestExecution;
 
+  /// Game networking is not approved for this candidate. This is independent
+  /// of saved settings, distribution metadata and the AI loopback test zone.
+  /// Manual ghost-file selection/sharing is a separate, user-initiated path.
+  bool get kartOnlineAllowed => false;
+  bool get kartLanAllowed => false;
+
   /// The sole alternate policy is for existing local transport regressions.
   /// It cannot reach a provider, perform DNS lookup or follow a redirect.
   bool allows(Uri? endpoint) {
