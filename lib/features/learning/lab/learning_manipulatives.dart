@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_motion.dart';
+import '../../../widgets/design/lumo_task_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 
 const _ink = LumoVisualTokens.white;
@@ -48,6 +49,8 @@ class QuantityBridgeBoard extends StatelessWidget {
     this.reduceMotion = false,
     this.onObjectFocus,
     this.maxMoved,
+    this.motion = false,
+    this.motionKey,
   });
 
   final int start;
@@ -60,6 +63,16 @@ class QuantityBridgeBoard extends StatelessWidget {
   final ValueChanged<String>? onObjectFocus;
   final int? maxMoved;
 
+  /// Opt-in (A06): Die Startplättchen legen sich gestaffelt ins Feld, die
+  /// Vorratssteine gleiten danach herein, und jeder verschobene Stein
+  /// gleitet von unten (aus dem Vorrat) an seinen Platz. Nur Transform und
+  /// Opacity; Eingaben bleiben immer möglich. Ohne [motion] verhält sich
+  /// das Brett exakt wie bisher (Lernlabor, bestehende Werkstatt-Tests).
+  final bool motion;
+
+  /// Neuer Wert = neue Aufgabe: der Einflug startet erneut.
+  final Object? motionKey;
+
   @override
   Widget build(BuildContext context) {
     final initial = start.clamp(0, 10);
@@ -68,6 +81,23 @@ class QuantityBridgeBoard extends StatelessWidget {
     final placed = moved.clamp(0, limit);
     final inFrame = math.min(placed, 10 - initial);
     final overflow = placed - inFrame;
+    final still =
+        !motion || reduceMotion || LumoMotion.reduced(context);
+    final entryKey = motionKey ?? (start, addend);
+
+    // Einflug: Lernobjekte 300 ms, Staffelung 30 ms (Masterauftrag 6.3).
+    Widget enter(Widget child, {required Object key, Duration? delay,
+            Offset from = const Offset(0, .5)}) =>
+        still
+            ? child
+            : LumoTaskReveal(
+                revealKey: key,
+                reduced: still,
+                delay: delay ?? Duration.zero,
+                from: from,
+                fromScale: .6,
+                child: child,
+              );
 
     void move(int delta) {
       onObjectFocus?.call(
@@ -80,13 +110,18 @@ class QuantityBridgeBoard extends StatelessWidget {
       onChanged((placed + delta).clamp(0, limit));
     }
 
-    Widget placedCounter(int index, {double? size}) => _CounterButton(
-          key: ValueKey('quantity-placed-$index'),
-          label: 'Verschobener Stein ${index + 1}, zurück in den Vorrat',
-          color: _cyan,
-          size: size,
-          onPressed: enabled ? () => move(-1) : null,
-          reduceMotion: reduceMotion,
+    Widget placedCounter(int index, {double? size}) => enter(
+          _CounterButton(
+            key: ValueKey('quantity-placed-$index'),
+            label: 'Verschobener Stein ${index + 1}, zurück in den Vorrat',
+            color: _cyan,
+            size: size,
+            onPressed: enabled ? () => move(-1) : null,
+            reduceMotion: reduceMotion,
+          ),
+          // Der Stein kommt aus dem Vorrat unten und gleitet nach oben.
+          key: (entryKey, 'placed', index),
+          from: const Offset(0, .9),
         );
 
     return _LabSurface(
@@ -150,9 +185,19 @@ class QuantityBridgeBoard extends StatelessWidget {
                                             'Stein ${index + 1}, liegt schon da',
                                         child: ExcludeSemantics(
                                           child: Center(
-                                            child: _Counter(
-                                              color: _gold,
-                                              diameter: math.min(34, cell - 6),
+                                            child: enter(
+                                              _Counter(
+                                                color: _gold,
+                                                diameter:
+                                                    math.min(34, cell - 6),
+                                              ),
+                                              key: (entryKey, 'fixed'),
+                                              delay: LumoTaskMotion
+                                                      .materialDelay +
+                                                  const Duration(
+                                                          milliseconds: 30) *
+                                                      index,
+                                              from: const Offset(0, -.6),
                                             ),
                                           ),
                                         ),
@@ -210,14 +255,24 @@ class QuantityBridgeBoard extends StatelessWidget {
                       runSpacing: 6,
                       children: List.generate(supply - placed, (offset) {
                         final index = placed + offset;
-                        return _CounterButton(
-                          key: ValueKey('quantity-bank-$index'),
-                          label:
-                              'Vorratsstein ${index + 1}, ins Feld verschieben',
-                          color: _cyan,
-                          onPressed:
-                              enabled && placed < limit ? () => move(1) : null,
-                          reduceMotion: reduceMotion,
+                        return enter(
+                          _CounterButton(
+                            key: ValueKey('quantity-bank-$index'),
+                            label:
+                                'Vorratsstein ${index + 1}, ins Feld verschieben',
+                            color: _cyan,
+                            onPressed: enabled && placed < limit
+                                ? () => move(1)
+                                : null,
+                            reduceMotion: reduceMotion,
+                          ),
+                          // Die zweite Menge gleitet nach den Startplättchen
+                          // von rechts in den Vorrat.
+                          key: (entryKey, 'bank'),
+                          delay: LumoTaskMotion.materialDelay +
+                              const Duration(milliseconds: 240) +
+                              const Duration(milliseconds: 30) * offset,
+                          from: const Offset(1.2, 0),
                         );
                       }),
                     ),
