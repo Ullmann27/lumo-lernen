@@ -1,0 +1,150 @@
+test_cards_initializes_real_start_flags_and_resume_window_calls (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_initializes_real_start_flags_and_resume_window_calls) ... ok
+test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread) ... ok
+test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards) ... ok
+test_hub_cannot_submit_school_missions_under_its_original_session (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_cannot_submit_school_missions_under_its_original_session) ... ok
+test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request) ... FAIL
+test_hub_world_handoff_keeps_storage_failure_retryable (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_keeps_storage_failure_retryable) ... FAIL
+test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games) ... FAIL
+test_hub_world_handoff_returns_once_to_the_original_caller (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_returns_once_to_the_original_caller) ... FAIL
+test_main_forwards_only_a_successfully_committed_hub_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_forwards_only_a_successfully_committed_hub_request) ... FAIL
+test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs) ... ok
+test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner) ... FAIL
+test_main_waits_for_engine_shutdown_before_world_handoff (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_waits_for_engine_shutdown_before_world_handoff) ... FAIL
+test_other_games_keep_their_original_arguments_and_window_lifecycle (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_other_games_keep_their_original_arguments_and_window_lifecycle) ... ok
+test_recreated_host_preserves_the_durable_generic_fallback (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_recreated_host_preserves_the_durable_generic_fallback) ... ok
+test_world_plugin_rejects_foreign_and_unearned_school_returns (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_world_plugin_rejects_foreign_and_unearned_school_returns) ... ok
+
+======================================================================
+FAIL: test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 213, in test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request
+    self.scenario('hub-world-after-exit')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:86)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_keeps_storage_failure_retryable (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_keeps_storage_failure_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 210, in test_hub_world_handoff_keeps_storage_failure_retryable
+    self.scenario('hub-world-storage')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:76)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 207, in test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games
+    self.scenario('hub-world-guards')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:68)
+
+
+======================================================================
+FAIL: test_hub_world_handoff_returns_once_to_the_original_caller (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_returns_once_to_the_original_caller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 204, in test_hub_world_handoff_returns_once_to_the_original_caller
+    self.scenario('hub-world-handoff')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Hub has no caller-owned World handoff
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld(CardsWindowRegression.kt:27)
+	at dev.ullmann.lumo.CardsWindowRegression.requestWorld$default(CardsWindowRegression.kt:22)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:44)
+
+
+======================================================================
+FAIL: test_main_forwards_only_a_successfully_committed_hub_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_forwards_only_a_successfully_committed_hub_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 219, in test_main_forwards_only_a_successfully_committed_hub_request
+    self.scenario('hub-main-return')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at dev.ullmann.lumo.MainReturnRegression.run(MainReturnProbe.kt:46)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:41)
+
+
+======================================================================
+FAIL: test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 228, in test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner
+    self.scenario('hub-main-storage')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at dev.ullmann.lumo.MainReturnRegression.run(MainReturnProbe.kt:107)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:41)
+
+
+======================================================================
+FAIL: test_main_waits_for_engine_shutdown_before_world_handoff (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_waits_for_engine_shutdown_before_world_handoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 225, in test_main_waits_for_engine_shutdown_before_world_handoff
+    self.scenario('hub-main-engine')
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 183, in scenario
+    result = self.run_checked([self.java, '-cp', self.classpath,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lumo-release-a-20261130/games-agent/hub-world-host/scripts/tests/test_embedded_android.py", line 179, in run_checked
+    raise AssertionError(result.stdout + result.stderr)
+AssertionError: Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+Exception in thread "main" java.lang.IllegalStateException: Check failed.
+	at dev.ullmann.lumo.MainReturnRegression.run(MainReturnProbe.kt:88)
+	at dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:41)
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.347s
+
+FAILED (failures=7)
+CARDS_WINDOW_CALLS_PASS cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS delayed-engine (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS authority (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-mission-rejected (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-guards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS non-cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-recreated (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS world-return (JVM boundary adapters; no Android pixels or measured insets)

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../../app/app_state.dart';
 import '../../core/legacy_learning_data.dart';
 import '../../core/app_settings.dart';
+import '../../core/lumo_external_service_policy.dart';
 import '../../core/native_profile_key_repository.dart';
 import '../../core/reward_wallet_repository.dart';
 import '../../core/lumo_voice.dart';
@@ -37,8 +38,12 @@ Future<bool> launchLumo3D(
   String? kartFriendGhost,
   Map<String, Object>? worldLearningReceipt,
   ValueChanged<Map<String, Object?>>? onWorldMission,
+  ValueChanged<LearningProfileLease>? onWorldHubRequest,
 }) async {
   if (!context.mounted || appState?.resetting == true) return false;
+  if (onWorldHubRequest != null && (scene != 'games' || appState == null)) {
+    return false;
+  }
   if ((worldLearningReceipt != null || onWorldMission != null) &&
       scene != 'world') {
     return false;
@@ -205,6 +210,11 @@ Future<bool> launchLumo3D(
             !launchTask.isExam
         ? launchTask.allowedActions.map((action) => action.name).toList()
         : const <String>['stop'];
+    final policy = LumoExternalServicePolicy.current;
+    final kartLanAllowed = policy.kartLanAllowed &&
+        appState?.state.settings.lanPlayEnabled == true;
+    final kartOnlineAllowed = policy.kartOnlineAllowed &&
+        appState?.state.settings.kartOnlineEnabled == true;
     final response = await bridge.invokeMapMethod<String, dynamic>('launch3D', {
       'scene': scene,
       if (livingVillage) ...{
@@ -251,15 +261,13 @@ Future<bool> launchLumo3D(
                 .clamp(0.70, 1.60),
       },
       if (scene == 'kart') ...{
-        // Der Vorname (Namensschild im WLAN-Rennen, verschickter Geist) geht nur mit
-        // einer der beiden Elternfreigaben ins Spiel; beide sind als Vorgabe aus.
-        'playerName': (appState?.state.settings.lanPlayEnabled == true ||
-                appState?.state.settings.ghostDuelEnabled == true)
-            ? (appState?.state.childName ?? '')
-            : '',
-        'friendsLan': appState?.state.settings.lanPlayEnabled == true,
-        'friendsOnline': appState?.state.settings.kartOnlineEnabled == true,
-        'kartOnlineEndpoint': appState?.state.settings.kartOnlineEnabled == true
+        // A stored preference cannot reopen candidate networking. Do not copy
+        // the child's profile name into a manually shared ghost either; the
+        // native exporter supplies its neutral driver label.
+        'playerName': '',
+        'friendsLan': kartLanAllowed,
+        'friendsOnline': kartOnlineAllowed,
+        'kartOnlineEndpoint': kartOnlineAllowed
             ? AppSettings.sanitizeKartOnlineUrl(
                 appState?.state.settings.kartOnlineUrl)
             : '',
@@ -312,6 +320,17 @@ Future<bool> launchLumo3D(
       final mission =
           parseWorldMission(response?['worldMission'], grade: launchGrade);
       if (mission != null) onWorldMission(mission);
+    }
+    // The hub requests navigation only. World creates its own host session
+    // through the existing caller, which retains this captured profile lease.
+    if (scene == 'games' &&
+        destination == 'games' &&
+        response?.length == 2 &&
+        response?['openGame'] == 'world' &&
+        onWorldHubRequest != null &&
+        owner != null &&
+        currentOwner()) {
+      onWorldHubRequest(owner);
     }
     return true;
   } on NativeProfileKeyException catch (error) {

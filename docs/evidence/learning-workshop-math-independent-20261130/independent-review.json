@@ -1,0 +1,3912 @@
+{
+  "schema": "lumo.independent-math-content-review/v1",
+  "created_at": "2026-11-30T14:02:39.986495+00:00",
+  "reviewer": "game_integration",
+  "source": {
+    "path": "/workspace/scratch/a419059a55eb/workshop-continuity-20261130/source/lib/features/learning/lab/learning_workshop_continuity_guides.dart",
+    "sha256": "fecbef3b2ae77df882c8b2fc5685c5a9e5e9bad80b36a73cc8f60981000d8cc3",
+    "bytes": 103657,
+    "structured_sha256": "ad4926d11a1c5c8a53fef0241ff922b9559c7636fee26bfa89d3d5390d4a4308"
+  },
+  "scope": "Independent review of every challenge, listed accepted answer, main step, alternate step, answer explanation, general error note and specific wrong-answer correction in 53 math guides.",
+  "author_self_calculation_report_read": false,
+  "separation": {
+    "python_arithmetic_executed": true,
+    "manual_content_review": true,
+    "original_dart_execution": false,
+    "flutter_execution": false,
+    "android_execution": false,
+    "curriculum_completeness_claim": false
+  },
+  "counts": {
+    "guides": 53,
+    "accepted_aliases": 148,
+    "specific_wrong_answer_aliases": 118,
+    "worked_example_arithmetic_checks": 98,
+    "resolved_findings": 1,
+    "remaining_findings": 0
+  },
+  "findings": [
+    {
+      "id": "MATH-CONTENT-001",
+      "guide_id": "guide-g1-continuity-zeit",
+      "severity": "question_ambiguity",
+      "original_problem": "Without morning or a 12-hour answer convention both 07:00 and 19:00 match the described hand positions; only the former was accepted.",
+      "reported_to": "parent and author",
+      "product_changed_by_reviewer": false,
+      "resolution": "Parent added morning to the challenge and explicitly distinguished 7 Uhr from 19 Uhr in the answer explanation.",
+      "independently_read_back": true,
+      "status": "resolved_in_reviewed_source"
+    }
+  ],
+  "source_evolution_since_initial_full_read": [
+    {
+      "id": "guide-g1-continuity-zeit",
+      "field": "answerExplanation",
+      "before": "Der kurze Zeiger zeigt 7. Der lange Zeiger auf 12 bedeutet null Minuten: Es ist 7 Uhr.",
+      "after": "Der kurze Zeiger zeigt 7. Der lange Zeiger auf 12 bedeutet null Minuten. Am Morgen ist das 7 Uhr; am Abend wäre es 19 Uhr."
+    },
+    {
+      "id": "guide-g1-continuity-zeit",
+      "field": "challenge",
+      "before": "Der lange Zeiger steht auf 12, der kurze genau auf 7. Wie spät ist es?",
+      "after": "Am Morgen steht der lange Zeiger auf 12, der kurze genau auf 7. Wie spät ist es?"
+    },
+    {
+      "id": "guide-g4-continuity-zeit-dauer",
+      "field": "answers",
+      "before": [
+        "105",
+        "105 Minuten",
+        "105 min",
+        "einhundertfünf"
+      ],
+      "after": [
+        "105",
+        "105 Minuten",
+        "105 min",
+        "einhundertfünf",
+        "hundertfünf"
+      ]
+    }
+  ],
+  "worked_examples": [
+    {
+      "id": "g1-mengen-main",
+      "expression": "5 - 3",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "g1-mengen-alt",
+      "expression": "5 - 3",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "g1-zahlwort",
+      "expression": "5 + 2",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "g1-zahlenstrahl",
+      "expression": "2 + 4",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "g1-vergleichen",
+      "expression": "7 > 4",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "g1-gleich",
+      "expression": "4 == 4",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "g1-minus-main",
+      "expression": "13 - 3 - 2",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "g1-minus-alt",
+      "expression": "5 + 3",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "g1-mauer-main",
+      "expression": "(2 + 4) + (4 + 1)",
+      "expected": 11,
+      "actual": 11
+    },
+    {
+      "id": "g1-mauer-alt",
+      "expression": "2 + 1 + 4 + 4",
+      "expected": 11,
+      "actual": 11
+    },
+    {
+      "id": "g1-geld",
+      "expression": "2 + 2 + 1",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "g1-markt",
+      "expression": "10 - (3 + 2)",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "g1-clock",
+      "expression": "3 + 1",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "g1-text",
+      "expression": "6 - 2",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "g1-story-main",
+      "expression": "4 + 3",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "g1-story-alt",
+      "expression": "3 + 4",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "g1-placeholder",
+      "expression": "8 - 3",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "g1-table",
+      "expression": "3 + 2",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "g2-parity-14",
+      "expression": "14 % 2",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "g2-parity-15",
+      "expression": "15 % 2",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "g2-plus-main",
+      "expression": "7 + 3 + 3",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "id": "g2-plus-alt",
+      "expression": "6 + 6 + 1",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "id": "g2-minus-main",
+      "expression": "15 - 5 - 3",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "g2-minus-alt",
+      "expression": "2 + 5",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "g2-plus100-main",
+      "expression": "38 + 20 + 5",
+      "expected": 63,
+      "actual": 63
+    },
+    {
+      "id": "g2-plus100-alt",
+      "expression": "40 + 23",
+      "expected": 63,
+      "actual": 63
+    },
+    {
+      "id": "g2-minus100-main",
+      "expression": "62 - 20 - 8",
+      "expected": 34,
+      "actual": 34
+    },
+    {
+      "id": "g2-minus100-alt",
+      "expression": "2 + 30 + 2",
+      "expected": 34,
+      "actual": 34
+    },
+    {
+      "id": "g2-half-main",
+      "expression": "18 // 2",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "id": "g2-half-alt",
+      "expression": "10 // 2 + 8 // 2",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "id": "g2-groups-main",
+      "expression": "3 * 4",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "id": "g2-groups-alt",
+      "expression": "4 * 3",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "id": "g2-euro-main",
+      "expression": "2 * 50",
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "id": "g2-euro-alt",
+      "expression": "10 * 10",
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "id": "g2-clock",
+      "expression": "9 * 60 - 30",
+      "expected": 510,
+      "actual": 510
+    },
+    {
+      "id": "g2-length",
+      "expression": "8 - 2",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "g2-story-main",
+      "expression": "24 - 7 + 5",
+      "expected": 22,
+      "actual": 22
+    },
+    {
+      "id": "g2-story-alt",
+      "expression": "24 - (7 - 5)",
+      "expected": 22,
+      "actual": 22
+    },
+    {
+      "id": "g2-data",
+      "expression": "6 + 4 + 2",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "id": "g3-plus-main",
+      "expression": "46 + 30 - 2",
+      "expected": 74,
+      "actual": 74
+    },
+    {
+      "id": "g3-plus-alt",
+      "expression": "40 + 20 + 6 + 8",
+      "expected": 74,
+      "actual": 74
+    },
+    {
+      "id": "g3-minus-main",
+      "expression": "83 - 50 + 3",
+      "expected": 36,
+      "actual": 36
+    },
+    {
+      "id": "g3-minus-alt",
+      "expression": "3 + 30 + 3",
+      "expected": 36,
+      "actual": 36
+    },
+    {
+      "id": "g3-plus1000-main",
+      "expression": "375 + 200 + 40 + 8",
+      "expected": 623,
+      "actual": 623
+    },
+    {
+      "id": "g3-plus1000-alt",
+      "expression": "375 + 250 - 2",
+      "expected": 623,
+      "actual": 623
+    },
+    {
+      "id": "g3-minus1000-main",
+      "expression": "703 - 200 - 60 - 8",
+      "expected": 435,
+      "actual": 435
+    },
+    {
+      "id": "g3-minus1000-alt",
+      "expression": "32 + 400 + 3",
+      "expected": 435,
+      "actual": 435
+    },
+    {
+      "id": "g3-times-main",
+      "expression": "5 * 8 + 2 * 8",
+      "expected": 56,
+      "actual": 56
+    },
+    {
+      "id": "g3-times-alt",
+      "expression": "10 * 8 - 3 * 8",
+      "expected": 56,
+      "actual": 56
+    },
+    {
+      "id": "g3-borrow-preservation",
+      "expression": "3 * 100 + 9 * 10 + 12",
+      "expected": 402,
+      "actual": 402
+    },
+    {
+      "id": "g3-borrow-main",
+      "expression": "402 - 178",
+      "expected": 224,
+      "actual": 224
+    },
+    {
+      "id": "g3-borrow-alt",
+      "expression": "22 + 200 + 2",
+      "expected": 224,
+      "actual": 224
+    },
+    {
+      "id": "g3-challenge-borrow-preservation",
+      "expression": "4 * 100 + 9 * 10 + 13",
+      "expected": 503,
+      "actual": 503
+    },
+    {
+      "id": "g3-geld-cost",
+      "expression": "780 + 245",
+      "expected": 1025,
+      "actual": 1025
+    },
+    {
+      "id": "g3-geld-main",
+      "expression": "2000 - 1025",
+      "expected": 975,
+      "actual": 975
+    },
+    {
+      "id": "g3-geld-alt",
+      "expression": "75 + 900",
+      "expected": 975,
+      "actual": 975
+    },
+    {
+      "id": "g3-mass-main",
+      "expression": "1000 + 250 + 750",
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "id": "g3-mass-alt",
+      "expression": "1000 + (250 + 750)",
+      "expected": 2000,
+      "actual": 2000
+    },
+    {
+      "id": "g3-perimeter-main",
+      "expression": "6 + 4 + 6 + 4",
+      "expected": 20,
+      "actual": 20
+    },
+    {
+      "id": "g3-perimeter-alt",
+      "expression": "2 * (6 + 4)",
+      "expected": 20,
+      "actual": 20
+    },
+    {
+      "id": "g4-comparison",
+      "expression": "58240 > 57980",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "g4-boundary-low",
+      "expression": "57980 < 58000",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "g4-boundary-high",
+      "expression": "58240 > 58000",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "g4-place-main",
+      "expression": "400000 + 7000 + 20 + 5",
+      "expected": 407025,
+      "actual": 407025
+    },
+    {
+      "id": "g4-place-alt",
+      "expression": "407 * 1000 + 25",
+      "expected": 407025,
+      "actual": 407025
+    },
+    {
+      "id": "g4-plus-step1",
+      "expression": "3687 + 2000",
+      "expected": 5687,
+      "actual": 5687
+    },
+    {
+      "id": "g4-plus-step2",
+      "expression": "5687 + 500",
+      "expected": 6187,
+      "actual": 6187
+    },
+    {
+      "id": "g4-plus-step3",
+      "expression": "6187 + 40",
+      "expected": 6227,
+      "actual": 6227
+    },
+    {
+      "id": "g4-plus-step4",
+      "expression": "6227 + 6",
+      "expected": 6233,
+      "actual": 6233
+    },
+    {
+      "id": "g4-plus-carry-ones",
+      "expression": "7 + 6",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "id": "g4-plus-carry-tens",
+      "expression": "8 + 4 + 1",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "id": "g4-plus-carry-hundreds",
+      "expression": "6 + 5 + 1",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "id": "g4-plus-carry-thousands",
+      "expression": "3 + 2 + 1",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "g4-minus-step1",
+      "expression": "6004 - 2000",
+      "expected": 4004,
+      "actual": 4004
+    },
+    {
+      "id": "g4-minus-step2",
+      "expression": "4004 - 700",
+      "expected": 3304,
+      "actual": 3304
+    },
+    {
+      "id": "g4-minus-step3",
+      "expression": "3304 - 80",
+      "expected": 3224,
+      "actual": 3224
+    },
+    {
+      "id": "g4-minus-step4",
+      "expression": "3224 - 6",
+      "expected": 3218,
+      "actual": 3218
+    },
+    {
+      "id": "g4-minus-alt",
+      "expression": "14 + 200 + 3000 + 4",
+      "expected": 3218,
+      "actual": 3218
+    },
+    {
+      "id": "g4-times-main",
+      "expression": "243 * 6",
+      "expected": 1458,
+      "actual": 1458
+    },
+    {
+      "id": "g4-times-alt",
+      "expression": "200 * 6 + 40 * 6 + 3 * 6",
+      "expected": 1458,
+      "actual": 1458
+    },
+    {
+      "id": "g4-times-carry1",
+      "expression": "3 * 6",
+      "expected": 18,
+      "actual": 18
+    },
+    {
+      "id": "g4-times-carry2",
+      "expression": "4 * 6 + 1",
+      "expected": 25,
+      "actual": 25
+    },
+    {
+      "id": "g4-times-carry3",
+      "expression": "2 * 6 + 2",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "id": "g4-div-main",
+      "expression": "864 // 4",
+      "expected": 216,
+      "actual": 216
+    },
+    {
+      "id": "g4-div-alt",
+      "expression": "800 // 4 + 64 // 4",
+      "expected": 216,
+      "actual": 216
+    },
+    {
+      "id": "g4-fraction",
+      "expression": "Fraction(2 * 2, 3 * 2)",
+      "expected": "2/3",
+      "actual": "2/3"
+    },
+    {
+      "id": "g4-duration-main",
+      "expression": "15 + 60 + 20",
+      "expected": 95,
+      "actual": 95
+    },
+    {
+      "id": "g4-duration-alt",
+      "expression": "620 - 525",
+      "expected": 95,
+      "actual": 95
+    },
+    {
+      "id": "g4-volume-main",
+      "expression": "2000 + 350 + 750",
+      "expected": 3100,
+      "actual": 3100
+    },
+    {
+      "id": "g4-volume-alt",
+      "expression": "2000 + (350 + 750)",
+      "expected": 3100,
+      "actual": 3100
+    },
+    {
+      "id": "g4-story-main",
+      "expression": "(3 * 24 - 18) // 6",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "id": "g4-story-alt",
+      "expression": "72 // 6 - 18 // 6",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "id": "g4-chart-main",
+      "expression": "4 * 2 - 3 * 2",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "g4-chart-alt",
+      "expression": "(4 - 3) * 2",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "g4-mean-main",
+      "expression": "Fraction(6 + 8 + 10, 3)",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "g4-mean-equalized-sum",
+      "expression": "8 + 8 + 8",
+      "expected": 24,
+      "actual": 24
+    },
+    {
+      "id": "g4-mean-left",
+      "expression": "6 + 2",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "g4-mean-right",
+      "expression": "10 - 2",
+      "expected": 8,
+      "actual": 8
+    }
+  ],
+  "geometric_checks": {
+    "rectangle_6_by_4_axes": 2,
+    "square_axes": 4
+  },
+  "guides": [
+    {
+      "id": "guide-g1-continuity-mengenvergleich",
+      "grade": 1,
+      "unit": "Mengenvergleich",
+      "challenge": "Es liegen 7 blaue und 4 rote Steine da. Wie viele blaue Steine sind es mehr?",
+      "independent_problem": "7 blaue und 4 rote Steine: Unterschied",
+      "independent_calculation": "7 - 4",
+      "independent_expected": 3,
+      "accepted_answers": [
+        {
+          "text": "3",
+          "independent_value": 3,
+          "valid": true
+        },
+        {
+          "text": "drei",
+          "independent_value": 3,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "5 − 3 = 2; das paarweise Zuordnen lässt genau zwei blaue Steine übrig."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die zwei Schritte von 3 zu 5 messen denselben Unterschied."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Vier Paare sind möglich. Von den 7 blauen Steinen bleiben 3 übrig: 7 − 4 = 3.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "11 ist die Summe 7 + 4, nicht der gefragte Unterschied; die Korrektur durch Paarbildung ist passend.",
+        "cases": [
+          {
+            "text": "11",
+            "independent_value": 11,
+            "message": "11 ist die Anzahl aller Steine zusammen. Gesucht ist der Unterschied: Bilde zuerst 4 Paare."
+          },
+          {
+            "text": "elf",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "11 ist die Anzahl aller Steine zusammen. Gesucht ist der Unterschied: Bilde zuerst 4 Paare."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Verbinde immer einen blauen mit einem roten Stein. Zähle dann nur die Steine ohne Partner.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-zahlwort",
+      "grade": 1,
+      "unit": "Zahl in Worten",
+      "challenge": "Schreibe die Zahl 8 als Wort.",
+      "independent_problem": "Ziffer 8 als Wort",
+      "independent_calculation": "8",
+      "independent_expected": 8,
+      "accepted_answers": [
+        {
+          "text": "acht",
+          "independent_value": 8,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Sieben Objekte, Ziffer 7 und Zahlwort sieben bezeichnen dieselbe Anzahl."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Fünf und zwei Finger ergeben ebenfalls sieben."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Die Ziffer 8 steht für die Anzahl acht. Das gesuchte Zahlwort lautet acht.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "8 ist zahlenmäßig richtig, erfüllt aber die ausdrücklich verlangte Wortform nicht; die Rückmeldung erklärt genau diesen Formatunterschied.",
+        "cases": [
+          {
+            "text": "8",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "8 ist die Ziffer. Schreibe ihren Namen mit Buchstaben: acht."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Gesucht ist das geschriebene Zahlwort. Sprich die Zahl zuerst laut oder leise und schreibe dann das Wort.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenstrahl",
+      "grade": 1,
+      "unit": "Zahlenstrahl",
+      "challenge": "Du startest bei 3 und springst 5 Einer-Sprünge nach rechts. Bei welcher Zahl landest du?",
+      "independent_problem": "Start 3, fünf Sprünge nach rechts",
+      "independent_calculation": "3 + 5",
+      "independent_expected": 8,
+      "accepted_answers": [
+        {
+          "text": "8",
+          "independent_value": 8,
+          "valid": true
+        },
+        {
+          "text": "acht",
+          "independent_value": 8,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Von 2 führen vier Einheitssprünge über 3, 4 und 5 zu 6; der Startpunkt wird nicht als Sprung gezählt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Weiterzählen der vier Zielzahlen hält die Schrittzahl konstant."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Die fünf Sprünge führen zu 4, 5, 6, 7 und 8. Also ist 3 + 5 = 8.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Das Legen von zwei Ausgangssteinen und vier zusätzlichen Steinen stellt dieselbe Addition 2 + 4 = 6 konkret als Mengenvereinigung dar.",
+        "cases": [
+          {
+            "text": "7",
+            "independent_value": 7,
+            "message": "Von 3 nach 4 ist der erste Sprung. Zähle weiter, bis du wirklich fünf Sprünge gemacht hast."
+          },
+          {
+            "text": "sieben",
+            "independent_value": 7,
+            "message": "Von 3 nach 4 ist der erste Sprung. Zähle weiter, bis du wirklich fünf Sprünge gemacht hast."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Zähle die Sprünge, nicht den Startpunkt. Der erste Sprung beginnt erst, wenn du zur nächsten Zahl gehst.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-vergleichen",
+      "grade": 1,
+      "unit": "Größer, kleiner, gleich",
+      "challenge": "Welches Zeichen fehlt: 6 __ 9? Schreibe <, > oder =.",
+      "independent_problem": "6 mit 9 vergleichen",
+      "independent_calculation": "6 < 9",
+      "independent_expected": "<",
+      "accepted_answers": [
+        {
+          "text": "<",
+          "independent_value": "<",
+          "valid": true
+        },
+        {
+          "text": "kleiner als",
+          "independent_value": "<",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "7 > 4, 4 = 4 und die Orientierung der offenen Zeichenseite sind richtig."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Auf dem Zahlenstrahl liegt 4 links von 7, also 4 < 7."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "6 ist kleiner als 9. Die weite Öffnung zeigt zur 9: 6 < 9.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Das vorgeschlagene > ist umgekehrt; die Öffnung muss zur größeren 9 zeigen.",
+        "cases": [
+          {
+            "text": ">",
+            "independent_value": ">",
+            "message": "Bei 6 > 9 würde die Öffnung zur 6 zeigen. Die größere Zahl ist aber 9."
+          },
+          {
+            "text": "größer als",
+            "independent_value": ">",
+            "message": "Bei 6 > 9 würde die Öffnung zur 6 zeigen. Die größere Zahl ist aber 9."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Prüfe zuerst, welche Zahl größer ist. Die weite Öffnung zeigt immer zu dieser Zahl.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-minus20",
+      "grade": 1,
+      "unit": "Minus bis 20",
+      "challenge": "Wie viel ist 15 − 6?",
+      "independent_problem": "15 − 6",
+      "independent_calculation": "15 - 6",
+      "independent_expected": 9,
+      "accepted_answers": [
+        {
+          "text": "9",
+          "independent_value": 9,
+          "valid": true
+        },
+        {
+          "text": "neun",
+          "independent_value": 9,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "13 − 5 = (13 − 3) − 2 = 8; die Zerlegung 5 = 3 + 2 ist korrekt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "5 + 5 + 3 = 13; die Ergänzungen 5 + 3 ergeben den Abstand 8."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "15 − 5 = 10. Von den 6 ist noch 1 übrig: 10 − 1 = 9.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "10 entsteht nach dem Abziehen von nur fünf statt sechs; ein weiterer Einer ergibt 9.",
+        "cases": [
+          {
+            "text": "10",
+            "independent_value": 10,
+            "message": "Bis 10 hast du erst 5 weggenommen. Von den gefragten 6 fehlt noch 1."
+          },
+          {
+            "text": "zehn",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Bis 10 hast du erst 5 weggenommen. Von den gefragten 6 fehlt noch 1."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Behalte im Blick, wie viel du insgesamt wegnehmen sollst. Nach dem Weg bis 10 fehlt oft noch ein zweiter Schritt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenmauer",
+      "grade": 1,
+      "unit": "Zahlenmauer",
+      "challenge": "Unten in einer Zahlenmauer stehen 1, 3 und 2. Welche Zahl steht ganz oben?",
+      "independent_problem": "Unterste Reihe 1, 3, 2",
+      "independent_calculation": "(1 + 3) + (3 + 2)",
+      "independent_expected": 9,
+      "accepted_answers": [
+        {
+          "text": "9",
+          "independent_value": 9,
+          "valid": true
+        },
+        {
+          "text": "neun",
+          "independent_value": 9,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Aus 2, 4, 1 entstehen 6 und 5, darüber 11; jede obere Zahl addiert genau ihre zwei Nachbarn."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die obere Zahl ist 2 + 2·4 + 1 = 11; der mittlere Grundstein wird zweimal gezählt."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "In der Mitte stehen 1 + 3 = 4 und 3 + 2 = 5. Das Dach ist 4 + 5 = 9.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "6 ist nur 1 + 3 + 2; die Zwischenreihe 4, 5 muss zur Spitze 9 addiert werden.",
+        "cases": [
+          {
+            "text": "6",
+            "independent_value": 6,
+            "message": "6 ist die Summe der unteren Reihe. Für das Dach brauchst du zuerst die zwei mittleren Steine 4 und 5."
+          },
+          {
+            "text": "sechs",
+            "independent_value": 6,
+            "message": "6 ist die Summe der unteren Reihe. Für das Dach brauchst du zuerst die zwei mittleren Steine 4 und 5."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Addiere nur zwei Steine, die direkt nebeneinander unter dem gesuchten Stein stehen. Arbeite Reihe für Reihe.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-geld",
+      "grade": 1,
+      "unit": "Geld",
+      "challenge": "Du hast eine 2-Euro-Münze und zwei 1-Euro-Münzen. Wie viele Euro sind das zusammen?",
+      "independent_problem": "2 Euro + 1 Euro + 1 Euro",
+      "independent_calculation": "2 + 1 + 1",
+      "independent_expected": 4,
+      "accepted_answers": [
+        {
+          "text": "4",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "4 Euro",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "4 €",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "vier",
+          "independent_value": 4,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "2 + 2 + 1 = 5 Euro bei drei Münzen; Wert und Münzanzahl werden unterschieden."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Fünf Ein-Euro-Münzen haben denselben Gesamtwert 5 Euro."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "2 + 1 + 1 = 4. Die drei Münzen sind zusammen 4 Euro wert.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "3 zählt nur die drei Münzen; ihre Werte summieren sich zu 4 Euro.",
+        "cases": [
+          {
+            "text": "3",
+            "independent_value": 3,
+            "message": "Es sind 3 Münzen. Eine davon zählt aber 2 Euro: Rechne 2 + 1 + 1."
+          },
+          {
+            "text": "3 Euro",
+            "independent_value": 3,
+            "message": "Es sind 3 Münzen. Eine davon zählt aber 2 Euro: Rechne 2 + 1 + 1."
+          },
+          {
+            "text": "drei",
+            "independent_value": 3,
+            "message": "Es sind 3 Münzen. Eine davon zählt aber 2 Euro: Rechne 2 + 1 + 1."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Zähle die aufgedruckten Werte zusammen. Die Anzahl der Münzen allein sagt noch nicht, wie viel Geld du hast.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-marktstand",
+      "grade": 1,
+      "unit": "Marktstand",
+      "challenge": "Ein Apfelbeutel kostet 2 Euro, ein Brot 4 Euro. Du gibst 10 Euro. Wie viele Euro bekommst du zurück?",
+      "independent_problem": "Kosten 2 + 4 Euro, Zahlung 10 Euro",
+      "independent_calculation": "10 - (2 + 4)",
+      "independent_expected": 4,
+      "accepted_answers": [
+        {
+          "text": "4",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "4 Euro",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "4 €",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "vier",
+          "independent_value": 4,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Die Musterkosten 3 + 2 = 5 Euro und das Wechselgeld 10 − 5 = 5 Euro stimmen."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Ergänzen vom Preis 5 bis zum Zahlbetrag 10 liefert ebenfalls 5 Euro."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Der Preis ist 2 + 4 = 6 Euro. Das Rückgeld ist 10 − 6 = 4 Euro.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "6 ist der Gesamtpreis, nicht das Wechselgeld; bis 10 fehlen 4 Euro.",
+        "cases": [
+          {
+            "text": "6",
+            "independent_value": 6,
+            "message": "6 Euro ist der Einkaufspreis. Gesucht ist das Rückgeld: Wie viel fehlt von 6 bis 10?"
+          },
+          {
+            "text": "6 Euro",
+            "independent_value": 6,
+            "message": "6 Euro ist der Einkaufspreis. Gesucht ist das Rückgeld: Wie viel fehlt von 6 bis 10?"
+          },
+          {
+            "text": "sechs",
+            "independent_value": 6,
+            "message": "6 Euro ist der Einkaufspreis. Gesucht ist das Rückgeld: Wie viel fehlt von 6 bis 10?"
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Unterscheide den Preis von dem Geld, das du gibst. Rückgeld ist das, was nach dem Bezahlen von deinem Geld übrig bleibt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-zeit",
+      "grade": 1,
+      "unit": "Zeit",
+      "challenge": "Am Morgen steht der lange Zeiger auf 12, der kurze genau auf 7. Wie spät ist es?",
+      "independent_problem": "Am Morgen: Minutenzeiger 12, Stundenzeiger 7",
+      "independent_calculation": "7",
+      "independent_expected": 7,
+      "accepted_answers": [
+        {
+          "text": "7",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "7 Uhr",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "7:00",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "07:00",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "sieben Uhr",
+          "independent_value": 7,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Kurzer Zeiger auf 4 und langer auf 12 beschreibt 4 Uhr im 12-Stunden-Zifferblatt; :00 bezeichnet null Minuten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Eine volle Umdrehung des Minutenzeigers führt von der Stundenanzeige 3 zu 4."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Der kurze Zeiger zeigt 7. Der lange Zeiger auf 12 bedeutet null Minuten. Am Morgen ist das 7 Uhr; am Abend wäre es 19 Uhr.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "12 liest fälschlich den Minutenzeiger als Stunde; der kurze Zeiger zeigt 7. Die nach dem Review ergänzte Morgenangabe schließt 19:00 aus, und die Erklärung grenzt beide Tageszeiten ausdrücklich ab.",
+        "cases": [
+          {
+            "text": "12",
+            "independent_value": 12,
+            "message": "Der lange Zeiger steht auf 12. Für die Stunde brauchst du den kurzen Zeiger; er steht auf 7."
+          },
+          {
+            "text": "12 Uhr",
+            "independent_value": 12,
+            "message": "Der lange Zeiger steht auf 12. Für die Stunde brauchst du den kurzen Zeiger; er steht auf 7."
+          },
+          {
+            "text": "zwölf Uhr",
+            "independent_value": 12,
+            "message": "Der lange Zeiger steht auf 12. Für die Stunde brauchst du den kurzen Zeiger; er steht auf 7."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Für die Stunde liest du den kurzen Zeiger. Der lange Zeiger auf 12 zeigt nur, dass es eine volle Stunde ist.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-formen",
+      "grade": 1,
+      "unit": "Geometrie Formen",
+      "challenge": "Welche flache Form hat 3 Ecken und 3 gerade Seiten?",
+      "independent_problem": "Geschlossene Form mit 3 Ecken und 3 geraden Seiten",
+      "independent_calculation": "triangle",
+      "independent_expected": "Dreieck",
+      "accepted_answers": [
+        {
+          "text": "Dreieck",
+          "independent_value": "Dreieck",
+          "valid": true
+        },
+        {
+          "text": "ein Dreieck",
+          "independent_value": "Dreieck",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Ein Dreieck besitzt drei gerade Seiten und drei Ecken; Quadrat und Kreis werden richtig abgegrenzt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Drei passend verbundene Stäbe bilden dieselbe geschlossene dreiseitige Form."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Ein Dreieck hat genau 3 Ecken und 3 gerade Seiten.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Quadrat hat vier statt drei Ecken; die Korrektur nennt das entscheidende Merkmal.",
+        "cases": [
+          {
+            "text": "Quadrat",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Ein Quadrat hat 4 Ecken. Gesucht ist die Form mit 3 Ecken."
+          },
+          {
+            "text": "ein Quadrat",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Ein Quadrat hat 4 Ecken. Gesucht ist die Form mit 3 Ecken."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Zähle die Ecken am Rand einmal rundherum. Beginne an einer Ecke und zähle diese am Ende nicht noch einmal.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-formen-nachzeichnen",
+      "grade": 1,
+      "unit": "Formen Nachzeichnen",
+      "challenge": "Wie viele gerade Seiten zeichnest du für ein geschlossenes Dreieck?",
+      "independent_problem": "Anzahl gerader Randstrecken eines geschlossenen Dreiecks",
+      "independent_calculation": "3",
+      "independent_expected": 3,
+      "accepted_answers": [
+        {
+          "text": "3",
+          "independent_value": 3,
+          "valid": true
+        },
+        {
+          "text": "drei",
+          "independent_value": 3,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Das Quadrat wird mit vier gleich langen Seiten und vier rechten Winkeln geschlossen; die Merkmale reichen gemeinsam aus."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Vier gleiche Stäbe können unter den ausdrücklich vorgesehenen rechten Winkeln dieselbe Quadratgrenze bilden."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Drei gerade Seiten verbinden die drei Ecken eines Dreiecks. Die dritte Seite führt zurück zum Start.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "4 gehört zum Quadrat; am Dreieck sind drei Randstrecken abzuzählen.",
+        "cases": [
+          {
+            "text": "4",
+            "independent_value": 4,
+            "message": "Vier Seiten passen zum Quadrat. Für das gefragte Dreieck brauchst du drei."
+          },
+          {
+            "text": "vier",
+            "independent_value": 4,
+            "message": "Vier Seiten passen zum Quadrat. Für das gefragte Dreieck brauchst du drei."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Jede Seite verbindet zwei Nachbarecken. Die letzte Seite führt zurück zum Start, damit keine Lücke bleibt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-symmetrie",
+      "grade": 1,
+      "unit": "Symmetrie",
+      "challenge": "Links von einer Spiegelachse stehen 2 Sterne. Wie viele Partnersterne brauchst du rechts?",
+      "independent_problem": "2 Sterne links, Zahl der Spiegelpartner rechts",
+      "independent_calculation": "2",
+      "independent_expected": 2,
+      "accepted_answers": [
+        {
+          "text": "2",
+          "independent_value": 2,
+          "valid": true
+        },
+        {
+          "text": "zwei",
+          "independent_value": 2,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Jeder der drei Punkte erhält rechts einen Partner auf derselben Höhe und im gleichen Abstand zur senkrechten Achse."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Falten prüft die Deckungsgleichheit statt nur die Punktzahl; das ist ein eigenständiger Spiegeltest."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Jeder der zwei Sterne bekommt genau einen Partner. Rechts brauchst du deshalb 2 Sterne.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "4 zählt beide Seiten zusammen; gefragt sind ausschließlich die zwei rechten Spiegelpartner.",
+        "cases": [
+          {
+            "text": "4",
+            "independent_value": 4,
+            "message": "Mit beiden Seiten zusammen sind es 4 Sterne. Gefragt sind nur die Partnersterne rechts."
+          },
+          {
+            "text": "vier",
+            "independent_value": 4,
+            "message": "Mit beiden Seiten zusammen sind es 4 Sterne. Gefragt sind nur die Partnersterne rechts."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Spiegle jeden Punkt auf gleicher Höhe und mit gleichem Abstand zur Achse. Verschiebe das Muster nicht einfach irgendwohin.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-textaufgaben",
+      "grade": 1,
+      "unit": "Textaufgaben",
+      "challenge": "Du hast 9 Stifte und gibst 3 davon ab. Wie viele Stifte bleiben dir?",
+      "independent_problem": "9 Stifte, 3 abgeben",
+      "independent_calculation": "9 - 3",
+      "independent_expected": 6,
+      "accepted_answers": [
+        {
+          "text": "6",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "sechs",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "6 Stifte",
+          "independent_value": 6,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "6 − 2 = 4 verbliebene Äpfel; Abgabe und Rest werden korrekt modelliert."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die Ergänzungsaufgabe 2 + □ = 6 ergibt dieselben vier verbleibenden Äpfel."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Drei Stifte gehen weg: 9 − 3 = 6. Dir bleiben 6 Stifte.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "12 addiert die abgegebenen Stifte; Abgeben reduziert 9 auf 6.",
+        "cases": [
+          {
+            "text": "12",
+            "independent_value": 12,
+            "message": "Hier kommen keine Stifte dazu. Drei gehen von deinen neun Stiften weg."
+          },
+          {
+            "text": "zwölf",
+            "independent_value": 12,
+            "message": "Hier kommen keine Stifte dazu. Drei gehen von deinen neun Stiften weg."
+          },
+          {
+            "text": "12 Stifte",
+            "independent_value": 12,
+            "message": "Hier kommen keine Stifte dazu. Drei gehen von deinen neun Stiften weg."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Frage: Wird etwas mehr oder wird etwas weggenommen? Zeichne die Geschichte, bevor du rechnest.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-rechengeschichten",
+      "grade": 1,
+      "unit": "Rechengeschichten",
+      "challenge": "Auf dem Teich sind 5 Enten. 2 Enten kommen dazu. Wie viele Enten sind es jetzt?",
+      "independent_problem": "5 Enten, 2 kommen dazu",
+      "independent_calculation": "5 + 2",
+      "independent_expected": 7,
+      "accepted_answers": [
+        {
+          "text": "7",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "sieben",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "7 Enten",
+          "independent_value": 7,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "4 + 3 = 7; das Dazukommen wird richtig als Addition erklärt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "3 + 4 = 7 nutzt zulässig die Vertauschung der Summanden."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Die zwei Enten kommen zu den fünf dazu: 5 + 2 = 7.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "3 entsteht durch Subtraktion; zwei zusätzliche Enten erhöhen die Anzahl von fünf auf sieben.",
+        "cases": [
+          {
+            "text": "3",
+            "independent_value": 3,
+            "message": "5 − 2 wäre eine Wegnehmgeschichte. Hier kommen zwei Enten dazu."
+          },
+          {
+            "text": "drei",
+            "independent_value": 3,
+            "message": "5 − 2 wäre eine Wegnehmgeschichte. Hier kommen zwei Enten dazu."
+          },
+          {
+            "text": "3 Enten",
+            "independent_value": 3,
+            "message": "5 − 2 wäre eine Wegnehmgeschichte. Hier kommen zwei Enten dazu."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Achte auf die Handlung: Kommt eine Gruppe dazu und bleibt die erste da, werden beide Gruppen zusammengezählt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-platzhalter",
+      "grade": 1,
+      "unit": "Platzhalter-Rätsel",
+      "challenge": "Welche Zahl gehört in das Kästchen: 4 + □ = 10?",
+      "independent_problem": "4 + □ = 10",
+      "independent_calculation": "10 - 4",
+      "independent_expected": 6,
+      "accepted_answers": [
+        {
+          "text": "6",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "sechs",
+          "independent_value": 6,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "□ + 3 = 8 wird mit fünf ergänzt und durch 5 + 3 = 8 geprüft."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "8 − 3 = 5 ist die passende Umkehraufgabe."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Von 4 bis 10 fehlen 6. Die Probe lautet: 4 + 6 = 10.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "14 addiert einen Teil zur bereits vollständigen Gesamtzahl; der fehlende Teil ist 10 − 4 = 6.",
+        "cases": [
+          {
+            "text": "14",
+            "independent_value": 14,
+            "message": "10 ist bereits das Ganze. Suche den Teil, der zusammen mit 4 genau 10 ergibt."
+          },
+          {
+            "text": "vierzehn",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "10 ist bereits das Ganze. Suche den Teil, der zusammen mit 4 genau 10 ergibt."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Das Kästchen ist eine fehlende Zahl, kein Rechenzeichen. Setze deine Antwort ein und prüfe, ob die Gleichung stimmt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-zahlenraetsel",
+      "grade": 1,
+      "unit": "Zahlenrätsel",
+      "challenge": "Welche ganze Zahl ist größer als 7 und kleiner als 9?",
+      "independent_problem": "Ganze Zahl strikt zwischen 7 und 9",
+      "independent_calculation": "8",
+      "independent_expected": 8,
+      "accepted_answers": [
+        {
+          "text": "8",
+          "independent_value": 8,
+          "valid": true
+        },
+        {
+          "text": "acht",
+          "independent_value": 8,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Unter ganzen Zahlen erfüllt nur 6 die beiden Bedingungen >5 und <7."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Nachfolger von 5 und Vorgänger von 7 treffen sich bei 6."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "8 liegt zwischen 7 und 9: 8 ist größer als 7 und kleiner als 9.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "7 erfüllt die strikte Bedingung größer als 7 nicht; nur 8 bleibt übrig.",
+        "cases": [
+          {
+            "text": "7",
+            "independent_value": 7,
+            "message": "Gesucht ist eine Zahl, die größer als 7 ist. Die 7 selbst erfüllt diesen Hinweis noch nicht."
+          },
+          {
+            "text": "sieben",
+            "independent_value": 7,
+            "message": "Gesucht ist eine Zahl, die größer als 7 ist. Die 7 selbst erfüllt diesen Hinweis noch nicht."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Prüfe jeden Hinweis einzeln. Größer als und kleiner als schließen die genannte Randzahl selbst aus.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g1-continuity-strichlisten",
+      "grade": 1,
+      "unit": "Strichlisten und Tabellen",
+      "challenge": "In einer Tabelle steht: rote Steine 4, blaue Steine 3. Wie viele Steine sind es zusammen?",
+      "independent_problem": "4 rote und 3 blaue Steine insgesamt",
+      "independent_calculation": "4 + 3",
+      "independent_expected": 7,
+      "accepted_answers": [
+        {
+          "text": "7",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "sieben",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "7 Steine",
+          "independent_value": 7,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Drei Apfel- und zwei Birnenstriche ergeben fünf Einträge."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das getrennte Zählen beider Gruppen und anschließende Zusammenfassen liefert dieselbe Gesamtzahl."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Die beiden Zeilen beschreiben verschiedene Steine. Zusammen sind es 4 + 3 = 7.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "4 berücksichtigt nur die roten Steine; die drei blauen müssen hinzukommen.",
+        "cases": [
+          {
+            "text": "4",
+            "independent_value": 4,
+            "message": "4 steht nur in der roten Zeile. Nimm die 3 blauen Steine noch dazu."
+          },
+          {
+            "text": "vier",
+            "independent_value": 4,
+            "message": "4 steht nur in der roten Zeile. Nimm die 3 blauen Steine noch dazu."
+          },
+          {
+            "text": "4 Steine",
+            "independent_value": 4,
+            "message": "4 steht nur in der roten Zeile. Nimm die 3 blauen Steine noch dazu."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Lies zuerst die Zeilenbeschriftung. Für die Gesamtzahl brauchst du die Anzahlen aus allen genannten Zeilen.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-gerade-ungerade",
+      "grade": 2,
+      "unit": "Gerade und ungerade",
+      "challenge": "Ist 27 gerade oder ungerade?",
+      "independent_problem": "Gerade oder ungerade: 27",
+      "independent_calculation": "27 % 2",
+      "independent_expected": "ungerade",
+      "accepted_answers": [
+        {
+          "text": "ungerade",
+          "independent_value": "ungerade",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "14 bildet sieben vollständige Zweierpaare; 15 lässt einen Rest."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die Einerstellenregel 0, 2, 4, 6, 8 für gerade natürliche Zahlen folgt aus der Teilbarkeit der Zehner durch zwei."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "27 endet auf 7. Nach dem Bilden von Zweierpaaren bleibt ein Stein übrig. 27 ist ungerade.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Bei 27 bilden die 20 einen geraden Anteil, sieben lassen einen Rest; gerade ist deshalb falsch.",
+        "cases": [
+          {
+            "text": "gerade",
+            "independent_value": "gerade",
+            "message": "Die 20 bilden vollständige Paare. Prüfe nun die 7 übrigen Steine: Einer bleibt ohne Partner."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Bilde Zweierpaare oder prüfe die letzte Ziffer. Bei einer ungeraden Anzahl bleibt genau ein Stein ohne Partner.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-plus20",
+      "grade": 2,
+      "unit": "Plus bis 20",
+      "challenge": "Wie viel ist 8 + 7?",
+      "independent_problem": "8 + 7",
+      "independent_calculation": "8 + 7",
+      "independent_expected": 15,
+      "accepted_answers": [
+        {
+          "text": "15",
+          "independent_value": 15,
+          "valid": true
+        },
+        {
+          "text": "fünfzehn",
+          "independent_value": 15,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "7 + 6 wird mit 6 = 3 + 3 über 10 zu 13 ergänzt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "6 + 6 + 1 = 13 nutzt eine nahe Verdopplung."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "8 + 2 = 10; von den 7 bleiben noch 5. Also ist 10 + 5 = 15. Auch 7 + 7 + 1 ergibt 15.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "14 ist 7 + 7; der erste Summand 8 ist um eins größer, daher 15.",
+        "cases": [
+          {
+            "text": "14",
+            "independent_value": 14,
+            "message": "7 + 7 ist 14. Bei 8 + 7 ist die erste Zahl um 1 größer; nimm dieses eine noch dazu."
+          },
+          {
+            "text": "vierzehn",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "7 + 7 ist 14. Bei 8 + 7 ist die erste Zahl um 1 größer; nimm dieses eine noch dazu."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Wenn du eine Zahl zerlegst, müssen ihre Teile zusammen wieder die ursprüngliche Zahl ergeben.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-minus20",
+      "grade": 2,
+      "unit": "Minus bis 20",
+      "challenge": "Wie viel ist 14 − 9?",
+      "independent_problem": "14 − 9",
+      "independent_calculation": "14 - 9",
+      "independent_expected": 5,
+      "accepted_answers": [
+        {
+          "text": "5",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "fünf",
+          "independent_value": 5,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "15 − 8 = 15 − 5 − 3 = 7."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Von 8 zu 10 fehlen zwei, bis 15 fünf; insgesamt sieben."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "14 − 4 = 10. Von den 9 fehlen noch 5: 10 − 5 = 5. Die Probe lautet 5 + 9 = 14.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Nach vier Schritten von 14 zu 10 müssen noch fünf der neun abgezogen werden; das ergibt 5 statt 6.",
+        "cases": [
+          {
+            "text": "6",
+            "independent_value": 6,
+            "message": "Von 14 bis 10 gehst du 4 zurück. Von insgesamt 9 Schritten bleiben dann noch 5 Schritte."
+          },
+          {
+            "text": "sechs",
+            "independent_value": 6,
+            "message": "Von 14 bis 10 gehst du 4 zurück. Von insgesamt 9 Schritten bleiben dann noch 5 Schritte."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Schreibe auf, wie viel du schon weggenommen hast. Erst wenn alle Teile zusammen die abzuziehende Zahl ergeben, bist du fertig.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-plus100",
+      "grade": 2,
+      "unit": "Plus bis 100",
+      "challenge": "Wie viel ist 47 + 26?",
+      "independent_problem": "47 + 26",
+      "independent_calculation": "47 + 26",
+      "independent_expected": 73,
+      "accepted_answers": [
+        {
+          "text": "73",
+          "independent_value": 73,
+          "valid": true
+        },
+        {
+          "text": "dreiundsiebzig",
+          "independent_value": 73,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "38 + 20 + 5 = 58 + 5 = 63."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Übertragen von zwei Einern zwischen den Summanden erhält die Summe: 38 + 25 = 40 + 23."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "47 + 20 = 67. Dann 67 + 6 = 73.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Bereits 47 + 20 = 67; das Addieren weiterer sechs kann nicht 63 ergeben, sondern 73.",
+        "cases": [
+          {
+            "text": "63",
+            "independent_value": 63,
+            "message": "47 + 20 ist bereits 67. Mit den weiteren 6 muss das Ergebnis noch größer werden."
+          },
+          {
+            "text": "dreiundsechzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "47 + 20 ist bereits 67. Mit den weiteren 6 muss das Ergebnis noch größer werden."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Trenne Zehner und Einer deutlich. Wenn du etwas umverteilst, muss es bei einer Gruppe dazukommen und bei der anderen weggehen.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-minus100",
+      "grade": 2,
+      "unit": "Minus bis 100",
+      "challenge": "Wie viel ist 71 − 36?",
+      "independent_problem": "71 − 36",
+      "independent_calculation": "71 - 36",
+      "independent_expected": 35,
+      "accepted_answers": [
+        {
+          "text": "35",
+          "independent_value": 35,
+          "valid": true
+        },
+        {
+          "text": "fünfunddreißig",
+          "independent_value": 35,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "62 − 20 − 8 = 42 − 8 = 34."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "28 + 2 + 30 + 2 = 62; die Ergänzungen summieren sich zu 34."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "71 − 30 = 41. Danach ist 41 − 6 = 35. Die Probe: 35 + 36 = 71.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "71 − 30 = 41; weitere sechs weniger ergeben 35, nicht 45.",
+        "cases": [
+          {
+            "text": "45",
+            "independent_value": 45,
+            "message": "Nach 71 − 30 bleiben 41. Wenn du jetzt noch 6 wegnimmst, muss das Ergebnis kleiner als 41 sein."
+          },
+          {
+            "text": "fünfundvierzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Nach 71 − 30 bleiben 41. Wenn du jetzt noch 6 wegnimmst, muss das Ergebnis kleiner als 41 sein."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Bei Minus müssen beide Teile weggenommen werden. Prüfe danach mit Plus: Ergebnis und weggenommene Zahl ergeben den Startwert.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-verdoppeln-halbieren",
+      "grade": 2,
+      "unit": "Verdoppeln und Halbieren",
+      "challenge": "Was ist die Hälfte von 16?",
+      "independent_problem": "Hälfte von 16",
+      "independent_calculation": "16 // 2",
+      "independent_expected": 8,
+      "accepted_answers": [
+        {
+          "text": "8",
+          "independent_value": 8,
+          "valid": true
+        },
+        {
+          "text": "acht",
+          "independent_value": 8,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "18 wird in zwei gleich große Gruppen zu je neun zerlegt; 9 + 9 = 18."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "10/2 + 8/2 = 5 + 4 = 9; die Zerlegung ist mit der Halbierung verträglich."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "16 lässt sich in 8 und 8 aufteilen. Deshalb ist die Hälfte von 16 gleich 8.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "32 verdoppelt 16; beim Halbieren sind zwei gleich große Gruppen zu je acht verlangt.",
+        "cases": [
+          {
+            "text": "32",
+            "independent_value": 32,
+            "message": "32 ist das Doppelte von 16. Zum Halbieren verteilst du die 16 auf zwei gleich große Gruppen."
+          },
+          {
+            "text": "zweiunddreißig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "32 ist das Doppelte von 16. Zum Halbieren verteilst du die 16 auf zwei gleich große Gruppen."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Beim Halbieren brauchst du zwei gleich große Teile. Eine Hälfte ist nur einer dieser Teile.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-einmaleins-vorbereitung",
+      "grade": 2,
+      "unit": "Einmaleins Vorbereitung",
+      "challenge": "Auf 5 Tellern liegen jeweils 3 Apfelstücke. Wie viele Apfelstücke sind es zusammen?",
+      "independent_problem": "5 Teller mit je 3 Apfelstücken",
+      "independent_calculation": "5 * 3",
+      "independent_expected": 15,
+      "accepted_answers": [
+        {
+          "text": "15",
+          "independent_value": 15,
+          "valid": true
+        },
+        {
+          "text": "fünfzehn",
+          "independent_value": 15,
+          "valid": true
+        },
+        {
+          "text": "15 Apfelstücke",
+          "independent_value": 15,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "3 Gruppen mit je 4 ergeben 4 + 4 + 4 = 12."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Drehen des Rechteckfeldes zeigt 3·4 = 4·3 = 12."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Fünf Dreiergruppen ergeben 3 + 3 + 3 + 3 + 3 = 15. Also ist 5 × 3 = 15.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "8 addiert Gruppenzahl und Gruppengröße; fünf Dreiergruppen ergeben 15.",
+        "cases": [
+          {
+            "text": "8",
+            "independent_value": 8,
+            "message": "5 + 3 zählt nicht die Stücke auf allen Tellern. Du brauchst fünf Gruppen mit jeweils 3 Stück."
+          },
+          {
+            "text": "acht",
+            "independent_value": 8,
+            "message": "5 + 3 zählt nicht die Stücke auf allen Tellern. Du brauchst fünf Gruppen mit jeweils 3 Stück."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Unterscheide die Anzahl der Gruppen von der Anzahl in jeder Gruppe. Addiere die gleiche Gruppengröße so oft, wie es Gruppen gibt.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-geld-wechseln",
+      "grade": 2,
+      "unit": "Geld wechseln",
+      "challenge": "Wie viele 20-Cent-Münzen brauchst du für genau 1 Euro?",
+      "independent_problem": "1 Euro in 20-Cent-Münzen",
+      "independent_calculation": "100 // 20",
+      "independent_expected": 5,
+      "accepted_answers": [
+        {
+          "text": "5",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "fünf",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "5 Münzen",
+          "independent_value": 5,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "1 Euro = 100 Cent; zweimal 50 Cent ergibt genau einen Euro."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Zehn Zehn-Cent-Münzen ergeben ebenfalls 100 Cent."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "20, 40, 60, 80, 100: Fünf 20-Cent-Münzen ergeben 100 Cent und damit 1 Euro.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "20 benennt den Wert einer Münze; fünf solche Münzen ergeben 100 Cent.",
+        "cases": [
+          {
+            "text": "20",
+            "independent_value": 20,
+            "message": "20 Cent ist der Wert einer Münze. Zähle, wie viele solcher Münzen du bis 100 Cent brauchst."
+          },
+          {
+            "text": "zwanzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "20 Cent ist der Wert einer Münze. Zähle, wie viele solcher Münzen du bis 100 Cent brauchst."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Gesucht ist entweder der Wert oder die Anzahl der Münzen. Lies genau und prüfe, ob alle Münzwerte zusammen 100 Cent ergeben.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-uhr-abenteuer",
+      "grade": 2,
+      "unit": "Uhr-Abenteuer",
+      "challenge": "Wie sagst du 9:30 mit dem Wort halb?",
+      "independent_problem": "9:30 mit dem Wort halb benennen",
+      "independent_calculation": "half_before_10",
+      "independent_expected": "halb zehn",
+      "accepted_answers": [
+        {
+          "text": "halb zehn",
+          "independent_value": "halb zehn",
+          "valid": true
+        },
+        {
+          "text": "halb 10",
+          "independent_value": "halb zehn",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "8:30 liegt eine halbe Stunde vor 9 Uhr und heißt halb neun; die Zeigerpositionen passen."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "9:00 minus 30 Minuten ergibt 8:30."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "9:30 liegt eine halbe Stunde vor 10:00. Deshalb heißt diese Uhrzeit halb zehn.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Halb neun bezeichnet 8:30; nach 9:00 ist die kommende volle Stunde 10, daher halb zehn.",
+        "cases": [
+          {
+            "text": "halb neun",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Halb neun wäre 8:30. Bei 9:30 ist die nächste volle Stunde bereits 10 Uhr."
+          },
+          {
+            "text": "halb 9",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Halb neun wäre 8:30. Bei 9:30 ist die nächste volle Stunde bereits 10 Uhr."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Bei halb nennen wir die nächste volle Stunde. Der kurze Zeiger hat diese Zahl noch nicht ganz erreicht.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-laengen",
+      "grade": 2,
+      "unit": "Längen",
+      "challenge": "Ein Streifen beginnt bei 4 cm und endet bei 9 cm. Wie viele Zentimeter ist er lang?",
+      "independent_problem": "Linealmarkierungen 4 cm und 9 cm",
+      "independent_calculation": "9 - 4",
+      "independent_expected": 5,
+      "accepted_answers": [
+        {
+          "text": "5",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "5 cm",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "5 Zentimeter",
+          "independent_value": 5,
+          "valid": true
+        },
+        {
+          "text": "fünf",
+          "independent_value": 5,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Zwischen 2 cm und 8 cm liegen sechs Zentimeter; der Endwert allein ist keine Länge."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Abzählen der sechs Einheitsintervalle bestätigt die Differenz."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Zwischen 4 und 9 liegen 5 Zentimeter: 9 − 4 = 5.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "9 ist nur der Endwert; nach Abzug des Anfangswerts 4 beträgt die Länge 5 cm.",
+        "cases": [
+          {
+            "text": "9",
+            "independent_value": 9,
+            "message": "9 cm ist die Endmarkierung. Der Streifen beginnt erst bei 4 cm; dieser Anfang muss berücksichtigt werden."
+          },
+          {
+            "text": "9 cm",
+            "independent_value": 9,
+            "message": "9 cm ist die Endmarkierung. Der Streifen beginnt erst bei 4 cm; dieser Anfang muss berücksichtigt werden."
+          },
+          {
+            "text": "neun",
+            "independent_value": 9,
+            "message": "9 cm ist die Endmarkierung. Der Streifen beginnt erst bei 4 cm; dieser Anfang muss berücksichtigt werden."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Liest du nicht ab null, ziehst du die Anfangsmarkierung von der Endmarkierung ab. Zähle die Zwischenräume, nicht die Striche.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-formen-nachzeichnen",
+      "grade": 2,
+      "unit": "Formen Nachzeichnen",
+      "challenge": "Bei einem Rechteck ist die obere Seite 6 cm und die rechte Seite 3 cm lang. Wie lang ist die untere Seite?",
+      "independent_problem": "Rechteck oben 6 cm, rechts 3 cm: untere Seite",
+      "independent_calculation": "6",
+      "independent_expected": 6,
+      "accepted_answers": [
+        {
+          "text": "6",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "6 cm",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "6 Zentimeter",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "sechs",
+          "independent_value": 6,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Vier Kästchen rechts, zwei unten, vier links und zwei oben schließen ein Rechteck mit gleichen gegenüberliegenden Seiten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die vier Eckpunkte beschreiben dieselbe rechteckige Grenze."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Die untere Seite liegt der oberen gegenüber. Deshalb ist sie ebenfalls 6 cm lang.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "3 cm gehört zur senkrechten Seitenlänge; die untere Seite liegt der 6-cm-Seite gegenüber.",
+        "cases": [
+          {
+            "text": "3",
+            "independent_value": 3,
+            "message": "3 cm gehört zur rechten und linken Seite. Die untere Seite ist so lang wie die obere."
+          },
+          {
+            "text": "3 cm",
+            "independent_value": 3,
+            "message": "3 cm gehört zur rechten und linken Seite. Die untere Seite ist so lang wie die obere."
+          },
+          {
+            "text": "drei",
+            "independent_value": 3,
+            "message": "3 cm gehört zur rechten und linken Seite. Die untere Seite ist so lang wie die obere."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Bei einem Rechteck sind die gegenüberliegenden Seiten gleich lang. Prüfe zusätzlich alle vier rechten Winkel.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-textaufgaben",
+      "grade": 2,
+      "unit": "Textaufgaben",
+      "challenge": "Im Bus sitzen 18 Fahrgäste. 5 steigen aus, danach 3 ein. Wie viele Fahrgäste sitzen dann im Bus?",
+      "independent_problem": "18 Fahrgäste, 5 hinaus, 3 hinein",
+      "independent_calculation": "18 - 5 + 3",
+      "independent_expected": 16,
+      "accepted_answers": [
+        {
+          "text": "16",
+          "independent_value": 16,
+          "valid": true
+        },
+        {
+          "text": "sechzehn",
+          "independent_value": 16,
+          "valid": true
+        },
+        {
+          "text": "16 Fahrgäste",
+          "independent_value": 16,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "24 − 7 + 5 = 22; zeitliche Reihenfolge und beide Änderungen bleiben erhalten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Sieben hinaus und fünf hinein ergeben netto zwei weniger: 24 − 2 = 22."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "18 − 5 = 13. Danach kommen 3 dazu: 13 + 3 = 16.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "26 addiert die Aussteigenden; nach 18 − 5 + 3 bleiben 16.",
+        "cases": [
+          {
+            "text": "26",
+            "independent_value": 26,
+            "message": "Die 5 aussteigenden Fahrgäste werden nicht dazugerechnet. Ziehe sie zuerst von 18 ab."
+          },
+          {
+            "text": "sechsundzwanzig",
+            "independent_value": 26,
+            "message": "Die 5 aussteigenden Fahrgäste werden nicht dazugerechnet. Ziehe sie zuerst von 18 ab."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Ordne jeder Handlung ein Rechenzeichen zu. Aussteigen verringert die Anzahl, Einsteigen erhöht sie.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g2-continuity-datenwerkstatt",
+      "grade": 2,
+      "unit": "Datenwerkstatt",
+      "challenge": "Eine Eisumfrage ergibt: Erdbeere 5 Stimmen, Schoko 8, Vanille 3. Welche Sorte hat die meisten Stimmen?",
+      "independent_problem": "5 Erdbeere, 8 Schoko, 3 Vanille: häufigste Sorte",
+      "independent_calculation": "max_category",
+      "independent_expected": "Schoko",
+      "accepted_answers": [
+        {
+          "text": "Schoko",
+          "independent_value": "Schoko",
+          "valid": true
+        },
+        {
+          "text": "Schokolade",
+          "independent_value": "Schoko",
+          "valid": true
+        },
+        {
+          "text": "Schokoladeneis",
+          "independent_value": "Schoko",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "6 + 4 + 2 = 12 bei genau einer Stimme je Kind; Katzen mit sechs sind die größte Kategorie."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Ein Block je Stimme stellt dieselben Häufigkeiten ohne Skalenwechsel dar."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "8 ist größer als 5 und 3. Schoko hat deshalb die meisten Stimmen.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Erdbeere mit fünf liegt unter Schoko mit acht; die größte Stimmenzahl ist entscheidend.",
+        "cases": [
+          {
+            "text": "Erdbeere",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Erdbeere hat 5 Stimmen. Vergleiche diese Zahl mit den 8 Stimmen für Schoko."
+          },
+          {
+            "text": "Erdbeereis",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Erdbeere hat 5 Stimmen. Vergleiche diese Zahl mit den 8 Stimmen für Schoko."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Lies zuerst, wofür eine Zeile oder ein Zeichen steht. Vergleiche dann die Anzahlen, nicht die Länge der Wörter.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-plus100",
+      "grade": 3,
+      "unit": "Plus bis 100",
+      "challenge": "Wie viel ist 57 + 26?",
+      "independent_problem": "57 + 26",
+      "independent_calculation": "57 + 26",
+      "independent_expected": 83,
+      "accepted_answers": [
+        {
+          "text": "83",
+          "independent_value": 83,
+          "valid": true
+        },
+        {
+          "text": "dreiundachtzig",
+          "independent_value": 83,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "46 + 28 = 46 + 30 − 2 = 74."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "40 + 20 + 6 + 8 = 60 + 14 = 74."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "57 + 20 = 77 und 77 + 6 = 83. Auch 50 + 20 + 7 + 6 ergibt 83.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "7 + 6 = 13 Einer enthalten einen zusätzlichen Zehner; 73 unterschlägt diesen Zehner.",
+        "cases": [
+          {
+            "text": "73",
+            "independent_value": 73,
+            "message": "Die Zehner ergeben 70. Die Einer 7 + 6 ergeben 13, also noch einen Zehner und 3 Einer."
+          },
+          {
+            "text": "dreiundsiebzig",
+            "independent_value": 73,
+            "message": "Die Zehner ergeben 70. Die Einer 7 + 6 ergeben 13, also noch einen Zehner und 3 Einer."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Eine leichtere Nachbaraufgabe darfst du nutzen. Gleiche aber genau aus, was du zu viel oder zu wenig dazugenommen hast.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-minus100",
+      "grade": 3,
+      "unit": "Minus bis 100",
+      "challenge": "Wie viel ist 92 − 58?",
+      "independent_problem": "92 − 58",
+      "independent_calculation": "92 - 58",
+      "independent_expected": 34,
+      "accepted_answers": [
+        {
+          "text": "34",
+          "independent_value": 34,
+          "valid": true
+        },
+        {
+          "text": "vierunddreißig",
+          "independent_value": 34,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "83 − 47 = 83 − 50 + 3 = 36; die Überabnahme wird wieder ergänzt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "47 + 3 + 30 + 3 = 83; der gesamte Abstand ist 36."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "92 − 60 = 32. Dabei wurden 2 zu viel weggenommen. Gib sie zurück: 32 + 2 = 34.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "92 − 60 = 32; weil nur 58 wegfallen, werden genau zwei ergänzt, also 34.",
+        "cases": [
+          {
+            "text": "44",
+            "independent_value": 44,
+            "message": "92 − 60 ergibt 32. Die 58 ist nur um 2 kleiner als 60; du musst also 2 und nicht 12 zurückgeben."
+          },
+          {
+            "text": "vierundvierzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "92 − 60 ergibt 32. Die 58 ist nur um 2 kleiner als 60; du musst also 2 und nicht 12 zurückgeben."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Wenn du zu viel weggenommen hast, gibst du den Unterschied wieder dazu. Prüfe das Ergebnis mit der passenden Plusaufgabe.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-plus1000",
+      "grade": 3,
+      "unit": "Plus bis 1000",
+      "challenge": "Wie viel ist 468 + 257?",
+      "independent_problem": "468 + 257",
+      "independent_calculation": "468 + 257",
+      "independent_expected": 725,
+      "accepted_answers": [
+        {
+          "text": "725",
+          "independent_value": 725,
+          "valid": true
+        },
+        {
+          "text": "siebenhundertfünfundzwanzig",
+          "independent_value": 725,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "375 + 200 + 40 + 8 = 575 + 40 + 8 = 623."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "375 + 250 − 2 = 623 erhält denselben Summanden 248."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "468 + 200 = 668, dann + 50 = 718 und + 7 = 725.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Nach 468 + 250 = 718 fehlen noch sieben; 715 kann daraus nicht entstehen.",
+        "cases": [
+          {
+            "text": "715",
+            "independent_value": 715,
+            "message": "Nach 468 + 200 + 50 stehst du bereits bei 718. Mit 7 weiteren Einern erreichst du den nächsten Zehner und noch 5 Einer."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Notiere Zwischenergebnisse. So bleiben alle Hunderter, Zehner und Einer erhalten, auch wenn ein neuer Hunderter entsteht.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-minus1000",
+      "grade": 3,
+      "unit": "Minus bis 1000",
+      "challenge": "Wie viel ist 804 − 356?",
+      "independent_problem": "804 − 356",
+      "independent_calculation": "804 - 356",
+      "independent_expected": 448,
+      "accepted_answers": [
+        {
+          "text": "448",
+          "independent_value": 448,
+          "valid": true
+        },
+        {
+          "text": "vierhundertachtundvierzig",
+          "independent_value": 448,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "703 − 200 − 60 − 8 = 503 − 60 − 8 = 435."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "268 + 32 + 400 + 3 = 703; die Ergänzungen ergeben 435."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "804 − 300 = 504, danach − 50 = 454 und − 6 = 448. Die Probe: 448 + 356 = 804.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Schon 804 − 300 = 504; weitere 56 weniger müssen unter 504 liegen, konkret 448 statt 548.",
+        "cases": [
+          {
+            "text": "548",
+            "independent_value": 548,
+            "message": "Schon 804 − 300 ergibt 504. Nach weiteren 56 weniger muss dein Ergebnis unter 504 liegen."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Eine Null in der Startzahl bedeutet nicht, dass du einen Teil der Aufgabe weglassen darfst. Rechne jeden Teil und prüfe mit Plus.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-einmaleins",
+      "grade": 3,
+      "unit": "Einmaleins",
+      "challenge": "Wie viel ist 6 × 9?",
+      "independent_problem": "6 × 9",
+      "independent_calculation": "6 * 9",
+      "independent_expected": 54,
+      "accepted_answers": [
+        {
+          "text": "54",
+          "independent_value": 54,
+          "valid": true
+        },
+        {
+          "text": "vierundfünfzig",
+          "independent_value": 54,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "7·8 = 5·8 + 2·8 = 40 + 16 = 56."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "10·8 − 3·8 = 80 − 24 = 56."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "5 × 9 = 45 und 1 × 9 = 9. Zusammen ergeben sechs Neunergruppen 45 + 9 = 54.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "15 addiert die beiden Faktoren; sechs Neunergruppen ergeben 54.",
+        "cases": [
+          {
+            "text": "15",
+            "independent_value": 15,
+            "message": "6 + 9 ist eine Plusaufgabe. Für 6 × 9 brauchst du sechs Gruppen mit jeweils 9."
+          },
+          {
+            "text": "fünfzehn",
+            "independent_value": 15,
+            "message": "6 + 9 ist eine Plusaufgabe. Für 6 × 9 brauchst du sechs Gruppen mit jeweils 9."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Zerlege die Anzahl der Gruppen. Die Größe jeder Gruppe bleibt gleich. Addiere oder subtrahiere dann die Teilprodukte.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-schriftlich-minus",
+      "grade": 3,
+      "unit": "Schriftliche Subtraktion",
+      "challenge": "Wie viel ist 503 − 278?",
+      "independent_problem": "503 − 278",
+      "independent_calculation": "503 - 278",
+      "independent_expected": 225,
+      "accepted_answers": [
+        {
+          "text": "225",
+          "independent_value": 225,
+          "valid": true
+        },
+        {
+          "text": "zweihundertfünfundzwanzig",
+          "independent_value": 225,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "402 = 3H + 9Z + 12E nach zweimaligem Entbündeln; minus 178 ergibt 224."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "178 + 22 + 200 + 2 = 402; der Abstand ist 224."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "503 lässt sich als 4 Hunderter, 9 Zehner und 13 Einer darstellen. 13 − 8 = 5, 9 − 7 = 2 und 4 − 2 = 2. Das ergibt 225.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Unabhängiges Umdrehen kleinerer Ziffern verfälscht die Subtraktion; 503 = 4H + 9Z + 13E führt korrekt zu 225.",
+        "cases": [
+          {
+            "text": "375",
+            "independent_value": 375,
+            "message": "In der Einerstelle darfst du nicht 8 − 3 rechnen. Tausche zuerst so um, dass oben genügend Einer stehen."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Beim Entbündeln ändert sich die Darstellung, nicht der Gesamtwert. Notiere die neuen Stellenwerte und ziehe dann unten von oben ab.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-brueche-vorbereitung",
+      "grade": 3,
+      "unit": "Brüche Vorbereitung",
+      "challenge": "Ein Streifen ist in 6 gleich große Teile geteilt. 4 sind gefärbt. Schreibe den Bruch mit 6 als unterer Zahl.",
+      "independent_problem": "4 von 6 gleichen Teilen, Nenner ausdrücklich 6",
+      "independent_calculation": "Fraction(4, 6)",
+      "independent_expected": "2/3",
+      "accepted_answers": [
+        {
+          "text": "4/6",
+          "independent_value": "2/3",
+          "valid": true
+        },
+        {
+          "text": "4 / 6",
+          "independent_value": "2/3",
+          "valid": true
+        },
+        {
+          "text": "vier Sechstel",
+          "independent_value": "2/3",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Drei von vier gleich großen Pizzaanteilen bedeuten 3/4; Gleichgröße ist ausdrücklich Voraussetzung."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Ein gleichmäßig in vier Teile zerlegter Streifen mit drei Markierungen zeigt denselben Anteil."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Von 6 gleich großen Teilen sind 4 gefärbt. Mit der verlangten unteren Zahl 6 heißt der Bruch 4/6.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "6/4 vertauscht Gesamtzahl und markierten Anteil. 2/3 ist wertgleich, erfüllt aber nicht die ausdrücklich verlangte Nennerform 6.",
+        "cases": [
+          {
+            "text": "6/4",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Unten soll die Einteilung des Ganzen stehen: 6 Teile. Oben stehen die 4 gefärbten Teile."
+          },
+          {
+            "text": "6 / 4",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "Unten soll die Einteilung des Ganzen stehen: 6 Teile. Oben stehen die 4 gefärbten Teile."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Die Teile müssen gleich groß sein. Unten zählt die ganze Einteilung, oben nur die ausgewählten Teile.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-geld100",
+      "grade": 3,
+      "unit": "Geld bis 100 Euro",
+      "challenge": "Ein Einkauf kostet 6,70 Euro und 3,85 Euro. Du gibst 20 Euro. Wie viel Rückgeld bekommst du?",
+      "independent_problem": "20 Euro bezahlen; Preise 6,70 + 3,85 Euro",
+      "independent_calculation": "2000 - (670 + 385)",
+      "independent_expected": 945,
+      "accepted_answers": [
+        {
+          "text": "9,45",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9.45",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9,45 Euro",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9.45 Euro",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9,45 €",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9.45 €",
+          "independent_value": 945,
+          "valid": true
+        },
+        {
+          "text": "9 Euro 45 Cent",
+          "independent_value": 945,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "780 + 245 = 1025 Cent; 2000 − 1025 = 975 Cent Wechselgeld."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Von 10,25 auf 11 fehlen 0,75 Euro, bis 20 weitere 9; insgesamt 9,75 Euro."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "6,70 + 3,85 = 10,55 Euro. 20,00 − 10,55 = 9,45 Euro. Die Probe: 10,55 + 9,45 = 20,00.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "10,55 Euro ist der Preis; das Wechselgeld ist 20 − 10,55 = 9,45 Euro.",
+        "cases": [
+          {
+            "text": "10,55",
+            "independent_value": 1055,
+            "message": "10,55 Euro ist der Gesamtpreis. Ergänze von diesem Preis bis zu den gegebenen 20 Euro."
+          },
+          {
+            "text": "10.55",
+            "independent_value": 1055,
+            "message": "10,55 Euro ist der Gesamtpreis. Ergänze von diesem Preis bis zu den gegebenen 20 Euro."
+          },
+          {
+            "text": "10,55 Euro",
+            "independent_value": 1055,
+            "message": "10,55 Euro ist der Gesamtpreis. Ergänze von diesem Preis bis zu den gegebenen 20 Euro."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "100 Cent ergeben 1 Euro. Halte Euro und Cent auseinander und prüfe: Preis plus Rückgeld muss den bezahlten Betrag ergeben.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-massen",
+      "grade": 3,
+      "unit": "Massen Kilogramm und Gramm",
+      "challenge": "Ein Paket wiegt 2 kg 300 g, ein weiteres 850 g. Wie viele Gramm wiegen beide zusammen?",
+      "independent_problem": "2 kg 300 g + 850 g, Antwort in Gramm",
+      "independent_calculation": "2 * 1000 + 300 + 850",
+      "independent_expected": 3150,
+      "accepted_answers": [
+        {
+          "text": "3150",
+          "independent_value": 3150,
+          "valid": true
+        },
+        {
+          "text": "3 150",
+          "independent_value": 3150,
+          "valid": true
+        },
+        {
+          "text": "3150 g",
+          "independent_value": 3150,
+          "valid": true
+        },
+        {
+          "text": "3 150 g",
+          "independent_value": 3150,
+          "valid": true
+        },
+        {
+          "text": "3150 Gramm",
+          "independent_value": 3150,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "1 kg 250 g + 750 g = 1250 g + 750 g = 2000 g = 2 kg."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "250 g + 750 g bildet ein zusätzliches Kilogramm zur vorhandenen Ein-Kilogramm-Menge."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "2 kg 300 g sind 2300 g. Mit 850 g dazu sind es 2300 + 850 = 3150 g.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "1150 g zählt nur 300 + 850 und lässt die ursprünglichen 2000 g weg.",
+        "cases": [
+          {
+            "text": "1150",
+            "independent_value": 1150,
+            "message": "300 g + 850 g sind 1150 g. Die zusätzlichen 2 kg, also 2000 g, gehören ebenfalls zum Gesamtgewicht."
+          },
+          {
+            "text": "1150 g",
+            "independent_value": 1150,
+            "message": "300 g + 850 g sind 1150 g. Die zusätzlichen 2 kg, also 2000 g, gehören ebenfalls zum Gesamtgewicht."
+          },
+          {
+            "text": "1150 Gramm",
+            "independent_value": 1150,
+            "message": "300 g + 850 g sind 1150 g. Die zusätzlichen 2 kg, also 2000 g, gehören ebenfalls zum Gesamtgewicht."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Addiere nur Zahlen mit derselben Einheit. Ein Kilogramm zählt als 1000 Gramm, nicht als 100 Gramm.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g3-continuity-umfang",
+      "grade": 3,
+      "unit": "Umfang",
+      "challenge": "Ein Rechteck ist 8 cm lang und 5 cm breit. Wie viele Zentimeter beträgt sein Umfang?",
+      "independent_problem": "Rechteck 8 cm × 5 cm, Umfang",
+      "independent_calculation": "2 * (8 + 5)",
+      "independent_expected": 26,
+      "accepted_answers": [
+        {
+          "text": "26",
+          "independent_value": 26,
+          "valid": true
+        },
+        {
+          "text": "26 cm",
+          "independent_value": 26,
+          "valid": true
+        },
+        {
+          "text": "26 Zentimeter",
+          "independent_value": 26,
+          "valid": true
+        },
+        {
+          "text": "sechsundzwanzig",
+          "independent_value": 26,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "6 + 4 + 6 + 4 = 20 cm summiert alle Randseiten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "2·(6 + 4) = 20 cm nutzt die beiden gleichen Seitenpaare."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "8 + 5 + 8 + 5 = 26. Auch 2 × (8 + 5) ergibt 26 cm.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "40 = 8·5 berechnet den Flächeninhalt in cm²; der Umfang in cm beträgt 26.",
+        "cases": [
+          {
+            "text": "40",
+            "independent_value": 40,
+            "message": "8 × 5 ergibt den Flächeninhalt in Quadratzentimetern. Für den Umfang addierst du die vier Randseiten."
+          },
+          {
+            "text": "40 cm",
+            "independent_value": 40,
+            "message": "8 × 5 ergibt den Flächeninhalt in Quadratzentimetern. Für den Umfang addierst du die vier Randseiten."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Der Umfang ist der ganze Rand. Rechne alle Seitenlängen zusammen; Länge mal Breite beantwortet eine andere Frage.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-vergleichen",
+      "grade": 4,
+      "unit": "Vergleichen",
+      "challenge": "Welches Zeichen fehlt: 64 230 __ 64 032? Schreibe <, > oder =.",
+      "independent_problem": "64 230 mit 64 032 vergleichen",
+      "independent_calculation": "64230 > 64032",
+      "independent_expected": ">",
+      "accepted_answers": [
+        {
+          "text": ">",
+          "independent_value": ">",
+          "valid": true
+        },
+        {
+          "text": "größer als",
+          "independent_value": ">",
+          "valid": true
+        },
+        {
+          "text": "groesser als",
+          "independent_value": ">",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "58 240 > 57 980; nach gleicher Zehntausenderstelle entscheiden die Tausender 8 > 7."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "58 240 liegt über 58 000, 57 980 darunter."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Zehntausender und Tausender sind gleich. Bei den Hundertern steht 2 gegenüber 0. Deshalb gilt 64 230 > 64 032.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "Bei gleicher 64-Tausendergruppe unterscheiden sich zuerst die Hunderter: 2 > 0.",
+        "cases": [
+          {
+            "text": "<",
+            "independent_value": "<",
+            "message": "Beginne links. Nach den gleichen Ziffern 6 und 4 ist die Hunderterstelle entscheidend: 2 Hunderter sind mehr als 0."
+          },
+          {
+            "text": "kleiner als",
+            "independent_value": "<",
+            "message": "Beginne links. Nach den gleichen Ziffern 6 und 4 ist die Hunderterstelle entscheidend: 2 Hunderter sind mehr als 0."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Vergleiche von der größten Stelle aus. Sobald zwei Ziffern verschieden sind, entscheidet deren Stellenwert.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-million",
+      "grade": 4,
+      "unit": "Zahlenraum bis 1 Million",
+      "challenge": "Welche Zahl besteht aus 6 Hunderttausendern, 3 Tausendern, 4 Zehnern und 2 Einern?",
+      "independent_problem": "6 Hunderttausender, 3 Tausender, 4 Zehner, 2 Einer",
+      "independent_calculation": "6 * 100000 + 3 * 1000 + 4 * 10 + 2",
+      "independent_expected": 603042,
+      "accepted_answers": [
+        {
+          "text": "603042",
+          "independent_value": 603042,
+          "valid": true
+        },
+        {
+          "text": "603 042",
+          "independent_value": 603042,
+          "valid": true
+        },
+        {
+          "text": "603.042",
+          "independent_value": 603042,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "407 025 = 400 000 + 7 000 + 20 + 5; Zehntausender und Hunderter bleiben Null."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "407 Tausend plus 25 bedeutet dieselbe Zahl 407 025."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "600 000 + 3 000 + 40 + 2 = 603 042. Zehntausender und Hunderter sind unbesetzt und stehen deshalb als 0 in der Zahl.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "630 042 setzt die 3 auf die Zehntausenderstelle; verlangt sind nur 3000.",
+        "cases": [
+          {
+            "text": "630042",
+            "independent_value": 630042,
+            "message": "In 630 042 zählt die 3 als drei Zehntausender. Gefragt sind drei Tausender; die Zehntausenderstelle bleibt 0."
+          },
+          {
+            "text": "630 042",
+            "independent_value": 630042,
+            "message": "In 630 042 zählt die 3 als drei Zehntausender. Gefragt sind drei Tausender; die Zehntausenderstelle bleibt 0."
+          },
+          {
+            "text": "630.042",
+            "independent_value": 630042,
+            "message": "In 630 042 zählt die 3 als drei Zehntausender. Gefragt sind drei Tausender; die Zehntausenderstelle bleibt 0."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Schreibe jede Stelle in der richtigen Reihenfolge. Nicht besetzte Stellen brauchen innerhalb der Zahl eine Null.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-plus10000",
+      "grade": 4,
+      "unit": "Plus bis 10000",
+      "challenge": "Wie viel ist 4 758 + 1 867?",
+      "independent_problem": "4 758 + 1 867",
+      "independent_calculation": "4758 + 1867",
+      "independent_expected": 6625,
+      "accepted_answers": [
+        {
+          "text": "6625",
+          "independent_value": 6625,
+          "valid": true
+        },
+        {
+          "text": "6 625",
+          "independent_value": 6625,
+          "valid": true
+        },
+        {
+          "text": "6.625",
+          "independent_value": 6625,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "3687 + 2000 + 500 + 40 + 6 = 6233; alle Zwischenwerte 5687, 6187, 6227 stimmen."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Schriftliche Überträge erzeugen 6233: 13 Einer, 13 Zehner, 12 Hunderter, 6 Tausender."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Einer: 8 + 7 = 15. Zehner: 5 + 6 + 1 = 12. Hunderter: 7 + 8 + 1 = 16. Tausender: 4 + 1 + 1 = 6. Das ergibt 6 625.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "5515 unterschlägt Überträge. Bei 4758 + 1867 ergeben 15 Einer, 12 Zehner, 16 Hunderter und 6 Tausender die 6625.",
+        "cases": [
+          {
+            "text": "5515",
+            "independent_value": 5515,
+            "message": "Schon 8 + 7 erzeugt einen zusätzlichen Zehner. Dieser muss in der Zehnerspalte mitgerechnet werden; ebenso die weiteren Überträge."
+          },
+          {
+            "text": "5 515",
+            "independent_value": 5515,
+            "message": "Schon 8 + 7 erzeugt einen zusätzlichen Zehner. Dieser muss in der Zehnerspalte mitgerechnet werden; ebenso die weiteren Überträge."
+          },
+          {
+            "text": "5.515",
+            "independent_value": 5515,
+            "message": "Schon 8 + 7 erzeugt einen zusätzlichen Zehner. Dieser muss in der Zehnerspalte mitgerechnet werden; ebenso die weiteren Überträge."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Ein Übertrag gehört immer zur nächsthöheren Stelle. Notiere ihn, damit kein Zehner, Hunderter oder Tausender verloren geht.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-minus10000",
+      "grade": 4,
+      "unit": "Minus bis 10000",
+      "challenge": "Wie viel ist 7 003 − 4 587?",
+      "independent_problem": "7 003 − 4 587",
+      "independent_calculation": "7003 - 4587",
+      "independent_expected": 2416,
+      "accepted_answers": [
+        {
+          "text": "2416",
+          "independent_value": 2416,
+          "valid": true
+        },
+        {
+          "text": "2 416",
+          "independent_value": 2416,
+          "valid": true
+        },
+        {
+          "text": "2.416",
+          "independent_value": 2416,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "6004 − 2000 − 700 − 80 − 6 = 3218; Zwischenwerte 4004, 3304 und 3224 stimmen."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "2786 + 14 + 200 + 3000 + 4 = 6004; Abstand 3218."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Von 4 587 bis 4 600 fehlen 13, bis 5 000 weitere 400, bis 7 000 weitere 2 000 und bis 7 003 noch 3. Zusammen: 2 416.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "4587 + 2415 = 7002 bleibt genau einen Einer unter 7003; 2416 ist richtig.",
+        "cases": [
+          {
+            "text": "2415",
+            "independent_value": 2415,
+            "message": "Prüfe mit Plus: 4 587 + 2 415 ergibt 7 002. Die Zielzahl ist aber 7 003; ein Einer fehlt noch."
+          },
+          {
+            "text": "2 415",
+            "independent_value": 2415,
+            "message": "Prüfe mit Plus: 4 587 + 2 415 ergibt 7 002. Die Zielzahl ist aber 7 003; ein Einer fehlt noch."
+          },
+          {
+            "text": "2.415",
+            "independent_value": 2415,
+            "message": "Prüfe mit Plus: 4 587 + 2 415 ergibt 7 002. Die Zielzahl ist aber 7 003; ein Einer fehlt noch."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Notiere jede Zwischenzahl vollständig. Mit der Probe Ergebnis plus abgezogene Zahl muss wieder die Startzahl entstehen.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-schriftlich-mal",
+      "grade": 4,
+      "unit": "Schriftliche Multiplikation",
+      "challenge": "Wie viel ist 326 × 4?",
+      "independent_problem": "326 × 4",
+      "independent_calculation": "326 * 4",
+      "independent_expected": 1304,
+      "accepted_answers": [
+        {
+          "text": "1304",
+          "independent_value": 1304,
+          "valid": true
+        },
+        {
+          "text": "1 304",
+          "independent_value": 1304,
+          "valid": true
+        },
+        {
+          "text": "1.304",
+          "independent_value": 1304,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "243·6: 18 Einer → 8E+1Z; 24Z+1Z=25Z → 5Z+2H; 12H+2H=14H, insgesamt 1458."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "200·6 + 40·6 + 3·6 = 1200 + 240 + 18 = 1458."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "6 × 4 = 24: 4 Einer, Übertrag 2 Zehner. 2 × 4 + 2 = 10: 0 Zehner, Übertrag 1 Hunderter. 3 × 4 + 1 = 13. Ergebnis: 1 304.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "1284 verliert die zwei Zehner aus 6·4 = 24; einschließlich Übertrag entstehen 10 Zehner und schließlich 1304.",
+        "cases": [
+          {
+            "text": "1284",
+            "independent_value": 1284,
+            "message": "Aus 6 × 4 = 24 bleiben 2 Zehner als Übertrag. Rechne sie bei 2 × 4 noch dazu."
+          },
+          {
+            "text": "1 284",
+            "independent_value": 1284,
+            "message": "Aus 6 × 4 = 24 bleiben 2 Zehner als Übertrag. Rechne sie bei 2 × 4 noch dazu."
+          },
+          {
+            "text": "1.284",
+            "independent_value": 1284,
+            "message": "Aus 6 × 4 = 24 bleiben 2 Zehner als Übertrag. Rechne sie bei 2 × 4 noch dazu."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Der Übertrag kommt nach dem Multiplizieren der nächsten Stelle dazu. Er wird nicht vergessen und nicht noch einmal mitmultipliziert.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-schriftlich-geteilt",
+      "grade": 4,
+      "unit": "Schriftliche Division",
+      "challenge": "Wie viel ist 936 : 3?",
+      "independent_problem": "936 ÷ 3",
+      "independent_calculation": "936 // 3",
+      "independent_expected": 312,
+      "accepted_answers": [
+        {
+          "text": "312",
+          "independent_value": 312,
+          "valid": true
+        },
+        {
+          "text": "dreihundertzwölf",
+          "independent_value": 312,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "864/4 = 216; die zwei verbleibenden Zehner werden mit vier Einern zu 24 Einern entbündelt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "800/4 + 64/4 = 200 + 16 = 216."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "9 Hunderter : 3 = 3 Hunderter, 3 Zehner : 3 = 1 Zehner und 6 Einer : 3 = 2 Einer. Das ergibt 312.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "302 unterschlägt den Zehneranteil 30/3 = 10; 900/3 + 30/3 + 6/3 = 312.",
+        "cases": [
+          {
+            "text": "302",
+            "independent_value": 302,
+            "message": "Die 3 Zehner werden auf 3 Gruppen verteilt. Jede Gruppe bekommt 1 Zehner. Die Zehnerstelle ist deshalb 1."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Ein Rest aus einer Stelle wird in Einheiten der nächsten Stelle umgetauscht. Schreibe jede Ergebnisstelle auf, auch wenn dort eine Null steht.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-brueche-erweitern",
+      "grade": 4,
+      "unit": "Brüche erweitern",
+      "challenge": "Erweitere 3/4 mit 3. Welcher Bruch entsteht? Schreibe ihn mit 12 als unterer Zahl.",
+      "independent_problem": "3/4 mit positivem Faktor 3 erweitern, Nenner 12",
+      "independent_calculation": "Fraction(3 * 3, 4 * 3)",
+      "independent_expected": "3/4",
+      "accepted_answers": [
+        {
+          "text": "9/12",
+          "independent_value": "3/4",
+          "valid": true
+        },
+        {
+          "text": "9 / 12",
+          "independent_value": "3/4",
+          "valid": true
+        },
+        {
+          "text": "neun Zwölftel",
+          "independent_value": "3/4",
+          "valid": true
+        },
+        {
+          "text": "neun zwoelftel",
+          "independent_value": "3/4",
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "2/3 wird durch Multiplikation beider Zahlen mit 2 zu 4/6; der Anteil bleibt erhalten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Halbieren jedes der drei gleich großen Stücke erzeugt sechs Stücke, davon vier markiert."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "3 × 3 = 9 und 4 × 3 = 12. Deshalb gilt 3/4 = 9/12.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "6/7 addiert drei zu Zähler und Nenner. Erweitern multipliziert beide mit demselben positiven ganzzahligen Faktor: 9/12.",
+        "cases": [
+          {
+            "text": "6/7",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "6/7 entsteht durch jeweils 3 dazuzählen. Beim Erweitern mit 3 wird oben und unten mit 3 multipliziert."
+          },
+          {
+            "text": "6 / 7",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "6/7 entsteht durch jeweils 3 dazuzählen. Beim Erweitern mit 3 wird oben und unten mit 3 multipliziert."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Erweitern heißt mit derselben positiven ganzen Zahl oben und unten multiplizieren. Eine Zahl dazuzählen würde den Anteil meist verändern.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-zeit-dauer",
+      "grade": 4,
+      "unit": "Zeit Minuten und Stunden",
+      "challenge": "Ein Ausflug beginnt um 14:20 und endet am selben Tag um 16:05. Wie viele Minuten dauert er?",
+      "independent_problem": "14:20 bis 16:05 am selben Tag, Dauer in Minuten",
+      "independent_calculation": "(16 * 60 + 5) - (14 * 60 + 20)",
+      "independent_expected": 105,
+      "accepted_answers": [
+        {
+          "text": "105",
+          "independent_value": 105,
+          "valid": true
+        },
+        {
+          "text": "105 Minuten",
+          "independent_value": 105,
+          "valid": true
+        },
+        {
+          "text": "105 min",
+          "independent_value": 105,
+          "valid": true
+        },
+        {
+          "text": "einhundertfünf",
+          "independent_value": 105,
+          "valid": true
+        },
+        {
+          "text": "hundertfünf",
+          "independent_value": 105,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "8:45 bis 10:20 = 15 + 60 + 20 = 95 Minuten = 1 Stunde 35 Minuten."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "10·60+20 − (8·60+45) = 620 − 525 = 95 Minuten."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Bis 15:00 vergehen 40 Minuten, bis 16:00 weitere 60 und dann noch 5. Zusammen sind das 105 Minuten.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "145 interpretiert 1 Stunde 45 Minuten fälschlich dezimal; 60 + 45 = 105 Minuten.",
+        "cases": [
+          {
+            "text": "145",
+            "independent_value": 145,
+            "message": "1 Stunde und 45 Minuten sind nicht 145 Minuten. Die Stunde zählt 60 Minuten: 60 + 45 = 105."
+          },
+          {
+            "text": "145 Minuten",
+            "independent_value": 145,
+            "message": "1 Stunde und 45 Minuten sind nicht 145 Minuten. Die Stunde zählt 60 Minuten: 60 + 45 = 105."
+          },
+          {
+            "text": "145 min",
+            "independent_value": 145,
+            "message": "1 Stunde und 45 Minuten sind nicht 145 Minuten. Die Stunde zählt 60 Minuten: 60 + 45 = 105."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Eine Stunde hat 60 Minuten. Uhrzeiten und Dezimalzahlen funktionieren deshalb nicht mit derselben Stellenaufteilung.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-hohlmasse",
+      "grade": 4,
+      "unit": "Hohlmaße Liter und Milliliter",
+      "challenge": "Du hast 1 l 600 ml Saft und gießt 850 ml dazu. Wie viele Milliliter sind es zusammen?",
+      "independent_problem": "1 l 600 ml + 850 ml, Antwort in Millilitern",
+      "independent_calculation": "1000 + 600 + 850",
+      "independent_expected": 2450,
+      "accepted_answers": [
+        {
+          "text": "2450",
+          "independent_value": 2450,
+          "valid": true
+        },
+        {
+          "text": "2 450",
+          "independent_value": 2450,
+          "valid": true
+        },
+        {
+          "text": "2450 ml",
+          "independent_value": 2450,
+          "valid": true
+        },
+        {
+          "text": "2 450 ml",
+          "independent_value": 2450,
+          "valid": true
+        },
+        {
+          "text": "2450 Milliliter",
+          "independent_value": 2450,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "2 l 350 ml + 750 ml = 2350 + 750 = 3100 ml = 3 l 100 ml."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "350 + 750 = 1100 ml; zusammen mit 2 l sind es 3100 ml."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "1 l 600 ml sind 1600 ml. 1600 + 850 = 2450 ml.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "1450 ml zählt nur 600 + 850; der vorhandene Liter liefert weitere 1000 ml.",
+        "cases": [
+          {
+            "text": "1450",
+            "independent_value": 1450,
+            "message": "600 ml + 850 ml sind 1450 ml. Der bereits vorhandene Liter gehört ebenfalls dazu und zählt weitere 1000 ml."
+          },
+          {
+            "text": "1450 ml",
+            "independent_value": 1450,
+            "message": "600 ml + 850 ml sind 1450 ml. Der bereits vorhandene Liter gehört ebenfalls dazu und zählt weitere 1000 ml."
+          },
+          {
+            "text": "1450 Milliliter",
+            "independent_value": 1450,
+            "message": "600 ml + 850 ml sind 1450 ml. Der bereits vorhandene Liter gehört ebenfalls dazu und zählt weitere 1000 ml."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Rechne gleiche Einheiten zusammen. Sobald 1000 ml erreicht sind, kannst du sie als 1 l bündeln.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-symmetrieachsen",
+      "grade": 4,
+      "unit": "Symmetrieachsen",
+      "challenge": "Wie viele Symmetrieachsen hat ein Quadrat?",
+      "independent_problem": "Anzahl Spiegelachsen eines Quadrats",
+      "independent_calculation": "4",
+      "independent_expected": 4,
+      "accepted_answers": [
+        {
+          "text": "4",
+          "independent_value": 4,
+          "valid": true
+        },
+        {
+          "text": "vier",
+          "independent_value": 4,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Ein ausdrücklich nicht quadratisches 6×4-Rechteck hat genau die horizontale und vertikale Mittellinie als Spiegelachsen."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Die Paarung gegenüberliegender Ecken bestätigt diese beiden Achsen; Diagonalen vertauschen ungleiche Seitenlängen."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Ein Quadrat hat zwei Mittellinien und zwei Diagonalen als Symmetrieachsen. Zusammen sind das 4.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "2 erfasst nur die Mittellinien. Beim Quadrat sind zusätzlich beide Diagonalen Spiegelachsen, insgesamt vier.",
+        "cases": [
+          {
+            "text": "2",
+            "independent_value": 2,
+            "message": "Die beiden Mittellinien stimmen. Beim Quadrat passen wegen der gleich langen Seiten zusätzlich beide Diagonalen."
+          },
+          {
+            "text": "zwei",
+            "independent_value": 2,
+            "message": "Die beiden Mittellinien stimmen. Beim Quadrat passen wegen der gleich langen Seiten zusätzlich beide Diagonalen."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Eine Linie durch die Mitte ist nur dann eine Symmetrieachse, wenn alle Teile beim Spiegeln genau passen. Prüfe auch die Ränder.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-sachaufgaben-drei",
+      "grade": 4,
+      "unit": "Sachaufgaben drei Schritte",
+      "challenge": "In 4 Schachteln sind jeweils 18 Sticker. 12 Sticker werden weggegeben. Der Rest wird gleich auf 5 Kinder verteilt. Wie viele Sticker bekommt jedes Kind?",
+      "independent_problem": "4×18 Sticker; 12 abgeben; Rest auf 5 Kinder",
+      "independent_calculation": "(4 * 18 - 12) // 5",
+      "independent_expected": 12,
+      "accepted_answers": [
+        {
+          "text": "12",
+          "independent_value": 12,
+          "valid": true
+        },
+        {
+          "text": "zwölf",
+          "independent_value": 12,
+          "valid": true
+        },
+        {
+          "text": "12 Sticker",
+          "independent_value": 12,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "3·24 = 72; 72 − 18 = 54; 54/6 = 9 pro Kind."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "72/6 − 18/6 = 12 − 3 = 9; beide Mengen sind in diesem Beispiel gleichmäßig durch sechs teilbar."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "4 × 18 = 72. Nach dem Weggeben bleiben 72 − 12 = 60. Gleich verteilt: 60 : 5 = 12 Sticker pro Kind.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "60 ist die verbliebene Gesamtzahl; pro Kind sind es erst nach 60/5 = 12.",
+        "cases": [
+          {
+            "text": "60",
+            "independent_value": 60,
+            "message": "60 Sticker bleiben insgesamt übrig. Teile sie noch gleich auf die 5 Kinder auf."
+          },
+          {
+            "text": "sechzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "60 Sticker bleiben insgesamt übrig. Teile sie noch gleich auf die 5 Kinder auf."
+          },
+          {
+            "text": "60 Sticker",
+            "independent_value": 60,
+            "message": "60 Sticker bleiben insgesamt übrig. Teile sie noch gleich auf die 5 Kinder auf."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Notiere, was jede Zwischenzahl bedeutet. Gesamtmenge, verbleibende Menge und Anteil pro Kind sind unterschiedliche Antworten.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-diagramme",
+      "grade": 4,
+      "unit": "Diagramme lesen",
+      "challenge": "In einem Diagramm bedeutet 1 Quadrat genau 3 Kinder. Beim Schwimmen stehen 4 Quadrate, beim Tanzen 2. Wie viele Kinder sind beim Schwimmen mehr?",
+      "independent_problem": "1 Kästchen = 3 Kinder; 4 gegenüber 2 Kästchen",
+      "independent_calculation": "(4 - 2) * 3",
+      "independent_expected": 6,
+      "accepted_answers": [
+        {
+          "text": "6",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "sechs",
+          "independent_value": 6,
+          "valid": true
+        },
+        {
+          "text": "6 Kinder",
+          "independent_value": 6,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "Bei zwei Kindern je Kästchen stehen 4, 3 und 2 Kästchen für 8, 6 und 4; der erste Unterschied beträgt zwei Kinder."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Ein Kästchen Unterschied wird mit dem Maßstab zwei Kinder multipliziert."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "Schwimmen: 4 × 3 = 12 Kinder. Tanzen: 2 × 3 = 6. Der Unterschied ist 12 − 6 = 6 Kinder.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "2 bezeichnet die Kästchendifferenz; der Maßstab drei Kinder je Kästchen ergibt sechs Kinder.",
+        "cases": [
+          {
+            "text": "2",
+            "independent_value": 2,
+            "message": "Der Unterschied beträgt 2 Quadrate. Jedes Quadrat steht für 3 Kinder; rechne noch 2 × 3."
+          },
+          {
+            "text": "zwei",
+            "independent_value": 2,
+            "message": "Der Unterschied beträgt 2 Quadrate. Jedes Quadrat steht für 3 Kinder; rechne noch 2 × 3."
+          },
+          {
+            "text": "2 Kinder",
+            "independent_value": 2,
+            "message": "Der Unterschied beträgt 2 Quadrate. Jedes Quadrat steht für 3 Kinder; rechne noch 2 × 3."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Ein Zeichen kann für mehr als eine Person stehen. Rechne mit der Zeichenerklärung um und nenne die gesuchte Einheit.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    },
+    {
+      "id": "guide-g4-continuity-mittelwert",
+      "grade": 4,
+      "unit": "Mittelwert",
+      "challenge": "Wie groß ist der Mittelwert der drei Zahlen 4, 8 und 9?",
+      "independent_problem": "Mittelwert von 4, 8, 9",
+      "independent_calculation": "Fraction(4 + 8 + 9, 3)",
+      "independent_expected": 7,
+      "accepted_answers": [
+        {
+          "text": "7",
+          "independent_value": 7,
+          "valid": true
+        },
+        {
+          "text": "sieben",
+          "independent_value": 7,
+          "valid": true
+        }
+      ],
+      "main_method": {
+        "reviewed": true,
+        "reason": "(6 + 8 + 10)/3 = 24/3 = 8; Summe und Anzahl werden getrennt bestimmt."
+      },
+      "alternative_method": {
+        "reviewed": true,
+        "reason": "Das Umverteilen von zwei Einheiten von 10 zu 6 ergibt 8,8,8 und erhält die Summe 24."
+      },
+      "answer_explanation": {
+        "reviewed": true,
+        "actual": "4 + 8 + 9 = 21. Es sind drei Zahlen: 21 : 3 = 7. Der Mittelwert ist 7.",
+        "consistent_with_oracle": true
+      },
+      "response_specific_feedback": {
+        "reviewed": true,
+        "reason": "21 ist nur die Summe; geteilt durch die drei Werte ergibt sie sieben. Die Abgrenzung zum bloßen mittleren Wert ist korrekt.",
+        "cases": [
+          {
+            "text": "21",
+            "independent_value": 21,
+            "message": "21 ist die Summe. Für den Mittelwert teilst du diese Summe noch durch die Anzahl der Werte: durch 3."
+          },
+          {
+            "text": "einundzwanzig",
+            "independent_value": "outside_independent_target_answer_grammar",
+            "message": "21 ist die Summe. Für den Mittelwert teilst du diese Summe noch durch die Anzahl der Werte: durch 3."
+          }
+        ]
+      },
+      "general_error_guidance": {
+        "reviewed": true,
+        "actual": "Addiere alle Werte und teile durch deren Anzahl. Der Mittelwert ist nicht automatisch der mittlere Wert einer sortierten Liste.",
+        "contradiction_found": false
+      },
+      "status": "reviewed_no_remaining_content_finding"
+    }
+  ],
+  "limitations": [
+    "No widget rendering, navigation, storage, mastery, reward or Android behavior is established.",
+    "Finite exact-string matching accepts only declared aliases after whitespace/case/punctuation normalization, not unrestricted natural language.",
+    "Review covers these 53 authored mathematics guides, not the complete curriculum."
+  ]
+}

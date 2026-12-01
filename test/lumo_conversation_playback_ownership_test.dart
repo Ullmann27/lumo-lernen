@@ -18,9 +18,12 @@ import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 
 import 'helpers/lumo_native_audio_harness.dart';
 
+import 'support/authorized_loopback_transport.dart';
+
 /// Native-method/event contract regression. The harness deliberately simulates
 /// player acknowledgement, audibility and a waveform; it proves ownership,
 /// not audible Android playback or physical lip synchronisation.
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final native = LumoNativeAudioHarness();
@@ -120,6 +123,7 @@ void main() {
     await voice.configure(
       enabled: true,
       identity: LumoVoiceIdentity.sulafatOriginal,
+      voiceServerUrl: 'http://127.0.0.1:1',
       cloudVoiceEnabled: true,
       localVoiceLicenseAccepted: false,
     );
@@ -156,7 +160,8 @@ void main() {
     LumoVoiceClips.debugSetFreeCatalog(null);
   });
 
-  test('a pending reply cannot adopt an older asynchronous native start',
+  authorizedLoopbackTest(
+      'a pending reply cannot adopt an older asynchronous native start',
       () async {
     final response = await conversation.ask('Hallo Lumo!');
     expect(conversation.responseMaySpeak, isTrue);
@@ -245,7 +250,8 @@ void main() {
     expect(conversation.avatarMouth, 0);
   });
 
-  test('foreign completion during failed preflight is not answer completion',
+  authorizedLoopbackTest(
+      'foreign completion during failed preflight is not answer completion',
       () async {
     final response = await conversation.ask('Hallo Lumo!');
     await voice.speak('Fremde Aufnahme');

@@ -13,6 +13,10 @@ import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 
 class ControlledProxy extends LumoAiProxyClient {
+  // This fixture supplies an approved response without using a transport.
+  @override
+  bool isConfigured(AppSettings settings) => settings.aiProxyEnabled;
+
   final entered = Completer<void>();
   final reply = Completer<LumoAiProxyResponse>();
   LumoSpeechCancellation? request;

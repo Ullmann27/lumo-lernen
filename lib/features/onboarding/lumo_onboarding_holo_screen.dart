@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/user_profile.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
+import '../settings/lumo_privacy_screen.dart';
 
 class LumoOnboardingScreen extends StatefulWidget {
   const LumoOnboardingScreen({super.key, required this.onFinished});
@@ -80,12 +81,15 @@ class _LumoOnboardingScreenState extends State<LumoOnboardingScreen> {
                                   ? Row(
                                       children: [
                                         SizedBox(
-                                            width: keyboardVisible ? 0 : c.maxWidth * 0.42,
-                                            child: keyboardVisible
-                                                ? const SizedBox.shrink()
-                                                : _Hero(step: _step),
+                                          width: keyboardVisible
+                                              ? 0
+                                              : c.maxWidth * 0.42,
+                                          child: keyboardVisible
+                                              ? const SizedBox.shrink()
+                                              : _Hero(step: _step),
                                         ),
-                                        SizedBox(width: keyboardVisible ? 0 : 16),
+                                        SizedBox(
+                                            width: keyboardVisible ? 0 : 16),
                                         Expanded(
                                           flex: 6,
                                           child: SingleChildScrollView(
@@ -103,7 +107,8 @@ class _LumoOnboardingScreenState extends State<LumoOnboardingScreen> {
                                               : (c.maxHeight < 700 ? 150 : 190),
                                           child: keyboardVisible
                                               ? const SizedBox.shrink()
-                                              : _Hero(step: _step, compact: true),
+                                              : _Hero(
+                                                  step: _step, compact: true),
                                         ),
                                         const SizedBox(height: 10),
                                         Expanded(
@@ -145,6 +150,8 @@ class _LumoOnboardingScreenState extends State<LumoOnboardingScreen> {
                   Icons.sports_esports_rounded, 'Lernen schaltet Spiele frei'),
               SizedBox(height: 10),
               _Info(Icons.star_rounded, 'Sterne, Belohnungen und Fortschritt'),
+              SizedBox(height: 8),
+              LumoPrivacyButton(label: 'Deine Daten'),
             ],
           ),
           button: "Los geht's!",
@@ -154,7 +161,7 @@ class _LumoOnboardingScreenState extends State<LumoOnboardingScreen> {
           eyebrow: 'Wer richtet Lumo ein?',
           title: _parentSetup ? 'Wie heißt dein Kind?' : 'Wie heißt du?',
           subtitle: _parentSetup
-              ? 'Du richtest jetzt das Kinderprofil ein. Eltern-Einstellungen bleiben später geschützt im Elternbereich.'
+              ? 'Du richtest jetzt das Kinderprofil ein. Zusätzliche Einstellungen findest du später im Elternbereich.'
               : 'Lumo spricht dich dann persönlich an.',
           body: Column(
             children: [

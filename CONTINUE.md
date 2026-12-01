@@ -1,3 +1,23 @@
+# Aktuelle Wiederaufnahme: LUMO Final Release, 30.11.2026
+
+Zuerst die aktuelle [Team-A-Übergabe](docs/release/2026-11-30/team-a/HANDOFF.md),
+den [Release-Status](docs/release/2026-11-30/team-a/RELEASE_READINESS.md)
+und das [Aufgabenregister](docs/release/2026-11-30/team-a/TASKS.md) lesen.
+Host-PR579 und Native-PR251 sind die gesicherten Integrationszweige. Finales
+Team B ist bereits übernommen; keinen älteren Stand darüberkopieren.
+
+Gemeinsame Produktquelle: `f4e5fa752a4d7b5a203338e17d4aed5c56003ce7`.
+Native Quelle: `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`.
+Noch kein neuer PCK-/APK-/AAB-/Gerätenachweis. Erst in einer geeigneten
+verfügbaren Umgebung die gescheiterten integrierten Prüfungen und den
+vorhandenen Produktionsweg abschließen. Render ist bevorzugt; beobachtete
+Quotenblockade erlaubt den vorhandenen nachgewiesenen Alternativweg.
+Keine kostenpflichtige Änderung, neue Produktionssignatur, Main-Änderung oder
+Absenkung bestehender Prüfungen. Alte2110-Pakete nicht als neuen Stand ausgeben.
+Alle folgenden älteren Abschnitte bleiben historische Originalbelege.
+
+---
+
 # Fortsetzung nach Konfliktabgleich · Ziel76560 · 30.11.2026
 
 Der neue zweielterige Quellstand enthält den eingefrorenen Fortsetzungscommit485e und Zielcommit76560 einschließlich aller nützlichen Abschluss-/Belegschutzregeln. Die genaue Auflösung und75 bestandene lokale Regressionen stehen in [HOST_TARGET_76560_RECONCILIATION.md](docs/integration/2026-11-30/HOST_TARGET_76560_RECONCILIATION.md).
@@ -1701,3 +1721,14 @@ Verified starting points are host `47889f74a651b073965def70743417cf320b1eb9` (PR
 7. The repository owner's existing instruction authorizes an immutable public test APK without another question. Enable the prepared publication job only after its concrete source/visual prerequisites are met; downstream actual build/tour/update/signature/provenance gates still apply. Verify release bytes, file size, signing certificate and SHA-256 before returning the direct HTTPS APK URL. Do not publish or present a failed/unverified candidate as successful.
 
 Local toolchain: Flutter/Dart under `/workspace/scratch/e0abce7d2838/toolchain/flutter/bin`, Godot 4.6.3, Gradle 9.1.0. Original assets and child data must be preserved. There is no connected physical Galaxy Z Fold7: no desktop/emulator result establishes 60 FPS, thermal behavior or physical input latency on Android 17.
+
+
+---
+
+## Fortsetzung nach Team B · 30.11.2026
+
+Team B ist mit der abgegrenzten Lern-/Tutor-Implementierung und den inhaltlichen Storeentwürfen fertig. [PR #578](https://github.com/Ullmann27/lumo-lernen/pull/578) setzt PR #575 bei 6ca8a0182dd932994e0e6cdadb49e6eb3df894e3 voraus; der gemeinsam getestete Produktcheckpoint ist 34a9a3eda60d5a807db025509e1305eb6308a82e. Quelleninventar und 140 tatsächlich bestandene Tests stehen im Team-B-Nachweis.
+
+Team A: aktuelle Remote-Spitzen und Reservierungen neu lesen, PR-575-Voraussetzung und gesamten Team-B-Produktdiff in die gemeinsame Quelle übernehmen, betroffene Tests und Store-Quellhashes erneuern. Danach den vorhandenen gemeinsamen nativen/Android-Bauweg und die identische GitHub-/GitLab-Provenienz sowie Geräte-, Update-, Signatur-, Paket- und Veröffentlichungsgates ausführen. Kein neuer paralleler Buildweg, kein Main-Merge und keine alte APK als diesen Stand ausgeben.
+
+Konkrete offene Freigabegrundlagen und unverändert erhaltene Module stehen in [docs/release/2026-11-30/team-b/HANDOFF.md](docs/release/2026-11-30/team-b/HANDOFF.md). Der letzte gelesene Team-A-Stand ist PR #579 bei da4b2b0606c118c1bdeac533ebaaa2d407370b28; vor Übernahme erneut abgleichen.

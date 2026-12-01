@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": 55837,
+  "new_guides": 36,
+  "total_guides": 238,
+  "covered_reading_english_logic_combinations": 48,
+  "interactive_models": 7,
+  "model_arrangements": 74,
+  "generator_combinations": 238,
+  "generated_samples": 9520,
+  "free_input_samples": 880,
+  "scope": "pure Dart content, answer semantics and generator structure",
+  "flutter_widget_runtime": false,
+  "android_runtime": false,
+  "complete_factual_or_curriculum_review": false
+}

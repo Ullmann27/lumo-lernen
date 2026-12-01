@@ -35,6 +35,7 @@ class MainActivity : FlutterActivity() {
         } catch (_: Exception) { "unavailable" }
     }
     private var pendingGame: MethodChannel.Result? = null
+    private var pendingGameScene: String? = null
     private var pendingCallerReturnSession: String? = null
     private val gameRequest = 8201
     private var hostForeground = false
@@ -284,21 +285,8 @@ class MainActivity : FlutterActivity() {
                     "clearGameEvents" -> {
                         try {
                             if (engineProcessRunning()) throw IllegalStateException("Game still open")
-                            GameEventStore.clear(this)
-                            // Only Godot's known progress/settings files belong to the reset.
-                            for (name in listOf("kart_sonnenhafen_session.cfg", "jump_session.cfg",
-                                "kart_records.cfg", "kart_holographic_records.cfg", "progress.cfg",
-                                "kart_preferences.cfg", "settings.cfg", "lumo_host_pending_rewards.cfg")) {
-                                for (suffix in listOf("", ".tmp")) {
-                                    val file = File(filesDir, name + suffix)
-                                    if (file.exists() && !file.delete()) throw IllegalStateException("Game reset failed")
-                                }
-                            }
-                            val creativeSave = Regex("(lumo_(build|puzzle|rhythm|treasure|world)_[A-Za-z0-9_-]+\\.(json|cfg)|kart_workshop_[A-Za-z0-9_-]+\\.cfg)(\\.tmp)?")
-                            for (file in filesDir.listFiles().orEmpty()) {
-                                if (file.isFile && creativeSave.matches(file.name) && !file.delete()) {
-                                    throw IllegalStateException("Creative game reset failed")
-                                }
+                            LumoBackupTransaction.clearOwnedFiles(filesDir) {
+                                GameEventStore.clear(this)
                             }
                             result.success(true)
                         } catch (error: Exception) { result.error("storage", "Spielstände konnten nicht zurückgesetzt werden.", null) }
@@ -511,7 +499,7 @@ class MainActivity : FlutterActivity() {
             options.put("soundEnabled", call.argument<Boolean>("soundEnabled") ?: true)
             val callerSession = options.getString("sessionId")
                 // Der Kartentisch kehrt wie Kart und Lumo Lauf in die Spieleauswahl zurück.
-                .takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world") }
+                .takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world", "games") }
             val activity = when (game) {
                 "connect_four" -> ConnectFourGameActivity::class.java
                 "memory", "quiz" -> TableGameActivity::class.java
@@ -522,12 +510,14 @@ class MainActivity : FlutterActivity() {
                 .putExtra(GameEventStore.CALLER_RETURN_SESSION, callerSession)
             if (callerSession != null) GameEventStore.beginCallerReturn(this)
             pendingGame = result
+            pendingGameScene = game
             pendingCallerReturnSession = callerSession
             pendingStartId = null
             journal { pendingStartId = GameStartJournal.begin(this, game, System.currentTimeMillis(), note) }
             startActivityForResult(intent, gameRequest)
         } catch (e: Exception) {
             pendingGame = null
+            pendingGameScene = null
             pendingCallerReturnSession = null
             val failedStart = pendingStartId
             pendingStartId = null
@@ -553,6 +543,7 @@ class MainActivity : FlutterActivity() {
             // A recreated host has no live Dart caller. Its durable return is
             // intentionally left for EmbeddedGameService's normal navigation.
             val callback = pendingGame ?: return
+            val sourceGame = pendingGameScene
             val callerSession = pendingCallerReturnSession
             val returnedSession = data?.getStringExtra(GameEventStore.CALLER_RETURN_SESSION)
             if (returnedSession != null && returnedSession != callerSession) {
@@ -587,9 +578,10 @@ class MainActivity : FlutterActivity() {
                 if (engineProcessRunning(pid) && attempt < 100) {
                     Handler(Looper.getMainLooper()).postDelayed({ completeWhenStopped(attempt + 1) }, 100)
                 } else {
+                    var callerReturnCommitted = false
                     if (destination != null && callerOwned) {
                         try {
-                            GameEventStore.completeCallerReturn(this, destination, callerSession!!)
+                            callerReturnCommitted = GameEventStore.completeCallerReturn(this, destination, callerSession!!)
                         } catch (error: Exception) {
                             // Keep the owner and fallback until the atomic commit
                             // succeeds. Never unlock into a stale generic return.
@@ -608,10 +600,16 @@ class MainActivity : FlutterActivity() {
                                 confirmed["worldMission"] = it
                             }
                         }
+                        if (sourceGame == "games" && callerReturnCommitted &&
+                            destination == "games" && !engineProcessRunning(pid) &&
+                            data?.getStringExtra("openGame") == "world") {
+                            confirmed["openGame"] = "world"
+                        }
                         confirmed
                     }
                     callback.success(response)
                     pendingGame = null
+                    pendingGameScene = null
                     pendingCallerReturnSession = null
                 }
             }
@@ -648,6 +646,7 @@ class MainActivity : FlutterActivity() {
         // Do not let an old Activity's delayed completion consume the fallback
         // belonging to a recreated host that no longer owns the Dart call.
         pendingGame = null
+        pendingGameScene = null
         pendingCallerReturnSession = null
         CardsTableBridge.detach()
         ConnectFourBridge.detach()

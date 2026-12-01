@@ -1,0 +1,13 @@
+{
+  "completed_utc": "2026-11-30T12:30:40.281895+00:00",
+  "action": "replace only own duplicate tools with link to exact retained LUMO original; delete successfully archived staging tar",
+  "original_tools_modified": false,
+  "original_engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "own_full_archive_sha256": "4669b7d30bb5007025075d61d892fbc6ff17297a21ef3ee922e990637c52c90a",
+  "own_tools_path": "/workspace/scratch/a419059a55eb/native-tools",
+  "retained_original_tools": "/workspace/library-files/lumo-production-a5882150/native-tools",
+  "workspace_free": 2410295296,
+  "run_free": 4365283328,
+  "mem_available_kib": 5199180,
+  "durable_archive_save_status": "succeeded"
+}

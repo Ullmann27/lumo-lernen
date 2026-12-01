@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-11-30T20:36:46.089879+00:00",
+  "seconds": 17.29,
+  "command": [
+    "python3",
+    "-c",
+    "import sys,unittest; sys.path[:0]=['scripts/tests','scripts']; suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(name) for name in ['test_build_play_bundle','test_measure_play_download','test_lumo_native_candidate']); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(0 if result.wasSuccessful() and not result.skipped else 1)"
+  ],
+  "exitCode": 0,
+  "files": {
+    "scripts/build_play_bundle.sh": "7e9cbbdb6bba73aae1ef4e429f535edf713733cd6a6296a9cb0a6ad3d7a2a988",
+    "scripts/tests/test_build_play_bundle.py": "ef1f6ee87cea5112006ad09e700eebb06d92f2f80e54c2c976d6df9271f7013c",
+    "scripts/measure_play_download.py": "a3ab3b85faa3e7b9e4e2170e1a9ef04f8b23d08818524129839bc791c3c26f98",
+    "scripts/tests/test_measure_play_download.py": "71ad7e4066f26847cb706378e15735d3f2693633a5f0a244faae3deb30461841",
+    "scripts/lumo_native_candidate.py": "d83e0d2974ff2e16bc69207b7e2a7bfffe66edad747b8ca4fd5bb8fa05d1728d",
+    "scripts/tests/test_lumo_native_candidate.py": "e48e58c930c59078d98315e2f60173ed7778edeb38083d982b5b2682329d946c"
+  },
+  "scope": "Actual Bash/Python and filesystem/Git with controlled external-tool and candidate fixtures; no APK/AAB, actual bundletool size, signature or Android runtime acceptance."
+}

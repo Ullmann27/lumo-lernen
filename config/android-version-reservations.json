@@ -49,14 +49,34 @@
     },
     {
       "version": "0.15.23+2110",
-      "status": "reserved_for_next_exact_native_candidate",
+      "status": "binary_exists_candidate_not_release",
       "github_branch": "integration/lumo-portable-apk-20261130",
       "github_pr": 567,
       "host_parent_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
       "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
       "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
-      "binary_exists": false,
-      "release_accepted": false
+      "binary_exists": true,
+      "release_accepted": false,
+      "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+      "apk_sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "apk_bytes": 738346182,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "pck_bytes": 479107220,
+      "signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "independent_verification_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+      "android_runtime_accepted": false,
+      "original_builder_exit_code": 1,
+      "artifact_recompiled_for_recovery": false,
+      "evidence_paths": [
+        "docs/evidence/local-apk-toolchain-20261130/independent-2109-and-reuse/2110-recovered-package/APK-VERIFICATION.json",
+        "docs/evidence/local-apk-toolchain-20261130/independent-2109-and-reuse/2110-recovered-package/BUILD-PROVENANCE.json"
+      ],
+      "metadata_corrected_at": "2026-11-30T20:37:49.279832+00:00",
+      "correction_scope": "Read back immutable original package/provenance reports; no fresh binary download, build, signature verification or Android runtime acceptance. Original whole-builder exit remains 1; valid completed packaging stage was recovered without recompilation."
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

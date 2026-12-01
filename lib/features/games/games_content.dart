@@ -130,8 +130,7 @@ class _GamesContentState extends State<GamesContent> {
 
   /// Adaptive Freischaltung aus dem Übungsprotokoll dieses Kindes. Ohne
   /// sicheren Profilzugriff oder bei einem Lesefehler wird nichts behauptet.
-  Future<Map<int, GameLevelEvidence>> _provenLevels(
-      Map<int, int> stars) async {
+  Future<Map<int, GameLevelEvidence>> _provenLevels(Map<int, int> stars) async {
     final app = widget.appState;
     try {
       final generation = app.profileGeneration;
@@ -139,8 +138,7 @@ class _GamesContentState extends State<GamesContent> {
       if (owner.generation != generation || !app.canUseLearningLease(owner)) {
         return const {};
       }
-      final attempts =
-          await app.attemptLog.load(studentId: owner.logStudentId);
+      final attempts = await app.attemptLog.load(studentId: owner.logStudentId);
       if (generation != app.profileGeneration ||
           !app.canUseLearningLease(owner)) {
         return const {};
@@ -215,11 +213,15 @@ class _GamesContentState extends State<GamesContent> {
 
   Future<void> _launch3D(String scene, {bool livingVillage = false}) async {
     if (_launchingGame || widget.appState.backupBusy) return;
-    if (!await _allowLaunch() || !mounted ||
-        _launchingGame || widget.appState.backupBusy) return;
+    if (!await _allowLaunch() ||
+        !mounted ||
+        _launchingGame ||
+        widget.appState.backupBusy) return;
     setState(() => _launchingGame = true);
     HapticFeedback.mediumImpact();
     final state = widget.appState.state;
+    final originRoute = ModalRoute.of(context);
+    LearningProfileLease? worldOwner;
     try {
       final launched = await launchLumo3D(
         context,
@@ -227,13 +229,22 @@ class _GamesContentState extends State<GamesContent> {
         livingVillage: livingVillage,
         grade: scene == 'kart' ? (_kartGrade ?? state.grade) : state.grade,
         subject: scene == 'kart'
-            ? (_kartSubject ?? (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'))
+            ? (_kartSubject ??
+                (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'))
             : (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'),
         appState: widget.appState,
+        onWorldHubRequest:
+            scene == 'games' ? (owner) => worldOwner = owner : null,
       );
       if (launched) await widget.onGameReturn?.call();
     } finally {
       if (mounted) setState(() => _launchingGame = false);
+    }
+    if (worldOwner != null &&
+        mounted &&
+        (originRoute == null || originRoute.isCurrent)) {
+      await _launchWorld(hubOwner: worldOwner);
+      return;
     }
     if (mounted) await _load();
   }
@@ -268,15 +279,26 @@ class _GamesContentState extends State<GamesContent> {
     }
   }
 
-  Future<void> _launchWorld() async {
+  Future<void> _launchWorld({LearningProfileLease? hubOwner}) async {
     if (!await _allowLaunch() ||
         !mounted ||
         _launchingGame ||
         widget.appState.backupBusy) return;
+    // The return callback may await wallet/navigation work. Never substitute
+    // a newly selected child for the original hub's captured owner.
+    if (hubOwner != null &&
+        (!widget.appState.canUseLearningLease(hubOwner) ||
+            hubOwner.generation != widget.appState.profileGeneration ||
+            widget.appState.school.cachedActiveStudentId !=
+                (hubOwner.logStudentId == 'self'
+                    ? null
+                    : hubOwner.studentId))) {
+      return;
+    }
     setState(() => _launchingGame = true);
     Map<String, Object>? receipt;
     try {
-      final owner = await widget.appState.captureLearningProfile();
+      final owner = hubOwner ?? await widget.appState.captureLearningProfile();
       await widget.appState.prepareLearningLease(owner);
       while (mounted && widget.appState.isCurrentLearningLease(owner)) {
         WorldSchoolMissionRequest? school;
@@ -537,9 +559,8 @@ class _GamesContentState extends State<GamesContent> {
 
   @override
   Widget build(BuildContext context) {
-    final runtime =
-        _repo.buildRuntime(_stars,
-            preservedUnlocked: _preservedLevels, proven: _proven);
+    final runtime = _repo.buildRuntime(_stars,
+        preservedUnlocked: _preservedLevels, proven: _proven);
     final totalStars = runtime.fold<int>(0, (sum, r) => sum + r.starsEarned);
     final maxStars = GameLevelCatalog.playableLevels.fold<int>(
       0,
@@ -606,31 +627,40 @@ class _GamesContentState extends State<GamesContent> {
                               leading: Icon(Icons.explore_rounded,
                                   color: LumoVisualTokens.cyanBright),
                               title: Text('Originale 3D-Abenteuer'),
-                              subtitle: Text('Bauwelt, Schatzsuche und Dorfwirtschaft'),
+                              subtitle: Text(
+                                  'Bauwelt, Schatzsuche und Dorfwirtschaft'),
                             ),
                             ListTile(
                               key: const ValueKey('spielwelt-original-build'),
                               leading: const Icon(Icons.construction_rounded),
                               title: const Text('Bauwelt · 12 Kapitel'),
-                              subtitle: const Text('Die eigenständige Baukampagne'),
+                              subtitle:
+                                  const Text('Die eigenständige Baukampagne'),
                               trailing: const Icon(Icons.play_arrow_rounded),
-                              onTap: () => _openGame(GameId.build, () => _launch3D('build')),
+                              onTap: () => _openGame(
+                                  GameId.build, () => _launch3D('build')),
                             ),
                             ListTile(
-                              key: const ValueKey('spielwelt-original-treasure'),
+                              key:
+                                  const ValueKey('spielwelt-original-treasure'),
                               leading: const Icon(Icons.diamond_outlined),
                               title: const Text('Schatzsuche'),
-                              subtitle: const Text('Das ursprüngliche Inselabenteuer'),
+                              subtitle: const Text(
+                                  'Das ursprüngliche Inselabenteuer'),
                               trailing: const Icon(Icons.play_arrow_rounded),
-                              onTap: () => _openGame(GameId.treasure, () => _launch3D('treasure')),
+                              onTap: () => _openGame(
+                                  GameId.treasure, () => _launch3D('treasure')),
                             ),
                             ListTile(
-                              key: const ValueKey('spielwelt-original-settlement'),
+                              key: const ValueKey(
+                                  'spielwelt-original-settlement'),
                               leading: const Icon(Icons.home_work_rounded),
                               title: const Text('Dorf & Wirtschaft'),
-                              subtitle: const Text('Dein bestehendes Dorf weiterentwickeln'),
+                              subtitle: const Text(
+                                  'Dein bestehendes Dorf weiterentwickeln'),
                               trailing: const Icon(Icons.play_arrow_rounded),
-                              onTap: () => _launch3D('settlement', livingVillage: true),
+                              onTap: () =>
+                                  _launch3D('settlement', livingVillage: true),
                             ),
                           ],
                         ),

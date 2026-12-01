@@ -1,0 +1,966 @@
+diff --git a/lib/features/games/games_content.dart b/lib/features/games/games_content.dart
+--- a/lib/features/games/games_content.dart
++++ b/lib/features/games/games_content.dart
+@@ -215,11 +215,15 @@
+ 
+   Future<void> _launch3D(String scene, {bool livingVillage = false}) async {
+     if (_launchingGame || widget.appState.backupBusy) return;
+-    if (!await _allowLaunch() || !mounted ||
+-        _launchingGame || widget.appState.backupBusy) return;
++    if (!await _allowLaunch() ||
++        !mounted ||
++        _launchingGame ||
++        widget.appState.backupBusy) return;
+     setState(() => _launchingGame = true);
+     HapticFeedback.mediumImpact();
+     final state = widget.appState.state;
++    final originRoute = ModalRoute.of(context);
++    LearningProfileLease? worldOwner;
+     try {
+       final launched = await launchLumo3D(
+         context,
+@@ -227,13 +231,22 @@
+         livingVillage: livingVillage,
+         grade: scene == 'kart' ? (_kartGrade ?? state.grade) : state.grade,
+         subject: scene == 'kart'
+-            ? (_kartSubject ?? (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'))
++            ? (_kartSubject ??
++                (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'))
+             : (state.subject == 'Deutsch' ? 'Deutsch' : 'Mathematik'),
+         appState: widget.appState,
++        onWorldHubRequest:
++            scene == 'games' ? (owner) => worldOwner = owner : null,
+       );
+       if (launched) await widget.onGameReturn?.call();
+     } finally {
+       if (mounted) setState(() => _launchingGame = false);
++    }
++    if (worldOwner != null &&
++        mounted &&
++        (originRoute == null || originRoute.isCurrent)) {
++      await _launchWorld(hubOwner: worldOwner);
++      return;
+     }
+     if (mounted) await _load();
+   }
+@@ -268,15 +281,26 @@
+     }
+   }
+ 
+-  Future<void> _launchWorld() async {
++  Future<void> _launchWorld({LearningProfileLease? hubOwner}) async {
+     if (!await _allowLaunch() ||
+         !mounted ||
+         _launchingGame ||
+         widget.appState.backupBusy) return;
++    // The return callback may await wallet/navigation work. Never substitute
++    // a newly selected child for the original hub's captured owner.
++    if (hubOwner != null &&
++        (!widget.appState.canUseLearningLease(hubOwner) ||
++            hubOwner.generation != widget.appState.profileGeneration ||
++            widget.appState.school.cachedActiveStudentId !=
++                (hubOwner.logStudentId == 'self'
++                    ? null
++                    : hubOwner.studentId))) {
++      return;
++    }
+     setState(() => _launchingGame = true);
+     Map<String, Object>? receipt;
+     try {
+-      final owner = await widget.appState.captureLearningProfile();
++      final owner = hubOwner ?? await widget.appState.captureLearningProfile();
+       await widget.appState.prepareLearningLease(owner);
+       while (mounted && widget.appState.isCurrentLearningLease(owner)) {
+         WorldSchoolMissionRequest? school;
+diff --git a/lib/features/lumo3d/lumo3d_launcher.dart b/lib/features/lumo3d/lumo3d_launcher.dart
+--- a/lib/features/lumo3d/lumo3d_launcher.dart
++++ b/lib/features/lumo3d/lumo3d_launcher.dart
+@@ -37,8 +37,12 @@
+   String? kartFriendGhost,
+   Map<String, Object>? worldLearningReceipt,
+   ValueChanged<Map<String, Object?>>? onWorldMission,
++  ValueChanged<LearningProfileLease>? onWorldHubRequest,
+ }) async {
+   if (!context.mounted || appState?.resetting == true) return false;
++  if (onWorldHubRequest != null && (scene != 'games' || appState == null)) {
++    return false;
++  }
+   if ((worldLearningReceipt != null || onWorldMission != null) &&
+       scene != 'world') {
+     return false;
+@@ -313,6 +317,17 @@
+           parseWorldMission(response?['worldMission'], grade: launchGrade);
+       if (mission != null) onWorldMission(mission);
+     }
++    // The hub requests navigation only. World creates its own host session
++    // through the existing caller, which retains this captured profile lease.
++    if (scene == 'games' &&
++        destination == 'games' &&
++        response?.length == 2 &&
++        response?['openGame'] == 'world' &&
++        onWorldHubRequest != null &&
++        owner != null &&
++        currentOwner()) {
++      onWorldHubRequest(owner);
++    }
+     return true;
+   } on NativeProfileKeyException catch (error) {
+     if (context.mounted && error.code != 'profile-changed') {
+diff --git a/tools/auto_install/MainActivity.kt b/tools/auto_install/MainActivity.kt
+--- a/tools/auto_install/MainActivity.kt
++++ b/tools/auto_install/MainActivity.kt
+@@ -35,6 +35,7 @@
+         } catch (_: Exception) { "unavailable" }
+     }
+     private var pendingGame: MethodChannel.Result? = null
++    private var pendingGameScene: String? = null
+     private var pendingCallerReturnSession: String? = null
+     private val gameRequest = 8201
+     private var hostForeground = false
+@@ -498,7 +499,7 @@
+             options.put("soundEnabled", call.argument<Boolean>("soundEnabled") ?: true)
+             val callerSession = options.getString("sessionId")
+                 // Der Kartentisch kehrt wie Kart und Lumo Lauf in die Spieleauswahl zurück.
+-                .takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world") }
++                .takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world", "games") }
+             val activity = when (game) {
+                 "connect_four" -> ConnectFourGameActivity::class.java
+                 "memory", "quiz" -> TableGameActivity::class.java
+@@ -509,12 +510,14 @@
+                 .putExtra(GameEventStore.CALLER_RETURN_SESSION, callerSession)
+             if (callerSession != null) GameEventStore.beginCallerReturn(this)
+             pendingGame = result
++            pendingGameScene = game
+             pendingCallerReturnSession = callerSession
+             pendingStartId = null
+             journal { pendingStartId = GameStartJournal.begin(this, game, System.currentTimeMillis(), note) }
+             startActivityForResult(intent, gameRequest)
+         } catch (e: Exception) {
+             pendingGame = null
++            pendingGameScene = null
+             pendingCallerReturnSession = null
+             val failedStart = pendingStartId
+             pendingStartId = null
+@@ -540,6 +543,7 @@
+             // A recreated host has no live Dart caller. Its durable return is
+             // intentionally left for EmbeddedGameService's normal navigation.
+             val callback = pendingGame ?: return
++            val sourceGame = pendingGameScene
+             val callerSession = pendingCallerReturnSession
+             val returnedSession = data?.getStringExtra(GameEventStore.CALLER_RETURN_SESSION)
+             if (returnedSession != null && returnedSession != callerSession) {
+@@ -574,9 +578,10 @@
+                 if (engineProcessRunning(pid) && attempt < 100) {
+                     Handler(Looper.getMainLooper()).postDelayed({ completeWhenStopped(attempt + 1) }, 100)
+                 } else {
++                    var callerReturnCommitted = false
+                     if (destination != null && callerOwned) {
+                         try {
+-                            GameEventStore.completeCallerReturn(this, destination, callerSession!!)
++                            callerReturnCommitted = GameEventStore.completeCallerReturn(this, destination, callerSession!!)
+                         } catch (error: Exception) {
+                             // Keep the owner and fallback until the atomic commit
+                             // succeeds. Never unlock into a stale generic return.
+@@ -595,10 +600,16 @@
+                                 confirmed["worldMission"] = it
+                             }
+                         }
++                        if (sourceGame == "games" && callerReturnCommitted &&
++                            destination == "games" && !engineProcessRunning(pid) &&
++                            data?.getStringExtra("openGame") == "world") {
++                            confirmed["openGame"] = "world"
++                        }
+                         confirmed
+                     }
+                     callback.success(response)
+                     pendingGame = null
++                    pendingGameScene = null
+                     pendingCallerReturnSession = null
+                 }
+             }
+@@ -635,6 +646,7 @@
+         // Do not let an old Activity's delayed completion consume the fallback
+         // belonging to a recreated host that no longer owns the Dart call.
+         pendingGame = null
++        pendingGameScene = null
+         pendingCallerReturnSession = null
+         CardsTableBridge.detach()
+         ConnectFourBridge.detach()
+diff --git a/tools/auto_install/LumoGameActivity.kt b/tools/auto_install/LumoGameActivity.kt
+--- a/tools/auto_install/LumoGameActivity.kt
++++ b/tools/auto_install/LumoGameActivity.kt
+@@ -68,6 +68,7 @@
+ /** Godot is part of this APK. Its engine has an isolated process for repeatable launches. */
+ class LumoGameActivity : GodotActivity() {
+     @Volatile private var returning = false
++    private var returningToWorld = false
+     private var cardsEdgeToEdge = false
+     @Volatile private var launchOptions = "{}"
+     @Volatile private var learningSpeech: LumoLearningSpeech? = null
+@@ -251,13 +252,29 @@
+     private fun callerReturnSession(): String? = try {
+         val options = org.json.JSONObject(launchOptions)
+         intent.getStringExtra(GameEventStore.CALLER_RETURN_SESSION)?.takeIf {
+-            options.optString("game") in setOf("learning", "cards", "world") &&
++            options.optString("game") in setOf("learning", "cards", "world", "games") &&
+                 options.optString("sessionId") == it && GameEventStore.validCallerSession(it)
+         }
+     } catch (_: Exception) { null }
+ 
+     @Synchronized
+     fun returnToLearningApp(destination: String, learningResult: String? = null, worldMission: String? = null): Boolean {
++        return finishReturn(destination, learningResult, worldMission)
++    }
++
++    /** A hub navigation request is not a school mission or a learning result. */
++    @Synchronized
++    fun requestWorldFromHub(session: String): Boolean {
++        val options = try { org.json.JSONObject(launchOptions) } catch (_: Exception) { return false }
++        if (options.optString("game") != "games" || callerReturnSession() != session) return false
++        if (returning) return returningToWorld
++        return finishReturn("games", openWorld = true)
++    }
++
++    // Both entry points hold the Activity monitor. Retain the original
++    // durable return, UI-thread result and isolated-process shutdown order.
++    private fun finishReturn(destination: String, learningResult: String? = null,
++                             worldMission: String? = null, openWorld: Boolean = false): Boolean {
+         if (returning) return true
+         val target = if (destination == "learn") "learn" else "games"
+         val callerSession = callerReturnSession()
+@@ -268,6 +285,7 @@
+             return false
+         }
+         returning = true
++        returningToWorld = openWorld
+         learningSpeech?.stop()
+         learningConversation?.stop()
+         runOnUiThread {
+@@ -280,6 +298,7 @@
+             // Holo-Lernraum: geprüfte Zusammenfassung für die Aufgabe in Flutter.
+             if (learningResult != null) result.putExtra("learningResult", learningResult)
+             if (worldMission != null && target == "learn") result.putExtra("worldMission", worldMission)
++            if (openWorld) result.putExtra("openGame", "world")
+             setResult(Activity.RESULT_OK, result)
+             finish()
+             // Android receives finish/result first. Kill only :lumo_game, never Flutter.
+@@ -302,6 +321,9 @@
+ 
+     @UsedByGodot
+     fun getLaunchOptions(): String = host.options()
++
++    @UsedByGodot
++    fun requestWorldFromHub(session: String): Boolean = host.requestWorldFromHub(session)
+ 
+     @UsedByGodot
+     fun speakLearning(payload: String): Boolean = host.speakLearning(payload)
+diff --git a/scripts/tests/test_embedded_android.py b/scripts/tests/test_embedded_android.py
+--- a/scripts/tests/test_embedded_android.py
++++ b/scripts/tests/test_embedded_android.py
+@@ -145,8 +145,20 @@
+         if libraries is None:
+             raise RuntimeError('Set LUMO_KOTLIN_LIB_DIR or use the verified Gradle installation on PATH')
+         json_jar = prepare_json_jar(cls.work / 'json.jar')
++        # Keep caller-session validation real while observing store boundaries.
++        store = (ROOT / 'tools/auto_install/GameEventStore.kt').read_text()
++        session_validator = store.split('    fun validCallerSession(', 1)[1].split('\n\n', 1)[0]
++        adapters = dict(WINDOW_ADAPTERS)
++        adapters['HostDependencies.kt'] = adapters['HostDependencies.kt'].replace(
++            'fun validCallerSession(value: String) = true',
++            'fun validCallerSession(' + session_validator)
++        main = (ROOT / 'tools/auto_install/MainActivity.kt').read_text()
++        returned = main.split('    override fun onActivityResult(', 1)[1].split(
++            '    override fun onResume()', 1)[0]
++        adapters['MainReturnProbe.kt'] = (MAIN_RETURN_ADAPTER +
++            '    override fun onActivityResult(' + returned + '\n}\n')
+         sources = []
+-        for name, source in {**WINDOW_ADAPTERS,
++        for name, source in {**adapters,
+                              'WorldMissionContract.kt': world_mission_contract_source()}.items():
+             path = cls.work / name
+             path.write_text(source)
+@@ -188,6 +200,36 @@
+     def test_world_plugin_rejects_foreign_and_unearned_school_returns(self):
+         self.scenario('world-return')
+ 
++    def test_hub_world_handoff_returns_once_to_the_original_caller(self):
++        self.scenario('hub-world-handoff')
++
++    def test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games(self):
++        self.scenario('hub-world-guards')
++
++    def test_hub_world_handoff_keeps_storage_failure_retryable(self):
++        self.scenario('hub-world-storage')
++
++    def test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request(self):
++        self.scenario('hub-world-after-exit')
++
++    def test_hub_cannot_submit_school_missions_under_its_original_session(self):
++        self.scenario('hub-world-mission-rejected')
++
++    def test_main_forwards_only_a_successfully_committed_hub_request(self):
++        self.scenario('hub-main-return')
++
++    def test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs(self):
++        self.scenario('hub-main-guards')
++
++    def test_main_waits_for_engine_shutdown_before_world_handoff(self):
++        self.scenario('hub-main-engine')
++
++    def test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner(self):
++        self.scenario('hub-main-storage')
++
++    def test_recreated_host_preserves_the_durable_generic_fallback(self):
++        self.scenario('hub-main-recreated')
++
+ 
+ WINDOW_ADAPTERS = {
+     'KartFriendsBridge.kt': r'''
+@@ -204,6 +246,7 @@
+     fun setResult(code: Int, intent: android.content.Intent) { resultIntent = intent }
+     fun finish() {}
+     fun runOnUiThread(action: Runnable) { org.godotengine.godot.Calls.ui.add(action) }
++    open fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {}
+ }
+ ''',
+     'AndroidContext.kt': r'''
+@@ -226,6 +269,7 @@
+     constructor(context: Context, cls: Class<*>) : this()
+     private val extras = mutableMapOf<String, Any?>()
+     fun getStringExtra(key: String): String? = extras[key] as? String
++    fun getIntExtra(key: String, fallback: Int): Int = extras[key] as? Int ?: fallback
+     fun putExtra(key: String, value: String?): Intent { extras[key] = value; return this }
+     fun putExtra(key: String, value: Int): Intent { extras[key] = value; return this }
+ }
+@@ -244,7 +288,10 @@
+ class Looper { companion object { fun getMainLooper() = Looper() } }
+ class Handler(looper: Looper) {
+     fun removeCallbacks(action: Runnable) {}
+-    fun postDelayed(action: Runnable, delay: Long): Boolean = true
++    fun postDelayed(action: Runnable, delay: Long): Boolean {
++        org.godotengine.godot.Calls.delayed.add(action)
++        return true
++    }
+ }
+ object Process {
+     fun myPid(): Int = 1
+@@ -253,7 +300,10 @@
+ ''',
+     'AndroidLog.kt': r'''
+ package android.util
+-object Log { fun e(tag: String, message: String, error: Throwable): Int = 0 }
++object Log {
++    fun e(tag: String, message: String, error: Throwable): Int = 0
++    fun w(tag: String, message: String): Int = 0
++}
+ ''',
+     'AndroidEdgeToEdge.kt': r'''
+ package androidx.activity
+@@ -268,8 +318,10 @@
+ object Calls {
+     val events = mutableListOf<String>()
+     val ui = mutableListOf<Runnable>()
+-    fun reset() { events.clear(); ui.clear() }
++    val delayed = mutableListOf<Runnable>()
++    fun reset() { events.clear(); ui.clear(); delayed.clear() }
+     fun dispatch() { val pending=ui.toList(); ui.clear(); pending.forEach { it.run() } }
++    fun dispatchDelayed() { val pending=delayed.toList(); delayed.clear(); pending.forEach { it.run() } }
+     fun window() = events.filter { it.startsWith("immersive:") || it.startsWith("edge:") || it == "bars" }
+ }
+ class Godot {
+@@ -346,9 +398,21 @@
+     const val CALLER_RETURN_SESSION = "callerReturnSession"
+     var returns = 0
+     var rewards = 0
++    var failReturn = false
++    var completed = 0
++    var commitMatches = true
++    var failCommit = false
+     fun validCallerSession(value: String) = true
+-    fun recordReturn(context: Context, target: String, session: String?) { returns++ }
++    fun recordReturn(context: Context, target: String, session: String?) {
++        if (failReturn) throw java.io.IOException("injected return storage failure")
++        returns++
++    }
+     fun recordReward(context: Context, payload: String): Boolean { rewards++; return true }
++    fun completeCallerReturn(context: Context, target: String, session: String): Boolean {
++        if (failCommit) throw java.io.IOException("injected completion storage failure")
++        completed++
++        return commitMatches
++    }
+ }
+ ''',
+     'CardsWindowRegression.kt': r'''
+@@ -364,6 +428,23 @@
+                                            "--rendering-method", "gl_compatibility")
+     private val windowCalls = listOf("immersive:false:true", "edge:true:true", "bars")
+     private val cards = """{"game":"cards","cardsToken":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}"""
++    private val session = "11111111-1111-4111-8111-111111111111"
++    private fun hub(game: String = "games", owner: String? = session,
++                    launchSession: String = session): Pair<LumoGameActivity, LumoHostPlugin> {
++        val activity = launch(JSONObject().put("game", game).put("grade", 2)
++            .put("sessionId", launchSession).toString())
++        activity.intent.putExtra(GameEventStore.CALLER_RETURN_SESSION, owner)
++        return activity to (activity.getHostPlugins(activity.engine!!).single() as LumoHostPlugin)
++    }
++    private fun requestWorld(plugin: LumoHostPlugin, value: String = session): Boolean {
++        // Reflection keeps the same regression executable on the original
++        // host, where the safe handoff is absent rather than a compile error.
++        val method = plugin.javaClass.methods.singleOrNull { it.name == "requestWorldFromHub" &&
++            it.parameterTypes.toList() == listOf(String::class.java) }
++        check(method != null) { "Hub has no caller-owned World handoff" }
++        check(method.isAnnotationPresent(org.godotengine.godot.plugin.UsedByGodot::class.java))
++        return method.invoke(plugin, value) as Boolean
++    }
+     private fun launch(raw: String): LumoGameActivity {
+         Calls.reset()
+         val activity=LumoGameActivity()
+@@ -373,6 +454,66 @@
+     }
+     @JvmStatic fun main(args: Array<String>) {
+         when (args[0]) {
++            "hub-main-return", "hub-main-guards", "hub-main-engine", "hub-main-storage",
++            "hub-main-recreated" -> MainReturnRegression.run(args[0])
++            "hub-world-handoff" -> {
++                val (activity, plugin) = hub()
++                check(requestWorld(plugin))
++                check(requestWorld(plugin)) { "Same accepted handoff must be idempotent" }
++                check(GameEventStore.returns == 1 && GameEventStore.rewards == 0)
++                check(activity.resultIntent == null) { "Result must be dispatched on the UI thread" }
++                Calls.dispatch()
++                val result = activity.resultIntent!!
++                check(result.getStringExtra("destination") == "games")
++                check(result.getStringExtra("openGame") == "world")
++                check(result.getStringExtra(GameEventStore.CALLER_RETURN_SESSION) == session)
++                check(result.getStringExtra("worldMission") == null && result.getStringExtra("learningResult") == null)
++            }
++            "hub-world-guards" -> {
++                for ((game, owner, launchSession, requested) in listOf(
++                    listOf("games", null, session, session),
++                    listOf("games", session, session, "22222222-2222-4222-8222-222222222222"),
++                    listOf("games", session, "22222222-2222-4222-8222-222222222222", session),
++                    listOf("games", "", "", ""),
++                    listOf("games", "not-a-session", "not-a-session", "not-a-session"),
++                    listOf("kart", session, session, session),
++                    listOf("run", session, session, session),
++                    listOf("world", session, session, session),
++                    listOf("learning", session, session, session),
++                    listOf("cards", session, session, session))) {
++                    val (activity, plugin) = hub(game!!, owner, launchSession!!)
++                    check(!requestWorld(plugin, requested!!)) { "Foreign handoff accepted: $game/$owner/$launchSession/$requested" }
++                    check(GameEventStore.returns == 0 && GameEventStore.rewards == 0)
++                    check(Calls.ui.isEmpty() && activity.resultIntent == null)
++                }
++            }
++            "hub-world-storage" -> {
++                val (activity, plugin) = hub()
++                GameEventStore.failReturn = true
++                check(!requestWorld(plugin)) { "A failed durable return must keep the hub open" }
++                check(GameEventStore.returns == 0 && Calls.ui.isEmpty() && activity.resultIntent == null)
++                GameEventStore.failReturn = false
++                check(requestWorld(plugin)) { "Retry after storage recovery was lost" }
++                Calls.dispatch()
++                check(GameEventStore.returns == 1 && activity.resultIntent!!.getStringExtra("openGame") == "world")
++            }
++            "hub-world-after-exit" -> {
++                val (activity, plugin) = hub()
++                check(plugin.returnToApp("games", "{}"))
++                check(!requestWorld(plugin)) { "An already accepted generic exit cannot become a World handoff" }
++                Calls.dispatch()
++                check(GameEventStore.returns == 1)
++                check(activity.resultIntent!!.getStringExtra("destination") == "games")
++                check(activity.resultIntent!!.getStringExtra(GameEventStore.CALLER_RETURN_SESSION) == session)
++                check(activity.resultIntent!!.getStringExtra("openGame") == null)
++            }
++            "hub-world-mission-rejected" -> {
++                val (activity, plugin) = hub()
++                val mission = JSONObject("""{"version":1,"id":"school_numbers","requestId":"world-school-native-001","subject":"Mathematik","grade":2,"returnGame":"world"}""")
++                val payload = JSONObject().put("sessionId", session).put("worldMission", mission).toString()
++                check(!plugin.returnToApp("learn", payload)) { "Hub must not bypass the original WorldMissionContract" }
++                check(GameEventStore.returns == 0 && GameEventStore.rewards == 0 && activity.resultIntent == null)
++            }
+             "world-return" -> {
+                 val session = "11111111-1111-4111-8111-111111111111"
+                 val activity = launch(JSONObject().put("game", "world").put("grade", 2)
+@@ -474,5 +615,148 @@
+ }
+ 
+ 
++MAIN_RETURN_ADAPTER = r'''
++package dev.ullmann.lumo
++import android.app.Activity
++import android.content.Intent
++import android.os.Handler
++import android.os.Looper
++import android.util.Log
++import org.godotengine.godot.Calls
++
++// Only Android/Flutter/store/process boundaries are adapters. The complete
++// production onActivityResult method is appended verbatim below.
++class TestReply {
++    val values = mutableListOf<Any?>()
++    fun success(value: Any?) { values.add(value) }
++}
++class ResultReceiver {
++    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = false
++}
++object GameStartJournal {
++    fun finish(context: Any, id: String, time: Long, outcome: String, note: String?) {}
++}
++object MainReturnRegression {
++    private val session = "11111111-1111-4111-8111-111111111111"
++    private fun newHost(scene: String = "games"): MainReturnProbe {
++        Calls.reset()
++        GameEventStore.completed = 0
++        GameEventStore.commitMatches = true
++        GameEventStore.failCommit = false
++        return MainReturnProbe().apply {
++            pendingGame = TestReply()
++            pendingGameScene = scene
++            pendingCallerReturnSession = session
++        }
++    }
++    private fun data(destination: String = "games", owner: String? = session,
++                     openGame: String? = "world") = Intent()
++        .putExtra("destination", destination).putExtra("openGame", openGame)
++        .putExtra(GameEventStore.CALLER_RETURN_SESSION, owner).putExtra("gamePid", 123)
++    private fun response(reply: TestReply): Map<*, *>? = reply.values.single() as? Map<*, *>
++    fun run(mode: String) {
++        when (mode) {
++            "hub-main-return" -> {
++                val host = newHost()
++                val reply = host.pendingGame!!
++                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
++                check(response(reply) == mapOf("destination" to "games", "openGame" to "world"))
++                check(GameEventStore.completed == 1)
++                check(host.pendingGame == null && host.pendingGameScene == null && host.pendingCallerReturnSession == null)
++            }
++            "hub-main-guards" -> {
++                for (scene in listOf("world", "kart", "run", "learning", "cards")) {
++                    val host = newHost(scene)
++                    val reply = host.pendingGame!!
++                    host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
++                    check(response(reply)?.containsKey("openGame") != true) { "Promoted source $scene" }
++                }
++                for ((target, next, code) in listOf(Triple("learn", "world", Activity.RESULT_OK),
++                        Triple("games", "kart", Activity.RESULT_OK), Triple("games", "world", 0))) {
++                    val host = newHost()
++                    val reply = host.pendingGame!!
++                    host.onActivityResult(host.gameRequest, code, data(target, openGame = next))
++                    check(response(reply)?.containsKey("openGame") != true)
++                }
++                val unmatched = newHost()
++                val unmatchedReply = unmatched.pendingGame!!
++                GameEventStore.commitMatches = false
++                unmatched.onActivityResult(unmatched.gameRequest, Activity.RESULT_OK, data())
++                check(response(unmatchedReply) == mapOf("destination" to "games"))
++                val foreign = newHost()
++                val foreignReply = foreign.pendingGame!!
++                foreign.onActivityResult(foreign.gameRequest, Activity.RESULT_OK,
++                    data(owner = "22222222-2222-4222-8222-222222222222"))
++                check(foreignReply.values.isEmpty() && GameEventStore.completed == 0)
++                val missing = newHost()
++                val missingReply = missing.pendingGame!!
++                missing.onActivityResult(missing.gameRequest, Activity.RESULT_OK, data(owner = null))
++                check(response(missingReply) == mapOf("destination" to "games"))
++                check(GameEventStore.completed == 0)
++            }
++            "hub-main-engine" -> {
++                val host = newHost()
++                val reply = host.pendingGame!!
++                host.engineRunning = true
++                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
++                check(reply.values.isEmpty() && Calls.delayed.size == 1 && GameEventStore.completed == 0)
++                host.engineRunning = false
++                Calls.dispatchDelayed()
++                check(response(reply)?.get("openGame") == "world")
++                val stuck = newHost()
++                val stuckReply = stuck.pendingGame!!
++                stuck.engineRunning = true
++                stuck.onActivityResult(stuck.gameRequest, Activity.RESULT_OK, data())
++                repeat(100) { Calls.dispatchDelayed() }
++                check(response(stuckReply) == mapOf("destination" to "games")) {
++                    "Engine wait limit must not authorize World while the old engine still runs"
++                }
++            }
++            "hub-main-storage" -> {
++                val host = newHost()
++                val reply = host.pendingGame!!
++                GameEventStore.failCommit = true
++                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
++                check(reply.values.isEmpty() && host.pendingGame === reply &&
++                    host.pendingCallerReturnSession == session && Calls.delayed.size == 1)
++                GameEventStore.failCommit = false
++                Calls.dispatchDelayed()
++                check(response(reply)?.get("openGame") == "world" && GameEventStore.completed == 1)
++            }
++            "hub-main-recreated" -> {
++                val host = newHost()
++                val oldReply = host.pendingGame!!
++                host.pendingGame = null
++                host.pendingGameScene = null
++                host.pendingCallerReturnSession = null
++                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
++                check(oldReply.values.isEmpty() && GameEventStore.completed == 0 && Calls.delayed.isEmpty())
++                val destroyed = newHost()
++                val destroyedReply = destroyed.pendingGame!!
++                destroyed.isDestroyed = true
++                destroyed.onActivityResult(destroyed.gameRequest, Activity.RESULT_OK, data())
++                check(destroyedReply.values.isEmpty() && GameEventStore.completed == 0)
++            }
++        }
++    }
++}
++class MainReturnProbe : Activity() {
++    companion object { const val RESULT_OK = Activity.RESULT_OK }
++    var localBackup: ResultReceiver? = null
++    var kartFriends: ResultReceiver? = null
++    val gameRequest = 77
++    var pendingGame: TestReply? = null
++    var pendingGameScene: String? = null
++    var pendingCallerReturnSession: String? = null
++    var pendingStartId: String? = null
++    var isDestroyed = false
++    var engineRunning = false
++    fun engineProcessRunning(pid: Int? = null) = engineRunning
++    fun journal(block: () -> Unit) { block() }
++    fun refreshLoadTimes(log: String) {}
++    fun readOwnLog() = ""
++'''
++
++
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/scripts/tests/test_game_return_contract.py b/scripts/tests/test_game_return_contract.py
+--- a/scripts/tests/test_game_return_contract.py
++++ b/scripts/tests/test_game_return_contract.py
+@@ -423,7 +423,7 @@
+         # The card table (Sternenstich, Sternenleiter, Lumo-Quartett) keeps its
+         # own rules and save in the game. It is opened like Kart and Lumo Lauf:
+         # no round token from the app and a normal return to the games section.
+-        self.assertIn('.takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world") }', launch)
++        self.assertIn('.takeIf { game in setOf("learning", "connect_four", "memory", "quiz", "world", "games") }', launch)
+         self.assertNotIn('"invalid_cards"', launch)
+         self.assertNotIn('cardsToken', launch)
+         self.assertRegex(launch, r'"kart", "jump", "run", "skypost", "puzzle"')
+@@ -442,7 +442,8 @@
+         self.assertLess(returning.index('WorldMissionContract.returnRequest('), returning.index('if (!reward(payload))'))
+         self.assertIn('WorldMissionContract.receipt(game, options.getInt("grade"), receipt)', main)
+         self.assertIn('if (callerOwned && destination == "learn")', main)
+-        self.assertIn('options.optString("game") in setOf("learning", "cards", "world")', game)
++        self.assertIn('options.optString("game") in setOf("learning", "cards", "world", "games")', game)
++        self.assertIn('options.optString("game") != "games" || callerReturnSession() != session', game)
+ 
+     def test_native_persists_fallback_before_return_and_retains_process_shutdown(self):
+         text = (ROOT / 'tools/auto_install/LumoGameActivity.kt').read_text()
+diff --git a/test/games/native_3d_hub_entry_test.dart b/test/games/native_3d_hub_entry_test.dart
+--- a/test/games/native_3d_hub_entry_test.dart
++++ b/test/games/native_3d_hub_entry_test.dart
+@@ -1,3 +1,5 @@
++import 'dart:convert';
++
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+@@ -5,10 +7,98 @@
+ import 'package:shared_preferences/shared_preferences.dart';
+ import 'package:lumo_lernen/app/app_state.dart';
+ import 'package:lumo_lernen/features/games/games_content.dart';
++import 'package:lumo_lernen/features/games/world/world_school_lesson_screen.dart';
++
++class _HubOwnerState extends LumoAppState {
++  int generation = 0;
++
++  @override
++  int get profileGeneration => generation;
++}
++
++void _worldHandoffTest({required bool changeOwner}) {
++  testWidgets(
++      changeOwner
++          ? 'profile change during hub return cannot launch another childs World'
++          : 'real hub entry reopens World with its profile and school callback',
++      (tester) async {
++    debugDefaultTargetPlatformOverride = TargetPlatform.android;
++    const bridge = MethodChannel('lumo_lernen/bridge');
++    final calls = <MethodCall>[];
++    final app = _HubOwnerState();
++    app.state.grade = 2;
++    addTearDown(app.dispose);
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(bridge, (call) async {
++      if (call.method != 'launch3D') return null;
++      calls.add(call);
++      if ((call.arguments as Map)['scene'] == 'games') {
++        return {'destination': 'games', 'openGame': 'world'};
++      }
++      return {
++        'destination': 'learn',
++        'worldMission': jsonEncode({
++          'version': 1,
++          'id': 'school_numbers',
++          'requestId': 'world-school-hub-request-001',
++          'subject': 'Mathematik',
++          'grade': 2,
++          'returnGame': 'world',
++        }),
++      };
++    });
++    try {
++      await tester.binding.setSurfaceSize(const Size(412, 915));
++      await tester.pumpWidget(MaterialApp(
++        home: Scaffold(
++            body: GamesContent(
++                appState: app,
++                onGameReturn: () async {
++                  if (changeOwner) app.generation++;
++                })),
++      ));
++      await tester.runAsync(
++          () => Future<void>.delayed(const Duration(milliseconds: 300)));
++      await tester.pump(const Duration(milliseconds: 700));
++      final entry = find.byKey(const ValueKey('spielwelt-native-3d-hub'));
++      await tester.ensureVisible(entry);
++      await tester.pump();
++      await tester.tap(entry);
++      await tester.runAsync(
++          () => Future<void>.delayed(const Duration(milliseconds: 300)));
++      await tester.pump(const Duration(milliseconds: 700));
++      expect(calls, hasLength(changeOwner ? 1 : 2));
++      expect((calls.first.arguments as Map)['scene'], 'games');
++      if (changeOwner) {
++        expect(find.byType(WorldSchoolLessonScreen), findsNothing);
++      } else {
++        final hub = calls.first.arguments as Map;
++        final world = calls.last.arguments as Map;
++        expect(world['scene'], 'world');
++        expect(world['grade'], 2);
++        expect(world['subject'], 'Mathematik');
++        expect(world['childKey'], hub['childKey']);
++        expect(world.containsKey('worldLearningReceipt'), isFalse);
++        expect(find.byType(WorldSchoolLessonScreen), findsOneWidget);
++      }
++      expect(tester.takeException(), isNull);
++      await tester.pumpWidget(const SizedBox.shrink());
++      await tester.pump();
++    } finally {
++      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++          .setMockMethodCallHandler(bridge, null);
++      debugDefaultTargetPlatformOverride = null;
++      await tester.binding.setSurfaceSize(null);
++    }
++  });
++}
+ 
+ void main() {
+   TestWidgetsFlutterBinding.ensureInitialized();
+   setUp(() => SharedPreferences.setMockInitialValues({}));
++
++  _worldHandoffTest(changeOwner: false);
++  _worldHandoffTest(changeOwner: true);
+ 
+   testWidgets('real native 3D games hub is visibly enterable from Flutter',
+       (tester) async {
+@@ -43,7 +133,8 @@
+         () => Future<void>.delayed(const Duration(milliseconds: 300)),
+       );
+       await tester.pump(const Duration(milliseconds: 700));
+-      final launches = calls.where((call) => call.method == 'launch3D').toList();
++      final launches =
++          calls.where((call) => call.method == 'launch3D').toList();
+       expect(launches.length, 1);
+       final request = launches.single.arguments as Map;
+       expect(request['scene'], 'games',
+diff --git a/test/lumo_hub_world_launcher_contract_test.dart b/test/lumo_hub_world_launcher_contract_test.dart
+new file mode 100644
+--- /dev/null
++++ b/test/lumo_hub_world_launcher_contract_test.dart
+@@ -0,0 +1,188 @@
++import 'dart:async';
++
++import 'package:flutter/foundation.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:lumo_lernen/app/app_state.dart';
++import 'package:lumo_lernen/features/lumo3d/lumo3d_launcher.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++
++const _bridge = MethodChannel('lumo_lernen/bridge');
++
++class _OwnerState extends LumoAppState {
++  int generation = 0;
++
++  @override
++  int get profileGeneration => generation;
++
++  @override
++  Future<void> flushRewards() async {}
++}
++
++Future<BuildContext> _mount(WidgetTester tester) async {
++  late BuildContext context;
++  await tester.pumpWidget(MaterialApp(
++    home: Scaffold(body: Builder(builder: (value) {
++      context = value;
++      return const Text('Hub origin');
++    })),
++  ));
++  return context;
++}
++
++void _androidTest(String name, Future<void> Function(WidgetTester) body) {
++  testWidgets(name, (tester) async {
++    debugDefaultTargetPlatformOverride = TargetPlatform.android;
++    try {
++      await body(tester);
++    } finally {
++      debugDefaultTargetPlatformOverride = null;
++    }
++  });
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  final calls = <MethodCall>[];
++
++  setUp(() {
++    calls.clear();
++    SharedPreferences.setMockInitialValues({});
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(_bridge, (call) async {
++      calls.add(call);
++      return {'destination': 'games', 'openGame': 'world'};
++    });
++  });
++
++  tearDown(() {
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(_bridge, null);
++  });
++
++  _androidTest('hub hands the captured owner to the existing World caller',
++      (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final context = await _mount(tester);
++    LearningProfileLease? captured;
++    final pending = launchLumo3D(context,
++        scene: 'games',
++        appState: app,
++        onWorldHubRequest: (owner) => captured = owner);
++    await tester.pump();
++    expect(await pending, isTrue);
++    expect(calls, hasLength(1));
++    expect((calls.single.arguments as Map)['scene'], 'games');
++    expect(captured, isNotNull);
++    expect(app.canUseLearningLease(captured!), isTrue);
++    expect(captured!.generation, app.profileGeneration);
++    expect(captured!.studentId, (await app.captureLearningProfile()).studentId);
++  });
++
++  _androidTest('World handoff requires the hub and an existing profile owner',
++      (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final context = await _mount(tester);
++    var callbacks = 0;
++    for (final scene in ['world', 'kart', 'run', 'learning', 'cards']) {
++      expect(
++        await launchLumo3D(context,
++            scene: scene, appState: app, onWorldHubRequest: (_) => callbacks++),
++        isFalse,
++      );
++    }
++    expect(
++        await launchLumo3D(context,
++            scene: 'games', onWorldHubRequest: (_) => callbacks++),
++        isFalse);
++    expect(calls, isEmpty);
++    expect(callbacks, 0);
++  });
++
++  _androidTest('only the exact navigation result opens World', (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final context = await _mount(tester);
++    var callbacks = 0;
++    for (final response in <Map<String, Object?>>[
++      {'destination': 'games'},
++      {'destination': 'learn', 'openGame': 'world'},
++      {'destination': 'games', 'openGame': 'kart'},
++      {'destination': 'games', 'openGame': true},
++      {'destination': 'games', 'openGame': null},
++      {'destination': 'games', 'openGame': 'world', 'grade': 4},
++      {'destination': 'games', 'openGame': 'world', 'childKey': 'foreign'},
++      {'destination': 'games', 'openGame': 'world', 'worldMission': '{}'},
++      {'destination': 'games', 'openGame': 'world', 'stars': 100},
++    ]) {
++      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++          .setMockMethodCallHandler(_bridge, (_) async => response);
++      final pending = launchLumo3D(context,
++          scene: 'games', appState: app, onWorldHubRequest: (_) => callbacks++);
++      await tester.pump();
++      expect(await pending, isTrue);
++    }
++    expect(callbacks, 0);
++  });
++
++  _androidTest('a changed profile discards an outstanding World handoff',
++      (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final response = Completer<Map<String, Object>>();
++    var callbacks = 0;
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(_bridge, (call) {
++      calls.add(call);
++      return response.future;
++    });
++    final context = await _mount(tester);
++    final pending = launchLumo3D(context,
++        scene: 'games', appState: app, onWorldHubRequest: (_) => callbacks++);
++    await tester.pump();
++    expect(calls, hasLength(1));
++    app.generation++;
++    response.complete({'destination': 'games', 'openGame': 'world'});
++    await tester.pump();
++    expect(await pending, isFalse);
++    expect(callbacks, 0);
++  });
++
++  _androidTest('a covered route does not navigate after a late hub return',
++      (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final response = Completer<Map<String, Object>>();
++    var callbacks = 0;
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(_bridge, (_) => response.future);
++    final context = await _mount(tester);
++    final pending = launchLumo3D(context,
++        scene: 'games', appState: app, onWorldHubRequest: (_) => callbacks++);
++    await tester.pump();
++    unawaited(Navigator.of(context).push<void>(MaterialPageRoute(
++        builder: (_) => const Scaffold(body: Text('Another page')))));
++    await tester.pumpAndSettle();
++    response.complete({'destination': 'games', 'openGame': 'world'});
++    await tester.pump();
++    expect(await pending, isTrue);
++    expect(callbacks, 0);
++    expect(find.text('Another page'), findsOneWidget);
++  });
++
++  _androidTest('hub cannot acquire the existing World mission callback',
++      (tester) async {
++    final app = _OwnerState();
++    addTearDown(app.dispose);
++    final context = await _mount(tester);
++    expect(
++      await launchLumo3D(context,
++          scene: 'games', appState: app, onWorldMission: (_) {}),
++      isFalse,
++    );
++    expect(calls, isEmpty);
++  });
++}

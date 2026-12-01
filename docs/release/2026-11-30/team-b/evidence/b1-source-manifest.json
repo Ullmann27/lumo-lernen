@@ -1,0 +1,236 @@
+{
+  "recorded_utc": "2026-11-30T20:46:23.366717+00:00",
+  "base_commit": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+  "git_head_at_recording": "22b312680562d41a8fc162e4c985b30ad317781b",
+  "scope": "B1 frozen product and test files; git head may predate uncommitted changes",
+  "combined_source_sha256": "6efc9e6598e45442f88a20aff9fd6f2a382551929072f5619b9df03ece3056c5",
+  "source_file_sha256": {
+    "lib/features/learning/lab/learning_workshop_catalog.dart": "c6c10a6c0bf5d681b8501a0b2d2ee49e287092a65861b1c493dfbd4b41363083",
+    "lib/features/learning/lab/learning_workshop_language_guides.dart": "4d3dc52dcb406eeaf680fc257f2a0db1218822f30026fafe5fce80a50d7bf99f",
+    "lib/features/learning/lab/learning_workshop_german_guides.dart": "aee0d4b5e6c414dfbd89b3f49be23551466b514cbb3aad94f41bc02974b3b9d4",
+    "lib/features/learning/lab/learning_workshop_writing_guides.dart": "2100b7dfc75bc16a1a380e9e6cd26628c4166e12789537563b29db7d455efdff",
+    "lib/features/learning/lab/learning_workshop_science_guides.dart": "d9efe38c053ff0f1c6ffae556bacb2f770f14fa78e41cef6bd0eb4b2bb9303b2",
+    "test/learning/learning_workshop_catalog_test.dart": "caf0431b9e9a9601c91153ac6a4d471a363e14103a6de0f7b02ade864d1d57df",
+    "test/learning/learning_workshop_models_test.dart": "525a578f295ae917d033d2967b547f14df6c75ba826bcc78ab3cb0ec68a027ce",
+    "test/learning/learning_workshop_language_coverage_test.dart": "00afa98edd51ff2f969d8c0e8c659270aaa269f2c0b30a635ae4d119466a421f",
+    "test/learning/learning_workshop_language_probe.dart": "386191a9e5a203c51a6506022d67363965dc316624ef38cc3c78a8885e7bcaa1",
+    "test/learning/learning_workshop_german_writing_coverage_test.dart": "e5326be39dcf8f39ac9a02caedc06b1d8f420efb1dcc058097c751c449bcd0e9",
+    "test/learning/learning_workshop_german_writing_probe.dart": "201d28acb407439eb4fbe2c47fbde37b7265712147bcb910603b14631ae00e39",
+    "test/learning/learning_workshop_science_coverage_test.dart": "8bfdca6200805bf80f6d3dc4cda4e24045b270fc77eb69358b3298ea5f595ba5",
+    "test/learning/learning_workshop_science_probe.dart": "7666b56fbd81ca6f97fd7b87ccd32910999c1f6f48ef90da721c05b654eed4f1",
+    "test/learning/learning_workshop_language_models_test.dart": "d9e58f6019f4292b3f53735153a125f43c0a13f7e481cddd42a14bfe0fd177fc"
+  },
+  "immutable_baseline_file_checks": {
+    "lib/features/learning/lab/learning_workshop_guides.dart": {
+      "unchanged_from_base": true,
+      "sha256": "8a84bc1be2494e0f150cb4ec5d723b7a9e0a4cb514994fd9ec21f538d67003e2"
+    },
+    "lib/features/learning/lab/learning_workshop_continuity_guides.dart": {
+      "unchanged_from_base": true,
+      "sha256": "fecbef3b2ae77df882c8b2fc5685c5a9e5e9bad80b36a73cc8f60981000d8cc3"
+    },
+    "lib/features/learning/lab/learning_workshop_model_definitions.dart": {
+      "unchanged_from_base": true,
+      "sha256": "0941aceb1b0714cfa5fcd6bccda5ac9cfa0b1e87a7fe0f80244653289998d224"
+    },
+    "lib/features/learning/lab/learning_workshop_visuals.dart": {
+      "unchanged_from_base": true,
+      "sha256": "c4a3ca3984191b61df35a957f4a9eaa7f36c18341f57d832a4c3bb967acc2f56"
+    },
+    "lib/features/learning/lab/learning_manipulatives.dart": {
+      "unchanged_from_base": true,
+      "sha256": "0857af09548a4526a18846229414994bc8840a93c0f9243465b8886fc385c148"
+    },
+    "lib/core/school_exercise_generator.dart": {
+      "unchanged_from_base": true,
+      "sha256": "89a139c16866ec5fe2760658f53ab5abced7b8900a9a182cd6cecdf16649c588"
+    },
+    "lib/core/task_quality_guard.dart": {
+      "unchanged_from_base": true,
+      "sha256": "b96f1c07d78ac3853a6018dd60f159842b868fdef8a3a245a8ead6e9d0671391"
+    },
+    "lib/core/writing_progress_repository.dart": {
+      "unchanged_from_base": true,
+      "sha256": "9cbea3120444ae0011719f42b341690b82a4568f1774345dc0ed7657a68a99a3"
+    },
+    "lib/core/writing_target_parser.dart": {
+      "unchanged_from_base": true,
+      "sha256": "8830cb2241bc46b7dc948795f8206c5664fd7c9a0a137594f5a18e3d7fde8121"
+    },
+    "lib/domain/writing/expanded_writing_template_repository.dart": {
+      "unchanged_from_base": true,
+      "sha256": "93c9010c923751900591c899cf0ca984c5af52a7d6ec4811353d2a40b05baa0b"
+    },
+    "lib/domain/writing/letter_practice_rules.dart": {
+      "unchanged_from_base": true,
+      "sha256": "cf04686db75dec076bc9df4f918eab5a444aea2f8417194b90e01ca0de4ec0e3"
+    },
+    "lib/domain/writing/writing_domain.dart": {
+      "unchanged_from_base": true,
+      "sha256": "1263772507004fd3cbfd2613bafd96c65c123ca945d69c9493e29d396c7f82d5"
+    },
+    "lib/domain/writing/writing_path_geometry.dart": {
+      "unchanged_from_base": true,
+      "sha256": "4138e8389d0113734a0f8a8ee9b348ee8140f18400c609b4be45da00e047a929"
+    },
+    "lib/domain/writing/writing_progress.dart": {
+      "unchanged_from_base": true,
+      "sha256": "4999aca194975399a4a9cbc746f6c38e338262823816a0aba227ca809db8f777"
+    },
+    "lib/domain/writing/writing_word_bank.dart": {
+      "unchanged_from_base": true,
+      "sha256": "46a6ea74a0804ea3ccdbe79e0934fe151ee1e3a5e4b47b18c31283446ac03f49"
+    },
+    "lib/features/journal/journal_repository.dart": {
+      "unchanged_from_base": true,
+      "sha256": "88b9b8c1a6f982f1ca20adac60a0ee7e78ca90686404d7e4278e366a9a6552a3"
+    },
+    "lib/features/journal/lumo_journal_screen.dart": {
+      "unchanged_from_base": true,
+      "sha256": "1b285fb301532b7f9a1537ef72f32500800ebf12e4049107852e6010b6ce4d06"
+    },
+    "lib/features/learning/cross_grade_writing_screen.dart": {
+      "unchanged_from_base": true,
+      "sha256": "a66696803c600e74d58ca343a7e8f77d76e29157abb3fc45e9e9613104c36797"
+    },
+    "lib/features/learning/renderers/writing_task_renderer.dart": {
+      "unchanged_from_base": true,
+      "sha256": "229a7c40f48c4b401fb0ad5e5f873a1ef7af287626bfa6df1c3086d770d0d4e7"
+    },
+    "lib/features/settings/writing_report_card.dart": {
+      "unchanged_from_base": true,
+      "sha256": "b89fe190afb2ba344d481f0ea6763c2648b9bb89fdc4ada529714af0c3693332"
+    },
+    "lib/features/teacher_mode/letter_writing_screen.dart": {
+      "unchanged_from_base": true,
+      "sha256": "4b25b8527202bb72689df181fcc2b93145b0e42992e5efb11b14e86adcb4d720"
+    },
+    "lib/features/writing/lumo_writing_coach_screen.dart": {
+      "unchanged_from_base": true,
+      "sha256": "f139d71356ef45ed3af9240eef87cece83f1aabe275033a9d1d034c01605463e"
+    },
+    "lib/features/writing/lumo_writing_word_coach_screen.dart": {
+      "unchanged_from_base": true,
+      "sha256": "e08c2b8acd274eb201f1cd6dd164e9f22b569a1478cdff9295f0ea4fbe6c82bd"
+    },
+    "lib/features/writing/widgets/lumo_ink_surface.dart": {
+      "unchanged_from_base": true,
+      "sha256": "f748e40fb47bff603bc8de53ce59c1b398c1fed6765b7cdbb3a2a367abf24091"
+    },
+    "lib/features/writing/widgets/lumo_letter_practice_board.dart": {
+      "unchanged_from_base": true,
+      "sha256": "d2c5308eb820799245975695a720173179d63144b89cc3feb0d9aabce5865dea"
+    },
+    "lib/features/writing/writing_engine.dart": {
+      "unchanged_from_base": true,
+      "sha256": "c9e2d18c6ec67fd21705e8a07771d1edd62a7628ba2816d2c5da9ddf0095c1a5"
+    },
+    "lib/features/writing/writing_feature_flags.dart": {
+      "unchanged_from_base": true,
+      "sha256": "7a42a9dfb693da76a53d6b25eede144acab75bce27a22f7fc446f6f9b7f1ac76"
+    }
+  },
+  "original_guide_ids": [
+    "guide-g1-plus",
+    "guide-g1-minus",
+    "guide-g1-ten",
+    "guide-g1-syllables",
+    "guide-g1-reading",
+    "guide-g1-capitals",
+    "guide-g1-writing",
+    "guide-g1-plants",
+    "guide-g1-english",
+    "guide-g1-pattern",
+    "guide-g2-place",
+    "guide-g2-times",
+    "guide-g2-clock",
+    "guide-g2-family",
+    "guide-g2-reading",
+    "guide-g2-spelling",
+    "guide-g2-writing",
+    "guide-g2-weather",
+    "guide-g2-english",
+    "guide-g2-logic",
+    "guide-g3-division",
+    "guide-g3-written",
+    "guide-g3-story",
+    "guide-g3-words",
+    "guide-g3-reading",
+    "guide-g3-spelling",
+    "guide-g3-writing",
+    "guide-g3-water",
+    "guide-g3-english",
+    "guide-g3-logic",
+    "guide-g4-fraction",
+    "guide-g4-area",
+    "guide-g4-decimal",
+    "guide-g4-cases",
+    "guide-g4-reading",
+    "guide-g4-spelling",
+    "guide-g4-writing",
+    "guide-g4-electric",
+    "guide-g4-english",
+    "guide-g4-logic",
+    "guide-g1-continuity-mengenvergleich",
+    "guide-g1-continuity-zahlwort",
+    "guide-g1-continuity-zahlenstrahl",
+    "guide-g1-continuity-vergleichen",
+    "guide-g1-continuity-minus20",
+    "guide-g1-continuity-zahlenmauer",
+    "guide-g1-continuity-geld",
+    "guide-g1-continuity-marktstand",
+    "guide-g1-continuity-zeit",
+    "guide-g1-continuity-formen",
+    "guide-g1-continuity-formen-nachzeichnen",
+    "guide-g1-continuity-symmetrie",
+    "guide-g1-continuity-textaufgaben",
+    "guide-g1-continuity-rechengeschichten",
+    "guide-g1-continuity-platzhalter",
+    "guide-g1-continuity-zahlenraetsel",
+    "guide-g1-continuity-strichlisten",
+    "guide-g2-continuity-gerade-ungerade",
+    "guide-g2-continuity-plus20",
+    "guide-g2-continuity-minus20",
+    "guide-g2-continuity-plus100",
+    "guide-g2-continuity-minus100",
+    "guide-g2-continuity-verdoppeln-halbieren",
+    "guide-g2-continuity-einmaleins-vorbereitung",
+    "guide-g2-continuity-geld-wechseln",
+    "guide-g2-continuity-uhr-abenteuer",
+    "guide-g2-continuity-laengen",
+    "guide-g2-continuity-formen-nachzeichnen",
+    "guide-g2-continuity-textaufgaben",
+    "guide-g2-continuity-datenwerkstatt",
+    "guide-g3-continuity-plus100",
+    "guide-g3-continuity-minus100",
+    "guide-g3-continuity-plus1000",
+    "guide-g3-continuity-minus1000",
+    "guide-g3-continuity-einmaleins",
+    "guide-g3-continuity-schriftlich-minus",
+    "guide-g3-continuity-brueche-vorbereitung",
+    "guide-g3-continuity-geld100",
+    "guide-g3-continuity-massen",
+    "guide-g3-continuity-umfang",
+    "guide-g4-continuity-vergleichen",
+    "guide-g4-continuity-million",
+    "guide-g4-continuity-plus10000",
+    "guide-g4-continuity-minus10000",
+    "guide-g4-continuity-schriftlich-mal",
+    "guide-g4-continuity-schriftlich-geteilt",
+    "guide-g4-continuity-brueche-erweitern",
+    "guide-g4-continuity-zeit-dauer",
+    "guide-g4-continuity-hohlmasse",
+    "guide-g4-continuity-symmetrieachsen",
+    "guide-g4-continuity-sachaufgaben-drei",
+    "guide-g4-continuity-diagramme",
+    "guide-g4-continuity-mittelwert"
+  ],
+  "original_guide_count": 93,
+  "unchanged_file_count": 27,
+  "all_original_and_protected_files_unchanged": true,
+  "flutter_focused_exit_code": 0,
+  "flutter_focused_passed_tests": 37,
+  "flutter_log_sha256": "f92ded6b93c4f5ef63b9a38a4b69f9371728422ab597f0e4ebe6d633d90b4751",
+  "complete_curriculum_acceptance": false,
+  "android_runtime_validation": false
+}

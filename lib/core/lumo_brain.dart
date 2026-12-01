@@ -18,6 +18,8 @@
 
 import 'dart:math' as math;
 
+import '../domain/learning/local_teacher_math.dart';
+
 /// Antwort vom LumoBrain.
 class LumoBrainReply {
   const LumoBrainReply({
@@ -711,52 +713,9 @@ class LumoBrain {
   // MATH-CALCULATOR
   // ────────────────────────────────────────────────────────────────
   LumoBrainReply? _tryMath(String q) {
-    // Plus: '3 + 5' oder 'was ist 3 plus 5'
-    final plusM = RegExp(r'(\d+)\s*(?:\+|plus)\s*(\d+)').firstMatch(q);
-    if (plusM != null) {
-      final a = int.parse(plusM.group(1)!);
-      final b = int.parse(plusM.group(2)!);
-      return LumoBrainReply(
-        text: _wrap('$a + $b = ${a + b}. So rechnest du es: nimm $a, '
-            'dann zaehl $b dazu - das sind ${a + b}!'),
-        confident: true,
-      );
-    }
-    final minusM = RegExp(r'(\d+)\s*(?:\-|minus|weniger)\s*(\d+)').firstMatch(q);
-    if (minusM != null) {
-      final a = int.parse(minusM.group(1)!);
-      final b = int.parse(minusM.group(2)!);
-      if (a >= b) {
-        return LumoBrainReply(
-          text: _wrap('$a - $b = ${a - b}. Du hast $a Sachen, nimmst $b weg - '
-              'es bleiben ${a - b}!'),
-          confident: true,
-        );
-      }
-    }
-    final malM = RegExp(r'(\d+)\s*(?:\*|x|mal|\u00d7)\s*(\d+)').firstMatch(q);
-    if (malM != null) {
-      final a = int.parse(malM.group(1)!);
-      final b = int.parse(malM.group(2)!);
-      return LumoBrainReply(
-        text: _wrap('$a mal $b = ${a * b}. Das sind $a Gruppen mit je $b - '
-            'zusammen ${a * b}!'),
-        confident: true,
-      );
-    }
-    final teiltM = RegExp(r'(\d+)\s*(?:\/|geteilt durch|durch|:)\s*(\d+)').firstMatch(q);
-    if (teiltM != null) {
-      final a = int.parse(teiltM.group(1)!);
-      final b = int.parse(teiltM.group(2)!);
-      if (b != 0 && a % b == 0) {
-        return LumoBrainReply(
-          text: _wrap('$a geteilt durch $b = ${a ~/ b}. Du teilst $a Sachen '
-              'auf $b Personen - jeder bekommt ${a ~/ b}!'),
-          confident: true,
-        );
-      }
-    }
-    return null;
+    final explanation = LocalTeacherMath.arithmetic(q);
+    if (explanation == null) return null;
+    return LumoBrainReply(text: _wrap(explanation), confident: true);
   }
 
   // ────────────────────────────────────────────────────────────────

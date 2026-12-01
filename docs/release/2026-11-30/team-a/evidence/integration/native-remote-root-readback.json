@@ -1,0 +1,23 @@
+{
+  "schema": "lumo.root-native-final-readback/v1",
+  "repository": "Ullmann27/lumo-godot",
+  "ref": "refs/heads/release/team-a-world-handoff-20261130",
+  "commit": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "parents": [
+    "54b775611e300e3b07b62a0815da434aa6c0aff0",
+    "6025663aac908667c3d4c58d0caf6af54eb5130e"
+  ],
+  "pull_request": {
+    "number": 251,
+    "url": "https://github.com/Ullmann27/lumo-godot/pull/251",
+    "draft": true,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "head": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "base": "0281237fa0a025ab855e4ccf6c465c582f9727ee"
+  },
+  "scope": "Root independently fetched actual GitHub ref, Git commit object and PR after native branch update. This is source delivery, not PCK/APK/runtime/store acceptance.",
+  "release_accepted": false
+}

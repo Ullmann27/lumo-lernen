@@ -1,0 +1,71 @@
+{
+  "source_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "source_tree": "062d96219625317f54464036ee1ac578948e3b73",
+  "cwd": "/tmp/lumo-release-a-20261130/host",
+  "command": [
+    "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/flutter",
+    "--no-version-check",
+    "--suppress-analytics",
+    "test",
+    "--no-pub",
+    "--machine",
+    "--concurrency=1",
+    "--timeout=60s",
+    "--frontend-server-starter-path=/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe_v2.dart",
+    "test/lumo_hub_world_launcher_contract_test.dart",
+    "test/lumo_world_launcher_contract_test.dart",
+    "test/lumo3d_launcher_lifecycle_test.dart"
+  ],
+  "test_files": [
+    "test/lumo_hub_world_launcher_contract_test.dart",
+    "test/lumo_world_launcher_contract_test.dart",
+    "test/lumo3d_launcher_lifecycle_test.dart"
+  ],
+  "test_selection_file": "/tmp/lumo-release-a-20261130/root-evidence/integrated-hub-launcher-tests.json",
+  "test_selection_sha256": "a03ee9b2a2708393f2045c9909115395ff6008b4599318f634528a3b14008856",
+  "source_count": 1928,
+  "source_manifest_sha256": "29325019009c9afc54a829252b957a1e6716dfda906dce29713fceaba4d26dd5",
+  "package_config_sha256": "620e54cf0cd87b131e3b822ac68ef3f53336404bcb2c53e7341973dbc4f3acbd",
+  "start_memory_bytes": 2147483648,
+  "runtime_memory_bytes": 943718400,
+  "start_disk_bytes": 419430400,
+  "runtime_disk_bytes": 67108864,
+  "max_wait_seconds": 45,
+  "max_run_seconds": 600,
+  "executed": true,
+  "status": "not_passed",
+  "diagnostic_frontend": {
+    "starter": "/tmp/lumo-release-a-20261130/android-agent/flutter-run-diagnosis/frontend_exit_probe_v2.dart",
+    "starter_sha256": "69724dce7b25415fd184d00daa4d85339f25a6d636e7ec43dd5570afdd33833e",
+    "original_snapshot": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot",
+    "snapshot_sha256": "c538f3be137067d674993c36255e6b56ffcdf49a7cc867a6a7e850a2da46f045",
+    "old_generation_heap_mb": 512,
+    "source_and_sdk_modified": false,
+    "extra_process": "Small Dart diagnostic starter; original compiler and arguments retained"
+  },
+  "scope": "Host Flutter tests with native/transport test boundaries; no Android installation or release acceptance",
+  "exit_code": 0,
+  "seconds": 24.078,
+  "abort_reason": "frontend_compiler_signal_9",
+  "source_differences": [],
+  "source_unchanged": true,
+  "test_result": {
+    "passed_visible": 0,
+    "failed_visible": 6,
+    "skipped_visible": 0,
+    "failed_including_loading": 6,
+    "error_events": [
+      {
+        "testID": 1,
+        "error": "Error: The Dart compiler exited unexpectedly.",
+        "stackTrace": "package:flutter_tools/src/base/common.dart 34:3  throwToolExit\npackage:flutter_tools/src/compile.dart 1009:11   DefaultResidentCompiler._compile.<fn>\ndart:async/zone_root.dart 48:47                  _rootRunUnary\ndart:async/zone.dart 733:19                      _CustomZone.runUnary\ndart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback\ndart:async/future_impl.dart 977:13               Future._propagateToListeners\ndart:async/future_impl.dart 720:5                Future._completeWithValue\ndart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>\ndart:async/zone_root.dart 35:13                  _rootRun\ndart:async/zone.dart 726:19                      _CustomZone.run\ndart:async/zone.dart 625:7                       _CustomZone.runGuarded\ndart:async/zone.dart 666:23                      _CustomZone.bindCallbackGuarded.<fn>\ndart:async/schedule_microtask.dart 40:35         _microtaskLoop\ndart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop\ndart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback\ndart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage\n",
+        "isFailure": false,
+        "type": "error",
+        "time": 22654
+      }
+    ],
+    "final_done": null,
+    "non_object_json_events": 1,
+    "non_json_lines": 1
+  }
+}

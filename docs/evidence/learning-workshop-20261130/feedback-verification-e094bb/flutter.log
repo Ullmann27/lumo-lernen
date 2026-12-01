@@ -1,0 +1,18 @@
+00:00 +0: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/lumo_place_value_workshop_test.dart
+00:00 +0: /run/lumo-workshop-tests-0530175-20261130/test/learning/lumo_place_value_workshop_test.dart: requires clear two-digit place-value question, not ordinary sums
+00:00 +1: /run/lumo-workshop-tests-0530175-20261130/test/learning/lumo_place_value_workshop_test.dart: child physically counts eight rods before answer appears
+00:01 +2: /run/lumo-workshop-tests-0530175-20261130/test/learning/lumo_place_value_workshop_test.dart: zero ones and small Fold cover layout remain legible
+00:01 +3: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart
+00:01 +3: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: the original place-value model is explicitly bound and bounded
+00:01 +4: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: specific hints retain the original answer and honest unknown fallback
+00:01 +5: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(320.0, 740.0) scale 2.0
+00:02 +6: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(840.0, 900.0) scale 1.0
+00:02 +7: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: actual guide preserves the model and its completed transfer stays local
+00:04 +8: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: profile retirement removes the interactive workshop and callbacks
+00:04 +9: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: alternative explanation and error feedback stay separate from grading
+00:05 +10: loading /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart
+00:05 +10: /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart: (setUpAll)
+00:05 +10: /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart: capture the original interactive place-value model in its guide
+00:07 +11: /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart: capture the new alternative explanation with large phone text
+00:07 +12: /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart: (tearDownAll)
+00:07 +12: All tests passed!

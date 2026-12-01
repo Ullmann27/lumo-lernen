@@ -1,0 +1,10 @@
+{
+  "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "probe_sha256": "44e5029e52ea0382ce7586ba4dc5c69c5270387412188bd38dbce3235e4a36f3",
+  "return_code": 0,
+  "elapsed_seconds": 14.564794169999004,
+  "children_maximum_resident_set_kib": 1812300,
+  "log_sha256": "1c6dbaf0a78e3dbef619b5fa9fd51f4a7442598b35e350419297ab901e98156f",
+  "scope": "Packed AudioServer PCM regression with corrected committed test; no human listening or Android-device claim"
+}

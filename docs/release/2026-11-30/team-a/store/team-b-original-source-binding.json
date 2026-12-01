@@ -1,0 +1,100 @@
+{
+  "checked_commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "original_manifest_head_at_read": "34a9a3eda60d5a807db025509e1305eb6308a82e",
+  "all_match": true,
+  "file_count": 13,
+  "files": [
+    {
+      "path": "lib/core/lumo_visual_aid_service.dart",
+      "actual_sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28",
+      "actual_bytes": 13162,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/core/lumo_ai_proxy_client.dart",
+      "actual_sha256": "38d1d8683c8bfa1b4fc6c4d422e661a997119b38ba4221a869b2f914232a242a",
+      "actual_bytes": 43473,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/core/lumo_learning_narration.dart",
+      "actual_sha256": "7cf3ffe0092db6cf71fd37ea1aa886f02a562cedb81d2dac5b30b4645c9fa10a",
+      "actual_bytes": 5322,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/core/lumo_image_generator.dart",
+      "actual_sha256": "0ef4a90b39fe41a6e28f2e3348a3e3e4fabd73ebf32c3c77e11e3f00787178c6",
+      "actual_bytes": 16216,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "actual_sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d",
+      "actual_bytes": 37638,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/teacher_mode/local_teacher_picture.dart",
+      "actual_sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82",
+      "actual_bytes": 2041,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/learning_content.dart",
+      "actual_sha256": "61280cf86432758c7ee1eb6100c18b44f231cd22e06c449c0ce6bbbd9c8b847d",
+      "actual_bytes": 229216,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_science_guides.dart",
+      "actual_sha256": "d9efe38c053ff0f1c6ffae556bacb2f770f14fa78e41cef6bd0eb4b2bb9303b2",
+      "actual_bytes": 72215,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_german_guides.dart",
+      "actual_sha256": "aee0d4b5e6c414dfbd89b3f49be23551466b514cbb3aad94f41bc02974b3b9d4",
+      "actual_bytes": 62443,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_writing_guides.dart",
+      "actual_sha256": "2100b7dfc75bc16a1a380e9e6cd26628c4166e12789537563b29db7d455efdff",
+      "actual_bytes": 68382,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+      "actual_sha256": "c6c10a6c0bf5d681b8501a0b2d2ee49e287092a65861b1c493dfbd4b41363083",
+      "actual_bytes": 13253,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+      "actual_sha256": "01ab90977398dd13fb5340c77cc148074bcd63371dbc5875c7ced9483d933159",
+      "actual_bytes": 24684,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_tutor_card.dart",
+      "actual_sha256": "cd89bb0796bb35ac50922e475d2ec266e5242a9e081d99a3e33796f8cbc5d6a2",
+      "actual_bytes": 8585,
+      "matches_original_hash": true,
+      "matches_original_size": true
+    }
+  ],
+  "scope": "Read-only Git byte comparison; not a runtime test or reissue of Team-B validation."
+}

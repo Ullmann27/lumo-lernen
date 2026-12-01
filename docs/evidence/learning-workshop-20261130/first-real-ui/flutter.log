@@ -1,0 +1,6 @@
+00:00 +0: loading /run/lumo-workshop-tests-0530175-20261130/tools/qa/capture_workshop_continuity.dart
+00:00 +0: (setUpAll)
+00:00 +0: capture the original interactive place-value model in its guide
+00:01 +1: capture the new alternative explanation with large phone text
+00:01 +2: (tearDownAll)
+00:01 +2: All tests passed!

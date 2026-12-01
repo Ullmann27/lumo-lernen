@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-30T20:29:12.792694+00:00",
+  "seconds": 0.349,
+  "command": [
+    "bash",
+    "scripts/portable-android.sh",
+    "doctor"
+  ],
+  "exitCode": 0,
+  "scope": "Unchanged original portable doctor with available pinned tools; no APK, resource download, paid infrastructure or signing modification."
+}

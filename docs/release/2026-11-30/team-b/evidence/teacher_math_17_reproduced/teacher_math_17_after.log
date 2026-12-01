@@ -1,0 +1,5 @@
+--- stdout ---
+Local tutor arithmetic: 17 checks, 0 failures.
+--- stderr ---
+
+exit_code=0

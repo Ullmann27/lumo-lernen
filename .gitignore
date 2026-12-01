@@ -36,5 +36,8 @@ toolchain-proof/
 intelligence-proof/
 build-proof/
 release/
+# Versioned release coordination is source documentation, not build output.
+!docs/release/
+!docs/release/**
 /artifacts/source-provenance/
 /dual-platform-proof/

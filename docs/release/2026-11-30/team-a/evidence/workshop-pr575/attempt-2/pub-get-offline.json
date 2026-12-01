@@ -1,0 +1,16 @@
+{
+  "name": "pub-get-offline",
+  "command": [
+    "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/flutter",
+    "pub",
+    "get",
+    "--offline",
+    "--enforce-lockfile"
+  ],
+  "startedAt": "2026-11-30T21:01:02.092872+00:00",
+  "seconds": 1.006,
+  "exitCode": 0,
+  "initialAvailableBytes": 2070552576,
+  "minimumSharedMemAvailableBytes": 1971912704,
+  "terminationReason": null
+}

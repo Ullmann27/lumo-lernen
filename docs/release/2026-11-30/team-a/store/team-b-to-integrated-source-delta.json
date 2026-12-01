@@ -1,0 +1,85 @@
+{
+  "team_b_commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "integrated_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "files": [
+    {
+      "path": "lib/core/lumo_visual_aid_service.dart",
+      "team_b_sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28",
+      "integrated_sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/core/lumo_ai_proxy_client.dart",
+      "team_b_sha256": "38d1d8683c8bfa1b4fc6c4d422e661a997119b38ba4221a869b2f914232a242a",
+      "integrated_sha256": "760fa8fa6d40034073620dad14f590d5a6404c74085ab17fe5ba41bafec0ef90",
+      "same_bytes": false
+    },
+    {
+      "path": "lib/core/lumo_learning_narration.dart",
+      "team_b_sha256": "7cf3ffe0092db6cf71fd37ea1aa886f02a562cedb81d2dac5b30b4645c9fa10a",
+      "integrated_sha256": "7cf3ffe0092db6cf71fd37ea1aa886f02a562cedb81d2dac5b30b4645c9fa10a",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/core/lumo_image_generator.dart",
+      "team_b_sha256": "0ef4a90b39fe41a6e28f2e3348a3e3e4fabd73ebf32c3c77e11e3f00787178c6",
+      "integrated_sha256": "0ef4a90b39fe41a6e28f2e3348a3e3e4fabd73ebf32c3c77e11e3f00787178c6",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "team_b_sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d",
+      "integrated_sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/teacher_mode/local_teacher_picture.dart",
+      "team_b_sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82",
+      "integrated_sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/learning_content.dart",
+      "team_b_sha256": "61280cf86432758c7ee1eb6100c18b44f231cd22e06c449c0ce6bbbd9c8b847d",
+      "integrated_sha256": "ec9340f41b690a71df5569a32cb0a895d91ca91da73a3670de8f83547b15e3ac",
+      "same_bytes": false
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_science_guides.dart",
+      "team_b_sha256": "d9efe38c053ff0f1c6ffae556bacb2f770f14fa78e41cef6bd0eb4b2bb9303b2",
+      "integrated_sha256": "d9efe38c053ff0f1c6ffae556bacb2f770f14fa78e41cef6bd0eb4b2bb9303b2",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_german_guides.dart",
+      "team_b_sha256": "aee0d4b5e6c414dfbd89b3f49be23551466b514cbb3aad94f41bc02974b3b9d4",
+      "integrated_sha256": "aee0d4b5e6c414dfbd89b3f49be23551466b514cbb3aad94f41bc02974b3b9d4",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_writing_guides.dart",
+      "team_b_sha256": "2100b7dfc75bc16a1a380e9e6cd26628c4166e12789537563b29db7d455efdff",
+      "integrated_sha256": "2100b7dfc75bc16a1a380e9e6cd26628c4166e12789537563b29db7d455efdff",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+      "team_b_sha256": "c6c10a6c0bf5d681b8501a0b2d2ee49e287092a65861b1c493dfbd4b41363083",
+      "integrated_sha256": "c6c10a6c0bf5d681b8501a0b2d2ee49e287092a65861b1c493dfbd4b41363083",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+      "team_b_sha256": "01ab90977398dd13fb5340c77cc148074bcd63371dbc5875c7ced9483d933159",
+      "integrated_sha256": "01ab90977398dd13fb5340c77cc148074bcd63371dbc5875c7ced9483d933159",
+      "same_bytes": true
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_tutor_card.dart",
+      "team_b_sha256": "cd89bb0796bb35ac50922e475d2ec266e5242a9e081d99a3e33796f8cbc5d6a2",
+      "integrated_sha256": "cd89bb0796bb35ac50922e475d2ec266e5242a9e081d99a3e33796f8cbc5d6a2",
+      "same_bytes": true
+    }
+  ],
+  "original_evidence_preserved": true
+}

@@ -1,0 +1,2794 @@
+{
+  "docs/evidence/continuity-20261130": {
+    "sha": "bcb76d83e6b7a3423a49d88af9d99178a3c65dfe",
+    "tree": [
+      {
+        "path": "adb-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6d81bdeae2dc5da2abb83c0c6096754053a65bc"
+      },
+      {
+        "path": "adb-stderr.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eddb8321eb1df2b57fdde0dc73f4943f52481b0a"
+      },
+      {
+        "path": "adb-stdout.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8213a914203d971770166c2b15c022f2887de4c7"
+      },
+      {
+        "path": "evidence-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eaa0a6aa35bbaf39bdfdec31de0c51e42ed7cefb"
+      },
+      {
+        "path": "exact-tool-reuse.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6594fa9e52bd8fee81b7f4cbc6e88e530a8677a"
+      },
+      {
+        "path": "host-import-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1efecfef1f3d2de90812f750175c785210c14f96"
+      },
+      {
+        "path": "motor-capture.wav.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e4bd90e0139e1104b3fd0df0ad78f265e0f1bbf"
+      },
+      {
+        "path": "motor-probe.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c3a049be6f751ef1dd5cc1622ec71ef26d2e1f59"
+      },
+      {
+        "path": "motor-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b33764999032fc4e2af9af603566a55d50dd3c6"
+      },
+      {
+        "path": "motor.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "785148e2b93f3d0b6ead9f88954361e9e1e15bdb"
+      },
+      {
+        "path": "native-boot-runtime.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "759612a16ddbe0f9a56adf3ec00b5d749e5307f0"
+      },
+      {
+        "path": "native-candidate.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8ff2cb14660be439fbff2fd4ac306eb2d7c4ade"
+      },
+      {
+        "path": "native-producer-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "762b0bebc2bef71337d55046ce8db4dc409adcd6"
+      },
+      {
+        "path": "native-producer-running.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "225994a4b2029bcd6c6944ab2c3b99f2f35fcaeb"
+      },
+      {
+        "path": "native-producer.log.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af76ca3ed4d9a05f8dc0567f595aa19373ae9ba6"
+      },
+      {
+        "path": "native-source-sidecar.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d16060df8d075aa5f43d593c82bd2a42eb9f1c71"
+      },
+      {
+        "path": "own-checkout-cleanup.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bbb6c130db3d85095437b7d9b144c3a0ce3b8235"
+      },
+      {
+        "path": "own-checkout-inventory-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00c147025cdc2c0fe8e02f5a26dd6e5a2e763e4e"
+      },
+      {
+        "path": "review-test-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "45ea5c46601d669ebe34cc22c36936f9f3572bdf"
+      },
+      {
+        "path": "review-tests.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "742960e71aa6f87406518624c6f568baa2f7e01b"
+      },
+      {
+        "path": "source-files.json.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84606d14fcf4219dbb5428b32e71a1d0d882cd6e"
+      },
+      {
+        "path": "vendor-test-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a5702180b2b02d87363edc6c5a4e80fa2b15313f"
+      },
+      {
+        "path": "vendor-tests.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "effca800fa5890fe5497ef018c5da94e277bbb4d"
+      }
+    ]
+  },
+  "docs/evidence/team-a-continuity-integration-20261130": {
+    "sha": "3b378d3dd96a290f18365d5a3f155c30c27d42d2",
+    "tree": [
+      {
+        "path": "transport-independent-tests.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f5ac6af8e8272b30798b7e6e36925f1c993b457"
+      },
+      {
+        "path": "handoff-independent-tests.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "86618c2ab64e69987472468d201154e9919fb710"
+      },
+      {
+        "path": "vendor-independent-tests.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a51fe492d3f79ff271210e16aa86c015f20f307c"
+      },
+      {
+        "path": "independent-git-helper-tests.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ac84bd86e57594a87400b688ea82af0f8d3aa50"
+      }
+    ]
+  },
+  "tools/ci/local_first_bridge": {
+    "sha": "6a3e52552e5dd650bfd10c1f5eda85d6efe87a90",
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d3d6438cf61364729839873c9514ed73a9cb128"
+      },
+      {
+        "path": "git_bridge.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "508af90d00a21340e8d9e9de815a76df02ff6b42"
+      },
+      {
+        "path": "test_git_bridge.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "035e5eaabbf60d72b870049715fa3ff571e25139"
+      }
+    ]
+  },
+  ".github/workflows": {
+    "sha": "04f8426fec59cfe09f948af625011897025e5510",
+    "tree": [
+      {
+        "path": "build.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e69ffcb34a44cdb8fbfb6c99e882cd0679742bf"
+      },
+      {
+        "path": "dual-platform-acceptance.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53da17718322b7541156ef5b08f5b030823b996a"
+      },
+      {
+        "path": "dual-platform-contract.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6aa8020d406b8c0b1c981a5755f7df4e5a4edf7e"
+      },
+      {
+        "path": "dual-platform-provenance.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d3b78e788abe6232787ccccbc3cb2e1dbd8bd50"
+      },
+      {
+        "path": "dual-platform-publish.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8429def99e7cc638248a9428025b24cb11492443"
+      },
+      {
+        "path": "editable-source.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccfaec4a9605dc2e2070240fb3fa0000b0f60c00"
+      },
+      {
+        "path": "finalize-track-reference-upload-2026-10-05.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2c4a085c19affd58de371c2fc74c3e41b7a0d69"
+      },
+      {
+        "path": "import-track-references-2026-10-05.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87a2c9c82eb2bc63df15fe3eca6792a6626e4607"
+      },
+      {
+        "path": "kart-aaa-safe-layer.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "40b9dfdba8abb86519b86d18b4a0173522fe8e9b"
+      },
+      {
+        "path": "kart-action-20261123.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50bba9f4b62fd96ae872fc5327f025284770ff62"
+      },
+      {
+        "path": "kart-audio-refresh.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "566b82f19552b0eee6be4a74b9a3c8b3f69d33be"
+      },
+      {
+        "path": "kart-developer-packs.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73243893ce86b267b4ac6ab5f4276f477f062d1a"
+      },
+      {
+        "path": "kart-diagnostics.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "738b6cf14953dc991c0a3ed5905e27f8f5b8a386"
+      },
+      {
+        "path": "kart-fold-controls.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f052f65d5c9a2ca19b21933a63583c0e15f239"
+      },
+      {
+        "path": "kart-menu-safe-quick.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3abf242e4286d1bf32aec0d0641987e810518b43"
+      },
+      {
+        "path": "kart-premium-menu.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cac713a83120c583175a71d5eb1ac9115ac8e052"
+      },
+      {
+        "path": "kart-rival-feedback.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c83d91ca091b2fe453ab97a6bc3667b828ec8fe"
+      },
+      {
+        "path": "kart-stage2-regression.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07ea408d44847e278a32eea6dbd7adaa5993e408"
+      },
+      {
+        "path": "kart-vehicle-regression.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56e3203767dffd8f7edef6c3e906434200e089ad"
+      },
+      {
+        "path": "kart-video-quality.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7315ac726a188ffb3be0c2262439ad3d2e0d6784"
+      },
+      {
+        "path": "kart-video-visual-grade.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8eecd466fe35109c09eda306d5cbadbaa9fe6042"
+      },
+      {
+        "path": "lumo-2013-bauwelt-sandbox-baseline.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e5938b780c3a9c69d1f3baf9b82927bb9cb6526"
+      },
+      {
+        "path": "lumo-2013-bauwelt-sandbox-phase1.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "423b52359b10d4afbb524755985340f259db01c3"
+      },
+      {
+        "path": "lumo-2013-creative-covers-v2.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec82bc2cceb4a0d06339804295ce2a59f9b623b8"
+      },
+      {
+        "path": "lumo-2013-creative-covers-v3.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b99935709f0cbefabbcba705d64061dbe891832"
+      },
+      {
+        "path": "lumo-2013-creative-covers.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c65f3bcfe6453c15dffb1ea677db2980b6c152c"
+      },
+      {
+        "path": "lumo-2013-creative-repair.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f08db34803e5a18a5733be35383ecf886cd818a"
+      },
+      {
+        "path": "lumo-2013-integration-repair.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bfc3f2f20e865e1f38fcef041f3ed3b12b3b0e2"
+      },
+      {
+        "path": "lumo-2014-acceptance.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e3df2653b59b2282305006892399d2cc63bfc32e"
+      },
+      {
+        "path": "lumo-2023-native-union.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2057964ac5d14e5797ae77b6c4341432e3a70bb8"
+      },
+      {
+        "path": "lumo-2032-public-base-snapshots.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac150808f0980c440fc82f73a4b2db5ad1cd8bcd"
+      },
+      {
+        "path": "lumo-2032-recovery-parts-v2.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "851b8937569d723cf90f753a526ee20e0abdcad0"
+      },
+      {
+        "path": "lumo-2032-workshop-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee548bdd83b93cb5f499ae0e24da37128269fb02"
+      },
+      {
+        "path": "lumo-2034-integration-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f2104e5df51dd7ec58bad31e60e96bdf6895d52"
+      },
+      {
+        "path": "lumo-2081-world-integration-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c625d95280e9bf46183a86a49209a78845ce1e03"
+      },
+      {
+        "path": "lumo-65bone-walk-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "34cdb787d27502363c77c559f28874f002a9f4a1"
+      },
+      {
+        "path": "lumo-ai3d-factory.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7fdb9b5fdf2b1b44572a313489f990d779910a9d"
+      },
+      {
+        "path": "lumo-android-logcat-contract.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eaaaf8db6e35eae445bc0d36010eac039dbe44f7"
+      },
+      {
+        "path": "lumo-argon-coordinate-audit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e18ff81b35bf3bda72b5ab953ab66ee3e64f25f5"
+      },
+      {
+        "path": "lumo-argon-review-pdf.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "450c42c19835a0411026514ce0f30c5b6ccbecd7"
+      },
+      {
+        "path": "lumo-asphalt-visual-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "964614aaea4c23a8660b81e134a162b89a70ef27"
+      },
+      {
+        "path": "lumo-bauwelt-child-guidance-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0728c8f55d186b51ae438243e3a5090f55259e24"
+      },
+      {
+        "path": "lumo-bauwelt-twelve-objects.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3aa67915b5deb225473042c8f1bfb30a366f115"
+      },
+      {
+        "path": "lumo-cards-character-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f0de0df4a0743dc1a57a94145f28af2f69a89a3"
+      },
+      {
+        "path": "lumo-cinema-rock.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c6062f6639909f7b50a0180f16e41c7da3e3d3d"
+      },
+      {
+        "path": "lumo-creative-games.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20e9373c43be9bc0be959de2cef4ea760c4d55ed"
+      },
+      {
+        "path": "lumo-darkride-lap-event.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a13c4546ab6d80c2e9fc42b1f29b25df0341b5e"
+      },
+      {
+        "path": "lumo-discovery-connections.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a806855cf51ab7f63b14163596488fc1d3746dc1"
+      },
+      {
+        "path": "lumo-dream-connections.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "321aeff8018435789cc57df3af3e3b5fecc4c910"
+      },
+      {
+        "path": "lumo-dynamic-coastal-foam.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35e2666c1609a22a101bf12e8764f8880198d96f"
+      },
+      {
+        "path": "lumo-face-continuation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0505c0efab623b3b468f730a8426aeafa75de209"
+      },
+      {
+        "path": "lumo-fleet-movie-hd.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33c4b2f810561d940bdb53903f0a15ce78526210"
+      },
+      {
+        "path": "lumo-fleet-quality.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "650f5b8f8c637962e1e7f970c34aee9edc5cdfe9"
+      },
+      {
+        "path": "lumo-fold-games-1934.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8bfb32ccdc92a322a56234d548bcf08d62aaeaa"
+      },
+      {
+        "path": "lumo-jungle-nextgen-integrity.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "90dff6001265488791442b74b9f806a4fc772b8a"
+      },
+      {
+        "path": "lumo-kart-1937.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b6c5ece4df3217b533a7c2583e5a4795d926cb78"
+      },
+      {
+        "path": "lumo-kart-bauwelt-integration.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d25420ba2774cd80ae777053207f051cfcd5786"
+      },
+      {
+        "path": "lumo-kart-complete-race-1977.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4e484998774e92daa4975ec976ddfcb3d065bc4"
+      },
+      {
+        "path": "lumo-kart-experience.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b59973a9c9437450452fbe1a13dd0c125cba6174"
+      },
+      {
+        "path": "lumo-kart-integration-gate-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff5a51bdb56ec4ab953369ccb90894e1cb786fc4"
+      },
+      {
+        "path": "lumo-kart-neon-home.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b861fb1384923dca8cc955c0b0898d60d871dde"
+      },
+      {
+        "path": "lumo-kart-quality-profile-regression.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8838750cd9d916b11c4cee2c63440098901d2fc2"
+      },
+      {
+        "path": "lumo-kart-reference-quality.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b57139131aebf8c623dd2a519eae428645736fd"
+      },
+      {
+        "path": "lumo-learning-tangent-recovery.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59fe421cd123b71403b1ab206cf4fde66607a0d9"
+      },
+      {
+        "path": "lumo-learning-workshop-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09bdb29f95b4954353af789dfc230096450b1ca3"
+      },
+      {
+        "path": "lumo-meshy-gate.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d2484fa71a732c186a27cbd7b88b4ba35e442bd"
+      },
+      {
+        "path": "lumo-meshy-runtime-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f3ea956f47fddf6b03edf3c9575bc6bdf9aa600"
+      },
+      {
+        "path": "lumo-native-lifecycle-bauwelt-proof.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b829b112dd753d556aeadccbc487743010446e2"
+      },
+      {
+        "path": "lumo-nextgen-2018.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b08fbbceb4fff3646d22ecc4754afa8053131d9b"
+      },
+      {
+        "path": "lumo-nextgen-authority-check.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8698b092e7f46bcd319f31479f75e0d5e2536e0"
+      },
+      {
+        "path": "lumo-nextgen-design-smoke.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a18199afde5b65d2de7cb03787fc0e33aa5ad2ce"
+      },
+      {
+        "path": "lumo-nextgen-fleet-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42eaf45e738af758702e1158cdb01456316f55d5"
+      },
+      {
+        "path": "lumo-nextgen-garage-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f552241889e8cdeebf5e8dcc6e795af777cf7dd6"
+      },
+      {
+        "path": "lumo-nextgen-material-review.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "756e26a363a42036c634a6bc21c9b6c8069458f1"
+      },
+      {
+        "path": "lumo-playready-hub.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8325bd3fb3d9535d6175435f43e22b5ca2769cf"
+      },
+      {
+        "path": "lumo-premium-rail-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "644b12a7e96b8505a9c5ecdab56928f0ada429bc"
+      },
+      {
+        "path": "lumo-resonance-racing.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed6c18e6c81ca5e166d4d568d6ea3389be178b30"
+      },
+      {
+        "path": "lumo-road-kd-perf.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a261e1fd39be388f6ea15e65b0ed3264bb286ef"
+      },
+      {
+        "path": "lumo-sol-menu-journey-handoff.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9246bdc73559fd3dd5328fa784548b7493c3a075"
+      },
+      {
+        "path": "lumo-sonnenhafen-2003-aerial-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "123c53a9c2d0b7f4c7a649566e3a3d678f640036"
+      },
+      {
+        "path": "lumo-sonnenhafen-darkride.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af1fd409651388744bafa1314236ad8033be0aba"
+      },
+      {
+        "path": "lumo-sonnenhafen-grounding-visual.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42d5b4a7f1b4ddcbc531679cb01fea788456014b"
+      },
+      {
+        "path": "lumo-sonnenhafen-hero-coast.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee0e1e01888518f782c24930a52ed38d230e08c1"
+      },
+      {
+        "path": "lumo-sonnenhafen-hero-flight.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "318d268c1f89c625caed2a52887448372771dfc4"
+      },
+      {
+        "path": "lumo-sonnenhafen-hoist.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a52b89910021a63b24c6fb551161488fdc29b1fe"
+      },
+      {
+        "path": "lumo-sonnenhafen-long-course.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "35ccd37e053c214ae7394f865b4e928966ddb9a1"
+      },
+      {
+        "path": "lumo-sonnenhafen-lookouts.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4385538ee4d292901a9561bb22b17f359fff8407"
+      },
+      {
+        "path": "lumo-sonnenhafen-obstruction.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d04fc868a07528ea4a16b076f65fad118fcd908"
+      },
+      {
+        "path": "lumo-sonnenhafen-road-clear-visual.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5655a5eef8fe758acc3936bf2dc8ac26ba7f8b3d"
+      },
+      {
+        "path": "lumo-sonnenhafen-stunt-integration.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70b636005d3e7621d9ae6ef41827eca2ac0b1007"
+      },
+      {
+        "path": "lumo-sonnenhafen-viaduct.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1aca565a3341d6132fd0626c37d2a61d74e5ae54"
+      },
+      {
+        "path": "lumo-sonnenhafen-water-visual.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a0fb9f2b02bc7d9af22d1ad79bda1a47379358a"
+      },
+      {
+        "path": "lumo-sternenretter-pilot.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "67ce1d4cf0a432c1583c2d5e36df9dd26f211d62"
+      },
+      {
+        "path": "lumo-studio-2019.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb0fc667cccf7d05bdbca44bad0bd6194c846f48"
+      },
+      {
+        "path": "lumo-studio-2020.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc8ccfd0cbb5175f3ac952abb8a4aaf519602c4b"
+      },
+      {
+        "path": "lumo-table-tempo-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b71a42da17e82bddd6d1c1fad85ac7ba42215fe"
+      },
+      {
+        "path": "lumo-world-kart-ground-exact-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14b9e66dbc7e51bb229d5c6587315dd8b4846852"
+      },
+      {
+        "path": "lumo-world-meshy-recovery-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "afe4fc68f4e5a27361ee3b62d8f5213d3259cc4b"
+      },
+      {
+        "path": "lumo-world-quest-integrity-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7421a17725fd1ab310b9cb8298896f20ffdbbe2"
+      },
+      {
+        "path": "lumo-world-unified-qa.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "524bd5d55e8c982cdb1e9ce28f01104eb1831c96"
+      },
+      {
+        "path": "opus-vehicle-fix.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f455458d40c635552e98b11da2e6e82a9807fd0"
+      }
+    ]
+  },
+  "tools/ci": {
+    "sha": "389763f5ee447a813ad3ab3d1ff8aa9c0aa26ed9",
+    "tree": [
+      {
+        "path": "git_transport.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2"
+      },
+      {
+        "path": "native_pck_boot_probe.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2285c81b8d5a046a4146419504b755622f3f40c1"
+      },
+      {
+        "path": "repository_rules.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee5e12ace58b04dab7ec855dc83298592c7cd819"
+      },
+      {
+        "path": "source_parity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c87c0030c5bc98f32ee8da7994504b0a88558c30"
+      },
+      {
+        "path": "test_git_transport.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "843415074146d4fa7ada66e1a6da369da1b957da"
+      },
+      {
+        "path": "test_repository_rules.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "161e2e89d44626bde0a491878fc7b070134c1a55"
+      },
+      {
+        "path": "test_source_parity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00e76b1468901345099cb20085956dabeeabb8d9"
+      },
+      {
+        "path": "git_identity_guard.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e658a52bcf4c8b638cdd3059073db47c81e0b07b"
+      },
+      {
+        "path": "local_first_handoff.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4"
+      },
+      {
+        "path": "test_local_first_handoff.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6317ec0fc470cceef0cec66594b77d93ec049019"
+      },
+      {
+        "path": "local_first_bridge",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6a3e52552e5dd650bfd10c1f5eda85d6efe87a90"
+      }
+    ]
+  },
+  "docs/evidence": {
+    "sha": "b435d8b2da79c3da6ad0cb938593351c90947799",
+    "tree": [
+      {
+        "path": "1977-cavern",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "71ebd6635d7640168f8eff1e4089b666ea5e1ee8"
+      },
+      {
+        "path": "2026-11-12-android-stage-layout",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c45e45a62512f887264b1e9dfd8443acc4cb0b66"
+      },
+      {
+        "path": "2026-11-12-card-viewport",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a2742385435429fda814aec25b5ed87a4cb7a574"
+      },
+      {
+        "path": "2026-11-12-compact-kart-selection",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ecd1b59e4590d1ed686442dbaed8527777aa36a8"
+      },
+      {
+        "path": "cloud-development-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a95dae71862e74b9c57d107de85682f876334eff"
+      },
+      {
+        "path": "connect-four-integration-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b4423f9267c75707868e99f6b34b6db0ec51998d"
+      },
+      {
+        "path": "discovery-afc-targeted-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d06c146f6333363787fe0f459dd0fbe6e1499f98"
+      },
+      {
+        "path": "discovery-bd-source-checkpoint-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "db6b8da7c8ed5d2f1d4ea1db79fe5ace2e2d4883"
+      },
+      {
+        "path": "discovery-dd3-validation-activation-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55447a27320cd6f534c35ef2e8cb73d7397ec049"
+      },
+      {
+        "path": "discovery-strict-source-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "181952af95000b409e2e565e9255974f9435eb6d"
+      },
+      {
+        "path": "hub-world-handoff-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4c14914842f202ac0f4ee51bddd1541b29043d87"
+      },
+      {
+        "path": "integration-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d66321918344ec40c97913fcb20a3c64740f7dba"
+      },
+      {
+        "path": "integration-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "805aca7fdec7d032f0dbbbe7897014b808bdcf8e"
+      },
+      {
+        "path": "integration-2081-20261124",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "11f92d11ff6ce8e4008a1abbf78a4fb2165cc44a"
+      },
+      {
+        "path": "kart-action-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "85272552ece42c6af6df5f5b95e4ae2959a8e2b4"
+      },
+      {
+        "path": "kart-audio-20261129",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8c7fec1a44452280ed11eb2bd4b853b900572098"
+      },
+      {
+        "path": "kart-brake24-material-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ac38f09ba51190c9491862a6e1b8d8dc7e4e36b1"
+      },
+      {
+        "path": "kart-brake24-raster-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d3bd36e73bf019597ca03bcc4717f93c307764d3"
+      },
+      {
+        "path": "kart-driver-clearance-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f928ebc68e2a324407f2f3032439630f46752877"
+      },
+      {
+        "path": "kart-home-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0dbdb31ea38ef2a882ba2266cb5ca074d837a1fa"
+      },
+      {
+        "path": "kart-jump-gate-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "71d55cfa3c9d62b036fe016d8a9243e6e6fee452"
+      },
+      {
+        "path": "kart-landing-readability-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3433bcef1e8b2d3501ece726a9e3b06584cf0026"
+      },
+      {
+        "path": "kart-native-complete-flow-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a60eba3f869046e761b31dcabf02578728a5fab0"
+      },
+      {
+        "path": "kart-native-pointer-gate-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "129f27aa423d48cf26a1ba01ee13195ff98e5760"
+      },
+      {
+        "path": "kart-pace-compatibility-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "83678163817abd7a5217808c760a06d6cd6a4959"
+      },
+      {
+        "path": "kart-spatial-20261112",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "254d24fe49c6aba31d32724df4282af73ac8e8bc"
+      },
+      {
+        "path": "lumo-world-2070-local-regression.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05ee1200cde52531d620d227155b57a0a656d54c"
+      },
+      {
+        "path": "lumo-world-2070-visual-fixes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a455eda479ee2c7ca2c102a83778e4087beac41"
+      },
+      {
+        "path": "lumo_world_20261123",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0a5c6dcf7307b30b103129aee0526f8e9fe051a1"
+      },
+      {
+        "path": "native-c4-return-connection-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a2da3bd0b0cab7d9188f4489917362fda7455c96"
+      },
+      {
+        "path": "native-c4-return-independent-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "eb7bf818b28d1ff6f331d9c0c30b90601c7a6e99"
+      },
+      {
+        "path": "native-ci-producer-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bc7a23a770193f9330b87a40519f72204f3c3413"
+      },
+      {
+        "path": "native-dream-c2-local-validation-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a952be8391e7dea266f6cde2646d0e56fdb07a4b"
+      },
+      {
+        "path": "native-dream-connection-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d642d7ce5df40aac85043d460a7b0ebcee42b858"
+      },
+      {
+        "path": "native-integration-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "af495650f226af020496a3ac356397c9bf372058"
+      },
+      {
+        "path": "native-magic-connection-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cfc451ae123572debb9532270c4e383f6f178916"
+      },
+      {
+        "path": "native-minimap-v2-headless-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7cb9162fc03c7c06c2d59d78d5de660d7195896c"
+      },
+      {
+        "path": "native-pck-boot-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "314b11421cb9f97e531c61d02c101dd48186103c"
+      },
+      {
+        "path": "native-pr167-785413-integration-20261114-recovered",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ebc7d0898bd80df6cc057ac14d1a7947113c3e03"
+      },
+      {
+        "path": "native-pr167-ci-corrections-acf51d3-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3b7522ebd5cd3305ba537e713789a0aceb4033d4"
+      },
+      {
+        "path": "native-pr167-integration-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b72dca5306c764e3727f03fb5fc9ddf3e5774167"
+      },
+      {
+        "path": "native-studio-52-gate-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dcf894e20807553e13c32b6b8318d3bd7bf38d9b"
+      },
+      {
+        "path": "native-village-minimap2-v2-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "80909d5034a7dd5481f2d1748fb46cc0ef6c19a2"
+      },
+      {
+        "path": "native181-packaging-followup-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "935637d453b656615dd22e4d235c3bcece52d2e0"
+      },
+      {
+        "path": "nextgen-bauwelt-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9c692e7f8adfb54ea8bb9e5a90838b778bc22a26"
+      },
+      {
+        "path": "nextgen-cards-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2d92a9a68cb0eeea0dc5816448996903d9441951"
+      },
+      {
+        "path": "nextgen-jump-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1755e97a61ad4d1e0ea045f234efedf744279d2a"
+      },
+      {
+        "path": "nextgen-kart-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "08be22ba445019e0bb22b8736a29ba3f09f25484"
+      },
+      {
+        "path": "nextgen-learning-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0db89ce02652fcc7fe35bc6e78c6656260788eac"
+      },
+      {
+        "path": "nextgen-rhythm-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "73c9ad05f1a87ecb10065cff691f9a9094b59767"
+      },
+      {
+        "path": "nextgen-settlement-review-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2212e47634b53f331a716ac90247ad71eae23142"
+      },
+      {
+        "path": "nextgen-style-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d6d6b6ec4100d65c54dafa3b82f68416b7572b4b"
+      },
+      {
+        "path": "puzzle-menu-followup-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3634d63044e49e677061ed7b7f58061792f209b9"
+      },
+      {
+        "path": "race-world-lifetime-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d326b690792d73474582d127e7079815f49a72ca"
+      },
+      {
+        "path": "repository-consolidation-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5144062fd11e474bd9316dc5dec1e6a2162b0c52"
+      },
+      {
+        "path": "studio-atelier-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "77df6380661ea26d657520bbf28fc919c10d24f5"
+      },
+      {
+        "path": "studio-character-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ed73e9fac0a2e5adc3b81382f8a94467acf3819f"
+      },
+      {
+        "path": "studio-learning-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "486c5e114d8e90aff5408b5775a34fd4f4e9c0f2"
+      },
+      {
+        "path": "studio-local-renderer-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7469c521ffe8f50e92ef13dd93320db146bf7633"
+      },
+      {
+        "path": "studio-puzzle-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f280e4adc39acc8817914af752a4194f4be72f43"
+      },
+      {
+        "path": "studio-treasure-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dc4034a232e30ce2c89fed6cbd86f56460a07a3b"
+      },
+      {
+        "path": "studio-treasure-density-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "75e9007256605f98a19a9a914e3b98a038ae1a68"
+      },
+      {
+        "path": "technical-art-20261111",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8beea479d82edb074f7f8baee591913e2e1334ca"
+      },
+      {
+        "path": "treasure-504-readiness-20261114-2708",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b88d335e15f9e45ae29967755506e70bf045ede4"
+      },
+      {
+        "path": "village-art-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9f5e582f5c0ede0998fc4e47a396435a8a2dcc9b"
+      },
+      {
+        "path": "village-pr181-source-20261114",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "831bbd6e14481fdd7122472dfe80f91fbeb75847"
+      },
+      {
+        "path": "world-first-entry-20261124",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f7ea83e5cfc3acc84935be18da4982642bcd0512"
+      },
+      {
+        "path": "world-graphics-20261113",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e9ce594e5db2f6775104e5f5468ca73c475266f9"
+      },
+      {
+        "path": "world-kart-save-20261124",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b6358a98c30637ca3f6bb25a8521cba21fb6eff0"
+      },
+      {
+        "path": "continuity-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bcb76d83e6b7a3423a49d88af9d99178a3c65dfe"
+      },
+      {
+        "path": "team-a-continuity-integration-20261130",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3b378d3dd96a290f18365d5a3f155c30c27d42d2"
+      }
+    ]
+  },
+  ".gitlab/ci": {
+    "sha": "25240b01f27ec28012f538503f5e30b92a521546",
+    "tree": [
+      {
+        "path": "dual-native.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84d9970c79c947037a9c9547e014591123ec40d4"
+      },
+      {
+        "path": "dual-platform-provenance.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d44aac01908dac960f1763becf184e01c2b0f752"
+      }
+    ]
+  },
+  "docs/engineering": {
+    "sha": "1444edcc9fd77bd898739bf04d450e31909b3a91",
+    "tree": [
+      {
+        "path": "HUB_WORLD_HANDOFF_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c602133a36af5bc148401cb25a5269107a1ae395"
+      },
+      {
+        "path": "KART_SEATED_ROOT_BINDING.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f31396a836bfb0cd0b58e2c592733531b5dcef0"
+      },
+      {
+        "path": "KUPFERPFEIL_REED_REPAIR.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f72d705f4806e3a6ef2b985618cfe9b3a4a72220"
+      },
+      {
+        "path": "SOURCE_PROVENANCE_CHECKS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61b45706827f88a0b21e1563c741a6214b4acfe2"
+      },
+      {
+        "path": "evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "36b1528b8ee834e14098609acdf9b5ca9573159d"
+      },
+      {
+        "path": "TEAM_A_CONTINUITY_INTEGRATION_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aee6ff8d456b2f0dc7491f3c56e730f0697c6369"
+      }
+    ]
+  },
+  "docs/history": {
+    "sha": "6eda50e9257a78a9bd500ca62548ca9abd0e9622",
+    "tree": [
+      {
+        "path": "CLAUDE_pre_continuity_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "948e93a2b668350cd5e7700c79b4b53a4d929fa3"
+      }
+    ]
+  },
+  "docs/quality": {
+    "sha": "d4b11b083029f1da219574eb3a38f8ee032099cd",
+    "tree": [
+      {
+        "path": "2026-10-12-1937",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "cceb3a09d6bbc9d6d053b4a4a25e3a092603097d"
+      },
+      {
+        "path": "lumo-defects-20261130.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd8981d81144d1f101e2b0ac5e0a3c22a7e7d638"
+      }
+    ]
+  },
+  "config": {
+    "sha": "ccf92ffa4828285882a065756d168666051002a7",
+    "tree": [
+      {
+        "path": "dual-platform.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3de31fd2da276af9e8c4fd14c2bb9a9c1139392f"
+      },
+      {
+        "path": "kart-action-qa.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1c282dab51514d56acf85658f994ee37b9a598b"
+      },
+      {
+        "path": "kart-diagnostics.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e81e1c8739f0fdf3256d6a5e690fa531068cb82e"
+      },
+      {
+        "path": "lumo-continuity.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "120bf2ec62d7cb1da2a3df36289fd475eba45a1f"
+      }
+    ]
+  },
+  "tools": {
+    "sha": "347167c9e3fd45f8a8960ad5cba3d5923cc169f6",
+    "tree": [
+      {
+        "path": "aaa_blender_archive.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98f97cde08a9f2fda34628dcc372d81683dec0a5"
+      },
+      {
+        "path": "aaa_capture_metadata.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6d43884d10d8ea6ea5f3327e204802d740e5abf"
+      },
+      {
+        "path": "aaa_export_runtime_asset.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "685f7779b281b72dac3eca38826d89a517f471a7"
+      },
+      {
+        "path": "aaa_reference_packet.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "76333504a0999ca071ad9c9445e52a03873f3c1a"
+      },
+      {
+        "path": "aaa_verify_glb.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ea7462496ae4a2ccb31de1ce61d0c3943c5255d"
+      },
+      {
+        "path": "ai3d",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "abfd4855ce28518d7d5c712979afa9a5a77e12d9"
+      },
+      {
+        "path": "ai3d_factory.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b2e3755ff09ab920832493764499fcd0216eb37"
+      },
+      {
+        "path": "android_patches",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b1605dfbcdda00cee24d5443a193eeef3fe9b78f"
+      },
+      {
+        "path": "argon_review",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c6851cfcbdadd26d7c7346e1b59b2cf58551fc3a"
+      },
+      {
+        "path": "art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ad6ba917467bfbcac62d30a7dac548e634238356"
+      },
+      {
+        "path": "build_android.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "d6b5aaf11c1d4bc827449f28b0fe9030c06ff400"
+      },
+      {
+        "path": "build_lumo_reference_sprites.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7c1dc18e8d23d4cdbfbbe2974b2f45bda98b050"
+      },
+      {
+        "path": "build_track_developer_packs.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0bcf44c1b40ed88a723dcaab0fc77b226e1f3f0"
+      },
+      {
+        "path": "build_web.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "1bec3d415eaafc892d44c3160c0a5d25152e0c11"
+      },
+      {
+        "path": "build_web_bundle.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "07b2b8d0e7341d57a9567996a7a446ff6536195e"
+      },
+      {
+        "path": "cards",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bba3e7d90a87aae70ca11c3f6b46372bbb7fb7d9"
+      },
+      {
+        "path": "check_android_frame.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2afaec69d05ac6ed5ff69db354b1b37c33803455"
+      },
+      {
+        "path": "ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "389763f5ee447a813ad3ab3d1ff8aa9c0aa26ed9"
+      },
+      {
+        "path": "cloud",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "740100adb5855e2a5739155659e630edbcbe1917"
+      },
+      {
+        "path": "collect_discovery_connections.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ebdec66300dfb87bf9287d194525d3c374c8aee"
+      },
+      {
+        "path": "create_creative_objects.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7edaa8e502e2e4d3c628c475f4a2877dc149a092"
+      },
+      {
+        "path": "fetch_assets.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e4acbb3a3c8b1ca0037d7601689de1fe760b6090"
+      },
+      {
+        "path": "garden",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b26144d3cefcbcc4aeeef505c886b6518446bfee"
+      },
+      {
+        "path": "generate_sulafat_voices.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a1b83d9f263c47fa17e05e63eca581363c4aeaf"
+      },
+      {
+        "path": "harbor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e635fc894c9def4fc891fb0d099190d737146929"
+      },
+      {
+        "path": "import_track_reference_packs.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "022d4cf2431e2c534ed4c3f16a7af8c44ae3e339"
+      },
+      {
+        "path": "install_android.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "0ba94332d228370f072b752c21def9cc4bd7a6db"
+      },
+      {
+        "path": "integration",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "eaa91f002450a2b85448f4ef66a82b0f3847044d"
+      },
+      {
+        "path": "jungle_emerald_3600",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9076a81ce021c732bce43423f8b4284e4d50c167"
+      },
+      {
+        "path": "kart_fairness_report.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "bda5ab53bc4ff0e495fcf948d0f74a2b1a431745"
+      },
+      {
+        "path": "logcat_lumo.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a3f2c5bf63752a148da82f77b2f7731f64c56302"
+      },
+      {
+        "path": "lumo_actor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "207f1483ee9118e09c83f43ef37fcc7df37c3752"
+      },
+      {
+        "path": "lumo_adventure_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e7dfd7190588e08ee4373565a84db7e39fac7b9e"
+      },
+      {
+        "path": "lumo_animation",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1658d1df9e639f0667e2157c62999d428bad211f"
+      },
+      {
+        "path": "lumo_autosave.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c9dd1ab25c6e315a16ca96adae23c0ec0645982"
+      },
+      {
+        "path": "lumo_chess_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "50b0ba4b6edc12e5eb1ad17ba606d1dcfa7d527d"
+      },
+      {
+        "path": "lumo_kart_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bd84ced68fd3c5763b3fb9bd9b164cb6d201aa80"
+      },
+      {
+        "path": "lumo_next",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "413a004878291380f6504eece89d4c05d6c86dac"
+      },
+      {
+        "path": "lumo_parcours_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4ab210817e68fdc8c5e65e8a3b0975290489315e"
+      },
+      {
+        "path": "lumo_run_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9d8659dd61f00d26f1cade1c91981c9f74331e5b"
+      },
+      {
+        "path": "lumo_signature_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bc9d9ed8cfa45f67f573047cd77d5322a398b3ca"
+      },
+      {
+        "path": "lumo_skypost_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a590eece11c201573514a641803f8b86db8b5cd1"
+      },
+      {
+        "path": "lumo_table_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ee22f5aeb34672d152336bc0ef46db63a6b1e5f4"
+      },
+      {
+        "path": "lumo_village_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "053156bfcfd1724355142a67130102199c924b16"
+      },
+      {
+        "path": "lumo_windwerk_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f0ff50aeb8ff545578abdb74ff036417a541b965"
+      },
+      {
+        "path": "lumo_world_art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6413dfa5f3e454d075357c1a738b8b35655f9ffc"
+      },
+      {
+        "path": "memory",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "817826b695f5c136466eb2d9b92dd67629881c19"
+      },
+      {
+        "path": "meshy_file_input_bridge.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab80c5b3736ba667d717356d9b6eb7e839b82043"
+      },
+      {
+        "path": "meshy_file_input_bridge.test.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c206b9a75fc5913ce020b2896e0aec3f9fb19417"
+      },
+      {
+        "path": "package_android_apk.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0da6cc39ed963ce5a64f50f86db6ef75fb577002"
+      },
+      {
+        "path": "prepare_android_assets.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f51baabba26fba599e37e63dc535aae9568faedf"
+      },
+      {
+        "path": "prepare_android_bridge.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "890babc523fe0ce545f22b5f915e392bd7b0c346"
+      },
+      {
+        "path": "prepare_nextgen_learning_tangents.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b2b208a528af89ca0cefc729d93f7d899644b9b"
+      },
+      {
+        "path": "qa",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "63c20ddd1e7a5ce430aa47c78bc9b3e92f125f60"
+      },
+      {
+        "path": "quality_refresh",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b58f10c6b0d51c503834f142ff02b33b44795a94"
+      },
+      {
+        "path": "require_native_release.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74d573380caf12cc9a88385dc5e750ddaf05beec"
+      },
+      {
+        "path": "run_godot_probe.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dfc7c5ac5e6d7bcd1d9155dde11974f5d034931c"
+      },
+      {
+        "path": "run_kart_audio_checks.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0698a2065c8a308a14032af498acbfe98f02a85"
+      },
+      {
+        "path": "run_local_renderer.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7fa41c18b853bd156b5365270132c35887b49c77"
+      },
+      {
+        "path": "run_memory_native_authority.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54103c9ee0cd4070b808273dca48a169883a1ec5"
+      },
+      {
+        "path": "run_quiz_native_authority.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f02cec5a8eb9f2d0addd43fcfa1cd5717ff63b8"
+      },
+      {
+        "path": "serve_web.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "cd5a006f2f52102d65f8115311cee6aa9ba0e8e5"
+      },
+      {
+        "path": "setup_android_keystore.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "848c99bc07b569a0f5dbceceb37399a1ac825ed7"
+      },
+      {
+        "path": "tap_android_garage.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc8d345923467eda2723707ae39c00e4c536d28b"
+      },
+      {
+        "path": "test_aaa_reference_packet.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9171ee75e13f3089bdae0452bd6075a22d4526be"
+      },
+      {
+        "path": "test_android_startup.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "054b049fc8c0ab78ce8f7f6dabd45028e16b5412"
+      },
+      {
+        "path": "test_track_reference_import.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5727825dad68c4a3f346d7e810b60325abdc087"
+      },
+      {
+        "path": "test_track_theme_contract.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01420e74bd5877c9c12a967cf76504c09d92e2c8"
+      },
+      {
+        "path": "test_track_theme_world.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e539fd2097845e60e6c55d7bad357c8858c1562d"
+      },
+      {
+        "path": "test_track_theme_world_runner.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4771b4aa2fcf23fc002edfab5b2d3257d8d11ee9"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a2a6cda5864cf136163909ceeb6fa8c0d44344fe"
+      },
+      {
+        "path": "validate_2014.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82ff8b743ca99dd166ffa0f3cae12eaca3c140dd"
+      },
+      {
+        "path": "validate_action_stage.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5c980624727b3b6b39bdc2c7f51c653dd5899ad"
+      },
+      {
+        "path": "validate_discovery_connections.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "07975f12c1f9b07d586cbeb85270329955198f04"
+      },
+      {
+        "path": "validate_dream_connections.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "834ea912003f5e27a271139646a857601baea905"
+      },
+      {
+        "path": "validate_nextgen.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "47025f01cb669475c4c6248a3284e2459765d995"
+      },
+      {
+        "path": "validate_project.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "77588d98783ac553cb32108e970f8557559e65b7"
+      },
+      {
+        "path": "validate_project.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "8bf701e08e32a0f4edd833b0a5bb8378f11acfdc"
+      },
+      {
+        "path": "validate_studio.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "371c06bc01899439b605d2623b4e498e25c1047f"
+      },
+      {
+        "path": "validate_studio_touch.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7adda6cc0e8682bb6f9c89507343ea6e998b0ed8"
+      },
+      {
+        "path": "validate_technical_art.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "82488359d9ae7ef0dbce7f8b4e05e7be83a46606"
+      },
+      {
+        "path": "validate_track_packs.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21fa78462cf221709f2531d0f99dddcf08667d5d"
+      },
+      {
+        "path": "verify_discovery_connections.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c00ca9873106c974d66282cddfdcfaf5eb3bbebc"
+      },
+      {
+        "path": "verify_discovery_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "219e691fc8aa119cc80221b3db6c77e63caf8bfe"
+      },
+      {
+        "path": "verify_dream_rasters.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "da8eed7d6383fcbc82a03596518a5fcc3b9a00c5"
+      },
+      {
+        "path": "verify_dual_platform_provenance.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa41cb0d9f82e5bb080cac554d640b794330b425"
+      },
+      {
+        "path": "verify_nextgen_learning_import.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a896ea1d8bbbd895037437ee8923a8c57671219b"
+      },
+      {
+        "path": "verify_nextgen_material_capture.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "732a3231f497fed79aecc3c21975d054bf820459"
+      },
+      {
+        "path": "verify_puzzle_menu_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "391630e0bcd394dd0e274725cf15a7474eb41e77"
+      },
+      {
+        "path": "verify_safe_area_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cfd38f7149500bf045a4774e7275c5a93438e281"
+      },
+      {
+        "path": "verify_studio_2020_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b60c3360730f0db73f91324cbaed3a8806fd141e"
+      },
+      {
+        "path": "verify_studio_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0278d71030e87e4e46dd04b855e77711b2759252"
+      },
+      {
+        "path": "verify_village_rasters.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c9522903db13f9bd0917ef2768ddbc08e624b1d"
+      }
+    ]
+  },
+  ".github": {
+    "sha": "199286bc0e18c6b41f6060260638feb9c20aad42",
+    "tree": [
+      {
+        "path": "actions",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "445899c0430d9e8ccb10e488676cf356bd1e7067"
+      },
+      {
+        "path": "agents",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6cd158bf18b89bf6054f6b649d78ad52698fe9c2"
+      },
+      {
+        "path": "workflows",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "04f8426fec59cfe09f948af625011897025e5510"
+      }
+    ]
+  },
+  "docs": {
+    "sha": "30a173865f3e77f53e398468f310f4f771f7838c",
+    "tree": [
+      {
+        "path": "AAA_ASSET_PIPELINE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48cc36b2275564b1b0d4006294f4ef08dd79a352"
+      },
+      {
+        "path": "AAA_EXECUTION_2026-10-10.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26346e4b980cac49865cc542140d70d0e5259f55"
+      },
+      {
+        "path": "AAA_VISUAL_FOUNDATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "586228fe90b035b8a23014ed1eab8076592ac5c7"
+      },
+      {
+        "path": "ACTION_WORKSHOP_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4a6189fa68a84b6f2395053e51bad3def45e4b7d"
+      },
+      {
+        "path": "AGENT_LANES_KART_2026-10-04.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ae717c33d501b841d364f5a2c33ba6a8b6b95462"
+      },
+      {
+        "path": "ANDROID_BUILD_HEINZ.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da8cfbdb10740f06c43639d9c3c54b5c4b93baeb"
+      },
+      {
+        "path": "CLOUD_DEVELOPMENT_AND_APK.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "958335f2b3a7f0adb967219ad30e223f81c0c4b1"
+      },
+      {
+        "path": "DORF_KAMPAGNE_VORSCHLAG.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03cd4d1800fb0297bec0aed1e37511322c793f0e"
+      },
+      {
+        "path": "DUAL_PLATFORM_STANDARD.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "934f35246a01d58c2ec9513984dc9b424e663266"
+      },
+      {
+        "path": "HANDOFF_2026-10-08_CODEX_KART_FLEET.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84be53374ebdeeb5e5a80b4ae64237f097ac2901"
+      },
+      {
+        "path": "HANDOFF_CLAUDE_TO_SOL_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1bcc5afa76dc72b2802615023ed88d521e0160c7"
+      },
+      {
+        "path": "HANDOFF_CODEX_TO_OPUS_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50bd6553ca282d6f19df79d2cdee961a77c60510"
+      },
+      {
+        "path": "HANDOFF_REFERENCE_DESIGN_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7fe18d3cd3f1eb10ec84ce6496302b840275a372"
+      },
+      {
+        "path": "HOLOGRAPHIC_CHARACTERS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "418ba53fb8d3c90c64d4a3b84f3d91b40d7ef68e"
+      },
+      {
+        "path": "INTEGRATED_GRAPHICS_RUNTIME_1905_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5c0c2faed60c4d7154d0c8a707d412f27ce55fe2"
+      },
+      {
+        "path": "INTER_APP_BRIDGE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "694394079b3ca3e3e9ad79c241e85342967deae2"
+      },
+      {
+        "path": "KART_ACTION_PARCOURS_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e7a43ef667a567954f5e59418f2a82af7148f71"
+      },
+      {
+        "path": "KART_AUDIO_LOOP_ENDPOINT_20261129.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9236ac860988efc2e8cd715feb6de27a1bdcc6a4"
+      },
+      {
+        "path": "KART_AUDIO_REFRESH_20261129.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89ef46aaf62b7b6614469901a69783b9cac0ad53"
+      },
+      {
+        "path": "KART_BRAKE24_MATERIAL_REPAIR_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c79c20bfc96c65000eb101329dd0bab5b34ed3b0"
+      },
+      {
+        "path": "KART_BRAKE24_RASTER_GATE_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a88bf19a50fc3f925565d0aec5cbc045e297169"
+      },
+      {
+        "path": "KART_FAHRZEUGE_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff9055a94e0e40cc2c4e8c1a84a0b56d01f76e46"
+      },
+      {
+        "path": "KART_FLOTTE_24.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8fe8e518e6c0784491971ae393e59517eaaebf5d"
+      },
+      {
+        "path": "KART_HIMMELSINSELN_2026-10-04.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2c1db7a03c9d2eea421d95e0a4f85a365fc6326"
+      },
+      {
+        "path": "KART_LEISTUNGSTEILE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b857c9eb4b2f9294c7c139d77a757192fd45c6d"
+      },
+      {
+        "path": "KART_MOTOR_STEREO_PROBE_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb66f908b56267f17b0af5b8520bec0714479f21"
+      },
+      {
+        "path": "KART_WORLDS_2026-10-03.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5d152508f30d8dfe16a2c7a862d5ac36f50682c"
+      },
+      {
+        "path": "KLANGWELT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c4721d4a960b9e952f94a23c467b476e26f393f"
+      },
+      {
+        "path": "KLANGWELT_MESSWERTE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b8082e911ab6471e213c300bebbc5e933c8d685"
+      },
+      {
+        "path": "LAP_SESSION_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "472279e7fab23604eb718b68c222cfd971b6d30d"
+      },
+      {
+        "path": "LUMO_2013_INTEGRATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b8c074de553c7c5da34ae0de02c433830629dcc"
+      },
+      {
+        "path": "LUMO_FACE_SHOWROOM_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30f9da3326ad3ad25bd34c00e00b1bcd0920c1aa"
+      },
+      {
+        "path": "LUMO_GAME_SPECS_HANDOFF_2026-10-05.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4653731eb300443e4c68957d96cf0965d7281f7e"
+      },
+      {
+        "path": "LUMO_HOST_2026-10-03.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1dd37439427519582f1a1c78e2eca5fe10824c0"
+      },
+      {
+        "path": "LUMO_MESHY_ASSET_PRODUCTION_1957.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "996d30ef8a7362723e0d6c7e01521ab9fade99ed"
+      },
+      {
+        "path": "LUMO_PRODUKTION_FORTSCHRITT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d09fa9cdcd90e3ef090bbc7f0c57d62562b8591f"
+      },
+      {
+        "path": "MODAL_TOUCH_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f87592c94f3dce35afd364ab9cdbe7eb71a5a4f0"
+      },
+      {
+        "path": "NEXTGEN_BAUWELT_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b9343949821aebb4cadb63f38fec41457991478"
+      },
+      {
+        "path": "NEXTGEN_JUMP_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bab9ca68a2fc3e58bfa0874eab13144c57377878"
+      },
+      {
+        "path": "NEXTGEN_KART_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98d47d77976f25e7156b0fd3f44e94ad03189074"
+      },
+      {
+        "path": "NEXTGEN_LEARNING_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9177557b5ed43610a5b9eb60432c1e44b963b4ec"
+      },
+      {
+        "path": "NEXTGEN_RHYTHM_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3a5ae70720eb660d108c3f0e6fb31e8983028d6e"
+      },
+      {
+        "path": "NEXTGEN_SETTLEMENT_REVIEW_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d5f33c6d876f0d348d0850cfdd5807358cae37d"
+      },
+      {
+        "path": "NEXTGEN_STYLE_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "226cb7806ec2e3cca1eb7dff03c2d7007abd2a2b"
+      },
+      {
+        "path": "OPUS_NEXT_ARCHIV_2026-10-07.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d964d5b4e6526e4554436cdafaecb1f34aa16e1c"
+      },
+      {
+        "path": "RACE_CONTINUITY_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8cddd5c9edd459fcd14585d6f950db1843acb708"
+      },
+      {
+        "path": "RACE_WORLD_LIFETIME_INTEGRATION_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d0c7e0a5a6bae244051c14bd5231909d5e3e6d1"
+      },
+      {
+        "path": "RECOVERY_LAP_TESTS_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49c41bdf11811a413b2383996c077065438e1659"
+      },
+      {
+        "path": "RECOVERY_STATE_2026-10-09.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c5c41d6d4029b6d5dd734a01ae34780888f9ca3"
+      },
+      {
+        "path": "REPOSITORY_CONSOLIDATION_20261130.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1fb304bcafff43ea8ea889d14f292f7f351d4cf"
+      },
+      {
+        "path": "SONNENHAFEN_2026-10-02.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56d8e10a3300463cc7ab10e9da4d3c759e24ed4f"
+      },
+      {
+        "path": "SONNENHAFEN_2026-11-26.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "67802fcad28a75de9a81b505da29dab9295edccb"
+      },
+      {
+        "path": "SONNENHAFEN_3D_LOOKOUTS_2026-10-16.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95a43e9e054fa4b7d9f6c103e28be927edf560b2"
+      },
+      {
+        "path": "SONNENHAFEN_FLIGHT_CAVE_2026-10-28.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6e191a2e2e6aa4ef48c655c53b7fda6a5d50c3ff"
+      },
+      {
+        "path": "SONNENHAFEN_PRECISION_JUMP_2026-11-03.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37c831a3b0f36dc1b26cf9d63322f5cd875f03ae"
+      },
+      {
+        "path": "STUDIO_LEARNING_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2b3b2b48af0e98d23cacea36beb07c5233ce06a"
+      },
+      {
+        "path": "STUDIO_PUZZLE_TREASURE_20261113.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b850260c7fa185a8d62aad7e58fef16954b2d27"
+      },
+      {
+        "path": "SULAFAT_REFERENCE_PREPARATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "273186485d9893d81bace5df2a8511000b0452c0"
+      },
+      {
+        "path": "TECHNICAL_ART_20261111.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "214d910b4f644b447387216c0232745fdad6f6b3"
+      },
+      {
+        "path": "TIME_FORMAT_2026-10-08.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "980bf125fae9c7a798a3476b3cf55524e5f93ce2"
+      },
+      {
+        "path": "ZWEIG_INVENTUR_2026-11-19.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "057f8116d86108eb3e635764f5829fc4ceb8a836"
+      },
+      {
+        "path": "agent-network",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9fca875a1f67a77390cdfddc975f22077838eb54"
+      },
+      {
+        "path": "art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fa85b8c76c389daecd243a7181e883fed6952b78"
+      },
+      {
+        "path": "claims",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a6e2db9f520987c534ec5d53c760adad08bcd462"
+      },
+      {
+        "path": "creative",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8666b3fc6f3deadf4d8364e6170e3ff6236971a3"
+      },
+      {
+        "path": "design",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4e5fc1ee25980c8e6c1c9e4bc226b99e745dca3a"
+      },
+      {
+        "path": "design_targets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "76a85c214f01fbc38550f0c71d3b3e8211f8834a"
+      },
+      {
+        "path": "development",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7108290915bcf5262c07e820c3b8636e01fc70e8"
+      },
+      {
+        "path": "engineering",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1444edcc9fd77bd898739bf04d450e31909b3a91"
+      },
+      {
+        "path": "evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b435d8b2da79c3da6ad0cb938593351c90947799"
+      },
+      {
+        "path": "handoffs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d768aee2cc63b3938e05c2a0933929295ac5396e"
+      },
+      {
+        "path": "handover",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "63fbe05873cee243f2312731c64fcfd7a597f232"
+      },
+      {
+        "path": "integration-2",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5ecd30f46b325cede747cc5325538518789acb2c"
+      },
+      {
+        "path": "integration",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "385a987ed445bdb2d99e701956ecadee0a21619b"
+      },
+      {
+        "path": "kart-action-20261123",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5e5388698135c89a3a8162283664e7c0faeed609"
+      },
+      {
+        "path": "kart",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7220c7ea890a715792acca5beca3ea0b3b6bb8ce"
+      },
+      {
+        "path": "kart_track_pieces.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c644b25ccbb845fedbbdbf65fce270137a15b0fe"
+      },
+      {
+        "path": "lumo_kart_2026-10-17_artpass_evidence.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74fd52b935b9b874e699c18ba238a2efd4601e6e"
+      },
+      {
+        "path": "lumo_kart_2026-10-17_development_handoff.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e0f561ee426a54bf6f5be5f96ff2db038f91d41"
+      },
+      {
+        "path": "lumo_world_first_chapter.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a1bd44fa1030467defb8a787c64cd3c8f78747f"
+      },
+      {
+        "path": "nextgen-english-quiz-source-20261114.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93c6cfc756e8e62fca413dc7f256c32871baa09a"
+      },
+      {
+        "path": "nextgen",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9b9fa87f244ea990a3413de2aa0e4b1f579abfa9"
+      },
+      {
+        "path": "nextgen_refresh_20261129",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "be9b32ffb87bd299db8b7d946b41ecdf5a367b59"
+      },
+      {
+        "path": "production",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a64bdc59b9e1d591c6e28f0dcc20b182e73b5836"
+      },
+      {
+        "path": "proof",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f71feb92e2e3547b4c1dc5685f3b7611fdb3339c"
+      },
+      {
+        "path": "pruefung",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b992abaab5bc7e79e88dca422e71a8c08aa994cd"
+      },
+      {
+        "path": "puzzle",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "55835bcf786cb6facc1b7009b28bea744b0acd41"
+      },
+      {
+        "path": "qa",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "800f11600591e4257bf8f24383b180e517aa24c2"
+      },
+      {
+        "path": "quality",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d4b11b083029f1da219574eb3a38f8ee032099cd"
+      },
+      {
+        "path": "quality_refresh",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "fc6eda5a2bb0546226e66253e8217b0ba5af2485"
+      },
+      {
+        "path": "reports",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "65aca1070b5828349cdd12b73c60a00cabe88b73"
+      },
+      {
+        "path": "screenshots",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4ba2fb5f92228cb888961b4984300f58602053b0"
+      },
+      {
+        "path": "superpowers",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d9ac77f32499f65d02c9cf801548ab5d43e9d428"
+      },
+      {
+        "path": "track_expansion",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b417f13fce397c2a9c16fb25c817d42d9d1ac982"
+      },
+      {
+        "path": "visual",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "50b09ccc87252389d5d73e85e4faf963d1cbe7b7"
+      },
+      {
+        "path": "wip",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "78e2dd1b90ffb957bd55fd908f5c58a88fcffc2f"
+      },
+      {
+        "path": "zero_state_20261129",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6ba8b9606b60d4d3367c5777a4fbfef816fac3aa"
+      },
+      {
+        "path": "CONTINUITY_ZERO_STAND.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2f409b3a3bdacd6a1287c663c35c39511275b46e"
+      },
+      {
+        "path": "history",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6eda50e9257a78a9bd500ca62548ca9abd0e9622"
+      }
+    ]
+  },
+  ".gitlab": {
+    "sha": "292bdc7c0aadeb3b11ba4c6d5d79e0a832438f28",
+    "tree": [
+      {
+        "path": "ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "25240b01f27ec28012f538503f5e30b92a521546"
+      }
+    ]
+  },
+  "": {
+    "sha": "160d98d121087a8d193ca628890f404bc6d27fb4",
+    "tree": [
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "199286bc0e18c6b41f6060260638feb9c20aad42"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f02e1d28521b169b07a26572dc953b9b9dc34d8e"
+      },
+      {
+        "path": ".gitlab-ci.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46491c798858f8537b66f1d506d5d96f417f1fe9"
+      },
+      {
+        "path": ".gitlab",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "292bdc7c0aadeb3b11ba4c6d5d79e0a832438f28"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370c841fa581323b0eb110576f293ec40688e304"
+      },
+      {
+        "path": "ARCHITEKTUR_INDEX.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66ab83b6a4c6bac7762d6dfa83d009ad16f62468"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d858044304efca648adca94cc9f77005fb56a9a"
+      },
+      {
+        "path": "CODEX_START.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e20f4406ea22ca830dd4bc2d9cfc5038b134c95b"
+      },
+      {
+        "path": "CONTINUE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "232c0d22d2174708f714122830567f65c7d1d3f1"
+      },
+      {
+        "path": "OPUS_NEXT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22f2cc181a12f7ba11fb13c1217c58c9f2ebb315"
+      },
+      {
+        "path": "STATUS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d773df15b4327afc967158be67859200efd8796"
+      },
+      {
+        "path": "TEST_RESULTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b8cb26d12301ae863a024a7cb987273840515db"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba"
+      },
+      {
+        "path": "art",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5154a735ff86e24603f91361377c22107162849e"
+      },
+      {
+        "path": "assets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e64c64543037272283eb55e0f35e0de8327722b7"
+      },
+      {
+        "path": "ci",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5505a15602056a40ad678a31fd99a76d5ec8e63e"
+      },
+      {
+        "path": "config",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ccf92ffa4828285882a065756d168666051002a7"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "30a173865f3e77f53e398468f310f4f771f7838c"
+      },
+      {
+        "path": "evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0171f03a0060a46340ff5f0e276429d7cae3933c"
+      },
+      {
+        "path": "export_presets.cfg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bf8963261283d24d3f683e75f56b4198aaa7fd2"
+      },
+      {
+        "path": "icon.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dfa1114a6ce5d6621ec343925ebcec588c4d345"
+      },
+      {
+        "path": "project.godot",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af44a1d48b5167b9743b70db943f1e5c42c98a19"
+      },
+      {
+        "path": "render.yaml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e8bd2c0876d8cb5df6b33dffb01075a06899c25"
+      },
+      {
+        "path": "scenes",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bffa87aefcc4bdc73d36dc5c018a372ed239a376"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dc8d3bfc939a2a121615c171b825b37255991d24"
+      },
+      {
+        "path": "server",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c4295097237d86e1683bfe4665c76dfc494c663a"
+      },
+      {
+        "path": "test",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2975ca41f38e571fdb6fd1062c548b0b9f89d952"
+      },
+      {
+        "path": "tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "347167c9e3fd45f8a8960ad5cba3d5923cc169f6"
+      }
+    ]
+  }
+}

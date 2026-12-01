@@ -1,0 +1,22 @@
+Formatted lib/core/ai_tutor_service.dart
+Formatted lib/core/app_settings.dart
+Formatted lib/core/lumo_voice.dart
+Formatted lib/features/agent/lumo_agent_content.dart
+Formatted lib/features/games/games_content.dart
+Formatted lib/features/learning/learning_content.dart
+Formatted lib/features/parents/lumo_insight_dashboard.dart
+Formatted lib/features/settings/parent_report_card.dart
+Formatted lib/features/settings/settings_content.dart
+Formatted test/ai_health_regression_test.dart
+Formatted test/ai_transport_regression_test.dart
+Formatted test/learning/teacher_request_guards_test.dart
+Formatted test/lumo_conversation_playback_ownership_test.dart
+Formatted test/lumo_learning_dialogue_contract_test.dart
+Formatted test/lumo_speech_readiness_test.dart
+Formatted test/lumo_sulafat_client_test.dart
+Formatted test/lumo_voice_clips_test.dart
+Formatted test/parents/learning_dna_dashboard_evidence_test.dart
+Formatted test/parents/lumo_insight_kennzahlen_test.dart
+Formatted test/parents/parent_report_request_privacy_test.dart
+Formatted test/support/authorized_loopback_transport.dart
+Formatted 36 files (21 changed) in 0.27 seconds.

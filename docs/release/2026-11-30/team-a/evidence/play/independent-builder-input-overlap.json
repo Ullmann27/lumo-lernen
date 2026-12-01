@@ -1,0 +1,32 @@
+{
+  "scenario": "native candidate under host build directory",
+  "exit": 0,
+  "before": [
+    "preserved.txt"
+  ],
+  "after": [
+    "app",
+    "app/outputs",
+    "app/outputs/bundle",
+    "app/outputs/bundle/release",
+    "app/outputs/bundle/release/app-release.aab",
+    "preserved.txt"
+  ],
+  "tools": [
+    "preflight",
+    "flutter",
+    "flutter",
+    "prepare_android.py",
+    "prepare_embedded_games.py",
+    "prepare_offline_voice.py",
+    "venv",
+    "pip",
+    "unittest",
+    "prepare_launcher_icons.py",
+    "export_embedded_game.py",
+    "flutter",
+    "flutter",
+    "verify"
+  ],
+  "stderr": ""
+}

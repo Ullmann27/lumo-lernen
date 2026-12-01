@@ -1,0 +1,56 @@
+[
+  {
+    "suite": "transport",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/ci",
+      "-p",
+      "test_git_transport.py",
+      "-v"
+    ],
+    "cwd": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/native",
+    "exit_code": 0,
+    "seconds": 1.225,
+    "log": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/transport-independent-tests.log"
+  },
+  {
+    "suite": "handoff",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/ci",
+      "-p",
+      "test_local_first_handoff.py",
+      "-v"
+    ],
+    "cwd": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/native",
+    "exit_code": 0,
+    "seconds": 1.311,
+    "log": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/handoff-independent-tests.log"
+  },
+  {
+    "suite": "vendor",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/ci/local_first_bridge",
+      "-p",
+      "test_git_bridge.py",
+      "-v"
+    ],
+    "cwd": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/native",
+    "exit_code": 0,
+    "seconds": 0.774,
+    "log": "/tmp/lumo-release-a-20261130/games-agent/continuity-review/vendor-independent-tests.log"
+  }
+]

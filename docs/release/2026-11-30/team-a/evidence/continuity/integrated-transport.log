@@ -1,0 +1,20 @@
+test_actual_fast_forward_and_idempotent_equal_ref (test_git_transport.RealGitTransportTests.test_actual_fast_forward_and_idempotent_equal_ref) ... ok
+test_actual_new_branch_preserves_identity_and_main_with_bundle (test_git_transport.RealGitTransportTests.test_actual_new_branch_preserves_identity_and_main_with_bundle) ... ok
+test_actual_three_way_cli_receipt_and_unchanged_main (test_git_transport.RealGitTransportTests.test_actual_three_way_cli_receipt_and_unchanged_main) ... ok
+test_authentication_environment_is_preserved (test_git_transport.RealGitTransportTests.test_authentication_environment_is_preserved) ... ok
+test_divergent_target_survives_rejected_sync (test_git_transport.RealGitTransportTests.test_divergent_target_survives_rejected_sync) ... ok
+test_host_target_has_its_own_canonical_source (test_git_transport.RealGitTransportTests.test_host_target_has_its_own_canonical_source) ... ok
+test_identity_overrides_are_rejected_without_exposing_values (test_git_transport.RealGitTransportTests.test_identity_overrides_are_rejected_without_exposing_values) ... ok
+test_injected_repository_config_is_rejected (test_git_transport.RealGitTransportTests.test_injected_repository_config_is_rejected) ... ok
+test_local_identity_rejects_actual_graft_file (test_git_transport.RealGitTransportTests.test_local_identity_rejects_actual_graft_file) ... ok
+test_local_identity_rejects_dirty_and_stale_sources (test_git_transport.RealGitTransportTests.test_local_identity_rejects_dirty_and_stale_sources) ... ok
+test_local_identity_rejects_hidden_index_flags (test_git_transport.RealGitTransportTests.test_local_identity_rejects_hidden_index_flags) ... ok
+test_local_identity_rejects_real_replace_ref_with_changed_tree (test_git_transport.RealGitTransportTests.test_local_identity_rejects_real_replace_ref_with_changed_tree) ... ok
+test_main_other_project_and_ref_injection_are_rejected (test_git_transport.RealGitTransportTests.test_main_other_project_and_ref_injection_are_rejected) ... ok
+test_stale_source_rejected_before_backup_or_write (test_git_transport.RealGitTransportTests.test_stale_source_rejected_before_backup_or_write) ... ok
+test_unmaterialized_lfs_prevents_push (test_git_transport.RealGitTransportTests.test_unmaterialized_lfs_prevents_push) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.227s
+
+OK

@@ -1,0 +1,75 @@
+test_same_package_private_engine_repeatable_preparation (scripts.tests.test_embedded_android.EmbeddedAndroidTest.test_same_package_private_engine_repeatable_preparation) ... ok
+test_cards_initializes_real_start_flags_and_resume_window_calls (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_initializes_real_start_flags_and_resume_window_calls) ... ok
+test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_waits_for_engine_and_dispatches_main_loop_window_calls_on_ui_thread) ... ok
+test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_cards_window_hook_keeps_live_authority_pause_resume_and_stop_guards) ... ok
+test_hub_cannot_submit_school_missions_under_its_original_session (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_cannot_submit_school_missions_under_its_original_session) ... ok
+test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request) ... ok
+test_hub_world_handoff_keeps_storage_failure_retryable (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_keeps_storage_failure_retryable) ... ok
+test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games) ... ok
+test_hub_world_handoff_returns_once_to_the_original_caller (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_hub_world_handoff_returns_once_to_the_original_caller) ... ok
+test_main_forwards_only_a_successfully_committed_hub_request (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_forwards_only_a_successfully_committed_hub_request) ... ok
+test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs) ... ok
+test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner) ... ok
+test_main_waits_for_engine_shutdown_before_world_handoff (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_main_waits_for_engine_shutdown_before_world_handoff) ... ok
+test_other_games_keep_their_original_arguments_and_window_lifecycle (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_other_games_keep_their_original_arguments_and_window_lifecycle) ... ok
+test_recreated_host_preserves_the_durable_generic_fallback (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_recreated_host_preserves_the_durable_generic_fallback) ... ok
+test_world_plugin_rejects_foreign_and_unearned_school_returns (scripts.tests.test_embedded_android.EmbeddedCardsWindowTest.test_world_plugin_rejects_foreign_and_unearned_school_returns) ... ok
+test_2017_events_and_legacy_kart (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_2017_events_and_legacy_kart) ... ok
+test_cold_recreated_host_preserves_fallback (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_cold_recreated_host_preserves_fallback) ... ok
+test_failed_commit_retains_fallback_and_explicit_reset_still_works (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_failed_commit_retains_fallback_and_explicit_reset_still_works) ... ok
+test_foreign_stale_and_wrong_destination (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_foreign_stale_and_wrong_destination) ... ok
+test_invalid_session_never_writes (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_invalid_session_never_writes) ... ok
+test_leftover_cleanup_lock_runs_when_no_writer (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_leftover_cleanup_lock_runs_when_no_writer) ... ok
+test_leftover_cleanup_never_kills_during_another_process_write (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_leftover_cleanup_never_kills_during_another_process_write) ... Picked up JAVA_TOOL_OPTIONS: -Xmx384m
+ok
+test_new_launch_supersedes_only_stale_navigation (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_new_launch_supersedes_only_stale_navigation) ... ok
+test_result_before_resume (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_result_before_resume) ... ok
+test_resume_before_result (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_resume_before_result) ... ok
+test_skypost_retry_persists_one_flight (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_skypost_retry_persists_one_flight) ... ok
+test_stale_ack_keeps_return_and_unacknowledged_rewards (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_stale_ack_keeps_return_and_unacknowledged_rewards) ... ok
+test_start_journal_keeps_twenty_bounded_entries_and_derives_load_time (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_start_journal_keeps_twenty_bounded_entries_and_derives_load_time) ... ok
+test_world_request_and_receipt_reject_foreign_and_malformed_data (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_world_request_and_receipt_reject_foreign_and_malformed_data) ... ok
+test_world_reward_retry_and_caller_identity (scripts.tests.test_game_return_contract.GameReturnStoreTest.test_world_reward_retry_and_caller_identity) ... ok
+test_completion_is_live_session_bound_and_commit_precedes_success_and_unlock (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_completion_is_live_session_bound_and_commit_precedes_success_and_unlock) ... ok
+test_leftover_engine_is_ended_off_the_main_thread_before_a_fresh_start (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_leftover_engine_is_ended_off_the_main_thread_before_a_fresh_start) ... ok
+test_native_persists_fallback_before_return_and_retains_process_shutdown (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_native_persists_fallback_before_return_and_retains_process_shutdown) ... ok
+test_start_protocol_is_local_bounded_and_never_on_the_main_thread (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_start_protocol_is_local_bounded_and_never_on_the_main_thread) ... ok
+test_validated_private_launch_owns_learning_and_separate_table_games (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_validated_private_launch_owns_learning_and_separate_table_games) ... ok
+test_world_message_limits_and_owner_free_canonical_transport (scripts.tests.test_game_return_contract.GameReturnWiringTest.test_world_message_limits_and_owner_free_canonical_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 14.621s
+
+OK
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+Embedded Godot host prepared; same APK, private activity, durable reward events.
+CARDS_WINDOW_CALLS_PASS cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS delayed-engine (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS authority (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-mission-rejected (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-after-exit (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-storage (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-guards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-world-handoff (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-return (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-guards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-storage (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-engine (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS non-cards (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS hub-main-recreated (JVM boundary adapters; no Android pixels or measured insets)
+CARDS_WINDOW_CALLS_PASS world-return (JVM boundary adapters; no Android pixels or measured insets)
+GAME_RETURN_STORE_PASS legacy-2017
+GAME_RETURN_STORE_PASS cold-recreated
+GAME_RETURN_STORE_PASS storage-failure-and-reset
+GAME_RETURN_STORE_PASS foreign-stale-and-destination
+GAME_RETURN_STORE_PASS invalid-session
+GAME_RETURN_STORE_PASS free-writer-lock
+GAME_RETURN_STORE_PASS busy-writer-lock
+GAME_RETURN_STORE_PASS new-launch-stale-navigation
+GAME_RETURN_STORE_PASS result-before-resume
+GAME_RETURN_STORE_PASS resume-before-result
+GAME_RETURN_STORE_PASS skypost-replay
+GAME_RETURN_STORE_PASS stale-ack-and-rewards
+GAME_RETURN_STORE_PASS start-journal
+GAME_RETURN_STORE_PASS world-mission-contract
+GAME_RETURN_STORE_PASS world-reward-replay

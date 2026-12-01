@@ -41,6 +41,10 @@ class _DelayedIdentityState extends LumoAppState {
 }
 
 class _DelayedHelp extends LumoAiProxyClient {
+  // This fixture supplies an approved response without using a transport.
+  @override
+  bool isConfigured(AppSettings settings) => settings.aiProxyEnabled;
+
   final entered = Completer<void>();
   final reply = Completer<LumoAiProxyResponse>();
 

@@ -1,0 +1,385 @@
+{
+  "schema": "lumo.workshop-pure-dart-sources/v1",
+  "repository": "Ullmann27/lumo-lernen",
+  "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "candidate_commit": "d079573df7c4b25fe2483c765596c943a852ac3e",
+  "candidate_tree": "b92e4fc0494571fcb77a831347086516208411d8",
+  "files": [
+    {
+      "path": "lib/core/adventure/adventure_word_data.dart",
+      "base": {
+        "path": "lib/core/adventure/adventure_word_data.dart",
+        "bytes": 20605,
+        "git_blob": "67963d39a40dd6bdf8fcbf1367ebc6145b9f43bc",
+        "sha256": "a95389552e0f457c20dc9961542ed565f4d39b885ec91656153579757a665e2e"
+      },
+      "candidate": {
+        "git_blob": "67963d39a40dd6bdf8fcbf1367ebc6145b9f43bc",
+        "bytes": 20605,
+        "sha256": "a95389552e0f457c20dc9961542ed565f4d39b885ec91656153579757a665e2e",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/adventure/lumo_adventure_tasks.dart",
+      "base": {
+        "path": "lib/core/adventure/lumo_adventure_tasks.dart",
+        "bytes": 43847,
+        "git_blob": "3f1ce0d82721cb10c8f15bb85daaf155ab64ca01",
+        "sha256": "44dbf2078aae45e9b63bbb3503df5b8664946ce3eedf73d61990ddde150ebcee"
+      },
+      "candidate": {
+        "git_blob": "3f1ce0d82721cb10c8f15bb85daaf155ab64ca01",
+        "bytes": 43847,
+        "sha256": "44dbf2078aae45e9b63bbb3503df5b8664946ce3eedf73d61990ddde150ebcee",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/checked_task_patterns.dart",
+      "base": {
+        "path": "lib/core/checked_task_patterns.dart",
+        "bytes": 2660,
+        "git_blob": "322881f2056711771b91c1972f8f7c6bcb807d14",
+        "sha256": "ea3ebe3376bd14a308454c7453e231b37fabac5b5a599004e441454a50ddebd4"
+      },
+      "candidate": {
+        "git_blob": "322881f2056711771b91c1972f8f7c6bcb807d14",
+        "bytes": 2660,
+        "sha256": "ea3ebe3376bd14a308454c7453e231b37fabac5b5a599004e441454a50ddebd4",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/curriculum/learning_level.dart",
+      "base": {
+        "path": "lib/core/curriculum/learning_level.dart",
+        "bytes": 4388,
+        "git_blob": "b5a2d4d96a6d0ee9b25b121450864c59e7a5da23",
+        "sha256": "c8a0a57c594640a492e51cc7f8390f520acbbb052db72f7646dd5535eb6fd8da"
+      },
+      "candidate": {
+        "git_blob": "b5a2d4d96a6d0ee9b25b121450864c59e7a5da23",
+        "bytes": 4388,
+        "sha256": "c8a0a57c594640a492e51cc7f8390f520acbbb052db72f7646dd5535eb6fd8da",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/curriculum/math_unit_order.dart",
+      "base": {
+        "path": "lib/core/curriculum/math_unit_order.dart",
+        "bytes": 6447,
+        "git_blob": "438f56ebc72b53f50424c1149b05264c2e455778",
+        "sha256": "6e71fc3cf97325579d942fdcfc5bb8ed232ff1c3116bfe5a6330a330cbcd54a2"
+      },
+      "candidate": {
+        "git_blob": "438f56ebc72b53f50424c1149b05264c2e455778",
+        "bytes": 6447,
+        "sha256": "6e71fc3cf97325579d942fdcfc5bb8ed232ff1c3116bfe5a6330a330cbcd54a2",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/curriculum/primary_activity_catalog.dart",
+      "base": {
+        "path": "lib/core/curriculum/primary_activity_catalog.dart",
+        "bytes": 20045,
+        "git_blob": "696155b6c248850f808fd2133d944535c110acf2",
+        "sha256": "9ebbfb85929784dc2dcb7d9ce6f9e730a19d564cbe4cc66559f89a07e9c7cddf"
+      },
+      "candidate": {
+        "git_blob": "696155b6c248850f808fd2133d944535c110acf2",
+        "bytes": 20045,
+        "sha256": "9ebbfb85929784dc2dcb7d9ce6f9e730a19d564cbe4cc66559f89a07e9c7cddf",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/data_chart_exercise.dart",
+      "base": {
+        "path": "lib/core/data_chart_exercise.dart",
+        "bytes": 743,
+        "git_blob": "2163d5ebb8696ccfec4a5dd779cefc4f63da418e",
+        "sha256": "46933b1d8ab3adc3de075b8cc09bace38559d0b64c984046edf04b8c6afe2e08"
+      },
+      "candidate": {
+        "git_blob": "2163d5ebb8696ccfec4a5dd779cefc4f63da418e",
+        "bytes": 743,
+        "sha256": "46933b1d8ab3adc3de075b8cc09bace38559d0b64c984046edf04b8c6afe2e08",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/english_vocabulary_extensions.dart",
+      "base": {
+        "path": "lib/core/english_vocabulary_extensions.dart",
+        "bytes": 10356,
+        "git_blob": "9dcc1cb0e9a42f09c9e9f0bf49a290ed2b8cb476",
+        "sha256": "daec4ba70c8a9b65bfe5b3ecef33694987ee7b8aa1caa4babe712dbdaadfa6d9"
+      },
+      "candidate": {
+        "git_blob": "9dcc1cb0e9a42f09c9e9f0bf49a290ed2b8cb476",
+        "bytes": 10356,
+        "sha256": "daec4ba70c8a9b65bfe5b3ecef33694987ee7b8aa1caa4babe712dbdaadfa6d9",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/german_curriculum_extensions.dart",
+      "base": {
+        "path": "lib/core/german_curriculum_extensions.dart",
+        "bytes": 37103,
+        "git_blob": "c7eb4ddf2b28ff972b7ebd238c6e9c25c1683c81",
+        "sha256": "547a023468089d9881e99f9d54c4e0c7948e679a6c6e57f06d0c0eeab619478c"
+      },
+      "candidate": {
+        "git_blob": "c7eb4ddf2b28ff972b7ebd238c6e9c25c1683c81",
+        "bytes": 37103,
+        "sha256": "547a023468089d9881e99f9d54c4e0c7948e679a6c6e57f06d0c0eeab619478c",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/german_task_templates.dart",
+      "base": {
+        "path": "lib/core/german_task_templates.dart",
+        "bytes": 60970,
+        "git_blob": "65c0ea35ea0c38d33d32b98b2169feae45343853",
+        "sha256": "33899713c5467586df03e3c22730966f4a1fe7b4be6ac6ba040292c8c88b5114"
+      },
+      "candidate": {
+        "git_blob": "65c0ea35ea0c38d33d32b98b2169feae45343853",
+        "bytes": 60970,
+        "sha256": "33899713c5467586df03e3c22730966f4a1fe7b4be6ac6ba040292c8c88b5114",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/holo_lesson_catalog.dart",
+      "base": {
+        "path": "lib/core/holo_lesson_catalog.dart",
+        "bytes": 27255,
+        "git_blob": "0b34c5665226e9f34e67629f46614bbaad76b5d9",
+        "sha256": "d9a70b0c1575a6d77a610c88cc82e9fe57d7ea85a563c2196364e0300e5a195d"
+      },
+      "candidate": {
+        "git_blob": "0b34c5665226e9f34e67629f46614bbaad76b5d9",
+        "bytes": 27255,
+        "sha256": "d9a70b0c1575a6d77a610c88cc82e9fe57d7ea85a563c2196364e0300e5a195d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/math_task_templates.dart",
+      "base": {
+        "path": "lib/core/math_task_templates.dart",
+        "bytes": 115297,
+        "git_blob": "7f3e376c2653a281ccd7c1eea9fdf5851cc8159d",
+        "sha256": "235d7e476e4c27a9c4bcb1ba5fdf91b8361d42d59b0d185488017290cddbab46"
+      },
+      "candidate": {
+        "git_blob": "7f3e376c2653a281ccd7c1eea9fdf5851cc8159d",
+        "bytes": 115297,
+        "sha256": "235d7e476e4c27a9c4bcb1ba5fdf91b8361d42d59b0d185488017290cddbab46",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/primary_school_word_data.dart",
+      "base": {
+        "path": "lib/core/primary_school_word_data.dart",
+        "bytes": 28984,
+        "git_blob": "cf1fe1e66a1c587e998b86d7c651322a1806d3ec",
+        "sha256": "fd002a278c67fc38b362b41853440b6f4ae1cce5391c4ba3d5c4c880a7fbeb71"
+      },
+      "candidate": {
+        "git_blob": "cf1fe1e66a1c587e998b86d7c651322a1806d3ec",
+        "bytes": 28984,
+        "sha256": "fd002a278c67fc38b362b41853440b6f4ae1cce5391c4ba3d5c4c880a7fbeb71",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/reading_comprehension_data.dart",
+      "base": {
+        "path": "lib/core/reading_comprehension_data.dart",
+        "bytes": 41902,
+        "git_blob": "aa291022f1a84c376a332e04fa0aac918b3a6e91",
+        "sha256": "bb32ce7bdd780b13bb7b1fd1ab5e005402b312dcc43cdf6ac7ddd29879556084"
+      },
+      "candidate": {
+        "git_blob": "aa291022f1a84c376a332e04fa0aac918b3a6e91",
+        "bytes": 41902,
+        "sha256": "bb32ce7bdd780b13bb7b1fd1ab5e005402b312dcc43cdf6ac7ddd29879556084",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/school_exercise_generator.dart",
+      "base": {
+        "path": "lib/core/school_exercise_generator.dart",
+        "bytes": 108773,
+        "git_blob": "38a9b73903d150917876b7ebf31aa21fe14ab5c8",
+        "sha256": "89a139c16866ec5fe2760658f53ab5abced7b8900a9a182cd6cecdf16649c588"
+      },
+      "candidate": {
+        "git_blob": "38a9b73903d150917876b7ebf31aa21fe14ab5c8",
+        "bytes": 108773,
+        "sha256": "89a139c16866ec5fe2760658f53ab5abced7b8900a9a182cd6cecdf16649c588",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/science_quality_extension.dart",
+      "base": {
+        "path": "lib/core/science_quality_extension.dart",
+        "bytes": 32456,
+        "git_blob": "aeeb2d32a7239240afcb9da28838ea61bda1daa2",
+        "sha256": "5ab65198a0cf97a568fce9f4b847379e40b8d7949faacf3ce9190d01f1dc2dce"
+      },
+      "candidate": {
+        "git_blob": "aeeb2d32a7239240afcb9da28838ea61bda1daa2",
+        "bytes": 32456,
+        "sha256": "5ab65198a0cf97a568fce9f4b847379e40b8d7949faacf3ce9190d01f1dc2dce",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/science_task_data.dart",
+      "base": {
+        "path": "lib/core/science_task_data.dart",
+        "bytes": 28988,
+        "git_blob": "8d5388d546dc27d8e64e8d25e89c0fab41568fe2",
+        "sha256": "2c5f4b050f33f16aeef90c49264d9678a7e4ffd39e600bc990a2a91e438686f9"
+      },
+      "candidate": {
+        "git_blob": "8d5388d546dc27d8e64e8d25e89c0fab41568fe2",
+        "bytes": 28988,
+        "sha256": "2c5f4b050f33f16aeef90c49264d9678a7e4ffd39e600bc990a2a91e438686f9",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/science_variety_extension.dart",
+      "base": {
+        "path": "lib/core/science_variety_extension.dart",
+        "bytes": 49748,
+        "git_blob": "ad3019f7122f722d1889aa056e651abe37716084",
+        "sha256": "f3cd5eaf44be9d8c0e40ffc137acbc89b1c0e4aa9391dd3a21994eb9b358e322"
+      },
+      "candidate": {
+        "git_blob": "ad3019f7122f722d1889aa056e651abe37716084",
+        "bytes": 49748,
+        "sha256": "f3cd5eaf44be9d8c0e40ffc137acbc89b1c0e4aa9391dd3a21994eb9b358e322",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/shape_question_data.dart",
+      "base": {
+        "path": "lib/core/shape_question_data.dart",
+        "bytes": 4043,
+        "git_blob": "b92017bdd39e86f7d0783a93b190983330d9ae4b",
+        "sha256": "52bd2df7df3a692aad4256badc340c541a40436c1b4814f545601d8216cdf26e"
+      },
+      "candidate": {
+        "git_blob": "b92017bdd39e86f7d0783a93b190983330d9ae4b",
+        "bytes": 4043,
+        "sha256": "52bd2df7df3a692aad4256badc340c541a40436c1b4814f545601d8216cdf26e",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/spelling_context_data.dart",
+      "base": {
+        "path": "lib/core/spelling_context_data.dart",
+        "bytes": 35384,
+        "git_blob": "67c156bc81ebd0d7ad7f1974a7784187774460c2",
+        "sha256": "faef78a7a9e5cfabb6c42641c473110e2d652d4a4139dfc13c7ea6bc762969b0"
+      },
+      "candidate": {
+        "git_blob": "67c156bc81ebd0d7ad7f1974a7784187774460c2",
+        "bytes": 35384,
+        "sha256": "faef78a7a9e5cfabb6c42641c473110e2d652d4a4139dfc13c7ea6bc762969b0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/core/task_quality_guard.dart",
+      "base": {
+        "path": "lib/core/task_quality_guard.dart",
+        "bytes": 34250,
+        "git_blob": "9c03650b010510efacae1358e884f13315a174e7",
+        "sha256": "b96f1c07d78ac3853a6018dd60f159842b868fdef8a3a245a8ead6e9d0671391"
+      },
+      "candidate": {
+        "git_blob": "9c03650b010510efacae1358e884f13315a174e7",
+        "bytes": 34250,
+        "sha256": "b96f1c07d78ac3853a6018dd60f159842b868fdef8a3a245a8ead6e9d0671391",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/features/learning/lab/learning_lab_catalog.dart",
+      "base": {
+        "path": "lib/features/learning/lab/learning_lab_catalog.dart",
+        "bytes": 17357,
+        "git_blob": "01ae53e9f580856884dc718e98bbcdc1afb802ca",
+        "sha256": "54b8a6489805f0dc83a3f6d11c42d239f7aea86f8bebcdc7070914684c6ad0be"
+      },
+      "candidate": {
+        "git_blob": "01ae53e9f580856884dc718e98bbcdc1afb802ca",
+        "bytes": 17357,
+        "sha256": "54b8a6489805f0dc83a3f6d11c42d239f7aea86f8bebcdc7070914684c6ad0be",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+      "base": {
+        "path": "lib/features/learning/lab/learning_workshop_catalog.dart",
+        "bytes": 12074,
+        "git_blob": "0b27a2785bd977db8851d9d6129617f2e9f70907",
+        "sha256": "2b2cd11a373648a147ed4e994b681854e853891c147837598e8a16d13cb88708"
+      },
+      "candidate": {
+        "git_blob": "56455fc6e5d7cf2458d4906358282a9b0475bd3d",
+        "bytes": 12837,
+        "sha256": "8dc07785ff066fa60592166980e00e2707a5b343e3ac6d11d8725b68946b96cf",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_guides.dart",
+      "base": {
+        "path": "lib/features/learning/lab/learning_workshop_guides.dart",
+        "bytes": 44999,
+        "git_blob": "661f855a7721c12d93636f8bc36aba5c3113f937",
+        "sha256": "c1965b648af33d8af3c98c8894a574ed4ddcaebbd05bef0f35a8f167e9ad8504"
+      },
+      "candidate": {
+        "git_blob": "d1cd744159570205aad3a55b23f3de3bd1509684",
+        "bytes": 45980,
+        "sha256": "8a84bc1be2494e0f150cb4ec5d723b7a9e0a4cb514994fd9ec21f538d67003e2",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+      "base": {
+        "path": "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+        "bytes": 9085,
+        "git_blob": "5548d065b63eb674fdd89cccf7e62465abeb40e3",
+        "sha256": "17c9ecd1b8c8bb2eacb7abf1ce556abfb25e1d76e27bb3d5eceab96fc5299ecb"
+      },
+      "candidate": {
+        "git_blob": "8c4c842fa3c28f76759e87bbc69ebfaeb7b3567c",
+        "bytes": 9760,
+        "sha256": "0941aceb1b0714cfa5fcd6bccda5ac9cfa0b1e87a7fe0f80244653289998d224",
+        "mode": "100644"
+      }
+    }
+  ],
+  "execution": "not_run"
+}

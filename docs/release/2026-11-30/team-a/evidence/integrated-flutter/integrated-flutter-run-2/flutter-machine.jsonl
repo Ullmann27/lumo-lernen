@@ -1,0 +1,51 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":28,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"count":44,"time":7,"type":"allSuites"}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2899}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":2900}
+{"test":{"id":3,"name":"candidate and restored parent flags cannot authorize any endpoint","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":29,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2900}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2924}
+{"test":{"id":4,"name":"every proxy entry point creates zero clients in candidate: https://lumo-ai-proxy.onrender.com","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":58,"column":5,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2924}
+{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2950}
+{"test":{"id":5,"name":"every proxy entry point creates zero clients in candidate: http://127.0.0.1:1","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":58,"column":5,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2950}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2958}
+{"test":{"id":6,"name":"speech status and an apparently valid parent token never create HTTP","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":109,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2958}
+{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2966}
+{"test":{"id":7,"name":"legacy voice choice stops before the parent authorization adapter","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":133,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2967}
+{"testID":7,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2980}
+{"test":{"id":8,"name":"cached AI tasks stay intact but cannot be consumed or refilled","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":168,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2980}
+{"testID":8,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2987}
+{"test":{"id":9,"name":"local companion explanation remains available without HTTP","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":213,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2987}
+{"testID":9,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2993}
+{"test":{"id":10,"name":"test approval is scoped and only authorizes numeric HTTP loopback","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":226,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_candidate_test.dart"},"type":"testStart","time":2993}
+{"testID":10,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2995}
+{"suite":{"id":11,"platform":"vm","path":"/tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"suite","time":3006}
+{"test":{"id":12,"name":"loading /tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart","suiteID":11,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":3006}
+
+[{"event":"test.startedProcess","params":{"vmServiceUri":null}}]
+{"testID":12,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":3520}
+{"group":{"id":13,"suiteID":11,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":3520}
+{"test":{"id":14,"name":"chat rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3520}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3561}
+{"test":{"id":15,"name":"health rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3561}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3574}
+{"test":{"id":16,"name":"warmup rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3574}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3579}
+{"test":{"id":17,"name":"smoke rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3579}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3586}
+{"test":{"id":18,"name":"tasks rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3586}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3594}
+{"test":{"id":19,"name":"speech rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3594}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3602}
+{"test":{"id":20,"name":"speech-status rejects redirects and forces DIRECT","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":24,"root_column":5,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3602}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3606}
+{"test":{"id":21,"name":"test approval cannot contact an external provider","suiteID":11,"groupIDs":[13],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///tmp/lumo-release-a-20261130/host/test/support/authorized_loopback_transport.dart","root_line":92,"root_column":3,"root_url":"file:///tmp/lumo-release-a-20261130/host/test/external_service_transport_confinement_test.dart"},"type":"testStart","time":3606}
+{"testID":21,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3609}
+{"suite":{"id":22,"platform":"vm","path":"/tmp/lumo-release-a-20261130/host/test/external_service_candidate_widget_test.dart"},"type":"suite","time":3617}
+{"test":{"id":23,"name":"loading /tmp/lumo-release-a-20261130/host/test/external_service_candidate_widget_test.dart","suiteID":22,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":3617}
+{"testID":23,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":70208}
+{"suite":{"id":24,"platform":"vm","path":"/tmp/lumo-release-a-20261130/host/test/ai_health_regression_test.dart"},"type":"suite","time":70208}
+{"test":{"id":25,"name":"loading /tmp/lumo-release-a-20261130/host/test/ai_health_regression_test.dart","suiteID":24,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":70208}

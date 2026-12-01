@@ -1,0 +1,373 @@
+{
+  "schema": "lumo.game-route-source-audit/v1",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+  "complete_git_tree_entries": 11602,
+  "complete_git_file_entries": 10243,
+  "native_production_scripts_read": 574,
+  "main_entry_count": 18,
+  "direct_entry_routes": [
+    {
+      "host_id": "kart",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/kart_island.tscn",
+      "scene_git_blob": "f03cdb78a6c8c800deed68f0fc214b4cb61167af",
+      "scene_references": [
+        {
+          "path": "scripts/games/kart_island.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "jump",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/jump_islands.tscn",
+      "scene_git_blob": "9de73bf90c146636445c5c413d4bfd2fc8688538",
+      "scene_references": [
+        {
+          "path": "scripts/games/jump_islands.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "run",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/lumo_run.tscn",
+      "scene_git_blob": "17635fbd78fdc9538662f970651210f5cca59ec1",
+      "scene_references": [
+        {
+          "path": "scripts/games/run/lumo_run.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "skypost",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/sky_post.tscn",
+      "scene_git_blob": "b9ff93d1132868115a241afa195faad973face2b",
+      "scene_references": [
+        {
+          "path": "scripts/games/skypost/sky_post.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "puzzle",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/puzzle_world.tscn",
+      "scene_git_blob": "442de0c1a5c6a286c50e9a39beec1bddffac90f1",
+      "scene_references": [
+        {
+          "path": "scripts/creative/puzzle_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "build",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/build_world.tscn",
+      "scene_git_blob": "9593496a277d1ee66fc0e75955af220413fe60b6",
+      "scene_references": [
+        {
+          "path": "scripts/creative/build_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "settlement",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/build_settlement_world.tscn",
+      "scene_git_blob": "63d7fc122c5044fe2cfad555f79e8cd405431f0c",
+      "scene_references": [
+        {
+          "path": "scripts/creative/build_settlement_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "rhythm",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/rhythm_world.tscn",
+      "scene_git_blob": "c496b9ccdff96076e3d51ad792dc2f030671a9c0",
+      "scene_references": [
+        {
+          "path": "scripts/creative/rhythm_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "treasure",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/treasure_world.tscn",
+      "scene_git_blob": "21d837290cd35c21946207967ef53645fbc97f86",
+      "scene_references": [
+        {
+          "path": "scripts/creative/treasure_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "world",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/creative/lumo_world.tscn",
+      "scene_git_blob": "e551dad87287b960c2fa5c3c96df96a54cbb86ac",
+      "scene_references": [
+        {
+          "path": "scripts/creative/lumo_world.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "learning",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/learning/learning_world.tscn",
+      "scene_git_blob": "8172a47e12eb872d94815cfd770161553b70006f",
+      "scene_references": [
+        {
+          "path": "scripts/lumo_next/learning_world_next.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "cards",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/cards_table.tscn",
+      "scene_git_blob": "998346a881c54ebaf3c1f6656b2ffad2fe287574",
+      "scene_references": [
+        {
+          "path": "scripts/games/cards/cards_table.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "connect_four",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/connect_four_table.tscn",
+      "scene_git_blob": "e1c14734e2bde85fd9852db3d8ef20f4cd0ca24d",
+      "scene_references": [
+        {
+          "path": "scripts/games/connect_four/connect_four_table.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "games",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/game_hub.tscn",
+      "scene_git_blob": "9288feb85c85d6226424f2c720cac355bb664071",
+      "scene_references": [
+        {
+          "path": "scripts/games/game_hub.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "memory",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/memory_table.tscn",
+      "scene_git_blob": "95a6a9f9055b3df6dc31e6c36e7cc38e10fb04c8",
+      "scene_references": [
+        {
+          "path": "scripts/games/memory/memory_table.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "quiz",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/quiz_studio.tscn",
+      "scene_git_blob": "7b674ff774f5cd05120472949dffc1b5c37cea8a",
+      "scene_references": [
+        {
+          "path": "scripts/games/quiz/quiz_studio.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "chess",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/chess_table.tscn",
+      "scene_git_blob": "707d498d5a6e3510ee6599330590a7df210838bf",
+      "scene_references": [
+        {
+          "path": "scripts/games/chess/chess_table.gd",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    },
+    {
+      "host_id": "stars",
+      "native_host_accepts": true,
+      "native_boot_accepts": true,
+      "scene": "scenes/games/star_collect.tscn",
+      "scene_git_blob": "f6b6df930a5eb1e840128a2f9088d3d61b1daab4",
+      "scene_references": [
+        {
+          "path": "scripts/games/star_collect_game.gd",
+          "present_in_complete_git_tree": true
+        },
+        {
+          "path": "scenes/characters/lumo/lumo_character.tscn",
+          "present_in_complete_git_tree": true
+        }
+      ]
+    }
+  ],
+  "flutter_canonical_portals": [
+    {
+      "identity": "world",
+      "kind": "nativeScene",
+      "target": "world"
+    },
+    {
+      "identity": "logic",
+      "kind": "flutterScreen",
+      "target": "LogicGamesScreen"
+    },
+    {
+      "identity": "memory",
+      "kind": "flutterScreen",
+      "target": "LumoMemoryScreen"
+    },
+    {
+      "identity": "cards",
+      "kind": "nativeScene",
+      "target": "cards"
+    },
+    {
+      "identity": "puzzle",
+      "kind": "nativeScene",
+      "target": "puzzle"
+    },
+    {
+      "identity": "jumpRun",
+      "kind": "nativeScene",
+      "target": "run"
+    },
+    {
+      "identity": "rhythm",
+      "kind": "nativeScene",
+      "target": "rhythm"
+    },
+    {
+      "identity": "chess",
+      "kind": "nativeScene",
+      "target": "chess"
+    },
+    {
+      "identity": "skypost",
+      "kind": "nativeScene",
+      "target": "skypost"
+    },
+    {
+      "identity": "stars",
+      "kind": "nativeScene",
+      "target": "stars"
+    },
+    {
+      "identity": "kart",
+      "kind": "nativeScene",
+      "target": "kart"
+    },
+    {
+      "identity": "connectFour",
+      "kind": "flutterScreen",
+      "target": "LumoConnectFourScreen"
+    },
+    {
+      "identity": "quizShow",
+      "kind": "flutterScreen",
+      "target": "QuizShowContent"
+    }
+  ],
+  "hub_destinations": [
+    "kart",
+    "settlement",
+    "jump",
+    "run",
+    "skypost",
+    "puzzle",
+    "treasure",
+    "world",
+    "rhythm",
+    "build",
+    "stars"
+  ],
+  "only_scene_navigation_sites": [
+    {
+      "path": "scripts/app/scene_router.gd",
+      "line": 4,
+      "text": "## Verhindert dass irgendwo im Code direkt `change_scene_to_file()` mit"
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "line": 24,
+      "text": "\"games\": \"res://scenes/games/game_hub.tscn\","
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "line": 81,
+      "text": "var error := get_tree().change_scene_to_packed(scene)"
+    },
+    {
+      "path": "scripts/app/scene_router.gd",
+      "line": 121,
+      "text": "get_tree().call_deferred(\"change_scene_to_file\", path)"
+    }
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "id": "hub-world-school-session",
+      "state": "implemented_in_separate_frozen_host_native_patch; Flutter/full native/Android still open",
+      "evidence": "hub-world-original-reproduction.json",
+      "details": "Original games session cannot return a World mission. Dedicated caller-bound handoff now reuses the established Flutter World entry."
+    }
+  ],
+  "scope_limits": [
+    "Git source membership and small original scene files only; resource bytes not fully downloaded here",
+    "Actual final PCK/APK membership and Android playability untested",
+    "No performance, audio, graphics or all-game completion assertion",
+    "Embedded non-hub games return through SceneRouter/HostBridge to Flutter; goto_loaded is only called by app_boot. No regular kart/run initial path to native hub found."
+  ],
+  "source_bytes_sha256": {
+    "original_MainActivity": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+    "original_SceneRouter": "eb597e095a07d4c0a1ffb642293716df4986165dbfe4576c6b84a47b1b3df9b1",
+    "original_HostBridge": "b48850100f279c6de881f87793f91a566293f6af5de0d160c9ee6990779e6820",
+    "original_Boot": "b705bd74b937526b412fcaa97b0bb755e038a6d0e12e6936856741252000053b",
+    "Flutter_routes": "7b564b4a425bbaa4607bd8f52094af7c2db3f8623c4859d82bad051cf7814d25"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "lumo.independent-git-helper-tests/v1",
+  "reviewer": "/root/games_integration_audit",
+  "source_commit": "6025663aac908667c3d4c58d0caf6af54eb5130e",
+  "source_tree": "eefa9da61f05600140c449936a819763eaa3f9dc",
+  "integration_parents": [
+    "54b775611e300e3b07b62a0815da434aa6c0aff0",
+    "6025663aac908667c3d4c58d0caf6af54eb5130e"
+  ],
+  "execution_scope": "Complete unchanged helper files materialized from the source commit; temporary local Git fixtures; no full repository runtime/build test.",
+  "helper_files": [
+    {
+      "path": "tools/ci/git_identity_guard.py",
+      "git_blob": "e658a52bcf4c8b638cdd3059073db47c81e0b07b",
+      "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42",
+      "bytes": 4745
+    },
+    {
+      "path": "tools/ci/git_transport.py",
+      "git_blob": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2",
+      "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d",
+      "bytes": 14371
+    },
+    {
+      "path": "tools/ci/local_first_bridge/README.md",
+      "git_blob": "4d3d6438cf61364729839873c9514ed73a9cb128",
+      "sha256": "26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507",
+      "bytes": 990
+    },
+    {
+      "path": "tools/ci/local_first_bridge/git_bridge.py",
+      "git_blob": "508af90d00a21340e8d9e9de815a76df02ff6b42",
+      "sha256": "1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148",
+      "bytes": 10957
+    },
+    {
+      "path": "tools/ci/local_first_bridge/test_git_bridge.py",
+      "git_blob": "035e5eaabbf60d72b870049715fa3ff571e25139",
+      "sha256": "0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c",
+      "bytes": 5114
+    },
+    {
+      "path": "tools/ci/local_first_handoff.py",
+      "git_blob": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4",
+      "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de",
+      "bytes": 7181
+    },
+    {
+      "path": "tools/ci/test_git_transport.py",
+      "git_blob": "843415074146d4fa7ada66e1a6da369da1b957da",
+      "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e",
+      "bytes": 9503
+    },
+    {
+      "path": "tools/ci/test_local_first_handoff.py",
+      "git_blob": "6317ec0fc470cceef0cec66594b77d93ec049019",
+      "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127",
+      "bytes": 9935
+    }
+  ],
+  "suites": [
+    {
+      "suite": "transport",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ci",
+        "-p",
+        "test_git_transport.py",
+        "-v"
+      ],
+      "tests_passed": 15,
+      "exit_code": 0,
+      "wall_seconds": 1.225,
+      "raw_log": "transport-independent-tests.log",
+      "raw_log_sha256": "ba26b15fdadddb5778e70ce2c738409c40d36c9a68bbf55a3627c0cdcd4d15e1"
+    },
+    {
+      "suite": "handoff",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ci",
+        "-p",
+        "test_local_first_handoff.py",
+        "-v"
+      ],
+      "tests_passed": 15,
+      "exit_code": 0,
+      "wall_seconds": 1.311,
+      "raw_log": "handoff-independent-tests.log",
+      "raw_log_sha256": "c517238163a42883d8702fd30f43e1834aa3695b7a28e6248dc9fecd28035b62"
+    },
+    {
+      "suite": "vendor",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/ci/local_first_bridge",
+        "-p",
+        "test_git_bridge.py",
+        "-v"
+      ],
+      "tests_passed": 9,
+      "exit_code": 0,
+      "wall_seconds": 0.774,
+      "raw_log": "vendor-independent-tests.log",
+      "raw_log_sha256": "516f21e8adb2763dcd3f4cf4126bce3035fe43f153b5c712671f9c36abd51944"
+    }
+  ],
+  "tests_passed": 39,
+  "tests_skipped": 0,
+  "historical_product_artifacts_revalidated": false,
+  "full_merged_native_suite_executed": false,
+  "android_acceptance": false,
+  "release_accepted": false
+}

@@ -1,3 +1,21 @@
+# Aktuell: LUMO Final Release – integrierte Teillieferung, 30.11.2026
+
+Host-PR579 enthält die gemeinsame Lern-/Tutor-/Sicherheits-/Worldquelle
+`f4e5fa752a4d7b5a203338e17d4aed5c56003ce7` und die nachfolgende
+Continuity-Zusammenführung `852e00b624536a0047e48f07ae83f50e23d2b1ef`.
+Native-PR251 steht auf `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`.
+Der Hostpin bleibt bis zum neuen vollständig geprüften nativen PCK unverändert.
+
+**Keine neue APK/AAB, keine Storefreigabe.** Begrenzte JVM-, Godot-,
+Git-Helfer-, Lern- und Policyprüfungen sind gesichert. Die integrierte
+Flutter-Abnahme endet am dokumentierten Compiler-SIGKILL; einzelne erfolgreiche
+Fälle sind kein Gesamt-PASS. Quellen und alle fehlgeschlagenen Versuche bleiben
+erhalten. [Aktueller vollständiger Status](docs/release/2026-11-30/team-a/RELEASE_READINESS.md)
+und [Wiederaufnahme](docs/release/2026-11-30/team-a/HANDOFF.md).
+Die folgenden älteren Abschnitte sind historische Stände, keine Freigabe dieses Kandidaten.
+
+---
+
 # Aktueller Konfliktabgleich · Ziel76560 · 30.11.2026
 
 PR565 wird gegen genau `76560d1d3212a1c2eb505922853b53a4ed36272e` mit dem Elternstand `485e0cd2634899e494359b5d9bf22f9e018b1b6f` zusammengeführt. Zusätzliche Abschluss-/Belegschutzregeln sind übernommen; sämtliche13 Pflichtbereiche, Native-Pinfcf, Version2108, Requests32/88 und `publish:false` bleiben erhalten. Nach Auflösung bestanden75 gezielte lokale Regressionen. Produktpfade `lib/`, `android/`, `assets/`, Pubspec und finaler Godot-Pin sind bytegleich zum Elternstand485e.
@@ -1518,3 +1536,14 @@ The unified workflow now requires the existing full Flutter, legacy-native, 2014
 Publication is restricted to this same-repository pull request after build, Android tour and update jobs succeed. It rechecks the actual ARM64 manifest, certificate, native source, APK hash and source-bound emulator evidence. It creates the immutable `coachpreview-build-2017` prerelease; an existing matching release can only be verified, never replaced. The final public APK is downloaded without authentication and compared byte-for-byte by size and SHA-256 before its link is accepted.
 
 At this handoff there is **no newly built APK for `1d5c5cb` and no 2017 public download receipt**. Previous intermediate sources remain visually rejected; the cancelled c0ff update artifact is a partial record, not a successful upgrade result. The public test key, emulator acceptance and physical-device performance are distinct claims. Main and older published APKs remain unchanged.
+
+
+---
+
+## Team B – geprüfte Lern-/Tutor-Teillieferung · 30.11.2026
+
+[PR #578](https://github.com/Ullmann27/lumo-lernen/pull/578) ergänzt auf der Basis von PR #575 insgesamt 145 lokale Führungen: 238 von 238 vorhandenen Klassen-/Fach-/Einheitskombinationen sind erreichbar. Originale 93 Führungen, neun bisherige Modelle, Schreibtrainer und Journal bleiben erhalten. Hinzu kommen sieben Sprachmodelle, die vorhandene Baby-Lumo-Figur mit seitengebundener Sprache, lokale Lehrerbilder und konkret geprüfte Rechen-/Sicherheits-/Freigabe-/Audiobesitzkorrekturen.
+
+Der eingefrorene Produktcommit ist 34a9a3eda60d5a807db025509e1305eb6308a82e, Tree c74b152d50a4cd18d23c3325ae38fd22b058430b. Der gemeinsame Schlusslauf besteht 140 Tests in 21 Dateien ohne Fehler oder Skips; 1.869 gehashte Inputs blieben unverändert. Separate Fachproben und echte Flutter-Rasterbilder sind erhalten. Die nachfolgenden Beleg-/Dokumentcommits ändern keine Produktdateien.
+
+Team A führt unter [PR #579](https://github.com/Ullmann27/lumo-lernen/pull/579) die gemeinsame technische Integration fort. Neue APK/AAB, Android-/GitLab-/Signatur-/Storeabnahme sind hier nicht behauptet. Providerangaben, wesentliche einzelne Medienrechte und öffentliche Datenschutzangaben bleiben konkret offen. [Vollständige Übergabe](docs/release/2026-11-30/team-b/HANDOFF.md) · [Prüfnachweise](docs/release/2026-11-30/team-b/EVIDENCE.md) · [Storeunterlagen](docs/release/2026-11-30/team-b/store/README.md).

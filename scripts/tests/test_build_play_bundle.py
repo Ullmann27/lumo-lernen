@@ -23,7 +23,11 @@ import os
 from pathlib import Path
 def record(tool, args):
     with Path(os.environ["PLAY_TEST_EVENTS"]).open("a") as handle:
-        handle.write(json.dumps({"tool": tool, "args": args}) + "\n")
+        handle.write(json.dumps({
+            "tool": tool, "args": args,
+            "bot": os.environ.get("BOT"),
+            "analytics": os.environ.get("FLUTTER_SUPPRESS_ANALYTICS"),
+        }) + "\n")
 '''
 
 PYTHON_TOOL = r'''
@@ -93,8 +97,8 @@ from support import record
 name = Path(__file__).name
 args = sys.argv[1:]
 record(name, args)
-if name == "prepare_android.py" and args != ["--distribution", "play"]:
-    raise SystemExit("the builder did not select Play")
+if name == "prepare_android.py" and args != ["--distribution", os.environ.get("PLAY_TEST_DISTRIBUTION", "play")]:
+    raise SystemExit("the builder did not select the expected store")
 if name == "prepare_launcher_icons.py":
     if len(args) != 2 or args[0] != "--report-dir":
         raise SystemExit("expected a separate launcher report directory")
@@ -102,9 +106,16 @@ if name == "prepare_launcher_icons.py":
     report.write_text(json.dumps({"scope": "launcher orchestration fixture"}))
 if name == "export_embedded_game.py":
     repo = Path(args[args.index("--repo") + 1])
-    if repo.exists():
-        raise SystemExit("native staging must be fresh")
-    repo.mkdir()
+    if "--native-candidate" in args:
+        candidate = Path(args[args.index("--native-candidate") + 1])
+        if not repo.is_dir() or not candidate.is_dir() or "--godot" in args:
+            raise SystemExit("candidate import needs existing read-only inputs")
+        if os.environ.get("PLAY_TEST_NATIVE_FAIL") == "1":
+            raise SystemExit(43)
+    else:
+        if repo.exists():
+            raise SystemExit("native staging must be fresh")
+        repo.mkdir()
 '''
 
 VERIFIER_TOOL = r'''
@@ -120,8 +131,11 @@ parser.add_argument("bundle", nargs="?")
 parser.add_argument("--preflight", action="store_true")
 parser.add_argument("--bundletool", required=True)
 parser.add_argument("--output-json")
+parser.add_argument("--distribution", choices=("play", "samsung"), default="play")
 args = parser.parse_args()
 record("preflight" if args.preflight else "verify", sys.argv[1:])
+if args.distribution != os.environ.get("PLAY_TEST_DISTRIBUTION", "play"):
+    raise SystemExit("verifier did not receive the selected store")
 if args.preflight:
     if args.bundle or args.output_json:
         raise SystemExit("invalid preflight call")
@@ -134,6 +148,7 @@ else:
     report.write_text(json.dumps({
         "scope": "Orchestration fixture only: no real AAB or signing",
         "bundle": args.bundle,
+        "distribution": args.distribution,
     }))
     if os.environ.get("PLAY_TEST_VERIFY_FAIL") == "1":
         raise SystemExit(41)
@@ -189,7 +204,7 @@ class PlayBundleBuilderTest(unittest.TestCase):
 
     def invoke(self, extra=(), *, environment=None, output=True, raw=None):
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("LUMO_PLAY_", "PLAY_TEST_"))
+               if not key.startswith(("LUMO_PLAY_", "LUMO_SAMSUNG_", "PLAY_TEST_"))
                and key not in ("LUMO_BUILD_NUMBER", "LUMO_VERSION_NAME")}
         env.update(
             PATH=str(self.bin) + os.pathsep + env.get("PATH", ""),
@@ -215,6 +230,23 @@ class PlayBundleBuilderTest(unittest.TestCase):
             return []
         return [json.loads(line) for line in self.log.read_text().splitlines()]
 
+    def candidate_inputs(self):
+        native = self.directory / "native source with spaces"
+        candidate = self.directory / "verified candidate with spaces"
+        native.mkdir()
+        candidate.mkdir()
+        (native / "preserved.txt").write_bytes(b"caller-owned native source\n")
+        (candidate / "preserved.txt").write_bytes(b"caller-owned native candidate\n")
+        return native, candidate
+
+    def assert_candidate_inputs_preserved(self, native, candidate):
+        self.assertEqual(list(native.iterdir()), [native / "preserved.txt"])
+        self.assertEqual(list(candidate.iterdir()), [candidate / "preserved.txt"])
+        self.assertEqual((native / "preserved.txt").read_bytes(),
+                         b"caller-owned native source\n")
+        self.assertEqual((candidate / "preserved.txt").read_bytes(),
+                         b"caller-owned native candidate\n")
+
     def assert_no_preparation(self):
         for name in ("android", "dist"):
             self.assertFalse((self.repo / name).exists(), name)
@@ -227,6 +259,283 @@ class PlayBundleBuilderTest(unittest.TestCase):
         self.assertEqual([event["tool"] for event in self.events()], ["preflight"])
         self.assert_no_preparation()
         self.assertFalse((self.repo / "build").exists())
+
+    def test_samsung_reuses_candidate_pipeline_with_separate_channel_and_outputs(self):
+        native, candidate = self.candidate_inputs()
+        (self.bin / 'godot').unlink()
+        result = self.invoke(extra=(
+            '--distribution', 'samsung', '--native-candidate', str(candidate),
+            '--godot-source', str(native),
+        ), environment={'PLAY_TEST_DISTRIBUTION': 'samsung'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        events = self.events()
+        self.assertEqual(events[0]['tool'], 'preflight')
+        for event in events:
+            if event['tool'] in ('preflight', 'prepare_android.py', 'verify'):
+                index = event['args'].index('--distribution')
+                self.assertEqual(event['args'][index + 1], 'samsung')
+        exports = [event for event in events if event['tool'] == 'export_embedded_game.py']
+        self.assertEqual(len(exports), 1)
+        self.assertEqual(exports[0]['args'], ['--repo', str(native),
+                                             '--native-candidate', str(candidate)])
+        self.assert_candidate_inputs_preserved(native, candidate)
+        self.assertTrue((self.output / 'Lumo-Lernen-Samsung.aab').is_file())
+        report = json.loads((self.output / 'SAMSUNG-BUNDLE-PROVENANCE.json').read_text())
+        self.assertEqual(report['distribution'], 'samsung')
+        self.assertEqual(Path(report['bundle']).name, 'Lumo-Lernen-Samsung.aab')
+        self.assertFalse((self.output / 'Lumo-Lernen-Play.aab').exists())
+        self.assertFalse((self.output / 'PLAY-BUNDLE-PROVENANCE.json').exists())
+        self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_samsung_failure_stages_preserve_inputs_and_do_not_leave_success_evidence(self):
+        for flag, exit_code in (('PLAY_TEST_PREFLIGHT_FAIL', 37),
+                                ('PLAY_TEST_NATIVE_FAIL', 43),
+                                ('PLAY_TEST_BUILD_FAIL', 23),
+                                ('PLAY_TEST_VERIFY_FAIL', 41)):
+            with self.subTest(flag=flag):
+                other = type(self)('runTest')
+                try:
+                    other.setUp()
+                    native, candidate = other.candidate_inputs()
+                    result = other.invoke(extra=(
+                        '--distribution', 'samsung', '--native-candidate', str(candidate),
+                        '--godot-source', str(native),
+                    ), environment={'PLAY_TEST_DISTRIBUTION': 'samsung', flag: '1'})
+                    self.assertEqual(result.returncode, exit_code, result.stdout + result.stderr)
+                    self.assertFalse((other.output / 'SAMSUNG-BUNDLE-PROVENANCE.json').exists())
+                    self.assertFalse((other.output / 'PLAY-BUNDLE-PROVENANCE.json').exists())
+                    other.assert_candidate_inputs_preserved(native, candidate)
+                    self.assertEqual(list(other.work.iterdir()), [])
+                    if flag == 'PLAY_TEST_PREFLIGHT_FAIL':
+                        self.assertEqual([event['tool'] for event in other.events()], ['preflight'])
+                        other.assert_no_preparation()
+                finally:
+                    other.doCleanups()
+
+    def test_samsung_default_output_name_is_separate_and_distribution_is_not_inferred(self):
+        result = self.invoke(extra=('--distribution', 'samsung'), output=False,
+                             environment={'PLAY_TEST_DISTRIBUTION': 'samsung'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        outputs = list((self.repo / 'dist').iterdir())
+        self.assertEqual(len(outputs), 1)
+        self.assertTrue(outputs[0].name.startswith('samsung-'))
+        self.assertTrue((outputs[0] / 'SAMSUNG-BUNDLE-PROVENANCE.json').is_file())
+
+    def test_invalid_or_duplicate_store_options_stop_before_preflight(self):
+        for extra in (('--distribution',), ('--distribution', 'unknown'),
+                      ('--distribution', 'Samsung'),
+                      ('--distribution', 'play', '--distribution', 'samsung'),
+                      ('--distribution', 'samsung', '--distribution', 'samsung')):
+            with self.subTest(extra=extra):
+                result = self.invoke(extra=extra)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.events(), [])
+                self.assert_no_preparation()
+
+    def test_all_flutter_commands_disable_metadata_detection_and_analytics(self):
+        result = self.invoke(environment={
+            "BOT": "false", "FLUTTER_SUPPRESS_ANALYTICS": "false",
+        })
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        flutter = [event for event in self.events() if event["tool"] == "flutter"]
+        self.assertEqual([event["args"][0] for event in flutter],
+                         ["config", "create", "pub", "build"])
+        for event in flutter:
+            self.assertEqual((event["bot"], event["analytics"]), ("true", "true"))
+
+    def test_relative_candidate_inputs_are_imported_without_an_engine_or_private_clone(self):
+        native, candidate = self.candidate_inputs()
+        (self.bin / "godot").unlink()
+        result = self.invoke(extra=(
+            "--godot-source", native.name, "--native-candidate", candidate.name,
+        ))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        exports = [event for event in self.events()
+                   if event["tool"] == "export_embedded_game.py"]
+        self.assertEqual(len(exports), 1)
+        self.assertEqual(exports[0]["args"], [
+            "--repo", str(native), "--native-candidate", str(candidate),
+        ])
+        self.assert_candidate_inputs_preserved(native, candidate)
+        self.assertEqual(list(self.work.iterdir()), [])
+        self.assertEqual(self.events()[-1]["tool"], "verify")
+
+    def test_native_import_rejection_stops_build_without_fallback_and_preserves_inputs(self):
+        native, candidate = self.candidate_inputs()
+        result = self.invoke(extra=(
+            "--native-candidate", str(candidate), "--godot-source", str(native),
+        ), environment={"PLAY_TEST_NATIVE_FAIL": "1"})
+        self.assertEqual(result.returncode, 43, result.stdout + result.stderr)
+        events = self.events()
+        self.assertEqual(sum(event["tool"] == "export_embedded_game.py"
+                             for event in events), 1)
+        self.assertNotIn("verify", [event["tool"] for event in events])
+        self.assertFalse(any(event["tool"] == "flutter"
+                             and event["args"][0] in ("pub", "build")
+                             for event in events))
+        self.assertFalse((self.output / "PLAY-BUNDLE-PROVENANCE.json").exists())
+        self.assert_candidate_inputs_preserved(native, candidate)
+        self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_candidate_preflight_and_build_failures_preserve_caller_inputs(self):
+        for flag, exit_code in (("PLAY_TEST_PREFLIGHT_FAIL", 37),
+                                ("PLAY_TEST_BUILD_FAIL", 23)):
+            with self.subTest(flag=flag):
+                other = type(self)("runTest")
+                try:
+                    other.setUp()
+                    native, candidate = other.candidate_inputs()
+                    result = other.invoke(extra=(
+                        "--native-candidate", str(candidate),
+                        "--godot-source", str(native),
+                    ), environment={flag: "1"})
+                    self.assertEqual(result.returncode, exit_code, result.stderr)
+                    other.assert_candidate_inputs_preserved(native, candidate)
+                    if flag == "PLAY_TEST_PREFLIGHT_FAIL":
+                        self.assertEqual([event["tool"] for event in other.events()],
+                                         ["preflight"])
+                        other.assert_no_preparation()
+                    self.assertFalse((other.output / "PLAY-BUNDLE-PROVENANCE.json").exists())
+                    self.assertEqual(list(other.work.iterdir()), [])
+                finally:
+                    other.doCleanups()
+
+    def test_invalid_candidate_options_stop_before_preflight(self):
+        native, candidate = self.candidate_inputs()
+        pair = ["--godot-source", str(native), "--native-candidate", str(candidate)]
+        cases = [
+            ["--godot-source"], ["--native-candidate"],
+            ["--godot-source", str(native)], ["--native-candidate", str(candidate)],
+            pair + ["--godot-source", str(native)],
+            pair + ["--native-candidate", str(candidate)],
+            pair + ["--godot", str(self.bin / "godot")],
+            ["--godot-source", str(native / "missing"),
+             "--native-candidate", str(candidate)],
+            ["--godot-source", str(native),
+             "--native-candidate", str(candidate / "preserved.txt")],
+            ["--godot-source", str(native) + "\n",
+             "--native-candidate", str(candidate)],
+        ]
+        for extra in cases:
+            with self.subTest(extra=extra):
+                result = self.invoke(extra=extra)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.events(), [])
+                self.assert_no_preparation()
+                self.assert_candidate_inputs_preserved(native, candidate)
+
+    def test_candidate_inputs_cannot_contain_output_or_private_staging(self):
+        native, candidate = self.candidate_inputs()
+        pair = ["--godot-source", str(native), "--native-candidate", str(candidate)]
+        for protected in (native, candidate):
+            with self.subTest(protected=protected):
+                result = self.invoke(raw=["--bundletool", str(self.bundletool),
+                                          "--output-dir", str(protected / "new-output"), *pair])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.events(), [])
+                self.assert_no_preparation()
+                self.assert_candidate_inputs_preserved(native, candidate)
+                result = self.invoke(extra=pair, environment={"TMPDIR": str(protected)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.events(), [])
+                self.assert_no_preparation()
+                self.assert_candidate_inputs_preserved(native, candidate)
+
+    def test_native_inputs_inside_host_are_rejected_even_through_symlink_aliases(self):
+        for option in ('--godot-source', '--native-candidate'):
+            for directory in ('android', 'build'):
+                for alias in (False, True):
+                    with self.subTest(option=option, directory=directory, alias=alias):
+                        other = type(self)('runTest')
+                        try:
+                            other.setUp()
+                            native, candidate = other.candidate_inputs()
+                            internal = other.repo / directory
+                            internal.mkdir()
+                            sentinel = internal / 'caller-owned.txt'
+                            sentinel.write_bytes(b'preserve this original input\n')
+                            supplied = internal
+                            if alias:
+                                supplied = other.directory / 'input-alias'
+                                supplied.symlink_to(internal, target_is_directory=True)
+                            choices = {'--godot-source': native,
+                                       '--native-candidate': candidate}
+                            choices[option] = supplied
+                            extra = [value for key, path in choices.items()
+                                     for value in (key, str(path))]
+                            result = other.invoke(extra=extra)
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertEqual(other.events(), [])
+                            self.assertFalse(other.output.exists())
+                            self.assertEqual(list(internal.iterdir()), [sentinel])
+                            self.assertEqual(sentinel.read_bytes(),
+                                             b'preserve this original input\n')
+                            other.assert_candidate_inputs_preserved(native, candidate)
+                            self.assertEqual(list(other.work.iterdir()), [])
+                        finally:
+                            other.doCleanups()
+
+    def test_existing_generated_output_aliases_stop_before_preflight(self):
+        cases = (
+            ('build', 'candidate'),
+            ('build/app', 'candidate'),
+            ('android', 'native'),
+            ('android/app/src/main/assets', 'candidate'),
+            ('android/app/build.gradle.kts', 'native_file'),
+            ('build-proof', 'native'),
+            ('build-proof/NATIVE-CANDIDATE-IMPORT.json', 'candidate_file'),
+            ('.dart_tool', 'candidate'),
+            ('.dart_tool/package_config.json', 'native_file'),
+            ('.flutter-plugins', 'native_file'),
+            ('.flutter-plugins-dependencies', 'candidate_file'),
+            ('.packages', 'native_file'),
+            ('.metadata', 'candidate_file'),
+            ('build/unrelated/broken-link', 'missing'),
+            ('android', 'missing'),
+            ('dist', 'candidate'),
+        )
+        for relative, kind in cases:
+            with self.subTest(relative=relative, kind=kind):
+                other = type(self)('runTest')
+                try:
+                    other.setUp()
+                    native, candidate = other.candidate_inputs()
+                    targets = {
+                        'native': native, 'candidate': candidate,
+                        'native_file': native / 'preserved.txt',
+                        'candidate_file': candidate / 'preserved.txt',
+                        'missing': candidate / 'does-not-exist',
+                    }
+                    link = other.repo / relative
+                    link.parent.mkdir(parents=True, exist_ok=True)
+                    target = targets[kind]
+                    link.symlink_to(target, target_is_directory=target.is_dir())
+                    result = other.invoke(extra=(
+                        '--native-candidate', str(candidate),
+                        '--godot-source', str(native),
+                    ), output=relative != 'dist')
+                    self.assertNotEqual(result.returncode, 0, result.stdout)
+                    self.assertIn('generated build paths must not contain symbolic links',
+                                  result.stderr)
+                    self.assertEqual(other.events(), [])
+                    self.assertFalse(other.output.exists())
+                    self.assertEqual(list(other.work.iterdir()), [])
+                    self.assertTrue(link.is_symlink())
+                    self.assertEqual(link.readlink(), target)
+                    other.assert_candidate_inputs_preserved(native, candidate)
+                finally:
+                    other.doCleanups()
+
+    def test_fresh_export_also_rejects_output_aliases_before_preflight(self):
+        native, candidate = self.candidate_inputs()
+        (self.repo / 'build').mkdir()
+        (self.repo / 'build/app').symlink_to(candidate, target_is_directory=True)
+        result = self.invoke()
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn('generated build paths must not contain symbolic links', result.stderr)
+        self.assertEqual(self.events(), [])
+        self.assert_no_preparation()
+        self.assert_candidate_inputs_preserved(native, candidate)
 
     def test_invalid_arguments_do_not_reach_preflight(self):
         cases = [

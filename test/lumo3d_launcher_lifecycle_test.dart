@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/core/lumo_external_service_policy.dart';
 import 'package:lumo_lernen/features/lumo3d/lumo3d_launcher.dart';
 
 const _bridge = MethodChannel('lumo_lernen/bridge');
@@ -90,12 +92,13 @@ void main() {
 
   setUp(() {
     calls.clear();
-    SharedPreferences.setMockInitialValues({'lumo_3d_save_salt_v1': 'lifecycle-test-salt'});
+    SharedPreferences.setMockInitialValues(
+        {'lumo_3d_save_salt_v1': 'lifecycle-test-salt'});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_bridge, (call) async {
-          calls.add(call);
-          return <String, Object?>{'destination': 'games'};
-        });
+      calls.add(call);
+      return <String, Object?>{'destination': 'games'};
+    });
   });
 
   tearDown(() {
@@ -151,9 +154,9 @@ void main() {
     state.state.stars = 19;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_bridge, (call) {
-          calls.add(call);
-          return returned.future;
-        });
+      calls.add(call);
+      return returned.future;
+    });
     final context = await _mount(tester);
     final result = launchLumo3D(
       context,
@@ -171,12 +174,16 @@ void main() {
     saved.complete();
     await tester.pump();
     expect(calls.single.method, 'launch3D');
-    expect(calls.single.arguments, allOf(
-      containsPair('scene', 'jump'), containsPair('grade', 3),
-      containsPair('subject', 'Deutsch'), containsPair('stars', 27),
-      containsPair('lifetimeStars', greaterThanOrEqualTo(27)),
-      containsPair('soundEnabled', state.state.settings.soundEnabled),
-      containsPair('childKey', matches(r'^p_[0-9a-f]{32}$'))));
+    expect(
+        calls.single.arguments,
+        allOf(
+            containsPair('scene', 'jump'),
+            containsPair('grade', 3),
+            containsPair('subject', 'Deutsch'),
+            containsPair('stars', 27),
+            containsPair('lifetimeStars', greaterThanOrEqualTo(27)),
+            containsPair('soundEnabled', state.state.settings.soundEnabled),
+            containsPair('childKey', matches(r'^p_[0-9a-f]{32}$'))));
     expect(finished, isFalse);
     returned.complete(<String, Object?>{'destination': 'games'});
     await tester.pump();
@@ -289,9 +296,9 @@ void main() {
       final returned = Completer<Map<String, Object?>>();
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_bridge, (call) {
-            calls.add(call);
-            return returned.future;
-          });
+        calls.add(call);
+        return returned.future;
+      });
       final firstContext = await _mount(tester);
       final first = launchLumo3D(firstContext);
       await tester.pump();
@@ -337,8 +344,8 @@ void main() {
   ) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_bridge, (_) async {
-          throw PlatformException(code: 'game_running');
-        });
+      throw PlatformException(code: 'game_running');
+    });
     final context = await _mount(tester);
     expect(await launchLumo3D(context), isFalse);
     await tester.pump();
@@ -347,7 +354,8 @@ void main() {
         .map((text) => text.data ?? '')
         .join(' ');
     expect(notices, contains('bereits'));
-    expect(notices, contains('Details im Elternbereich → Spiel-Startprotokoll'));
+    expect(
+        notices, contains('Details im Elternbereich → Spiel-Startprotokoll'));
     expect(notices, isNot(contains('schließe Lumo')));
   });
 
@@ -356,8 +364,8 @@ void main() {
   ) async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_bridge, (_) async {
-          throw PlatformException(code: 'game_unavailable');
-        });
+      throw PlatformException(code: 'game_unavailable');
+    });
     final context = await _mount(tester);
     expect(await launchLumo3D(context), isFalse);
     await tester.pump();
@@ -366,7 +374,8 @@ void main() {
         .map((text) => text.data ?? '')
         .join(' ');
     expect(notices, contains('Das Spiel konnte nicht starten.'));
-    expect(notices, contains('Details im Elternbereich → Spiel-Startprotokoll'));
+    expect(
+        notices, contains('Details im Elternbereich → Spiel-Startprotokoll'));
   });
 
   launcherTestWidgets('native failure releases lock for a later retry', (
@@ -375,10 +384,10 @@ void main() {
     var fail = true;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_bridge, (call) async {
-          calls.add(call);
-          if (fail) throw PlatformException(code: 'game_unavailable');
-          return <String, Object?>{'destination': 'games'};
-        });
+      calls.add(call);
+      if (fail) throw PlatformException(code: 'game_unavailable');
+      return <String, Object?>{'destination': 'games'};
+    });
     final context = await _mount(tester);
     expect(await launchLumo3D(context), isFalse);
     fail = false;
@@ -406,16 +415,16 @@ void main() {
     (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_bridge, (_) async {
-            throw MissingPluginException('test missing plugin');
-          });
+        throw MissingPluginException('test missing plugin');
+      });
       final context = await _mount(tester);
       expect(await launchLumo3D(context), isFalse);
       expect(tester.takeException(), isNull);
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
-            _bridge,
-            (_) async => <String, Object?>{'destination': 'games'},
-          );
+        _bridge,
+        (_) async => <String, Object?>{'destination': 'games'},
+      );
       expect(await launchLumo3D(context), isTrue);
     },
   );
@@ -434,7 +443,9 @@ void main() {
     expect(find.textContaining('Android-App'), findsOneWidget);
   });
 
-  launcherTestWidgets('kart carries first name, LAN consent and a checked friend ghost', (
+  launcherTestWidgets(
+      'kart keeps manual ghost duels but blocks LAN and profile-name forwarding',
+      (
     tester,
   ) async {
     final state = _ControlledState(() async {});
@@ -443,32 +454,111 @@ void main() {
     final context = await _mount(tester);
     final ghost = 'LUMOGEIST1:${'A' * 40}';
     // Ein Geist gehört nur ins Kart und nur in geprüfter Form.
-    expect(await launchLumo3D(context, scene: 'jump', appState: state, kartFriendGhost: ghost), isFalse);
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: 'http://x'), isFalse);
+    expect(
+        await launchLumo3D(context,
+            scene: 'jump', appState: state, kartFriendGhost: ghost),
+        isFalse);
+    expect(
+        await launchLumo3D(context,
+            appState: state, kartFriendGhost: 'http://x'),
+        isFalse);
     // Ohne Elternfreigabe „Geister-Duell“ startet kein Geist …
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost), isFalse);
+    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost),
+        isFalse);
     expect(calls, isEmpty);
     // … und ein normales Kart-Rennen gibt weder Vornamen noch Freigaben mit.
     expect(await launchLumo3D(context, appState: state), isTrue);
-    expect(calls.single.arguments, allOf(
-      containsPair('scene', 'kart'), containsPair('playerName', ''),
-      containsPair('friendsLan', false), containsPair('friendsGhostShare', false),
-      isNot(contains('kartFriendGhost'))));
+    expect(
+        calls.single.arguments,
+        allOf(
+            containsPair('scene', 'kart'),
+            containsPair('playerName', ''),
+            containsPair('friendsLan', false),
+            containsPair('friendsGhostShare', false),
+            isNot(contains('kartFriendGhost'))));
     calls.clear();
     state.updateSettings(state.state.settings.copyWith(ghostDuelEnabled: true));
-    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost), isTrue);
-    expect(calls.single.arguments, allOf(
-      containsPair('scene', 'kart'), containsPair('playerName', 'Lena'),
-      containsPair('friendsLan', false), containsPair('friendsGhostShare', true),
-      containsPair('kartFriendGhost', ghost),
-      containsPair('kartFriendStart', true)));
+    expect(await launchLumo3D(context, appState: state, kartFriendGhost: ghost),
+        isTrue);
+    expect(
+        calls.single.arguments,
+        allOf(
+            containsPair('scene', 'kart'),
+            containsPair('playerName', ''),
+            containsPair('friendsLan', false),
+            containsPair('friendsGhostShare', true),
+            containsPair('kartFriendGhost', ghost),
+            containsPair('kartFriendStart', true)));
     calls.clear();
     state.updateSettings(state.state.settings
         .copyWith(lanPlayEnabled: true, ghostDuelEnabled: false));
     expect(await launchLumo3D(context, appState: state), isTrue);
-    expect(calls.single.arguments, allOf(
-      containsPair('friendsLan', true), containsPair('playerName', 'Lena'),
-      containsPair('friendsGhostShare', false),
-      isNot(contains('kartFriendGhost'))));
+    expect(
+        calls.single.arguments,
+        allOf(
+            containsPair('friendsLan', false),
+            containsPair('playerName', ''),
+            containsPair('friendsGhostShare', false),
+            isNot(contains('kartFriendGhost'))));
   });
+
+  launcherTestWidgets(
+    'saved online and LAN permissions cannot reopen candidate networking',
+    (tester) async {
+      const savedEndpoint = 'wss://kart.example.test/ws';
+      SharedPreferences.setMockInitialValues({
+        'lumo_3d_save_salt_v1': 'lifecycle-test-salt',
+        'lumo_app_settings_v1': jsonEncode({
+          'kartOnlineEnabled': true,
+          'kartOnlineUrl': savedEndpoint,
+          'lanPlayEnabled': true,
+          'ghostDuelEnabled': false,
+          'voiceEnabled': false,
+        }),
+      });
+      final state = _ControlledState(() async {});
+      addTearDown(state.dispose);
+      await state.ensureSettingsLoaded();
+      state.state.childName = 'Lena';
+      expect(state.state.settings.kartOnlineEnabled, isTrue);
+      expect(state.state.settings.lanPlayEnabled, isTrue);
+      expect(state.state.settings.kartOnlineUrl, savedEndpoint);
+      final context = await _mount(tester);
+
+      expect(await launchLumo3D(context, appState: state), isTrue);
+      expect(
+        await LumoExternalServicePolicy.runLoopbackTransportTest(
+          () => launchLumo3D(context, appState: state),
+        ),
+        isTrue,
+      );
+      expect(calls, hasLength(2));
+      for (final call in calls) {
+        expect(call.method, 'launch3D');
+        expect(
+            call.arguments,
+            allOf(
+              containsPair('scene', 'kart'),
+              containsPair('friendsOnline', false),
+              containsPair('friendsLan', false),
+              containsPair('kartOnlineEndpoint', ''),
+              containsPair('playerName', ''),
+              containsPair('friendsGhostShare', false),
+              isNot(contains('kartFriendGhost')),
+            ));
+      }
+      // The lock is effective without deleting preferences or local profile data.
+      expect(state.state.childName, 'Lena');
+      expect(state.state.settings.kartOnlineEnabled, isTrue);
+      expect(state.state.settings.lanPlayEnabled, isTrue);
+      expect(state.state.settings.kartOnlineUrl, savedEndpoint);
+      final prefs = await SharedPreferences.getInstance();
+      final stored =
+          jsonDecode(prefs.getString('lumo_app_settings_v1')!) as Map;
+      expect(stored['kartOnlineEnabled'], isTrue);
+      expect(stored['lanPlayEnabled'], isTrue);
+      expect(stored['kartOnlineUrl'], savedEndpoint);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

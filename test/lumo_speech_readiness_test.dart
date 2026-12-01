@@ -5,8 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/lumo_speech_readiness.dart';
 import 'package:lumo_lernen/core/lumo_sulafat_client.dart';
 
+import 'support/authorized_loopback_transport.dart';
+
 void main() {
-  test('old deployment is not mistaken for working online voice', () async {
+  authorizedLoopbackTest(
+      'old deployment is not mistaken for working online voice', () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
     final paths = <String>[];
@@ -34,7 +37,8 @@ void main() {
     expect(paths, ['GET /speech/status', 'GET /speech/status']);
   });
 
-  test('a configured provider without parent authorization is not ready',
+  authorizedLoopbackTest(
+      'a configured provider without parent authorization is not ready',
       () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));

@@ -1,0 +1,407 @@
+{
+  "schema": "game.native-candidate/v1",
+  "status": "candidate_available",
+  "release_accepted": false,
+  "requested_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "environment": "local-or-other-runner",
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "resource_reservation": {
+    "disk_free_bytes": 3489660928,
+    "memory_available_bytes": 2147483648,
+    "meaning": "Conservative requested workspace budget, not a measured minimum or a guarantee that the complete build fits. APK toolchain capacity is checked by the existing LUMO host builder.",
+    "override": true,
+    "reason": "Fresh 9616 source: prior actual worktree growth 2075670197 bytes; reused policy-pinned tools; separate persistent output and measured tmpfs reservation.",
+    "default_disk_free_bytes": 8589934592,
+    "default_memory_available_bytes": 4294967296
+  },
+  "storage_locations": {
+    "tools": {
+      "requested_path": "/workspace/scratch/a419059a55eb/native-tools",
+      "resolved_path": "/workspace/scratch/a419059a55eb/native-tools",
+      "observed_existing_path": "/workspace/scratch/a419059a55eb/native-tools",
+      "device": "65040",
+      "filesystem_type": "ext4",
+      "mountpoint": "/workspace",
+      "ram_backed": false,
+      "total_bytes": 20957446144,
+      "used_bytes": 18436161536,
+      "free_bytes": 1430765568
+    },
+    "work": {
+      "requested_path": "/run/lumo-pck-9616e292-20261130",
+      "resolved_path": "/run/lumo-pck-9616e292-20261130",
+      "observed_existing_path": "/run",
+      "device": "40",
+      "filesystem_type": "tmpfs",
+      "mountpoint": "/run",
+      "ram_backed": true,
+      "total_bytes": 5225713664,
+      "used_bytes": 0,
+      "free_bytes": 5225713664
+    },
+    "output": {
+      "requested_path": "/workspace/scratch/a419059a55eb/native-candidate-9616e292",
+      "resolved_path": "/workspace/scratch/a419059a55eb/native-candidate-9616e292",
+      "observed_existing_path": "/workspace/scratch/a419059a55eb",
+      "device": "65040",
+      "filesystem_type": "ext4",
+      "mountpoint": "/workspace",
+      "ram_backed": false,
+      "total_bytes": 20957446144,
+      "used_bytes": 18436161536,
+      "free_bytes": 1430765568
+    }
+  },
+  "memory_requirement": {
+    "process_reservation_bytes": 2147483648,
+    "ram_backed_growth_bytes": 2181038080,
+    "total_required_available_bytes": 4328521728
+  },
+  "environment_evidence": {
+    "path": "environment.json",
+    "sha256": "07df37183b66babbfd44ff3ec83811aebc8a9efaa8639d0af868a7b8e937652e",
+    "bytes": 3863
+  },
+  "full_acceptance": {
+    "status": "blocked",
+    "release_accepted": false,
+    "required_providers": [
+      "github",
+      "gitlab"
+    ],
+    "reason": "A native test candidate supplies neither completed GitHub acceptance nor independent GitLab acceptance.",
+    "checks": [
+      {
+        "id": "kart-audio-refresh",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "kart-rival-feedback",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "kart-stage2-regression",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "kart-vehicle-regression",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "kart-video-visual-grade",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-argon-coordinate-audit",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-asphalt-visual-qa",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-cinema-rock",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-darkride-lap-event",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-dynamic-coastal-foam",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-kart-bauwelt-integration",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-meshy-gate",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-meshy-runtime-qa",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-native-lifecycle-bauwelt-proof-precision",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-native-lifecycle-bauwelt-proof-bauwelt",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-nextgen-design-smoke",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-nextgen-fleet-review",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-premium-rail-qa",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-resonance-racing",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-road-kd-perf",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-2003-aerial-qa",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-darkride",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-hero-coast",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-hero-flight",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-lookouts",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-obstruction",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-road-clear-visual",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-stunt-integration",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-viaduct",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "lumo-sonnenhafen-water-visual",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-mechanics",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-hud",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-apex",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-mine",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-legacy18",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "reference-driver-all",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "world-integrated",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "world-unified",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "world-meshy",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "world-quest",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "learning-workshop",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "menu-neon",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "menu-journey",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "menu-quick",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "menu-premium",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "bauwelt-guidance",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "creative-games",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "full-project-and-continuity",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      },
+      {
+        "id": "pck-export-boot",
+        "github": "not_supplied",
+        "gitlab": "not_supplied"
+      }
+    ]
+  },
+  "minimum_runtime": {
+    "status": "passed",
+    "executed": true,
+    "return_code": 0,
+    "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "source_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+    "fresh_checkout": true,
+    "fresh_import": true,
+    "import": {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 193.988371,
+      "log_sha256": "99bb6d8e5aecc8e9ad7875421893609f4fafae8efba9c5129f36be2d077b7ee2"
+    },
+    "export": {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 12.970503,
+      "log_sha256": "cdfb1ce2b89a232cfdf08eff46e166b159f40589cb1c5c9a123709372dd51424"
+    },
+    "boot": {
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.979835,
+      "log_sha256": "0125dae8f0d3a604890f6d1da8d6a657e8f807c99609c475b2d95ced642db122"
+    },
+    "source_integrity": {
+      "passed": true,
+      "changes": [],
+      "scope": [
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        "addons",
+        "assets",
+        "ci",
+        "config",
+        "export_presets.cfg",
+        "project.godot",
+        "resources",
+        "scenes",
+        "scripts",
+        "shaders",
+        "themes",
+        "tools",
+        "translations"
+      ]
+    },
+    "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+    "pck_bytes": 479107220,
+    "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc",
+    "boot_runtime_sha256": "4b1c03d4a72887eb8b03542dcc18d32bd49d6680dfbd3d8d227ec88169ea7a69",
+    "import_derivatives_sha256": "c49e1eb37d41d7cccd594beb6d56568e210564805485245a64785c5a4dd6cad4"
+  },
+  "started_at": "2026-11-30T11:34:54.133741+00:00",
+  "source": {
+    "repository": "Ullmann27/lumo-godot",
+    "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+    "files_sha256": "154b1227f4940cbbd7046d51712097ed3fc46dd9db6da5144859383b74959587",
+    "resources_sha256": "e3beee873cdeef958064052e46411b9eea0db2e8029f3e50d7ce321f86318062",
+    "dependencies_sha256": "494ec92b76460e03d2d8542331eca64eedac7bf19e8da19ac73d0f76f5e60ca3"
+  },
+  "policy_sha256": "a3a839a81416ca08ec6ce37687afea77dd586eea3c2147fdf649c276fb5dd2e0",
+  "build_dependencies_sha256": "4b2c35d800f39bb966a7fdebe68a3eb290d33d7e1b02acc66616e37792412d1f",
+  "finished_at": "2026-11-30T11:38:42.671236+00:00",
+  "source_sidecar": {
+    "path": "lumo_game_source.json",
+    "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6",
+    "bytes": 553
+  },
+  "source_manifest": {
+    "path": "source-files.json",
+    "sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f",
+    "bytes": 2750158
+  },
+  "artifact": {
+    "kind": "pck",
+    "path": "lumo3d.pck",
+    "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "bytes": 479107220,
+    "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"
+  }
+}

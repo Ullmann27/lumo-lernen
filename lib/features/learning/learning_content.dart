@@ -636,7 +636,11 @@ class _LearningContentState extends State<LearningContent>
 
   Future<void> _hydrateAiQueueAndMaybeRefill() async {
     // Assessments use the checked local curriculum, never free-form tutor drafts.
-    if (!_allowHelp) return;
+    if (!_allowHelp || !_aiTaskDraftsAllowed) {
+      _aiDraftQueue.clear();
+      _aiQueueScope = null;
+      return;
+    }
     final sessionScope = _sessionScope;
     final generation = widget.appState.profileGeneration;
     final st = widget.appState.state;
@@ -647,6 +651,7 @@ class _LearningContentState extends State<LearningContent>
     bool isCurrent() =>
         mounted &&
         _allowHelp &&
+        _aiTaskDraftsAllowed &&
         sessionScope == _sessionScope &&
         generation == widget.appState.profileGeneration &&
         _childId == childId &&
@@ -1099,17 +1104,16 @@ class _LearningContentState extends State<LearningContent>
     final aehnliche = _fachBeispiele(aufgabe);
     final beispiel = aehnliche.isEmpty ? null : aehnliche.first;
     final pruefung = aehnliche.length > 1 ? aehnliche[1] : beispiel;
-    final stufe = lernstand?.startStufe(const LumoNachhilfe(),
-            versuche: _attemptCount) ??
-        tutor.startStufe(versuche: _attemptCount);
+    final stufe =
+        lernstand?.startStufe(const LumoNachhilfe(), versuche: _attemptCount) ??
+            tutor.startStufe(versuche: _attemptCount);
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => FachNachhilfeScreen(
         aufgabe: aufgabe,
         beispiel: beispiel,
         pruefung: pruefung,
-        startStufe: stufe == NachhilfeStufe.ueben
-            ? NachhilfeStufe.vorzeigen
-            : stufe,
+        startStufe:
+            stufe == NachhilfeStufe.ueben ? NachhilfeStufe.vorzeigen : stufe,
         reduceMotion: settings.reduceAnimations || settings.calmMode,
         lernstandSatz: lernstand?.kindSatz,
         onMethode: (methode) {
@@ -1356,13 +1360,10 @@ class _LearningContentState extends State<LearningContent>
               : const [],
       nachhilfeVerfuegbar: rechnung != null || fach != null,
     );
-    return HilfeMethodenwechsel.zuerstNeue(
-        folge,
-        {
-          for (final v in folge)
-            if (_methodenOhneErfolg[_kompetenz]?.contains(v.methode) ?? false)
-              v,
-        });
+    return HilfeMethodenwechsel.zuerstNeue(folge, {
+      for (final v in folge)
+        if (_methodenOhneErfolg[_kompetenz]?.contains(v.methode) ?? false) v,
+    });
   }
 
   /// Nächste, noch nicht gezeigte Erklärweise (nie dieselbe zweimal
@@ -1672,7 +1673,10 @@ class _LearningContentState extends State<LearningContent>
   /// ordinary lesson. This does not falsely attach an unrelated 3D model
   /// to the current exercise or submit its answer to a second evaluator.
   Future<void> _open3DWorkshop() async {
-    if (!mounted || !_allowHelp || widget.appState.resetting || _nativeLearningOpen) return;
+    if (!mounted ||
+        !_allowHelp ||
+        widget.appState.resetting ||
+        _nativeLearningOpen) return;
     final generation = widget.appState.profileGeneration;
     await Navigator.of(context).push<void>(MaterialPageRoute<void>(
       builder: (_) => LearningLabHub(appState: widget.appState),
@@ -2056,10 +2060,16 @@ class _LearningContentState extends State<LearningContent>
   }
 
   bool get _cloudHelpAllowed =>
+      widget.aiProxy.isConfigured(widget.appState.state.settings) &&
       widget.appState.state.settings.lumoAiLearningAccess.allows(
           _task.subject == 'Lesen'
               ? LumoAiLearningArea.readingHelp
               : LumoAiLearningArea.taskHelp);
+
+  bool get _aiTaskDraftsAllowed =>
+      widget.aiProxy.isConfigured(widget.appState.state.settings) &&
+      widget.appState.state.settings.lumoAiLearningAccess
+          .allows(LumoAiLearningArea.taskHelp);
 
   /// Holt KI-Hilfe vom Cloud-Tutor fuer die aktuelle Aufgabe.
   /// Heinz' Wunsch: pro Bereich zugeschnittener Helfer.
@@ -2200,6 +2210,7 @@ class _LearningContentState extends State<LearningContent>
     final aiSubject = _aiSubjectName(st.subject);
     LumoTask? relaxedFallback;
     if (_allowHelp &&
+        _aiTaskDraftsAllowed &&
         aiSubject != null &&
         factoryUnit == 'Alle' &&
         _aiQueueScope == _currentAiScope &&
@@ -3659,19 +3670,21 @@ class _LearningContentState extends State<LearningContent>
                                 MediaQuery.disableAnimationsOf(context),
                           ),
                           const SizedBox(height: 12),
-                          if (_allowHelp) OutlinedButton.icon(
-                            key: const ValueKey('learning-3d-workshop'),
-                            onPressed: _nativeLearningOpen
-                                ? null
-                                : () => unawaited(_open3DWorkshop()),
-                            icon: const Icon(Icons.view_in_ar_rounded),
-                            label: const Text('3D-LUMO-Werkstatt öffnen'),
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(48, 56),
-                              foregroundColor: LumoVisualTokens.cyanBright,
-                              side: const BorderSide(color: Color(0xFF41DCFB)),
+                          if (_allowHelp)
+                            OutlinedButton.icon(
+                              key: const ValueKey('learning-3d-workshop'),
+                              onPressed: _nativeLearningOpen
+                                  ? null
+                                  : () => unawaited(_open3DWorkshop()),
+                              icon: const Icon(Icons.view_in_ar_rounded),
+                              label: const Text('3D-LUMO-Werkstatt öffnen'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(48, 56),
+                                foregroundColor: LumoVisualTokens.cyanBright,
+                                side:
+                                    const BorderSide(color: Color(0xFF41DCFB)),
+                              ),
                             ),
-                          ),
                           if (_showHelp && _rechentricks != null) ...[
                             const SizedBox(height: 14),
                             RechentricksMentorCard(explanation: _rechentricks!),

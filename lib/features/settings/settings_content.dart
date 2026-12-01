@@ -13,6 +13,7 @@ import '../../core/ai_task_cache.dart';
 import '../../core/app_settings.dart';
 import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
 import '../../core/lumo_music.dart';
 import '../../core/lumo_voice.dart';
@@ -28,6 +29,8 @@ import 'parent_report_card.dart';
 import 'writing_report_card.dart';
 import 'lumo_voice_diagnostics_card.dart';
 import 'local_voice_license_dialog.dart';
+import 'local_lumo_help_notice.dart';
+import 'lumo_privacy_screen.dart';
 import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
@@ -59,7 +62,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
   /// Diagnose-Versionslabel. Heinz sieht sofort, ob er die neue
   /// APK installiert hat. Bei jedem groesseren Health-Fix
   /// hochzaehlen.
-  static const String _aiDiagnosticsVersion = 'KI-Health-Client v4 (root-slash + diagnostics + smoketest)';
+  static const String _aiDiagnosticsVersion =
+      'KI-Health-Client v4 (root-slash + diagnostics + smoketest)';
 
   late AppSettings _settings = widget.appState.state.settings;
   late final Future<void> _musicPreference = LumoMusic.instance.init();
@@ -81,6 +85,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
   String? _aiAdvisorReply;
   bool _aiAdvisorLoading = false;
   LumoAiSmokeTestResult? _lastSmokeTest;
+
   /// Live-URL aus dem Eingabefeld. Wird bei jedem Tastendruck
   /// aktualisiert, damit "Server pruefen" gegen die wirklich
   /// sichtbare URL prueft, auch wenn Heinz noch nicht
@@ -107,8 +112,10 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     final st = widget.appState.state;
     final safeName = st.childName.trim().isEmpty
         ? 'kind'
-        : st.childName.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_',
-          );
+        : st.childName.trim().toLowerCase().replaceAll(
+              RegExp(r'[^a-z0-9]+'),
+              '_',
+            );
     return 'local_${safeName}_${st.grade}';
   }
 
@@ -122,7 +129,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       await widget.appState.changeEnrolledGrade(newGrade);
       if (!mounted) return;
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-        content: Text('$newGrade. Klasse aktiviert. Deine bisherigen Erfolge bleiben erhalten.'),
+        content: Text(
+            '$newGrade. Klasse aktiviert. Deine bisherigen Erfolge bleiben erhalten.'),
       ));
     } catch (_) {
       if (!mounted) return;
@@ -278,12 +286,10 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Profil wirklich zuruecksetzen?',
-          style: TextStyle(
-              fontFamily: 'Nunito', fontWeight: FontWeight.w900),
+          style: TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w900),
         ),
         content: const Text(
           'Damit gehen verloren:\n'
@@ -300,21 +306,21 @@ class _SettingsContentState extends State<_SettingsContentBody> {
             child: const Text(
               'Abbrechen',
               style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontWeight: FontWeight.w900,
+                fontFamily: 'Nunito',
+                fontWeight: FontWeight.w900,
               ),
             ),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: const Color(0xFFDC2626),
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: const Text(
               'Ja, zuruecksetzen',
               style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontWeight: FontWeight.w900,
+                fontFamily: 'Nunito',
+                fontWeight: FontWeight.w900,
               ),
             ),
           ),
@@ -327,7 +333,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Profil zurueckgesetzt. App startet beim naechsten Oeffnen neu.',
+        content: Text(
+          'Profil zurueckgesetzt. App startet beim naechsten Oeffnen neu.',
         ),
         duration: Duration(seconds: 4),
       ),
@@ -354,13 +361,22 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         _updateInfo = info;
         _updateError = info.error;
       });
+      if (info.managedBySamsung) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(AppUpdateService.samsungUpdateInstructions),
+          ),
+        );
+        return;
+      }
       if (info.managedByPlay) {
         final opened = await service.openUpdate(info);
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(opened
-              ? 'Du kannst Lumo jetzt über Google Play aktualisieren.'
-              : 'Öffne Google Play und suche dort nach Lumo Lernen.')),
+          SnackBar(
+              content: Text(opened
+                  ? 'Du kannst Lumo jetzt über Google Play aktualisieren.'
+                  : 'Öffne Google Play und suche dort nach Lumo Lernen.')),
         );
         return;
       }
@@ -381,8 +397,9 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         if (result.success) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Build ${info.latestBuildNumber} geladen - jetzt '
-                  'auf Installieren tippen!',
+              content: Text(
+                'Build ${info.latestBuildNumber} geladen - jetzt '
+                'auf Installieren tippen!',
               ),
               duration: const Duration(seconds: 5),
               backgroundColor: const Color(0xFF22C55E),
@@ -391,8 +408,9 @@ class _SettingsContentState extends State<_SettingsContentBody> {
         } else if (result.needsPermission) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(result.error ??
-                  'Bitte in den Einstellungen "Apps installieren" erlauben.',
+              content: Text(
+                result.error ??
+                    'Bitte in den Einstellungen "Apps installieren" erlauben.',
               ),
               duration: const Duration(seconds: 8),
             ),
@@ -403,9 +421,10 @@ class _SettingsContentState extends State<_SettingsContentBody> {
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(ok
-                  ? 'Auto-Install ging nicht. Browser-Download gestartet - bitte Notification antippen.'
-                  : 'Update konnte nicht gestartet werden: ${result.error ?? "unbekannter Fehler"}',
+              content: Text(
+                ok
+                    ? 'Auto-Install ging nicht. Browser-Download gestartet - bitte Notification antippen.'
+                    : 'Update konnte nicht gestartet werden: ${result.error ?? "unbekannter Fehler"}',
               ),
               duration: const Duration(seconds: 8),
             ),
@@ -414,11 +433,12 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       } else if (info.error == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppUpdateService.isFamilyPreview
-              ? 'Für die Familien-App ist derzeit kein neuer freigegebener '
-                  'Build vorhanden (installiert: ${info.currentBuildNumber}).'
-              : 'Du hast die neueste Version (Build '
-                  '${info.currentBuildNumber}).',
+            content: Text(
+              AppUpdateService.isFamilyPreview
+                  ? 'Für die Familien-App ist derzeit kein neuer freigegebener '
+                      'Build vorhanden (installiert: ${info.currentBuildNumber}).'
+                  : 'Du hast die neueste Version (Build '
+                      '${info.currentBuildNumber}).',
             ),
           ),
         );
@@ -460,7 +480,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _aiAdvisorReply = 'Der Berater ist gerade nicht erreichbar. Bitte spaeter erneut.';
+        _aiAdvisorReply =
+            'Der Berater ist gerade nicht erreichbar. Bitte spaeter erneut.';
         _aiAdvisorLoading = false;
       });
     }
@@ -474,436 +495,559 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       scene: LumoScene.profile,
       dimmed: true,
       showPlaceholderLabel: false,
-      child: AbsorbPointer(absorbing: _saving, child: SingleChildScrollView(
-      padding: EdgeInsets.all(MediaQuery.sizeOf(context).width < 600 ? 14 : 24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _Header(
-          title: 'Elternbereich',
-          subtitle: 'Sichere Einstellungen für ${state.childName}, Klasse ${state.grade}.',
-          emoji: '⚙️',
-          accent: LumoVisualTokens.white,
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          key: const ValueKey('settings-intro-replay'),
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(48, 52),
-            foregroundColor: LumoVisualTokens.white,
-          ),
-          onPressed: () => LumoIntroTour.show(context),
-          icon: const Icon(Icons.play_circle_outline_rounded),
-          label: const Text('Hilfe: Lumo-Intro erneut ansehen'),
-        ),
-        const SizedBox(height: 22),
-        const LumoSectionHeading(
-          title: 'Gerät und Sicherheit',
-          subtitle: 'Updates und Einstellungen für einen sicheren Betrieb',
-          icon: Icons.verified_user_rounded,
-          accent: LumoVisualTokens.cyanBright,
-        ),
-        const SizedBox(height: 12),
-        _AppUpdateCard(
-          info: _updateInfo,
-          checking: _checkingUpdate,
-          progress: _updateProgress,
-          error: _updateError,
-          onUpdate: _checkAndUpdate,
-        ),
-        const SizedBox(height: 18),
-        LocalBackupCard(app: widget.appState),
-        const SizedBox(height: 22),
-        const LumoSectionHeading(
-          title: 'Schule und Lernwege',
-          subtitle: 'Klassenstufe, Lehreraufgaben und lokale Lerndaten',
-          icon: Icons.school_rounded,
-          accent: LumoVisualTokens.gold,
-        ),
-        const SizedBox(height: 12),
-        _ParentSchoolGradeCard(
-          grade: state.grade,
-          childName: state.childName,
-          saving: _changingSchoolGrade,
-          error: _schoolGradeError,
-          onSelect: _changeSchoolGrade,
-        ),
-        const SizedBox(height: 18),
-        _TeacherAreaCard(
-          onOpen: () async {
-            await Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(
-                builder: (_) =>
-                    TeacherDashboardScreen(appState: widget.appState),
-              ),
-            );
-            if (mounted) setState(() => _legacyDataRevision++);
-          },
-        ),
-        const SizedBox(height: 18),
-        ParentTasksEditorCard(appState: widget.appState),
-        const SizedBox(height: 18),
-        CustomRewardsCard(appState: widget.appState),
-        LegacyLearningDataCard(
-          appState: widget.appState,
-          refreshRevision: _legacyDataRevision,
-        ),
-        NativeGameSavesCard(
-          appState: widget.appState,
-          refreshRevision: _legacyDataRevision,
-        ),
-        const SizedBox(height: 18),
-        _ProfileResetCard(
-          onReset: () => _confirmResetProfile(context)),
-        const SizedBox(height: 22),
-        const LumoSectionHeading(
-          title: 'Lernfortschritt verstehen',
-          subtitle: 'Berichte und Hinweise auf einen Blick',
-          icon: Icons.insights_rounded,
-          accent: LumoVisualTokens.cyanBright,
-        ),
-        const SizedBox(height: 12),
-        ParentReportCard(appState: widget.appState),
-        const SizedBox(height: 18),
-        // Phase 6b: Schreibcoach-Uebungsstand (geuebte/schwache Buchstaben,
-        // Diktatwoerter, kurze Lumo-Empfehlung).
-        const WritingReportCard(),
-        const SizedBox(height: 18),
-        // Phase 1 - sichtbare Lern-DNA fuer Eltern
-        _DnaSettingsSlot(appState: widget.appState),
-        const SizedBox(height: 18),
-        // Heinz' Wunsch: Eltern fotografieren Test, Note rein, Punkte raus.
-        TestPhotoEntryCard(appState: widget.appState),
-        if (_settings.aiProxyEnabled) ...[
-          const SizedBox(height: 18),
-          _AiParentAdvisorCard(
-            askingLoading: _aiAdvisorLoading,
-            reply: _aiAdvisorReply,
-            onAsk: _askParentAdvisor,
-          ),
-        ],
-        const SizedBox(height: 18),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final cardWidth =
-                constraints.maxWidth < 250 ? constraints.maxWidth : 250.0;
-            return Wrap(
-              spacing: 14,
-              runSpacing: 14,
+      child: AbsorbPointer(
+          absorbing: _saving,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(
+                MediaQuery.sizeOf(context).width < 600 ? 14 : 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _InfoCard(
-                  width: cardWidth,
-                  title: 'Profil',
-                  emoji: '👤',
-                  lines: [
-                    'Name: ${state.childName}',
-                    'Klasse: ${state.grade}',
-                    'Fach: ${state.subject}',
-                    'Thema: ${Curriculum.prettifyUnit(state.unit)}',
-                  ],
+                _Header(
+                  title: 'Elternbereich',
+                  subtitle:
+                      'Sichere Einstellungen für ${state.childName}, Klasse ${state.grade}.',
+                  emoji: '⚙️',
+                  accent: LumoVisualTokens.white,
                 ),
-                _InfoCard(
-                  width: cardWidth,
-                  title: 'Datenschutz',
-                  emoji: '🛡️',
-                  lines: [
-                    'Offline-first',
-                    'Mikrofon nur bei aktiver Nutzung',
-                    _settings.aiProxyEnabled
-                        ? 'Lumo-KI-Server durch Eltern freigegeben'
-                        : 'Keine Cloud-KI aktiv',
-                    'Keine Werbung',
-                  ],
-                ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 18),
-        _SettingsCard(title: 'Lernen', children: [
-          _SwitchRow(
-            title: 'Tagesmission vor dem Spielen',
-            subtitle: 'Optional: Erst die drei Lernstationen abschließen. '
-                'Auch richtig gelöste Aufgaben mit Hilfe zählen.',
-            value: _settings.requireDailyMissionForGames,
-            onChanged: (value) => _saveMissionSettings(
-                _settings.copyWith(requireDailyMissionForGames: value)),
-          ),
-          const SizedBox(height: 10),
-          const Text('Aufgaben je Station (ab der nächsten Tagesmission)'),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final count in const [2, 4, 6])
-                ChoiceChip(
-                  label: Text('$count'),
-                  selected: _settings.missionTasksPerStation == count,
-                  onSelected: _saving ? null : (_) => _saveMissionSettings(
-                      _settings.copyWith(missionTasksPerStation: count)),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _DailyGoalSelector(value: _settings.dailyGoal, onChanged: (v) => _save(_settings.copyWith(dailyGoal: v)),
-                ),
-          const SizedBox(height: 12),
-          _ModeSelector(value: _settings.learningMode, onChanged: (v) => _save(_settings.copyWith(learningMode: v)),
-                ),
-        ],
-            ),
-        const SizedBox(height: 14),
-        AnimatedBuilder(
-          animation: widget.appState,
-          builder: (context, _) => DiscoverySettingsCard(
-            key: ValueKey('discovery-settings-${widget.appState.profileGeneration}'),
-            appState: widget.appState,
-          ),
-        ),
-        const SizedBox(height: 14),
-        _SettingsCard(title: 'Ton und Stimme', children: [
-          FutureBuilder<void>(
-            future: _musicPreference,
-            builder: (context, _) => _SwitchRow(
-              title: 'Menümusik',
-              subtitle: 'Leise Hintergrundmusik auf der Startseite. '
-                  'Bei ausgeschaltetem Ton oder im ruhigen Modus bleibt sie stumm.',
-              value: !LumoMusic.instance.muted,
-              onChanged: (enabled) {
-                setState(() => LumoMusic.instance.muted = !enabled);
-              },
-            ),
-          ),
-          _SwitchRow(title: 'Lumo-Stimme', subtitle: 'Lumo darf Antworten laut sprechen.', value: _settings.voiceEnabled, onChanged: (v) => _save(_settings.copyWith(voiceEnabled: v)),
-                ),
-          _SwitchRow(title: 'Automatisch vorlesen', subtitle: 'Lumo spricht beim Wechseln von Bereichen und liest in Klasse 1 und 2 neue Aufgaben vor.', value: _settings.autoReadEnabled, onChanged: (v) => _save(_settings.copyWith(autoReadEnabled: v)),
-                ),
-          const SizedBox(height: 10),
-          _SliderRow(title: 'Sprechtempo', value: _settings.voiceRate, min: 0.25, max: 0.55, onChanged: (v) => _save(_settings.copyWith(voiceRate: v)),
-                ),
-          const SizedBox(height: 6),
-          const Text('Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
-              style: TextStyle(fontSize: 12)),
-          const SizedBox(height: 10),
-          _SwitchRow(
-            title: 'Neue Sätze offline vorlesen',
-            subtitle: 'Neue Erklärungen direkt auf diesem Gerät vertonen. Kostenloser Sprachdienst ohne Internet, Mikrofon oder Übertragung an einen Sprachserver. Für das lokale Modell gelten die angezeigten Nutzungsbedingungen. Ohne Freigabe bleiben die mitgelieferten Lernaufnahmen verfügbar.',
-            value: _settings.localVoiceLicenseAccepted,
-            onChanged: _setLocalVoiceLicense,
-          ),
-          const SizedBox(height: 10),
-          Wrap(spacing: 10, runSpacing: 10, children: [
-            FilledButton.icon(onPressed: _settings.voiceEnabled ? () => LumoVoice.instance.test() : null, icon: const Icon(Icons.volume_up_rounded), label: const Text('Stimme testen'),
-                    ),
-            OutlinedButton.icon(
-              onPressed: _settings.voiceEnabled && _settings.localVoiceLicenseAccepted
-                  ? () => LumoVoice.instance.speak(
-                        'Sieben plus fünf sind zwölf. Ich teile die fünf in drei und zwei. Sieben plus drei sind zehn. Zehn plus zwei sind zwölf.',
-                        style: VoiceStyle.explain,
-                        freshLocalAudio: true,
-                      )
-                  : null,
-              icon: const Icon(Icons.auto_stories_rounded),
-              label: const Text('Neue Rechenhilfe anhören'),
-            ),
-            const LumoSpeechControls(showStopWhenIdle: true),
-          ],
-                ),
-          const SizedBox(height: 8),
-          Text('Aktuelle Stimme: Lumo Frei, lokal. Kein automatischer Wechsel zu Google Gemini oder zur Android-Systemstimme. Die bisherigen Sulafat-Originalaufnahmen bleiben unverändert erhalten.',
-              style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted)),
-          const SizedBox(height: 12),
-          LumoVoiceDiagnosticsCard(serverUrl: _settings.aiProxyUrl),
-        ],
-            ),
-        const SizedBox(height: 14),
-            _SettingsCard(
-              title: 'Sicherheit und Funktionen',
-              children: [
-                const Text(
-                    'Für Erwachsene: Wähle hier bewusst, welche Funktionen dein Kind nutzen darf. Gerätefreigaben werden erst beim Verwenden angefragt.'),
                 const SizedBox(height: 12),
-                _SwitchRow(
-                  title: 'Mikrofon erlauben',
-                  subtitle:
-                      'Spracheingabe erst nach Antippen. Mit Freigabe kann dein Kind in den Aufgaben „Frag Lumo“ antippen und um Hilfe, Wiederholen oder Langsamer bitten. Ohne Freigabe bleiben Text, Knöpfe und lokale Lernhilfe nutzbar.',
-                  value: _settings.microphoneEnabled,
-                  onChanged: (v) =>
-                      _save(_settings.copyWith(microphoneEnabled: v)),
-                ),
-                _SwitchRow(
-                  title: 'Kamera und Scanner erlauben',
-                  subtitle:
-                      'Aufgabenfotos erst nach Antippen aufnehmen oder auswählen.',
-                  value: _settings.scannerEnabled,
-                  onChanged: (v) =>
-                      _save(_settings.copyWith(scannerEnabled: v)),
-                ),
-                _SwitchRow(
-                  title: 'Ton-Effekte',
-                  subtitle:
-                      'Schaltet Klick- und Belohnungstöne. Bei ausgeschaltetem Ton bleibt auch die Menümusik stumm.',
-                  value: _settings.soundEnabled,
-                  onChanged: (v) => _save(_settings.copyWith(soundEnabled: v)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            _SettingsCard(
-              key: const ValueKey('settingsFriendsCard'),
-              title: 'WLAN und Geister-Duell',
-              children: [
-                const Text(
-                    'Ohne Konto, ohne Chat, ohne Internet-Server. Beides ist aus, bis ihr es hier '
-                    'erlaubt. Geteilt werden dann nur der Vorname, das gewählte Kart und die '
-                    'Fahrlinie einer Kart-Strecke – sonst nichts.'),
-                const SizedBox(height: 12),
-                _SwitchRow(
-                  title: 'Gemeinsam spielen im WLAN erlauben',
-                  subtitle:
-                      'Zwei Geräte im selben WLAN fahren in Lumo Kart zusammen ein Rennen. '
-                      'Ein Gerät zeigt einen vierstelligen Raumcode, das andere gibt ihn ein. '
-                      'Nur im eigenen Netz, keine Verbindung zu Fremden.',
-                  value: _settings.lanPlayEnabled,
-                  onChanged: (v) =>
-                      _save(_settings.copyWith(lanPlayEnabled: v)),
-                ),
-                _SwitchRow(
-                  title: 'Geister-Duell erlauben',
-                  subtitle:
-                      'Nach einem Zeitfahren kann dein Kind seine beste Fahrt als kleine Datei '
-                      '„Lumo-Geist“ (wenige KB) über das Teilen-Menü verschicken – ihr wählt '
-                      'selbst, an wen – und Geister von Freunden öffnen.',
-                  value: _settings.ghostDuelEnabled,
-                  onChanged: (v) =>
-                      _save(_settings.copyWith(ghostDuelEnabled: v)),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                    'Kommt ein Geist bei euch an, öffnet ihn mit Lumo Lernen oder hier:',
-                    style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted)),
-                const SizedBox(height: 8),
                 OutlinedButton.icon(
-                  key: const ValueKey('openFriendGhostFile'),
-                  onPressed: !_settings.ghostDuelEnabled
-                      ? null
-                      : () =>
-                          KartFriendsInbox.pickFile(context, widget.appState),
-                  icon: const Icon(Icons.folder_open_rounded),
-                  label: const Text('Geist-Datei öffnen'),
+                  key: const ValueKey('settings-intro-replay'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                    foregroundColor: LumoVisualTokens.white,
+                  ),
+                  onPressed: () => LumoIntroTour.show(context),
+                  icon: const Icon(Icons.play_circle_outline_rounded),
+                  label: const Text('Hilfe: Lumo-Intro erneut ansehen'),
                 ),
+                const SizedBox(height: 22),
+                const LumoSectionHeading(
+                  title: 'Gerät und Sicherheit',
+                  subtitle:
+                      'Updates und Einstellungen für einen sicheren Betrieb',
+                  icon: Icons.verified_user_rounded,
+                  accent: LumoVisualTokens.cyanBright,
+                ),
+                const SizedBox(height: 12),
+                _AppUpdateCard(
+                  info: _updateInfo,
+                  checking: _checkingUpdate,
+                  progress: _updateProgress,
+                  error: _updateError,
+                  onUpdate: _checkAndUpdate,
+                ),
+                const SizedBox(height: 18),
+                LocalBackupCard(app: widget.appState),
+                const SizedBox(height: 22),
+                const LumoSectionHeading(
+                  title: 'Schule und Lernwege',
+                  subtitle: 'Klassenstufe, Lehreraufgaben und lokale Lerndaten',
+                  icon: Icons.school_rounded,
+                  accent: LumoVisualTokens.gold,
+                ),
+                const SizedBox(height: 12),
+                _ParentSchoolGradeCard(
+                  grade: state.grade,
+                  childName: state.childName,
+                  saving: _changingSchoolGrade,
+                  error: _schoolGradeError,
+                  onSelect: _changeSchoolGrade,
+                ),
+                const SizedBox(height: 18),
+                _TeacherAreaCard(
+                  onOpen: () async {
+                    await Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            TeacherDashboardScreen(appState: widget.appState),
+                      ),
+                    );
+                    if (mounted) setState(() => _legacyDataRevision++);
+                  },
+                ),
+                const SizedBox(height: 18),
+                ParentTasksEditorCard(appState: widget.appState),
+                const SizedBox(height: 18),
+                CustomRewardsCard(appState: widget.appState),
+                LegacyLearningDataCard(
+                  appState: widget.appState,
+                  refreshRevision: _legacyDataRevision,
+                ),
+                NativeGameSavesCard(
+                  appState: widget.appState,
+                  refreshRevision: _legacyDataRevision,
+                ),
+                const SizedBox(height: 18),
+                _ProfileResetCard(onReset: () => _confirmResetProfile(context)),
+                const SizedBox(height: 22),
+                const LumoSectionHeading(
+                  title: 'Lernfortschritt verstehen',
+                  subtitle: 'Berichte und Hinweise auf einen Blick',
+                  icon: Icons.insights_rounded,
+                  accent: LumoVisualTokens.cyanBright,
+                ),
+                const SizedBox(height: 12),
+                ParentReportCard(appState: widget.appState),
+                const SizedBox(height: 18),
+                // Phase 6b: Schreibcoach-Uebungsstand (geuebte/schwache Buchstaben,
+                // Diktatwoerter, kurze Lumo-Empfehlung).
+                const WritingReportCard(),
+                const SizedBox(height: 18),
+                // Phase 1 - sichtbare Lern-DNA fuer Eltern
+                _DnaSettingsSlot(appState: widget.appState),
+                const SizedBox(height: 18),
+                // Heinz' Wunsch: Eltern fotografieren Test, Note rein, Punkte raus.
+                TestPhotoEntryCard(appState: widget.appState),
+                if (_aiProxy.isConfigured(_settings)) ...[
+                  const SizedBox(height: 18),
+                  _AiParentAdvisorCard(
+                    askingLoading: _aiAdvisorLoading,
+                    reply: _aiAdvisorReply,
+                    onAsk: _askParentAdvisor,
+                  ),
+                ],
+                const SizedBox(height: 18),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cardWidth = constraints.maxWidth < 250
+                        ? constraints.maxWidth
+                        : 250.0;
+                    return Wrap(
+                      spacing: 14,
+                      runSpacing: 14,
+                      children: [
+                        _InfoCard(
+                          width: cardWidth,
+                          title: 'Profil',
+                          emoji: '👤',
+                          lines: [
+                            'Name: ${state.childName}',
+                            'Klasse: ${state.grade}',
+                            'Fach: ${state.subject}',
+                            'Thema: ${Curriculum.prettifyUnit(state.unit)}',
+                          ],
+                        ),
+                        _InfoCard(
+                          width: cardWidth,
+                          title: 'Datenschutz',
+                          emoji: '🛡️',
+                          lines: [
+                            'Offline-first',
+                            'Mikrofon nur bei aktiver Nutzung',
+                            _aiProxy.isConfigured(_settings)
+                                ? 'Lumo-KI-Server durch Eltern freigegeben'
+                                : 'Keine Cloud-KI aktiv',
+                            'Keine Werbung',
+                          ],
+                          action: const LumoPrivacyButton(),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 18),
+                _SettingsCard(
+                  title: 'Lernen',
+                  children: [
+                    _SwitchRow(
+                      title: 'Tagesmission vor dem Spielen',
+                      subtitle:
+                          'Optional: Erst die drei Lernstationen abschließen. '
+                          'Auch richtig gelöste Aufgaben mit Hilfe zählen.',
+                      value: _settings.requireDailyMissionForGames,
+                      onChanged: (value) => _saveMissionSettings(_settings
+                          .copyWith(requireDailyMissionForGames: value)),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                        'Aufgaben je Station (ab der nächsten Tagesmission)'),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final count in const [2, 4, 6])
+                          ChoiceChip(
+                            label: Text('$count'),
+                            selected: _settings.missionTasksPerStation == count,
+                            onSelected: _saving
+                                ? null
+                                : (_) => _saveMissionSettings(_settings
+                                    .copyWith(missionTasksPerStation: count)),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    _DailyGoalSelector(
+                      value: _settings.dailyGoal,
+                      onChanged: (v) => _save(_settings.copyWith(dailyGoal: v)),
+                    ),
+                    const SizedBox(height: 12),
+                    _ModeSelector(
+                      value: _settings.learningMode,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(learningMode: v)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                AnimatedBuilder(
+                  animation: widget.appState,
+                  builder: (context, _) => DiscoverySettingsCard(
+                    key: ValueKey(
+                        'discovery-settings-${widget.appState.profileGeneration}'),
+                    appState: widget.appState,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingsCard(
+                  title: 'Ton und Stimme',
+                  children: [
+                    FutureBuilder<void>(
+                      future: _musicPreference,
+                      builder: (context, _) => _SwitchRow(
+                        title: 'Menümusik',
+                        subtitle: 'Leise Hintergrundmusik auf der Startseite. '
+                            'Bei ausgeschaltetem Ton oder im ruhigen Modus bleibt sie stumm.',
+                        value: !LumoMusic.instance.muted,
+                        onChanged: (enabled) {
+                          setState(() => LumoMusic.instance.muted = !enabled);
+                        },
+                      ),
+                    ),
+                    _SwitchRow(
+                      title: 'Lumo-Stimme',
+                      subtitle: 'Lumo darf Antworten laut sprechen.',
+                      value: _settings.voiceEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(voiceEnabled: v)),
+                    ),
+                    _SwitchRow(
+                      title: 'Automatisch vorlesen',
+                      subtitle:
+                          'Lumo spricht beim Wechseln von Bereichen und liest in Klasse 1 und 2 neue Aufgaben vor.',
+                      value: _settings.autoReadEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(autoReadEnabled: v)),
+                    ),
+                    const SizedBox(height: 10),
+                    _SliderRow(
+                      title: 'Sprechtempo',
+                      value: _settings.voiceRate,
+                      min: 0.25,
+                      max: 0.55,
+                      onChanged: (v) => _save(_settings.copyWith(voiceRate: v)),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                        'Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
+                        style: TextStyle(fontSize: 12)),
+                    const SizedBox(height: 10),
+                    _SwitchRow(
+                      title: 'Neue Sätze offline vorlesen',
+                      subtitle:
+                          'Neue Erklärungen direkt auf diesem Gerät vertonen. Kostenloser Sprachdienst ohne Internet, Mikrofon oder Übertragung an einen Sprachserver. Für das lokale Modell gelten die angezeigten Nutzungsbedingungen. Ohne Freigabe bleiben die mitgelieferten Lernaufnahmen verfügbar.',
+                      value: _settings.localVoiceLicenseAccepted,
+                      onChanged: _setLocalVoiceLicense,
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: _settings.voiceEnabled
+                              ? () => LumoVoice.instance.test()
+                              : null,
+                          icon: const Icon(Icons.volume_up_rounded),
+                          label: const Text('Stimme testen'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: _settings.voiceEnabled &&
+                                  _settings.localVoiceLicenseAccepted
+                              ? () => LumoVoice.instance.speak(
+                                    'Sieben plus fünf sind zwölf. Ich teile die fünf in drei und zwei. Sieben plus drei sind zehn. Zehn plus zwei sind zwölf.',
+                                    style: VoiceStyle.explain,
+                                    freshLocalAudio: true,
+                                  )
+                              : null,
+                          icon: const Icon(Icons.auto_stories_rounded),
+                          label: const Text('Neue Rechenhilfe anhören'),
+                        ),
+                        const LumoSpeechControls(showStopWhenIdle: true),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                        'Aktuelle Stimme: Lumo Frei, lokal. Kein automatischer Wechsel zu Google Gemini oder zur Android-Systemstimme. Die bisherigen Sulafat-Originalaufnahmen bleiben unverändert erhalten.',
+                        style: LumoTextStyles.caption
+                            .copyWith(color: LumoVisualTokens.muted)),
+                    const SizedBox(height: 12),
+                    LumoVoiceDiagnosticsCard(serverUrl: _settings.aiProxyUrl),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                _SettingsCard(
+                  title: 'Sicherheit und Funktionen',
+                  children: [
+                    const Text(
+                        'Für Erwachsene: Wähle hier bewusst, welche Funktionen dein Kind nutzen darf. Gerätefreigaben werden erst beim Verwenden angefragt.'),
+                    const SizedBox(height: 12),
+                    _SwitchRow(
+                      title: 'Mikrofon erlauben',
+                      subtitle:
+                          'Spracheingabe erst nach Antippen. Mit Freigabe kann dein Kind in den Aufgaben „Frag Lumo“ antippen und um Hilfe, Wiederholen oder Langsamer bitten. Ohne Freigabe bleiben Text, Knöpfe und lokale Lernhilfe nutzbar.',
+                      value: _settings.microphoneEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(microphoneEnabled: v)),
+                    ),
+                    _SwitchRow(
+                      title: 'Kamera und Scanner erlauben',
+                      subtitle:
+                          'Aufgabenfotos erst nach Antippen aufnehmen oder auswählen.',
+                      value: _settings.scannerEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(scannerEnabled: v)),
+                    ),
+                    _SwitchRow(
+                      title: 'Ton-Effekte',
+                      subtitle:
+                          'Schaltet Klick- und Belohnungstöne. Bei ausgeschaltetem Ton bleibt auch die Menümusik stumm.',
+                      value: _settings.soundEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(soundEnabled: v)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                _SettingsCard(
+                  key: const ValueKey('settingsFriendsCard'),
+                  title: 'WLAN und Geister-Duell',
+                  children: [
+                    const Text(
+                        'WLAN-Rennen sind in dieser Version nicht freigeschaltet. '
+                        'Eine Bestfahrt könnt ihr weiterhin als Geist-Datei öffnen oder über '
+                        'das Teilen-Menü weitergeben. Die Datei enthält einen neutralen '
+                        'Fahrernamen, Kart, Strecke, Rundenzeit und Fahrlinie. '
+                        'Die ausgewählte Empfänger-App kann dafür das Internet verwenden.'),
+                    const SizedBox(height: 12),
+                    _SwitchRow(
+                      title: 'Gemeinsam spielen im WLAN erlauben',
+                      subtitle:
+                          'In dieser Version gesperrt. Eine frühere WLAN-Freigabe '
+                          'öffnet keine Verbindung. Einzelrennen und Zeitfahren bleiben nutzbar.',
+                      value: LumoExternalServicePolicy.current.kartLanAllowed &&
+                          _settings.lanPlayEnabled,
+                      onChanged: LumoExternalServicePolicy
+                              .current.kartLanAllowed
+                          ? (v) => _save(_settings.copyWith(lanPlayEnabled: v))
+                          : null,
+                    ),
+                    _SwitchRow(
+                      title: 'Geister-Duell erlauben',
+                      subtitle:
+                          'Nach einem Zeitfahren kann dein Kind seine beste Fahrt als kleine Datei '
+                          '„Lumo-Geist“ (wenige KB) über das Teilen-Menü verschicken – ihr wählt '
+                          'selbst, an wen – und Geister von Freunden öffnen.',
+                      value: _settings.ghostDuelEnabled,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(ghostDuelEnabled: v)),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                        'Kommt ein Geist bei euch an, öffnet ihn mit Lumo Lernen oder hier:',
+                        style: LumoTextStyles.caption
+                            .copyWith(color: LumoVisualTokens.muted)),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      key: const ValueKey('openFriendGhostFile'),
+                      onPressed: !_settings.ghostDuelEnabled
+                          ? null
+                          : () => KartFriendsInbox.pickFile(
+                              context, widget.appState),
+                      icon: const Icon(Icons.folder_open_rounded),
+                      label: const Text('Geist-Datei öffnen'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                KartOnlineSettingsCard(settings: _settings, onSave: _save),
+                const SizedBox(height: 14),
+                if (LumoExternalServicePolicy.current.isCandidateLocked)
+                  const _SettingsCard(title: 'Lumo hilft lokal', children: [
+                    LocalLumoHelpNotice(),
+                  ])
+                else
+                  _SettingsCard(
+                    title: 'Lumo-KI Testserver',
+                    children: [
+                      _SwitchRow(
+                        title: 'Lumo-KI-Server erlauben',
+                        subtitle:
+                            'Nur aktivieren, wenn ein eigener kindergesicherter Proxy-Server läuft. Kein API-Key wird in der App gespeichert.',
+                        value: _settings.aiProxyEnabled,
+                        onChanged: (v) =>
+                            _save(_settings.copyWith(aiProxyEnabled: v)),
+                      ),
+                      const SizedBox(height: 10),
+                      _ProxyUrlField(
+                        initialValue: _settings.aiProxyUrl,
+                        enabled: _settings.aiProxyEnabled,
+                        onSubmitted: (value) => _save(
+                          _settings.copyWith(
+                            aiProxyUrl: AppSettings.sanitizeProxyUrl(value),
+                          ),
+                        ),
+                        onChanged: (value) => _currentUrlInField = value,
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: _settings.aiProxyUrl ==
+                                    AppSettings.defaultAiProxyUrl
+                                ? null
+                                : () => _save(
+                                      _settings.copyWith(
+                                        aiProxyUrl:
+                                            AppSettings.defaultAiProxyUrl,
+                                      ),
+                                    ),
+                            icon: const Icon(Icons.restore_rounded, size: 18),
+                            label: const Text('Standard wiederherstellen'),
+                          ),
+                          FilledButton.icon(
+                            onPressed: _checkingHealth ? null : _runHealthCheck,
+                            icon: _checkingHealth
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  )
+                                : const Icon(
+                                    Icons.health_and_safety_rounded,
+                                    size: 18,
+                                  ),
+                            label: Text(
+                              _checkingHealth
+                                  ? 'Server wacht auf …'
+                                  : 'Server prüfen',
+                            ),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed:
+                                (_runningSmokeTest || !_settings.aiProxyEnabled)
+                                    ? null
+                                    : _runSmokeTest,
+                            icon: _runningSmokeTest
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  )
+                                : const Icon(
+                                    Icons.chat_bubble_outline_rounded,
+                                    size: 18,
+                                  ),
+                            label: Text(
+                              _runningSmokeTest
+                                  ? 'Sende Test …'
+                                  : 'KI-Testantwort prüfen',
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (_lastHealth != null) ...[
+                        const SizedBox(height: 8),
+                        _HealthStatusBadge(status: _lastHealth!),
+                        const SizedBox(height: 8),
+                        _HealthDiagnosticsCard(status: _lastHealth!),
+                      ],
+                      if (_lastSmokeTest != null) ...[
+                        const SizedBox(height: 8),
+                        _SmokeTestResultCard(result: _lastSmokeTest!),
+                      ],
+                      const SizedBox(height: 8),
+                      _DiagnosticsVersionLabel(version: _aiDiagnosticsVersion),
+                      const SizedBox(height: 12),
+                      _AiTutorStatsPanel(
+                        key: ValueKey(_aiStatsRevision),
+                        childId: _childId,
+                        grade: state.grade,
+                        enabled: _settings.aiProxyEnabled,
+                        onClear: _clearAiTaskCache,
+                      ),
+                      const SizedBox(height: 10),
+                      _AiSafetyNotice(
+                        enabled: _settings.aiProxyEnabled,
+                        url: _settings.aiProxyUrl,
+                      ),
+                    ],
+                  ),
+                const SizedBox(height: 14),
+                _SettingsCard(
+                  title: 'Barrierefreiheit',
+                  children: [
+                    _SwitchRow(
+                      title: 'Ruhiger Modus',
+                      subtitle: 'Weniger Reize und sanftere Ansprache.',
+                      value: _settings.calmMode,
+                      onChanged: (v) => _save(_settings.copyWith(calmMode: v)),
+                    ),
+                    _SwitchRow(
+                      title: 'Große Schrift',
+                      subtitle:
+                          'Texte werden Schritt für Schritt größer nutzbar gemacht.',
+                      value: _settings.largeText,
+                      onChanged: (v) => _save(_settings.copyWith(largeText: v)),
+                    ),
+                    _SwitchRow(
+                      title: 'Animationen reduzieren',
+                      subtitle: 'Bewegung und Effekte reduzieren.',
+                      value: _settings.reduceAnimations,
+                      onChanged: (v) =>
+                          _save(_settings.copyWith(reduceAnimations: v)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                _SettingsCard(
+                  title: 'Verwaltung',
+                  children: [
+                    Text(
+                      'Speicherstatus: ${_saving ? 'speichert ...' : 'gespeichert'}',
+                      style: LumoTextStyles.caption
+                          .copyWith(color: LumoVisualTokens.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: _resetSettings,
+                      icon: const Icon(Icons.restore_rounded),
+                      label: const Text('Einstellungen zurücksetzen'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                // Heinz' Diagnose-Karte: zeigt die letzten 20 Abstuerze mit
+                // Stacktrace. Damit kann Claude beim naechsten Bug-Report
+                // gezielt fixen, statt blind zu raten.
+                const _ErrorLogCard(),
               ],
             ),
-            const SizedBox(height: 14),
-        KartOnlineSettingsCard(settings: _settings, onSave: _save),
-        const SizedBox(height: 14),
-        _SettingsCard(title: 'Lumo-KI Testserver', children: [
-          _SwitchRow(
-            title: 'Lumo-KI-Server erlauben',
-            subtitle: 'Nur aktivieren, wenn ein eigener kindergesicherter Proxy-Server läuft. Kein API-Key wird in der App gespeichert.',
-            value: _settings.aiProxyEnabled,
-            onChanged: (v) => _save(_settings.copyWith(aiProxyEnabled: v)),
-          ),
-          const SizedBox(height: 10),
-          _ProxyUrlField(
-            initialValue: _settings.aiProxyUrl,
-            enabled: _settings.aiProxyEnabled,
-            onSubmitted: (value) => _save(_settings.copyWith(aiProxyUrl: AppSettings.sanitizeProxyUrl(value),
-                    ),
-                  ),
-            onChanged: (value) => _currentUrlInField = value,
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
-                onPressed: _settings.aiProxyUrl == AppSettings.defaultAiProxyUrl
-                    ? null
-                    : () => _save(_settings.copyWith(aiProxyUrl: AppSettings.defaultAiProxyUrl,
-                              ),
-                            ),
-                icon: const Icon(Icons.restore_rounded, size: 18),
-                label: const Text('Standard wiederherstellen'),
-              ),
-              FilledButton.icon(
-                onPressed: _checkingHealth ? null : _runHealthCheck,
-                icon: _checkingHealth
-                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                    : const Icon(Icons.health_and_safety_rounded, size: 18,
-                            ),
-                label: Text(_checkingHealth ? 'Server wacht auf …' : 'Server prüfen',
-                      ),
-              ),
-              OutlinedButton.icon(
-                onPressed: (_runningSmokeTest || !_settings.aiProxyEnabled) ? null : _runSmokeTest,
-                icon: _runningSmokeTest
-                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                    : const Icon(Icons.chat_bubble_outline_rounded, size: 18,
-                            ),
-                label: Text(_runningSmokeTest ? 'Sende Test …' : 'KI-Testantwort prüfen',
-                      ),
-              ),
-            ],
-          ),
-          if (_lastHealth != null) ...[
-            const SizedBox(height: 8),
-            _HealthStatusBadge(status: _lastHealth!),
-            const SizedBox(height: 8),
-            _HealthDiagnosticsCard(status: _lastHealth!),
-          ],
-          if (_lastSmokeTest != null) ...[
-            const SizedBox(height: 8),
-            _SmokeTestResultCard(result: _lastSmokeTest!),
-          ],
-          const SizedBox(height: 8),
-          _DiagnosticsVersionLabel(version: _aiDiagnosticsVersion),
-          const SizedBox(height: 12),
-          _AiTutorStatsPanel(
-            key: ValueKey(_aiStatsRevision),
-            childId: _childId,
-            grade: state.grade,
-            enabled: _settings.aiProxyEnabled,
-            onClear: _clearAiTaskCache,
-          ),
-          const SizedBox(height: 10),
-          _AiSafetyNotice(enabled: _settings.aiProxyEnabled, url: _settings.aiProxyUrl,
-                ),
-        ],
-            ),
-        const SizedBox(height: 14),
-        _SettingsCard(title: 'Barrierefreiheit', children: [
-          _SwitchRow(title: 'Ruhiger Modus', subtitle: 'Weniger Reize und sanftere Ansprache.', value: _settings.calmMode, onChanged: (v) => _save(_settings.copyWith(calmMode: v)),
-                ),
-          _SwitchRow(title: 'Große Schrift', subtitle: 'Texte werden Schritt für Schritt größer nutzbar gemacht.', value: _settings.largeText, onChanged: (v) => _save(_settings.copyWith(largeText: v)),
-                ),
-          _SwitchRow(title: 'Animationen reduzieren', subtitle: 'Bewegung und Effekte reduzieren.', value: _settings.reduceAnimations, onChanged: (v) => _save(_settings.copyWith(reduceAnimations: v)),
-                ),
-        ],
-            ),
-        const SizedBox(height: 14),
-        _SettingsCard(title: 'Verwaltung', children: [
-          Text('Speicherstatus: ${_saving ? 'speichert ...' : 'gespeichert'}', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted),
-                ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(onPressed: _resetSettings, icon: const Icon(Icons.restore_rounded), label: const Text('Einstellungen zurücksetzen'),
-                ),
-        ],
-            ),
-        const SizedBox(height: 14),
-        // Heinz' Diagnose-Karte: zeigt die letzten 20 Abstuerze mit
-        // Stacktrace. Damit kann Claude beim naechsten Bug-Report
-        // gezielt fixen, statt blind zu raten.
-        const _ErrorLogCard(),
-      ],
-        ),
-      )), // close SingleChildScrollView and pending-save input lock
+          )), // close SingleChildScrollView and pending-save input lock
     ); // close night scene
   }
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.subtitle, required this.emoji, required this.accent,
+  const _Header({
+    required this.title,
+    required this.subtitle,
+    required this.emoji,
+    required this.accent,
   });
   final String title;
   final String subtitle;
@@ -970,7 +1114,8 @@ class _Header extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: LumoFoxPose(pose: LumoDesignFoxPose.tabletThumb, size: avatarSize),
+                child: LumoFoxPose(
+                    pose: LumoDesignFoxPose.tabletThumb, size: avatarSize),
               ),
               SizedBox(width: compact ? 10 : 16),
               Expanded(
@@ -1028,7 +1173,8 @@ class _SettingsCard extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(LumoRadius.lg),
-        border: Border.all(color: LumoVisualTokens.cyan.withValues(alpha: .52), width: 1.25),
+        border: Border.all(
+            color: LumoVisualTokens.cyan.withValues(alpha: .52), width: 1.25),
         boxShadow: [
           BoxShadow(
             color: LumoVisualTokens.cyan.withValues(alpha: .15),
@@ -1038,18 +1184,20 @@ class _SettingsCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(
-          title,
-          style: LumoTextStyles.heading3.copyWith(
-            color: LumoVisualTokens.white,
-            fontSize: 18,
-            height: 1.2,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: LumoTextStyles.heading3.copyWith(
+              color: LumoVisualTokens.white,
+              fontSize: 18,
+              height: 1.2,
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-        ...children,
-      ],
+          const SizedBox(height: 12),
+          ...children,
+        ],
       ),
     );
   }
@@ -1061,11 +1209,13 @@ class _InfoCard extends StatelessWidget {
     required this.title,
     required this.emoji,
     required this.lines,
+    this.action,
   });
   final double width;
   final String title;
   final String emoji;
   final List<String> lines;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -1081,25 +1231,39 @@ class _InfoCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(LumoRadius.lg),
         border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.40)),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Text(emoji, style: const TextStyle(fontSize: 28)),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              title,
-              style: LumoTextStyles.heading3.copyWith(color: LumoVisualTokens.white),
-            ),
-          ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 28)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: LumoTextStyles.heading3
+                      .copyWith(color: LumoVisualTokens.white),
+                ),
+              ),
             ],
           ),
-        const SizedBox(height: 10),
-        ...lines.map((line) => Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('• $line', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted,
+          const SizedBox(height: 10),
+          ...lines.map(
+            (line) => Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                '• $line',
+                style: LumoTextStyles.caption.copyWith(
+                  color: LumoVisualTokens.muted,
                 ),
               ),
             ),
           ),
-      ],
+          if (action != null) ...[
+            const SizedBox(height: 8),
+            action!,
+          ],
+        ],
       ),
     );
   }
@@ -1115,7 +1279,7 @@ class _SwitchRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool value;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -1159,13 +1323,15 @@ class _ProxyUrlField extends StatefulWidget {
 }
 
 class _ProxyUrlFieldState extends State<_ProxyUrlField> {
-  late final TextEditingController _controller = TextEditingController(text: widget.initialValue,
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialValue,
   );
 
   @override
   void didUpdateWidget(covariant _ProxyUrlField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.initialValue != widget.initialValue && _controller.text != widget.initialValue) {
+    if (oldWidget.initialValue != widget.initialValue &&
+        _controller.text != widget.initialValue) {
       _controller.text = widget.initialValue;
     }
   }
@@ -1189,7 +1355,9 @@ class _ProxyUrlFieldState extends State<_ProxyUrlField> {
       decoration: InputDecoration(
         labelText: 'Proxy-URL',
         hintText: 'https://dein-lumo-server.example.com',
-        helperText: widget.enabled ? 'Nur die eigene Proxy-Adresse eintragen, nie einen API-Key.' : 'Erst den KI-Server-Schalter aktivieren.',
+        helperText: widget.enabled
+            ? 'Nur die eigene Proxy-Adresse eintragen, nie einen API-Key.'
+            : 'Erst den KI-Server-Schalter aktivieren.',
         helperMaxLines: 3,
         border: const OutlineInputBorder(),
         prefixIcon: const Icon(Icons.dns_rounded),
@@ -1208,7 +1376,12 @@ class _AiTutorStatsPanel extends StatelessWidget {
     required this.onClear,
   });
 
-  static const subjects = <String>['Mathematik', 'Deutsch', 'Sachunterricht', 'Englisch'];
+  static const subjects = <String>[
+    'Mathematik',
+    'Deutsch',
+    'Sachunterricht',
+    'Englisch'
+  ];
   static const AiTaskCache _cache = AiTaskCache();
 
   final String childId;
@@ -1222,14 +1395,20 @@ class _AiTutorStatsPanel extends StatelessWidget {
     DateTime? newest;
     final freshBySubject = <String, int>{};
     for (final subject in subjects) {
-      final fresh = await _cache.freshCount(childId: childId, subject: subject, grade: grade);
-      final last = await _cache.lastGeneratedAt(childId: childId, subject: subject, grade: grade,
+      final fresh = await _cache.freshCount(
+          childId: childId, subject: subject, grade: grade);
+      final last = await _cache.lastGeneratedAt(
+        childId: childId,
+        subject: subject,
+        grade: grade,
       );
       freshBySubject[subject] = fresh;
       freshTotal += fresh;
       if (last != null) {
         final now = DateTime.now();
-        if (last.year == now.year && last.month == now.month && last.day == now.day) {
+        if (last.year == now.year &&
+            last.month == now.month &&
+            last.day == now.day) {
           generatedToday++;
         }
         if (newest == null || last.isAfter(newest)) newest = last;
@@ -1261,60 +1440,79 @@ class _AiTutorStatsPanel extends StatelessWidget {
             borderRadius: BorderRadius.circular(LumoRadius.md),
             border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.36)),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              const Icon(Icons.psychology_alt_rounded, color: LumoVisualTokens.cyanBright, size: 22,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.psychology_alt_rounded,
+                    color: LumoVisualTokens.cyanBright,
+                    size: 22,
                   ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'KI-Aufgaben-Vorrat',
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'KI-Aufgaben-Vorrat',
+                      style: LumoTextStyles.caption.copyWith(
+                        color: LumoVisualTokens.white,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              if (snapshot.connectionState == ConnectionState.waiting &&
+                  data == null)
+                Text('Lade KI-Status ...',
+                    style: LumoTextStyles.caption
+                        .copyWith(color: LumoVisualTokens.muted))
+              else ...[
+                _AiStatLine(
+                  label: 'KI-Schalter',
+                  value: enabled ? 'aktiv' : 'aus',
+                ),
+                _AiStatLine(
+                  label: 'Aufgaben im Vorrat',
+                  value: '${data?.freshTotal ?? 0}',
+                ),
+                _AiStatLine(
+                  label: 'Heute generierte Fächer',
+                  value: '${data?.generatedToday ?? 0}',
+                ),
+                _AiStatLine(
+                  label: 'Letzte Generierung',
+                  value: data?.newestLabel ?? 'noch keine',
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: subjects.map((subject) {
+                    final count = data?.freshBySubject[subject] ?? 0;
+                    return Chip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text('$subject: $count'),
+                    );
+                  }).toList(growable: false),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed:
+                      data == null || data.freshTotal == 0 ? null : onClear,
+                  icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                  label: const Text('KI-Cache leeren'),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Nur Eltern sehen diesen Bereich. Der API-Key bleibt ausschließlich auf dem Proxy-Server.',
                   style: LumoTextStyles.caption.copyWith(
-                    color: LumoVisualTokens.white,
-                    fontWeight: FontWeight.w900,
+                    color: LumoVisualTokens.muted,
                   ),
                 ),
-              ),
+              ],
             ],
-              ),
-            const SizedBox(height: 8),
-            if (snapshot.connectionState == ConnectionState.waiting && data == null)
-              Text('Lade KI-Status ...', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted))
-            else ...[
-              _AiStatLine(label: 'KI-Schalter', value: enabled ? 'aktiv' : 'aus',
-                ),
-              _AiStatLine(label: 'Aufgaben im Vorrat', value: '${data?.freshTotal ?? 0}',
-                ),
-              _AiStatLine(label: 'Heute generierte Fächer', value: '${data?.generatedToday ?? 0}',
-                ),
-              _AiStatLine(label: 'Letzte Generierung', value: data?.newestLabel ?? 'noch keine',
-                ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: subjects.map((subject) {
-                  final count = data?.freshBySubject[subject] ?? 0;
-                  return Chip(
-                    visualDensity: VisualDensity.compact,
-                    label: Text('$subject: $count'),
-                  );
-                }).toList(growable: false),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: data == null || data.freshTotal == 0 ? null : onClear,
-                icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                label: const Text('KI-Cache leeren'),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Nur Eltern sehen diesen Bereich. Der API-Key bleibt ausschließlich auf dem Proxy-Server.',
-                style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted,
-                  ),
-              ),
-            ],
-          ],
           ),
         );
       },
@@ -1332,15 +1530,24 @@ class _AiStatLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Row(children: [
-        Expanded(child: Text(label, style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: LumoTextStyles.caption
+                  .copyWith(color: LumoVisualTokens.muted),
             ),
           ),
-        const SizedBox(width: 12),
-        Text(value, style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.white, fontWeight: FontWeight.w900,
+          const SizedBox(width: 12),
+          Text(
+            value,
+            style: LumoTextStyles.caption.copyWith(
+              color: LumoVisualTokens.white,
+              fontWeight: FontWeight.w900,
             ),
           ),
-      ],
+        ],
       ),
     );
   }
@@ -1363,7 +1570,9 @@ class _AiTutorStats {
     final value = newestGeneration;
     if (value == null) return 'noch keine';
     final now = DateTime.now();
-    if (value.year == now.year && value.month == now.month && value.day == now.day) {
+    if (value.year == now.year &&
+        value.month == now.month &&
+        value.day == now.day) {
       final hh = value.hour.toString().padLeft(2, '0');
       final mm = value.minute.toString().padLeft(2, '0');
       return 'heute $hh:$mm';
@@ -1382,9 +1591,7 @@ class _AiSafetyNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final headline = enabled
-        ? 'KI ist freigegeben'
-        : 'KI ist ausgeschaltet';
+    final headline = enabled ? 'KI ist freigegeben' : 'KI ist ausgeschaltet';
     final subline = enabled
         ? 'Lumo darf Antworten über den eigenen kindergesicherten Server holen. Es werden keine API-Schlüssel in der App gespeichert.'
         : 'Lumo nutzt nur die lokale Lernhilfe. Es werden keine Anfragen an externe Server gesendet.';
@@ -1394,9 +1601,14 @@ class _AiSafetyNotice extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: enabled ? const Color(0xCC403421) : LumoVisualTokens.glassRow.withOpacity(.45),
+        color: enabled
+            ? const Color(0xCC403421)
+            : LumoVisualTokens.glassRow.withOpacity(.45),
         borderRadius: BorderRadius.circular(LumoRadius.md),
-        border: Border.all(color: enabled ? LumoColors.orange.withOpacity(.22) : LumoVisualTokens.muted.withOpacity(.20),
+        border: Border.all(
+          color: enabled
+              ? LumoColors.orange.withOpacity(.22)
+              : LumoVisualTokens.muted.withOpacity(.20),
         ),
       ),
       child: Row(
@@ -1435,7 +1647,12 @@ class _AiSafetyNotice extends StatelessWidget {
 }
 
 class _SliderRow extends StatelessWidget {
-  const _SliderRow({required this.title, required this.value, required this.min, required this.max, required this.onChanged,
+  const _SliderRow({
+    required this.title,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
   });
   final String title;
   final double value;
@@ -1445,12 +1662,21 @@ class _SliderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('$title: ${value.toStringAsFixed(2)}', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.white),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$title: ${value.toStringAsFixed(2)}',
+          style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.white),
         ),
-      Slider(value: value, min: min, max: max, divisions: 12, onChanged: onChanged,
+        Slider(
+          value: value,
+          min: min,
+          max: max,
+          divisions: 12,
+          onChanged: onChanged,
         ),
-    ],
+      ],
     );
   }
 }
@@ -1462,16 +1688,30 @@ class _DailyGoalSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Tagesziel', style: LumoTextStyles.body.copyWith(fontWeight: FontWeight.w900, color: LumoVisualTokens.white,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Tagesziel',
+          style: LumoTextStyles.body.copyWith(
+            fontWeight: FontWeight.w900,
+            color: LumoVisualTokens.white,
           ),
         ),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, children: [3, 5, 10, 15].map((goal) => ChoiceChip(label: Text('$goal Aufgaben'), selected: value == goal, onSelected: (_) => onChanged(goal),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [3, 5, 10, 15]
+              .map(
+                (goal) => ChoiceChip(
+                  label: Text('$goal Aufgaben'),
+                  selected: value == goal,
+                  onSelected: (_) => onChanged(goal),
                 ),
-              ).toList(),
+              )
+              .toList(),
         ),
-    ],
+      ],
     );
   }
 }
@@ -1483,19 +1723,31 @@ class _ModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Lernmodus', style: LumoTextStyles.body.copyWith(fontWeight: FontWeight.w900, color: LumoVisualTokens.white,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Lernmodus',
+          style: LumoTextStyles.body.copyWith(
+            fontWeight: FontWeight.w900,
+            color: LumoVisualTokens.white,
           ),
         ),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 8, children: LearningMode.values.map((mode) => ChoiceChip(
-        label: Text('${mode.label} – ${mode.description}'),
-        selected: value == mode,
-        onSelected: (_) => onChanged(mode),
-      ),
-              ).toList(),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: LearningMode.values
+              .map(
+                (mode) => ChoiceChip(
+                  label: Text('${mode.label} – ${mode.description}'),
+                  selected: value == mode,
+                  onSelected: (_) => onChanged(mode),
+                ),
+              )
+              .toList(),
         ),
-    ],
+      ],
     );
   }
 }
@@ -1566,13 +1818,16 @@ class _HealthDiagnosticsCard extends StatelessWidget {
       _DiagLine('reachable', status.reachable.toString()),
       _DiagLine('openAiConfigured', status.openAiConfigured.toString()),
       _DiagLine('openAiAvailable', status.openAiAvailable.toString()),
-      if (status.upstreamStatus != null) _DiagLine('upstreamStatus', status.upstreamStatus!),
+      if (status.upstreamStatus != null)
+        _DiagLine('upstreamStatus', status.upstreamStatus!),
       _DiagLine('fullyOk', status.fullyOk.toString()),
-      if (status.statusCode != null) _DiagLine('HTTP', status.statusCode.toString()),
+      if (status.statusCode != null)
+        _DiagLine('HTTP', status.statusCode.toString()),
       if (status.endpoint != null) _DiagLine('endpoint', status.endpoint!),
       if (status.checkedUrl != null) _DiagLine('URL', status.checkedUrl!),
       if (status.service != null) _DiagLine('service', status.service!),
-      if (status.rawBodySnippet != null) _DiagLine('raw', status.rawBodySnippet!),
+      if (status.rawBodySnippet != null)
+        _DiagLine('raw', status.rawBodySnippet!),
     ];
     return Container(
       width: double.infinity,
@@ -1595,25 +1850,26 @@ class _HealthDiagnosticsCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          ...lines.map((l) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 1),
-                child: RichText(
-                  text: TextSpan(
-                    style: const TextStyle(
-                      fontFamily: 'Nunito',
-                      fontSize: 11,
-                      color: LumoVisualTokens.white,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: '${l.label}: ',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      TextSpan(text: l.value),
-                    ],
+          ...lines.map(
+            (l) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 1),
+              child: RichText(
+                text: TextSpan(
+                  style: const TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 11,
+                    color: LumoVisualTokens.white,
                   ),
+                  children: [
+                    TextSpan(
+                      text: '${l.label}: ',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    TextSpan(text: l.value),
+                  ],
                 ),
               ),
+            ),
           ),
         ],
       ),
@@ -1744,6 +2000,7 @@ class _AppUpdateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasUpdate = info?.available == true;
     final playManaged = info?.managedByPlay == true;
+    final samsungManaged = info?.managedBySamsung == true;
     const familyPreview = AppUpdateService.isFamilyPreview;
     // Wenn Update verfuegbar: gruener Akzent. Sonst: orange wie der Rest.
     final accent = hasUpdate ? const Color(0xFF22C55E) : LumoColors.orange;
@@ -1753,7 +2010,8 @@ class _AppUpdateCard extends StatelessWidget {
         gradient: LinearGradient(
           colors: [
             const Color(0xE6123760),
-            Color.alphaBlend(accent.withOpacity(.12), const Color(0xE609264B))],
+            Color.alphaBlend(accent.withOpacity(.12), const Color(0xE609264B))
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -1787,7 +2045,10 @@ class _AppUpdateCard extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
-                    BoxShadow(color: accent.withOpacity(0.35), blurRadius: 10, offset: const Offset(0, 4),
+                    BoxShadow(
+                      color: accent.withOpacity(0.35),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),
@@ -1802,11 +2063,15 @@ class _AppUpdateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      playManaged
-                          ? 'Aktualisierungen über Google Play'
-                          : hasUpdate
-                          ? 'Neue Version verfügbar'
-                          : familyPreview ? 'Lumo Familien-Testversion' : 'App-Version',
+                      samsungManaged
+                          ? 'Aktualisierungen über den Galaxy Store'
+                          : playManaged
+                              ? 'Aktualisierungen über Google Play'
+                              : hasUpdate
+                                  ? 'Neue Version verfügbar'
+                                  : familyPreview
+                                      ? 'Lumo Familien-Testversion'
+                                      : 'App-Version',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 15,
@@ -1818,15 +2083,17 @@ class _AppUpdateCard extends StatelessWidget {
                     Text(
                       info == null
                           ? 'Aktuell: Build ${AppUpdateService.currentBuildNumber} (${AppUpdateService.currentVersionName})'
-                          : playManaged
-                              ? 'Google Play prüft, ob ein Update verfügbar ist.'
-                              : info!.error != null
-                                  ? 'Die Updateprüfung wurde nicht abgeschlossen.'
-                                  : hasUpdate
-                              ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
-                              : familyPreview
-                                  ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
-                                  : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
+                          : samsungManaged
+                              ? AppUpdateService.samsungUpdateInstructions
+                              : playManaged
+                                  ? 'Google Play prüft, ob ein Update verfügbar ist.'
+                                  : info!.error != null
+                                      ? 'Die Updateprüfung wurde nicht abgeschlossen.'
+                                      : hasUpdate
+                                          ? 'Build ${info!.latestBuildNumber} ist neuer als deine Build ${info!.currentBuildNumber}.'
+                                          : familyPreview
+                                              ? 'Kein neuer freigegebener Familien-Build. Installiert: ${info!.currentBuildNumber}.'
+                                              : 'Du hast die neueste Version (Build ${info!.currentBuildNumber}).',
                       style: const TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 12,
@@ -1880,7 +2147,7 @@ class _AppUpdateCard extends StatelessWidget {
                 backgroundColor: accent,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14),
                 ),
               ),
               icon: checking
@@ -1888,21 +2155,27 @@ class _AppUpdateCard extends StatelessWidget {
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2.4, color: Colors.white,
+                        strokeWidth: 2.4,
+                        color: Colors.white,
                       ),
                     )
-                  : Icon(hasUpdate
-                      ? Icons.download_rounded
-                      : Icons.refresh_rounded,
+                  : Icon(
+                      hasUpdate
+                          ? Icons.download_rounded
+                          : Icons.refresh_rounded,
                     ),
               label: Text(
                 checking
-                    ? progress != null ? 'Lade Update…' : 'Prüfe…'
-                    : playManaged
-                        ? 'Google Play öffnen'
-                        : hasUpdate
-                        ? 'Jetzt aktualisieren'
-                        : 'Auf Update prüfen',
+                    ? progress != null
+                        ? 'Lade Update…'
+                        : 'Prüfe…'
+                    : samsungManaged
+                        ? 'Update-Hinweis anzeigen'
+                        : playManaged
+                            ? 'Google Play öffnen'
+                            : hasUpdate
+                                ? 'Jetzt aktualisieren'
+                                : 'Auf Update prüfen',
                 style: const TextStyle(
                   fontFamily: 'Nunito',
                   fontSize: 15,
@@ -1924,7 +2197,8 @@ class _AppUpdateCard extends StatelessWidget {
             Text(
               'APK wird geladen: ${(progress! * 100).clamp(0, 100).round()} %',
               style: const TextStyle(
-                fontFamily: 'Nunito', fontSize: 12,
+                fontFamily: 'Nunito',
+                fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: LumoVisualTokens.white,
               ),
@@ -1936,8 +2210,7 @@ class _AppUpdateCard extends StatelessWidget {
               child: Text(
                 'Dieser Kanal liefert nur freigegebene Testversionen für '
                 'die Familien-App. Kein automatischer Wechsel zur regulären App.',
-                style: TextStyle(color: LumoVisualTokens.muted,
-                    fontSize: 11.5),
+                style: TextStyle(color: LumoVisualTokens.muted, fontSize: 11.5),
               ),
             ),
           // Android accepts updates only with the same package and signer.
@@ -1989,7 +2262,8 @@ class _TeacherAreaCard extends StatelessWidget {
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFF1E7FE0).withOpacity(.4), width: 1.4),
+            border: Border.all(
+                color: const Color(0xFF1E7FE0).withOpacity(.4), width: 1.4),
           ),
           child: Row(children: [
             Container(
@@ -2023,7 +2297,8 @@ class _TeacherAreaCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: LumoVisualTokens.cyanBright),
+            const Icon(Icons.chevron_right_rounded,
+                color: LumoVisualTokens.cyanBright),
           ]),
         ),
       ),
@@ -2042,7 +2317,10 @@ class _ProfileResetCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [const Color(0xE6123760), Color.alphaBlend(danger.withOpacity(.10), const Color(0xE609264B))],
+          colors: [
+            const Color(0xE6123760),
+            Color.alphaBlend(danger.withOpacity(.10), const Color(0xE609264B))
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -2109,14 +2387,15 @@ class _ProfileResetCard extends StatelessWidget {
                 side: const BorderSide(color: danger, width: 1.6),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
               label: const Text(
                 'Profil zuruecksetzen',
                 style: TextStyle(
-                    fontFamily: 'Nunito', fontWeight: FontWeight.w900,
+                  fontFamily: 'Nunito',
+                  fontWeight: FontWeight.w900,
                 ),
               ),
             ),
@@ -2237,11 +2516,14 @@ class _AiParentAdvisorCardState extends State<_AiParentAdvisorCard> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: quickQuestions.map((q) => _QuickQuestionChip(
-              text: q,
-              onTap: widget.askingLoading ? null : () => widget.onAsk(q),
-            ),
-                ).toList(growable: false),
+            children: quickQuestions
+                .map(
+                  (q) => _QuickQuestionChip(
+                    text: q,
+                    onTap: widget.askingLoading ? null : () => widget.onAsk(q),
+                  ),
+                )
+                .toList(growable: false),
           ),
           const SizedBox(height: 12),
           Row(
@@ -2255,7 +2537,9 @@ class _AiParentAdvisorCardState extends State<_AiParentAdvisorCard> {
                     border: OutlineInputBorder(borderSide: BorderSide.none),
                     filled: true,
                     fillColor: Color(0xD90B2A55),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
                   ),
                   onSubmitted: (txt) {
@@ -2273,14 +2557,18 @@ class _AiParentAdvisorCardState extends State<_AiParentAdvisorCard> {
                       },
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF0EA5E9),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
                   ),
                 ),
                 child: widget.askingLoading
                     ? const SizedBox(
                         width: 16,
                         height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
                         ),
                       )
                     : const Icon(Icons.send_rounded, size: 18),
@@ -2294,7 +2582,8 @@ class _AiParentAdvisorCardState extends State<_AiParentAdvisorCard> {
               decoration: BoxDecoration(
                 color: const Color(0xD90B2A55),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF7DD3FC).withOpacity(.48), width: 1),
+                border: Border.all(
+                    color: const Color(0xFF7DD3FC).withOpacity(.48), width: 1),
               ),
               child: Text(
                 widget.reply!,
@@ -2329,7 +2618,8 @@ class _QuickQuestionChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xCC123760),
           borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: const Color(0xFF7DD3FC).withOpacity(.45), width: 1),
+          border: Border.all(
+              color: const Color(0xFF7DD3FC).withOpacity(.45), width: 1),
         ),
         child: Text(
           text,
@@ -2353,47 +2643,49 @@ class _DnaSettingsSlot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: appState,
-    builder: (context, _) {
-    final state = appState.state;
-    final dna = const LearningDnaEngine().compute(
-      state: state,
-      skills: appState.learningSkills(),
-    );
-    if (dna.totalCorrect + dna.totalIncorrect == 0) {
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: const Color(0xD914315F),
-          borderRadius: BorderRadius.circular(LumoRadius.lg),
-          border: Border.all(color: const Color(0xFF9C8BFF).withOpacity(.48), width: 1.2),
-        ),
-        child: Row(
-          children: [
-            const Text('🧬', style: TextStyle(fontSize: 22)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                appState.learningProfileLoaded
-                    ? 'Lumo Lern-DNA: noch keine Antwortdaten. Nach weiteren Übungen '
-                        'siehst du hier beobachtete Trefferquoten und die nächste Empfehlung.'
-                    : 'Lumo Lern-DNA wird geladen...',
-                style: const TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: LumoVisualTokens.muted,
-                  height: 1.4,
-                ),
+        animation: appState,
+        builder: (context, _) {
+          final state = appState.state;
+          final dna = const LearningDnaEngine().compute(
+            state: state,
+            skills: appState.learningSkills(),
+          );
+          if (dna.totalCorrect + dna.totalIncorrect == 0) {
+            return Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xD914315F),
+                borderRadius: BorderRadius.circular(LumoRadius.lg),
+                border: Border.all(
+                    color: const Color(0xFF9C8BFF).withOpacity(.48),
+                    width: 1.2),
               ),
-            ),
-          ],
-        ),
+              child: Row(
+                children: [
+                  const Text('🧬', style: TextStyle(fontSize: 22)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      appState.learningProfileLoaded
+                          ? 'Lumo Lern-DNA: noch keine Antwortdaten. Nach weiteren Übungen '
+                              'siehst du hier beobachtete Trefferquoten und die nächste Empfehlung.'
+                          : 'Lumo Lern-DNA wird geladen...',
+                      style: const TextStyle(
+                        fontFamily: 'Nunito',
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: LumoVisualTokens.muted,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          return LearningDnaParentCard(dna: dna);
+        },
       );
-    }
-    return LearningDnaParentCard(dna: dna);
-    },
-  );
 }
 
 /// Fehlerprotokoll-Karte: zeigt die letzten Crashes inkl. Stacktrace.
@@ -2442,9 +2734,9 @@ class _ErrorLogCardState extends State<_ErrorLogCard> {
       buffer.writeln();
     }
     Clipboard.setData(ClipboardData(text: buffer.toString()));
-    ScaffoldMessenger.of(context,
-    ).showSnackBar(
-      const SnackBar(content: Text('Fehlerprotokoll kopiert.')));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Fehlerprotokoll kopiert.')));
   }
 
   @override
@@ -2473,7 +2765,9 @@ class _ErrorLogCardState extends State<_ErrorLogCard> {
                   ? null
                   : () => setState(() => _expanded = !_expanded),
               icon: Icon(
-                _expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                _expanded
+                    ? Icons.expand_less_rounded
+                    : Icons.expand_more_rounded,
                 size: 18,
               ),
               label: Text(_expanded ? 'Verbergen' : 'Anzeigen'),
@@ -2513,7 +2807,11 @@ class _ErrorEntryTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            entry.timestamp.toIso8601String().replaceFirst('T', ' ').split('.').first,
+            entry.timestamp
+                .toIso8601String()
+                .replaceFirst('T', ' ')
+                .split('.')
+                .first,
             style: const TextStyle(
               fontFamily: 'Nunito',
               fontSize: 11,
@@ -2565,7 +2863,6 @@ class _ErrorEntryTile extends StatelessWidget {
   }
 }
 
-
 /// Only visible in the parental settings route. Changes the enrolled grade,
 /// not an individual lesson preview. All grades are enabled by the parent's
 /// explicit selection; existing achievements and prior work stay intact.
@@ -2586,73 +2883,94 @@ class _ParentSchoolGradeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LumoGlassCard(
-    padding: const EdgeInsets.all(16),
-    radius: 22,
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Row(children: [
-        Icon(Icons.school_rounded, color: LumoVisualTokens.cyanBright, size: 26),
-        SizedBox(width: 10),
-        Expanded(child: Text('Schulklasse und Lernstoff',
-          style: TextStyle(fontFamily: 'Nunito', color: Colors.white,
-              fontWeight: FontWeight.w900, fontSize: 20))),
-      ]),
-      const SizedBox(height: 6),
-      Text('Welche Volksschulklasse besucht $childName? '
-          'Die passende Klassenstufe wird sofort freigeschaltet.',
-        style: const TextStyle(color: LumoVisualTokens.muted,
-            fontFamily: 'Nunito', fontSize: 13)),
-      const SizedBox(height: 12),
-      LayoutBuilder(builder: (context, size) {
-        const gap = 10.0;
-        final columns = size.maxWidth >= 550 ? 4 : 2;
-        final width = (size.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(spacing: gap, runSpacing: gap, children: [
-          for (var schoolYear = 1; schoolYear <= 4; schoolYear++)
-            SizedBox(width: width, child: OutlinedButton(
-              key: ValueKey('parent-school-grade-$schoolYear'),
-              onPressed: saving ? null : () => onSelect(schoolYear),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: schoolYear == grade
-                    ? const Color(0xFF137EBA) : const Color(0xDD0E2954),
-                side: BorderSide(
-                  width: schoolYear == grade ? 2 : 1,
-                  color: schoolYear == grade
-                      ? LumoVisualTokens.cyanBright
-                      : LumoVisualTokens.cyan.withOpacity(.45),
-                ),
-                minimumSize: const Size(0, 76),
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              ),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(schoolYear == grade ? Icons.check_circle_rounded
-                      : Icons.auto_stories_rounded,
-                    color: schoolYear == grade
-                        ? const Color(0xFF9FFFE3) : LumoVisualTokens.cyanBright,
-                    size: 24),
-                const SizedBox(height: 4),
-                Text('$schoolYear. Klasse',
-                  style: const TextStyle(fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w900)),
-              ]),
-            )),
-        ]);
-      }),
-      const SizedBox(height: 10),
-      Text('Nach dem Wechsel erscheinen automatisch die Aufgaben der '
-          'ausgewählten Klasse. Sterne, Fortschritte und frühere Übungen '
-          'bleiben gespeichert.',
-        style: const TextStyle(fontFamily: 'Nunito',
-            color: LumoVisualTokens.muted, fontSize: 12)),
-      if (saving) ...[
-        const SizedBox(height: 8),
-        const LinearProgressIndicator(key: ValueKey('parent-school-grade-saving')),
-      ],
-      if (error != null) ...[
-        const SizedBox(height: 8),
-        Text(error!, style: const TextStyle(color: Color(0xFFFFA0A0))),
-      ],
-    ]),
-  );
+        padding: const EdgeInsets.all(16),
+        radius: 22,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [
+            Icon(Icons.school_rounded,
+                color: LumoVisualTokens.cyanBright, size: 26),
+            SizedBox(width: 10),
+            Expanded(
+                child: Text('Schulklasse und Lernstoff',
+                    style: TextStyle(
+                        fontFamily: 'Nunito',
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 20))),
+          ]),
+          const SizedBox(height: 6),
+          Text(
+              'Welche Volksschulklasse besucht $childName? '
+              'Die passende Klassenstufe wird sofort freigeschaltet.',
+              style: const TextStyle(
+                  color: LumoVisualTokens.muted,
+                  fontFamily: 'Nunito',
+                  fontSize: 13)),
+          const SizedBox(height: 12),
+          LayoutBuilder(builder: (context, size) {
+            const gap = 10.0;
+            final columns = size.maxWidth >= 550 ? 4 : 2;
+            final width = (size.maxWidth - gap * (columns - 1)) / columns;
+            return Wrap(spacing: gap, runSpacing: gap, children: [
+              for (var schoolYear = 1; schoolYear <= 4; schoolYear++)
+                SizedBox(
+                    width: width,
+                    child: OutlinedButton(
+                      key: ValueKey('parent-school-grade-$schoolYear'),
+                      onPressed: saving ? null : () => onSelect(schoolYear),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: schoolYear == grade
+                            ? const Color(0xFF137EBA)
+                            : const Color(0xDD0E2954),
+                        side: BorderSide(
+                          width: schoolYear == grade ? 2 : 1,
+                          color: schoolYear == grade
+                              ? LumoVisualTokens.cyanBright
+                              : LumoVisualTokens.cyan.withOpacity(.45),
+                        ),
+                        minimumSize: const Size(0, 76),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 4),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
+                      ),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(
+                            schoolYear == grade
+                                ? Icons.check_circle_rounded
+                                : Icons.auto_stories_rounded,
+                            color: schoolYear == grade
+                                ? const Color(0xFF9FFFE3)
+                                : LumoVisualTokens.cyanBright,
+                            size: 24),
+                        const SizedBox(height: 4),
+                        Text('$schoolYear. Klasse',
+                            style: const TextStyle(
+                                fontFamily: 'Nunito',
+                                fontWeight: FontWeight.w900)),
+                      ]),
+                    )),
+            ]);
+          }),
+          const SizedBox(height: 10),
+          Text(
+              'Nach dem Wechsel erscheinen automatisch die Aufgaben der '
+              'ausgewählten Klasse. Sterne, Fortschritte und frühere Übungen '
+              'bleiben gespeichert.',
+              style: const TextStyle(
+                  fontFamily: 'Nunito',
+                  color: LumoVisualTokens.muted,
+                  fontSize: 12)),
+          if (saving) ...[
+            const SizedBox(height: 8),
+            const LinearProgressIndicator(
+                key: ValueKey('parent-school-grade-saving')),
+          ],
+          if (error != null) ...[
+            const SizedBox(height: 8),
+            Text(error!, style: const TextStyle(color: Color(0xFFFFA0A0))),
+          ],
+        ]),
+      );
 }

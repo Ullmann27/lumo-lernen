@@ -1,0 +1,211 @@
+{
+  "schema": "lumo.android-agent.continuity-merge-review/v1",
+  "reviewed_at_utc": "2026-11-30T22:01:26.603989+00:00",
+  "reviewer": "/root/android_release_audit",
+  "repository": "Ullmann27/lumo-lernen",
+  "verdict": "accepted_within_metadata_integration_scope",
+  "commit": "852e00b624536a0047e48f07ae83f50e23d2b1ef",
+  "tree": "a0d12ab00e9c7aeac36b496d1509d768c33b8515",
+  "parents": [
+    "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+    "cd0f473ef172707299dfc5d5035892950e0bfe3f"
+  ],
+  "raw_commit_hash_verified": true,
+  "base_tracked_entries": 9726,
+  "merged_tracked_entries": 9754,
+  "changed_paths": [
+    ".github/workflows/dual-platform-release-guard.yml",
+    ".gitlab/ci/dual-platform-provenance.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "config/lumo-continuity.json",
+    "docs/CONTINUITY_ZERO_STAND.md",
+    "docs/architecture/LUMO_CLOUD_APK_BUILD.md",
+    "docs/evidence/continuity-20261130/review-test-receipt.json",
+    "docs/evidence/continuity-20261130/review-tests.stderr.log",
+    "docs/evidence/continuity-20261130/vendor-test-result.json",
+    "docs/evidence/continuity-20261130/vendor-tests.log",
+    "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+    "docs/release/2026-11-30/team-a/evidence/continuity/INDEPENDENT_REVIEW.md",
+    "docs/release/2026-11-30/team-a/evidence/continuity/exact-source-review-inputs.json",
+    "docs/release/2026-11-30/team-a/evidence/continuity/handoff-independent-tests.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/independent-review.json",
+    "docs/release/2026-11-30/team-a/evidence/continuity/independent-review.sha256",
+    "docs/release/2026-11-30/team-a/evidence/continuity/independent-test-results.json",
+    "docs/release/2026-11-30/team-a/evidence/continuity/integrated-handoff.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/integrated-host-check.json",
+    "docs/release/2026-11-30/team-a/evidence/continuity/integrated-transport.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/integrated-vendor.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/pre-materialization-discovery-error.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/transport-independent-tests.log",
+    "docs/release/2026-11-30/team-a/evidence/continuity/vendor-independent-tests.log",
+    "tools/ci/git_identity_guard.py",
+    "tools/ci/git_transport.py",
+    "tools/ci/local_first_bridge/README.md",
+    "tools/ci/local_first_bridge/git_bridge.py",
+    "tools/ci/local_first_bridge/test_git_bridge.py",
+    "tools/ci/local_first_handoff.py",
+    "tools/ci/test_git_transport.py",
+    "tools/ci/test_local_first_handoff.py"
+  ],
+  "removed_paths": [],
+  "existing_paths_changed": [
+    ".github/workflows/dual-platform-release-guard.yml",
+    ".gitlab/ci/dual-platform-provenance.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/architecture/LUMO_CLOUD_APK_BUILD.md"
+  ],
+  "all_existing_changes_are_line_additions": true,
+  "all_other_existing_tracked_entries_unchanged": true,
+  "protected_product_paths": [
+    {
+      "path": "lib",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree 6806a0b08868684f4edd70ec8744478c734cf4cf\tlib"
+    },
+    {
+      "path": "test",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree abc529f254c7b16178da8feaf3b39f1162270008\ttest"
+    },
+    {
+      "path": "assets",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree aa08d2ed3a0ac1c6e274addb06fc688f71599806\tassets"
+    },
+    {
+      "path": "android",
+      "present_in_both_git_trees": false,
+      "tree_entry": null
+    },
+    {
+      "path": "auto_install",
+      "present_in_both_git_trees": false,
+      "tree_entry": null
+    },
+    {
+      "path": "tools/auto_install",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree 080a03a26666fb372b03972003bfdea38dfcec03\ttools/auto_install"
+    },
+    {
+      "path": "scripts",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree 22f7b998e3202a79959d974762b119270e59957e\tscripts"
+    },
+    {
+      "path": "ci",
+      "present_in_both_git_trees": true,
+      "tree_entry": "040000 tree 363d002e7d5e3fd60ae6205385aa920b3960e48e\tci"
+    },
+    {
+      "path": "pubspec.yaml",
+      "present_in_both_git_trees": true,
+      "tree_entry": "100644 blob 1551d0edba62534c0a34432779be0874701dab4c\tpubspec.yaml"
+    },
+    {
+      "path": "pubspec.lock",
+      "present_in_both_git_trees": true,
+      "tree_entry": "100644 blob c88c463b643523ab3b1ce23276b2dc8eaf17d0b1\tpubspec.lock"
+    },
+    {
+      "path": "config/android-version-reservations.json",
+      "present_in_both_git_trees": true,
+      "tree_entry": "100644 blob 0907cece25ba2fe3f317cd77b483771454a57230\tconfig/android-version-reservations.json"
+    }
+  ],
+  "android_scope": "No android/ entry in either Git tree and no generated android/ directory currently present. Actual tracked Android generator/templates under tools/auto_install remain byte- and mode-identical. No generated APK/device conclusion.",
+  "helper_identity": {
+    "source_PR573": "cd0f473ef172707299dfc5d5035892950e0bfe3f",
+    "source_native_PR247": "6025663aac908667c3d4c58d0caf6af54eb5130e",
+    "files": [
+      {
+        "path": "tools/ci/git_identity_guard.py",
+        "mode": "100644",
+        "git_blob": "e658a52bcf4c8b638cdd3059073db47c81e0b07b",
+        "sha256": "23c51d2522f2eaf373bff4f368a539e2405a32b7bde5b2b992e668c59544ad42",
+        "bytes": 4745
+      },
+      {
+        "path": "tools/ci/git_transport.py",
+        "mode": "100644",
+        "git_blob": "9ea88736ca93ee7bdaced80a8d56ef682a2faef2",
+        "sha256": "46cc21c1724b13df28fd28150c3df6aa5da0045481310748a1557e8e7369320d",
+        "bytes": 14371
+      },
+      {
+        "path": "tools/ci/local_first_bridge/README.md",
+        "mode": "100644",
+        "git_blob": "4d3d6438cf61364729839873c9514ed73a9cb128",
+        "sha256": "26f42ace2e16ddc36084629709d9958f0d88ad9db8b96d2106e52a1a5a0f5507",
+        "bytes": 990
+      },
+      {
+        "path": "tools/ci/local_first_bridge/git_bridge.py",
+        "mode": "100644",
+        "git_blob": "508af90d00a21340e8d9e9de815a76df02ff6b42",
+        "sha256": "1293a1d252de5a909dfdeee2b976425b9c2b5e9a62635d91696457fb02849148",
+        "bytes": 10957
+      },
+      {
+        "path": "tools/ci/local_first_bridge/test_git_bridge.py",
+        "mode": "100644",
+        "git_blob": "035e5eaabbf60d72b870049715fa3ff571e25139",
+        "sha256": "0747b40df1fcf1eab9f91f634c25971c3f03f33e34f66639b81d6558a2477b4c",
+        "bytes": 5114
+      },
+      {
+        "path": "tools/ci/local_first_handoff.py",
+        "mode": "100644",
+        "git_blob": "9c5508880f0cad49984fbf859d8ce38b6c2ef4a4",
+        "sha256": "280f19a9c19174b4ca8feaf5576efd77638e20bffdf9d9fb86d2d76192c530de",
+        "bytes": 7181
+      },
+      {
+        "path": "tools/ci/test_git_transport.py",
+        "mode": "100644",
+        "git_blob": "843415074146d4fa7ada66e1a6da369da1b957da",
+        "sha256": "7b9af0c172dae0a70fe440e6acd53a1c7f578904ce1a82d7d72afc041ae0d00e",
+        "bytes": 9503
+      },
+      {
+        "path": "tools/ci/test_local_first_handoff.py",
+        "mode": "100644",
+        "git_blob": "6317ec0fc470cceef0cec66594b77d93ec049019",
+        "sha256": "01c128ff34ab02f6a002c5834805fa248c07ea42ee320783e060e61104b8b127",
+        "bytes": 9935
+      }
+    ]
+  },
+  "workflow_review": "Existing commands, conditions and release-scope disclaimers retained; additional 3 helper suites and path filters only.",
+  "current_notice_review": "Historical checkpoint/production-source statements subordinated to current Masterauftrag; Render preference, main/signing/cost/resource gates and open acceptance status retained.",
+  "existing_root_test_evidence": {
+    "passed": 39,
+    "skipped": 0,
+    "raw_logs_hash_verified": true,
+    "original_discovery_ImportError_preserved": true,
+    "evidence": {
+      "path": "/tmp/lumo-release-a-20261130/host/docs/release/2026-11-30/team-a/evidence/continuity/integrated-host-check.json",
+      "bytes": 3682,
+      "sha256": "cbf6a2e6b028eac6fa8dd82e48a3212640c401472cffc463f24110421a331dc3"
+    }
+  },
+  "tracked_working_tree_clean_at_review": true,
+  "temporary_build_symlink_absent": true,
+  "own_test_or_compiler_execution": false,
+  "own_network_or_ref_mutation": false,
+  "concrete_blocking_findings": [],
+  "nonblocking_note": {
+    "priority": "P3",
+    "path": "docs/release/2026-11-30/team-a/CONTINUITY_INTEGRATION.md",
+    "finding": "The blanket statement that the new Git helpers allow only integration/lumo-* is narrower than actual bundle operations. That exact restriction applies to git_transport.py; bundle export allows integration/candidate/feature/fix/handoff/transfer, and its replication accepts integration/. Main/release remain blocked.",
+    "recommendation": "At the next documentation checkpoint, name git_transport.py specifically; no code or guard change is needed."
+  },
+  "not_verified": [
+    "new Flutter/native runtime acceptance",
+    "APK/AAB/signature/device/store acceptance",
+    "remote host ref readback",
+    "actual GitLab synchronization"
+  ]
+}

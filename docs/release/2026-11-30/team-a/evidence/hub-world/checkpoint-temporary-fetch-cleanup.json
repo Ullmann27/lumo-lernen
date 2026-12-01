@@ -1,0 +1,8 @@
+{
+  "path": "/tmp/lumo-release-a-20261130/games-agent/hub-world-native/.git/objects/pack/tmp_pack_aZemsE",
+  "bytes": 322015232,
+  "reason": "Own failed git write-tree promisor fetch, process exited128; incomplete tmp_pack has no index or usable verified object identity",
+  "action": "removed only this incomplete temporary pack",
+  "time_utc": "2026-11-30 21:28:45 UTC",
+  "disk_free_after": 323293184
+}

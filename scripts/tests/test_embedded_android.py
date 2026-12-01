@@ -145,8 +145,20 @@ class EmbeddedCardsWindowTest(unittest.TestCase):
         if libraries is None:
             raise RuntimeError('Set LUMO_KOTLIN_LIB_DIR or use the verified Gradle installation on PATH')
         json_jar = prepare_json_jar(cls.work / 'json.jar')
+        # Keep caller-session validation real while observing store boundaries.
+        store = (ROOT / 'tools/auto_install/GameEventStore.kt').read_text()
+        session_validator = store.split('    fun validCallerSession(', 1)[1].split('\n\n', 1)[0]
+        adapters = dict(WINDOW_ADAPTERS)
+        adapters['HostDependencies.kt'] = adapters['HostDependencies.kt'].replace(
+            'fun validCallerSession(value: String) = true',
+            'fun validCallerSession(' + session_validator)
+        main = (ROOT / 'tools/auto_install/MainActivity.kt').read_text()
+        returned = main.split('    override fun onActivityResult(', 1)[1].split(
+            '    override fun onResume()', 1)[0]
+        adapters['MainReturnProbe.kt'] = (MAIN_RETURN_ADAPTER +
+            '    override fun onActivityResult(' + returned + '\n}\n')
         sources = []
-        for name, source in {**WINDOW_ADAPTERS,
+        for name, source in {**adapters,
                              'WorldMissionContract.kt': world_mission_contract_source()}.items():
             path = cls.work / name
             path.write_text(source)
@@ -188,6 +200,36 @@ class EmbeddedCardsWindowTest(unittest.TestCase):
     def test_world_plugin_rejects_foreign_and_unearned_school_returns(self):
         self.scenario('world-return')
 
+    def test_hub_world_handoff_returns_once_to_the_original_caller(self):
+        self.scenario('hub-world-handoff')
+
+    def test_hub_world_handoff_rejects_foreign_or_missing_session_and_other_games(self):
+        self.scenario('hub-world-guards')
+
+    def test_hub_world_handoff_keeps_storage_failure_retryable(self):
+        self.scenario('hub-world-storage')
+
+    def test_hub_exit_stays_generic_and_cannot_promote_a_late_world_request(self):
+        self.scenario('hub-world-after-exit')
+
+    def test_hub_cannot_submit_school_missions_under_its_original_session(self):
+        self.scenario('hub-world-mission-rejected')
+
+    def test_main_forwards_only_a_successfully_committed_hub_request(self):
+        self.scenario('hub-main-return')
+
+    def test_main_rejects_foreign_canceled_uncommitted_and_other_scene_handoffs(self):
+        self.scenario('hub-main-guards')
+
+    def test_main_waits_for_engine_shutdown_before_world_handoff(self):
+        self.scenario('hub-main-engine')
+
+    def test_main_retries_a_failed_commit_without_unlocking_or_losing_the_owner(self):
+        self.scenario('hub-main-storage')
+
+    def test_recreated_host_preserves_the_durable_generic_fallback(self):
+        self.scenario('hub-main-recreated')
+
 
 WINDOW_ADAPTERS = {
     'KartFriendsBridge.kt': r'''
@@ -204,6 +246,7 @@ open class Activity : android.content.Context() {
     fun setResult(code: Int, intent: android.content.Intent) { resultIntent = intent }
     fun finish() {}
     fun runOnUiThread(action: Runnable) { org.godotengine.godot.Calls.ui.add(action) }
+    open fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {}
 }
 ''',
     'AndroidContext.kt': r'''
@@ -226,6 +269,7 @@ class Intent() {
     constructor(context: Context, cls: Class<*>) : this()
     private val extras = mutableMapOf<String, Any?>()
     fun getStringExtra(key: String): String? = extras[key] as? String
+    fun getIntExtra(key: String, fallback: Int): Int = extras[key] as? Int ?: fallback
     fun putExtra(key: String, value: String?): Intent { extras[key] = value; return this }
     fun putExtra(key: String, value: Int): Intent { extras[key] = value; return this }
 }
@@ -244,7 +288,10 @@ class Bundle
 class Looper { companion object { fun getMainLooper() = Looper() } }
 class Handler(looper: Looper) {
     fun removeCallbacks(action: Runnable) {}
-    fun postDelayed(action: Runnable, delay: Long): Boolean = true
+    fun postDelayed(action: Runnable, delay: Long): Boolean {
+        org.godotengine.godot.Calls.delayed.add(action)
+        return true
+    }
 }
 object Process {
     fun myPid(): Int = 1
@@ -253,7 +300,10 @@ object Process {
 ''',
     'AndroidLog.kt': r'''
 package android.util
-object Log { fun e(tag: String, message: String, error: Throwable): Int = 0 }
+object Log {
+    fun e(tag: String, message: String, error: Throwable): Int = 0
+    fun w(tag: String, message: String): Int = 0
+}
 ''',
     'AndroidEdgeToEdge.kt': r'''
 package androidx.activity
@@ -268,8 +318,10 @@ import org.godotengine.godot.plugin.GodotPlugin
 object Calls {
     val events = mutableListOf<String>()
     val ui = mutableListOf<Runnable>()
-    fun reset() { events.clear(); ui.clear() }
+    val delayed = mutableListOf<Runnable>()
+    fun reset() { events.clear(); ui.clear(); delayed.clear() }
     fun dispatch() { val pending=ui.toList(); ui.clear(); pending.forEach { it.run() } }
+    fun dispatchDelayed() { val pending=delayed.toList(); delayed.clear(); pending.forEach { it.run() } }
     fun window() = events.filter { it.startsWith("immersive:") || it.startsWith("edge:") || it == "bars" }
 }
 class Godot {
@@ -346,9 +398,21 @@ object GameEventStore {
     const val CALLER_RETURN_SESSION = "callerReturnSession"
     var returns = 0
     var rewards = 0
+    var failReturn = false
+    var completed = 0
+    var commitMatches = true
+    var failCommit = false
     fun validCallerSession(value: String) = true
-    fun recordReturn(context: Context, target: String, session: String?) { returns++ }
+    fun recordReturn(context: Context, target: String, session: String?) {
+        if (failReturn) throw java.io.IOException("injected return storage failure")
+        returns++
+    }
     fun recordReward(context: Context, payload: String): Boolean { rewards++; return true }
+    fun completeCallerReturn(context: Context, target: String, session: String): Boolean {
+        if (failCommit) throw java.io.IOException("injected completion storage failure")
+        completed++
+        return commitMatches
+    }
 }
 ''',
     'CardsWindowRegression.kt': r'''
@@ -364,6 +428,23 @@ object CardsWindowRegression {
                                            "--rendering-method", "gl_compatibility")
     private val windowCalls = listOf("immersive:false:true", "edge:true:true", "bars")
     private val cards = """{"game":"cards","cardsToken":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}"""
+    private val session = "11111111-1111-4111-8111-111111111111"
+    private fun hub(game: String = "games", owner: String? = session,
+                    launchSession: String = session): Pair<LumoGameActivity, LumoHostPlugin> {
+        val activity = launch(JSONObject().put("game", game).put("grade", 2)
+            .put("sessionId", launchSession).toString())
+        activity.intent.putExtra(GameEventStore.CALLER_RETURN_SESSION, owner)
+        return activity to (activity.getHostPlugins(activity.engine!!).single() as LumoHostPlugin)
+    }
+    private fun requestWorld(plugin: LumoHostPlugin, value: String = session): Boolean {
+        // Reflection keeps the same regression executable on the original
+        // host, where the safe handoff is absent rather than a compile error.
+        val method = plugin.javaClass.methods.singleOrNull { it.name == "requestWorldFromHub" &&
+            it.parameterTypes.toList() == listOf(String::class.java) }
+        check(method != null) { "Hub has no caller-owned World handoff" }
+        check(method.isAnnotationPresent(org.godotengine.godot.plugin.UsedByGodot::class.java))
+        return method.invoke(plugin, value) as Boolean
+    }
     private fun launch(raw: String): LumoGameActivity {
         Calls.reset()
         val activity=LumoGameActivity()
@@ -373,6 +454,66 @@ object CardsWindowRegression {
     }
     @JvmStatic fun main(args: Array<String>) {
         when (args[0]) {
+            "hub-main-return", "hub-main-guards", "hub-main-engine", "hub-main-storage",
+            "hub-main-recreated" -> MainReturnRegression.run(args[0])
+            "hub-world-handoff" -> {
+                val (activity, plugin) = hub()
+                check(requestWorld(plugin))
+                check(requestWorld(plugin)) { "Same accepted handoff must be idempotent" }
+                check(GameEventStore.returns == 1 && GameEventStore.rewards == 0)
+                check(activity.resultIntent == null) { "Result must be dispatched on the UI thread" }
+                Calls.dispatch()
+                val result = activity.resultIntent!!
+                check(result.getStringExtra("destination") == "games")
+                check(result.getStringExtra("openGame") == "world")
+                check(result.getStringExtra(GameEventStore.CALLER_RETURN_SESSION) == session)
+                check(result.getStringExtra("worldMission") == null && result.getStringExtra("learningResult") == null)
+            }
+            "hub-world-guards" -> {
+                for ((game, owner, launchSession, requested) in listOf(
+                    listOf("games", null, session, session),
+                    listOf("games", session, session, "22222222-2222-4222-8222-222222222222"),
+                    listOf("games", session, "22222222-2222-4222-8222-222222222222", session),
+                    listOf("games", "", "", ""),
+                    listOf("games", "not-a-session", "not-a-session", "not-a-session"),
+                    listOf("kart", session, session, session),
+                    listOf("run", session, session, session),
+                    listOf("world", session, session, session),
+                    listOf("learning", session, session, session),
+                    listOf("cards", session, session, session))) {
+                    val (activity, plugin) = hub(game!!, owner, launchSession!!)
+                    check(!requestWorld(plugin, requested!!)) { "Foreign handoff accepted: $game/$owner/$launchSession/$requested" }
+                    check(GameEventStore.returns == 0 && GameEventStore.rewards == 0)
+                    check(Calls.ui.isEmpty() && activity.resultIntent == null)
+                }
+            }
+            "hub-world-storage" -> {
+                val (activity, plugin) = hub()
+                GameEventStore.failReturn = true
+                check(!requestWorld(plugin)) { "A failed durable return must keep the hub open" }
+                check(GameEventStore.returns == 0 && Calls.ui.isEmpty() && activity.resultIntent == null)
+                GameEventStore.failReturn = false
+                check(requestWorld(plugin)) { "Retry after storage recovery was lost" }
+                Calls.dispatch()
+                check(GameEventStore.returns == 1 && activity.resultIntent!!.getStringExtra("openGame") == "world")
+            }
+            "hub-world-after-exit" -> {
+                val (activity, plugin) = hub()
+                check(plugin.returnToApp("games", "{}"))
+                check(!requestWorld(plugin)) { "An already accepted generic exit cannot become a World handoff" }
+                Calls.dispatch()
+                check(GameEventStore.returns == 1)
+                check(activity.resultIntent!!.getStringExtra("destination") == "games")
+                check(activity.resultIntent!!.getStringExtra(GameEventStore.CALLER_RETURN_SESSION) == session)
+                check(activity.resultIntent!!.getStringExtra("openGame") == null)
+            }
+            "hub-world-mission-rejected" -> {
+                val (activity, plugin) = hub()
+                val mission = JSONObject("""{"version":1,"id":"school_numbers","requestId":"world-school-native-001","subject":"Mathematik","grade":2,"returnGame":"world"}""")
+                val payload = JSONObject().put("sessionId", session).put("worldMission", mission).toString()
+                check(!plugin.returnToApp("learn", payload)) { "Hub must not bypass the original WorldMissionContract" }
+                check(GameEventStore.returns == 0 && GameEventStore.rewards == 0 && activity.resultIntent == null)
+            }
             "world-return" -> {
                 val session = "11111111-1111-4111-8111-111111111111"
                 val activity = launch(JSONObject().put("game", "world").put("grade", 2)
@@ -472,6 +613,149 @@ object CardsWindowRegression {
 }
 ''',
 }
+
+
+MAIN_RETURN_ADAPTER = r'''
+package dev.ullmann.lumo
+import android.app.Activity
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import org.godotengine.godot.Calls
+
+// Only Android/Flutter/store/process boundaries are adapters. The complete
+// production onActivityResult method is appended verbatim below.
+class TestReply {
+    val values = mutableListOf<Any?>()
+    fun success(value: Any?) { values.add(value) }
+}
+class ResultReceiver {
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = false
+}
+object GameStartJournal {
+    fun finish(context: Any, id: String, time: Long, outcome: String, note: String?) {}
+}
+object MainReturnRegression {
+    private val session = "11111111-1111-4111-8111-111111111111"
+    private fun newHost(scene: String = "games"): MainReturnProbe {
+        Calls.reset()
+        GameEventStore.completed = 0
+        GameEventStore.commitMatches = true
+        GameEventStore.failCommit = false
+        return MainReturnProbe().apply {
+            pendingGame = TestReply()
+            pendingGameScene = scene
+            pendingCallerReturnSession = session
+        }
+    }
+    private fun data(destination: String = "games", owner: String? = session,
+                     openGame: String? = "world") = Intent()
+        .putExtra("destination", destination).putExtra("openGame", openGame)
+        .putExtra(GameEventStore.CALLER_RETURN_SESSION, owner).putExtra("gamePid", 123)
+    private fun response(reply: TestReply): Map<*, *>? = reply.values.single() as? Map<*, *>
+    fun run(mode: String) {
+        when (mode) {
+            "hub-main-return" -> {
+                val host = newHost()
+                val reply = host.pendingGame!!
+                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
+                check(response(reply) == mapOf("destination" to "games", "openGame" to "world"))
+                check(GameEventStore.completed == 1)
+                check(host.pendingGame == null && host.pendingGameScene == null && host.pendingCallerReturnSession == null)
+            }
+            "hub-main-guards" -> {
+                for (scene in listOf("world", "kart", "run", "learning", "cards")) {
+                    val host = newHost(scene)
+                    val reply = host.pendingGame!!
+                    host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
+                    check(response(reply)?.containsKey("openGame") != true) { "Promoted source $scene" }
+                }
+                for ((target, next, code) in listOf(Triple("learn", "world", Activity.RESULT_OK),
+                        Triple("games", "kart", Activity.RESULT_OK), Triple("games", "world", 0))) {
+                    val host = newHost()
+                    val reply = host.pendingGame!!
+                    host.onActivityResult(host.gameRequest, code, data(target, openGame = next))
+                    check(response(reply)?.containsKey("openGame") != true)
+                }
+                val unmatched = newHost()
+                val unmatchedReply = unmatched.pendingGame!!
+                GameEventStore.commitMatches = false
+                unmatched.onActivityResult(unmatched.gameRequest, Activity.RESULT_OK, data())
+                check(response(unmatchedReply) == mapOf("destination" to "games"))
+                val foreign = newHost()
+                val foreignReply = foreign.pendingGame!!
+                foreign.onActivityResult(foreign.gameRequest, Activity.RESULT_OK,
+                    data(owner = "22222222-2222-4222-8222-222222222222"))
+                check(foreignReply.values.isEmpty() && GameEventStore.completed == 0)
+                val missing = newHost()
+                val missingReply = missing.pendingGame!!
+                missing.onActivityResult(missing.gameRequest, Activity.RESULT_OK, data(owner = null))
+                check(response(missingReply) == mapOf("destination" to "games"))
+                check(GameEventStore.completed == 0)
+            }
+            "hub-main-engine" -> {
+                val host = newHost()
+                val reply = host.pendingGame!!
+                host.engineRunning = true
+                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
+                check(reply.values.isEmpty() && Calls.delayed.size == 1 && GameEventStore.completed == 0)
+                host.engineRunning = false
+                Calls.dispatchDelayed()
+                check(response(reply)?.get("openGame") == "world")
+                val stuck = newHost()
+                val stuckReply = stuck.pendingGame!!
+                stuck.engineRunning = true
+                stuck.onActivityResult(stuck.gameRequest, Activity.RESULT_OK, data())
+                repeat(100) { Calls.dispatchDelayed() }
+                check(response(stuckReply) == mapOf("destination" to "games")) {
+                    "Engine wait limit must not authorize World while the old engine still runs"
+                }
+            }
+            "hub-main-storage" -> {
+                val host = newHost()
+                val reply = host.pendingGame!!
+                GameEventStore.failCommit = true
+                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
+                check(reply.values.isEmpty() && host.pendingGame === reply &&
+                    host.pendingCallerReturnSession == session && Calls.delayed.size == 1)
+                GameEventStore.failCommit = false
+                Calls.dispatchDelayed()
+                check(response(reply)?.get("openGame") == "world" && GameEventStore.completed == 1)
+            }
+            "hub-main-recreated" -> {
+                val host = newHost()
+                val oldReply = host.pendingGame!!
+                host.pendingGame = null
+                host.pendingGameScene = null
+                host.pendingCallerReturnSession = null
+                host.onActivityResult(host.gameRequest, Activity.RESULT_OK, data())
+                check(oldReply.values.isEmpty() && GameEventStore.completed == 0 && Calls.delayed.isEmpty())
+                val destroyed = newHost()
+                val destroyedReply = destroyed.pendingGame!!
+                destroyed.isDestroyed = true
+                destroyed.onActivityResult(destroyed.gameRequest, Activity.RESULT_OK, data())
+                check(destroyedReply.values.isEmpty() && GameEventStore.completed == 0)
+            }
+        }
+    }
+}
+class MainReturnProbe : Activity() {
+    companion object { const val RESULT_OK = Activity.RESULT_OK }
+    var localBackup: ResultReceiver? = null
+    var kartFriends: ResultReceiver? = null
+    val gameRequest = 77
+    var pendingGame: TestReply? = null
+    var pendingGameScene: String? = null
+    var pendingCallerReturnSession: String? = null
+    var pendingStartId: String? = null
+    var isDestroyed = false
+    var engineRunning = false
+    fun engineProcessRunning(pid: Int? = null) = engineRunning
+    fun journal(block: () -> Unit) { block() }
+    fun refreshLoadTimes(log: String) {}
+    fun readOwnLog() = ""
+'''
 
 
 if __name__ == '__main__':

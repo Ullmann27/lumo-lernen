@@ -1,0 +1,54 @@
+{
+  "schema": "lumo.workshop-flutter-execution/v1",
+  "candidate_commit": "4011bacb65b48ce9d34ce59b58645c81cd89cd04",
+  "candidate_tree": "f1ef25947b229ee3965ae02ba5e4e7d153cfab14",
+  "started_at": "2026-11-30T14:07:26.910507+00:00",
+  "command": [
+    "/workspace/library-files/lumo-production-a5882150/flutter/bin/flutter",
+    "--no-version-check",
+    "--suppress-analytics",
+    "test",
+    "--no-pub",
+    "--concurrency=1",
+    "--reporter=expanded",
+    "--timeout=45s",
+    "test/learning/learning_workshop_catalog_test.dart",
+    "test/learning/learning_workshop_math_coverage_test.dart",
+    "test/learning/learning_workshop_models_test.dart",
+    "test/learning/learning_workshop_place_value_continuity_test.dart",
+    "test/learning/learning_workshop_navigation_test.dart"
+  ],
+  "working_directory": "/run/lumo-workshop-tests-0530175-20261130",
+  "preflight_available_bytes": 2807427072,
+  "process_pss_budget_bytes": 1879048192,
+  "output_budget_bytes": 402653184,
+  "global_reserve_bytes": 536870912,
+  "existing_output_bytes": 143151095,
+  "additional_output_reservation_bytes": 259502089,
+  "status": "passed",
+  "apk_runtime_checked": false,
+  "release_accepted": false,
+  "supervisor_sha256": "9849bfabc72fa5e2190980eddc69988bfae5206f46454d3e9c5ccf749deaf7f0",
+  "flutter_launcher_sha256": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+  "source_count": 1169,
+  "exit_code": 0,
+  "source_hashes_unchanged": true,
+  "elapsed_seconds": 19.118986001998564,
+  "finished_at": "2026-11-30T14:07:46.030248+00:00",
+  "peak_observed_pss_bytes": 988564480,
+  "peak_observed_rss_bytes": 991338496,
+  "minimum_available_bytes": 1683673088,
+  "peak_output_bytes": 256729070,
+  "flutter.log": {
+    "bytes": 8520,
+    "sha256": "04f9990ef19dfb6a7c39a43811e514315f2663dcd93712114d62f13f2a5e57cd"
+  },
+  "source-before.json": {
+    "bytes": 137462,
+    "sha256": "9f6e860cdf0e6ea080dd092521b0be212d0ed3e9384c6d4deb9da4a71a5bfa36"
+  },
+  "resources.json": {
+    "bytes": 13118,
+    "sha256": "0a403a8c708090d5622ed967cb34455189bd41f664a899e828f10c5a4b6eaab3"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "created_at_utc": "2026-11-30T21:23:32.432516+00:00",
+  "team_b_commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "integrated_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "integrated_tree": "062d96219625317f54464036ee1ac578948e3b73",
+  "root_checkout": "/tmp/lumo-release-a-20261130/host",
+  "file_count": 36,
+  "all_working_tree_bytes_match_freeze": true,
+  "scope": "Technical source/test byte binding only. The central 44-file Flutter run is separate; no result is inferred here. No APK, device, store or legal approval. Original Team-B evidence unchanged.",
+  "files": [
+    {
+      "path": "lib/core/ai_tutor_service.dart",
+      "role": "changed_policy_source",
+      "bytes": 5573,
+      "sha256": "80a22f10d392ed21c4a41c5714ef0bd290b398f40a6be68b154d2ab92051ec02",
+      "git_blob": "3fb897fd02ec45a9d2a56cc5390d563f2214cfa2",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "cbbd3c4d282456876db3dbc4cfdd6288f9ef5aadf5094931b90b9b82e2a2df81",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/app_settings.dart",
+      "role": "changed_policy_source",
+      "bytes": 14512,
+      "sha256": "289c42d3ea9364088dbfcf3919ea2cff353ea6e5335db41bf92eb2a2c273b5d6",
+      "git_blob": "a8c60efea914f16a826d9877de6d25a46edde143",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "d19ecce9db354fadd503d58ea28e7264bbe14797fc1989af46ff09359d9c4975",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_ai_learning_policy_bridge.dart",
+      "role": "changed_policy_source",
+      "bytes": 1509,
+      "sha256": "3eba08956d904fab9ecf5c4f07ace62a72c9d5801db116052ae05b989f441c3c",
+      "git_blob": "d24ea43d4752298ec43794c892944925190013d4",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "b6b70c46f4e685185b5b626ae6af5a762430f00252c6d796abcd94d0b4df41f2",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_ai_proxy_client.dart",
+      "role": "changed_policy_source",
+      "bytes": 44952,
+      "sha256": "760fa8fa6d40034073620dad14f590d5a6404c74085ab17fe5ba41bafec0ef90",
+      "git_blob": "74478f0078ff8b03800b155ebd9bde9ec3c9d410",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "38d1d8683c8bfa1b4fc6c4d422e661a997119b38ba4221a869b2f914232a242a",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_external_service_policy.dart",
+      "role": "changed_policy_source",
+      "bytes": 2482,
+      "sha256": "f58e64bf8d5e7dcc42c608005e2475fab864bd18f6e6d62d686d6d01f41fe3ee",
+      "git_blob": "291385ba8a2da461911b9d5cd51c13b1f0fa8e50",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_speech_readiness.dart",
+      "role": "changed_policy_source",
+      "bytes": 3441,
+      "sha256": "ed879fccc486b09d18cb0a55d214700f008c0f3a0c656ef17456c4ad6c8f2fa6",
+      "git_blob": "b377450952f4cc5221602ec96a1941af3c23959a",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "bc529b06ed53ffd12d7369b0a2eaa922ed23dd0fc47c02adf53a52804c72ebe0",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_sulafat_client.dart",
+      "role": "changed_policy_source",
+      "bytes": 7388,
+      "sha256": "e8ac3a3a2bae2cec775d4f342f08a102b81718d39c8e57db2a4c66d85bd18c85",
+      "git_blob": "5fcf0eaa9123208be640ef078115649ede366c03",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "370c8f77d83cbb37ca9c23a8008dd060c490e6e63f0cd991831c9de8c4ae9c92",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/lumo_voice.dart",
+      "role": "changed_policy_source",
+      "bytes": 30658,
+      "sha256": "c7ccaab1d57b06dbd21d7f4af699ce7928528ad12099eb1d0791b176d96abd33",
+      "git_blob": "b3c91e900051441cd83b4a091b04a54162126f7f",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "191148aa8650d7f6a29cfecaaafeb32b8a5fcf34402ea617561c4813b571f724",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/agent/lumo_agent_content.dart",
+      "role": "changed_policy_source",
+      "bytes": 39332,
+      "sha256": "35de15cb412760375ca55ec448de86238c3eccc9da36f51bc4dfe2a9c48923b8",
+      "git_blob": "ffcaf1b487cbf802cd9a20ec6b89e346ad01f4ac",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "263607fdf36355aa43cc95a9c050e8e0886b65cbb0f68d6b3a01483e07faa2bb",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/learning/learning_content.dart",
+      "role": "changed_policy_source",
+      "bytes": 229713,
+      "sha256": "ec9340f41b690a71df5569a32cb0a895d91ca91da73a3670de8f83547b15e3ac",
+      "git_blob": "d6fd68dcbb81fbcfd66beb0fd98ae8901e7c2742",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "61280cf86432758c7ee1eb6100c18b44f231cd22e06c449c0ce6bbbd9c8b847d",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/parents/lumo_insight_dashboard.dart",
+      "role": "changed_policy_source",
+      "bytes": 35950,
+      "sha256": "a571b907ab94940f7482764091667fcfca2475335794a4daf66f26fd1ac62f3e",
+      "git_blob": "8e7ef0af5bf4a2fd1f5a43a281fb5cef0b34ac64",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "ae4cfd40094511fad14f2db8a3e92571ccbff802ad33fcf93109a0776eb5399a",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/settings/local_lumo_help_notice.dart",
+      "role": "changed_policy_source",
+      "bytes": 1608,
+      "sha256": "55d2db345c9db8f15a8ea26f7934bdf339c524dec577f759ddffe9cea24392cf",
+      "git_blob": "8f02473ece0d6a9906c74b5bea69e9adc72f989e",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/settings/parent_report_card.dart",
+      "role": "changed_policy_source",
+      "bytes": 22888,
+      "sha256": "c824e0ffef566f1a313159a4d7835a8a5bb8c3eaa84115e05bcb8d9e514eb018",
+      "git_blob": "56d377285235be2040d2802768f977d4d5324111",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "7b1b1edb6b98a8de13525806980a2ffb684c1039a11865fbd04fb4ee917d0567",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/features/settings/settings_content.dart",
+      "role": "changed_policy_source",
+      "bytes": 107825,
+      "sha256": "febbbc1c0d78cf4b1c8a00f529adf27639ae096919f438e780b86e881ce99d1e",
+      "git_blob": "4dba4881dc467b80b314125a0bf1bab98b3cbf4e",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "c84f29e9cac6711c5bb9b1940b7efe1c2d8f36c6a036c51bc6c56f23e1804f48",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "lib/core/ai_task_cache.dart",
+      "role": "retained_source_dependency",
+      "bytes": 6902,
+      "sha256": "257dda1a5aa74d2d44ee4b64e3f317add3fa094a81188e59c487ef69d38b45b6",
+      "git_blob": "c705e7340641d0c4ef0858bccc725300fe292654",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "257dda1a5aa74d2d44ee4b64e3f317add3fa094a81188e59c487ef69d38b45b6",
+      "changed_from_team_b": false
+    },
+    {
+      "path": "lib/core/lumo_visual_aid_service.dart",
+      "role": "retained_source_dependency",
+      "bytes": 13162,
+      "sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28",
+      "git_blob": "23a82e94d6cfd335e205d1140df2eb08e1955d08",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "fdbdce5bab68cebd2c84d794c79d1752148af16b1f6230c6badb891031038f28",
+      "changed_from_team_b": false
+    },
+    {
+      "path": "lib/features/teacher_mode/lumo_teacher_screen.dart",
+      "role": "retained_source_dependency",
+      "bytes": 37638,
+      "sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d",
+      "git_blob": "5f35f3648e00a6f58a0bedece06a0c1d621a14b6",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "19a3c005798439e9c32a64079663fa678d0aeaac17316bc98dfa0064a167494d",
+      "changed_from_team_b": false
+    },
+    {
+      "path": "lib/features/teacher_mode/local_teacher_picture.dart",
+      "role": "retained_source_dependency",
+      "bytes": 2041,
+      "sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82",
+      "git_blob": "8160414e84d0ea78c1d2793c5a349853704c7e8f",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "57abbdfef6a16171ae454a05fb4b4f6598a553b0a894ae110aedb161eba87e82",
+      "changed_from_team_b": false
+    },
+    {
+      "path": "test/ai_health_regression_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 1540,
+      "sha256": "fcf36b1da5261e291d0b91f699c1bccf717a9321a883536e4ef8b00938cc4474",
+      "git_blob": "5e2510811ef68d2c301cafea2fe98b11483f87ec",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "1081d19c9099f1e0518618d928dfb4319a522143d2fc33015ed0e6c92bcfe95b",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/ai_transport_regression_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 16661,
+      "sha256": "4c8eb90b907df8b2a1d8c9522118452bde0bd404199efb17541c16e54ebc1b33",
+      "git_blob": "e2a09ea33a347d82f0746189a4c237a29b45f8b3",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "1120ec313eb91a01b40e6efb5908e4879a06af50779ec9ed4b705d7376cf8237",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/external_service_candidate_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 9185,
+      "sha256": "0d7af0a6389b388e1c1bdd7e581cb67326e92f51501e50f8e67fbfad68784f39",
+      "git_blob": "40492dab4282fffe309fcf3e2eb4f8c4ad85b44a",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/external_service_candidate_widget_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 9383,
+      "sha256": "e7fe676e5c7e544ad303a70b41babae44ce45b4206a171abc1df128f5c8cdc7e",
+      "git_blob": "9a6872d49b498cf942d91d1fb5e7b09f62c637cc",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/external_service_transport_confinement_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 6290,
+      "sha256": "6a020441650b22556657f3aef8ce4dadb06958fa944d009e60a0a248384106ca",
+      "git_blob": "98a6716ecd13af278fcdd8cc98a5edd1e054adb5",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_context_conversation_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 11836,
+      "sha256": "5b6cb083eaa8903bb5915cfc664519b62f86bc2c12b3806bb8ee578a3b944e4d",
+      "git_blob": "f15c221ec5f7051c53284fd05c3b89071f042fa1",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "7369e79da73ced8e3ac859d039e7fbd93b0f12f512696a5f7426520e002ef3ac",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_conversation_playback_ownership_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 17175,
+      "sha256": "ccc160103a3490889a217cd5261ebe2c67bf9492770fd37d3a46749928eab390",
+      "git_blob": "d1805386b2c599f7e17df9bb61662488a544c91d",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "ad69393fcf3d0b560c6485f07352ef1715a3ee59b410e43504083f280ca2a5e0",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_learning_dialogue_contract_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 21649,
+      "sha256": "e34c719ca1f3c1eeb0e3bf03dd6bba05a90df3cc1d3b294660fc48438734c106",
+      "git_blob": "09e6062c9b51d80c6a0d37e45687e3427fc1b43d",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "8cc04e675da697007ddbccc815e36a2771fe51fe6bdbd1e69b0fb7353c6e5565",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_speech_readiness_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 2374,
+      "sha256": "b2c61da6e229663216759786bcba743cd7440d02141536b87c3a5e3a69894596",
+      "git_blob": "299b6ca61bb2c0714b2ff356c6089d88b3ae7fe0",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "cca70badd1dd6a4475474c68094cd3388a8b1ba1e81d76391cc9fc72209dbebd",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_sulafat_client_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 7575,
+      "sha256": "2f42e123461fdd451d89be9e3e38f4e5ad0e1df036fffc58481b921b04fa6b50",
+      "git_blob": "8fd9c0f4bc350b7fb75d4f773bd82835a992194d",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "5398b84bc949b3f78a3da8caef36a87b77fa24fad6565cc9544c1882fe3270f8",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/lumo_voice_clips_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 27580,
+      "sha256": "d96ba5b84532ce577bc1f1084d037acc4b0cc1551f0dfef6a55a066cd117c815",
+      "git_blob": "3790c45f43a8e629c0f180aa61226dba471d2198",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "08a7f481f3495396e34b66f6360a1a165c4b7b54c3d0c94ad3f5083e56e2ec3c",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/parents/learning_dna_dashboard_evidence_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 6479,
+      "sha256": "13fcfea9ae113e0de5581159b49d1c088be49b5b52acd5048aac4f0eba06528b",
+      "git_blob": "fd9f882b756e69c5f8570e15451481a36a201988",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "57974e81c99f9e46aa3091b945017c8e2dedcebd69e21b02ba52bd0f7bbc698d",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/parents/lumo_insight_kennzahlen_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 15961,
+      "sha256": "0e80e6cfa1f868edbdc82a1455aeebc07f2c5360cd83ab6441b1b6b3bffe30b4",
+      "git_blob": "734c15cc51f86b2301dac84b3a8e3e85b5fb5621",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "ae0b4769ada4ef5fd809cf182197dcf855b859a4f3f6ded65d030d6d469a355a",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/parents/parent_report_request_privacy_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 12445,
+      "sha256": "98714ec95fc5e02b17f5b9c3f6d4627746685c261b071b4b2959ee4e5ef4353b",
+      "git_blob": "5750ceedc2cca94eb17a5b305051399ea95b7130",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "647d59cb54f055d068f14b89c7d1084c506e43e85cccf14b39839455ae3feda4",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/policy/external_service_build_probe.dart",
+      "role": "targeted_test_source",
+      "bytes": 876,
+      "sha256": "e21eb1215f15be6ccd079849fcc034bceeacb2279a442993a5a7e1f234f4c239",
+      "git_blob": "dd961ebbda984d9ed8148b8a363a11c4ed1d19d0",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/support/authorized_loopback_transport.dart",
+      "role": "targeted_test_source",
+      "bytes": 743,
+      "sha256": "28da975c38e5f7b65efb4f038edcbedf3b179e645b75899a852ff0626cac9cec",
+      "git_blob": "f614f5fbfebf9d5a7525697a2185a02625ffe52b",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": null,
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/tutoring/learning_profile_boundaries_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 18580,
+      "sha256": "fd44907b2270f35cfb107ca060f877525a8532b6822e1dce88fdc634ee55db97",
+      "git_blob": "c3589ede0dc7bb0c741ea82629728604d0e90601",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "a285a63d26d691854ae0f9ee484cc100c7d9a5383b8275171a045874026e694f",
+      "changed_from_team_b": true
+    },
+    {
+      "path": "test/learning/teacher_request_guards_test.dart",
+      "role": "targeted_test_source",
+      "bytes": 11798,
+      "sha256": "4cb4641868dc00c650f3554e3dbcfe744b82633345350c2a38a1174fdff233f7",
+      "git_blob": "714eb884a92e5cac513f4b54c8e1a5cdc0f4b58d",
+      "working_tree_matches_freeze": true,
+      "team_b_sha256": "e4e1f14f810e2173fa69d1163112db8ece65d8434f35cddbb912ef8e3885d293",
+      "changed_from_team_b": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source_commit": "34a9a3eda60d5a807db025509e1305eb6308a82e",
+  "count": 1869,
+  "mismatches": [],
+  "status": "pass",
+  "scope": "Byte identity with Team B final manifest, not test execution",
+  "integrated_tree": "4ad4da3530c0a492a04a0fdf5e633645fe1d2d5a"
+}

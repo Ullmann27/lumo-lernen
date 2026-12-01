@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[LumoHost] reward reported: hub-world-pending-reward
+[HubWorldHandoff] PASS: actual Hub click, owner session, capability, retry, durable ACK and reward ordering
+WARNING: [LumoHost] reward not saved; retry on return: hub-world-pending-reward
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] reward (res://scripts/systems/host_bridge.gd:138)
+         [1] retry_pending_rewards (res://scripts/systems/host_bridge.gd:184)
+         [2] request_world_from_hub (res://scripts/systems/host_bridge.gd:226)
+         [3] run (res://scripts/tests/helpers/hub_world_handoff_checks.gd:153)
+         [4] _run (res://run.gd:6)
+

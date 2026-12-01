@@ -1,0 +1,8 @@
+NATIVE_RESET_SOURCES MainActivity.kt=5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2 LumoBackupTransaction.java=2e9a95013d41bf5aac09b53bcbe102b4d834fd8272d4f7aa6fe64c730e67eb55
+test_complete_native_reset_removes_new_and_legacy_game_saves (scripts.tests.test_native_game_reset.NativeGameResetTest.test_complete_native_reset_removes_new_and_legacy_game_saves) ... ok
+test_delete_failure_is_reported_instead_of_success (scripts.tests.test_native_game_reset.NativeGameResetTest.test_delete_failure_is_reported_instead_of_success) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.674s
+
+OK

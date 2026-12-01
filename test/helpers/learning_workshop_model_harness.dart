@@ -22,12 +22,25 @@ Future<void> workshopFrames(WidgetTester tester) async {
 
 Future<void> workshopShow(WidgetTester tester, String key) async {
   final finder = find.byKey(ValueKey(key));
+  // Text input schedules its own caret scroll after the current frame.
+  // Let that finish before positioning another control for a real tap.
+  await workshopFrames(tester);
   if (finder.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(finder, 320,
-        maxScrolls: 80, scrollable: find.byType(Scrollable).first);
+    final scrollable = find.byType(Scrollable).first;
+    final position = tester.state<ScrollableState>(scrollable).position;
+    // A lazy ListView does not expose an offscreen kept-alive child to the
+    // default finder. Returning to a previous model requires scrolling up.
+    if (position.pixels > position.minScrollExtent) {
+      position.jumpTo(position.minScrollExtent);
+      await workshopFrames(tester);
+    }
+    if (finder.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(finder, 320,
+          maxScrolls: 80, scrollable: scrollable);
+    }
   }
   await tester.ensureVisible(finder);
-  await tester.pump();
+  await workshopFrames(tester);
 }
 
 Future<void> workshopTap(WidgetTester tester, String key) async {
@@ -36,6 +49,8 @@ Future<void> workshopTap(WidgetTester tester, String key) async {
   final size = tester.getSize(finder);
   expect(size.width, greaterThanOrEqualTo(48), reason: '$key touch width');
   expect(size.height, greaterThanOrEqualTo(48), reason: '$key touch height');
+  expect(finder.hitTestable(), findsOneWidget,
+      reason: '$key must receive the intended real pointer event');
   await tester.tap(finder);
   await workshopFrames(tester);
 }

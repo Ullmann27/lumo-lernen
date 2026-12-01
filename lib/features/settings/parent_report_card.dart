@@ -6,6 +6,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../core/lumo_ai_learning_access.dart';
 import '../../core/lumo_ai_learning_policy_bridge.dart';
 import '../../core/lumo_ai_proxy_client.dart';
+import '../../core/lumo_external_service_policy.dart';
 import '../../core/reading_progress_repository.dart';
 import '../../core/settings_repository.dart';
 import '../../domain/analysis/daily_recommendation_engine.dart';
@@ -14,6 +15,7 @@ import '../../domain/learning/learning_dna_engine.dart';
 import '../parents/lumo_insight_dashboard.dart';
 import '../parents/widgets/lumo_tutor_evidence_card.dart';
 import '../parents/widgets/lumo_ai_policy_selector.dart';
+import 'local_lumo_help_notice.dart';
 
 class ParentReportCard extends StatefulWidget {
   const ParentReportCard({super.key, required this.appState});
@@ -125,8 +127,7 @@ class _ParentReportCardState extends State<ParentReportCard> {
       setState(() {
         _aiInsight = response.reply;
         _aiLoading = false;
-        if (response.source.startsWith('proxy_') ||
-            response.source == 'local_not_enabled') {
+        if (!response.isCloudAnswer) {
           _aiError = response.reply;
           _aiInsight = null;
         }
@@ -145,12 +146,17 @@ class _ParentReportCardState extends State<ParentReportCard> {
     return FutureBuilder<ParentReportSummary>(
       future: _future,
       builder: (context, snapshot) {
-        if (!snapshot.hasData || snapshot.connectionState == ConnectionState.waiting) {
+        if (!snapshot.hasData ||
+            snapshot.connectionState == ConnectionState.waiting) {
           return Container(
             width: double.infinity,
             padding: const EdgeInsets.all(18),
-            decoration: lumoCard(color: LumoVisualTokens.glass, border: Border.all(color: LumoVisualTokens.cyan)),
-            child: Text('Elternbericht wird erstellt …', style: LumoTextStyles.heading3.copyWith(color: LumoVisualTokens.muted)),
+            decoration: lumoCard(
+                color: LumoVisualTokens.glass,
+                border: Border.all(color: LumoVisualTokens.cyan)),
+            child: Text('Elternbericht wird erstellt …',
+                style: LumoTextStyles.heading3
+                    .copyWith(color: LumoVisualTokens.muted)),
           );
         }
         final report = snapshot.data!;
@@ -165,7 +171,8 @@ class _ParentReportCardState extends State<ParentReportCard> {
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(LumoRadius.lg),
-            border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.42), width: 1.2),
+            border: Border.all(
+                color: LumoVisualTokens.cyan.withOpacity(.42), width: 1.2),
             boxShadow: [
               BoxShadow(
                 color: LumoVisualTokens.cyan.withOpacity(.15),
@@ -174,7 +181,8 @@ class _ParentReportCardState extends State<ParentReportCard> {
               ),
             ],
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // 2026-06-03: prominenter CTA zum neuen Lumo-Insight-Dashboard
             // (visuelle Kompetenz-Heatmap, das echte Game-Changer-Feature
             // gegen LernMax). Steht ganz oben damit Eltern es sofort sehen.
@@ -190,17 +198,27 @@ class _ParentReportCardState extends State<ParentReportCard> {
                   ),
                   borderRadius: BorderRadius.circular(LumoRadius.lg),
                   boxShadow: [
-                    BoxShadow(color: LumoVisualTokens.cyan.withOpacity(.32), blurRadius: 12),
+                    BoxShadow(
+                        color: LumoVisualTokens.cyan.withOpacity(.32),
+                        blurRadius: 12),
                   ],
                 ),
-                child: const Center(child: Text('📄', style: TextStyle(fontSize: 30))),
+                child: const Center(
+                    child: Text('📄', style: TextStyle(fontSize: 30))),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Elternbericht', style: LumoTextStyles.heading2.copyWith(color: LumoVisualTokens.white)),
-                const SizedBox(height: 4),
-                Text('Lokal erzeugt · ${_date(report.generatedAt)}', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted)),
-              ])),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text('Elternbericht',
+                        style: LumoTextStyles.heading2
+                            .copyWith(color: LumoVisualTokens.white)),
+                    const SizedBox(height: 4),
+                    Text('Lokal erzeugt · ${_date(report.generatedAt)}',
+                        style: LumoTextStyles.caption
+                            .copyWith(color: LumoVisualTokens.muted)),
+                  ])),
             ]),
             const SizedBox(height: 12),
             LumoTutorEvidenceCard(appState: widget.appState),
@@ -215,12 +233,15 @@ class _ParentReportCardState extends State<ParentReportCard> {
               ),
               const SizedBox(height: 8),
             ],
-            Text(report.summary, style: LumoTextStyles.body.copyWith(color: LumoVisualTokens.white)),
+            Text(report.summary,
+                style: LumoTextStyles.body
+                    .copyWith(color: LumoVisualTokens.white)),
             const SizedBox(height: 14),
             Wrap(spacing: 12, runSpacing: 12, children: [
               _SubjectReportMini(block: report.reading, color: LumoColors.blue),
               _SubjectReportMini(block: report.math, color: LumoColors.math),
-              _SubjectReportMini(block: report.german, color: LumoColors.german),
+              _SubjectReportMini(
+                  block: report.german, color: LumoColors.german),
             ]),
             const SizedBox(height: 14),
             // 2026-06-03: Master-Toggle Lumo KI aktivieren/deaktivieren.
@@ -228,32 +249,46 @@ class _ParentReportCardState extends State<ParentReportCard> {
             // aiProxyEnabled aber nirgends explizit aktivieren - die KI
             // blieb deshalb komplett stumm und der Bottom-Nav 'Lumo KI'
             // hatte nur das lokale Brain. Jetzt 1-Tap Aktivierung.
-            _LumoKiMasterToggle(
-              enabled: settings.aiProxyEnabled,
-              onToggle: (v) async {
-                final next = settings.copyWith(aiProxyEnabled: v);
-                widget.appState.updateSettings(next);
-                await SettingsRepository.save(next);
-                if (mounted) setState(() {});
-              },
-            ),
-            const SizedBox(height: 12),
-            LumoAiPolicySelector(
-              currentMode: settings.lumoAiLearningMode,
-              onModeChanged: _saveAiMode,
-            ),
+            if (LumoExternalServicePolicy.current.isCandidateLocked)
+              const LocalLumoHelpNotice()
+            else ...[
+              _LumoKiMasterToggle(
+                enabled: settings.aiProxyEnabled,
+                onToggle: (v) async {
+                  final next = settings.copyWith(aiProxyEnabled: v);
+                  widget.appState.updateSettings(next);
+                  await SettingsRepository.save(next);
+                  if (mounted) setState(() {});
+                },
+              ),
+              const SizedBox(height: 12),
+              LumoAiPolicySelector(
+                currentMode: settings.lumoAiLearningMode,
+                onModeChanged: _saveAiMode,
+              ),
+            ],
             const SizedBox(height: 14),
             Text(
               'Nächste sinnvolle Schritte',
-              style: LumoTextStyles.heading3.copyWith(color: LumoVisualTokens.white),
+              style: LumoTextStyles.heading3
+                  .copyWith(color: LumoVisualTokens.white),
             ),
             const SizedBox(height: 8),
             ...report.nextSteps.map((step) => Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('• ', style: TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w900, color: LumoColors.orange)),
-                    Expanded(child: Text(step, style: LumoTextStyles.body.copyWith(color: LumoVisualTokens.muted))),
-                  ]),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('• ',
+                            style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontWeight: FontWeight.w900,
+                                color: LumoColors.orange)),
+                        Expanded(
+                            child: Text(step,
+                                style: LumoTextStyles.body
+                                    .copyWith(color: LumoVisualTokens.muted))),
+                      ]),
                 )),
             const SizedBox(height: 18),
             _buildAiInsightSection(report),
@@ -264,7 +299,10 @@ class _ParentReportCardState extends State<ParentReportCard> {
   }
 
   Widget _buildAiInsightSection(ParentReportSummary report) {
-    final aiEnabled = widget.appState.state.settings.aiProxyEnabled;
+    if (LumoExternalServicePolicy.current.isCandidateLocked) {
+      return const SizedBox.shrink();
+    }
+    final aiEnabled = _aiProxy.isConfigured(widget.appState.state.settings);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -304,14 +342,14 @@ class _ParentReportCardState extends State<ParentReportCard> {
               border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.32)),
             ),
             child: Text(_aiInsight!,
-                style: LumoTextStyles.body.copyWith(color: LumoVisualTokens.white)),
+                style: LumoTextStyles.body
+                    .copyWith(color: LumoVisualTokens.white)),
           ),
           const SizedBox(height: 8),
         ],
         if (_aiError != null) ...[
           Text(_aiError!,
-              style:
-                  LumoTextStyles.caption.copyWith(color: LumoColors.orange)),
+              style: LumoTextStyles.caption.copyWith(color: LumoColors.orange)),
           const SizedBox(height: 8),
         ],
         Align(
@@ -327,14 +365,12 @@ class _ParentReportCardState extends State<ParentReportCard> {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white))
                 : const Icon(Icons.auto_awesome_rounded, size: 18),
-            label: Text(_aiInsight == null
-                ? 'KI-Analyse anfordern'
-                : 'Neu generieren'),
+            label: Text(
+                _aiInsight == null ? 'KI-Analyse anfordern' : 'Neu generieren'),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF4F46E5),
               foregroundColor: Colors.white,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(LumoRadius.md)),
             ),
@@ -372,21 +408,30 @@ class _SubjectReportMini extends StatelessWidget {
         border: Border.all(color: color.withOpacity(.42)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(block.subject, style: LumoTextStyles.heading3.copyWith(color: color)),
+        Text(block.subject,
+            style: LumoTextStyles.heading3.copyWith(color: color)),
         const SizedBox(height: 8),
         if (block.strengths.isNotEmpty) ...[
-          Text('Stärken', style: LumoTextStyles.label.copyWith(color: LumoColors.teal)),
+          Text('Stärken',
+              style: LumoTextStyles.label.copyWith(color: LumoColors.teal)),
           const SizedBox(height: 3),
-          ...block.strengths.take(3).map((item) => Text('✓ $item', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted))),
+          ...block.strengths.take(3).map((item) => Text('✓ $item',
+              style: LumoTextStyles.caption
+                  .copyWith(color: LumoVisualTokens.muted))),
           const SizedBox(height: 8),
         ],
         if (block.weaknesses.isNotEmpty) ...[
-          Text('Förderbedarf', style: LumoTextStyles.label.copyWith(color: LumoColors.orange)),
+          Text('Förderbedarf',
+              style: LumoTextStyles.label.copyWith(color: LumoColors.orange)),
           const SizedBox(height: 3),
-          ...block.weaknesses.take(3).map((item) => Text('• $item', style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.muted))),
+          ...block.weaknesses.take(3).map((item) => Text('• $item',
+              style: LumoTextStyles.caption
+                  .copyWith(color: LumoVisualTokens.muted))),
           const SizedBox(height: 8),
         ],
-        Text(block.recommendedAction, style: LumoTextStyles.caption.copyWith(color: LumoVisualTokens.white, fontWeight: FontWeight.w900)),
+        Text(block.recommendedAction,
+            style: LumoTextStyles.caption.copyWith(
+                color: LumoVisualTokens.white, fontWeight: FontWeight.w900)),
       ]),
     );
   }
@@ -471,7 +516,8 @@ class _LumoInsightCta extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 24),
+              const Icon(Icons.arrow_forward_rounded,
+                  color: Colors.white, size: 24),
             ],
           ),
         ),

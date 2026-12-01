@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-11-30T12:43:42.352715+00:00",
+  "argv": [
+    "/workspace/library-files/lumo-production-a5882150/toolchain/sdk/platform-tools/adb",
+    "devices",
+    "-l"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.024193569999624742,
+  "scope": "Read-only device discovery; no installation, shell action, data or signature changes",
+  "device_lines": []
+}

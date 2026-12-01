@@ -13,6 +13,8 @@ import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'package:lumo_lernen/features/learning_modules/lumo_phrases.dart';
 import 'package:lumo_lernen/widgets/lumo_speech_controls.dart';
 
+import 'support/authorized_loopback_transport.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final messenger =
@@ -80,6 +82,7 @@ void main() {
   setUp(() async {
     await LumoVoice.instance.configure(
       identity: LumoVoiceIdentity.sulafatOriginal,
+      voiceServerUrl: 'http://127.0.0.1:1',
       localVoiceLicenseAccepted: false,
     );
     ttsSpoken.clear();
@@ -255,7 +258,7 @@ void main() {
     expect(ttsSpoken, isEmpty);
   });
 
-  test(
+  authorizedLoopbackTest(
       'an online toggle without a parent session neither uploads nor cuts praise',
       () async {
     final voice = LumoVoice.instance;
@@ -278,7 +281,8 @@ void main() {
     expect(ttsSpoken, isEmpty);
   });
 
-  test('a missing parent session from the adapter keeps learning text local',
+  authorizedLoopbackTest(
+      'a missing parent session from the adapter keeps learning text local',
       () async {
     final voice = LumoVoice.instance;
     await voice.configure(
@@ -299,7 +303,7 @@ void main() {
     expect(playerCalls, isNot(contains('resume')));
   });
 
-  test(
+  authorizedLoopbackTest(
       'navigation cancels a late parent session before any learning text upload',
       () async {
     final voice = LumoVoice.instance;
