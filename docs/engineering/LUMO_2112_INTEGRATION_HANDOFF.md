@@ -39,3 +39,7 @@ godot --headless --path . --script res://scripts/tests/kart_track_excitement_reg
 ```
 
 Vor einem einzelnen 2112-Wiederanlauf denselben Hostcommit und Tree im autorisierten GitLab-Zugang bestätigen, aktiven Controller/Läufe und Render abgleichen und das Originalverfahren samt allen Gates verwenden. Die alten Jobs/Controller nicht überschreiben. 2113 bleibt bis zur erfolgreichen 2112-Abnahme und dem vollständigen relevanten Zweigabgleich gesperrt.
+
+## Rendered menu journey follow-up
+
+GitLab job 18539601879 independently passed TrackActionRefresh, CompactKartSelection, KartPartsFlow, KartMenuViews and KartRecordRevisions, then failed the obsolete hidden-garage assertion in the complete rendered journey at line 80. The actual shared spatial menu keeps the live preview visible and hides setup controls on the landing; Back returns directly from every section. Native 5e3e136ce99c2c44db27152b911281de4909200c updates the rendered regression to these real behaviors, retains all four sizes, physical input, settings, all five pages, snapshots and configured race, and verifies the selected 3D course overview. Compared with eaf73bcee7e65f8c2de7121e483e73f9871f0a93, only two regression files differ; all product files and the entire native assets tree fd0d25cfd197bc7fae83e04d000f58fb1c407bc1 are unchanged. The new regression has not yet been executed. No APK or device acceptance claimed.
