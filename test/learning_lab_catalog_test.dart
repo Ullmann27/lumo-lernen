@@ -2,8 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/features/learning/lab/learning_lab_catalog.dart';
 
 void main() {
-  test(
-      'six local topic worlds preserve grade gates and four distinct problems',
+  test('six local topic worlds preserve grade gates and four distinct problems',
       () {
     expect(LabCatalog.topics.length, 6);
     expect(
@@ -33,10 +32,21 @@ void main() {
       expect(p.addend, greaterThan(p.modelTarget));
       expect(p.accepts('  ${p.expected}  '), isTrue);
       expect(p.errorTag('${p.start}'), 'start_instead_of_sum');
-      expect(p.errorTag('${p.start + p.addend - 1}'), 'one_off');
+      expect(p.errorTag('10'), 'remainder_missing');
+      expect(p.errorTag('${p.start + p.addend + 1}'), 'one_off');
       expect(p.errorTag('123456'), 'needs_check');
       expect(p.errorTag(p.expected), isNull);
     }
+  });
+
+  test('eight plus seven splits the seven into two and five', () {
+    final p = LabCatalog.topics.first.problems
+        .singleWhere((p) => p.id == 'bridge-8-7');
+    expect(p.modelTarget, 2);
+    expect(p.workedExample, contains('7 in 2 und 5'));
+    expect(p.workedExample, contains('10 + 5 = 15'));
+    expect(p.accepts('15'), isTrue);
+    expect(p.errorTag('14'), 'one_off');
   });
 
   test('fractions accept spacing but reject changed denominator and decimals',
@@ -56,9 +66,11 @@ void main() {
 
   test('token solution uses stable indices and distractors cannot solve it',
       () {
-    for (final topic in LabCatalog.topics
-        .where((t) => const [LabMode.word, LabMode.english, LabMode.nature]
-            .contains(t.mode))) {
+    for (final topic in LabCatalog.topics.where((t) => const [
+          LabMode.word,
+          LabMode.english,
+          LabMode.nature
+        ].contains(t.mode))) {
       for (final p in topic.problems) {
         expect(p.tokenOrder.toSet().length, p.tokenOrder.length);
         expect(
@@ -71,10 +83,12 @@ void main() {
   });
 
   test('pattern choices continue the visible repetition exactly once', () {
-    final topic = LabCatalog.topics.singleWhere((t) => t.mode == LabMode.pattern);
+    final topic =
+        LabCatalog.topics.singleWhere((t) => t.mode == LabMode.pattern);
     for (final problem in topic.problems) {
       expect(problem.isValid, isTrue);
-      final expected = problem.pattern[problem.pattern.length % problem.repeatLength];
+      final expected =
+          problem.pattern[problem.pattern.length % problem.repeatLength];
       expect(problem.expected, expected);
       final accepted = [
         for (var i = 0; i < problem.tokens.length; i++)
