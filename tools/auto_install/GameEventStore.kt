@@ -148,6 +148,17 @@ object GameEventStore {
         }
     }
 
+    /** Discard only the navigation written by a return that failed session validation. */
+    fun discardCallerReturn(context: Context, session: String): Boolean = locked(context) { file ->
+        if (!validCallerSession(session)) return@locked false
+        val state = read(file)
+        if (state.optString(CALLER_RETURN_SESSION) != session) return@locked false
+        state.remove("destination")
+        state.remove(CALLER_RETURN_SESSION)
+        write(file, state)
+        true
+    }
+
     /**
      * Runs [block] while no process writes events (same cross-process file lock
      * as every write). Returns null when the lock stays busy beyond [timeoutMs],
