@@ -154,9 +154,73 @@ class StellarCrystalSession {
   int get revision => _revision;
   StellarNode get node => _nodes[_nodeId]!;
   int get crystals => _crystals.length;
+  Set<int> get crystalSlots => Set<int>.unmodifiable(_crystals);
   bool hasCrystal(int slot) => _crystals.contains(slot);
   bool get completed =>
       _nodeId == mission.endId && crystals == mission.crystalCount;
+
+  /// Restores only states that can actually be reached through this mission.
+  static StellarCrystalSession? restore({
+    required int grade,
+    required StellarMission mission,
+    required String nodeId,
+    required Iterable<int> crystals,
+    required bool showingErrorHelp,
+  }) {
+    final slots = crystals.toList(growable: false);
+    final saved = slots.toSet();
+    if (saved.length != slots.length) return null;
+    final session = StellarCrystalSession(grade: grade, mission: mission);
+    if (!session._canReachState(nodeId, saved, showingErrorHelp)) return null;
+    session._nodeId = nodeId;
+    session._crystals.addAll(saved);
+    session._errorHelp = showingErrorHelp;
+    return session;
+  }
+
+  bool _canReachState(
+      String targetId, Set<int> targetCrystals, bool targetErrorHelp) {
+    final queue = <({String nodeId, Set<int> crystals, bool errorHelp})>[
+      (nodeId: mission.startId, crystals: <int>{}, errorHelp: false),
+    ];
+    final visited = <String>{};
+    for (var cursor = 0; cursor < queue.length; cursor++) {
+      final state = queue[cursor];
+      final slots = state.crystals.toList()..sort();
+      final key = '${state.nodeId}|${slots.join(',')}|${state.errorHelp}';
+      if (!visited.add(key)) continue;
+      if (state.nodeId == targetId &&
+          state.crystals.length == targetCrystals.length &&
+          state.crystals.containsAll(targetCrystals) &&
+          state.errorHelp == targetErrorHelp) {
+        return true;
+      }
+      final current = _nodes[state.nodeId];
+      if (current == null) continue;
+      for (final choice in current.choices) {
+        final next = _nodes[choice.target];
+        if (next == null ||
+            next.rewardSlot < 0 ||
+            next.rewardSlot > mission.crystalCount) {
+          continue;
+        }
+        final nextCrystals = Set<int>.of(state.crystals);
+        if (next.rewardSlot > 0) nextCrystals.add(next.rewardSlot);
+        if (choice.target == mission.endId &&
+            nextCrystals.length != mission.crystalCount) {
+          continue;
+        }
+        final errorHelp = next.rewardSlot == 0 &&
+            current.choices.any((c) => (_nodes[c.target]?.rewardSlot ?? 0) > 0);
+        queue.add((
+          nodeId: choice.target,
+          crystals: nextCrystals,
+          errorHelp: errorHelp,
+        ));
+      }
+    }
+    return false;
+  }
 
   /// Rejects stale taps, invalid choices and duplicate transitions.
   bool choose(int expectedRevision, int choiceIndex) {
