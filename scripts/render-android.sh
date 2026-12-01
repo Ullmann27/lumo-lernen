@@ -2,13 +2,13 @@
 # Render-only adapter; build the unmodified canonical candidate in a fresh worktree.
 set -Eeuo pipefail
 umask 077
-readonly canonical=b19ae6e02e8d19e521a9eef15f52c0cad941dd4d
-readonly canonical_tree=4a43ec5f08b39e9ca745240875be1268bf585961
+readonly canonical=1407cb669dbd7f3d115bd8ed2457649fdc6d93a0
+readonly canonical_tree=6ec45364d64609b6726f9d603284f0faed8e0dd4
 root="$(git --no-replace-objects rev-parse --show-toplevel)"
 cd "$root"
 deployment="$(git --no-replace-objects rev-parse HEAD)"
 [[ "$(printenv RENDER_GIT_COMMIT || true)" == "$deployment" ]] || { echo 'Render adapter checkout mismatch' >&2; exit 2; }
-git --no-replace-objects diff --quiet "$deployment" -- scripts/render-android.sh
+[[ "$(git hash-object --no-filters scripts/render-android.sh)" == "$(git --no-replace-objects rev-parse "$deployment:scripts/render-android.sh")" ]] || { echo 'Render adapter bytes differ from deployment blob' >&2; exit 2; }
 if ! git --no-replace-objects cat-file -e "$canonical^{commit}" 2>/dev/null; then
   git --no-replace-objects fetch --no-tags --depth=1 https://github.com/Ullmann27/lumo-lernen.git "$canonical"
 fi
