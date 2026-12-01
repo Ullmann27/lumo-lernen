@@ -12,7 +12,10 @@ class StellarCrystalProgressStore {
       {Future<SharedPreferences> Function()? loadPreferences})
       : _loadPreferences = loadPreferences ?? SharedPreferences.getInstance;
 
-  static const _version = 1;
+  // Keep the historical preference key namespace; new documents bind their
+  // contents to that exact profile-and-mission key. V1 documents remain readable.
+  static const _legacyVersion = 1;
+  static const _version = 2;
   static const preferencePrefix = 'lumo_stellar_mission_v1_';
   static final Map<String, Future<void>> _pendingWrites = {};
 
@@ -38,18 +41,23 @@ class StellarCrystalProgressStore {
     final raw = (await _loadPreferences()).getString(key);
     if (raw == null) return null;
     try {
-      return _decode(jsonDecode(raw), grade.clamp(2, 4).toInt(), mission);
+      return _decode(jsonDecode(raw), grade.clamp(2, 4).toInt(), mission, key);
     } on FormatException {
       return null;
     }
   }
 
   static StellarCrystalSession? _decode(
-      Object? decoded, int grade, StellarMission mission) {
+      Object? decoded, int grade, StellarMission mission, String storageKey) {
     if (decoded is! Map<String, dynamic> ||
-        decoded['version'] != _version ||
         decoded['missionId'] != mission.id ||
         decoded['grade'] != grade) {
+      return null;
+    }
+    final version = decoded['version'];
+    if (version == _version) {
+      if (decoded['storageKey'] != storageKey) return null;
+    } else if (version != _legacyVersion || decoded.containsKey('storageKey')) {
       return null;
     }
     final nodeId = decoded['nodeId'];
@@ -79,7 +87,7 @@ class StellarCrystalProgressStore {
     }
     for (final mission in stellarMissions) {
       if (mission.id == document['missionId'] &&
-          _decode(document, document['grade'] as int, mission) != null) {
+          _decode(document, document['grade'] as int, mission, key) != null) {
         return;
       }
     }
@@ -121,6 +129,7 @@ class StellarCrystalProgressStore {
     final key = _key(profile, mission.id);
     final payload = jsonEncode(<String, Object>{
       'version': _version,
+      'storageKey': key,
       'missionId': mission.id,
       'grade': session.grade,
       'nodeId': session.nodeId,
