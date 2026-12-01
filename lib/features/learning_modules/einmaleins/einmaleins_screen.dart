@@ -8,6 +8,7 @@ import '../../../widgets/design/lumo_answer_crystal.dart';
 // ════════════════════════════════════════════════════════════════════════
 
 import '../../../widgets/design/lumo_learning_module_frame.dart';
+import '../../../widgets/design/lumo_task_motion.dart';
 import '../../learning/widgets/lumo_quantity_workbenches.dart';
 import '../../learning/nextgen/module_task_scope.dart';
 import '../../../theme/lumo_visual_tokens.dart';
@@ -97,6 +98,13 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
   late List<int> _answers;
 
   int get _correct => _a * _b;
+
+  /// After a correct answer the "?" in the task turns into the solution.
+  String? get _solvedText =>
+      _answered && _selectedAnswer == _correct ? '$_correct' : null;
+
+  bool get _reducedMotion =>
+      LumoLessonStyle.reducedMotion(context, widget.appState);
 
   /// Die Reihen 1 bis 10 heißen „kleines Einmaleins“. „Großes Einmaleins“
   /// wären die Reihen 11 bis 20, die hier nicht geübt werden.
@@ -390,7 +398,12 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
             child: Column(children: [
               _buildTaskHeader(),
               const SizedBox(height: 12),
-              _buildVisualization(),
+              LumoTaskReveal(
+                revealKey: _taskIdx,
+                reduced: _reducedMotion,
+                delay: LumoTaskMotion.materialDelay,
+                child: _buildVisualization(),
+              ),
               const SizedBox(height: 16),
               if (_guided) ...[
                 LumoWorkedSolutionCard(
@@ -449,7 +462,10 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
                 offset: const Offset(0, 4))
           ],
         ),
-        child: Text('$_a × $_b = ?',
+        child: LumoEquationReveal(
+            text: '$_a × $_b = ?',
+            solution: _solvedText,
+            reduced: _reducedMotion,
             style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 52,
@@ -475,7 +491,15 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
       mainAxisSpacing: 12,
       crossAxisSpacing: 12,
       childAspectRatio: 1.8,
-      children: _answers.map((a) => _buildAnswerButton(a)).toList(),
+      children: [
+        for (var i = 0; i < _answers.length; i++)
+          LumoTaskReveal(
+            revealKey: _taskIdx,
+            reduced: _reducedMotion,
+            delay: LumoTaskMotion.answerDelay(i),
+            child: _buildAnswerButton(_answers[i]),
+          ),
+      ],
     );
   }
 
