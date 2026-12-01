@@ -16,6 +16,7 @@ import '../../app/app_theme.dart';
 import '../../core/lumo_quest_library.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'lumo_story_reader_screen.dart';
+import 'stellar_crystal_adventure.dart';
 
 class LumoQuestHubScreen extends StatelessWidget {
   const LumoQuestHubScreen({super.key, required this.appState});
@@ -78,6 +79,26 @@ class LumoQuestHubScreen extends StatelessWidget {
           const SizedBox(height: 8),
           _intro(grade),
           const SizedBox(height: 16),
+          if (grade >= 2) ...[
+            Card(
+              color: const Color(0xF0233F69),
+              child: ListTile(
+                key: const ValueKey('quest-start-sternenkristalle'),
+                contentPadding: const EdgeInsets.all(16),
+                leading: const Icon(Icons.diamond_rounded, color: Color(0xFFFFD873), size: 32),
+                title: const Text('Die Sternenkristalle',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                subtitle: const Text(
+                  'Klasse 2–4 · Wähle deinen Weg, löse Aufgaben und entdecke drei Kristalle.',
+                  style: TextStyle(color: Color(0xFFD4EAF5))),
+                trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const LumoStellarCrystalAdventure(),
+                )),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           for (final q in primaryQuests) ...[
             _QuestCard(quest: q, appState: appState),
             const SizedBox(height: 12),

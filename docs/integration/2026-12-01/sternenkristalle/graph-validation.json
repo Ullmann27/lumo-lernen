@@ -1,0 +1,11 @@
+{
+  "nodes": 19,
+  "edges": 27,
+  "reachable_states": 24,
+  "terminal_states": 2,
+  "all_nodes_reachable": true,
+  "every_node_can_finish": true,
+  "every_terminal_has_three_distinct_crystals": true,
+  "runner": "JavaScript graph traversal of same source rows used to generate Dart const graph; not Dart or Flutter execution",
+  "source_base": "ba28ae6b8466c510cb8fffb29e934d812496bdfd"
+}
