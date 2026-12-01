@@ -12,6 +12,15 @@ The 2106 APK was actually built and verified in GitLab job18474700728 on
 commit354a08661d903cb72ee25de8f7730773581f8458. This later preparation is not an
 APK rebuild, Android-tour acceptance or public release.
 
+## Release candidates and controller refs
+
+The product version is not the name of a scheduling branch. The root workflow
+allows only the three explicit controller refs in its branch allowlist for this
+host project; the 2113 integration branch is not one of them. The contract tests
+check that exact allowlist, trigger sources, variable forwarding and disabled
+auto-cancellation. Do not add a version-derived branch merely to make a test pass.
+This distinction neither starts a job nor satisfies the 2112 or mirror gates.
+
 ## Bound source and execution
 
 The current, deliberately unchanged host product baseline is
