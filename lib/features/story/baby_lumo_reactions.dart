@@ -96,6 +96,15 @@ BabyLumoReaction babyLumoNextReaction(
   }
 }
 
+/// Cues, deren Reaktion erst nach „Aufgabe fertig eingeblendet“ erscheint
+/// (Bot A: `onRevealed` von `LumoTaskReveal`/`LumoEquationReveal`), damit
+/// Baby-LUMO sich nicht gleichzeitig mit dem einfliegenden Inhalt bewegt.
+/// Rückmeldungen (begrüßen, jubeln, ermutigen, verabschieden) kommen sofort.
+const babyLumoRevealCues = <String>{'explain', 'point', 'listen', 'think'};
+
+bool babyLumoCueWaitsForReveal(String motionCue) =>
+    babyLumoRevealCues.contains(motionCue);
+
 /// Ein kleiner Listenable-Zustand für Bildschirme, die Ereignisse melden.
 /// Gleiche Folgereaktion löst keinen Rebuild aus (keine Doppelanimation).
 class BabyLumoReactionController extends ValueNotifier<BabyLumoReaction> {
@@ -103,6 +112,23 @@ class BabyLumoReactionController extends ValueNotifier<BabyLumoReaction> {
 
   void report(BabyLumoEvent event) {
     value = babyLumoNextReaction(value, event);
+  }
+
+  /// Neuer Knoten/neue Aufgabe ist da, aber noch in Bewegung: Rückmeldungen
+  /// sofort zeigen, Aufgaben-Cues behalten die bisherige Reaktion.
+  void enterCue(String motionCue) {
+    if (!babyLumoCueWaitsForReveal(motionCue)) {
+      value = babyLumoReactionForCue(motionCue);
+    }
+  }
+
+  /// Aufgabe fertig eingeblendet (`onRevealed`): Baby-LUMO wendet sich der
+  /// Aufgabe zu – erklären/zeigen, zuhören (Lesetext) oder nachdenken.
+  /// Für Rückmeldungs-Cues ändert sich nichts (sie wurden schon gezeigt).
+  void taskRevealed(String motionCue) {
+    if (babyLumoCueWaitsForReveal(motionCue)) {
+      value = babyLumoReactionForCue(motionCue);
+    }
   }
 }
 
