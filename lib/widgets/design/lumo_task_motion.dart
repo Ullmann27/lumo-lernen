@@ -25,24 +25,28 @@ import 'lumo_motion.dart';
 // ════════════════════════════════════════════════════════════════════════
 
 /// Zeitwerte der Aufgabenbewegung (gemeinsam für alle Module).
+///
+/// Zielwerte laut LUMO-Masterauftrag 6.3: Lernobjekte 200–350 ms,
+/// Staffelung 30–60 ms pro Element. Jeder Baustein der Rechnung bewegt sich
+/// ca. 310 ms (560 ms × 0,55), Bausteine folgen im Abstand von ~60 ms.
 abstract final class LumoTaskMotion {
   /// Aufbau der Rechnung bzw. des Wortes.
-  static const Duration equation = Duration(milliseconds: 900);
+  static const Duration equation = Duration(milliseconds: 560);
 
   /// Verwandlung „?“ → Lösung nach einer richtigen Antwort.
-  static const Duration solve = Duration(milliseconds: 520);
+  static const Duration solve = Duration(milliseconds: 420);
 
   /// Einzelne Fläche (Material, Antwort) gleitet herein.
-  static const Duration item = Duration(milliseconds: 380);
+  static const Duration item = Duration(milliseconds: 300);
 
   /// Das Anschauungsmaterial folgt, sobald die Rechnung steht.
-  static const Duration materialDelay = Duration(milliseconds: 260);
+  static const Duration materialDelay = Duration(milliseconds: 180);
 
   /// Erste Antwort erscheint nach dem Material.
-  static const Duration answersDelay = Duration(milliseconds: 420);
+  static const Duration answersDelay = Duration(milliseconds: 280);
 
   /// Abstand zwischen zwei Antworten.
-  static const Duration answerStagger = Duration(milliseconds: 70);
+  static const Duration answerStagger = Duration(milliseconds: 50);
 
   /// Verzögerung für die Antwort an Position [index].
   static Duration answerDelay(int index) =>
@@ -360,7 +364,7 @@ class _EquationFlightPainter extends CustomPainter {
   /// Zeichenposition des Platzhalters „?“ (-1: letzter Baustein).
   final int morphStart;
 
-  static const double _span = .46;
+  static const double _span = .55;
 
   TextPainter _painter(String value, double opacity) => TextPainter(
         text: TextSpan(

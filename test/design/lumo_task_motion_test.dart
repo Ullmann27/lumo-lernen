@@ -160,15 +160,23 @@ void main() {
       expect(taps, 2);
     });
 
+    testWidgets('Zeitwerte liegen im Zielkorridor des Masterauftrags',
+        (tester) async {
+      // 6.3: Lernobjekte 200–350 ms, Staffelung 30–60 ms.
+      expect(LumoTaskMotion.item.inMilliseconds, inInclusiveRange(200, 350));
+      expect(LumoTaskMotion.answerStagger.inMilliseconds,
+          inInclusiveRange(30, 60));
+    });
+
     testWidgets('Antworten erscheinen nacheinander', (tester) async {
       expect(LumoTaskMotion.answerDelay(0) < LumoTaskMotion.answerDelay(1),
           isTrue);
       expect(
           LumoTaskMotion.materialDelay < LumoTaskMotion.answerDelay(0), isTrue);
-      // Die ganze Aufgabe steht nach spätestens ~1 s (Kind wartet nicht).
+      // Die ganze Aufgabe steht nach spätestens 0,8 s (Kind wartet nicht).
       expect(
           LumoTaskMotion.answerDelay(3) + LumoTaskMotion.item <=
-              const Duration(milliseconds: 1100),
+              const Duration(milliseconds: 800),
           isTrue);
     });
   });
