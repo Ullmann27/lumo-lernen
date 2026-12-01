@@ -1,0 +1,50 @@
+{
+  "scope": "Chromium HTML preview of native source-matched dialogue data, not Flutter/Android execution",
+  "source_commit": "a728115bd9804b7095168bc5b0aa921d3d5c8b9c",
+  "canonical_graph_fingerprint": "208ef6462bb8e69c",
+  "html_sha256": "0f1f0410127adfd4cf6dcbc69ae374904a09c51db90953c0193baf92d138cdd6",
+  "paths": [
+    {
+      "grade": 2,
+      "route": "math",
+      "status": "PASS"
+    },
+    {
+      "grade": 2,
+      "route": "read",
+      "status": "PASS"
+    },
+    {
+      "grade": 3,
+      "route": "math",
+      "status": "PASS"
+    },
+    {
+      "grade": 3,
+      "route": "read",
+      "status": "PASS"
+    },
+    {
+      "grade": 4,
+      "route": "math",
+      "status": "PASS"
+    },
+    {
+      "grade": 4,
+      "route": "read",
+      "status": "PASS"
+    }
+  ],
+  "wrong_answer_visits": 36,
+  "transitions": 125,
+  "viewport_widths": [
+    320,
+    390,
+    690,
+    960
+  ],
+  "stale_button_rejected": true,
+  "grade_switch_resets_crystals": true,
+  "no_js_errors": true,
+  "status": "PASS"
+}
