@@ -25,7 +25,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-enum AppDistribution { family, play, samsung, unavailable }
+enum AppDistribution { family, play, samsung, direct, unavailable }
 
 class AppInstallHelper {
   const AppInstallHelper();
@@ -42,6 +42,7 @@ class AppInstallHelper {
         'family' => AppDistribution.family,
         'play' => AppDistribution.play,
         'samsung' => AppDistribution.samsung,
+        'direct' => AppDistribution.direct,
         _ => AppDistribution.unavailable,
       };
     } catch (_) {
