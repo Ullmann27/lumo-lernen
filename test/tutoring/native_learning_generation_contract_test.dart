@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/school_exercise_generator.dart';
+import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/domain/tutoring/native_learning_activity.dart';
 import 'package:lumo_lernen/features/learning/adapters/legacy_lumo_task_adapter.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
@@ -53,6 +54,42 @@ void main() {
     expect(NativeLearningActivity.fromTask(task), isNull);
     expect(NativeLearningActivity.forTask(task), isNull,
         reason: 'Flutter keeps the checked arithmetic task and its visual aids');
+  });
+
+  test('small operands inside a 100 unit keep the real Flutter lesson', () {
+    // „Plus bis 100“ erzeugt gelegentlich 10 + 8. Die Lerneinheit bleibt
+    // dieselbe; die Zähl-Szene bis 20 darf nicht vom Zufall abhängen.
+    TaskInstance task(String unit, String prompt, String answer) =>
+        adapter.toTaskInstance(
+          task: LumoTask(
+            id: 'small-operands-${unit.hashCode}-${prompt.hashCode}',
+            grade: 2,
+            subject: 'Mathematik',
+            unit: unit,
+            prompt: prompt,
+            answer: answer,
+            choices: [answer, '17', '19', '28'],
+            explanation: 'Rechne Schritt für Schritt.',
+            visual: 'dots',
+          ),
+          childId: 'synthetic',
+          difficulty: 1,
+        );
+    for (final small in [
+      task('Plus bis 100', '10 + 8 = ?', '18'),
+      task('Minus bis 100', '18 - 5 = ?', '13'),
+    ]) {
+      expect(NativeLearningActivity.fromTask(small), isNull);
+      expect(NativeLearningActivity.forTask(small), isNull);
+    }
+    expect(
+        NativeLearningActivity.fromTask(task('Plus bis 20', '10 + 8 = ?', '18'))!
+            .toLaunchOptions(),
+        {'kind': 'addition', 'a': 10, 'b': 8});
+    expect(
+        NativeLearningActivity.fromTask(task('Minus bis 20', '18 - 5 = ?', '13'))!
+            .toLaunchOptions(),
+        {'kind': 'subtract_ten', 'a': 18, 'b': 5});
   });
 
   test('text-only specialist contexts remain in their real Flutter lesson',
