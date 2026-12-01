@@ -15,6 +15,7 @@ import '../domain/games/game_level_catalog.dart';
 import '../domain/games/game_level_model.dart';
 import '../features/games/logic/logic_progress_store.dart';
 import '../features/games/logic/trail_progress_store.dart';
+import '../features/story/stellar_crystal_progress_store.dart';
 import '../core/daily_mission_repository.dart';
 import '../core/learning_profile_engine.dart';
 import '../core/learning_journey.dart';
@@ -699,6 +700,17 @@ class LumoAppState extends ChangeNotifier {
         school.cachedActiveStudentId !=
             (lease.logStudentId == 'self' ? null : lease.studentId)) {
       return Future<T>.error(StateError('Journalprofil nicht verfügbar.'));
+    }
+    return _trackLearning(Future<T>.sync(operation));
+  }
+
+  /// Profile-owned story I/O must drain before backup/reset, just like journals.
+  Future<T> runStellarStorage<T>(
+      LearningProfileLease lease, Future<T> Function() operation) {
+    if (_backupBusy || !isCurrentLearningLease(lease) ||
+        school.cachedActiveStudentId !=
+            (lease.logStudentId == 'self' ? null : lease.studentId)) {
+      return Future<T>.error(StateError('Abenteuerprofil nicht verfügbar.'));
     }
     return _trackLearning(Future<T>.sync(operation));
   }
@@ -1674,6 +1686,7 @@ class LumoAppState extends ChangeNotifier {
       _resetting = true;
       await LogicProgressStore.flushPendingWrites();
       await TrailProgressStore.flushPendingWrites();
+      await StellarCrystalProgressStore.flushPendingWrites();
       return await LearningStorage.run((prefs) async {
         await prefs.reload();
         return operation();
@@ -1765,6 +1778,7 @@ class LumoAppState extends ChangeNotifier {
       await owner.profile.reset();
       await const LogicProgressStore().clear(id);
       await const TrailProgressStore().clear(id);
+      await StellarCrystalProgressStore().clearProfile(id);
       await const ErrorBreakdownRepository().resetForProfile(id);
       await _missionRepository(owner).reset();
       owner._session.pendingMissionAnswers.clear();
@@ -1817,6 +1831,7 @@ class LumoAppState extends ChangeNotifier {
       if (_settingsLoad != null) await _settingsLoad;
       await LogicProgressStore.flushPendingWrites();
       await TrailProgressStore.flushPendingWrites();
+      await StellarCrystalProgressStore.flushPendingWrites();
       await _walletRepository.reset();
       for (final session in _learningSessions.values) {
         try {

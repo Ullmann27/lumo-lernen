@@ -160,13 +160,20 @@ class LumoQuestHubScreen extends StatelessWidget {
       BuildContext context, int grade, StellarMission mission) async {
     try {
       final owner = await appState.captureLearningProfile();
-      if (!context.mounted || !appState.isCurrentLearningLease(owner)) return;
+      if (!context.mounted || !appState.canUseLearningLease(owner)) return;
+      await appState.prepareLearningLease(owner);
+      if (!context.mounted || !appState.isCurrentLearningLease(owner) ||
+          appState.backupBusy || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+        return;
+      }
       unawaited(Navigator.of(context).push<void>(
         MaterialPageRoute<void>(
           builder: (_) => LumoStellarCrystalAdventure(
             grade: grade,
             mission: mission,
             profileId: owner.studentId,
+            appState: appState,
+            owner: owner,
           ),
         ),
       ));
