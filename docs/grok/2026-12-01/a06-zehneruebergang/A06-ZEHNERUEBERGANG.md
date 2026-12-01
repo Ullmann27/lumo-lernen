@@ -1,6 +1,6 @@
 # A06 – Zehnerübergang 8 + 7 (Grok-A, 01.12.2026)
 
-> Arbeitsstand: **IN ARBEIT**. Dieses Dokument wird mit jedem Commit dieses
+> Arbeitsstand: **IMPLEMENTIERT, lokal GETESTET**. Dieses Dokument wird mit jedem Commit dieses
 > Branches fortgeschrieben. Kein Status „ABGENOMMEN“.
 
 | Punkt | Wert |
@@ -57,7 +57,7 @@ Lehrplanbezug: In diesem Slice **nicht** neu gegen ris.bka.gv.at/bmb.gv.at beleg
 
 ## Performance (Ziel 60 FPS, nicht gemessen)
 
-Nur `Transform`/`Opacity` (`FractionalTranslation`, `Transform.scale`, `FadeTransition`) über `LumoTaskReveal`; jede Bewegung endet (pumpAndSettle-tauglich), keine Endlosanimation. Der Ablauf liegt in einer `RepaintBoundary`. Zustandswechsel lösen genau einen `setState` aus; Animationen laufen über eigene Controller ohne Rebuild des Ablaufs. **Kein Profiling auf dem Galaxy Z Fold7** (kein Gerät/Build in diesem Lauf).
+Nur `Transform`/`Opacity` (`FractionalTranslation`, `Transform.scale`, `FadeTransition`) über `LumoTaskReveal`; jede Bewegung endet (pumpAndSettle-tauglich), keine Endlosanimation. Der Ablauf liegt in einer `RepaintBoundary`. Eine Antwort erzeugt zwei Benachrichtigungen (prüfen → rückmelden), die im selben Frame zu einem Neuaufbau zusammenfallen; Animationen laufen über eigene Controller ohne Rebuild des Ablaufs. **Kein Profiling auf dem Galaxy Z Fold7** (kein Gerät/Build in diesem Lauf).
 
 ## Überschneidung mit anderen PRs (GitHub-API, 01.12.2026)
 
