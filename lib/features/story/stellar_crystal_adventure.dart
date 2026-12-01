@@ -6,7 +6,9 @@ import 'stellar_crystal_graph.dart';
 
 /// Local, opt-in quest. Does not read or write a child's global profile.
 class LumoStellarCrystalAdventure extends StatefulWidget {
-  const LumoStellarCrystalAdventure({super.key});
+  const LumoStellarCrystalAdventure({super.key, this.grade = 2});
+
+  final int grade;
 
   @override
   State<LumoStellarCrystalAdventure> createState() =>
@@ -15,7 +17,7 @@ class LumoStellarCrystalAdventure extends StatefulWidget {
 
 class _LumoStellarCrystalAdventureState
     extends State<LumoStellarCrystalAdventure> {
-  final StellarCrystalSession _session = StellarCrystalSession();
+  late final StellarCrystalSession _session = StellarCrystalSession(grade: widget.grade);
   final ScrollController _scroll = ScrollController();
 
   @override
@@ -82,7 +84,7 @@ class _LumoStellarCrystalAdventureState
                         ),
                         child: Column(
                           children: [
-                            Text('STERNENINSEL · LERNABENTEUER',
+                            Text('STERNENINSEL · ${_session.grade}. KLASSE',
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.cyan.shade100,
                                 fontWeight: FontWeight.w800)),

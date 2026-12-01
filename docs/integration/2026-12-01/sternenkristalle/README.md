@@ -27,3 +27,22 @@ Follow-up: native avatar constructor and expression enum verified against the
 base source. The widget test additionally checks cue selection and disabled audio.
 The local rerun of the historical HTML browser test timed out; its old evidence
 is not presented as a fresh PASS. Flutter execution remains open.
+
+## Fortsetzung: Klassendifferenzierung (01.12.2026)
+
+Klassen 2–4 erhalten jetzt jeweils eigene Rechen-, Lese- und Fehlerhilfeinhalte.
+Der bestehende Quest-Hub übergibt die aktuelle Klasse; die Mission bleibt lokal,
+ohne Änderungen an Profil, XP, Schreibtrainer oder Journal. Grade 3 erweitert
+Zahlenraum und Gruppenbildung, Grade 4 enthält vierstellige Zahlen und eine
+Frage nach einer plausiblen, nicht bewiesenen Schlussfolgerung. Drei unveränderliche
+Graphvarianten mit gemeinsamem Übergangsmodell; die falschen Antworten besitzen
+individuelle Hinweise. Korrekte Antwortposition variiert. Der Basispfad bleibt
+für Klasse 2 erhalten (missverständliches 'zuerst' entfernt).
+
+Prüfstatus: unabhängige Traversierung der aus dem tatsächlich erzeugten Dart-Text
+geparsten Graphdaten aller drei Stufen, 57 Knoteninstanzen, 81 Kanteninstanzen,
+72 Zustände und sechs gültige Endzustände; Rechenwerte und Zielantworten geprüft.
+Die neuen Dart-/Widget-Tests sind nicht ausgeführt. Separater frischer Chromium-Lauf
+der ursprünglichen HTML-Demo auf 390/960 px bestanden, alle acht Fehlerzweige,
+beide Wege, Neustart, keine horizontale Überbreite, keine JS-Ausnahme. Dies ist
+kein Nachweis für die native Flutter-Oberfläche oder neue Klassenvarianten.

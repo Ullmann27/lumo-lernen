@@ -88,12 +88,12 @@ class LumoQuestHubScreen extends StatelessWidget {
                 leading: const Icon(Icons.diamond_rounded, color: Color(0xFFFFD873), size: 32),
                 title: const Text('Die Sternenkristalle',
                   style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-                subtitle: const Text(
-                  'Klasse 2–4 · Wähle deinen Weg, löse Aufgaben und entdecke drei Kristalle.',
-                  style: TextStyle(color: Color(0xFFD4EAF5))),
+                subtitle: Text(
+                  '$grade. Klasse · Wähle deinen Weg und sammle drei Kristalle.',
+                  style: const TextStyle(color: Color(0xFFD4EAF5))),
                 trailing: const Icon(Icons.chevron_right, color: Color(0xFF67D9E5)),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => const LumoStellarCrystalAdventure(),
+                  builder: (_) => LumoStellarCrystalAdventure(grade: grade),
                 )),
               ),
             ),

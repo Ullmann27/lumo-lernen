@@ -1,0 +1,38 @@
+{
+  "scope": "Parsed generated Dart graph literals; independent JavaScript traversal; not Dart or Flutter execution",
+  "source_parent": "4a6c4a732ac3a8e1c85bc0bc5b78846149895c62",
+  "per_grade": [
+    {
+      "grade": 2,
+      "nodes": 19,
+      "edges": 27,
+      "reachable_states": 24,
+      "terminal_states": 2,
+      "all_nodes_can_finish": true,
+      "all_terminal_crystals": 3,
+      "answer_keys_verified": true
+    },
+    {
+      "grade": 3,
+      "nodes": 19,
+      "edges": 27,
+      "reachable_states": 24,
+      "terminal_states": 2,
+      "all_nodes_can_finish": true,
+      "all_terminal_crystals": 3,
+      "answer_keys_verified": true
+    },
+    {
+      "grade": 4,
+      "nodes": 19,
+      "edges": 27,
+      "reachable_states": 24,
+      "terminal_states": 2,
+      "all_nodes_can_finish": true,
+      "all_terminal_crystals": 3,
+      "answer_keys_verified": true
+    }
+  ],
+  "arithmetic_checks": 9,
+  "all_valid": true
+}

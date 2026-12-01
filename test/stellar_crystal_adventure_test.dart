@@ -4,6 +4,31 @@ import 'package:lumo_lernen/features/story/stellar_crystal_adventure.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_animated_fox.dart';
 
 void main() {
+  testWidgets('fourth grade is rendered and respects reduced motion', (tester) async {
+    tester.view.physicalSize = const Size(690, 829);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: true),
+        child: child!,
+      ),
+      home: const LumoStellarCrystalAdventure(grade: 4),
+    ));
+    expect(find.text('STERNENINSEL · 4. KLASSE'), findsOneWidget);
+    final fox = tester.widget<LumoAnimatedFox>(find.byKey(
+      const ValueKey('stellar-original-baby-lumo')));
+    expect(fox.reducedMotion, isTrue);
+    final start = find.text('Zum Portal');
+    await tester.ensureVisible(start);
+    await tester.tap(start);
+    await tester.pump();
+    expect(find.text('2 223 Sterne'), findsOneWidget);
+    expect(find.text('25 Sterne'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('quest screen can answer, receive a targeted hint and restart', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
