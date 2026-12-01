@@ -10,6 +10,7 @@ import '../cross_grade_practice_screen.dart';
 import 'learning_workshop_catalog.dart';
 import 'learning_workshop_ten_bridge.dart';
 import 'learning_workshop_tutor_card.dart';
+import 'learning_workshop_syllable_flow.dart';
 import 'learning_workshop_visuals.dart';
 
 /// Local worked example and self-check. These observations never enter the
@@ -218,6 +219,20 @@ class _LearningWorkshopGuideScreenState
                         onPause: () => unawaited(_narration.pause()),
                       ),
                       const SizedBox(height: 24),
+                      // A07: Silben bauen (Ma-ma, Son-ne, Ba-na-ne, Transfer
+                      // Ma-ril-le) mit Einflug, Silbenbögen und Hilfen 1–3.
+                      if (WorkshopSyllableTasks.forGuide(guide)
+                          case final tasks?) ...[
+                        WorkshopSyllableFlow(
+                          key: ValueKey('workshop-syllables-${guide.id}'),
+                          tasks: tasks,
+                          enabled: _active,
+                          reduceMotion:
+                              widget.appState.state.settings.reduceAnimations ||
+                                  widget.appState.state.settings.calmMode,
+                        ),
+                        const SizedBox(height: 24),
+                      ],
                       if (guide.model != null) ...[
                         WorkshopVisualModel(
                           key: ValueKey('workshop-visual-${guide.model!.id}'),
