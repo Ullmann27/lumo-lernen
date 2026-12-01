@@ -41,24 +41,28 @@ void main() {
         isEmpty);
   });
 
-  testWidgets('real guide clock shows half past three on a phone',
+  testWidgets('real clock guide sets and explains 15:20 on a phone',
       (tester) async {
     await mountWorkshopGuide(tester, 'guide-g2-clock',
         size: const Size(412, 915));
-    await workshopTap(tester, 'workshop-clock-plus-quarter');
-    await workshopTap(tester, 'workshop-clock-plus-quarter');
+    await workshopShow(tester, 'workshop-model-clock-half-past-three');
+    final dial = tester
+        .getRect(find.byKey(const ValueKey('workshop-clock-face-interactive')));
+    await tester
+        .tapAt(dial.center + Offset(dial.width * .31, dial.height * .18));
+    await tester.pumpAndSettle();
     expect(
         tester
             .widget<WorkshopClockFace>(find.byType(WorkshopClockFace))
             .time
             .digital,
-        '3:30');
-    await workshopShow(tester, 'workshop-model-clock-half-past-three');
+        '15:20');
+    expect(find.byKey(const ValueKey('workshop-clock-target')), findsOneWidget);
     expect(tester.takeException(), isNull);
     final directory = Platform.environment['LUMO_WORKSHOP_MODEL_CAPTURES'];
     if (directory != null) {
       await captureLumoBoundary(tester, workshopModelCaptureKey,
-          '$directory/workshop-model-clock-phone.png');
+          '$directory/workshop-model-clock-1520-phone.png');
     }
     expect(tester.takeException(), isNull);
   });

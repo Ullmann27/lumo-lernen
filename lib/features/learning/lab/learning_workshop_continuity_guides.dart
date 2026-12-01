@@ -955,6 +955,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-continuity-plus100",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g2-continuity-plus100", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 38, change: 25, moves: [20, 5],
+    ),
     grade: 2,
     subject: "Mathematik",
     unit: "Plus bis 100",
@@ -1002,6 +1007,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g2-continuity-minus100",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g2-continuity-minus100", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 62, change: -28, moves: [-20, -8],
+    ),
     grade: 2,
     subject: "Mathematik",
     unit: "Minus bis 100",
@@ -1425,6 +1435,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-plus100",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g3-continuity-plus100", title: "Rechnen mit Zwischenstopps",
+      instruction: "Nutze zuerst die runde Nachbarzahl. Gleiche danach aus, was du zu viel verändert hast.",
+      start: 46, change: 28, moves: [30, -2],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Plus bis 100",
@@ -1472,6 +1487,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-minus100",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g3-continuity-minus100", title: "Rechnen mit Zwischenstopps",
+      instruction: "Nutze zuerst die runde Nachbarzahl. Gleiche danach aus, was du zu viel verändert hast.",
+      start: 83, change: -47, moves: [-50, 3],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Minus bis 100",
@@ -1519,6 +1539,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-plus1000",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g3-continuity-plus1000", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 375, change: 248, moves: [200, 40, 8],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Plus bis 1000",
@@ -1566,6 +1591,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g3-continuity-minus1000",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g3-continuity-minus1000", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 703, change: -268, moves: [-200, -60, -8],
+    ),
     grade: 3,
     subject: "Mathematik",
     unit: "Minus bis 1000",
@@ -1997,6 +2027,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-plus10000",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g4-continuity-plus10000", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 3687, change: 2546, moves: [2000, 500, 40, 6],
+    ),
     grade: 4,
     subject: "Mathematik",
     unit: "Plus bis 10000",
@@ -2044,6 +2079,11 @@ const _continuityMathGuides = <WorkshopGuide>[
   ),
   WorkshopGuide(
     id: "guide-g4-continuity-minus10000",
+    model: WorkshopStepSumModel(
+      id: "rechenkarten-g4-continuity-minus10000", title: "Rechnen mit Zwischenstopps",
+      instruction: "Zerlege die zweite Zahl. Beginne mit dem größten Stellenwert und setze die Rechenkarten nacheinander ein.",
+      start: 6004, change: -2786, moves: [-2000, -700, -80, -6],
+    ),
     grade: 4,
     subject: "Mathematik",
     unit: "Minus bis 10000",
