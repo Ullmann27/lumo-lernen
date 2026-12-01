@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../widgets/design/lumo_design_system.dart';
+import '../../widgets/fox/lumo_animated_fox.dart';
 import 'stellar_crystal_graph.dart';
 
 /// Local, opt-in quest. Does not read or write a child's global profile.
@@ -40,10 +41,16 @@ class _LumoStellarCrystalAdventureState
     final revision = _session.revision;
     final reduced = MediaQuery.of(context).disableAnimations;
     final progressText = 'Kristalle: ' + _session.crystals.toString() + ' von 3';
-    final pose = node.motionCue == 'welcome_wave' ||
-            node.motionCue == 'farewell' || node.motionCue == 'celebrate'
-        ? LumoDesignFoxPose.spielweltWave
-        : LumoDesignFoxPose.bookPoint;
+    final expression = const <String, LumoFoxExpression>{
+      'welcome_wave': LumoFoxExpression.greet,
+      'farewell': LumoFoxExpression.greet,
+      'celebrate': LumoFoxExpression.celebrate,
+      'encourage': LumoFoxExpression.comfort,
+      'explain': LumoFoxExpression.explain,
+      'point': LumoFoxExpression.explain,
+      'listen': LumoFoxExpression.idle,
+    }[node.motionCue] ?? LumoFoxExpression.idle;
+    final active = ModalRoute.of(context)?.isCurrent ?? true;
     return Scaffold(
       backgroundColor: const Color(0xFF102841),
       appBar: AppBar(
@@ -113,10 +120,7 @@ class _LumoStellarCrystalAdventureState
                         ),
                       ),
                       const SizedBox(height: 16),
-                      AnimatedSwitcher(
-                        duration: reduced ? Duration.zero : const Duration(milliseconds: 220),
-                        child: Container(
-                          key: ValueKey(_session.nodeId),
+                      Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
@@ -129,8 +133,25 @@ class _LumoStellarCrystalAdventureState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              ExcludeSemantics(child: Center(
-                                child: LumoFoxPose(pose: pose, size: 108))),
+                              Semantics(
+                                image: true,
+                                label: 'Baby Lumo',
+                                child: ExcludeSemantics(
+                                  child: Center(
+                                    child: LumoAnimatedFox(
+                                      key: const ValueKey('stellar-original-baby-lumo'),
+                                      size: 132,
+                                      moving: false,
+                                      active: active,
+                                      reducedMotion: reduced,
+                                      expression: expression,
+                                      voiceEnabled: false,
+                                      mouthOverride: 0.0,
+                                      conversationPerformance: true,
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(height: 10),
                               const Text('LUMO', textAlign: TextAlign.center,
                                 style: TextStyle(color: Color(0xFFFFD873),
@@ -147,7 +168,6 @@ class _LumoStellarCrystalAdventureState
                                 color: Color(0xFFF4F7FF), fontSize: 19, height: 1.5)),
                             ],
                           ),
-                        ),
                       ),
                       const SizedBox(height: 16),
                       for (var index = 0; index < node.choices.length; index++)
