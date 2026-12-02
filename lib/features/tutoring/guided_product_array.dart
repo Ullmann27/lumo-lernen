@@ -156,10 +156,16 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
                       if (_drag.abs() >= 28) _turn();
                     }
                   : null,
-              child: SizedBox(
-                width: extent * cell,
-                height: (canTurn ? extent : rows) * cell,
-                child: Stack(children: [
+              // The field takes the room of its current orientation and
+              // grows or shrinks with the apples when it is turned, instead
+              // of reserving an empty square (2 × 10 left eight empty rows).
+              child: AnimatedContainer(
+                key: const ValueKey('guided-array-field'),
+                duration: duration,
+                curve: Curves.easeInOut,
+                width: columns * cell,
+                height: rows * cell,
+                child: Stack(clipBehavior: Clip.none, children: [
                   for (var row = 0; row < a; row++)
                     for (var col = 0; col < b; col++)
                       AnimatedPositioned(
