@@ -7,6 +7,7 @@ import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
+import '../../../widgets/fox/lumo_pointed_object.dart';
 import '../lab/learning_manipulatives.dart';
 import '../renderers/lumo_premium_visuals.dart';
 import 'data_chart_workbench.dart';
@@ -192,6 +193,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   WaterWayStep? _water;
   int _waterReset = 0;
   bool _clapExplained = false;
+  bool _divisionExplained = false;
 
   bool get _quiet => widget.reduceMotion || LumoMotion.reduced(context);
   Duration get _duration =>
@@ -244,6 +246,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     _useLine = false;
     _water = null;
     _waterReset++;
+    _divisionExplained = false;
     _clapExplained = false;
   }
 
@@ -889,6 +892,23 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     return pair != null && (group == pair.$1 || group == pair.$2);
   }
 
+  // At first the model talks about the supply. Once sharing has begun,
+  // point at a least-filled group. When all are equal it can be checked.
+  String get _divisionTarget {
+    if (_model.total > 0 && _groupSupply == _model.total) return 'group-supply';
+    final least = _allocations.reduce(math.min);
+    return 'group-${_allocations.indexOf(least)}';
+  }
+
+  Widget _point(String id, Widget child, {required bool visible}) =>
+      visible && widget.enabled
+          ? LumoPointedObject(targetId: id, reduceMotion: _quiet, child: child)
+          : child;
+
+  Widget _divisionObject(String id, Widget child) => _point(id, child,
+      visible: (_divisionExplained || _divisionComparison != null) &&
+          _divisionTarget == id);
+
   void _moveBetweenGroups() {
     final pair = _divisionComparison;
     if (pair == null) return;
@@ -925,8 +945,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                 key: 'division-explain',
                 icon: Icons.lightbulb_outline,
                 label: 'Zeig mir deinen Weg',
-                onPressed: () =>
-                    _emit('explainLearningWay', 'group-supply', isHelp: true)),
+                onPressed: () => _change(() => _divisionExplained = true,
+                    'explainLearningWay', _divisionTarget, isHelp: true)),
           ]),
         ],
       );
@@ -988,7 +1008,11 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
             key: 'group-supply',
             children: [
               for (var i = 0; i < supply; i++)
-                _counter('group-bank-$i', 'Vorratsstein ${i + 1}', _gold),
+                if (i == 0)
+                  _divisionObject('group-supply',
+                      _counter('group-bank-$i', 'Vorratsstein ${i + 1}', _gold))
+                else
+                  _counter('group-bank-$i', 'Vorratsstein ${i + 1}', _gold),
             ],
           ),
           const SizedBox(height: 12),
@@ -1013,7 +1037,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text('Gruppe ${group + 1}', style: _labelStyle),
+                      _divisionObject('group-$group',
+                          Text('Gruppe ${group + 1}', style: _labelStyle)),
                       const SizedBox(height: 6),
                       Wrap(
                         spacing: 4,
@@ -1063,7 +1088,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
               ),
               child: supply == 0
                   ? const Text('Vorrat verteilt', style: _bodyStyle)
-                  : _stoneDots(supply, _gold, (i) => 'group-bank-$i'),
+                  : _divisionObject('group-supply',
+                      _stoneDots(supply, _gold, (i) => 'group-bank-$i')),
             ),
             const SizedBox(height: 8),
             _divisionStrategy(supply),
@@ -1092,8 +1118,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(children: [
-                        Text('Gruppe ${group + 1} · ${_allocations[group]}',
-                            textAlign: TextAlign.center, style: _labelStyle),
+                        _divisionObject('group-$group',
+                            Text('Gruppe ${group + 1} · ${_allocations[group]}',
+                                textAlign: TextAlign.center, style: _labelStyle)),
                         if (_allocations[group] > 0) ...[
                           const SizedBox(height: 6),
                           _stoneDots(_allocations[group], _cyan,
@@ -1509,7 +1536,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     final bank = _model.shuffledTokens;
     for (var slot = 0; slot < _tokenOrder.length; slot++) {
       if (bank[_tokenOrder[slot]].toLowerCase() !=
-          _model.tokens[slot].toLowerCase()) return slot;
+          _model.tokens[slot].toLowerCase()) {
+        return slot;
+      }
     }
     return null;
   }
@@ -1569,7 +1598,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                         'focusSyllable',
                         'syllable-$i',
                       ),
-                      child: Text(_model.tokens[i], style: _numberStyle),
+                      child: _point('syllable-$i',
+                          Text(_model.tokens[i], style: _numberStyle),
+                          visible: (active ?? 0) == i),
                     ),
                 ],
               ),
@@ -1631,7 +1662,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _shapeGlyph(_model.tokens[index]),
+              _point('pattern-$index', _shapeGlyph(_model.tokens[index]),
+                  visible: _focus == index ||
+                      (_focus == null && showGroup && index == 0)),
               if (showGroup) ...[
                 const SizedBox(height: 4),
                 Text('${index % _model.period + 1}', style: _bodyStyle),
@@ -1717,6 +1750,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
       selected: displayed,
       highlightedSlot:
           objectId == 'syllable-workbench' ? _syllableMismatch : null,
+      pointAtHighlightedSlot: objectId == 'syllable-workbench',
       enabled: widget.enabled,
       reduceMotion: _quiet,
       onChanged: (value) {
@@ -1751,7 +1785,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                   selected: _focus == i,
                   onTap: () => _change(() => _focus = i, 'focusSequenceNumber',
                       'number-pattern-$i'),
-                  child: Text(_model.tokens[i], style: _numberStyle),
+                  child: _point('number-pattern-$i',
+                      Text(_model.tokens[i], style: _numberStyle),
+                      visible: _focus == i),
                 ),
               const Padding(
                 padding: EdgeInsets.all(12),
@@ -1838,7 +1874,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         onWaterStep: (event) => _change(
             () => _water = event,
             event.isHelp ? 'explainLearningWay' : 'followWater',
-            'water-step-${event.attempt ?? event.current}',
+            'water-step-${event.current}',
             isHelp: event.isHelp),
       );
 

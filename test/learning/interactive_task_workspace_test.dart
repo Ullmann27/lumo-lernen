@@ -7,6 +7,7 @@ import 'package:lumo_lernen/features/learning/adapters/legacy_lumo_task_adapter.
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:lumo_lernen/features/learning/widgets/interactive_task_workspace.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_pointed_object.dart';
 
 import '../helpers/lumo_capture.dart';
 
@@ -121,15 +122,51 @@ Future<void> _captureWay(
     WidgetTester tester, String name, String target) async {
   final destination = Platform.environment['LUMO_WAY_CAPTURES'];
   if (destination == null) return;
-  await tester.ensureVisible(find.byKey(ValueKey(target)));
+  await Scrollable.ensureVisible(tester.element(find.byKey(ValueKey(target))),
+      alignment: .35);
   await tester.pumpAndSettle();
   await captureLumoBoundary(
       tester, const ValueKey('workspace-capture'), '$destination/$name.png');
 }
 
+/// The gesture and the material share a layout. Object identity comes from
+/// the live board, including when a wrong tap leaves the model unchanged.
+String pointedObject(WidgetTester tester) =>
+    tester.widget<LumoPointedObject>(find.byType(LumoPointedObject)).targetId;
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadLumoCaptureFonts);
+
+  testWidgets('a pointing paw settles once and holds still in quiet mode',
+      (tester) async {
+    Widget point(bool reduced) => LumoPointedObject(
+        targetId: 'sample',
+        reduceMotion: reduced,
+        child: const Text('Ba'));
+    final pose = find.descendant(
+        of: find.byType(LumoPointedObject), matching: find.byType(Transform));
+    double angle() => tester.widget<Transform>(pose).transform.entry(1, 0);
+
+    await showWorkspace(tester, const SizedBox(), quiet: false);
+    await tester.pumpWidget(MaterialApp(home: Center(child: point(false))));
+    expect(angle(), closeTo(0, .001));
+    await tester.pump(const Duration(milliseconds: 150));
+    final halfway = angle();
+    expect(halfway, greaterThan(0));
+    await tester.pump(const Duration(milliseconds: 220));
+    final held = angle();
+    expect(held, greaterThan(halfway));
+    await tester.pump(const Duration(seconds: 2));
+    expect(angle(), held);
+
+    for (final systemQuiet in [true, false]) {
+      await showWorkspace(tester, point(!systemQuiet), quiet: systemQuiet);
+      expect(find.descendant(of: find.byType(LumoPointedObject),
+          matching: find.byType(TweenAnimationBuilder<double>)), findsNothing);
+      expect(angle(), held);
+    }
+  });
 
   testWidgets('Zeig mir deinen Weg compares unequal groups without grading',
       (tester) async {
@@ -148,6 +185,10 @@ void main() {
             task: division, onAnswered: answers.add, onInteraction: events.add),
         size: const Size(344, 882),
         textScale: 1.4);
+    expect(find.byType(LumoPointedObject), findsNothing);
+    await tap(tester, 'division-explain');
+    expect(pointedObject(tester), 'group-supply');
+    expect(events.last.objectId, 'group-supply');
     final add = tester
         .widget<OutlinedButton>(find.byKey(const ValueKey('group-0-add')))
         .onPressed!;
@@ -156,15 +197,18 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('division-compare')), findsOneWidget);
+    expect(pointedObject(tester), 'group-1');
     expect(events.last.explanation, contains('Gruppe 1'));
     expect(events.last.explanation, contains('Gruppe 2'));
     expect(events.last.explanation, isNot(contains('6 Steine')));
-    await _captureWay(tester, 'division', 'division-compare');
+    await _captureWay(tester, 'division', 'group-1');
     await tap(tester, 'division-move-one');
     expect(events.last.visibleState['allocations'], [7, 1, 0, 0]);
+    expect(pointedObject(tester), 'group-2');
     expect(events.last.visibleState['supply'], 16);
     expect(events.last.isHelp, isTrue);
     await tap(tester, 'workspace-reset');
+    expect(find.byType(LumoPointedObject), findsNothing);
     await tap(tester, 'group-share-round');
     expect(events.last.visibleState['allocations'], [1, 1, 1, 1]);
     expect(events.last.visibleState['supply'], 20);
@@ -180,6 +224,7 @@ void main() {
     await tap(tester, 'workspace-arrange-syllables');
     await tap(tester, 'token-bank-2');
     expect(events.last.visibleState['syllableMismatch'], 0);
+    expect(pointedObject(tester), 'token-work-2');
     expect(events.last.explanation, contains('erste'));
     expect(events.last.explanation, isNot(contains('Ba ist')));
     expect(find.byKey(const ValueKey('syllable-0')), findsNothing);
@@ -187,6 +232,7 @@ void main() {
     await tap(tester, 'token-work-2');
     await tap(tester, 'token-bank-1');
     expect(events.last.visibleState['syllableMismatch'], isNull);
+    expect(find.byType(LumoPointedObject), findsNothing);
     await tap(tester, 'syllable-way-clap');
     expect(events.last.action, 'explainLearningWay');
     expect(events.last.isHelp, isTrue);
@@ -213,10 +259,13 @@ void main() {
     await tap(tester, 'water-step-2');
     expect(events.last.visibleState['waterStep'], 0);
     expect(events.last.visibleState['waterAttempt'], 2);
+    expect(events.last.objectId, 'water-step-0');
+    expect(pointedObject(tester), 'water-step-0');
     expect(events.last.explanation, contains('Wärme'));
-    await _captureWay(tester, 'wasser', 'water-way-note');
+    await _captureWay(tester, 'wasser', 'water-step-0');
     for (final step in [1, 2, 3, 0]) {
       await tap(tester, 'water-step-$step');
+      expect(pointedObject(tester), 'water-step-$step');
     }
     expect(events.last.visibleState['waterStep'], 0);
     expect(events.last.visibleState['waterLap'], isTrue);
@@ -270,6 +319,19 @@ void main() {
     expect(interactions.last.visibleState['countedGroups'], isEmpty);
   });
 
+  testWidgets('selected number in a sequence is the pointed object',
+      (tester) async {
+    final sequence = task(id: 'in-fours', prompt: '4, 8, 12, …',
+        answer: 16, choices: const [14, 16, 20], data: const {
+          'sequence': [4, 8, 12], 'step': 4,
+        });
+    await showWorkspace(tester, InteractiveTaskWorkspace(task: sequence));
+    await tap(tester, 'number-pattern-1');
+    expect(pointedObject(tester), 'number-pattern-1');
+    await tap(tester, 'number-pattern-2');
+    expect(pointedObject(tester), 'number-pattern-2');
+  });
+
   testWidgets('large division conserves stones across an equal sharing round',
       (tester) async {
     final events = <TaskWorkspaceInteraction>[];
@@ -287,7 +349,10 @@ void main() {
         ),
         size: const Size(690, 829));
     expect(events.last.visibleState['supply'], 72);
+    await tap(tester, 'division-explain');
+    expect(pointedObject(tester), 'group-supply');
     await tap(tester, 'group-share-round');
+    expect(pointedObject(tester), 'group-0');
     expect(events.last.visibleState['allocations'], List.filled(9, 1));
     expect(events.last.visibleState['supply'], 63);
     await tap(tester, 'group-8-add');
@@ -529,6 +594,7 @@ void main() {
     expect(find.text('ne'), findsOneWidget);
     await tap(tester, 'syllable-1');
     expect(events.last.objectId, 'syllable-1');
+    expect(pointedObject(tester), 'syllable-1');
     expect(events.last.visibleState['activeSyllable'], 1);
     await tester.pump(const Duration(seconds: 3));
     expect(events.last.visibleState['activeSyllable'], 1);
@@ -558,6 +624,7 @@ void main() {
     await tap(tester, 'workspace-show-pattern-group');
     expect(events.last.isHelp, isTrue);
     expect(events.last.visibleState['groupVisible'], isTrue);
+    expect(pointedObject(tester), 'pattern-0');
     expect(find.byKey(const ValueKey('pattern-group-hint')), findsOneWidget);
     final group = find.byKey(const ValueKey('pattern-group'));
     expect(group, findsOneWidget);

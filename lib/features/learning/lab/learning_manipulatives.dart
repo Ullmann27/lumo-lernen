@@ -6,6 +6,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
+import '../../../widgets/fox/lumo_pointed_object.dart';
 
 const _ink = LumoVisualTokens.white;
 const _muted = LumoVisualTokens.muted;
@@ -998,6 +999,7 @@ class LearningTokenWorkbench extends StatelessWidget {
     required this.selected,
     required this.onChanged,
     this.highlightedSlot,
+    this.pointAtHighlightedSlot = false,
     this.enabled = true,
     this.reduceMotion = false,
   });
@@ -1006,6 +1008,7 @@ class LearningTokenWorkbench extends StatelessWidget {
   final List<int> selected;
   final ValueChanged<List<int>> onChanged;
   final int? highlightedSlot;
+  final bool pointAtHighlightedSlot;
   final bool enabled;
   final bool reduceMotion;
 
@@ -1025,6 +1028,12 @@ class LearningTokenWorkbench extends StatelessWidget {
 
     Widget token(int index, {required bool inWork}) {
       final highlighted = inWork && order.indexOf(index) == highlightedSlot;
+      final text = Text(
+        tokens[index],
+        textAlign: TextAlign.center,
+        softWrap: true,
+        style: _labelStyle.copyWith(fontSize: 16),
+      );
       return _TileButton(
         key: ValueKey('token-${inWork ? 'work' : 'bank'}-$index'),
         label: inWork
@@ -1040,12 +1049,10 @@ class LearningTokenWorkbench extends StatelessWidget {
                       : [...order, index],
                 )
             : null,
-        child: Text(
-          tokens[index],
-          textAlign: TextAlign.center,
-          softWrap: true,
-          style: _labelStyle.copyWith(fontSize: 16),
-        ),
+        child: highlighted && pointAtHighlightedSlot && enabled
+            ? LumoPointedObject(targetId: 'token-work-$index',
+                reduceMotion: reduceMotion, child: text)
+            : text,
       );
     }
 
