@@ -94,6 +94,7 @@ class LumoVoiceClips {
               .map((c) => (c - 48).clamp(0, 9) / 9)
               .toList(growable: false),
           fps: fps,
+          visemes: e.value['visemes'] as String?,
           assetDirectory: directory,
         ),
     };
@@ -131,6 +132,7 @@ class LumoVoiceClip {
     required this.envelope,
     required this.fps,
     this.assetDirectory = 'audio/voice/lumo',
+    this.visemes,
   });
 
   final String id;
@@ -141,6 +143,14 @@ class LumoVoiceClip {
   final List<double> envelope;
   final int fps;
   final String assetDirectory;
+  final String? visemes;
+
+  String visemeAt(Duration position) {
+    final frames = visemes;
+    final i = position.inMilliseconds * fps ~/ 1000;
+    if (frames == null || i < 0 || i >= frames.length || mouthAt(position) == 0) return 'rest';
+    return frames[i] == 'X' ? 'rest' : frames[i];
+  }
 
   /// Pfad relativ zu `assets/` (audioplayers AssetSource).
   String get assetSource => '$assetDirectory/$id.m4a';

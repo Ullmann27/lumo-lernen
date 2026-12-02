@@ -79,6 +79,44 @@ class HomeContent extends StatelessWidget {
     onSection(LumoSection.exercises);
   }
 
+  Future<void> _chooseTutorTask(BuildContext context) async {
+    String? subject;
+    final result = await showModalBottomSheet<({String subject, String? unit})>(
+      context: context, isScrollControlled: true, useSafeArea: true,
+      builder: (sheet) => StatefulBuilder(builder: (context,update) {
+        final subjects = Curriculum.exerciseSubjectsForGrade(appState.state.grade);
+        final units = subject == null ? const <String>[] :
+            Curriculum.unitsForGrade(subject!,appState.state.grade,currentGradeOnly:true);
+        return FractionallySizedBox(heightFactor:.82,child: Column(children:[
+          ListTile(
+            leading: subject == null ? const Icon(Icons.school_outlined) :
+              IconButton(tooltip:'Zur Fachauswahl',icon:const Icon(Icons.arrow_back),onPressed:()=>update(()=>subject=null)),
+            title:Text(subject ?? 'Mit Baby-Lumo üben'),
+            trailing:IconButton(tooltip:'Schließen',onPressed:()=>Navigator.pop(sheet),icon:const Icon(Icons.close))),
+          Expanded(child: ListView(key:ValueKey(subject),children:[
+            if(subject == null) ...[
+              for(final name in subjects) ListTile(title:Text(name),trailing:const Icon(Icons.chevron_right),
+                key:ValueKey('tutor-subject-$name'),onTap:()=>update(()=>subject=name)),
+              ListTile(key:const ValueKey('tutor-bridge-lab'),title:const Text('Zehnerbrücke im Lernlabor'),
+                subtitle:const Text('7 + 5 mit Steinen legen'),onTap:()=>Navigator.pop(sheet,(subject:'',unit:null))),
+            ] else ...[
+              if(subject != 'Lesen') ListTile(title:const Text('Gemischte Aufgaben'),onTap:()=>Navigator.pop(sheet,(subject:subject!,unit:'Alle'))),
+              for(final unit in units.where((u)=>u!='Alle' && !const {'aktives lesen','vorlesen'}.contains(u.toLowerCase())).toSet()) ListTile(
+                key:ValueKey('tutor-unit-$unit'),title:Text(Curriculum.prettifyUnit(unit)),
+                onTap:()=>Navigator.pop(sheet,(subject:subject!,unit:unit))),
+            ],
+          ])),
+        ]));
+      }),
+    );
+    if (!context.mounted || result == null) return;
+    if (result.subject.isEmpty) {
+      _open(context,BabyTutorLesson(appState:appState));
+    } else {
+      _startPractice(result.subject,unit:result.unit);
+    }
+  }
+
   /// Nachhilfestunde zum Thema, das der Tagesplan aus echten Ergebnissen wählt.
   void _startTutoringHour(LumoDailyTutorStep step) {
     appState.update(appState.state.copyWith(
@@ -194,7 +232,7 @@ class HomeContent extends StatelessWidget {
                       name: name,
                       reduceMotion: reduceMotion,
                       onLearn: () => onSection(LumoSection.learn),
-                      onTutor: () => _open(context, BabyTutorLesson(appState: appState)),
+                      onTutor: () => _chooseTutorTask(context),
                     ),
                   ),
                   SizedBox(height: compact ? 4 : 10),

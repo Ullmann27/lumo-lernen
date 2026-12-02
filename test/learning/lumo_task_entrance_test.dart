@@ -141,6 +141,11 @@ void main() {
     await tester.ensureVisible(openTutor);
     await tester.tap(openTutor);
     await frames(tester);
+    expect(find.byKey(const ValueKey('tutor-subject-Mathematik')),findsOneWidget);
+    final bridge = find.byKey(const ValueKey('tutor-bridge-lab'));
+    await tester.ensureVisible(bridge);
+    await tester.tap(bridge);
+    await frames(tester);
     expect(find.byType(BabyTutorLesson), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('baby-tutor-close')));
     await frames(tester);

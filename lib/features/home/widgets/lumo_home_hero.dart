@@ -65,7 +65,7 @@ class LumoHomeHero extends StatelessWidget {
           );
           final tutor = LumoGoldAction(
             key: const ValueKey('home-tutor-start'),
-            label: '7 + 5 mit Baby-Lumo',
+            label: 'Mit Baby-Lumo üben',
             icon: Icons.auto_stories_rounded,
             onPressed: onTutor,
           );

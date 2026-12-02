@@ -70,6 +70,7 @@ import '../../domain/tutoring/guided_lesson_catalog.dart';
 import 'widgets/lumo_place_value_workshop.dart';
 import 'widgets/lumo_learning_scene_card.dart';
 import 'widgets/interactive_task_workspace.dart';
+import 'widgets/task_tutor_board.dart';
 import 'nextgen/learning_coach_binding.dart';
 import '../../domain/learning_intelligence/lesson_scene_engine.dart';
 import '../../domain/learning_intelligence/lumo_intelligence_engine.dart';
@@ -156,6 +157,38 @@ class _LearningContentState extends State<LearningContent>
   TaskWorkspaceInteraction? _workspace;
   // A passive help-level refresh updates the snapshot, not the child's action.
   TaskWorkspaceInteraction? _workspaceMethod;
+  final GlobalKey _boardPosition = GlobalKey();
+  bool _boardOpen = false;
+  void _bringBoardIntoView() {
+    final taskId = _taskInstance.taskInstanceId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final anchor = _boardPosition.currentContext;
+      if (!mounted || !_boardOpen || taskId != _taskInstance.taskInstanceId || anchor == null || !_routeVisible) return;
+      final quiet = widget.appState.state.settings.reduceAnimations || widget.appState.state.settings.calmMode ||
+          MediaQuery.disableAnimationsOf(anchor);
+      Scrollable.ensureVisible(anchor, alignment: .08,
+          duration: quiet ? Duration.zero : const Duration(milliseconds: 220), curve: Curves.easeOutCubic);
+    });
+  }
+  String? _boardAlternate;
+  String? _ownedVoiceText;
+  TaskTutorFrame get _boardFrame {
+    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '');
+    final alternate = _boardAlternate;
+    return alternate == null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,objectId:frame.objectId);
+  }
+  bool _ownsBoardVoice(String text) => _foreground && _routeVisible && !_nativeLearningOpen &&
+    _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
+    _ownedVoiceText == text;
+  void _closeBoard() {
+    _stopLearningExplanation();
+    setState(() {
+      _boardOpen = false;
+      _boardAlternate = null;
+      _showHelp = false;
+    });
+    _publishTaskContext();
+  }
   String? _activeObjectId;
   bool _showHelp = true;
   bool _slow = false;
@@ -805,6 +838,8 @@ class _LearningContentState extends State<LearningContent>
     _listenNotice = null;
     _stage.goHome();
     _workspace = null;
+    _boardOpen = false;
+    _boardAlternate = null;
     _workspaceMethod = null;
     _activeObjectId = null;
     _showHelp = true;
@@ -1272,6 +1307,10 @@ class _LearningContentState extends State<LearningContent>
         _sessionFinished) {
       return;
     }
+    final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
+    _boardOpen = true;
+    _boardAlternate = null;
+    _autoReadTimer?.cancel();
     _showHelp = true;
     _requestedHelpLevel = (_requestedHelpLevel + 1).clamp(1, 3);
     _sceneRequestSerial++;
@@ -1315,7 +1354,15 @@ class _LearningContentState extends State<LearningContent>
     setState(() {
       _tutorHint = hint;
       _hilfeTitel = variante.titel;
+      if (_boardFrame.instruction == priorInstruction && hint != priorInstruction) {
+        _boardAlternate = hint;
+      }
     });
+    if (priorInstruction == null) _bringBoardIntoView();
+    final instruction = _boardFrame.instruction;
+    if (widget.appState.state.settings.voiceEnabled) {
+      unawaited(_speakTutorHint(instruction));
+    }
     LumoCompanionRequests.instance
         .recordInteraction(LumoInteractionKind.helpRequested);
     _publishTaskContext(afterPublish: () {
@@ -1331,9 +1378,6 @@ class _LearningContentState extends State<LearningContent>
               ? 'task-workspace'
               : _stageTargetFor(_activeObjectId),
           hint);
-      if (widget.appState.state.settings.voiceEnabled) {
-        unawaited(_speakTutorHint(hint));
-      }
       if (_cloudHelpAllowed) unawaited(_askAiTutor());
     });
     LumoCompanionRequests.instance.recordLearningEvent(
@@ -1419,7 +1463,21 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     final wasExplaining = _workspaceMethod != null;
-    _workspace = event;
+    final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
+    final explicit = event.isHelp && (event.action == 'explainLearningWay' || event.action == 'requestHelp' || event.action == 'revealSyllables');
+    // A renderer's tip event may carry just its help level (e.g. a chart).
+    if (_workspace == null || event.visibleState.containsKey('kind') || !explicit) {
+      _workspace = event;
+    }
+    if (_allowHelp && !_answered && explicit) {
+      _boardOpen = true;
+      _autoReadTimer?.cancel();
+      if (priorInstruction == null) _bringBoardIntoView();
+    }
+    if (event.action != 'helpStateChanged' && event.action != 'workspaceReady') {
+      _boardAlternate = event.action == 'explainLearningWay' && widget.appState.state.settings.localVoiceLicenseAccepted
+          ? event.explanation : null;
+    }
     final visible = event.visibleState['objectIds'];
     final keepFocus = event.action == 'helpStateChanged' &&
         visible is List && visible.contains(_activeObjectId);
@@ -1429,7 +1487,13 @@ class _LearningContentState extends State<LearningContent>
           ? event
           : null;
     }
-    if (wasExplaining != (_workspaceMethod != null)) setState(() {});
+    if (_boardOpen || wasExplaining != (_workspaceMethod != null)) setState(() {});
+    if (_boardOpen && _allowHelp && !_answered) {
+      final instruction = _boardFrame.instruction;
+      if (explicit || (priorInstruction != null && priorInstruction != instruction)) {
+        if (widget.appState.state.settings.voiceEnabled) unawaited(_speakTutorHint(instruction));
+      }
+    }
     if (event.isHelp && _allowHelp) {
       _requestedHelpLevel = math.max(1, _requestedHelpLevel);
       LumoCompanionRequests.instance.recordLearningEvent(
@@ -1447,7 +1511,7 @@ class _LearningContentState extends State<LearningContent>
           !_answered &&
           identical(_workspaceMethod, event)) {
         _stage.helpAt(_stageTargetFor(objectId), event.explanation);
-        unawaited(_speakTutorHint(event.explanation));
+        if (!_boardOpen) unawaited(_speakTutorHint(event.explanation));
       }
     });
   }
@@ -1458,7 +1522,7 @@ class _LearningContentState extends State<LearningContent>
     // Assessments explicitly allow reading only the visible instruction.
     final text = !_allowHelp
         ? _task.prompt
-        : (_showHelp ? _tutorHint : null) ??
+        : (_boardOpen ? _boardFrame.instruction : null) ?? (_showHelp ? _tutorHint : null) ??
             _workspace?.explanation ??
             _task.prompt;
     LumoCompanionRequests.instance.recordLearningEvent(
@@ -1507,6 +1571,7 @@ class _LearningContentState extends State<LearningContent>
     final request =
         _voice.requestRevision == before ? null : _voice.requestRevision;
     _voiceRequest = request;
+    _ownedVoiceText = text;
     try {
       await playing;
     } finally {
@@ -1611,6 +1676,8 @@ class _LearningContentState extends State<LearningContent>
     if (mounted) {
       setState(() {
         _activeObjectId = null;
+        _boardOpen = false;
+        _boardAlternate = null;
         _workspaceMethod = null;
       });
     }
@@ -1624,6 +1691,8 @@ class _LearningContentState extends State<LearningContent>
     _stage.goHome();
     setState(() {
       _showHelp = false;
+      _boardOpen = false;
+      _boardAlternate = null;
       _activeObjectId = null;
       _workspaceMethod = null;
       _aiHelpReply = null;
@@ -3979,6 +4048,18 @@ class _LearningContentState extends State<LearningContent>
                             const LumoTwinTaskBanner(),
                           ],
                           const SizedBox(height: 12),
+                          if (_boardOpen && _allowHelp && !_answered) ...[
+                            const SizedBox(height: 10),
+                            KeyedSubtree(key: _boardPosition,child: TaskTutorBoard(
+                              key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
+                              task: _taskInstance, frame: _boardFrame,
+                              quiet: st.settings.reduceAnimations || st.settings.calmMode ||
+                                  !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
+                              voice: st.settings.voiceEnabled && identical(_voice,LumoVoice.instance) ? _voice : null, ownsVoice: _ownsBoardVoice,
+                              onRepeat: () => _repeatCurrentStep(slower:true), onNext: _requestTaskHelp,
+                              onClose: _closeBoard,
+                            )),
+                          ],
                           // Keyed: cards above and below come and go with an
                           // answer. Without the key the task would be rebuilt
                           // from scratch and forget which answer was tapped.
@@ -4026,7 +4107,7 @@ class _LearningContentState extends State<LearningContent>
                                       st.settings.calmMode ||
                                       !_foreground,
                                   slow: _slow,
-                                  activeObjectId: _activeObjectId,
+                                  activeObjectId: _boardOpen && _allowHelp && !_answered ? _boardFrame.objectId : _activeObjectId,
                                   guided: _guided,
                                   feedback: _answered
                                       ? null

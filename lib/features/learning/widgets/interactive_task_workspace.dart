@@ -906,8 +906,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
           : child;
 
   Widget _divisionObject(String id, Widget child) => _point(id, child,
-      visible: (_divisionExplained || _divisionComparison != null) &&
-          _divisionTarget == id);
+      visible: widget.activeObjectId == id || ((_divisionExplained || _divisionComparison != null) && _divisionTarget == id));
 
   void _moveBetweenGroups() {
     final pair = _divisionComparison;
@@ -1561,12 +1560,12 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                 semanticLabel: 'Bild zum Wort ${_model.word}',
               ),
             ),
-          Text(
+          _point('word', Text(
             _model.word,
             key: const ValueKey('workspace-word'),
             textAlign: TextAlign.center,
             style: _numberStyle.copyWith(fontSize: 31),
-          ),
+          ),visible:widget.activeObjectId=='word' && !visible),
           const SizedBox(height: 10),
           if (!visible)
             _action(
