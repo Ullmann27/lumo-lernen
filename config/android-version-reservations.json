@@ -150,9 +150,22 @@
     },
     {
       "version": "0.15.23+2116",
-      "status": "reserved_for_internal_learning_object_diagnostic",
+      "status": "ci_package_verified",
       "github_branch": "integration/lumo-lernobjekte-2116",
       "host_parent_commit": "4886190a3bd461d5a3d5eb92ea7661877b189aa0",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": true,
+      "release_accepted": false,
+      "gitlab_job_id": 18559110082,
+      "apk_sha256": "6807b5ca0df579e065eeb56f6fc56f22f775c0a7878433b0c2a11ef62c015651",
+      "apk_bytes": 739901884
+    },
+    {
+      "version": "0.15.23+2117",
+      "status": "reserved_for_internal_realtime_tutor",
+      "github_branch": "feature/lumo-echtzeit-nachhilfe",
+      "host_parent_commit": "9d59d0852ed1e8e26f18f38908e9803c9a369c79",
       "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
       "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
       "binary_exists": false,

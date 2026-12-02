@@ -1,0 +1,417 @@
+{
+  "intro": {
+    "text": "Schau, hier liegen sieben und fünf Steine. Zusammen schaffen wir einen Zehner.",
+    "durationMs": 5649,
+    "markMs": 3163,
+    "cues": [
+      {
+        "ms": 0,
+        "shape": "rest"
+      },
+      {
+        "ms": 590,
+        "shape": "E"
+      },
+      {
+        "ms": 790,
+        "shape": "O"
+      },
+      {
+        "ms": 860,
+        "shape": "E"
+      },
+      {
+        "ms": 1490,
+        "shape": "M"
+      },
+      {
+        "ms": 1570,
+        "shape": "E"
+      },
+      {
+        "ms": 1850,
+        "shape": "M"
+      },
+      {
+        "ms": 1930,
+        "shape": "E"
+      },
+      {
+        "ms": 2420,
+        "shape": "rest"
+      },
+      {
+        "ms": 3490,
+        "shape": "E"
+      },
+      {
+        "ms": 3890,
+        "shape": "M"
+      },
+      {
+        "ms": 3970,
+        "shape": "E"
+      },
+      {
+        "ms": 4180,
+        "shape": "F"
+      },
+      {
+        "ms": 4250,
+        "shape": "E"
+      },
+      {
+        "ms": 4810,
+        "shape": "O"
+      },
+      {
+        "ms": 4880,
+        "shape": "E"
+      },
+      {
+        "ms": 5160,
+        "shape": "rest"
+      }
+    ]
+  },
+  "bridge": {
+    "text": "Von sieben bis zehn sind es drei. Dafür nimmst du drei von den fünf Steinen.",
+    "durationMs": 5731,
+    "markMs": 2820,
+    "cues": [
+      {
+        "ms": 0,
+        "shape": "rest"
+      },
+      {
+        "ms": 440,
+        "shape": "E"
+      },
+      {
+        "ms": 560,
+        "shape": "F"
+      },
+      {
+        "ms": 630,
+        "shape": "E"
+      },
+      {
+        "ms": 910,
+        "shape": "M"
+      },
+      {
+        "ms": 1040,
+        "shape": "E"
+      },
+      {
+        "ms": 1680,
+        "shape": "M"
+      },
+      {
+        "ms": 1760,
+        "shape": "A"
+      },
+      {
+        "ms": 1950,
+        "shape": "E"
+      },
+      {
+        "ms": 2180,
+        "shape": "rest"
+      },
+      {
+        "ms": 3210,
+        "shape": "E"
+      },
+      {
+        "ms": 3400,
+        "shape": "F"
+      },
+      {
+        "ms": 3470,
+        "shape": "O"
+      },
+      {
+        "ms": 3540,
+        "shape": "E"
+      },
+      {
+        "ms": 3610,
+        "shape": "M"
+      },
+      {
+        "ms": 3690,
+        "shape": "E"
+      },
+      {
+        "ms": 4120,
+        "shape": "F"
+      },
+      {
+        "ms": 4190,
+        "shape": "E"
+      },
+      {
+        "ms": 4540,
+        "shape": "M"
+      },
+      {
+        "ms": 4620,
+        "shape": "E"
+      },
+      {
+        "ms": 5020,
+        "shape": "rest"
+      }
+    ]
+  },
+  "rest": {
+    "text": "Mit drei Steinen ist der Zehner voll. Zwei Steine sind noch übrig. Zähl von zehn weiter.",
+    "durationMs": 7019,
+    "markMs": 2932,
+    "cues": [
+      {
+        "ms": 0,
+        "shape": "rest"
+      },
+      {
+        "ms": 290,
+        "shape": "E"
+      },
+      {
+        "ms": 410,
+        "shape": "M"
+      },
+      {
+        "ms": 490,
+        "shape": "E"
+      },
+      {
+        "ms": 1660,
+        "shape": "F"
+      },
+      {
+        "ms": 1800,
+        "shape": "O"
+      },
+      {
+        "ms": 1870,
+        "shape": "E"
+      },
+      {
+        "ms": 1940,
+        "shape": "O"
+      },
+      {
+        "ms": 2080,
+        "shape": "E"
+      },
+      {
+        "ms": 2220,
+        "shape": "rest"
+      },
+      {
+        "ms": 3520,
+        "shape": "E"
+      },
+      {
+        "ms": 4400,
+        "shape": "M"
+      },
+      {
+        "ms": 4460,
+        "shape": "O"
+      },
+      {
+        "ms": 4510,
+        "shape": "M"
+      },
+      {
+        "ms": 4560,
+        "shape": "E"
+      },
+      {
+        "ms": 5470,
+        "shape": "F"
+      },
+      {
+        "ms": 5540,
+        "shape": "E"
+      },
+      {
+        "ms": 5820,
+        "shape": "M"
+      },
+      {
+        "ms": 5900,
+        "shape": "E"
+      },
+      {
+        "ms": 6530,
+        "shape": "rest"
+      }
+    ]
+  },
+  "wrong": {
+    "text": "Schau, wie du die fünf Steine aufteilst. Wie viele brauchst du von sieben bis zehn?",
+    "durationMs": 5976,
+    "markMs": 3097,
+    "cues": [
+      {
+        "ms": 0,
+        "shape": "rest"
+      },
+      {
+        "ms": 520,
+        "shape": "E"
+      },
+      {
+        "ms": 770,
+        "shape": "O"
+      },
+      {
+        "ms": 840,
+        "shape": "M"
+      },
+      {
+        "ms": 920,
+        "shape": "E"
+      },
+      {
+        "ms": 1220,
+        "shape": "F"
+      },
+      {
+        "ms": 1360,
+        "shape": "E"
+      },
+      {
+        "ms": 1430,
+        "shape": "M"
+      },
+      {
+        "ms": 1510,
+        "shape": "E"
+      },
+      {
+        "ms": 1750,
+        "shape": "O"
+      },
+      {
+        "ms": 1890,
+        "shape": "E"
+      },
+      {
+        "ms": 2380,
+        "shape": "rest"
+      },
+      {
+        "ms": 3470,
+        "shape": "E"
+      },
+      {
+        "ms": 3540,
+        "shape": "M"
+      },
+      {
+        "ms": 3620,
+        "shape": "E"
+      },
+      {
+        "ms": 3770,
+        "shape": "O"
+      },
+      {
+        "ms": 3980,
+        "shape": "M"
+      },
+      {
+        "ms": 4060,
+        "shape": "E"
+      },
+      {
+        "ms": 4180,
+        "shape": "O"
+      },
+      {
+        "ms": 4250,
+        "shape": "E"
+      },
+      {
+        "ms": 4460,
+        "shape": "F"
+      },
+      {
+        "ms": 4530,
+        "shape": "E"
+      },
+      {
+        "ms": 4810,
+        "shape": "O"
+      },
+      {
+        "ms": 4880,
+        "shape": "E"
+      },
+      {
+        "ms": 5580,
+        "shape": "rest"
+      }
+    ]
+  },
+  "right": {
+    "text": "Genau. Zehn und zwei sind zwölf. Gut gerechnet!",
+    "durationMs": 4698,
+    "markMs": 3198,
+    "cues": [
+      {
+        "ms": 0,
+        "shape": "rest"
+      },
+      {
+        "ms": 340,
+        "shape": "E"
+      },
+      {
+        "ms": 720,
+        "shape": "O"
+      },
+      {
+        "ms": 790,
+        "shape": "E"
+      },
+      {
+        "ms": 1770,
+        "shape": "O"
+      },
+      {
+        "ms": 2320,
+        "shape": "E"
+      },
+      {
+        "ms": 2400,
+        "shape": "F"
+      },
+      {
+        "ms": 2470,
+        "shape": "rest"
+      },
+      {
+        "ms": 3410,
+        "shape": "O"
+      },
+      {
+        "ms": 3520,
+        "shape": "M"
+      },
+      {
+        "ms": 3600,
+        "shape": "E"
+      },
+      {
+        "ms": 4310,
+        "shape": "rest"
+      }
+    ]
+  }
+}

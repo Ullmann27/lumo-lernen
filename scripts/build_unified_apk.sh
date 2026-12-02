@@ -92,6 +92,7 @@ flutter build apk --no-pub --release --target-platform "$target_platforms" \
 require_clean_sources
 mkdir -p dist
 write_provenance() {
+python3 scripts/verify_baby_tutor_bundle.py "$1/Lumo-Lernen-Neu.apk" > "$1/BABY-TUTOR-ASSETS.json"
 python3 - "$1" <<'PY'
 import json
 import subprocess
