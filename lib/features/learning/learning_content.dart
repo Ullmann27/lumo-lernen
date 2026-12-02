@@ -265,6 +265,33 @@ class _LearningContentState extends State<LearningContent>
   /// Lumo neben dem Fortschritt jubelt oder tröstet nach jeder Antwort.
   final _lumo = LumoCharacterController();
 
+  /// Lumo moves as if speaking only while speech is actually audible, and
+  /// keeps the rhythm going for as long as it lasts.
+  Timer? _talkBeat;
+  bool get _speakingHere =>
+      _foreground &&
+      _routeVisible &&
+      !_nativeLearningOpen &&
+      _voice.mediaAudible;
+  void _audibilityChanged() {
+    final audible = mounted && _speakingHere;
+    if (!audible) {
+      _talkBeat?.cancel();
+      _talkBeat = null;
+      return;
+    }
+    if (_talkBeat != null) return;
+    _lumo.talk();
+    _talkBeat = Timer.periodic(const Duration(milliseconds: 1500), (_) {
+      if (mounted && _speakingHere) {
+        _lumo.talk();
+      } else {
+        _talkBeat?.cancel();
+        _talkBeat = null;
+      }
+    });
+  }
+
   /// Lumo als ganze Figur über der Aufgabe: läuft hin, zeigt, spricht.
   final _stage = LumoStageController();
 
@@ -456,6 +483,7 @@ class _LearningContentState extends State<LearningContent>
         ?._bind(this, _openConversation, _presentCompanionMenu);
     LumoCompanionRequests.instance.helpRequested.addListener(_requestTaskHelp);
     LumoActorLibrary.shared.addListener(_actorsChanged);
+    _voice.mediaAudibility.addListener(_audibilityChanged);
     _loadNextTask(resetCounter: false);
     unawaited(_restoreRound());
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -3210,6 +3238,8 @@ class _LearningContentState extends State<LearningContent>
     LumoCompanionRequests.instance.helpRequested
         .removeListener(_requestTaskHelp);
     LumoActorLibrary.shared.removeListener(_actorsChanged);
+    _voice.mediaAudibility.removeListener(_audibilityChanged);
+    _talkBeat?.cancel();
     // A renderer callback can have queued a newer context which never reached
     // the bus before disposal. Clear the binding's last actual publication,
     // not that pending snapshot. Its owner check preserves a successor page.
@@ -3830,7 +3860,6 @@ class _LearningContentState extends State<LearningContent>
                                   icon: const Icon(Icons.volume_up_rounded,
                                       color: Colors.white, size: 24),
                                   onPressed: () {
-                                    _lumo.talk();
                                     unawaited(_speakTutorHint(
                                       _task.prompt,
                                       explainAvailability: true,
@@ -4058,7 +4087,6 @@ class _LearningContentState extends State<LearningContent>
                             _AiHelpBubble(
                               text: _aiHelpReply!,
                               onSpeak: () {
-                                _lumo.talk();
                                 unawaited(
                                   _playOwnedVoice(
                                     _aiHelpReply!,

@@ -21,6 +21,8 @@ import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_animated_fox.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_baby_lesson_avatar.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_character.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _quiet = AppSettings(
@@ -33,6 +35,10 @@ const _quiet = AppSettings(
 
 /// Records what would be spoken. Proves when audio starts, not how it sounds.
 class _Voice extends Fake implements LumoVoice {
+  @override
+  final mediaAudibility = ValueNotifier<bool>(false);
+  @override
+  bool get mediaAudible => mediaAudibility.value;
   final spoken = <String>[];
   int revision = 0;
   int stops = 0;
@@ -912,6 +918,33 @@ void main() {
       await tester.tap(find.byTooltip('Aufgabe vorlesen'));
       await _settle(tester);
       expect(voice.spoken, [prompt]);
+    });
+
+    testWidgets('Lumo moves as if speaking only while speech is audible',
+        (tester) async {
+      final voice = _Voice()..hold = true;
+      await _open(tester,
+          settings: speaking.copyWith(autoReadEnabled: false), voice: voice);
+      final lumo = tester
+          .widget<LumoBabyLessonAvatar>(
+              find.byKey(const ValueKey('lesson-lumo')))
+          .controller;
+      final before = lumo.serial;
+      await tester.tap(find.byTooltip('Aufgabe vorlesen'));
+      await _settle(tester);
+      expect(voice.spoken, hasLength(1));
+      expect(lumo.serial, before, reason: 'a tap alone is no audible speech');
+      voice.mediaAudibility.value = true;
+      await tester.pump();
+      expect(lumo.pending, LumoCharacterAction.talk);
+      expect(lumo.serial, before + 1);
+      await tester.pump(const Duration(milliseconds: 1600));
+      expect(lumo.serial, before + 2, reason: 'rhythm continues while audible');
+      voice.mediaAudibility.value = false;
+      await tester.pump(const Duration(milliseconds: 3200));
+      expect(lumo.serial, before + 2, reason: 'silence ends the motion');
+      voice.finish();
+      await _settle(tester);
     });
 
     testWidgets('from grade 3 on tasks are not read automatically',

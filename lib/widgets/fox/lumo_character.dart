@@ -122,6 +122,8 @@ class _LumoCharacterState extends State<LumoCharacter>
   );
 
   LumoCharacterAction? _current;
+  // Wechselnde Sprechbewegung, damit Lumo nicht jedes Mal gleich nickt.
+  int _talkVariant = 0;
   int _seenSerial = 0;
   bool _systemReduceMotion = false;
 
@@ -208,6 +210,9 @@ class _LumoCharacterState extends State<LumoCharacter>
         _action.forward(from: 0);
       }
       return;
+    }
+    if (action == LumoCharacterAction.talk) {
+      _talkVariant = (_talkVariant + 1) % 3;
     }
     setState(() => _current = action);
     _action.duration = switch (action) {
@@ -440,11 +445,15 @@ class _LumoCharacterState extends State<LumoCharacter>
         rotation += .07 * math.sin(t * 4 * math.pi) * (1 - t);
       case LumoCharacterAction.talk:
         // Sprech-Rhythmus: kleine Betonungen statt hektischem Wackeln.
-        final syllable = math.sin(t * 10 * math.pi) * (1 - .35 * t);
+        // Drei Varianten: Takt, Neigerichtung und ein kleiner Seitenschritt.
+        final beats = const [10.0, 8.0, 12.0][_talkVariant];
+        final lean = const [1.0, -1.0, .5][_talkVariant];
+        final syllable = math.sin(t * beats * math.pi) * (1 - .35 * t);
         dy += -1.8 * math.max(0, syllable);
         scaleY *= 1 + .018 * syllable;
         scaleX *= 1 - .009 * syllable;
-        rotation += .018 * math.sin(t * 5 * math.pi) * (1 - t);
+        rotation += .018 * lean * math.sin(t * 5 * math.pi) * (1 - t);
+        if (_talkVariant == 2) dx += 1.5 * math.sin(t * math.pi);
       case LumoCharacterAction.think:
         final ease = math.sin(t * math.pi);
         rotation += -.055 * ease;
