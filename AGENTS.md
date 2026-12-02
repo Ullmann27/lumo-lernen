@@ -148,3 +148,11 @@ Qualitätsaufträge nicht für abgeschlossen. Alle bisherigen Quell-, Ressourcen
 Daten-, Signatur-, Kosten- und Branchschutzregeln bleiben erhalten. Dieser
 Dokumentationszusatz startet keinen Build, ändert keine Kandidatenpins und
 bewirkt keinen automatischen Merge oder eine automatische Handyinstallation.
+
+## Abschlussprüfung am normalen App-Einstieg
+
+Bei jeder Funktionsrunde die relevanten offenen PRs und Quellzweige beider LUMO-Repositories anhand von Thema, Inhalt und Abhängigkeiten prüfen, unabhängig vom Autor. Den übernommenen Stand und die noch unverbundenen Arbeiten mit Pfad und Commit festhalten. Bestehende Zweige erhalten. Änderungen nach ihrer fachlichen und technischen Eignung integrieren.
+
+Eine Funktion gilt als in der App angeschlossen, wenn sie von der regulären Startseite oder vom vorgesehenen echten Lernweg aus mit normalen Eingaben erreichbar ist und Daten, Darstellung und Rückweg zusammen funktionieren. Für den Abschluss den Kinderweg tatsächlich durchlaufen: Einstieg, Aufgabe, Hilfe, Eingabe, Rückmeldung, nächste Aufgabe und Rückkehr. Bei neuen Aufgaben den sichtbaren Einflug sowie seine ruhige Alternative kontrollieren. Für den Tutor zusätzlich Schließen/Wiederöffnen, unveränderte Eingabe und das sofortige Stoppen seiner Medien prüfen.
+
+Bei der Übergabe die geprüfte Revision, den tatsächlich durchlaufenen Pfad, neu angeschlossene Bestandteile, verbleibende Lücken und die konkrete Auswirkung für das Kind benennen. Widgetprüfung, gestartete Android-App, Update, Gerätetest und Freigabe mit ihren jeweiligen Belegen ausweisen.
