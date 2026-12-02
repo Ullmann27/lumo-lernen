@@ -186,6 +186,9 @@ Kart und Cards. Kein Android, kein Emulator, kein Gerät, keine APK.
 | `e64bd983` | Silben: Klatscher als Takt nebeneinander (im App-Lauf je 720 px breit) | Test ohne Fix FAIL, mit Fix PASS; App-Lauf |
 | `e4e4aaeb` | Silben: Fehlermarkierung verschwindet nach dem Zurücklegen (im App-Lauf blieb „hier zuerst“ am inzwischen richtigen Stück) | Test ohne Fix FAIL, mit Fix PASS |
 | `88559c4a` | Baby-Lumo: Körper-Sprechbewegung nur bei hörbarer Wiedergabe (`mediaAudibility`), Takt solange Ton läuft, drei wechselnde Varianten. Der Mund des Avatars folgte schon vorher nur hörbarer Wiedergabe. | neuer Fall in `honest_practice_flow_test`; 31 Testdateien mit `LearningContent` + Figurentests 258/258 |
+| `c3f87e2b` | Punktefeld: Fläche folgt der Ausrichtung (2 × 10 reservierte vorher ein leeres 10 × 10-Quadrat, im App-Lauf gesehen) und wächst/schrumpft beim Drehen mit | Test ohne Fix FAIL, mit Fix PASS; App-Lauf vorher/nachher |
+| `812a4d94` | Lernwerkstatt: Pflanzen-Übung heißt „Der Weg des Wassers in der Pflanze“ (Titel stand vorher wie der Wasserkreislauf da); Kennung `nature` unverändert | Katalogtests |
+| `0042cca4` | Punktefeld: Zählhinweis der Kernaufgabe folgt dem gedrehten Feld (vorher nach dem Drehen von 10 × 3 weiter „Schritte von 3“) | Test ohne Fix FAIL, mit Fix PASS; Punktefeld-/Fehlerhilfe-/Lernablauf-Tests 18/18; App-Lauf 5 × 8 → gedreht „Schritten von 5“ |
 
 Erreichbarkeit im regulären Pfad: Einmaleins über Start → „Mit Baby-Lumo üben“ →
 Mathematik → Einmaleins. Silben („Wörter in Sprechstücke teilen“, 1. Klasse) und
@@ -208,6 +211,14 @@ Lernfortschritt, Sterne und Fehlerprofil sind unverändert (nur Anzeige).
 | Apex-Lagune: Kaltstart → ganzes Rennen → Ziel → Neustart (`kart_load_vs_step_probe`, `0273ea5f`) | PASS; Szene 3,07 s + Streckenbau 6,81 s, Neustart 1,61 s; 156,5 s Rennen, 16 Tore, 0 Rettungen; Schritt Median 4,05 ms, p99 9,34 ms, Max 40,4 ms, 14/9.390 > 16,7 ms | Render im Container |
 | Tiefenrausch: dasselbe | PASS; Szene 3,35 s + Streckenbau 4,08 s, Neustart 1,44 s; 205,3 s Rennen, 16 Tore, 0 Rettungen; Schritt Median 3,83 ms, p99 11,99 ms, Max 33,5 ms, 25/12.317 > 16,7 ms | Render im Container |
 | Cards-Runde: Auswahl → Einführung übersprungen → Partie → Rundenwertung → Endstand, alle vier Spiele (`cards_table_capture --only=hoch`) | `CARDS_TABLE_RENDER_PASS`, 15 Bilder 720×1280 | Render im Container |
+| Ladezeit Apex/Tiefenrausch (`edda5114`): Straße und Apex-Küste berechnen den Straßenrahmen einmal je Stützstelle bzw. Querschnitt, beweisbar unnötige Straßennähe-Proben entfallen | Geometrie bitgenau gleich (`kart_reference_frame_cache_regression`, 11.267 Prüfungen inkl. 7.152 Küstenquerschnitten); Straße Apex 343 → 131 ms, Tiefenrausch 546 → 190 ms, Küstenquerschnitte 841 → 211 ms (headless CPU); 14 betroffene Kart-Abnahmetests PASS | headless |
+| Ladezeit gesamt, je Median aus 3 Wechselpaaren vorher/nachher, warmer Shader-Cache | Apex Kaltstart 3,68 → 3,28 s, Neustart 2,20 → 1,68 s; Tiefenrausch Kaltstart 3,17 → 2,87 s, Neustart 2,08 → 1,68 s | Render im Container |
+
+Die frühere Einzelmessung von 6,81 s Kaltstart (Apex) war der erste gerenderte
+Lauf; derselbe Code misst wiederholt 3,7 s. Vermutete Ursache ist die erste
+Shader-Übersetzung (nicht gesondert nachgewiesen). Der übrige Kaltstart ist vor
+allem erstes Bild (Software-GL), Fahrer/Effekte/Rivalen (~0,37 s) und Sterne/Items
+(~0,2 s); der Neustart baut die Strecke weiterhin komplett neu auf.
 
 Ladezeit und Rennschritt sind getrennt gemessen: Die Ladezeit ist Wanduhr bis zum
 ersten Bild, der Rennschritt ist CPU-Zeit für Physik und Fahrzeuganimation.
@@ -226,7 +237,9 @@ Verbindung braucht Android.
 `44024130`), `deutsch_silben_ablauf.png`, `sachunterricht_wasser_ablauf.png`
 (App-Lauf), `kart_hauptmenue_nach_rueckkehr.png`, `kart_apex_lagune_fahrt.png`,
 `kart_tiefenrausch_fahrt.png`, `cards_runde_auswahl_partie_wertung.png`
-(Godot-Render im Container). Vorher-Bilder gibt es nur für Mathe.
+(Godot-Render im Container), `mathe_punktefeld_flaeche_und_hinweis.png`
+(App-Lauf: vorher 2 × 10 mit leerem Quadrat, nachher 5 × 8 in beiden
+Ausrichtungen mit passendem Zählhinweis). Vorher-Bilder gibt es nur für Mathe.
 
 ### Build
 
