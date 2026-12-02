@@ -1059,7 +1059,25 @@ class LegacyLumoTaskAdapter {
       };
     }
 
-    if (task.visual == 'money_coins' || task.visual == 'money' || task.visual == 'money_change') {
+    if (task.visual == 'money_change') {
+      final exchange = RegExp(r'^Wie viele (1|2|5|10)-€-(Münzen|Scheine) ergeben (\d+) €\?$')
+          .firstMatch(task.prompt.trim());
+      if (exchange == null) return const {'cents': null, 'pieces': false};
+      final denomination = int.parse(exchange[1]!);
+      final euros = int.tryParse(exchange[3]!);
+      if ((denomination <= 2) != (exchange[2] == 'Münzen') ||
+          euros == null || euros <= 0 || euros > 100 || euros % denomination != 0) {
+        return const {'cents': null, 'pieces': false};
+      }
+      return {
+        'cents': euros * 100,
+        'targetCents': euros * 100,
+        'denominationCents': denomination * 100,
+        'pieces': false,
+      };
+    }
+
+    if (task.visual == 'money_coins' || task.visual == 'money') {
       // Euro-Betrag im Prompt - akzeptiert '1,50€', '1,50 Euro', '1.50 EUR'
       final euro = RegExp(
         r'(?<![\d.,])(\d+)\s*(?:[.,](\d{1,2}))?\s*(?:€|Euro\b|EUR\b)',
@@ -1073,9 +1091,6 @@ class LegacyLumoTaskAdapter {
         return <String, Object?>{
           'cents': e * 100 + c,
           'amount': e * 100 + c,
-          // „Wie viele 2-€-Münzen ergeben 20 €?“: Nur der Zielbetrag wird
-          // gezeigt. Ein 20-€-Schein im Bild wäre das Gegenteil der Frage.
-          if (task.visual == 'money_change') 'pieces': false,
         };
       }
       return const <String, Object?>{};

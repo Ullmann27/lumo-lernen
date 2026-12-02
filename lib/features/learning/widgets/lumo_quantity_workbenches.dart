@@ -139,12 +139,14 @@ class LumoEqualGroupsWorkbench extends StatelessWidget {
     required this.perGroup,
     required this.counted,
     required this.onChanged,
+    this.alignedRows = false,
     this.enabled = true,
   })  : assert(groups >= 1 && groups <= 10),
         assert(perGroup >= 1 && perGroup <= 10);
 
   final int groups, perGroup;
   final Set<int> counted;
+  final bool alignedRows;
   final ValueChanged<Set<int>> onChanged;
   final bool enabled;
 
@@ -162,94 +164,98 @@ class LumoEqualGroupsWorkbench extends StatelessWidget {
             'Markiere jede Gruppe, die du schon gezählt hast.',
             style: _caption),
         const SizedBox(height: 14),
-        LayoutBuilder(builder: (context, constraints) {
-          final columns = constraints.maxWidth >= 560
-              ? 3
-              : constraints.maxWidth >= 256
-                  ? 2
-                  : 1;
-          final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
-          return Wrap(spacing: 10, runSpacing: 12, children: [
-            for (var group = 0; group < groups; group++)
-              SizedBox(
-                width: width,
-                child: Semantics(
-                  label:
-                      'Gruppe ${group + 1}, $perGroup Steine${selected.contains(group) ? ', gezählt' : ''}',
-                  selected: selected.contains(group),
-                  child: OutlinedButton(
-                    key: ValueKey('times-group-$group'),
-                    onPressed: enabled
-                        ? () {
-                            final next = {...selected};
-                            if (!next.add(group)) next.remove(group);
-                            onChanged(next);
-                          }
-                        : null,
-                    style: _buttonStyle.copyWith(
-                      backgroundColor: WidgetStatePropertyAll(
-                          selected.contains(group)
-                              ? const Color(0xFF285D70)
-                              : const Color(0xFF0C2A48)),
-                      side: WidgetStatePropertyAll(BorderSide(
-                          color: selected.contains(group)
-                              ? Colors.white
-                              : LumoVisualTokens.cyan.withValues(alpha: .6),
-                          width: selected.contains(group) ? 2 : 1)),
+        if (alignedRows)
+          for (var group = 0; group < groups; group++)
+            _arrayRow(group, selected)
+        else
+          LayoutBuilder(builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 560
+                ? 3
+                : constraints.maxWidth >= 256
+                    ? 2
+                    : 1;
+            final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
+            return Wrap(spacing: 10, runSpacing: 12, children: [
+              for (var group = 0; group < groups; group++)
+                SizedBox(
+                  width: width,
+                  child: Semantics(
+                    label:
+                        'Gruppe ${group + 1}, $perGroup Steine${selected.contains(group) ? ', gezählt' : ''}',
+                    selected: selected.contains(group),
+                    child: OutlinedButton(
+                      key: ValueKey('times-group-$group'),
+                      onPressed: enabled
+                          ? () {
+                              final next = {...selected};
+                              if (!next.add(group)) next.remove(group);
+                              onChanged(next);
+                            }
+                          : null,
+                      style: _buttonStyle.copyWith(
+                        backgroundColor: WidgetStatePropertyAll(
+                            selected.contains(group)
+                                ? const Color(0xFF285D70)
+                                : const Color(0xFF0C2A48)),
+                        side: WidgetStatePropertyAll(BorderSide(
+                            color: selected.contains(group)
+                                ? Colors.white
+                                : LumoVisualTokens.cyan.withValues(alpha: .6),
+                            width: selected.contains(group) ? 2 : 1)),
+                      ),
+                      child: ExcludeSemantics(
+                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(children: [
+                            Expanded(
+                                child: Text('Gruppe ${group + 1}',
+                                    style: _caption)),
+                            if (selected.contains(group))
+                              const Icon(Icons.check_rounded,
+                                  size: 22, color: Colors.white),
+                          ]),
+                          const SizedBox(height: 10),
+                          Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: [
+                                for (var stone = 0; stone < perGroup; stone++)
+                                  Container(
+                                      key: ValueKey(
+                                          'times-group-$group-stone-$stone'),
+                                      width: 16,
+                                      height: 16,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          gradient: const RadialGradient(
+                                              center: Alignment(-.5, -.6),
+                                              radius: 1.2,
+                                              colors: [
+                                                Color(0xFFFFEDB0),
+                                                Color(0xFFFFBD59),
+                                                Color(0xFFB97026)
+                                              ]),
+                                          border: Border.all(
+                                              color: const Color(0xFFFFE3A4)),
+                                          boxShadow: const [
+                                            BoxShadow(
+                                                color: Color(0x88010A16),
+                                                blurRadius: 2,
+                                                offset: Offset(0, 2))
+                                          ])),
+                              ]),
+                          const SizedBox(height: 10),
+                          Text('je $perGroup',
+                              textAlign: TextAlign.center, style: _caption),
+                        ],
+                      )),
                     ),
-                    child: ExcludeSemantics(
-                        child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(children: [
-                          Expanded(
-                              child:
-                                  Text('Gruppe ${group + 1}', style: _caption)),
-                          if (selected.contains(group))
-                            const Icon(Icons.check_rounded,
-                                size: 22, color: Colors.white),
-                        ]),
-                        const SizedBox(height: 10),
-                        Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 6,
-                            runSpacing: 6,
-                            children: [
-                              for (var stone = 0; stone < perGroup; stone++)
-                                Container(
-                                    key: ValueKey(
-                                        'times-group-$group-stone-$stone'),
-                                    width: 16,
-                                    height: 16,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        gradient: const RadialGradient(
-                                            center: Alignment(-.5, -.6),
-                                            radius: 1.2,
-                                            colors: [
-                                              Color(0xFFFFEDB0),
-                                              Color(0xFFFFBD59),
-                                              Color(0xFFB97026)
-                                            ]),
-                                        border: Border.all(
-                                            color: const Color(0xFFFFE3A4)),
-                                        boxShadow: const [
-                                          BoxShadow(
-                                              color: Color(0x88010A16),
-                                              blurRadius: 2,
-                                              offset: Offset(0, 2))
-                                        ])),
-                            ]),
-                        const SizedBox(height: 10),
-                        Text('je $perGroup',
-                            textAlign: TextAlign.center, style: _caption),
-                      ],
-                    )),
                   ),
                 ),
-              ),
-          ]);
-        }),
+            ]);
+          }),
         const SizedBox(height: 14),
         Semantics(
             liveRegion: true,
@@ -267,6 +273,74 @@ class LumoEqualGroupsWorkbench extends StatelessWidget {
             label: const Text('Markierungen lösen')),
       ],
     ));
+  }
+
+  Widget _arrayRow(int group, Set<int> selected) {
+    final marked = selected.contains(group);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5),
+      child: Semantics(
+        selected: marked,
+        label: 'Reihe ${group + 1}, $perGroup Steine',
+        child: OutlinedButton(
+          key: ValueKey('times-group-$group'),
+          onPressed: enabled
+              ? () {
+                  final next = {...selected};
+                  if (!next.add(group)) next.remove(group);
+                  onChanged(next);
+                }
+              : null,
+          style: _buttonStyle.copyWith(
+            padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 8)),
+            backgroundColor: WidgetStatePropertyAll(
+                marked ? const Color(0xFF21586D) : const Color(0xFF103353)),
+            side: WidgetStatePropertyAll(BorderSide(
+              width: marked ? 2 : 1,
+              color: marked ? const Color(0xFF8BF7E4) : const Color(0xFF446B8C),
+            )),
+          ),
+          child: ExcludeSemantics(
+              child: Row(children: [
+            SizedBox(width: 25, child: Text('${group + 1}', style: _caption)),
+            Expanded(
+                child: Row(children: [
+              for (var column = 0; column < perGroup; column++)
+                Expanded(
+                    child: Center(
+                        child: DecoratedBox(
+                  key: ValueKey('times-group-$group-stone-$column'),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      center: const Alignment(-.4, -.5),
+                      colors: marked
+                          ? const [
+                              Color(0xFFE7FFEF),
+                              Color(0xFF83E6C6),
+                              Color(0xFF367D70)
+                            ]
+                          : const [
+                              Color(0xFFFFF0BE),
+                              Color(0xFFFFC363),
+                              Color(0xFFD28435)
+                            ],
+                    ),
+                  ),
+                  child: const SizedBox(width: 13, height: 13),
+                ))),
+            ])),
+            SizedBox(
+                width: 20,
+                child: marked
+                    ? const Icon(Icons.check_rounded,
+                        size: 18, color: Color(0xFFD0FFED))
+                    : null),
+          ])),
+        ),
+      ),
+    );
   }
 }
 

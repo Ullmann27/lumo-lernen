@@ -179,10 +179,25 @@ class _Pile extends StatelessWidget {
   }
 }
 
+enum ClockHandFocus { hours, minutes }
+
 /// Uhrzeit-Visual: analoge Uhr mit Stunden- und Minutenzeiger
 class ClockFaceVisual extends StatelessWidget {
-  const ClockFaceVisual({super.key, required this.task});
+  const ClockFaceVisual({super.key, required this.task, this.focus,
+    this.describeHandPositions = false});
   final TaskInstance task;
+  final ClockHandFocus? focus;
+  final bool describeHandPositions;
+
+  static String _handPositions(int hour, int minute) {
+    final start = (hour + 11) % 12 + 1;
+    final next = hour % 12 + 1;
+    final lastMark = (minute ~/ 5 + 11) % 12 + 1;
+    final steps = minute % 5;
+    final short = minute == 0 ? 'auf $start' : 'zwischen $start und $next';
+    final long = steps == 0 ? 'auf $lastMark' : '$steps kleine Striche nach $lastMark';
+    return 'Kurzer Zeiger $short, langer Zeiger $long.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -211,12 +226,14 @@ class ClockFaceVisual extends StatelessWidget {
       child: Center(
         child: Semantics(
           key: const ValueKey('learning-clock-known'),
-          label: 'Uhr: Stunde $hour, Minute $minute',
+          label: describeHandPositions
+              ? _handPositions(hour, minute)
+              : 'Uhr: Stunde $hour, Minute $minute',
           image: true,
           child: SizedBox(
             width: 180,
             height: 180,
-            child: CustomPaint(painter: _ClockPainter(hour: hour, minute: minute)),
+            child: CustomPaint(painter: _ClockPainter(hour: hour, minute: minute, focus: focus)),
           ),
         ),
       ),
@@ -236,9 +253,10 @@ int? _exactNonNegativeInt(Object? value) {
 }
 
 class _ClockPainter extends CustomPainter {
-  _ClockPainter({required this.hour, required this.minute});
+  _ClockPainter({required this.hour, required this.minute, this.focus});
   final int hour;
   final int minute;
+  final ClockHandFocus? focus;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -251,6 +269,19 @@ class _ClockPainter extends CustomPainter {
     canvas.drawCircle(center, radius, Paint()..color = Colors.white);
     canvas.drawCircle(center, radius,
         Paint()..style = PaintingStyle.stroke..strokeWidth = 4..color = const Color(0xFF60A5FA));
+
+    if (focus == ClockHandFocus.minutes) {
+      final origin = center.translate(0, -radius);
+      for (var i = 0; i < 60; i++) {
+        final angle = i * 2 * math.pi / 60;
+        final direction = Offset(math.sin(angle), -math.cos(angle));
+        canvas.drawLine(center + direction * (radius - 6),
+            center + direction * (radius - (i % 5 == 0 ? 14 : 9)),
+            Paint()..strokeWidth = 1.4..color = const Color(0xFF914014));
+      }
+      canvas.drawCircle(origin.translate(0, 7), 3,
+          Paint()..color = const Color(0xFF914014));
+    }
 
     // 12 Stundenmarken + Zahlen
     for (var i = 1; i <= 12; i++) {
@@ -270,18 +301,18 @@ class _ClockPainter extends CustomPainter {
     // Stundenzeiger
     final hourAngle = ((hour % 12) + minute / 60) / 12 * 2 * math.pi - math.pi / 2;
     canvas.drawLine(center, center + Offset(math.cos(hourAngle) * radius * 0.55, math.sin(hourAngle) * radius * 0.55),
-        Paint()..strokeWidth = 6..strokeCap = StrokeCap.round..color = const Color(0xFF1E40AF));
+        Paint()..strokeWidth = 6..strokeCap = StrokeCap.round..color = (focus == ClockHandFocus.minutes ? const Color(0xFF8794AC) : const Color(0xFF1E40AF)));
     // Minutenzeiger
     final minuteAngle = (minute / 60) * 2 * math.pi - math.pi / 2;
     canvas.drawLine(center, center + Offset(math.cos(minuteAngle) * radius * 0.80, math.sin(minuteAngle) * radius * 0.80),
-        Paint()..strokeWidth = 4..strokeCap = StrokeCap.round..color = const Color(0xFFFF7A2F));
+        Paint()..strokeWidth = 4..strokeCap = StrokeCap.round..color = (focus == ClockHandFocus.hours ? const Color(0xFF8794AC) : const Color(0xFFC64F08)));
     // Mittelpunkt
     canvas.drawCircle(center, 6, Paint()..color = const Color(0xFFFF7A2F));
     canvas.drawCircle(center, 3, Paint()..color = Colors.white);
   }
 
   @override
-  bool shouldRepaint(_ClockPainter old) => old.hour != hour || old.minute != minute;
+  bool shouldRepaint(_ClockPainter old) => old.hour != hour || old.minute != minute || old.focus != focus;
 }
 
 /// Geld-Visual: Münzen und Scheine als Layout

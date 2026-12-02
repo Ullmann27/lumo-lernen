@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/core/school_exercise_generator.dart';
+import 'package:lumo_lernen/features/learning/adapters/legacy_lumo_task_adapter.dart';
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:lumo_lernen/features/learning/widgets/interactive_task_workspace.dart';
@@ -118,6 +120,188 @@ Future<void> tap(WidgetTester tester, String key) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadLumoCaptureFonts);
+
+  testWidgets('regular practice renders a full 10 by 10 array without grading',
+      (tester) async {
+    final answers = <AdaptiveTaskAnswer>[];
+    final interactions = <TaskWorkspaceInteraction>[];
+    await showWorkspace(
+      tester,
+      AdaptiveTaskRenderer(
+        task: task(
+            id: 'ten-times-ten',
+            prompt: '10 × 10 = ?',
+            answer: 100,
+            choices: const [
+              90,
+              100,
+              110
+            ],
+            data: const {
+              'operation': 'multiplication',
+              'left': 10,
+              'right': 10
+            }),
+        onAnswered: answers.add,
+        onInteraction: interactions.add,
+      ),
+      size: const Size(344, 882),
+      textScale: 1.4,
+    );
+    final array = find.byKey(const ValueKey('learning-times-array'));
+    final captures = Platform.environment['LUMO_LIVE_VISUAL_CAPTURES'];
+    if (captures != null) {
+      await captureLumoBoundary(tester, const ValueKey('workspace-capture'),
+          '$captures/learn-times-fold-cover.png');
+    }
+    expect(array, findsOneWidget);
+    expect(find.byKey(const ValueKey('times-group-9-stone-9')), findsOneWidget);
+    expect(find.byKey(const ValueKey('times-group-10')), findsNothing);
+    final control = find.byKey(const ValueKey('times-group-9'));
+    expect(tester.getSize(control).shortestSide, greaterThanOrEqualTo(48));
+    await tap(tester, 'times-group-9');
+    expect(interactions.last.visibleState['countedGroups'], [9]);
+    expect(answers, isEmpty);
+    await tap(tester, 'workspace-reset');
+    expect(interactions.last.visibleState['countedGroups'], isEmpty);
+  });
+
+  testWidgets('large division conserves stones across an equal sharing round',
+      (tester) async {
+    final events = <TaskWorkspaceInteraction>[];
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+          task: task(
+              id: '72-shared',
+              prompt: '72 : 9 = ?',
+              answer: 8,
+              choices: const [7, 8, 9],
+              visual: VisualType.divisionGroups,
+              data: const {'operation': 'division', 'left': 72, 'right': 9}),
+          onInteraction: events.add,
+        ),
+        size: const Size(690, 829));
+    expect(events.last.visibleState['supply'], 72);
+    await tap(tester, 'group-share-round');
+    expect(events.last.visibleState['allocations'], List.filled(9, 1));
+    expect(events.last.visibleState['supply'], 63);
+    await tap(tester, 'group-8-add');
+    expect(
+        events.last.visibleState['allocations'], [1, 1, 1, 1, 1, 1, 1, 1, 2]);
+    expect(events.last.visibleState['supply'], 62);
+    await tap(tester, 'group-8-return');
+    expect(events.last.visibleState['allocations'], List.filled(9, 1));
+    expect(events.last.visibleState['supply'], 63);
+    final captures = Platform.environment['LUMO_LIVE_VISUAL_CAPTURES'];
+    if (captures != null) {
+      await tester
+          .ensureVisible(find.byKey(const ValueKey('group-share-round')));
+      await tester.pumpAndSettle();
+      await captureLumoBoundary(tester, const ValueKey('workspace-capture'),
+          '$captures/learn-division-fold-open.png');
+    }
+  });
+
+  testWidgets(
+      'real class 2 clock lets children inspect each hand without grading',
+      (tester) async {
+    final taskData = ExerciseFactory(seed: 70).nextExact(
+        grade: 2,
+        subject: 'Mathematik',
+        unit: 'Uhrzeit',
+        currentGradeOnly: true);
+    final exercise = const LegacyLumoTaskAdapter().toTaskInstance(
+        task: taskData, childId: 'clock-fixture', difficulty: 2);
+    final events = <TaskWorkspaceInteraction>[];
+    final answers = <AdaptiveTaskAnswer>[];
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+          task: exercise,
+          onAnswered: answers.add,
+          onInteraction: events.add,
+        ),
+        size: const Size(344, 882),
+        textScale: 1.4);
+    expect(find.byKey(const ValueKey('learning-clock-known')), findsOneWidget);
+    await tap(tester, 'clock-focus-minutes');
+    expect(events.last.visibleState['clockFocus'], 'minutes');
+    expect(events.last.isHelp, isTrue);
+    expect(events.last.explanation, contains('fünf Minuten'));
+    expect(events.last.explanation,
+        isNot(contains(exercise.correctAnswer.toString())));
+    await tap(tester, 'clock-focus-hours');
+    expect(events.last.visibleState['clockFocus'], 'hours');
+    expect(answers, isEmpty);
+    await tap(tester, 'workspace-reset');
+    expect(events.last.visibleState['clockFocus'], isNull);
+  });
+
+  testWidgets('generated exchange task shows only the requested denomination',
+      (tester) async {
+    final taskData = ExerciseFactory(seed: 51).nextExact(
+        grade: 3,
+        subject: 'Mathematik',
+        unit: 'Geld bis 100 Euro',
+        currentGradeOnly: true);
+    final exercise = const LegacyLumoTaskAdapter().toTaskInstance(
+        task: taskData, childId: 'money-fixture', difficulty: 3);
+    final events = <TaskWorkspaceInteraction>[];
+    final answers = <AdaptiveTaskAnswer>[];
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+          task: exercise,
+          onAnswered: answers.add,
+          onInteraction: events.add,
+        ),
+        size: const Size(320, 800),
+        textScale: 1.4);
+    final model = exercise.visualPayload.data;
+    final denomination = model['denominationCents']! as int;
+    final target = model['targetCents']! as int;
+    expect(events.last.visibleState['placedCents'], 0);
+    expect(find.byKey(const ValueKey('exchange-workbench')), findsOneWidget);
+    final add = tester
+        .widget<OutlinedButton>(find.byKey(const ValueKey('exchange-add')))
+        .onPressed!;
+    for (var i = 0; i < 104; i++) {
+      add();
+    }
+    await tester.pumpAndSettle();
+    expect(events.last.visibleState['placedCents'], target);
+    expect(events.last.visibleState['pieceCount'], target ~/ denomination);
+    expect(answers, isEmpty);
+    await tap(tester, 'exchange-return');
+    expect(events.last.visibleState['placedCents'], target - denomination);
+    await tap(tester, 'workspace-reset');
+    expect(events.last.visibleState['pieceCount'], 0);
+  });
+
+  testWidgets(
+      'regular maths builds the original equation and only fills it after a correct answer',
+      (tester) async {
+    final answers = <AdaptiveTaskAnswer>[];
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+          task: task(),
+          onAnswered: answers.add,
+        ),
+        quiet: false);
+    expect(
+        find.byKey(const ValueKey('learning-equation-reveal')), findsOneWidget);
+    expect(find.text('8 + 5 = ?'), findsOneWidget);
+    expect(find.text('8 + 5 = 13'), findsNothing);
+    final answer = find.text('13');
+    await tester.ensureVisible(answer);
+    await tester.pumpAndSettle();
+    await tester.tap(answer);
+    await tester.pumpAndSettle();
+    expect(answers.single.correct, isTrue);
+    expect(find.text('8 + 5 = 13'), findsOneWidget);
+  });
 
   testWidgets('8 + 5 conserves thirteen distinct objects while completing ten',
       (tester) async {
