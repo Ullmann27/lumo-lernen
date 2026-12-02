@@ -55,6 +55,8 @@ void main() {
       expect(tester.getSize(field).height, closeTo(2 * cell, .01),
           reason: 'kein leerer Platz für acht ungenutzte Reihen');
       expect(tester.getSize(field).width, closeTo(10 * cell, .01));
+      expect(find.text('Das ist eine Kernaufgabe. Zähle in Schritten von 10.'),
+          findsOneWidget);
       await tester.tap(find.text('Feld drehen'));
       await tester.pump(const Duration(milliseconds: 280));
       // Während des Drehens liegt jeder Apfel innerhalb der Fläche.
@@ -68,6 +70,9 @@ void main() {
       expect(tester.getSize(field).height, closeTo(10 * cell, .01));
       expect(tester.getSize(field).width, closeTo(2 * cell, .01));
       expect(find.text('10 Reihen mit je 2 Äpfeln'), findsOneWidget);
+      // Der Zählhinweis folgt den Reihen des gedrehten Felds.
+      expect(find.text('Das ist eine Kernaufgabe. Zähle in Schritten von 2.'),
+          findsOneWidget);
     });
   }
   test('Fehler erkennen bei Plus statt Mal und beim ersten Zehnerschritt', () {

@@ -214,7 +214,8 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
         if (widget.practice) ...[
           Text(
               a == anchor
-                  ? 'Das ist eine Kernaufgabe. Zähle in Schritten von $b.'
+                  // Gedreht zeigt das Feld $b Reihen mit je $a Äpfeln.
+                  ? 'Das ist eine Kernaufgabe. Zähle in Schritten von ${_turned ? a : b}.'
                   : _turned
                       ? 'Die blauen Spalten zeigen $b Reihen mit je $anchor Äpfeln. Wie viele Äpfel kommen mit den goldenen Spalten dazu?'
                       : 'Die blauen Reihen ergeben $anchor × $b. Wie viele Äpfel kommen mit den goldenen Reihen dazu?',
