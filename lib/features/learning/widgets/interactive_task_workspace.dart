@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/data_chart_exercise.dart';
+import '../../../core/lumo_voice.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_motion.dart';
@@ -13,6 +14,8 @@ import '../renderers/lumo_premium_visuals.dart';
 import 'data_chart_workbench.dart';
 import 'inquiry_workbench.dart';
 import 'language_example_board.dart';
+import 'lumo_marble_plan.dart';
+import 'lumo_marble_tutor.dart';
 import 'lumo_quantity_workbenches.dart';
 import 'math_explanation_film.dart';
 import 'story_math_workbench.dart';
@@ -675,6 +678,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     final example = LanguageExample.forUnit(
         widget.task.parameters['unit']?.toString() ?? '', widget.task.subject);
     final grade = widget.task.parameters['grade'];
+    final marblePlan = _model.kind == _WorkspaceKind.bridge && grade == 1
+        ? LumoMarblePlan.forAddition(_model.left!, _model.right!)
+        : null;
     final content = switch (_model.kind) {
       _WorkspaceKind.bridge => _bridge(),
       _WorkspaceKind.subtraction => _subtraction(),
@@ -716,6 +722,15 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                   : null,
             ),
           content,
+          if (marblePlan != null)
+            LumoMarbleTutor(
+              key: ValueKey('marble-tutor-${widget.task.taskInstanceId}'),
+              plan: marblePlan,
+              voice: LumoVoice.instance,
+              enabled: widget.enabled,
+              reduceMotion: _quiet,
+              slow: _slow,
+            ),
           if (MathFilmPlan.forTask(widget.task) case final film?)
             MathExplanationFilm(
                 key: ValueKey('film-${widget.task.taskInstanceId}'),
