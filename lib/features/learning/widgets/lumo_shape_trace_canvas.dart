@@ -432,7 +432,10 @@ class _ActionBar extends StatelessWidget {
     if (phase == ShapeTracePhase.demo) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 0),
-        child: Row(
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.spaceBetween,
           children: [
             _PillButton(
               icon: Icons.replay_rounded,
@@ -440,7 +443,6 @@ class _ActionBar extends StatelessWidget {
               color: const Color(0xFFFB923C),
               onTap: onReplayDemo,
             ),
-            const Spacer(),
             _PillButton(
               icon: Icons.arrow_forward_rounded,
               label: 'Jetzt ich!',
@@ -454,7 +456,10 @@ class _ActionBar extends StatelessWidget {
     }
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 0, 14, 0),
-      child: Row(
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.spaceBetween,
         children: [
           _PillButton(
             icon: Icons.undo_rounded,
@@ -462,14 +467,12 @@ class _ActionBar extends StatelessWidget {
             color: const Color(0xFF6366F1),
             onTap: hasStrokes && !submitted ? onUndo : null,
           ),
-          const SizedBox(width: 8),
           _PillButton(
             icon: Icons.refresh_rounded,
             label: 'Neu',
             color: const Color(0xFFEF4444),
             onTap: hasStrokes && !submitted ? onClear : null,
           ),
-          const Spacer(),
           _PillButton(
             icon: Icons.check_circle_rounded,
             label: 'Fertig',
@@ -507,6 +510,7 @@ class _PillButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
             color: bg,
@@ -527,13 +531,15 @@ class _PillButton extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: fg),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w900,
-                  color: fg,
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w900,
+                    color: fg,
+                  ),
                 ),
               ),
             ],
