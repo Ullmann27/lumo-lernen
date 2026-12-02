@@ -997,6 +997,7 @@ class LearningTokenWorkbench extends StatelessWidget {
     required this.tokens,
     required this.selected,
     required this.onChanged,
+    this.highlightedSlot,
     this.enabled = true,
     this.reduceMotion = false,
   });
@@ -1004,6 +1005,7 @@ class LearningTokenWorkbench extends StatelessWidget {
   final List<String> tokens;
   final List<int> selected;
   final ValueChanged<List<int>> onChanged;
+  final int? highlightedSlot;
   final bool enabled;
   final bool reduceMotion;
 
@@ -1021,28 +1023,31 @@ class LearningTokenWorkbench extends StatelessWidget {
       (index) => index,
     ).where((index) => !seen.contains(index)).toList();
 
-    Widget token(int index, {required bool inWork}) => _TileButton(
-          key: ValueKey('token-${inWork ? 'work' : 'bank'}-$index'),
-          label: inWork
-              ? '${tokens[index]}, Platz ${order.indexOf(index) + 1}, zurücklegen'
-              : '${tokens[index]}, Baustein ${index + 1}, anlegen',
-          accent: _violet,
-          selected: inWork,
-          reduceMotion: reduceMotion,
-          onPressed: enabled
-              ? () => onChanged(
-                    inWork
-                        ? order.where((item) => item != index).toList()
-                        : [...order, index],
-                  )
-              : null,
-          child: Text(
-            tokens[index],
-            textAlign: TextAlign.center,
-            softWrap: true,
-            style: _labelStyle.copyWith(fontSize: 16),
-          ),
-        );
+    Widget token(int index, {required bool inWork}) {
+      final highlighted = inWork && order.indexOf(index) == highlightedSlot;
+      return _TileButton(
+        key: ValueKey('token-${inWork ? 'work' : 'bank'}-$index'),
+        label: inWork
+            ? '${tokens[index]}, Platz ${order.indexOf(index) + 1}${highlighted ? ', hier noch einmal hinhören' : ''}, zurücklegen'
+            : '${tokens[index]}, Baustein ${index + 1}, anlegen',
+        accent: highlighted ? _gold : _violet,
+        selected: inWork,
+        reduceMotion: reduceMotion,
+        onPressed: enabled
+            ? () => onChanged(
+                  inWork
+                      ? order.where((item) => item != index).toList()
+                      : [...order, index],
+                )
+            : null,
+        child: Text(
+          tokens[index],
+          textAlign: TextAlign.center,
+          softWrap: true,
+          style: _labelStyle.copyWith(fontSize: 16),
+        ),
+      );
+    }
 
     return _LabSurface(
       accent: _violet,

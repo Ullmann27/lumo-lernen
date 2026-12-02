@@ -137,6 +137,16 @@
       "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2115",
+      "status": "reserved_for_internal_learning_way_diagnostic",
+      "github_branch": "feature/lumo-zeig-mir-deinen-weg-20261202",
+      "host_parent_commit": "b7fb569a1d95a7b7ac593b78c08581c405619c85",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

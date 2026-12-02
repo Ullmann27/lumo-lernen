@@ -1,3 +1,20 @@
+# LUMO 2115 · Zeig mir deinen Weg · 02.12.2026
+
+Gestapelter Kandidat auf dem 2114-Stand `b7fb569a1d95a7b7ac593b78c08581c405619c85`.
+Im regulären Lernweg reagieren Division, Silben und Wasserkreislauf auf den
+Weg des Kindes. Die optionalen Folgeaufgaben erscheinen erst nach einer
+richtigen Antwort und schreiben keine zusätzliche Bewertung oder Belohnung.
+Schularbeiten und Tests erhalten diese Hilfen nicht. Die vorhandene
+Lumo-Stimme bleibt an die Sprach- und Elterneinstellungen gebunden.
+
+83 gezielte Flutter-Tests, einschließlich normaler Lernnavigation,
+Stimmenübergabe und 238 Themenfamilien auf zwei Bildschirmbreiten, sind
+lokal erfolgreich. Vier Versionsprüfungen sind grün. Keine neue APK,
+kein getestetes Fold7-Paket und keine Store-Freigabe. Godot-Pin unverändert
+`55330e74de6d295d10fa3b9c95820cd37876489e`.
+
+---
+
 # Aktuell: LUMO Final Release – integrierte Teillieferung, 30.11.2026
 
 Host-PR579 enthält die gemeinsame Lern-/Tutor-/Sicherheits-/Worldquelle

@@ -54,6 +54,7 @@ enum _WorkspaceKind {
   tokens,
   shapes,
   plant,
+  water,
   evidence,
 }
 
@@ -143,6 +144,9 @@ class InteractiveTaskWorkspace extends StatefulWidget {
         task.parameters['unit'] == 'Muster') {
       return 'Die wiederkehrende Gruppe finden und das Muster fortsetzen.';
     }
+    if (InquiryWorkbench.kindFor(task) == 'water') {
+      return 'Einen möglichen Weg des Wassers durch den Kreislauf nachvollziehen.';
+    }
     if (task.taskType == TaskType.writingCanvas) {
       return 'Die vorgegebene Form aufmerksam ansehen und selbst schreiben.';
     }
@@ -185,6 +189,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   bool _groupVisible = false;
   bool _arranging = false;
   bool _useLine = false;
+  WaterWayStep? _water;
+  int _waterReset = 0;
+  bool _clapExplained = false;
 
   bool get _quiet => widget.reduceMotion || LumoMotion.reduced(context);
   Duration get _duration =>
@@ -235,6 +242,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     _groupVisible = false;
     _arranging = false;
     _useLine = false;
+    _water = null;
+    _waterReset++;
+    _clapExplained = false;
   }
 
   void _announceReady({String action = 'workspaceReady'}) {
@@ -291,6 +301,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
           else ...{
             'allocations': List.unmodifiable(_allocations),
             'supply': _groupSupply,
+            if (_divisionComparison case (final larger, final smaller))
+              'divisionCompareGroups':
+                  List<int>.unmodifiable([larger, smaller]),
           },
         },
         if (_model.kind == _WorkspaceKind.clock)
@@ -299,12 +312,19 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
           'pieceCount': _piecesPlaced,
           'placedCents': _piecesPlaced * _model.right!,
         },
+        if (_model.kind == _WorkspaceKind.water) ...{
+          'waterStep': _water?.current ?? 0,
+          'waterAttempt': _water?.attempt,
+          'waterLap': _water?.completed ?? false,
+        },
         if (_model.kind == _WorkspaceKind.syllables) ...{
           'word': _model.word,
-          'syllablesVisible': _unfolded || widget.helpLevel > 1,
+          'syllablesVisible':
+              !_arranging && (_unfolded || widget.helpLevel > 1),
           'syllables': List.unmodifiable(_model.tokens),
           'activeSyllable': _activeSyllable,
           'arranged': List.unmodifiable(_tokenOrder),
+          'syllableMismatch': _syllableMismatch,
         },
         if (_model.kind == _WorkspaceKind.pattern) ...{
           'sequence': List.unmodifiable(_model.tokens),
@@ -401,15 +421,14 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     }
     if (_model.kind == _WorkspaceKind.syllables) {
       ids.add('word');
-      if (_unfolded || widget.helpLevel > 1) {
+      if (_arranging) {
+        ids.addAll([
+          'syllable-workbench',
+          for (var i = 0; i < _model.tokens.length; i++) 'token-$i',
+        ]);
+      } else if (_unfolded || widget.helpLevel > 1) {
         ids.addAll(
             [for (var i = 0; i < _model.tokens.length; i++) 'syllable-$i']);
-        if (_arranging) {
-          ids.addAll([
-            'syllable-workbench',
-            for (var i = 0; i < _model.tokens.length; i++) 'token-$i'
-          ]);
-        }
       }
     }
     if (_model.kind == _WorkspaceKind.fraction) {
@@ -445,6 +464,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     }
     if (_model.kind == _WorkspaceKind.plant) {
       ids.addAll([for (final part in _plantParts) 'plant-${part.id}']);
+    }
+    if (_model.kind == _WorkspaceKind.water) {
+      ids.addAll([for (var index = 0; index < 4; index++) 'water-step-$index']);
     }
     if (_model.kind == _WorkspaceKind.evidence) {
       ids.add('task-text');
@@ -513,6 +535,10 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
               ? 'Jede Reihe hat gleich viele Steine. Zähle reihenweise.'
               : 'Zähle für jede markierte Reihe ${_model.right} weiter.';
         }
+        if (_divisionComparison case (final larger, final smaller)) {
+          return 'Vergleiche Gruppe ${larger + 1} mit Gruppe ${smaller + 1}. '
+              'Sind sie gleich voll? Verschiebe einen Stein und vergleiche noch einmal.';
+        }
         final supply = _groupSupply;
         return supply == 0
             ? 'Alle Steine sind verteilt. '
@@ -534,7 +560,26 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         return placed == target
             ? 'Der Zielbetrag ist gelegt. Zähle die gelegten Stücke.'
             : 'Ziel: $target €. Gelegt: $placed €. Lege jeweils ein Stück dazu.';
+      case _WorkspaceKind.water:
+        return _water?.message ??
+            'Starte am See und wähle, wohin das Wasser als Nächstes gelangen kann.';
       case _WorkspaceKind.syllables:
+        if (_arranging) {
+          if (_clapExplained) {
+            return 'Sprich ${_model.word} langsam. Klatsche einmal pro hörbarem Teil. '
+                'Beginne links und lege die Teile so, wie du sie gesprochen hast.';
+          }
+          if (_syllableMismatch case final mismatch?) {
+            final place =
+                mismatch == 0 ? 'die erste Stelle' : 'Stelle ${mismatch + 1}';
+            return 'Hör auf $place im Wort ${_model.word}. '
+                'Nimm den markierten Stein zurück und versuche es noch einmal.';
+          }
+          if (_tokenOrder.length == _model.tokens.length) {
+            return 'Deine Reihe passt. Sprich das ganze Wort und prüfe dann die Aufgabe.';
+          }
+          return 'Dein Anfang passt bisher. Sprich das Wort und höre auf den nächsten Teil.';
+        }
         final active = _activeSyllable;
         return active == null
             ? 'Sprich ${_model.word} langsam. '
@@ -643,6 +688,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
       _WorkspaceKind.tokens => _tokens(),
       _WorkspaceKind.shapes => _shapes(),
       _WorkspaceKind.plant => _plant(),
+      _WorkspaceKind.water => _waterCycle(),
       _WorkspaceKind.evidence => _evidence(),
     };
     return Semantics(
@@ -678,14 +724,15 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                     isHelp: true)),
           if (_model.kind != _WorkspaceKind.evidence || _unfolded) ...[
             const SizedBox(height: 10),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _explanation,
-                key: const ValueKey('workspace-explanation'),
-                style: _bodyStyle,
+            if (_model.kind != _WorkspaceKind.water)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _explanation,
+                  key: const ValueKey('workspace-explanation'),
+                  style: _bodyStyle,
+                ),
               ),
-            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -823,13 +870,74 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
 
   int get _groupSupply => _model.total - _allocations.fold(0, (a, b) => a + b);
 
+  (int, int)? get _divisionComparison {
+    if (_allocations.length < 2) return null;
+    var larger = 0;
+    var smaller = 0;
+    for (var index = 1; index < _allocations.length; index++) {
+      if (_allocations[index] > _allocations[larger]) larger = index;
+      if (_allocations[index] < _allocations[smaller]) smaller = index;
+    }
+    final gap = _allocations[larger] - _allocations[smaller];
+    final ready = _groupSupply == 0 ||
+        (_model.total - _groupSupply >= _model.groupCount && gap > 1);
+    return ready && gap > 0 ? (larger, smaller) : null;
+  }
+
+  bool _divisionFocus(int group) {
+    final pair = _divisionComparison;
+    return pair != null && (group == pair.$1 || group == pair.$2);
+  }
+
+  void _moveBetweenGroups() {
+    final pair = _divisionComparison;
+    if (pair == null) return;
+    _change(() {
+      _allocations[pair.$1]--;
+      _allocations[pair.$2]++;
+    }, 'redistributeStone', 'group-${pair.$2}', isHelp: true);
+  }
+
+  Widget _divisionStrategy(int supply) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_divisionComparison case (final larger, final smaller)) ...[
+            Text('Gruppe ${larger + 1} und Gruppe ${smaller + 1} vergleichen',
+                key: const ValueKey('division-compare'), style: _labelStyle),
+            const SizedBox(height: 8),
+            Align(
+                alignment: Alignment.centerLeft,
+                child: _action(
+                  key: 'division-move-one',
+                  icon: Icons.swap_horiz_rounded,
+                  label: 'Einen Stein verschieben',
+                  onPressed: _moveBetweenGroups,
+                )),
+            const SizedBox(height: 8),
+          ],
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            _action(
+                key: 'group-share-round',
+                icon: Icons.call_split_rounded,
+                label: 'In jede Gruppe einen Stein legen',
+                onPressed: supply >= _model.groupCount ? _shareRound : null),
+            _action(
+                key: 'division-explain',
+                icon: Icons.lightbulb_outline,
+                label: 'Zeig mir deinen Weg',
+                onPressed: () =>
+                    _emit('explainLearningWay', 'group-supply', isHelp: true)),
+          ]),
+        ],
+      );
+
   void _shareRound() {
     if (_groupSupply < _model.groupCount) return;
     _change(() {
       for (var group = 0; group < _allocations.length; group++) {
         _allocations[group]++;
       }
-    }, 'shareRound', 'group-supply');
+    }, 'shareRound', 'group-supply', isHelp: true);
   }
 
   void _allocate(int group, int delta) {
@@ -884,14 +992,21 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
             ],
           ),
           const SizedBox(height: 12),
+          _divisionStrategy(supply),
+          const SizedBox(height: 12),
           for (var group = 0; group < _model.groupCount; group++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: DecoratedBox(
+                key: ValueKey('group-$group'),
                 decoration: BoxDecoration(
                   color: const Color(0xFF091F3E),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: _cyan.withValues(alpha: .38)),
+                  border: Border.all(
+                      color: _divisionFocus(group)
+                          ? _gold
+                          : _cyan.withValues(alpha: .38),
+                      width: _divisionFocus(group) ? 2 : 1),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
@@ -951,15 +1066,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                   : _stoneDots(supply, _gold, (i) => 'group-bank-$i'),
             ),
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: _action(
-                key: 'group-share-round',
-                icon: Icons.call_split_rounded,
-                label: 'In jede Gruppe einen Stein legen',
-                onPressed: supply >= _model.groupCount ? _shareRound : null,
-              ),
-            ),
+            _divisionStrategy(supply),
             const SizedBox(height: 12),
             LayoutBuilder(builder: (context, constraints) {
               final columns = (constraints.maxWidth ~/ 126).clamp(1, 4);
@@ -977,7 +1084,11 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                           horizontal: 6, vertical: 8),
                       decoration: BoxDecoration(
                         color: const Color(0xFF091F3E),
-                        border: Border.all(color: _cyan.withValues(alpha: .38)),
+                        border: Border.all(
+                            color: _divisionFocus(group)
+                                ? _gold
+                                : _cyan.withValues(alpha: .38),
+                            width: _divisionFocus(group) ? 2 : 1),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Column(children: [
@@ -1393,6 +1504,16 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     );
   }
 
+  int? get _syllableMismatch {
+    if (!_arranging) return null;
+    final bank = _model.shuffledTokens;
+    for (var slot = 0; slot < _tokenOrder.length; slot++) {
+      if (bank[_tokenOrder[slot]].toLowerCase() !=
+          _model.tokens[slot].toLowerCase()) return slot;
+    }
+    return null;
+  }
+
   Widget _syllables() {
     final visible = _unfolded || widget.helpLevel > 1;
     final active = _activeSyllable;
@@ -1431,39 +1552,44 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
               ),
             )
           else ...[
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (var i = 0; i < _model.tokens.length; i++)
-                  _tile(
-                    key: 'syllable-$i',
-                    label: 'Silbe ${i + 1}: ${_model.tokens[i]}',
-                    selected: active == i,
-                    accent: _violet,
-                    onTap: () => _change(
-                      () => _focus = i,
-                      'focusSyllable',
-                      'syllable-$i',
+            if (!_arranging) ...[
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (var i = 0; i < _model.tokens.length; i++)
+                    _tile(
+                      key: 'syllable-$i',
+                      label: 'Silbe ${i + 1}: ${_model.tokens[i]}',
+                      selected: active == i,
+                      accent: _violet,
+                      onTap: () => _change(
+                        () => _focus = i,
+                        'focusSyllable',
+                        'syllable-$i',
+                      ),
+                      child: Text(_model.tokens[i], style: _numberStyle),
                     ),
-                    child: Text(_model.tokens[i], style: _numberStyle),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              'Tippe eine Silbe an. Die Markierung zeigt die Sprecheinheit.',
-              textAlign: TextAlign.center,
-              style: _bodyStyle,
-            ),
-            const SizedBox(height: 10),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Tippe eine Silbe an. Die Markierung zeigt die Sprecheinheit.',
+                textAlign: TextAlign.center,
+                style: _bodyStyle,
+              ),
+              const SizedBox(height: 10),
+            ],
             _action(
               key: 'workspace-arrange-syllables',
               icon: Icons.view_week_rounded,
               label: _arranging ? 'Zur Wortansicht' : 'Silben selbst ordnen',
               onPressed: () => _change(
-                () => _arranging = !_arranging,
+                () {
+                  _arranging = !_arranging;
+                  _clapExplained = false;
+                },
                 'arrangeMode',
                 'word',
                 isHelp: true,
@@ -1472,6 +1598,16 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
             if (_arranging) ...[
               const SizedBox(height: 10),
               _tokenWorkbench(_model.shuffledTokens, 'syllable-workbench'),
+              Align(
+                  alignment: Alignment.centerLeft,
+                  child: _action(
+                    key: 'syllable-way-clap',
+                    icon: Icons.hearing_rounded,
+                    label: 'Mitklatschen statt raten',
+                    onPressed: () => _change(() => _clapExplained = true,
+                        'explainLearningWay', 'syllable-workbench',
+                        isHelp: true),
+                  )),
             ],
           ],
         ],
@@ -1579,6 +1715,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     return LearningTokenWorkbench(
       tokens: tokens,
       selected: displayed,
+      highlightedSlot:
+          objectId == 'syllable-workbench' ? _syllableMismatch : null,
       enabled: widget.enabled,
       reduceMotion: _quiet,
       onChanged: (value) {
@@ -1593,6 +1731,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
             }
           }
           _tokenOrder = next;
+          _clapExplained = false;
         }, 'arrangeTokens', objectId);
       },
     );
@@ -1689,6 +1828,17 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
             ]),
           ],
         ),
+      );
+
+  Widget _waterCycle() => InquiryWorkbench(
+        key: ValueKey('inquiry-${widget.task.taskInstanceId}-$_waterReset'),
+        task: widget.task,
+        enabled: widget.enabled,
+        onWaterStep: (event) => _change(
+            () => _water = event,
+            event.isHelp ? 'explainLearningWay' : 'followWater',
+            'water-step-${event.attempt ?? event.current}',
+            isHelp: event.isHelp),
       );
 
   Widget _evidence() {
@@ -2251,6 +2401,9 @@ class _WorkspaceModel {
         data['sceneKind'] == 'plant_parts' &&
         _plantParts.any((part) => part.id == data['plantPart'])) {
       return const _WorkspaceModel(_WorkspaceKind.plant);
+    }
+    if (InquiryWorkbench.kindFor(task) == 'water') {
+      return const _WorkspaceModel(_WorkspaceKind.water);
     }
     // Sentence fragments keep their real wording, punctuation and Unicode.
     // Short prompts use words; long passages use whole lines or sentences so

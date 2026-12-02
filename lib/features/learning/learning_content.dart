@@ -1422,9 +1422,13 @@ class _LearningContentState extends State<LearningContent>
     }
     _publishTaskContext(afterPublish: () {
       final ids = _publishedTaskContext?.objectIds ?? const <String>[];
-      _coach.present(
-          objectId:
-              ids.contains(event.objectId) ? event.objectId : 'learning-task');
+      final objectId = ids.contains(event.objectId) ? event.objectId : 'learning-task';
+      _coach.present(objectId: objectId);
+      if (event.action == 'explainLearningWay' &&
+          event.isHelp && _allowHelp && !_answered && identical(_workspace, event)) {
+        _stage.helpAt(_stageTargetFor(objectId), event.explanation);
+        unawaited(_speakTutorHint(event.explanation));
+      }
     });
   }
 
@@ -3967,6 +3971,7 @@ class _LearningContentState extends State<LearningContent>
                                   key: const ValueKey('learning-task'),
                                   task: _taskInstance,
                                   allowRetry: _allowHelp,
+                                  offerLearningWayTransfer: _allowHelp,
                                   onInteraction: _workspaceChanged,
                                   requestedHelpLevel:
                                       _showHelp ? _requestedHelpLevel : 0,

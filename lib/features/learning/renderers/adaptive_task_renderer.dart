@@ -12,6 +12,7 @@ import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
 import '../widgets/data_chart_workbench.dart';
 import '../widgets/interactive_task_workspace.dart';
+import '../widgets/learning_way_transfer.dart';
 import '../../shared/widgets/lumo_premium_effects.dart';
 import '../../schoolbook/widgets/schoolbook_task_widgets.dart';
 import 'lumo_premium_visuals.dart';
@@ -44,6 +45,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
     this.onShapeTraced,
     this.onWritingPraise,
     this.allowRetry = true,
+    this.offerLearningWayTransfer = false,
     this.onInteraction,
     this.requestedHelpLevel = 0,
     this.reduceMotion = false,
@@ -63,6 +65,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
   /// Speaks Lumo's praise after a real writing attempt (voice permitting).
   final ValueChanged<String>? onWritingPraise;
   final bool allowRetry;
+  final bool offerLearningWayTransfer;
   final ValueChanged<TaskWorkspaceInteraction>? onInteraction;
   final int requestedHelpLevel;
   final bool reduceMotion;
@@ -474,6 +477,12 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
               helpLevel: _helpLevel,
             ),
           ),
+        if (_solved && widget.allowRetry && widget.offerLearningWayTransfer)
+          if (LearningWayChallenge.forTask(task) case final challenge?)
+            LearningWayTransfer(
+              key: ValueKey('learning-way-transfer-${task.taskInstanceId}'),
+              challenge: challenge,
+            ),
       ],
     );
     return LayoutBuilder(
