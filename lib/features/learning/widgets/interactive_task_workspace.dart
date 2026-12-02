@@ -73,7 +73,7 @@ class InteractiveTaskWorkspace extends StatefulWidget {
     super.key,
     required this.task,
     this.fallback,
-    this.onInteraction, this.workshopVoice, this.onMarbleAnswer, this.onMarbleVisibility, this.marbleOpen = false,
+    this.onInteraction, this.workshopVoice, this.onMarbleAnswer, this.onMarbleVisibility, this.onMarbleContinue, this.marbleOpen = false,
     this.enabled = true,
     this.reduceMotion = false,
     this.helpLevel = 0,
@@ -83,6 +83,7 @@ class InteractiveTaskWorkspace extends StatefulWidget {
     this.replaySerial = 0,
   });
 
+  final VoidCallback? onMarbleContinue;
   final bool marbleOpen;
   final ValueChanged<bool>? onMarbleVisibility;
   final LumoVoice? workshopVoice;
@@ -738,6 +739,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
               answers: [for (final option in widget.task.options)
                 if (int.tryParse('${option.payload ?? option.label}') case final int answer) answer],
               onAnswer: widget.onMarbleAnswer,
+              onContinue: widget.onMarbleContinue,
               onOpen: () {
                 widget.onMarbleVisibility?.call(true);
                 _emit('openMarbleWorkshop', 'task-workspace', isHelp: true);

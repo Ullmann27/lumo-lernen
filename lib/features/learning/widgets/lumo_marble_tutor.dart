@@ -8,7 +8,6 @@ import '../../../core/lumo_voice_clips.dart';
 import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
 import '../../../widgets/baby_tutor/baby_tutor_mesh.dart';
 import '../../../widgets/fox/lumo_animated_fox.dart';
-import '../../../widgets/fox/lumo_pointed_object.dart';
 
 import 'lumo_marble_plan.dart';
 
@@ -25,6 +24,7 @@ class LumoMarbleTutor extends StatefulWidget {
     this.onAnswer,
     this.onOpen,
     this.onClose,
+    this.onContinue,
     this.initiallyOpen = false,
   });
 
@@ -33,7 +33,7 @@ class LumoMarbleTutor extends StatefulWidget {
   final LumoVoice? voice;
   final List<int>? answers;
   final ValueChanged<int>? onAnswer;
-  final VoidCallback? onOpen, onClose;
+  final VoidCallback? onOpen, onClose, onContinue;
   final bool initiallyOpen;
 
   @override
@@ -48,7 +48,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
   static const _muted = Color(0xffa9c5e1);
 
   final _stageKey = GlobalKey();
-  int _step = -1;
+  int _step = -1, _lastStep = 0;
   final _given = <int>{};
   int get _moved => _given.length;
   int _counted = 0, _performance = 0;
@@ -103,14 +103,18 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
   }
 
   void _go(int step) {
-    if (step < 0 && _step >= 0) widget.onClose?.call();
+    final reopening = step == 0 && _step < 0;
+    if (step < 0 && _step >= 0) {
+      _lastStep = _step;
+      widget.onClose?.call();
+    }
     if (step == 0 && _step < 0) widget.onOpen?.call();
     _stopOwnAudio();
     setState(() {
       _performance++;
-      _step = step;
-      _tryAgain = false;
-      if (step < 1) {
+      _step = reopening ? _lastStep : step;
+      if (!reopening && step >= 0) _tryAgain = false;
+      if (step == 0 && !reopening) {
         _given.clear();
         _counted = 0;
       }
@@ -171,6 +175,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
         oldWidget.plan.right != _plan.right) {
       _stopOwnAudio();
       _step = -1;
+      _lastStep = 0;
       _given.clear();
       _tryAgain = false;
     }
@@ -262,8 +267,6 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                     const SizedBox(height: 8),
                     KeyedSubtree(
                         key: _stageKey, child: _stage(context, calm, duration)),
-                    const SizedBox(height: 9),
-                    _board(calm),
                     const SizedBox(height: 12),
                     Semantics(
                       liveRegion: true,
@@ -310,9 +313,12 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                               label: const Text('Eine Kugel zählen')),
                         if (_step == 3)
                           FilledButton.icon(
-                            onPressed: () => _go(-1),
+                            key: const ValueKey('marble-tutor-continue'),
+                            onPressed: widget.onContinue ?? () => _go(-1),
                             icon: const Icon(Icons.check),
-                            label: const Text('Zurück zur Aufgabe'),
+                            label: Text(widget.onContinue == null
+                                ? 'Zurück zur Aufgabe'
+                                : 'Nächste Aufgabe'),
                           ),
                         if (_step > 0 && widget.enabled)
                           TextButton.icon(
@@ -344,7 +350,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
     final style = TextStyle(
       color: _step == 3 ? _sand : _ice,
       fontWeight: FontWeight.w900,
-      fontSize: 30,
+      fontSize: 27,
       height: 1.08,
     );
     final equation = switch (_step) {
@@ -353,7 +359,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
       _ => '${_plan.left} + ${_plan.right} = ${_plan.total}',
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         color: const Color(0xff102f35),
@@ -370,15 +376,21 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
             ),
           ),
           const SizedBox(height: 4),
-          LumoPointedObject(
-            targetId: 'marble-board-$_step',
-            reduceMotion: calm,
-            child: Text(
-              equation,
-              key: const ValueKey('marble-tutor-board'),
-              style: style,
-            ),
-          ),
+          FittedBox(
+              fit: BoxFit.scaleDown,
+              child: TweenAnimationBuilder<double>(
+                  key: ValueKey(equation),
+                  tween: Tween(begin: calm ? 1 : 0, end: 1),
+                  duration:
+                      calm ? Duration.zero : const Duration(milliseconds: 520),
+                  builder: (context, amount, child) => ClipRect(
+                      child: Align(
+                          alignment: Alignment.centerLeft,
+                          widthFactor: amount,
+                          child: child)),
+                  child: Text(equation,
+                      key: const ValueKey('marble-tutor-board'),
+                      style: style))),
         ],
       ),
     );
@@ -391,7 +403,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
   ) =>
       LayoutBuilder(
         builder: (context, constraints) {
-          final height = constraints.maxWidth < 390 ? 245.0 : 274.0;
+          final height = constraints.maxWidth < 390 ? 262.0 : 292.0;
           final actorHeight = height - 90;
           final width = constraints.maxWidth;
           final diameter = math.min(20.0, math.max(12.0, (width - 20) / 13));
@@ -427,9 +439,14 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                       ),
                     ),
                   ),
+                  Positioned(
+                      top: 8,
+                      right: 8,
+                      width: width * .46,
+                      child: _board(calm)),
                   if (_step > 0)
                     Positioned(
-                      top: actorHeight - 108,
+                      top: actorHeight - 83,
                       right: 12,
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(begin: calm ? 0 : 35, end: 0),
@@ -442,7 +459,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                         child: Semantics(
                           label: 'Tim, LUMOs Freund',
                           child: CustomPaint(
-                            size: Size(84, 100),
+                            size: Size(66, 78),
                             painter: _TimPainter(),
                           ),
                         ),
@@ -548,8 +565,9 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
             motionClip: moving
                 ? 'tutor_walk_in_place'
                 : switch (_step) {
-                    0 => 'tutor_point_down',
-                    1 => 'tutor_point_right',
+                    // The coach faces the child. His anatomical left
+                    // points to the board and Tim on the right of the screen.
+                    0 || 1 => 'tutor_point_left',
                     2 when _tryAgain => 'tutor_point_down',
                     2 when _moved > 0 => 'tutor_receive',
                     2 => 'tutor_encourage',

@@ -1845,6 +1845,48 @@
       "synthesis_steps": 8,
       "synthesis_speed": 0.98,
       "visemes": "XXXXXXXXXXEOOOOOEEOOEEEFFEEEEEEEEEEEEEEEEEEEEOOOOOMMEEOEEEEEEEEEOEEEXXXXXEEEEEEEEMEEOOOOOOOOEXXXXXXXXXEEEMMMEEEEEEEEEEEEEEMEEEEEEEXXXXXXXXXXXXXXXXXXXX"
+    },
+    "beginne links nimm gerade so viele ziffern dass die zahl mindestens so groß ist wie der teiler": {
+      "id": "free_e007da4cdd1410cf",
+      "text": "Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler.",
+      "spoken_text": "Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler.",
+      "producer_input": "Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler.",
+      "ms": 6827,
+      "env": "00000000000051698732532111100000387632662412640053611153034311136310133001155555466665211044113411136711310034463004442321000000000000000",
+      "preset": "F2",
+      "style": "warm",
+      "asset_sha256": "8fa1c8e2cce298c5b4bbdb8ace27be47e98371437bce14751e30c4b49bc8b2af",
+      "synthesis_steps": 8,
+      "synthesis_speed": 0.98,
+      "visemes": "XXXXXXXXXXXEEEEEEEEEEEEEEEEEEEEEMMOEEEEEEEEEOOFFFEEEEEEEFFEEEEEEEEEEEEEEFFFEEEEEEMMEEEEEEEEEEEEOOEEEEEEEEEEEEEEEEEEEEEEEOOEXXXXXXXXXXXXXX"
+    },
+    "wie oft passt der teiler in diesen ersten teil schreibe die erste ziffer des ergebnisses auf": {
+      "id": "free_738d2e3820dcce3d",
+      "text": "Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf.",
+      "spoken_text": "Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf.",
+      "producer_input": "Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf.",
+      "ms": 6571,
+      "env": "000000000001795831002821095037668725544153146210531365542000000001117773763422764110530117406825313412430221121125531000000000000000",
+      "preset": "F2",
+      "style": "warm",
+      "asset_sha256": "091d9bf4100cc9781d46c80f06c33f377188f6363882d0e17570abc4101b77e3",
+      "synthesis_steps": 8,
+      "synthesis_speed": 0.98,
+      "visemes": "XXXXXXXXXXMMEEEOOMEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEXXXXXXEEEEEEMEEEEEEEEEEEEEEEEEEEEFEEEEEEEEEEEEEEEEEEEEEEEOFFFEXXXXXXXXXXXX"
+    },
+    "ziehe das passende vielfache ab hole die nächste ziffer herunter und teile weiter": {
+      "id": "free_11db65e5adafad20",
+      "text": "Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter.",
+      "spoken_text": "Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter.",
+      "producer_input": "Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter.",
+      "ms": 5803,
+      "env": "000000000000218856952004731458204640561543572001000067564478761125014308766376337524401565825442023100000000000000000",
+      "preset": "F2",
+      "style": "warm",
+      "asset_sha256": "83f9fcba19c003d067fb91b499fab201394b58ae8be004756835daaca8c05aa4",
+      "synthesis_steps": 8,
+      "synthesis_speed": 0.98,
+      "visemes": "XXXXXXXXXXEEEEEEEEEEEEEEEEEEEEFFEOOFFEEFEEEMMMMEEXXEOEEEEEEMMEEEEEEEEEEEEEEEEEEEEEOEEEEEEEMMEEEEEEEEEEEFEEXXXXXXXXXXX"
     }
   },
   "aliases": {}

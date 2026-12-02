@@ -73,6 +73,14 @@ void main() {
     final confirm = find.byKey(const ValueKey('learning-confirm-candidate'));
     await tester.ensureVisible(confirm);
     await tester.pump();
+    // The IME scrolls the focused field into view. Flutter deliberately
+    // ignores taps while that scroll is in flight.
+    for (var frame = 0; frame < 20 && confirm.hitTestable().evaluate().isEmpty; frame++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.ensureVisible(confirm);
+    await tester.pump();
+    expect(confirm.hitTestable(),findsOneWidget);
     await tester.tap(confirm);
     await tester.pump();
     expect(bus.taskContext.value!.attempts, 1);

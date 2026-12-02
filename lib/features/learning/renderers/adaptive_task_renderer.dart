@@ -29,20 +29,21 @@ class AdaptiveTaskAnswer {
     required this.task,
     required this.answer,
     required this.correct,
-    this.hintUsed = false,
+    this.hintUsed = false, this.workshopFeedback = false,
   });
 
   final TaskInstance task;
   final Object answer;
   final bool correct;
   final bool hintUsed;
+  final bool workshopFeedback;
 }
 
 class AdaptiveTaskRenderer extends StatefulWidget {
   const AdaptiveTaskRenderer({
     super.key,
     required this.task,
-    this.onAnswered, this.workshopVoice,
+    this.onAnswered, this.workshopVoice, this.onWorkshopContinue,
     this.onWritingSubmitted,
     this.onShapeTraced,
     this.onWritingPraise,
@@ -67,6 +68,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
 
   /// Speaks Lumo's praise after a real writing attempt (voice permitting).
   final ValueChanged<String>? onWritingPraise;
+  final VoidCallback? onWorkshopContinue;
   final LumoVoice? workshopVoice;
   final bool allowRetry;
   final bool offerLearningWayTransfer;
@@ -373,9 +375,10 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                   enabled: !_solved,
                   workshopVoice: widget.workshopVoice,
                   marbleOpen: _marbleOpen,
+                  onMarbleContinue: widget.onWorkshopContinue,
                   onMarbleVisibility: (open) => setState(() => _marbleOpen = open),
                   onMarbleAnswer: (answer) => _pick(task.options.firstWhere(
-                    (option) => '${option.payload ?? option.label}' == '$answer')),
+                    (option) => '${option.payload ?? option.label}' == '$answer'), workshopFeedback: true),
                   helpLevel: _helpLevel,
                   reduceMotion: widget.reduceMotion,
                   showSolution: _solved,
@@ -623,7 +626,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         ),
       );
 
-  void _pick(AnswerOption option) {
+  void _pick(AnswerOption option, {bool workshopFeedback = false}) {
     if (_solved || (!widget.allowRetry && _wrongAnswers.isNotEmpty)) return;
     final answer = option.payload ?? option.label;
     final answerKey = '$answer';
@@ -643,6 +646,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         task: widget.task,
         answer: answer,
         correct: correct,
+        workshopFeedback: workshopFeedback,
         hintUsed: _showGentleHint || _workspaceHelpUsed || _helpLevel > 0,
       ),
     );

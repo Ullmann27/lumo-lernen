@@ -152,6 +152,7 @@ class _LearningContentState extends State<LearningContent>
   LumoCompanionTaskContext? _publishedTaskContext;
   late final LearningCoachBinding _coach;
   final _answerCandidate = TextEditingController();
+  final _candidateCardKey = GlobalKey();
   LumoLearningIdentity? _candidateIdentity;
   String? _candidateNotice;
   TaskWorkspaceInteraction? _workspace;
@@ -171,6 +172,8 @@ class _LearningContentState extends State<LearningContent>
     });
   }
   String? _boardAlternate;
+  bool get _boardIsHint => _boardOpen && _allowHelp && !_answered && _showHelp &&
+      _tutorHint != null && _tutorHint == _boardFrame.instruction;
   String? _ownedVoiceText;
   TaskTutorFrame get _boardFrame {
     final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '');
@@ -1721,6 +1724,12 @@ class _LearningContentState extends State<LearningContent>
       _answerCandidate.text = value;
       _candidateNotice = null;
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _candidateCardKey.currentContext;
+      if (mounted && card != null && _candidateIdentity?.matches(identity) == true) {
+        Scrollable.ensureVisible(card, alignment: .2);
+      }
+    });
   }
 
   VoidCallback? _boundCandidateConfirmation() {
@@ -2538,6 +2547,7 @@ class _LearningContentState extends State<LearningContent>
       hintUsed: _allowHelp &&
           (answer.hintUsed || _tutorHint != null || _aiHelpReply != null),
       answerGiven: answer.answer,
+      workshopFeedback: answer.workshopFeedback,
     );
   }
 
@@ -2772,6 +2782,7 @@ class _LearningContentState extends State<LearningContent>
     required bool hintUsed,
     required Object answerGiven,
     double? handwritingScore,
+    bool workshopFeedback = false,
   }) {
     if (!mounted || _activeSessionScope != _sessionScope) return;
     // While the solution is worked through together, a wrong tap only gets a
@@ -2780,7 +2791,7 @@ class _LearningContentState extends State<LearningContent>
     if (!correct && _guided) {
       _lumo.comfort();
       setState(() => _guidedNudge = true);
-      _revealFeedback();
+      if (!workshopFeedback) _revealFeedback();
       return;
     }
     _autoReadTimer?.cancel();
@@ -2950,7 +2961,7 @@ class _LearningContentState extends State<LearningContent>
         _mistakeRecognised = recognised;
       }
     });
-    if (!correct && _allowHelp) {
+    if (!correct && _allowHelp && !workshopFeedback) {
       _revealFeedback();
       // Nach dem Trösten läuft Lumo zur Rückmeldung und erklärt dort.
       final stageText = _guided ? _guidedCallToAction : _mistakeMessage;
@@ -2995,11 +3006,13 @@ class _LearningContentState extends State<LearningContent>
         reference: vergleich ? _twinSource!.prompt : '',
         method: methode,
       );
-      _playOwnedVoice(_praiseFor(feedback, alone: !hintUsed).message);
-      _autoAdvanceTimer = Timer(
-        Duration(milliseconds: feedback.autoAdvanceDelayMs),
-        _nextQuestion,
-      );
+      if (!workshopFeedback) {
+        _playOwnedVoice(_praiseFor(feedback, alone: !hintUsed).message);
+        _autoAdvanceTimer = Timer(
+          Duration(milliseconds: feedback.autoAdvanceDelayMs),
+          _nextQuestion,
+        );
+      }
     } else {
       // A wrong answer never costs stars, in practice or in a test.
       widget.appState.wrongAnswer(_task.unit, independentEvidence: !hintUsed);
@@ -3729,6 +3742,11 @@ class _LearningContentState extends State<LearningContent>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (_candidateIdentity != null)
+                            LumoStageTarget(
+                                key: _candidateCardKey, id: 'answer-candidate',
+                                kind: LumoStageRegionKind.control,
+                                child: _candidateCard()),
                           Row(
                             children: [
                               Expanded(
@@ -3887,7 +3905,7 @@ class _LearningContentState extends State<LearningContent>
                                 child:
                                     const Text('Lernschritt erneut speichern')),
                           ],
-                          if (_showHelp && _tutorHint != null) ...[
+                          if (_showHelp && _tutorHint != null && !_boardIsHint) ...[
                             const SizedBox(height: 14),
                             LumoStageTarget(
                                 id: 'tutor-hint',
@@ -4030,11 +4048,6 @@ class _LearningContentState extends State<LearningContent>
                               },
                             ),
                           ],
-                          if (_candidateIdentity != null)
-                            LumoStageTarget(
-                                id: 'answer-candidate',
-                                kind: LumoStageRegionKind.control,
-                                child: _candidateCard()),
                           if (_resumedAtRound > 1 &&
                               _questionNum ==
                                   (_resumedAtRound - 1) * SessionRounds.size +
@@ -4064,6 +4077,7 @@ class _LearningContentState extends State<LearningContent>
                             KeyedSubtree(key: _boardPosition,child: TaskTutorBoard(
                               key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
                               task: _taskInstance, frame: _boardFrame,
+                              sharedHint: _boardIsHint, hintMethod: _hilfeTitel,
                               quiet: st.settings.reduceAnimations || st.settings.calmMode ||
                                   !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
                               voice: st.settings.voiceEnabled && identical(_voice,LumoVoice.instance) ? _voice : null, ownsVoice: _ownsBoardVoice,
@@ -4110,6 +4124,7 @@ class _LearningContentState extends State<LearningContent>
                                   task: _taskInstance,
                                   allowRetry: _allowHelp,
                                   offerLearningWayTransfer: _allowHelp,
+                                  onWorkshopContinue: _nextQuestion,
                                   workshopVoice: _foreground && _routeVisible && st.settings.voiceEnabled ? _voice : null,
                                   animatePrompt: true,
                                   onInteraction: _workspaceChanged,

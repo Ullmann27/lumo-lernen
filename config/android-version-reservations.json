@@ -176,9 +176,21 @@
     },
     {
       "version": "0.15.23+2118",
-      "status": "reserved_for_internal_marble_workshop",
+      "status": "flutter_validation_failed",
       "github_branch": "feature/lumo-tafel-aktuelle-aufgabe",
       "host_parent_commit": "7e6bd53c5e8331109d11cdf1924858eb45b7a58e",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_pipeline_id": 3142823248,
+      "gitlab_job_id": 18566902410
+    },
+    {
+      "version": "0.15.23+2119",
+      "status": "reserved_for_workshop_direction_and_child_paced_answer",
+      "github_branch": "feature/lumo-tafel-aktuelle-aufgabe",
+      "host_parent_commit": "b97b4cf79480550cc60727f3549836099cd3aaf0",
       "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
       "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
       "binary_exists": false,

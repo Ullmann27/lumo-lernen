@@ -278,6 +278,10 @@ void main() {
       await tap('next');
       await tap('next');
       await tap('ball-1');
+      await tap('close');
+      await tap('open');
+      expect(key('answer-4'),findsNothing);
+      expect(key('ball-1'),findsOneWidget);
       expect(key('answer-4'),findsNothing);
       await tester.binding.setSurfaceSize(Size(width == 360 ? 690 : 360, 800));
       await tester.pump();
@@ -286,11 +290,15 @@ void main() {
       expect(key('count'),findsOneWidget);
       expect(find.text('2 + 2 = 4'),findsNothing);
       await tap('count');
+      await tap('answer-5');
+      expect(find.text('2 + 2 = 4'),findsNothing);
       await tap('answer-4');
       expect(tester.widget<Text>(key('board')).data,'2 + 2 = 4');
       await _drain(tester,app);
-      await tap('close');
       await _next(tester);
+      expect(_renderer(tester).task.taskInstanceId,start.taskInstanceId,
+          reason:'The solution stays up until the child continues.');
+      await tap('continue');
       expect(_renderer(tester).task.taskInstanceId,isNot(start.taskInstanceId));
       expect(find.text('2 + 2 = 4'),findsNothing);
     });
@@ -306,6 +314,10 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const ValueKey('tutor-board-prompt'))).data,current.prompt);
       expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
           (w.key as ValueKey<String>).value.startsWith('tutor-target-')),findsOneWidget);
+      if (example.$1 == 4) {
+        expect(find.byKey(const ValueKey('tutor-target-division-prefix')),findsOneWidget);
+        expect(find.textContaining('Erster Teil ·'),findsOneWidget);
+      }
       final close = find.byTooltip('Tafel schließen');
       await _tapControl(tester,close);
       expect(_renderer(tester).task.taskInstanceId,current.taskInstanceId);

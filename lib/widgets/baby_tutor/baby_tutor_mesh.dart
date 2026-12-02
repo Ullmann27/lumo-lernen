@@ -193,7 +193,10 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       _body.value = .5;
     } else {
       _body.value = 0;
-      if (clip.loop) {
+      if (name.startsWith('tutor_point_')) {
+        _body.animateTo(.46,
+            duration: _body.duration! * .46, curve: Curves.easeInOut);
+      } else if (clip.loop) {
         _body.repeat();
       } else {
         _body.forward();
@@ -295,7 +298,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                     return widget.fallback ??
                         Center(
                             child: LumoAnimatedFox(
-                              moving: false,
+                                moving: false,
                                 size: widget.height * .82,
                                 reducedMotion: _quiet,
                                 mouthOverride: 0,

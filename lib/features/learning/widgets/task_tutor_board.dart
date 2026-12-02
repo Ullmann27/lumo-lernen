@@ -148,6 +148,34 @@ class TaskTutorFrame {
           0,
           objectId: 'times-group-$index');
     }
+    if (task.parameters['unit'] == 'Schriftliche Division') {
+      final match = RegExp(r'^Schriftlich:\s*(\d{3})\s*:\s*([2-9])\s*=\s*\?$')
+          .firstMatch(task.prompt);
+      if (match != null) {
+        final digits = match[1]!;
+        final divisor = int.parse(match[2]!);
+        final length = int.parse(digits[0]) >= divisor ? 1 : 2;
+        final firstPart = digits.substring(0, length);
+        final stage = (level - 1).clamp(0, 2);
+        return TaskTutorFrame(
+            const [
+              'Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler.',
+              'Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf.',
+              'Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter.'
+            ][stage],
+            [
+              'Erster Teil · $firstPart',
+              'Teiler · $divisor',
+              'Nächste Ziffer · ${digits[length]}'
+            ],
+            stage,
+            objectId: [
+              'division-prefix',
+              'division-divisor',
+              'division-next-digit'
+            ][stage]);
+      }
+    }
     final detail = current?.explanation.trim() ?? '';
     return TaskTutorFrame(
         hint.isNotEmpty
@@ -171,6 +199,8 @@ class TaskTutorBoard extends StatelessWidget {
       {super.key,
       required this.task,
       required this.frame,
+      this.hintMethod,
+      this.sharedHint = false,
       required this.quiet,
       required this.voice,
       required this.ownsVoice,
@@ -178,6 +208,8 @@ class TaskTutorBoard extends StatelessWidget {
       required this.onNext,
       required this.onClose});
   final TaskInstance task;
+  final String? hintMethod;
+  final bool sharedHint;
   final TaskTutorFrame frame;
   final bool quiet;
   final LumoVoice? voice;
@@ -241,8 +273,10 @@ class TaskTutorBoard extends StatelessWidget {
                                 return BabyTutorModelView(
                                     height: size * 1.25,
                                     closeUp: true,
-                                    motionClip: frame.items.length > 1
-                                        ? 'tutor_point_right'
+                                    interactive: false,
+                                    motionClip: frame.items.length > 1 ||
+                                            frame.objectId != 'learning-task'
+                                        ? 'tutor_point_left'
                                         : 'tutor_talk_gesture',
                                     replay: frame.focus,
                                     line: TutorLine.bridge,
@@ -282,10 +316,19 @@ class TaskTutorBoard extends StatelessWidget {
                       ])),
                     ]);
                   }),
+                  if (sharedHint && hintMethod != null)
+                    Text(hintMethod!,
+                        key: const ValueKey('lumo-hint-method'),
+                        style: const TextStyle(
+                            color: Color(0xffffd675),
+                            fontWeight: FontWeight.w800)),
                   Semantics(
+                      key: const ValueKey('tutor-board-instruction-region'),
                       liveRegion: true,
                       child: Text(frame.instruction,
-                          key: const ValueKey('tutor-board-instruction'),
+                          key: sharedHint
+                              ? const ValueKey('lumo-hint-readable-text')
+                              : const ValueKey('tutor-board-instruction'),
                           style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
