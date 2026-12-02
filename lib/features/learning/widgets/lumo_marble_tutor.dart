@@ -308,7 +308,10 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                         if (_tryAgain && _counted < _plan.total)
                           OutlinedButton.icon(
                               key: const ValueKey('marble-tutor-count'),
-                              onPressed: () => setState(() => _counted++),
+                              onPressed: () => setState(() {
+                                    _counted++;
+                                    _performance++;
+                                  }),
                               icon: const Icon(Icons.touch_app),
                               label: const Text('Eine Kugel zählen')),
                         if (_step == 3)
@@ -411,6 +414,11 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
           double rightSlot(int i) =>
               width - 8 - diameter - (i % 5) * (diameter + 3);
           double row(int i) => height - 56 + (i ~/ 5) * 25.0;
+          final actorWidth = math.min(width * .55, actorHeight * 1.15);
+          final nextCount = _counted.clamp(0, _plan.total - 1);
+          final targetOnLeft = _tryAgain &&
+              _counted > 0 &&
+              leftSlot(nextCount) + diameter * .5 < 3 + actorWidth * .4;
           return SizedBox(
             height: height,
             child: DecoratedBox(
@@ -422,23 +430,12 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
                 clipBehavior: Clip.hardEdge,
                 children: [
                   Positioned(
-                    top: 0,
-                    left: 3,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(begin: calm ? 0 : -48, end: 0),
-                      duration: calm
-                          ? Duration.zero
-                          : const Duration(milliseconds: 1440),
-                      builder: (context, offset, _) => Transform.translate(
-                        offset: Offset(offset, 0),
-                        child: SizedBox(
-                            width: math.min(width * .55, actorHeight * 1.15),
-                            height: actorHeight,
-                            child:
-                                _actor(calm, offset.abs() > .1, actorHeight)),
-                      ),
-                    ),
-                  ),
+                      top: 0,
+                      left: 3,
+                      child: SizedBox(
+                          width: actorWidth,
+                          height: actorHeight,
+                          child: _actor(calm, targetOnLeft, actorHeight))),
                   Positioned(
                       top: 8,
                       right: 8,
@@ -519,7 +516,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
         },
       );
 
-  Widget _actor(bool calm, bool moving, double height) {
+  Widget _actor(bool calm, bool targetOnLeft, double height) {
     final voice = widget.voice;
     return AnimatedBuilder(
       animation: Listenable.merge([
@@ -539,7 +536,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
             voice.mediaAudibility.value;
         final fallback = LumoAnimatedFox(
           size: height * .9,
-          moving: moving,
+          moving: false,
           reducedMotion: calm,
           conversationPerformance: true,
           expression: _step == 3
@@ -562,17 +559,33 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
             marked: _step < 3,
             line: _step == 3 ? TutorLine.right : TutorLine.bridge,
             mouth: clip?.visemeAt(voice!.mediaPosition) ?? 'rest',
-            motionClip: moving
-                ? 'tutor_walk_in_place'
-                : switch (_step) {
-                    // The coach faces the child. His anatomical left
-                    // points to the board and Tim on the right of the screen.
-                    0 || 1 => 'tutor_point_left',
-                    2 when _tryAgain => 'tutor_point_down',
-                    2 when _moved > 0 => 'tutor_receive',
-                    2 => 'tutor_encourage',
-                    _ => 'tutor_joy'
-                  });
+            targetOnLeft: targetOnLeft,
+            beforeMotion: _step == 0
+                ? const ['tutor_walk_in_place', 'tutor_soft_stop']
+                : const [],
+            afterMotion: switch (_step) {
+              2 when _tryAgain => const [],
+              2 when _moved > 0 && _moved < _plan.right => const [
+                  'tutor_bend_pickup',
+                  'tutor_rest'
+                ],
+              2 when _moved == _plan.right => const [
+                  'tutor_talk_gesture',
+                  'tutor_rest'
+                ],
+              2 => const ['tutor_rest'],
+              3 => const ['tutor_laugh', 'tutor_rest'],
+              _ => const []
+            },
+            motionClip: switch (_step) {
+              0 || 1 => 'tutor_point_left',
+              2 when _tryAgain && _counted > 0 =>
+                targetOnLeft ? 'tutor_point_right' : 'tutor_point_left',
+              2 when _tryAgain => 'tutor_point_down',
+              2 when _moved > 0 => 'tutor_receive',
+              2 => 'tutor_encourage',
+              _ => 'tutor_joy'
+            });
       },
     );
   }

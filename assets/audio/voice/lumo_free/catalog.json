@@ -1887,6 +1887,20 @@
       "synthesis_steps": 8,
       "synthesis_speed": 0.98,
       "visemes": "XXXXXXXXXXEEEEEEEEEEEEEEEEEEEEFFEOOFFEEFEEEMMMMEEXXEOEEEEEEMMEEEEEEEEEEEEEEEEEEEEEOEEEEEEEMMEEEEEEEEEEEFEEXXXXXXXXXXX"
+    },
+    "betrachte deine markierung auf dem zahlenstrahl lies ab auf welcher zahl du stehst": {
+      "id": "free_992cfde99c384528",
+      "text": "Betrachte deine Markierung auf dem Zahlenstrahl. Lies ab, auf welcher Zahl du stehst.",
+      "spoken_text": "Betrachte deine Markierung auf dem Zahlenstrahl. Lies ab, auf welcher Zahl du stehst.",
+      "producer_input": "Betrachte deine Markierung auf dem Zahlenstrahl. Lies ab, auf welcher Zahl du stehst.",
+      "ms": 5803,
+      "env": "000000000004711821044696778500087254223301430156542111254211000000037611560000001620882560166322102221100000000000000",
+      "preset": "F2",
+      "style": "warm",
+      "asset_sha256": "4ec6c18fea09a1a3fd2032cd2167b488b028de9f69693578aa81fa000a1ffe22",
+      "synthesis_steps": 8,
+      "synthesis_speed": 0.98,
+      "visemes": "XXXXXXXXXXEEEEEEFFFEEEEEEMEMEEEEMMOOEEEOFEEEEEEEEEEEEAAAEEEEEXXXXXXEEEEEEMMMEEEEEAEEEEEEEEEEEEEEEEEEEEEEEEXXXXXXXXXXX"
     }
   },
   "aliases": {}

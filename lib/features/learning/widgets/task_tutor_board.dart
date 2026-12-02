@@ -148,6 +148,16 @@ class TaskTutorFrame {
           0,
           objectId: 'times-group-$index');
     }
+    if ((state['kind'] == 'numberLine' ||
+            state['representation'] == 'numberLine') &&
+        state['linePosition'] is int) {
+      final position = state['linePosition'] as int;
+      return TaskTutorFrame(
+          'Betrachte deine Markierung auf dem Zahlenstrahl. Lies ab, auf welcher Zahl du stehst.',
+          ['Deine Markierung · $position'],
+          0,
+          objectId: 'number-$position');
+    }
     if (task.parameters['unit'] == 'Schriftliche Division') {
       final match = RegExp(r'^Schriftlich:\s*(\d{3})\s*:\s*([2-9])\s*=\s*\?$')
           .firstMatch(task.prompt);
@@ -278,7 +288,15 @@ class TaskTutorBoard extends StatelessWidget {
                                             frame.objectId != 'learning-task'
                                         ? 'tutor_point_left'
                                         : 'tutor_talk_gesture',
-                                    replay: frame.focus,
+                                    beforeMotion: frame.objectId.startsWith('number-')
+                                        ? const [
+                                            'tutor_jog_in_place',
+                                            'tutor_soft_stop'
+                                          ]
+                                        : const [],
+                                    replay: frame.objectId.startsWith('number-')
+                                        ? frame.items.first.hashCode
+                                        : frame.focus,
                                     line: TutorLine.bridge,
                                     marked: true,
                                     mouth:

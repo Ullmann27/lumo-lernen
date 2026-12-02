@@ -132,10 +132,15 @@ class BabyTutorModelView extends StatefulWidget {
       this.quiet = false,
       this.interactive = true,
       this.motionClip,
+      this.beforeMotion = const [],
+      this.afterMotion = const [],
+      this.targetOnLeft = false,
       this.replay = 0,
       this.fallback,
       this.closeUp = false});
   final String? motionClip;
+  final List<String> beforeMotion, afterMotion;
+  final bool targetOnLeft;
   final int replay;
   final Widget? fallback;
   final double height;
@@ -161,11 +166,48 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   BabyTutorMotion? _skeleton;
   bool _requested = false, _unavailable = false;
   (String?, int, bool)? _current;
+  String? _playing;
+  List<String> _queue = const [];
+  int _queueIndex = 0;
+  void _advanceBody(AnimationStatus status) {
+    if (status != AnimationStatus.completed ||
+        _quiet ||
+        _queueIndex + 1 >= _queue.length) return;
+    if (mounted)
+      setState(() {
+        _queueIndex++;
+        _playBody();
+      });
+  }
+
+  void _playBody() {
+    _playing = _queue[_queueIndex];
+    final clip = _skeleton!.clips[_playing]!;
+    _body.stop();
+    _body.duration = Duration(microseconds: (1000000 * clip.seconds).round());
+    if (_quiet) {
+      _body.value = .46;
+      return;
+    }
+    _body.value = 0;
+    final last = _queueIndex == _queue.length - 1;
+    if (last && _playing!.startsWith('tutor_point_')) {
+      _body.animateTo(.46,
+          duration: _body.duration! * .46, curve: Curves.easeInOut);
+    } else if (last && clip.loop) {
+      _body.repeat();
+    } else {
+      _body.forward();
+    }
+  }
+
   void _syncBody() {
     final name = widget.motionClip;
     if (name == null) {
       _body.stop();
       _current = null;
+      _playing = null;
+      _queue = const [];
       return;
     }
     if (!_requested) {
@@ -183,31 +225,25 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
           });
       });
     }
-    final clip = _skeleton?.clips[name];
+    final asset = _skeleton;
     final current = (name, widget.replay, _quiet);
-    if (clip == null || current == _current) return;
+    if (asset == null || current == _current) return;
     _current = current;
-    _body.stop();
-    _body.duration = Duration(microseconds: (1000000 * clip.seconds).round());
-    if (_quiet) {
-      _body.value = .5;
-    } else {
-      _body.value = 0;
-      if (name.startsWith('tutor_point_')) {
-        _body.animateTo(.46,
-            duration: _body.duration! * .46, curve: Curves.easeInOut);
-      } else if (clip.loop) {
-        _body.repeat();
-      } else {
-        _body.forward();
-      }
+    _queue =
+        _quiet ? [name] : [...widget.beforeMotion, name, ...widget.afterMotion];
+    if (_queue.any((clip) => !asset.clips.containsKey(clip))) {
+      _unavailable = true;
+      return;
     }
+    _queueIndex = 0;
+    _playBody();
   }
 
   final _phase = ValueNotifier<double>(0);
   @override
   void initState() {
     super.initState();
+    _body.addStatusListener(_advanceBody);
     _motion.addListener(() {
       _phase.value = (_motion.value * 144).floor() / 144;
     });
@@ -227,6 +263,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   @override
   void didUpdateWidget(BabyTutorModelView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!listEquals(oldWidget.beforeMotion, widget.beforeMotion) ||
+        !listEquals(oldWidget.afterMotion, widget.afterMotion)) _current = null;
     if (oldWidget.line != TutorLine.right &&
         widget.line == TutorLine.right &&
         !_quiet) {
@@ -320,7 +358,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               _point,
                               celebration: _success,
                               skeleton: _skeleton,
-                              motionClip: widget.motionClip,
+                              motionClip: _playing,
+                              targetOnLeft: widget.targetOnLeft,
                               body: _body),
                           child: const SizedBox.expand()));
                 }),
@@ -342,13 +381,15 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.previousMouth,
       this.closeUp,
       this.point,
-      {this.skeleton,
+      {this.targetOnLeft = false,
+      this.skeleton,
       this.motionClip,
       this.body = const AlwaysStoppedAnimation(0),
       this.celebration = const AlwaysStoppedAnimation(1)})
       : super(
             repaint:
                 Listenable.merge([clock, blend, point, celebration, body]));
+  final bool targetOnLeft;
   final BabyTutorMotion? skeleton;
   final String? motionClip;
   final Animation<double> body;
@@ -399,8 +440,9 @@ class BabyTutorMeshPainter extends CustomPainter {
       } else if (motionClip == null) {
         morph(arm, pointing);
       }
-      morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .92 * pointing);
-      morph(c >= 0 ? 'turnRight' : 'turnLeft', .65 * pointing);
+      final right = (c >= 0) != targetOnLeft;
+      morph(right ? 'gazeRight' : 'gazeLeft', .92 * pointing);
+      morph(right ? 'turnRight' : 'turnLeft', .65 * pointing);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -429,12 +471,16 @@ class BabyTutorMeshPainter extends CustomPainter {
     const frontLight = .68;
     final scale =
         math.min(size.width * .62, size.height * (closeUp ? .43 : .42));
+    final originX = size.width * .40 -
+        (motionClip == 'tutor_walk_in_place'
+            ? size.width * .28 * (1 - body.value)
+            : 0);
     for (var i = 0; i < n; i++) {
       final j = i * 3;
       final x = xyz[j], y = xyz[j + 1], z = xyz[j + 2];
       final xView = c * x + s * z, zView = -s * x + c * z;
       final perspective = 3.9 / (3.9 - zView);
-      sx[i] = size.width * .40 + xView * scale * perspective;
+      sx[i] = originX + xView * scale * perspective;
       sy[i] = size.height * .51 - (y - 1) * scale * perspective;
       sz[i] = zView;
       final nx = c * normals[j] + s * normals[j + 2],
@@ -443,7 +489,7 @@ class BabyTutorMeshPainter extends CustomPainter {
           math.max(0.0, -.38 * nx + .61 * normals[j + 1] + frontLight * nz);
       light[i] = .69 + .38 * diffuse;
     }
-    final ground = Offset(size.width * .40, sy.reduce(math.max));
+    final ground = Offset(originX, sy.reduce(math.max));
     canvas.drawOval(
         Rect.fromCenter(
             center: ground, width: scale * .72, height: scale * .065),
@@ -500,6 +546,7 @@ class BabyTutorMeshPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BabyTutorMeshPainter old) =>
+      old.targetOnLeft != targetOnLeft ||
       old.motionClip != motionClip ||
       old.skeleton != skeleton ||
       old.mesh != mesh ||
