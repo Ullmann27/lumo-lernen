@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/learning/lumo_learning_domain.dart';
+import '../../../widgets/fox/lumo_pointed_object.dart';
 
 /// Small experiments chosen by the actual question. A closed circuit and an
 /// interrupted wire have different outcomes; a calendar remains a cycle. None
@@ -346,7 +347,9 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
     if (!mounted ||
         revision != _previewRevision ||
         _current != 1 ||
-        !widget.enabled) return;
+        !widget.enabled) {
+      return;
+    }
     setState(() {
       _showCondensation = true;
       _message = _explanations[1];
@@ -371,7 +374,10 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
                 child: OutlinedButton.icon(
                   key: ValueKey('water-step-$index'),
                   onPressed: widget.enabled ? () => _choose(index) : null,
-                  icon: Icon(_stations[index].$1),
+                  icon: _current == index && widget.enabled
+                      ? LumoPointedObject(targetId: 'water-step-$index',
+                          reduceMotion: _quiet, child: Icon(_stations[index].$1))
+                      : Icon(_stations[index].$1),
                   label: Text(_stations[index].$2),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(48, 48),

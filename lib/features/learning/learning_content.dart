@@ -152,6 +152,8 @@ class _LearningContentState extends State<LearningContent>
   LumoLearningIdentity? _candidateIdentity;
   String? _candidateNotice;
   TaskWorkspaceInteraction? _workspace;
+  // A passive help-level refresh updates the snapshot, not the child's action.
+  TaskWorkspaceInteraction? _workspaceMethod;
   String? _activeObjectId;
   bool _showHelp = true;
   bool _slow = false;
@@ -801,6 +803,7 @@ class _LearningContentState extends State<LearningContent>
     _listenNotice = null;
     _stage.goHome();
     _workspace = null;
+    _workspaceMethod = null;
     _activeObjectId = null;
     _showHelp = true;
     _slow = false;
@@ -1217,7 +1220,7 @@ class _LearningContentState extends State<LearningContent>
           : null,
       activity: _task.visual.contains('writ') ? 'writing' : 'learning',
       profileGeneration: widget.appState.profileGeneration,
-      stepId: _workspace?.action ?? 'observe',
+      stepId: _workspaceMethod?.action ?? _workspace?.action ?? 'observe',
       objectIds: objectIds,
       explanation: _showHelp && _tutorHint != null
           ? _tutorHint
@@ -1413,10 +1416,18 @@ class _LearningContentState extends State<LearningContent>
         _activeSessionScope != _sessionScope) {
       return;
     }
-    final wasExplaining = _hasWorkspaceExplanation;
+    final wasExplaining = _workspaceMethod != null;
     _workspace = event;
-    _activeObjectId = event.objectId;
-    if (wasExplaining != _hasWorkspaceExplanation) setState(() {});
+    final visible = event.visibleState['objectIds'];
+    final keepFocus = event.action == 'helpStateChanged' &&
+        visible is List && visible.contains(_activeObjectId);
+    if (!keepFocus) {
+      _activeObjectId = event.objectId;
+      _workspaceMethod = event.isHelp && event.action == 'explainLearningWay'
+          ? event
+          : null;
+    }
+    if (wasExplaining != (_workspaceMethod != null)) setState(() {});
     if (event.isHelp && _allowHelp) {
       _requestedHelpLevel = math.max(1, _requestedHelpLevel);
       LumoCompanionRequests.instance.recordLearningEvent(
@@ -1426,21 +1437,18 @@ class _LearningContentState extends State<LearningContent>
     _publishTaskContext(afterPublish: () {
       final ids = _publishedTaskContext?.objectIds ?? const <String>[];
       final objectId =
-          ids.contains(event.objectId) ? event.objectId : 'learning-task';
+          ids.contains(_activeObjectId) ? _activeObjectId! : 'learning-task';
       _coach.present(objectId: objectId);
       if (event.action == 'explainLearningWay' &&
           event.isHelp &&
           _allowHelp &&
           !_answered &&
-          identical(_workspace, event)) {
+          identical(_workspaceMethod, event)) {
         _stage.helpAt(_stageTargetFor(objectId), event.explanation);
         unawaited(_speakTutorHint(event.explanation));
       }
     });
   }
-
-  bool get _hasWorkspaceExplanation =>
-      _workspace?.isHelp == true && _workspace?.action == 'explainLearningWay';
 
   void _repeatCurrentStep({bool slower = false}) {
     if (!_coach.ownsCurrentTask || _sessionFinished) return;
@@ -1598,7 +1606,12 @@ class _LearningContentState extends State<LearningContent>
     // After "Stopp" nothing starts speaking by itself.
     _autoReadTimer?.cancel();
     _cancelCoachMedia();
-    if (mounted) setState(() => _activeObjectId = null);
+    if (mounted) {
+      setState(() {
+        _activeObjectId = null;
+        _workspaceMethod = null;
+      });
+    }
     _coach.present();
   }
 
@@ -1610,6 +1623,7 @@ class _LearningContentState extends State<LearningContent>
     setState(() {
       _showHelp = false;
       _activeObjectId = null;
+      _workspaceMethod = null;
       _aiHelpReply = null;
     });
     // Assistance remains recorded even after the child hides the explanation.
@@ -3689,7 +3703,7 @@ class _LearningContentState extends State<LearningContent>
                               listening: _listening,
                               explaining: !_answered &&
                                   ((_showHelp && _tutorHint != null) ||
-                                      _hasWorkspaceExplanation),
+                                      _workspaceMethod != null),
                               reduceMotion: st.settings.reduceAnimations ||
                                   st.settings.calmMode,
                               voice: st.settings.voiceEnabled &&
