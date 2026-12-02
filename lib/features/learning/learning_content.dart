@@ -864,7 +864,8 @@ class _LearningContentState extends State<LearningContent>
     final twinSource = _allowHelp
         ? _twins.takeFor(_questionNum, lastQuestion: _totalQuestions)
         : null;
-    final twin = _twinFor(twinSource);
+    final openMarbles = widget.appState.takeMarbleWorkshop();
+    final twin = openMarbles ? null : _twinFor(twinSource);
     _isTwin = twin != null;
     _twinSource = twin == null ? null : twinSource;
     _hilfeFolge = null;
@@ -873,7 +874,11 @@ class _LearningContentState extends State<LearningContent>
     _hilfeTitel = null;
     _antwortenSeitMethode = 0;
     // Keep prompt, answer, progress and renderer on the same checked task.
-    _task = _adapter.qualityCheckedTask(twin ?? _nextTask());
+    _task = _adapter.qualityCheckedTask(openMarbles ? const LumoTask(
+      id: 'kugelwerkstatt-tim', grade: 1, subject: 'Mathematik', unit: 'Plus bis 10',
+      prompt: '2 + 2 = ?', choices: ['3','5','4'], answer: '4',
+      explanation: 'Lege die zwei Kugeln von Tim zu den zwei Kugeln von Lumo. Zähle sie einzeln.'
+    ) : twin ?? _nextTask());
     _rememberTask(_task);
     _taskInstance = _adapter.toTaskInstance(
       task: _task,
@@ -1462,6 +1467,10 @@ class _LearningContentState extends State<LearningContent>
         _activeSessionScope != _sessionScope) {
       return;
     }
+    if (event.action == 'openMarbleWorkshop') {
+      _autoReadTimer?.cancel();
+      if (_boardOpen) _closeBoard();
+    }
     final wasExplaining = _workspaceMethod != null;
     final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
     final explicit = event.isHelp && (event.action == 'explainLearningWay' || event.action == 'requestHelp' || event.action == 'revealSyllables');
@@ -1488,12 +1497,10 @@ class _LearningContentState extends State<LearningContent>
           : null;
     }
     if (_boardOpen || wasExplaining != (_workspaceMethod != null)) setState(() {});
-    if (_boardOpen && _allowHelp && !_answered) {
-      final instruction = _boardFrame.instruction;
-      if (explicit || (priorInstruction != null && priorInstruction != instruction)) {
-        if (widget.appState.state.settings.voiceEnabled) unawaited(_speakTutorHint(instruction));
-      }
-    }
+    final boardInstruction = _boardOpen && _allowHelp && !_answered
+        ? _boardFrame.instruction : null;
+    final speakBoard = boardInstruction != null && (explicit ||
+        (priorInstruction != null && priorInstruction != boardInstruction));
     if (event.isHelp && _allowHelp) {
       _requestedHelpLevel = math.max(1, _requestedHelpLevel);
       LumoCompanionRequests.instance.recordLearningEvent(
@@ -1501,6 +1508,10 @@ class _LearningContentState extends State<LearningContent>
           context: _publishedTaskContext);
     }
     _publishTaskContext(afterPublish: () {
+      if (speakBoard && _boardOpen && !_answered && _boardFrame.instruction == boardInstruction &&
+          widget.appState.state.settings.voiceEnabled) {
+        unawaited(_speakTutorHint(boardInstruction));
+      }
       final ids = _publishedTaskContext?.objectIds ?? const <String>[];
       final objectId =
           ids.contains(_activeObjectId) ? _activeObjectId! : 'learning-task';
@@ -4099,6 +4110,7 @@ class _LearningContentState extends State<LearningContent>
                                   task: _taskInstance,
                                   allowRetry: _allowHelp,
                                   offerLearningWayTransfer: _allowHelp,
+                                  workshopVoice: _foreground && _routeVisible && st.settings.voiceEnabled ? _voice : null,
                                   animatePrompt: true,
                                   onInteraction: _workspaceChanged,
                                   requestedHelpLevel:

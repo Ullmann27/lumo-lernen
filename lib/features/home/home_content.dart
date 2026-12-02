@@ -95,6 +95,12 @@ class HomeContent extends StatelessWidget {
             trailing:IconButton(tooltip:'Schließen',onPressed:()=>Navigator.pop(sheet),icon:const Icon(Icons.close))),
           Expanded(child: ListView(key:ValueKey(subject),children:[
             if(subject == null) ...[
+              if (appState.state.grade == 1)
+                ListTile(key: const ValueKey('tutor-marble-workshop'),
+                  leading: const Icon(Icons.bubble_chart_outlined),
+                  title: const Text('Kugelwerkstatt mit Tim'),
+                  subtitle: const Text('Zwei Kugeln rollen und zusammenzählen'),
+                  onTap: () => Navigator.pop(sheet,(subject:'',unit:'Plus bis 10'))),
               for(final name in subjects) ListTile(title:Text(name),trailing:const Icon(Icons.chevron_right),
                 key:ValueKey('tutor-subject-$name'),onTap:()=>update(()=>subject=name)),
               ListTile(key:const ValueKey('tutor-bridge-lab'),title:const Text('Zehnerbrücke im Lernlabor'),
@@ -110,7 +116,10 @@ class HomeContent extends StatelessWidget {
       }),
     );
     if (!context.mounted || result == null) return;
-    if (result.subject.isEmpty) {
+    if (result.subject.isEmpty && result.unit == 'Plus bis 10') {
+      appState.requestMarbleWorkshop();
+      _startPractice('Mathematik',unit: result.unit);
+    } else if (result.subject.isEmpty) {
       _open(context,BabyTutorLesson(appState:appState));
     } else {
       _startPractice(result.subject,unit:result.unit);

@@ -41,7 +41,9 @@ class LumoVoice {
   AudioPlayer? _player;
   StreamSubscription<void>? _doneSubscription;
   StreamSubscription<Duration>? _positionSubscription;
-  Duration _mediaPosition = Duration.zero;
+  final ValueNotifier<Duration> playbackPosition = ValueNotifier(Duration.zero);
+  Duration get _mediaPosition => playbackPosition.value;
+  set _mediaPosition(Duration position) => playbackPosition.value = position;
   Duration _mediaDuration = Duration.zero;
   bool _audibilityPending = false;
   LumoSpeechCancellation? _pendingRequest;

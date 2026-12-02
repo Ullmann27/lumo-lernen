@@ -318,6 +318,15 @@ class LearningProfileAction {
 }
 
 class LumoAppState extends ChangeNotifier {
+  bool _openMarbleWorkshop = false;
+  void requestMarbleWorkshop() => _openMarbleWorkshop = true;
+  bool takeMarbleWorkshop() {
+    final requested = _openMarbleWorkshop;
+    _openMarbleWorkshop = false;
+    return requested && state.grade == 1 && state.subject == 'Mathematik' &&
+        state.unit == 'Plus bis 10' && state.sessionKind == LumoSessionKind.quickPractice;
+  }
+
   LumoAppState(
       {RewardWalletRepository? walletRepository,
       LearningProfileEngine? learningProfile,

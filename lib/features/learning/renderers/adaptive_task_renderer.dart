@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/app_theme.dart';
 import '../../../core/data_chart_exercise.dart';
+import '../../../core/lumo_voice.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_answer_crystal.dart';
@@ -41,7 +42,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
   const AdaptiveTaskRenderer({
     super.key,
     required this.task,
-    this.onAnswered,
+    this.onAnswered, this.workshopVoice,
     this.onWritingSubmitted,
     this.onShapeTraced,
     this.onWritingPraise,
@@ -66,6 +67,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
 
   /// Speaks Lumo's praise after a real writing attempt (voice permitting).
   final ValueChanged<String>? onWritingPraise;
+  final LumoVoice? workshopVoice;
   final bool allowRetry;
   final bool offerLearningWayTransfer;
   final bool animatePrompt;
@@ -103,6 +105,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   int _helpPresses = 0;
   (String, String)? _otherHelp;
   bool _workspaceHelpUsed = false;
+  bool _marbleOpen = false;
   String? _workspaceExplanation;
   String? _workspaceKind;
   Map<String, Object?> _workspaceState = const {};
@@ -124,6 +127,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
       _helpPresses = 0;
       _otherHelp = null;
       _workspaceHelpUsed = false;
+      _marbleOpen = false;
       _workspaceExplanation = null;
       _workspaceKind = null;
       _workspaceState = const {};
@@ -367,6 +371,11 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                     solved: _solved,
                   ),
                   enabled: !_solved,
+                  workshopVoice: widget.workshopVoice,
+                  marbleOpen: _marbleOpen,
+                  onMarbleVisibility: (open) => setState(() => _marbleOpen = open),
+                  onMarbleAnswer: (answer) => _pick(task.options.firstWhere(
+                    (option) => '${option.payload ?? option.label}' == '$answer')),
                   helpLevel: _helpLevel,
                   reduceMotion: widget.reduceMotion,
                   showSolution: _solved,
@@ -524,13 +533,16 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
             simpleVisual && shortViewport ? 620.0 : (simpleVisual ? 760.0 : 1260.0);
         final wide = constraints.maxWidth >= wideThreshold &&
             MediaQuery.textScalerOf(context).scale(1) <= 1.25;
-        if (wide) {
+        final data = task.visualPayload.data;
+        final marbleLayout = widget.allowRetry && task.parameters['grade'] == 1 &&
+            data['operation'] == 'addition' && data['left'] is int && data['right'] is int &&
+            (data['left'] as int) + (data['right'] as int) <= 10;
+        if (wide && !marbleLayout) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: questionCard),
-              const SizedBox(width: 16),
-              Expanded(child: answerPanel),
+              if (!_marbleOpen) ...[const SizedBox(width: 16), Expanded(child: answerPanel)],
             ],
           );
         }
@@ -542,8 +554,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             questionCard,
-            SizedBox(height: verticalGap),
-            answerPanel,
+            if (!_marbleOpen) ...[SizedBox(height: verticalGap), answerPanel],
           ],
         );
       },

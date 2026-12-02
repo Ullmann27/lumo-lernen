@@ -4,6 +4,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/lumo_voice.dart';
+import '../../../core/lumo_voice_clips.dart';
+import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
+import '../../../widgets/baby_tutor/baby_tutor_mesh.dart';
 import '../../../widgets/fox/lumo_animated_fox.dart';
 import '../../../widgets/fox/lumo_pointed_object.dart';
 
@@ -18,44 +21,69 @@ class LumoMarbleTutor extends StatefulWidget {
     this.reduceMotion = false,
     this.slow = false,
     this.voice,
+    this.answers,
+    this.onAnswer,
+    this.onOpen,
+    this.onClose,
+    this.initiallyOpen = false,
   });
 
   final LumoMarblePlan plan;
   final bool enabled, reduceMotion, slow;
   final LumoVoice? voice;
+  final List<int>? answers;
+  final ValueChanged<int>? onAnswer;
+  final VoidCallback? onOpen, onClose;
+  final bool initiallyOpen;
 
   @override
   State<LumoMarbleTutor> createState() => _LumoMarbleTutorState();
 }
 
-class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
+class _LumoMarbleTutorState extends State<LumoMarbleTutor>
+    with WidgetsBindingObserver {
   static const _ice = Color(0xff9af0ff);
   static const _sand = Color(0xffffd675);
   static const _ink = Color(0xfff1f7ff);
   static const _muted = Color(0xffa9c5e1);
 
+  final _stageKey = GlobalKey();
   int _step = -1;
-  int _moved = 0;
+  final _given = <int>{};
+  int get _moved => _given.length;
+  int _counted = 0, _performance = 0;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    if (widget.initiallyOpen && widget.enabled) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.enabled) _go(0);
+      });
+    }
+  }
+
   bool _tryAgain = false;
   int? _request;
   LumoVoice? _speech;
 
   LumoMarblePlan get _plan => widget.plan;
   String get _caption => switch (_step) {
-    0 => _plan.opening,
-    1 => _plan.arrival,
-    2 when _moved < _plan.right => _plan.handover,
-    2 when _tryAgain => _plan.hint,
-    2 => _plan.question,
-    3 => _plan.solution,
-    _ => '',
-  };
+        0 => _plan.opening,
+        1 => _plan.arrival,
+        2 when _moved < _plan.right => _plan.handover,
+        2 when _tryAgain => _plan.hint,
+        2 => _plan.question,
+        3 => _plan.solution,
+        _ => '',
+      };
 
-  void _say() {
+  void _say({bool slower = false}) {
     final speech = widget.voice;
     if (speech == null || !speech.isEnabled || _caption.isEmpty) return;
     final before = speech.requestRevision;
-    final playing = speech.speak(_caption, speedFactor: widget.slow ? .8 : 1);
+    final playing =
+        speech.speak(_caption, speedFactor: widget.slow || slower ? .8 : 1);
     final after = speech.requestRevision;
     if (before != after) {
       _request = after;
@@ -75,18 +103,44 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
   }
 
   void _go(int step) {
+    if (step < 0 && _step >= 0) widget.onClose?.call();
+    if (step == 0 && _step < 0) widget.onOpen?.call();
     _stopOwnAudio();
     setState(() {
+      _performance++;
       _step = step;
       _tryAgain = false;
-      if (step < 1) _moved = 0;
+      if (step < 1) {
+        _given.clear();
+        _counted = 0;
+      }
     });
     if (step >= 0) _say();
+    if (step == 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final stage = _stageKey.currentContext;
+        if (stage == null || !mounted || _step < 0) return;
+        Scrollable.ensureVisible(stage,
+            alignment: .28,
+            duration:
+                widget.reduceMotion || MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic);
+      });
+    }
   }
 
-  void _give() {
+  void _give([int? selected]) {
     if (_step != 2 || _moved >= _plan.right) return;
-    setState(() => _moved++);
+    final id = selected ??
+        List.generate(_plan.right, (i) => i)
+            .firstWhere((i) => !_given.contains(i));
+    if (_given.contains(id)) return;
+    setState(() {
+      _given.add(id);
+      _performance++;
+    });
     if (_moved == _plan.right) {
       _stopOwnAudio();
       _say();
@@ -94,11 +148,16 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
   }
 
   void _guess(int answer) {
+    widget.onAnswer?.call(answer);
     if (answer == _plan.total) {
       _go(3);
     } else {
       _stopOwnAudio();
-      setState(() => _tryAgain = true);
+      setState(() {
+        _tryAgain = true;
+        _counted = 0;
+        _performance++;
+      });
       _say();
     }
   }
@@ -106,19 +165,25 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
   @override
   void didUpdateWidget(covariant LumoMarbleTutor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.enabled ||
+    if (oldWidget.voice != widget.voice) _stopOwnAudio();
+    if ((!widget.enabled && oldWidget.enabled && _step != 3) ||
         oldWidget.plan.left != _plan.left ||
-        oldWidget.plan.right != _plan.right ||
-        oldWidget.voice != widget.voice) {
+        oldWidget.plan.right != _plan.right) {
       _stopOwnAudio();
       _step = -1;
-      _moved = 0;
+      _given.clear();
       _tryAgain = false;
     }
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _stopOwnAudio();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _stopOwnAudio();
     super.dispose();
   }
@@ -130,8 +195,8 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
       milliseconds: calm
           ? 0
           : widget.slow
-          ? 690
-          : 410,
+              ? 690
+              : 410,
     );
     return Padding(
       padding: const EdgeInsets.only(top: 10),
@@ -182,7 +247,12 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
                       ],
                     ),
                     Text(
-                      'LUMO LERNCOACH   ·   ${_step + 1} / 4',
+                      [
+                        'Meine Kugeln',
+                        'Tim kommt dazu',
+                        'Kugeln übergeben und zählen',
+                        'Geschafft'
+                      ][_step],
                       style: const TextStyle(
                         color: _ice,
                         fontWeight: FontWeight.w800,
@@ -190,7 +260,8 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    _stage(context, calm, duration),
+                    KeyedSubtree(
+                        key: _stageKey, child: _stage(context, calm, duration)),
                     const SizedBox(height: 9),
                     _board(calm),
                     const SizedBox(height: 12),
@@ -220,24 +291,30 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
                         if (_step == 2 && _moved < _plan.right)
                           FilledButton.icon(
                             key: const ValueKey('marble-tutor-give'),
-                            onPressed: _give,
+                            onPressed: () => _give(),
                             icon: const Icon(Icons.arrow_back_rounded),
                             label: const Text('Eine Kugel geben'),
                           ),
                         if (_step == 2 && _moved == _plan.right)
-                          for (final answer in _plan.choices)
+                          for (final answer in widget.answers ?? _plan.choices)
                             FilledButton(
                               key: ValueKey('marble-tutor-answer-$answer'),
                               onPressed: () => _guess(answer),
                               child: Text('$answer Kugeln'),
                             ),
+                        if (_tryAgain && _counted < _plan.total)
+                          OutlinedButton.icon(
+                              key: const ValueKey('marble-tutor-count'),
+                              onPressed: () => setState(() => _counted++),
+                              icon: const Icon(Icons.touch_app),
+                              label: const Text('Eine Kugel zählen')),
                         if (_step == 3)
                           FilledButton.icon(
                             onPressed: () => _go(-1),
                             icon: const Icon(Icons.check),
                             label: const Text('Zurück zur Aufgabe'),
                           ),
-                        if (_step > 0)
+                        if (_step > 0 && widget.enabled)
                           TextButton.icon(
                             key: const ValueKey('marble-tutor-restart'),
                             onPressed: () => _go(0),
@@ -248,10 +325,11 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
                           TextButton.icon(
                             onPressed: () {
                               _stopOwnAudio();
-                              _say();
+                              setState(() => _performance++);
+                              _say(slower: true);
                             },
                             icon: const Icon(Icons.volume_up_outlined),
-                            label: const Text('Anhören'),
+                            label: const Text('Noch einmal'),
                           ),
                       ],
                     ),
@@ -310,153 +388,205 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor> {
     BuildContext context,
     bool calm,
     Duration duration,
-  ) => LayoutBuilder(
-    builder: (context, constraints) {
-      const height = 172.0;
-      final width = constraints.maxWidth;
-      final diameter = math.min(20.0, math.max(12.0, (width - 20) / 13));
-      double leftSlot(int i) => 8 + (i % 5) * (diameter + 3);
-      double rightSlot(int i) =>
-          width - 8 - diameter - (i % 5) * (diameter + 3);
-      double row(int i) => 118 + (i ~/ 5) * 24.0;
-      return SizedBox(
-        height: height,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0xff112c4b),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Stack(
-            clipBehavior: Clip.hardEdge,
-            children: [
-              Positioned(
-                top: 0,
-                left: 3,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: calm ? 0 : -22, end: 0),
-                  duration: duration,
-                  builder: (context, offset, _) => Transform.translate(
-                    offset: Offset(offset, 0),
-                    child: _actor(calm, offset.abs() > .1),
-                  ),
-                ),
+  ) =>
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final height = constraints.maxWidth < 390 ? 245.0 : 274.0;
+          final actorHeight = height - 90;
+          final width = constraints.maxWidth;
+          final diameter = math.min(20.0, math.max(12.0, (width - 20) / 13));
+          double leftSlot(int i) => 8 + (i % 5) * (diameter + 3);
+          double rightSlot(int i) =>
+              width - 8 - diameter - (i % 5) * (diameter + 3);
+          double row(int i) => height - 56 + (i ~/ 5) * 25.0;
+          return SizedBox(
+            height: height,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xff112c4b),
+                borderRadius: BorderRadius.circular(14),
               ),
-              if (_step > 0)
-                Positioned(
-                  top: 2,
-                  right: 12,
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: calm ? 0 : 35, end: 0),
-                    duration: duration,
-                    builder: (context, offset, child) => Transform.translate(
-                      offset: Offset(offset, 0),
-                      child: child,
-                    ),
-                    child: const Semantics(
-                      label: 'Tim, LUMOs Freund',
-                      child: CustomPaint(
-                        size: Size(84, 100),
-                        painter: _TimPainter(),
+              child: Stack(
+                clipBehavior: Clip.hardEdge,
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 3,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: calm ? 0 : -48, end: 0),
+                      duration: calm
+                          ? Duration.zero
+                          : const Duration(milliseconds: 1440),
+                      builder: (context, offset, _) => Transform.translate(
+                        offset: Offset(offset, 0),
+                        child: SizedBox(
+                            width: math.min(width * .55, actorHeight * 1.15),
+                            height: actorHeight,
+                            child:
+                                _actor(calm, offset.abs() > .1, actorHeight)),
                       ),
                     ),
                   ),
-                ),
-              const Positioned(
-                left: 16,
-                top: 101,
-                child: Text(
-                  'LUMO',
-                  style: TextStyle(color: _ice, fontWeight: FontWeight.w900),
-                ),
-              ),
-              if (_step > 0)
-                const Positioned(
-                  right: 20,
-                  top: 101,
-                  child: Text(
-                    'TIM',
-                    style: TextStyle(color: _sand, fontWeight: FontWeight.w900),
-                  ),
-                ),
-              for (var i = 0; i < _plan.left; i++)
-                Positioned(
-                  key: ValueKey('marble-tutor-owned-$i'),
-                  left: leftSlot(i),
-                  top: row(i),
-                  child: _marble(diameter, _ice),
-                ),
-              if (_step > 0)
-                for (var i = 0; i < _plan.right; i++)
-                  AnimatedPositioned(
-                    key: ValueKey('marble-tutor-tim-$i'),
-                    duration: duration,
-                    curve: Curves.easeInOutCubic,
-                    top: i < _moved ? row(_plan.left + i) : row(i),
-                    left: i < _moved ? leftSlot(_plan.left + i) : rightSlot(i),
-                    child: _marble(diameter, _sand),
-                  ),
-              if (_step == 2 && _moved < _plan.right)
-                Positioned(
-                  key: const ValueKey('marble-tutor-tim-touch'),
-                  left: width / 2,
-                  right: 0,
-                  top: 114,
-                  bottom: 0,
-                  child: ExcludeSemantics(
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: _give,
+                  if (_step > 0)
+                    Positioned(
+                      top: actorHeight - 108,
+                      right: 12,
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: calm ? 0 : 35, end: 0),
+                        duration: duration,
+                        builder: (context, offset, child) =>
+                            Transform.translate(
+                          offset: Offset(offset, 0),
+                          child: child,
+                        ),
+                        child: Semantics(
+                          label: 'Tim, LUMOs Freund',
+                          child: CustomPaint(
+                            size: Size(84, 100),
+                            painter: _TimPainter(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  Positioned(
+                    left: 16,
+                    top: actorHeight + 2,
+                    child: const Text(
+                      'LUMO',
+                      style:
+                          TextStyle(color: _ice, fontWeight: FontWeight.w900),
                     ),
                   ),
-                ),
-            ],
-          ),
-        ),
+                  if (_step > 0)
+                    Positioned(
+                      right: 20,
+                      top: actorHeight + 2,
+                      child: const Text(
+                        'TIM',
+                        style: TextStyle(
+                            color: _sand, fontWeight: FontWeight.w900),
+                      ),
+                    ),
+                  for (var i = 0; i < _plan.left; i++)
+                    Positioned(
+                      key: ValueKey('marble-tutor-owned-$i'),
+                      left: leftSlot(i),
+                      top: row(i),
+                      child: _marble(diameter, _ice, i),
+                    ),
+                  if (_step > 0)
+                    for (var i = 0; i < _plan.right; i++)
+                      AnimatedPositioned(
+                        key: ValueKey('marble-tutor-tim-$i'),
+                        duration: duration,
+                        curve: Curves.easeInOutCubic,
+                        top: _given.contains(i) ? row(_plan.left + i) : row(i),
+                        left: _given.contains(i)
+                            ? leftSlot(_plan.left + i)
+                            : rightSlot(i),
+                        child: Semantics(
+                            button: _step == 2 && !_given.contains(i),
+                            label: 'Tims Kugel ${i + 1}',
+                            child: GestureDetector(
+                                key: ValueKey('marble-tutor-ball-$i'),
+                                onTap: _step == 2 && !_given.contains(i)
+                                    ? () => _give(i)
+                                    : null,
+                                child:
+                                    _marble(diameter, _sand, _plan.left + i))),
+                      ),
+                ],
+              ),
+            ),
+          );
+        },
       );
-    },
-  );
 
-  Widget _actor(bool calm, bool moving) {
+  Widget _actor(bool calm, bool moving, double height) {
     final voice = widget.voice;
     return AnimatedBuilder(
       animation: Listenable.merge([
-        if (voice != null) ...[voice.mediaAudibility, voice.clipMouth],
+        if (voice != null) ...[
+          voice.playbackPosition,
+          voice.mediaAudibility,
+          voice.clipMouth,
+          voice.status
+        ],
       ]),
       builder: (context, _) {
-        final speaking =
-            voice != null &&
+        final speaking = voice != null &&
             _request != null &&
             voice.playbackRequestRevision == _request &&
+            voice.requestRevision == _request &&
+            voice.status.value == VoiceStatus.speaking &&
             voice.mediaAudibility.value;
-        return LumoAnimatedFox(
-          size: 98,
+        final fallback = LumoAnimatedFox(
+          size: height * .9,
           moving: moving,
           reducedMotion: calm,
           conversationPerformance: true,
           expression: _step == 3
               ? LumoFoxExpression.celebrate
               : _step < 1
-              ? LumoFoxExpression.greet
-              : LumoFoxExpression.explain,
+                  ? LumoFoxExpression.greet
+                  : LumoFoxExpression.explain,
           mouthOverride: speaking && !calm ? voice.clipMouth.value ?? 0 : 0,
         );
+        final clip = speaking && voice.identity == LumoVoiceIdentity.freeOffline
+            ? LumoVoiceClips.freeLookup(_caption)
+            : null;
+        return BabyTutorModelView(
+            height: height,
+            quiet: calm,
+            interactive: false,
+            fallback: fallback,
+            replay: _performance,
+            closeUp: true,
+            marked: _step < 3,
+            line: _step == 3 ? TutorLine.right : TutorLine.bridge,
+            mouth: clip?.visemeAt(voice!.mediaPosition) ?? 'rest',
+            motionClip: moving
+                ? 'tutor_walk_in_place'
+                : switch (_step) {
+                    0 => 'tutor_point_down',
+                    1 => 'tutor_point_right',
+                    2 when _tryAgain => 'tutor_point_down',
+                    2 when _moved > 0 => 'tutor_receive',
+                    2 => 'tutor_encourage',
+                    _ => 'tutor_joy'
+                  });
       },
     );
   }
 
-  Widget _marble(double diameter, Color glow) => ExcludeSemantics(
-    child: Container(
-      width: diameter,
-      height: diameter,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          center: const Alignment(-.36, -.44),
-          colors: [Colors.white, glow, Color.lerp(glow, Colors.black, .66)!],
+  Widget _marble(double diameter, Color glow, int slot) => ExcludeSemantics(
+        child: Container(
+          width: diameter,
+          height: diameter,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: _tryAgain && slot < _counted
+                ? Border.all(color: _sand, width: 3)
+                : null,
+            gradient: RadialGradient(
+              center: const Alignment(-.36, -.44),
+              colors: [
+                Colors.white,
+                glow,
+                Color.lerp(glow, Colors.black, .66)!
+              ],
+            ),
+          ),
+          child: _tryAgain && slot < _counted
+              ? Text('${slot + 1}',
+                  style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold))
+              : null,
         ),
-      ),
-    ),
-  );
+      );
 }
 
 class _TimPainter extends CustomPainter {

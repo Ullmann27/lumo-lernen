@@ -118,6 +118,7 @@ Future<LumoAppState> _open(
   int stars = 0,
   Size size = const Size(1000, 1400),
   int? taskSeed,
+  bool openMarbles = false,
 }) async {
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -141,6 +142,7 @@ Future<LumoAppState> _open(
       testLevel: 0,
     ));
   });
+  if (openMarbles) app.requestMarbleWorkshop();
   await tester.pumpWidget(MaterialApp(
       home: Scaffold(
           body: LearningContent(
@@ -260,6 +262,56 @@ void main() {
   });
   tearDown(() => LumoVoice.instance.isEnabled = true);
 
+  for (final width in [360.0, 690.0]) {
+    testWidgets('Kugelwerkstatt submits real attempts and survives resize at $width dp', (tester) async {
+      final app = await _open(tester,openMarbles: true,size: Size(width,860));
+      final start = _renderer(tester).task;
+      expect(start.prompt,'2 + 2 = ?');
+      Finder key(String name) => find.byKey(ValueKey('marble-tutor-$name'));
+      Future<void> tap(String name) async {
+        await tester.ensureVisible(key(name));
+        await tester.pump();
+        await tester.tap(key(name));
+        await _settle(tester,2);
+      }
+      expect(key('close'),findsOneWidget);
+      await tap('next');
+      await tap('next');
+      await tap('ball-1');
+      expect(key('answer-4'),findsNothing);
+      await tester.binding.setSurfaceSize(Size(width == 360 ? 690 : 360, 800));
+      await tester.pump();
+      await tap('ball-0');
+      await tap('answer-3');
+      expect(key('count'),findsOneWidget);
+      expect(find.text('2 + 2 = 4'),findsNothing);
+      await tap('count');
+      await tap('answer-4');
+      expect(tester.widget<Text>(key('board')).data,'2 + 2 = 4');
+      await _drain(tester,app);
+      await tap('close');
+      await _next(tester);
+      expect(_renderer(tester).task.taskInstanceId,isNot(start.taskInstanceId));
+      expect(find.text('2 + 2 = 4'),findsNothing);
+    });
+  }
+
+  for (final example in [(1,'Deutsch','Silben'), (2,'Mathematik','Einmaleins'),
+      (3,'Sachunterricht','Wasserkreislauf'),(4,'Mathematik','Schriftliche Division')]) {
+    testWidgets('Teaching board uses real task and target in class ${example.$1}', (tester) async {
+      await _open(tester,grade:example.$1,subject:example.$2,unit:example.$3,taskSeed:1);
+      final current = _renderer(tester).task;
+      await _tapControl(tester,find.widgetWithText(OutlinedButton,'Hilf mir'));
+      await _settle(tester);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tutor-board-prompt'))).data,current.prompt);
+      expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
+          (w.key as ValueKey<String>).value.startsWith('tutor-target-')),findsOneWidget);
+      final close = find.byTooltip('Tafel schließen');
+      await _tapControl(tester,close);
+      expect(_renderer(tester).task.taskInstanceId,current.taskInstanceId);
+    });
+  }
+
   testWidgets('regular maths keeps one primary help and reveals its other learning paths',
       (tester) async {
     await _open(tester);
@@ -333,7 +385,7 @@ void main() {
     await _tapControl(tester, explanation);
     await _settle(tester);
     expect(find.text('Schau mit mir'), findsOneWidget);
-    expect(voice.spoken.any((text) => text.contains('Steine gehören')), isTrue);
+    expect(voice.spoken.any((text) => text.contains('Steine gehören')), isTrue, reason: voice.spoken.join(' | '));
     await _tap(tester, _rightOption(renderer.task));
     final transfer = find.byKey(const ValueKey('learning-way-transfer'));
     await _tapControl(tester, transfer);

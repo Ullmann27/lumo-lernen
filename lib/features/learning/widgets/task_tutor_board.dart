@@ -220,6 +220,7 @@ class TaskTutorBoard extends StatelessWidget {
                           child: AnimatedBuilder(
                               animation: Listenable.merge([
                                 if (voice != null) ...[
+                                  voice!.playbackPosition,
                                   voice!.clipMouth,
                                   voice!.status,
                                   voice!.mediaAudibility
@@ -240,6 +241,10 @@ class TaskTutorBoard extends StatelessWidget {
                                 return BabyTutorModelView(
                                     height: size * 1.25,
                                     closeUp: true,
+                                    motionClip: frame.items.length > 1
+                                        ? 'tutor_point_right'
+                                        : 'tutor_talk_gesture',
+                                    replay: frame.focus,
                                     line: TutorLine.bridge,
                                     marked: true,
                                     mouth:

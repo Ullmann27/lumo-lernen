@@ -73,7 +73,7 @@ class InteractiveTaskWorkspace extends StatefulWidget {
     super.key,
     required this.task,
     this.fallback,
-    this.onInteraction,
+    this.onInteraction, this.workshopVoice, this.onMarbleAnswer, this.onMarbleVisibility, this.marbleOpen = false,
     this.enabled = true,
     this.reduceMotion = false,
     this.helpLevel = 0,
@@ -83,6 +83,10 @@ class InteractiveTaskWorkspace extends StatefulWidget {
     this.replaySerial = 0,
   });
 
+  final bool marbleOpen;
+  final ValueChanged<bool>? onMarbleVisibility;
+  final LumoVoice? workshopVoice;
+  final ValueChanged<int>? onMarbleAnswer;
   final TaskInstance task;
   final Widget? fallback;
   final ValueChanged<TaskWorkspaceInteraction>? onInteraction;
@@ -509,6 +513,9 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         final inFrame = math.min(10, start + _moved);
         final rest = start + addend - inFrame;
         if (_moved == 0) {
+          if (start + addend < 10 && widget.helpLevel > 0) {
+            return 'Im Feld liegen $start Steine. Lege die $addend Steine aus dem Vorrat einzeln dazu.';
+          }
           return widget.helpLevel > 0
               ? 'Im Zehnerfeld liegen $start Steine. '
                   '${10 - start} Plätze sind frei. '
@@ -721,16 +728,26 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                       isHelp: true)
                   : null,
             ),
-          content,
+          if (!widget.marbleOpen) content,
           if (marblePlan != null)
             LumoMarbleTutor(
               key: ValueKey('marble-tutor-${widget.task.taskInstanceId}'),
               plan: marblePlan,
-              voice: LumoVoice.instance,
+              voice: widget.workshopVoice,
+              initiallyOpen: widget.task.parameters['legacyId'] == 'kugelwerkstatt-tim',
+              answers: [for (final option in widget.task.options)
+                if (int.tryParse('${option.payload ?? option.label}') case final int answer) answer],
+              onAnswer: widget.onMarbleAnswer,
+              onOpen: () {
+                widget.onMarbleVisibility?.call(true);
+                _emit('openMarbleWorkshop', 'task-workspace', isHelp: true);
+              },
+              onClose: () => widget.onMarbleVisibility?.call(false),
               enabled: widget.enabled,
               reduceMotion: _quiet,
               slow: _slow,
             ),
+          if (!widget.marbleOpen)
           if (MathFilmPlan.forTask(widget.task) case final film?)
             MathExplanationFilm(
                 key: ValueKey('film-${widget.task.taskInstanceId}'),
@@ -740,7 +757,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                 slow: _slow,
                 onExplore: () => _emit('playMathExplanation', 'task-workspace',
                     isHelp: true)),
-          if (_model.kind != _WorkspaceKind.evidence || _unfolded) ...[
+          if (!widget.marbleOpen && (_model.kind != _WorkspaceKind.evidence || _unfolded)) ...[
             const SizedBox(height: 10),
             if (_model.kind != _WorkspaceKind.water)
               Semantics(

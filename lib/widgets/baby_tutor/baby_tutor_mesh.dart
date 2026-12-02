@@ -6,7 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../fox/lumo_animated_fox.dart';
 import 'baby_tutor_audio.dart';
+import 'baby_tutor_motion.dart';
 
 class BabyTutorMesh {
   BabyTutorMesh._(this.xyz, this.faces, this.materials, this.morphs,
@@ -129,7 +131,13 @@ class BabyTutorModelView extends StatefulWidget {
       this.marked = false,
       this.quiet = false,
       this.interactive = true,
+      this.motionClip,
+      this.replay = 0,
+      this.fallback,
       this.closeUp = false});
+  final String? motionClip;
+  final int replay;
+  final Widget? fallback;
   final double height;
   final TutorLine line;
   final String mouth;
@@ -149,6 +157,50 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       vsync: this, duration: const Duration(milliseconds: 240));
   late final _success = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 960), value: 1);
+  late final _body = AnimationController(vsync: this);
+  BabyTutorMotion? _skeleton;
+  bool _requested = false, _unavailable = false;
+  (String?, int, bool)? _current;
+  void _syncBody() {
+    final name = widget.motionClip;
+    if (name == null) {
+      _body.stop();
+      _current = null;
+      return;
+    }
+    if (!_requested) {
+      _requested = true;
+      BabyTutorMotion.load().then((data) {
+        if (mounted)
+          setState(() {
+            _skeleton = data;
+            _syncBody();
+          });
+      }, onError: (Object error) {
+        if (mounted)
+          setState(() {
+            _unavailable = true;
+          });
+      });
+    }
+    final clip = _skeleton?.clips[name];
+    final current = (name, widget.replay, _quiet);
+    if (clip == null || current == _current) return;
+    _current = current;
+    _body.stop();
+    _body.duration = Duration(microseconds: (1000000 * clip.seconds).round());
+    if (_quiet) {
+      _body.value = .5;
+    } else {
+      _body.value = 0;
+      if (clip.loop) {
+        _body.repeat();
+      } else {
+        _body.forward();
+      }
+    }
+  }
+
   final _phase = ValueNotifier<double>(0);
   @override
   void initState() {
@@ -189,6 +241,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   }
 
   void _sync() {
+    _syncBody();
     final target = widget.marked &&
             (widget.line == TutorLine.bridge ||
                 widget.line == TutorLine.rest ||
@@ -200,7 +253,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     } else if (_point.value != target) {
       _point.animateTo(target, curve: Curves.easeOutCubic);
     }
-    if (_quiet || !widget.interactive) {
+    if (_quiet || (!widget.interactive && widget.motionClip == null)) {
       _motion.stop();
       _motion.value = 0;
     } else if (!_motion.isAnimating) {
@@ -210,6 +263,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
 
   @override
   void dispose() {
+    _body.dispose();
     _success.dispose();
     _point.dispose();
     _motion.dispose();
@@ -234,12 +288,19 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
             child: FutureBuilder<BabyTutorMesh>(
                 future: BabyTutorMesh.load(),
                 builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return const Center(
-                        child: Icon(Icons.view_in_ar_outlined,
-                            semanticLabel: '3D-Modell nicht verfügbar'));
+                  if (snapshot.hasError ||
+                      _unavailable ||
+                      !snapshot.hasData ||
+                      (widget.motionClip != null && _skeleton == null)) {
+                    return widget.fallback ??
+                        Center(
+                            child: LumoAnimatedFox(
+                              moving: false,
+                                size: widget.height * .82,
+                                reducedMotion: _quiet,
+                                mouthOverride: 0,
+                                conversationPerformance: true));
                   }
-                  if (!snapshot.hasData) return const SizedBox.expand();
                   return RepaintBoundary(
                       child: CustomPaint(
                           painter: BabyTutorMeshPainter(
@@ -254,7 +315,10 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               _previousMouth,
                               widget.closeUp,
                               _point,
-                              celebration: _success),
+                              celebration: _success,
+                              skeleton: _skeleton,
+                              motionClip: widget.motionClip,
+                              body: _body),
                           child: const SizedBox.expand()));
                 }),
           ),
@@ -275,8 +339,16 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.previousMouth,
       this.closeUp,
       this.point,
-      {this.celebration = const AlwaysStoppedAnimation(1)})
-      : super(repaint: Listenable.merge([clock, blend, point, celebration]));
+      {this.skeleton,
+      this.motionClip,
+      this.body = const AlwaysStoppedAnimation(0),
+      this.celebration = const AlwaysStoppedAnimation(1)})
+      : super(
+            repaint:
+                Listenable.merge([clock, blend, point, celebration, body]));
+  final BabyTutorMotion? skeleton;
+  final String? motionClip;
+  final Animation<double> body;
   final BabyTutorMesh mesh;
   final ValueListenable<double> clock;
   final Animation<double> blend, point, celebration;
@@ -316,12 +388,12 @@ class BabyTutorMeshPainter extends CustomPainter {
     if (pointing > 0) {
       final arm = c >= 0 ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
-      if (mesh.morphs.containsKey(stops[1])) {
+      if (motionClip == null && mesh.morphs.containsKey(stops[1])) {
         final t = pointing * 4;
         final lower = t.floor(), upper = t.ceil();
         if (lower > 0) morph(stops[lower], 1 - (t - lower));
         if (upper != lower) morph(stops[upper], t - lower);
-      } else {
+      } else if (motionClip == null) {
         morph(arm, pointing);
       }
       morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .92 * pointing);
@@ -350,6 +422,7 @@ class BabyTutorMeshPainter extends CustomPainter {
         morph(mouth, blend.value);
       }
     }
+    if (motionClip != null) skeleton?.deform(xyz, motionClip!, body.value);
     const frontLight = .68;
     final scale =
         math.min(size.width * .62, size.height * (closeUp ? .43 : .42));
@@ -424,6 +497,8 @@ class BabyTutorMeshPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BabyTutorMeshPainter old) =>
+      old.motionClip != motionClip ||
+      old.skeleton != skeleton ||
       old.mesh != mesh ||
       old.yaw != yaw ||
       old.line != line ||
