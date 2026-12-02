@@ -10,6 +10,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_answer_crystal.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
+import '../lumo_task_entrance.dart';
 import '../widgets/data_chart_workbench.dart';
 import '../widgets/interactive_task_workspace.dart';
 import '../widgets/learning_way_transfer.dart';
@@ -46,6 +47,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
     this.onWritingPraise,
     this.allowRetry = true,
     this.offerLearningWayTransfer = false,
+    this.animatePrompt = false,
     this.onInteraction,
     this.requestedHelpLevel = 0,
     this.reduceMotion = false,
@@ -66,6 +68,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
   final ValueChanged<String>? onWritingPraise;
   final bool allowRetry;
   final bool offerLearningWayTransfer;
+  final bool animatePrompt;
   final ValueChanged<TaskWorkspaceInteraction>? onInteraction;
   final int requestedHelpLevel;
   final bool reduceMotion;
@@ -92,6 +95,7 @@ class AdaptiveTaskRenderer extends StatefulWidget {
 }
 
 class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
+  final _entranceKey = GlobalKey(debugLabel: 'learning-task-switcher');
   Object? _picked;
   final Set<String> _wrongAnswers = <String>{};
   bool _showGentleHint = false;
@@ -147,6 +151,17 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   bool get _solved =>
       _picked != null && '$_picked' == '${widget.task.correctAnswer}';
 
+  // The actual prompt enters once. Keep the material, answers, and the
+  // stage target at their permanent coordinates even on the first frame.
+  Widget _enterPrompt(Widget prompt) => widget.animatePrompt
+      ? LumoTaskEntrance(
+          key: _entranceKey,
+          instanceId: widget.task.taskInstanceId,
+          reduceMotion: widget.reduceMotion,
+          child: prompt,
+        )
+      : prompt;
+
   @override
   Widget build(BuildContext context) {
     final task = widget.task;
@@ -164,6 +179,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           ],
           WritingTaskRenderer(
             task: task,
+            presentPrompt: _enterPrompt,
             showLanguageExample: widget.allowRetry,
             reduceMotion: widget.reduceMotion,
             onSubmitted: widget.onWritingSubmitted,
@@ -188,6 +204,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           ],
           ShapeTraceTaskRenderer(
             task: task,
+            presentPrompt: _enterPrompt,
             onSubmitted: widget.onShapeTraced,
             allowRetry: widget.allowRetry,
           ),
@@ -216,7 +233,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         // borderRadius + uniform border.
         LumoStageTarget(
           id: 'learning-task',
-          child: Container(
+          child: _enterPrompt(Container(
             width: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
@@ -332,7 +349,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                 ),
               ),
             ),
-          ),
+          )),
         ),
         const SizedBox(height: 12),
         LumoStageTarget(
@@ -2018,7 +2035,8 @@ List<int> _allInts(String value) {
 
 int? _readInt(Object? value) {
   if (value is int) return value;
-  if (value is! String || !RegExp(r'^-?\d+$').hasMatch(value.trim()))
+  if (value is! String || !RegExp(r'^-?\d+$').hasMatch(value.trim())) {
     return null;
+  }
   return int.tryParse(value.trim());
 }

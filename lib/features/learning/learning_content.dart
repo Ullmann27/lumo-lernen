@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-import 'lumo_task_entrance.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import '../../app/app_state.dart';
@@ -4009,12 +4008,8 @@ class _LearningContentState extends State<LearningContent>
                               ),
                             )
                           else
-                            LumoTaskEntrance(
+                            KeyedSubtree(
                               key: const ValueKey('learning-task-switcher'),
-                              instanceId: _taskInstance.taskInstanceId,
-                              reduceMotion: st.settings.reduceAnimations ||
-                                  st.settings.calmMode ||
-                                  !_foreground,
                               child: Semantics(
                                 key: ValueKey(_taskInstance.taskInstanceId),
                                 label: 'Aktuelle Lernaufgabe',
@@ -4023,6 +4018,7 @@ class _LearningContentState extends State<LearningContent>
                                   task: _taskInstance,
                                   allowRetry: _allowHelp,
                                   offerLearningWayTransfer: _allowHelp,
+                                  animatePrompt: true,
                                   onInteraction: _workspaceChanged,
                                   requestedHelpLevel:
                                       _showHelp ? _requestedHelpLevel : 0,

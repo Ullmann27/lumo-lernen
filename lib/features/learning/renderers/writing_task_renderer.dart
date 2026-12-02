@@ -42,12 +42,14 @@ class WritingTaskRenderer extends StatefulWidget {
     super.key,
     required this.task,
     this.onSubmitted,
+    this.presentPrompt,
     this.speak,
     this.showLanguageExample = true,
     this.reduceMotion = false,
   });
 
   final TaskInstance task;
+  final Widget Function(Widget)? presentPrompt;
   final ValueChanged<WritingTaskResult>? onSubmitted;
   final bool showLanguageExample, reduceMotion;
 
@@ -224,6 +226,18 @@ class _WritingTaskRendererState extends State<WritingTaskRenderer> {
             ? 'Schreibwort'
             : 'Schreiben üben';
 
+    final prompt = Text(
+      widget.task.prompt,
+      style: const TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: 26,
+        fontWeight: FontWeight.w900,
+        color: LumoVisualTokens.white,
+        height: 1.12,
+        shadows: [Shadow(color: Color(0x8837D2FD), blurRadius: 10)],
+      ),
+    );
+
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _HoloPanel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -238,17 +252,7 @@ class _WritingTaskRendererState extends State<WritingTaskRenderer> {
             ),
           ),
           const SizedBox(height: 6),
-          Text(
-            widget.task.prompt,
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
-              color: LumoVisualTokens.white,
-              height: 1.12,
-              shadows: [Shadow(color: Color(0x8837D2FD), blurRadius: 10)],
-            ),
-          ),
+          widget.presentPrompt?.call(prompt) ?? prompt,
           const SizedBox(height: 14),
           if (_isWordTarget)
             _WordTargetStrip(word: template.symbol)

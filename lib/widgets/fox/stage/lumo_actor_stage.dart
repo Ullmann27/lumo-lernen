@@ -427,8 +427,13 @@ class LumoActorStageState extends State<LumoActorStage>
       return;
     }
     final bounds = Offset.zero & box.size;
-    final shown = fullRect.top >= 0 && fullRect.top < bounds.bottom - 120;
-    if (!shown && !(_active?.reveal ?? true)) {
+    final targetRect = fullRect.intersect(bounds);
+    final reveal = _active?.reveal ?? true;
+    final shown = reveal
+        ? fullRect.top >= 0 && fullRect.top < bounds.bottom - 120
+        : targetRect.width > 0 &&
+            targetRect.height >= math.min(120.0, fullRect.height);
+    if (!shown && !reveal) {
       // Nicht im Bild und kein Scrollen erlaubt: Lumo bleibt an seinem Platz.
       _leave();
       return;
@@ -438,7 +443,6 @@ class LumoActorStageState extends State<LumoActorStage>
             _now - _lastReveal! > const Duration(milliseconds: 700))) {
       _revealTarget(id);
     }
-    final targetRect = fullRect.intersect(bounds);
     if (targetRect.isEmpty || targetRect.height < 8) {
       // Das Ziel scrollt gerade ins Bild: Lumo wartet kurz.
       if (_now - (_lastReveal ?? _now) > const Duration(milliseconds: 1500)) {
@@ -469,7 +473,7 @@ class LumoActorStageState extends State<LumoActorStage>
         // Neben diesem Teil ist kein Platz: Lumo zeigt auf die Rechnung.
         _targetId = 'learning-task';
         _lastTargetRect = null;
-        _revealTarget('learning-task');
+        if (reveal) _revealTarget('learning-task');
         return;
       }
       // Kein freier Platz: Lumo hilft von seinem Standardplatz aus.
