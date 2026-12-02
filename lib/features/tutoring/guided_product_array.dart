@@ -47,6 +47,42 @@ class GuidedProductArray extends StatefulWidget {
     return null;
   }
 
+  /// "1 Reihe" / "4 Reihen".
+  static String rowsText(int n) => n == 1 ? '1 Reihe' : '$n Reihen';
+
+  /// Dativ nach „mit je“: "1 Apfel" / "6 Äpfeln".
+  static String applesWith(int n) => n == 1 ? '1 Apfel' : '$n Äpfeln';
+
+  /// Akkusativ: "1 Apfel" / "6 Äpfel".
+  static String apples(int n) => n == 1 ? '1 Apfel' : '$n Äpfel';
+
+  /// Where the child took a wrong turn, without giving the product away.
+  /// Shared by the field and the feedback card of the learning path.
+  static String? explainMistake(int rows, int columns, int? answer,
+      {bool marked = true}) {
+    final mistake = mistakeFor(rows, columns, answer);
+    final over = (answer ?? 0) > rows * columns;
+    final rowsSeen =
+        marked ? 'Die markierten Äpfel zeigen' : 'Im Punktefeld siehst du';
+    final rowSeen =
+        marked ? 'Die markierte Reihe zeigt' : 'Im Punktefeld siehst du';
+    return switch (mistake) {
+      ProductArrayMistake.plusInsteadOfTimes =>
+        'Nicht zusammenzählen: $rows + $columns = ${rows + columns}. '
+            'Mal heißt ${rowsText(rows)} mit je ${applesWith(columns)}.',
+      ProductArrayMistake.rowMiscount => over
+          ? 'Eine Reihe zu viel gezählt. $rowsSeen: Es sind ${rowsText(rows)}.'
+          : 'Eine Reihe fehlt. $rowsSeen: Es sind ${rowsText(rows)}.',
+      ProductArrayMistake.columnMiscount => over
+          ? 'In jeder Reihe einen Apfel zu viel gezählt. '
+              '$rowSeen: je ${apples(columns)}.'
+          : 'In jeder Reihe fehlt ein Apfel. $rowSeen: je ${apples(columns)}.',
+      ProductArrayMistake.nearMiss =>
+        'Ganz knapp! Zähle noch einmal in Schritten von $columns.',
+      null => null,
+    };
+  }
+
   @override
   State<GuidedProductArray> createState() => _GuidedProductArrayState();
 }
@@ -76,20 +112,9 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
     final mistake = widget.practice && !_fiveRows
         ? GuidedProductArray.mistakeFor(a, b, widget.lastWrongAnswer)
         : null;
-    final over = (widget.lastWrongAnswer ?? 0) > a * b;
-    final mistakeHint = switch (mistake) {
-      ProductArrayMistake.plusInsteadOfTimes =>
-        'Nicht zusammenzählen: $a + $b = ${a + b}. Mal heißt $a Reihen mit je $b Äpfeln.',
-      ProductArrayMistake.rowMiscount => over
-          ? 'Eine Reihe zu viel gezählt. Die markierten Äpfel zeigen: Es sind $a Reihen.'
-          : 'Eine Reihe fehlt. Die markierten Äpfel zeigen: Es sind $a Reihen.',
-      ProductArrayMistake.columnMiscount => over
-          ? 'In jeder Reihe einen Apfel zu viel gezählt. Die markierte Reihe zeigt: je $b Äpfel.'
-          : 'In jeder Reihe fehlt ein Apfel. Die markierte Reihe zeigt: je $b Äpfel.',
-      ProductArrayMistake.nearMiss =>
-        'Ganz knapp! Zähle noch einmal in Schritten von $b.',
-      null => null,
-    };
+    final mistakeHint = mistake == null
+        ? null
+        : GuidedProductArray.explainMistake(a, b, widget.lastWrongAnswer);
     final duration =
         widget.reduceMotion ? Duration.zero : const Duration(milliseconds: 560);
     const text = TextStyle(
@@ -98,8 +123,11 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
         fontWeight: FontWeight.w700);
     return LumoLessonSurface(
       child: Column(children: [
-        Text('$rows Reihen mit je $columns Äpfeln',
-            style: text, textAlign: TextAlign.center),
+        Text(
+            '${GuidedProductArray.rowsText(rows)} mit je '
+            '${GuidedProductArray.applesWith(columns)}',
+            style: text,
+            textAlign: TextAlign.center),
         if (mistakeHint != null) ...[
           const SizedBox(height: 6),
           Semantics(
@@ -117,7 +145,8 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
           final cell = math.min(38.0, constraints.maxWidth / extent);
           return Semantics(
             image: true,
-            label: '$rows Reihen mit je $columns Äpfeln',
+            label: '${GuidedProductArray.rowsText(rows)} mit je '
+                '${GuidedProductArray.applesWith(columns)}',
             child: GestureDetector(
               onHorizontalDragStart: canTurn ? (_) => _drag = 0 : null,
               onHorizontalDragUpdate:

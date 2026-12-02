@@ -48,6 +48,7 @@ import '../../domain/tutoring/native_learning_activity.dart';
 import '../tutoring/fach_nachhilfe_screen.dart';
 import '../tutoring/lumo_nachhilfe_screen.dart';
 import '../tutoring/arithmetic_task_aid.dart';
+import '../tutoring/guided_product_array.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import 'lab/learning_lab_hub.dart';
 import 'widgets/learning_help_choices.dart';
@@ -2669,6 +2670,23 @@ class _LearningContentState extends State<LearningContent>
   int get _effectiveHelpLevel =>
       math.max(_requestedHelpLevel, _guided ? 3 : (_mistakeHintShown ? 1 : 0));
 
+  /// Where a wrong answer to a × b (up to 10 × 10) went off track, in the
+  /// words of the Punktefeld. Display only: the learning profile still uses
+  /// the Fehlerdetektiv result, stars and progress are untouched.
+  String? _multiplicationTurn(String answer) {
+    final data = _taskInstance.visualPayload.data;
+    final a = data['left'], b = data['right'];
+    if (data['operation'] != 'multiplication' || a is! int || b is! int) {
+      return null;
+    }
+    if (a < 1 || b < 1 || a > 10 || b > 10) return null;
+    if (int.tryParse('${_taskInstance.correctAnswer}'.trim()) != a * b) {
+      return null;
+    }
+    return GuidedProductArray.explainMistake(a, b, int.tryParse(answer.trim()),
+        marked: _allowHelp && _showHelp);
+  }
+
   static const String _neutralMistakeMessage =
       'Das passt noch nicht. Lies die Aufgabe noch einmal in Ruhe und '
       'schau genau, was gefragt ist.';
@@ -2933,7 +2951,7 @@ class _LearningContentState extends State<LearningContent>
             ? _taskHints.explain(_task)
             : recognised
                 ? detection.childFriendlyMessage
-                : _neutralMistakeMessage;
+                : _multiplicationTurn('$answerGiven') ?? _neutralMistakeMessage;
       }
     }
     if (correct) {
