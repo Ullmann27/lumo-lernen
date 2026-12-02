@@ -170,3 +170,65 @@ godot --headless --path . --audio-driver Dummy --script res://scripts/tests/kart
 
 Kein Geräte-Screenshot oder Clip. Der Küstenboden ist geometrisch byte-identisch,
 sichtbar ändert sich nichts außer der Ladezeit.
+
+## 6 · Fortsetzung „Vom aktuellen Build zur sichtbar besseren App“
+
+Prüfebene in diesem Abschnitt: **echter App-Lauf als Linux-Desktop-Build**
+(Flutter 3.44.9, Xvfb 412×915, Bedienung per Maus/xdotool) für die Lernabläufe,
+**Godot-Renderer im Container** (gl_compatibility unter Xvfb, Software-GL) für
+Kart und Cards. Kein Android, kein Emulator, kein Gerät, keine APK.
+
+### Lernen (lumo-lernen)
+
+| Commit | Änderung | Beleg |
+|---|---|---|
+| `44024130` | Einmaleins: Rückmeldekarte erklärt a × b-Fehler in Worten des Punktefelds (plus statt mal, Reihe zu viel/zu wenig, je ein Apfel zu viel/zu wenig, knapp), ohne Ergebnis. Einzahl „1 Reihe/1 Apfel/1 Gruppe/1 Stein“. Silben: nur erste vertauschte Stelle markiert und benannt, „Mitklatschen“ als zweiter Weg. Wasserkreislauf: „Vorgang ansehen“ (kurzer Film), Standbild bei reduzierter Bewegung, falscher Schritt wird als Frage zum Zustand beantwortet, ganzer Kreis gelobt. | `learning_flow_help_paths_test`; 57 betroffene Testdateien 396/396; App-Lauf |
+| `e64bd983` | Silben: Klatscher als Takt nebeneinander (im App-Lauf je 720 px breit) | Test ohne Fix FAIL, mit Fix PASS; App-Lauf |
+| `e4e4aaeb` | Silben: Fehlermarkierung verschwindet nach dem Zurücklegen (im App-Lauf blieb „hier zuerst“ am inzwischen richtigen Stück) | Test ohne Fix FAIL, mit Fix PASS |
+| `88559c4a` | Baby-Lumo: Körper-Sprechbewegung nur bei hörbarer Wiedergabe (`mediaAudibility`), Takt solange Ton läuft, drei wechselnde Varianten. Der Mund des Avatars folgte schon vorher nur hörbarer Wiedergabe. | neuer Fall in `honest_practice_flow_test`; 31 Testdateien mit `LearningContent` + Figurentests 258/258 |
+
+Erreichbarkeit im regulären Pfad: Einmaleins über Start → „Mit Baby-Lumo üben“ →
+Mathematik → Einmaleins. Silben („Wörter in Sprechstücke teilen“, 1. Klasse) und
+Wasserkreislauf („Wasser verändert seinen Zustand“, 3. Klasse) über Start →
+„3D-Lernwerkstatt mit Lumo“, Klassenfilter. Alle drei im App-Lauf von Anfang bis
+Erfolg durchgespielt, jeweils mit absichtlichem Fehler.
+
+Nicht geprüft: Stimme hörbar (Container ohne Sprachausgabe), Bildschirmleser,
+Android-Lebenszyklus, Gerätegrößen außer 412×915 im App-Lauf (Widget-Tests 600 px).
+Lernfortschritt, Sterne und Fehlerprofil sind unverändert (nur Anzeige).
+
+### Spiele (lumo-godot)
+
+| Prüfung | Ergebnis | Ebene |
+|---|---|---|
+| Menü-Kart nach Untermenüs (`kart_showroom_return_regression`) | PASS; Kart nach Rückkehr sichtbar (Hauptmenü 6.530, Garage 2.307, wiederhergestellt 3.056 Kart-Bildpunkte) | Render im Container |
+| Menü-Wächter (`kart_menu_preview_watchdog_regression`) | PASS 40/40 | headless |
+| Garagenweg Teil wählen → Vorschau am Kart → mit Lernsternen freischalten → montieren → Rennen → Neu laden (`kart_parts_flow_regression`) | PASS 226 Prüfungen | headless |
+| Qualitätswahl bleibt nach Neustart (`kart_quality_persistence_regression`) | PASS | headless |
+| Apex-Lagune: Kaltstart → ganzes Rennen → Ziel → Neustart (`kart_load_vs_step_probe`, `0273ea5f`) | PASS; Szene 3,07 s + Streckenbau 6,81 s, Neustart 1,61 s; 156,5 s Rennen, 16 Tore, 0 Rettungen; Schritt Median 4,05 ms, p99 9,34 ms, Max 40,4 ms, 14/9.390 > 16,7 ms | Render im Container |
+| Tiefenrausch: dasselbe | PASS; Szene 3,35 s + Streckenbau 4,08 s, Neustart 1,44 s; 205,3 s Rennen, 16 Tore, 0 Rettungen; Schritt Median 3,83 ms, p99 11,99 ms, Max 33,5 ms, 25/12.317 > 16,7 ms | Render im Container |
+| Cards-Runde: Auswahl → Einführung übersprungen → Partie → Rundenwertung → Endstand, alle vier Spiele (`cards_table_capture --only=hoch`) | `CARDS_TABLE_RENDER_PASS`, 15 Bilder 720×1280 | Render im Container |
+
+Ladezeit und Rennschritt sind getrennt gemessen: Die Ladezeit ist Wanduhr bis zum
+ersten Bild, der Rennschritt ist CPU-Zeit für Physik und Fahrzeuganimation.
+Software-GL im Container: **keine FPS-, GPU- oder Fold7-Aussage.** Das
+Hauptmenü ist das bestehende; der abgelehnte Bildentwurf ist nicht eingebaut.
+
+Nicht geliefert: neue Strecke oder neuer Abschnitt (erst nach Geräteabnahme der
+beiden Referenzstrecken sinnvoll). Cards aus der App heraus (Kachel → Bridge →
+Godot → Ergebnis → einmalige Sterne) ist nur getrennt geprüft: Flutter-Seite
+27/27 (Route, Quittung, Doppelstern-Schutz), Godot-Seite Tisch/Regeln; die
+Verbindung braucht Android.
+
+### Bilder (nicht im Repository, in der Sitzung übergeben)
+
+`mathe_einmaleins_vorher_nachher.png` (App-Lauf, vorher 2120-Stand / nachher
+`44024130`), `deutsch_silben_ablauf.png`, `sachunterricht_wasser_ablauf.png`
+(App-Lauf), `kart_hauptmenue_nach_rueckkehr.png`, `kart_apex_lagune_fahrt.png`,
+`kart_tiefenrausch_fahrt.png`, `cards_runde_auswahl_partie_wertung.png`
+(Godot-Render im Container). Vorher-Bilder gibt es nur für Mathe.
+
+### Build
+
+Keine APK. Container ohne Android-SDK/Gerät; GitLab ohne Zugang. Version,
+Signatur, Prüfsumme und Download entfallen daher.
