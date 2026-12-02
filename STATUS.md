@@ -1,3 +1,13 @@
+# Baby-Lumo an der Rechentafel · interner Android-Kandidat 2117
+
+Die Produktbasis ist 0.15.23+2116 aus GitHub-Commit `9d59d0852ed1e8e26f18f38908e9803c9a369c79`. GitLab 3141800783 bestätigte alle drei Jobs. Das tatsächlich geprüfte ARM64-Paket aus Job 18559110082 hat 739.901.884 Bytes und SHA-256 `6807b5ca0df579e065eeb56f6fc56f22f775c0a7878433b0c2a11ef62c015651`. Godot bleibt auf `55330e74de6d295d10fa3b9c95820cd37876489e`, Engine 4.6.3. [Paketprüfung 2116](https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18559110082)
+
+Die neue Unterrichtsszene verwendet die Katalogaufgabe `bridge-7-5` in der bestehenden Lernwerkstatt. Die große Hilfe, Tafel und Steine verwenden denselben Entwurf und dieselbe Bewertung wie die kleine Ansicht. Home und Mathematik führen zu dieser vorhandenen Aufgabe. Ein neuer Aufgabeneinflug wird auf der regulären Aufgabeninstanz ausgelöst. Die projektweite Abschlussprüfung vom echten Einstieg aus steht in AGENTS.md.
+
+Die lokale Abnahme umfasst Öffnen, Wiederholen mit Tempo 0,76, weitere Hilfe, Schließen, falsche und richtige Antwort, Aufgabenwechsel, Profil- und Audio-Besitz, reduzierte Bewegung und Fold-Layout. Die erhaltenen Labor-Entwürfe sind bei 360 und 690 dp geprüft. Der eigene 3D-Export ist in Blender 4.3.2 und Godot 4.6.3 importiert. Die Prüfung am physischen Fold7 steht aus. Die acht mobilen Mediendateien werden zusätzlich im APK-Bau byteweise gegengeprüft. [Modell und Mediennachweis](tools/baby_tutor/README.md)
+
+---
+
 # LUMO 2115 · Zeig mir deinen Weg · 02.12.2026
 
 Gestapelter Kandidat auf dem 2114-Stand `b7fb569a1d95a7b7ac593b78c08581c405619c85`.
