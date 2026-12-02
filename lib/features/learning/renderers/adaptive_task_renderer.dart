@@ -9,6 +9,7 @@ import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_answer_crystal.dart';
 import '../../../widgets/design/lumo_motion.dart';
+import '../../../widgets/design/lumo_task_motion.dart';
 import '../widgets/data_chart_workbench.dart';
 import '../widgets/interactive_task_workspace.dart';
 import '../../shared/widgets/lumo_premium_effects.dart';
@@ -319,40 +320,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                             else if (PictogramTaskPrompt.supports(task.prompt))
                               PictogramTaskPrompt(prompt: task.prompt)
                             else
-                              Text(
-                                LumoTaskObjectArt.matchWordImage(
-                                      prompt: task.prompt,
-                                      answer: task.correctAnswer,
-                                    )?.displayPrompt ??
-                                    task.prompt,
-                                // Kurze Rechnungen groß, lange Geschichten gut lesbar
-                                // ohne dass die Antworten aus dem Bild rutschen.
-                                textAlign: task.subject ==
-                                            LearningSubject.mathematik &&
-                                        task.prompt.length < 24
-                                    ? TextAlign.center
-                                    : TextAlign.start,
-                                style: TextStyle(
-                                  fontFamily: 'Nunito',
-                                  fontSize: task.subject ==
-                                              LearningSubject.mathematik &&
-                                          task.prompt.length < 24
-                                      ? math.min(
-                                          41,
-                                          _promptSize(task.prompt) * 1.2,
-                                        )
-                                      : _promptSize(task.prompt),
-                                  fontWeight: FontWeight.w900,
-                                  color: LumoVisualTokens.white,
-                                  shadows: const [
-                                    Shadow(
-                                      color: Color(0xAA37D2FD),
-                                      blurRadius: 12,
-                                    ),
-                                  ],
-                                  height: 1.12,
-                                ),
-                              ),
+                              _prompt(task),
                           ],
                         ),
                       ),
@@ -553,6 +521,39 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           ],
         );
       },
+    );
+  }
+
+  static final _equation = RegExp(
+    r'^\s*\d+(?:[,.]\d+)?\s*[+−×·*:÷-]\s*\d+(?:[,.]\d+)?\s*=\s*\?\s*$',
+  );
+
+  Widget _prompt(TaskInstance task) {
+    final shortMath = task.subject == LearningSubject.mathematik &&
+        task.prompt.length < 24;
+    final style = TextStyle(
+      fontFamily: 'Nunito',
+      fontSize: shortMath ? math.min(41, _promptSize(task.prompt) * 1.2) : _promptSize(task.prompt),
+      fontWeight: FontWeight.w900,
+      color: LumoVisualTokens.white,
+      shadows: const [Shadow(color: Color(0xAA37D2FD), blurRadius: 12)],
+      height: 1.12,
+    );
+    final align = shortMath ? TextAlign.center : TextAlign.start;
+    if (widget.allowRetry && shortMath && _equation.hasMatch(task.prompt)) {
+      return LumoEquationReveal(
+        key: const ValueKey('learning-equation-reveal'),
+        text: task.prompt,
+        style: style,
+        textAlign: align,
+        reduced: widget.reduceMotion,
+        solution: _solved ? '${task.correctAnswer}' : null,
+      );
+    }
+    return Text(
+      LumoTaskObjectArt.matchWordImage(prompt: task.prompt, answer: task.correctAnswer)?.displayPrompt ?? task.prompt,
+      textAlign: align,
+      style: style,
     );
   }
 

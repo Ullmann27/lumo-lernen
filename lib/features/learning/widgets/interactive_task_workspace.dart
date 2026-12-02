@@ -8,9 +8,11 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 import '../lab/learning_manipulatives.dart';
+import '../renderers/lumo_premium_visuals.dart';
 import 'data_chart_workbench.dart';
 import 'inquiry_workbench.dart';
 import 'language_example_board.dart';
+import 'lumo_quantity_workbenches.dart';
 import 'math_explanation_film.dart';
 import 'story_math_workbench.dart';
 import 'symmetry_workbench.dart';
@@ -44,6 +46,8 @@ enum _WorkspaceKind {
   comparison,
   fraction,
   decimal,
+  clock,
+  exchange,
   syllables,
   pattern,
   numberPattern,
@@ -98,6 +102,12 @@ class InteractiveTaskWorkspace extends StatefulWidget {
     if (task.subject == LearningSubject.mathematik &&
         task.parameters['visual'] == 'time_fact') {
       return 'Zeitspannen vergleichen, ordnen oder berechnen.';
+    }
+    if (task.visualPayload.type == VisualType.clock) {
+      return 'Stunden und Minuten am analogen Zifferblatt unterscheiden.';
+    }
+    if (data['denominationCents'] is int) {
+      return 'Einen Eurobetrag mit gleichwertigen Münzen oder Scheinen legen.';
     }
     if (data['operation'] == 'addition') {
       final left = _integer(data['left']);
@@ -161,6 +171,7 @@ class InteractiveTaskWorkspace extends StatefulWidget {
 class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   late _WorkspaceModel _model;
   int _moved = 0;
+  int _piecesPlaced = 0;
   final Set<int> _removed = {};
   final Set<int> _marked = {};
   final Set<int> _fractionParts = {};
@@ -207,6 +218,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   void _resetValues() {
     _model = _WorkspaceModel.from(widget.task);
     _moved = 0;
+    _piecesPlaced = 0;
     _removed.clear();
     _marked.clear();
     _fractionParts.clear();
@@ -274,8 +286,18 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         if (_model.kind == _WorkspaceKind.groups) ...{
           'operation': _model.operation,
           'groupCount': _model.groupCount,
-          'allocations': List.unmodifiable(_allocations),
-          'supply': _model.total - _allocations.fold(0, (a, b) => a + b),
+          if (_model.operation == 'multiplication')
+            'countedGroups': List<int>.unmodifiable(_marked.toList()..sort())
+          else ...{
+            'allocations': List.unmodifiable(_allocations),
+            'supply': _groupSupply,
+          },
+        },
+        if (_model.kind == _WorkspaceKind.clock)
+          'clockFocus': _clockFocus?.name,
+        if (_model.kind == _WorkspaceKind.exchange) ...{
+          'pieceCount': _piecesPlaced,
+          'placedCents': _piecesPlaced * _model.right!,
         },
         if (_model.kind == _WorkspaceKind.syllables) ...{
           'word': _model.word,
@@ -338,11 +360,18 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         for (var i = 0; i < _model.left!; i++) 'counter-$i'
       ]);
     }
-    if (_model.kind == _WorkspaceKind.groups) {
-      final supply = _model.total - _allocations.fold(0, (a, b) => a + b);
+    if (_model.kind == _WorkspaceKind.groups &&
+        _model.operation == 'multiplication') {
+      ids.add('learning-times-array');
+      for (var i = 0; i < _model.groupCount; i++) {
+        ids.add('times-group-$i');
+      }
+    }
+    if (_model.kind == _WorkspaceKind.groups &&
+        _model.operation == 'division') {
       ids.addAll([
         'group-supply',
-        for (var i = 0; i < supply; i++) 'group-bank-$i',
+        for (var i = 0; i < _groupSupply; i++) 'group-bank-$i',
         for (var i = 0; i < _model.groupCount; i++) ...[
           'group-$i',
           for (var j = 0; j < _allocations[i]; j++) 'group-$i-counter-$j',
@@ -363,6 +392,12 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         'relation-=',
         'relation->'
       ]);
+    }
+    if (_model.kind == _WorkspaceKind.clock) {
+      ids.add('learning-clock-known');
+    }
+    if (_model.kind == _WorkspaceKind.exchange) {
+      ids.add('exchange-workbench');
     }
     if (_model.kind == _WorkspaceKind.syllables) {
       ids.add('word');
@@ -473,16 +508,32 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                 : 'Du hast ${_removed.length} weggelegt. '
                     'Lege noch $missing weg. Zurzeit liegen $remaining da.';
       case _WorkspaceKind.groups:
-        final supply = _model.total - _allocations.fold(0, (a, b) => a + b);
         if (_model.operation == 'multiplication') {
-          return 'Baue ${_model.left} Gruppen mit je ${_model.right} Steinen. '
-              'Prüfe jede Gruppe und zähle danach alle zusammen.';
+          return _marked.isEmpty
+              ? 'Jede Reihe hat gleich viele Steine. Zähle reihenweise.'
+              : 'Zähle für jede markierte Reihe ${_model.right} weiter.';
         }
+        final supply = _groupSupply;
         return supply == 0
             ? 'Alle Steine sind verteilt. '
                 'Prüfe, ob jede Gruppe gleich viele Steine enthält.'
             : '${_model.total} Steine gehören zu ${_model.groupCount} Gruppen. '
                 'Im Vorrat liegen noch $supply. Verteile einen nach dem anderen.';
+      case _WorkspaceKind.clock:
+        return switch (_clockFocus) {
+          ClockHandFocus.hours =>
+            'Der kurze Zeiger zeigt die Stunde. Steht er zwischen zwei Zahlen, nimm die frühere Stunde.',
+          ClockHandFocus.minutes =>
+            'Beginne oben bei der 12. Von einer großen Marke zur nächsten sind es fünf Minuten.',
+          null =>
+            'Vergleiche den kurzen und den langen Zeiger. Du kannst einen Zeiger hervorheben.',
+        };
+      case _WorkspaceKind.exchange:
+        final target = _model.left! ~/ 100;
+        final placed = _piecesPlaced * (_model.right! ~/ 100);
+        return placed == target
+            ? 'Der Zielbetrag ist gelegt. Zähle die gelegten Stücke.'
+            : 'Ziel: $target €. Gelegt: $placed €. Lege jeweils ein Stück dazu.';
       case _WorkspaceKind.syllables:
         final active = _activeSyllable;
         return active == null
@@ -584,6 +635,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
       _WorkspaceKind.comparison => _comparison(),
       _WorkspaceKind.fraction => _fraction(),
       _WorkspaceKind.decimal => _decimal(),
+      _WorkspaceKind.clock => _clock(),
+      _WorkspaceKind.exchange => _exchange(),
       _WorkspaceKind.syllables => _syllables(),
       _WorkspaceKind.pattern => _pattern(),
       _WorkspaceKind.numberPattern => _numberPattern(),
@@ -609,14 +662,20 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
               reduceMotion: _quiet,
               slow: widget.slow,
               onExplore: widget.enabled
-                  ? () => _emit('inspectLanguageExample', 'task-workspace', isHelp: true)
+                  ? () => _emit('inspectLanguageExample', 'task-workspace',
+                      isHelp: true)
                   : null,
             ),
           content,
           if (MathFilmPlan.forTask(widget.task) case final film?)
-            MathExplanationFilm(key: ValueKey('film-${widget.task.taskInstanceId}'),
-                plan: film, enabled: widget.enabled, quiet: _quiet, slow: _slow,
-                onExplore: () => _emit('playMathExplanation', 'task-workspace', isHelp: true)),
+            MathExplanationFilm(
+                key: ValueKey('film-${widget.task.taskInstanceId}'),
+                plan: film,
+                enabled: widget.enabled,
+                quiet: _quiet,
+                slow: _slow,
+                onExplore: () => _emit('playMathExplanation', 'task-workspace',
+                    isHelp: true)),
           if (_model.kind != _WorkspaceKind.evidence || _unfolded) ...[
             const SizedBox(height: 10),
             Semantics(
@@ -762,18 +821,53 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     _change(() => _removed.add(index), 'removeCounter', 'counter-$index');
   }
 
+  int get _groupSupply => _model.total - _allocations.fold(0, (a, b) => a + b);
+
+  void _shareRound() {
+    if (_groupSupply < _model.groupCount) return;
+    _change(() {
+      for (var group = 0; group < _allocations.length; group++) {
+        _allocations[group]++;
+      }
+    }, 'shareRound', 'group-supply');
+  }
+
   void _allocate(int group, int delta) {
     if (group < 0 || group >= _allocations.length) return;
-    final allocated = _allocations.fold(0, (a, b) => a + b);
-    if (delta > 0 && allocated >= _model.total) return;
+    if (delta > 0 && _groupSupply == 0) return;
     if (delta < 0 && _allocations[group] == 0) return;
     _change(() => _allocations[group] += delta,
         delta > 0 ? 'addToGroup' : 'returnFromGroup', 'group-$group');
   }
 
   Widget _groups() {
-    final allocated = _allocations.fold(0, (a, b) => a + b);
-    final supply = _model.total - allocated;
+    if (_model.operation == 'multiplication') {
+      return LumoEqualGroupsWorkbench(
+        key: const ValueKey('learning-times-array'),
+        groups: _model.left!,
+        perGroup: _model.right!,
+        counted: _marked,
+        alignedRows: true,
+        enabled: widget.enabled,
+        onChanged: (next) {
+          final changed =
+              _marked.difference(next).followedBy(next.difference(_marked));
+          final objectId = changed.isEmpty
+              ? 'learning-times-array'
+              : 'times-group-${changed.first}';
+          _change(
+              () => _marked
+                ..clear()
+                ..addAll(next),
+              'markGroup',
+              objectId);
+        },
+      );
+    }
+    final supply = _groupSupply;
+    if (_model.total > 36 || _model.groupCount > 6) {
+      return _largeDivision(supply);
+    }
     return _surface(
       title: 'Gleich große Gruppen bauen',
       icon: Icons.workspaces_outline,
@@ -835,6 +929,229 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
       ),
     );
   }
+
+  Widget _largeDivision(int supply) => _surface(
+        title: 'Gerecht teilen',
+        icon: Icons.workspaces_outline,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Vorrat · $supply Steine', style: _labelStyle),
+            const SizedBox(height: 8),
+            Container(
+              key: const ValueKey('group-supply'),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFF071A32),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFF33536E)),
+              ),
+              child: supply == 0
+                  ? const Text('Vorrat verteilt', style: _bodyStyle)
+                  : _stoneDots(supply, _gold, (i) => 'group-bank-$i'),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _action(
+                key: 'group-share-round',
+                icon: Icons.call_split_rounded,
+                label: 'In jede Gruppe einen Stein legen',
+                onPressed: supply >= _model.groupCount ? _shareRound : null,
+              ),
+            ),
+            const SizedBox(height: 12),
+            LayoutBuilder(builder: (context, constraints) {
+              final columns = (constraints.maxWidth ~/ 126).clamp(1, 4);
+              final width =
+                  (constraints.maxWidth - (columns - 1) * 8) / columns;
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (var group = 0; group < _model.groupCount; group++)
+                    Container(
+                      key: ValueKey('group-$group'),
+                      width: width,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF091F3E),
+                        border: Border.all(color: _cyan.withValues(alpha: .38)),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Column(children: [
+                        Text('Gruppe ${group + 1} · ${_allocations[group]}',
+                            textAlign: TextAlign.center, style: _labelStyle),
+                        if (_allocations[group] > 0) ...[
+                          const SizedBox(height: 6),
+                          _stoneDots(_allocations[group], _cyan,
+                              (i) => 'group-$group-counter-$i'),
+                        ],
+                        Wrap(alignment: WrapAlignment.center, children: [
+                          IconButton(
+                            key: ValueKey('group-$group-add'),
+                            tooltip: 'Stein in Gruppe ${group + 1} legen',
+                            constraints: const BoxConstraints.tightFor(
+                                width: 48, height: 48),
+                            color: _cyan,
+                            icon: const Icon(Icons.add_circle_outline),
+                            onPressed: widget.enabled && supply > 0
+                                ? () => _allocate(group, 1)
+                                : null,
+                          ),
+                          IconButton(
+                            key: ValueKey('group-$group-return'),
+                            tooltip:
+                                'Stein aus Gruppe ${group + 1} zurücklegen',
+                            constraints: const BoxConstraints.tightFor(
+                                width: 48, height: 48),
+                            color: _gold,
+                            icon: const Icon(Icons.remove_circle_outline),
+                            onPressed: widget.enabled && _allocations[group] > 0
+                                ? () => _allocate(group, -1)
+                                : null,
+                          ),
+                        ]),
+                      ]),
+                    ),
+                ],
+              );
+            }),
+          ],
+        ),
+      );
+
+  Widget _stoneDots(int count, Color color, String Function(int index) id) =>
+      ExcludeSemantics(
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 4,
+          runSpacing: 4,
+          children: [
+            for (var i = 0; i < count; i++)
+              Container(
+                key: ValueKey(id(i)),
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    center: const Alignment(-.45, -.45),
+                    colors: [
+                      Color.lerp(color, Colors.white, .65)!,
+                      color,
+                      color.withValues(alpha: .55)
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+
+  ClockHandFocus? get _clockFocus => switch (_focus) {
+        0 => ClockHandFocus.hours,
+        1 => ClockHandFocus.minutes,
+        _ => null,
+      };
+
+  Widget _clock() => _surface(
+        title: 'Uhr lesen',
+        icon: Icons.schedule_rounded,
+        child: Column(children: [
+          ClockFaceVisual(
+              task: widget.task,
+              focus: _clockFocus,
+              describeHandPositions: true),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            _action(
+                key: 'clock-focus-hours',
+                icon: Icons.watch_later_outlined,
+                label: 'Kurzer Zeiger',
+                selected: _focus == 0,
+                onPressed: () => _change(() => _focus = _focus == 0 ? null : 0,
+                    'focusClockHands', 'learning-clock-known',
+                    isHelp: true)),
+            _action(
+                key: 'clock-focus-minutes',
+                icon: Icons.timelapse_rounded,
+                label: 'Langer Zeiger',
+                selected: _focus == 1,
+                onPressed: () => _change(() => _focus = _focus == 1 ? null : 1,
+                    'focusClockHands', 'learning-clock-known',
+                    isHelp: true)),
+          ]),
+        ]),
+      );
+
+  void _placeMoney(int step) {
+    final next = _piecesPlaced + step;
+    if (next < 0 || next * _model.right! > _model.left!) return;
+    _change(() => _piecesPlaced = next, step > 0 ? 'placeMoney' : 'returnMoney',
+        'exchange-workbench');
+  }
+
+  Widget _exchange() {
+    final euros = _model.right! ~/ 100;
+    final placed = _piecesPlaced * euros;
+    final target = _model.left! ~/ 100;
+    return KeyedSubtree(
+      key: const ValueKey('exchange-workbench'),
+      child: _surface(
+        title: 'Wechselkasse',
+        icon: Icons.payments_outlined,
+        accent: _gold,
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('Zielbetrag · $target €', style: _labelStyle),
+          const SizedBox(height: 8),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (var i = 0; i < math.min(_piecesPlaced, 10); i++)
+              _moneyPiece(euros),
+            if (_piecesPlaced > 10)
+              _moneyPiece(euros, count: _piecesPlaced - 10),
+          ]),
+          const SizedBox(height: 8),
+          Semantics(
+              liveRegion: true,
+              child: Text('Gelegt · $placed €', style: _labelStyle)),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            _action(
+                key: 'exchange-add',
+                icon: Icons.add,
+                label: '$euros € dazulegen',
+                onPressed: placed < target ? () => _placeMoney(1) : null),
+            _action(
+                key: 'exchange-return',
+                icon: Icons.undo,
+                label: 'Ein Stück zurücklegen',
+                onPressed: _piecesPlaced > 0 ? () => _placeMoney(-1) : null),
+          ]),
+        ]),
+      ),
+    );
+  }
+
+  Widget _moneyPiece(int euros, {int count = 1}) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius:
+              BorderRadius.circular(euros <= 2 && count == 1 ? 24 : 7),
+          border: Border.all(color: _gold),
+          gradient: LinearGradient(
+              colors: euros <= 2
+                  ? const [Color(0xFFFFF0B1), Color(0xFFD9A949)]
+                  : const [Color(0xFFBDEDE6), Color(0xFF7EB8C6)]),
+        ),
+        child: Text(count == 1 ? '$euros €' : '$count × $euros €',
+            style: const TextStyle(
+                color: Color(0xFF122438),
+                fontFamily: 'Nunito',
+                fontWeight: FontWeight.w900)),
+      );
 
   Widget _numberLine() {
     final minimum = _model.lineMin;
@@ -1710,6 +2027,39 @@ class _WorkspaceModel {
     final result = _integer(task.correctAnswer);
     final operation = data['operation'];
     if (task.subject == LearningSubject.mathematik &&
+        task.visualPayload.type == VisualType.clock) {
+      final hour = _integer(data['hour']);
+      final minute = _integer(data['minute']);
+      if (hour != null &&
+          hour >= 0 &&
+          hour <= 23 &&
+          minute != null &&
+          minute >= 0 &&
+          minute <= 59) {
+        return const _WorkspaceModel(_WorkspaceKind.clock);
+      }
+    }
+    if (task.subject == LearningSubject.mathematik &&
+        task.visualPayload.type == VisualType.money) {
+      final target = _integer(data['targetCents']);
+      final denomination = _integer(data['denominationCents']);
+      if (target != null &&
+          target > 0 &&
+          target <= 10000 &&
+          denomination != null &&
+          const {100, 200, 500, 1000}.contains(denomination) &&
+          target % denomination == 0) {
+        final count = target ~/ denomination;
+        final piece = denomination <= 200
+            ? (count == 1 ? 'Münze' : 'Münzen')
+            : (count == 1 ? 'Schein' : 'Scheine');
+        if ('${task.correctAnswer}' == '$count $piece') {
+          return _WorkspaceModel(_WorkspaceKind.exchange,
+              left: target, right: denomination);
+        }
+      }
+    }
+    if (task.subject == LearningSubject.mathematik &&
         (operation == 'decimal_addition' ||
             operation == 'decimal_subtraction')) {
       final places = _integer(data['decimalPlaces']);
@@ -1782,9 +2132,9 @@ class _WorkspaceModel {
       }
       if (operation == 'multiplication' &&
           left > 0 &&
-          left <= 6 &&
+          left <= 10 &&
+          right > 0 &&
           right <= 10 &&
-          left * right <= 36 &&
           result == left * right) {
         return _WorkspaceModel(
           _WorkspaceKind.groups,
@@ -1794,9 +2144,9 @@ class _WorkspaceModel {
         );
       }
       if (operation == 'division' &&
-          left <= 36 &&
+          left <= 100 &&
           right > 0 &&
-          right <= 6 &&
+          right <= 10 &&
           left % right == 0 &&
           result == left ~/ right) {
         return _WorkspaceModel(

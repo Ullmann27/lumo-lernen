@@ -127,6 +127,16 @@
       "native_tree": "946525e32b9955338e0fcddd82c8b5f9b3069fc0",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2114",
+      "status": "reserved_for_internal_learning_visual_diagnostic",
+      "github_branch": "feature/lumo-live-learning-visuals-20261202",
+      "host_parent_commit": "e5f83b765201b5a559918a11ec2b0e1d0f9c921a",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
