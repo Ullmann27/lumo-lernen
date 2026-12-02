@@ -260,6 +260,25 @@ void main() {
   });
   tearDown(() => LumoVoice.instance.isEnabled = true);
 
+  testWidgets('regular maths keeps one primary help and reveals its other learning paths',
+      (tester) async {
+    await _open(tester);
+    final original = _renderer(tester).task.taskInstanceId;
+    final primary = find.widgetWithText(OutlinedButton, 'Hilf mir');
+    await tester.ensureVisible(primary);
+    await tester.pump();
+    expect(primary.hitTestable(), findsOneWidget);
+    expect(find.byKey(const ValueKey('baby-tutor-entry')), findsNothing);
+    final entry = find.byKey(const ValueKey('learning-3d-workshop'));
+    expect(entry.hitTestable(), findsNothing);
+    final more = find.byKey(const ValueKey('learning-more-help'));
+    for (var page = 0; page < 8 && entry.hitTestable().evaluate().isEmpty; page++) {
+      await _tapControl(tester, more);
+    }
+    expect(entry.hitTestable(), findsOneWidget);
+    expect(_renderer(tester).task.taskInstanceId, original);
+  });
+
   for (final width in [360.0, 690.0]) {
     testWidgets('Baby Lumo reacts to real answers at ${width.toInt()} dp',
         (tester) async {

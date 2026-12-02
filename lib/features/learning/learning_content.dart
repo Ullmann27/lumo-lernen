@@ -51,6 +51,7 @@ import '../tutoring/lumo_nachhilfe_screen.dart';
 import '../tutoring/arithmetic_task_aid.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import 'lab/learning_lab_hub.dart';
+import 'widgets/learning_help_choices.dart';
 import '../../domain/learning/lumo_learning_domain.dart';
 import '../../domain/learning/lumo_learning_feedback_engine.dart';
 import '../../domain/learning/reward_engine.dart';
@@ -3170,28 +3171,67 @@ class _LearningContentState extends State<LearningContent>
           icon: Icon(icon, size: 22),
           label: Text(label),
         );
-    return Wrap(spacing: 8, runSpacing: 8, children: [
-      action('Hilf mir', Icons.help_outline_rounded,
-          () => _coach.request(LumoLearningAction.hint)),
-      action('Noch einmal', Icons.replay_rounded,
-          () => _coach.request(LumoLearningAction.repeat)),
-      action('Langsamer', Icons.slow_motion_video_rounded,
-          () => _coach.request(LumoLearningAction.slower)),
-      action('Anders erklären', Icons.swap_horiz_rounded,
-          () => _coach.request(LumoLearningAction.explain)),
-      action(
-          'Stopp', Icons.stop_circle_outlined, () => _coach.interrupt('stop')),
-      action('Selbst versuchen', Icons.touch_app_outlined, () {
-        final identity = _coach.identity;
-        if (identity != null) _coach.tryMyself(identity);
-      }, key: const ValueKey('learning-self-try')),
-      // Nur mit Freigabe der Eltern sichtbar; sonst bleibt alles bei Knöpfen.
-      if (widget.appState.state.settings.microphoneEnabled)
-        action(
-            _listening ? 'Zuhören beenden' : 'Frag Lumo',
-            _listening ? Icons.mic_off_rounded : Icons.mic_rounded,
-            () => unawaited(_askLumo()),
-            key: const ValueKey('learning-ask-lumo')),
+    final active = !_answered && !_tutoringExplaining;
+    Widget row(List<Widget> controls) => Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 4,
+          children: controls,
+        );
+    final arithmetic = active ? NachhilfeAufgabe.ausTask(_taskInstance) : null;
+    final subject =
+        active && arithmetic == null ? FachAufgabe.ausTask(_task) : null;
+    return Column(children: [
+      LearningHelpChoices(
+        key: ValueKey('help-choices-${_taskInstance.taskInstanceId}-$active'),
+        pages: [
+          if (active)
+            action('Hilf mir', Icons.help_outline_rounded,
+                () => _coach.request(LumoLearningAction.hint)),
+          if (arithmetic case final nachhilfe?)
+            _nachhilfeEinstieg(nachhilfe)
+          else if (subject case final fach?)
+            _fachNachhilfeEinstieg(fach),
+          if (active)
+            row([
+              action('Noch einmal', Icons.replay_rounded,
+                  () => _coach.request(LumoLearningAction.repeat)),
+              action('Langsamer', Icons.slow_motion_video_rounded,
+                  () => _coach.request(LumoLearningAction.slower)),
+            ]),
+          if (active)
+            row([
+              action('Anders erklären', Icons.swap_horiz_rounded,
+                  () => _coach.request(LumoLearningAction.explain)),
+              action('Selbst versuchen', Icons.touch_app_outlined, () {
+                final identity = _coach.identity;
+                if (identity != null) _coach.tryMyself(identity);
+              }, key: const ValueKey('learning-self-try')),
+            ]),
+          if (active && widget.appState.state.settings.microphoneEnabled)
+            action(
+                _listening ? 'Zuhören beenden' : 'Frag Lumo',
+                _listening ? Icons.mic_off_rounded : Icons.mic_rounded,
+                () => unawaited(_askLumo()),
+                key: const ValueKey('learning-ask-lumo')),
+          OutlinedButton.icon(
+            key: const ValueKey('learning-3d-workshop'),
+            onPressed:
+                _nativeLearningOpen ? null : () => unawaited(_open3DWorkshop()),
+            icon: const Icon(Icons.view_in_ar_rounded),
+            label: const Text('3D-LUMO-Werkstatt öffnen'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(48, 56),
+              foregroundColor: LumoVisualTokens.cyanBright,
+              side: const BorderSide(color: Color(0xFF41DCFB)),
+            ),
+          ),
+        ],
+      ),
+      if (active &&
+          (widget.appState.state.settings.voiceEnabled || _listening || _requestedHelpLevel > 0))
+        action('Stopp', Icons.stop_circle_outlined,
+            () => _coach.interrupt('stop')),
       if (_listening)
         Semantics(
           liveRegion: true,
@@ -3726,19 +3766,10 @@ class _LearningContentState extends State<LearningContent>
                           ),
                           const SizedBox(height: 12),
                           if (_allowHelp)
-                            OutlinedButton.icon(
-                              key: const ValueKey('learning-3d-workshop'),
-                              onPressed: _nativeLearningOpen
-                                  ? null
-                                  : () => unawaited(_open3DWorkshop()),
-                              icon: const Icon(Icons.view_in_ar_rounded),
-                              label: const Text('3D-LUMO-Werkstatt öffnen'),
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(48, 56),
-                                foregroundColor: LumoVisualTokens.cyanBright,
-                                side:
-                                    const BorderSide(color: Color(0xFF41DCFB)),
-                              ),
+                            LumoStageTarget(
+                              id: 'coach-controls',
+                              kind: LumoStageRegionKind.control,
+                              child: _coachControls(),
                             ),
                           if (_showHelp && _rechentricks != null) ...[
                             const SizedBox(height: 14),
@@ -3901,20 +3932,6 @@ class _LearningContentState extends State<LearningContent>
                           if (_allowHelp &&
                               !_answered &&
                               !_tutoringExplaining) ...[
-                            if (NachhilfeAufgabe.ausTask(_taskInstance)
-                                case final nachhilfe?) ...[
-                              const SizedBox(height: 12),
-                              _nachhilfeEinstieg(nachhilfe),
-                            ] else if (FachAufgabe.ausTask(_task)
-                                case final fach?) ...[
-                              const SizedBox(height: 12),
-                              _fachNachhilfeEinstieg(fach),
-                            ],
-                            const SizedBox(height: 12),
-                            LumoStageTarget(
-                                id: 'coach-controls',
-                                kind: LumoStageRegionKind.control,
-                                child: _coachControls()),
                             if (_aiHelpLoading)
                               const Text('Lumo prüft einen weiteren Hinweis …',
                                   style: TextStyle(color: Colors.white)),

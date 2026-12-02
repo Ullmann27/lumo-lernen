@@ -52,8 +52,12 @@ class QuantityBridgeBoard extends StatelessWidget {
     this.maxMoved,
     this.motion = false,
     this.motionKey,
+    this.compact = false,
+    this.highlightGap = false,
+    this.highlightRest = false,
   });
 
+  final bool compact, highlightGap, highlightRest;
   final int start;
   final int addend;
   final int moved;
@@ -113,6 +117,18 @@ class QuantityBridgeBoard extends StatelessWidget {
                 : 'ten-slot-${initial + inFrame - 1}',
       );
       onChanged((placed + delta).clamp(0, limit));
+    }
+
+    if (compact) {
+      return _CompactTenFrame(
+        start: initial,
+        addend: supply,
+        moved: placed,
+        lightSlots: highlightGap,
+        lightRest: highlightRest,
+        onMove: enabled && placed < limit ? () => move(1) : null,
+        onReturn: enabled && placed > 0 ? () => move(-1) : null,
+      );
     }
 
     Widget placedCounter(int index, {double? size}) => enter(
@@ -1050,8 +1066,10 @@ class LearningTokenWorkbench extends StatelessWidget {
                 )
             : null,
         child: highlighted && pointAtHighlightedSlot && enabled
-            ? LumoPointedObject(targetId: 'token-work-$index',
-                reduceMotion: reduceMotion, child: text)
+            ? LumoPointedObject(
+                targetId: 'token-work-$index',
+                reduceMotion: reduceMotion,
+                child: text)
             : text,
       );
     }
@@ -1571,4 +1589,101 @@ class _FractionRimPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _FractionRimPainter oldDelegate) =>
       oldDelegate.denominator != denominator;
+}
+
+class _CompactTenFrame extends StatelessWidget {
+  const _CompactTenFrame(
+      {required this.start,
+      required this.addend,
+      required this.moved,
+      required this.lightSlots,
+      required this.lightRest,
+      required this.onReturn,
+      required this.onMove});
+  final int start, addend, moved;
+  final bool lightSlots, lightRest;
+  final VoidCallback? onReturn;
+  final VoidCallback? onMove;
+  @override
+  Widget build(BuildContext context) {
+    final gap = 10 - start, remaining = addend - moved;
+    const aqua = Color(0xff8ce6d5),
+        gold = Color(0xffffcc76),
+        night = Color(0xff10263d);
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration:
+          BoxDecoration(color: night, borderRadius: BorderRadius.circular(15)),
+      child: Column(children: [
+        Semantics(
+            label:
+                'Zehnerfeld mit ${start + moved} Steinen und ${gap - moved} freien Plätzen',
+            child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(children: [
+                  for (var row = 0; row < 2; row++)
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      for (var col = 0; col < 5; col++)
+                        Padding(
+                            padding: const EdgeInsets.all(3),
+                            child: Container(
+                                key: ValueKey('tutor-slot-${row * 5 + col}'),
+                                width: 28,
+                                height: 28,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: row * 5 + col < start
+                                        ? aqua
+                                        : row * 5 + col < start + moved
+                                            ? gold
+                                            : Colors.transparent,
+                                    border: Border.all(
+                                        width:
+                                            lightSlots && row * 5 + col >= start
+                                                ? 3
+                                                : 1.5,
+                                        color:
+                                            lightSlots && row * 5 + col >= start
+                                                ? gold
+                                                : const Color(0xff7897aa))))),
+                    ])
+                ]))),
+        const SizedBox(height: 6),
+        Semantics(
+            label: 'Vorrat mit $remaining Steinen',
+            child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child:
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  for (var i = 0; i < remaining; i++)
+                    Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: DecoratedBox(
+                            key: ValueKey('tutor-bank-$i'),
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: gold,
+                                border: Border.all(
+                                    width: lightRest ? 3 : 1,
+                                    color: lightRest ? Colors.white : gold)),
+                            child: const SizedBox.square(dimension: 20))),
+                ]))),
+        Wrap(alignment: WrapAlignment.center, children: [
+          if (moved > 0)
+            IconButton(
+                key: const ValueKey('quantity-remove'),
+                tooltip: 'Einen Stein zurücklegen',
+                onPressed: onReturn,
+                icon: const Icon(Icons.undo, color: aqua)),
+          if (moved < gap)
+            TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: aqua),
+                key: const ValueKey('quantity-add'),
+                onPressed: onMove,
+                icon: const Icon(Icons.north),
+                label: const Text('Einen Stein dazulegen')),
+        ]),
+      ]),
+    );
+  }
 }

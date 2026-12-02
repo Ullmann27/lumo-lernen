@@ -21,6 +21,8 @@ import '../../learning_modules/learning_module_progress.dart';
 import '../../lumo3d/lumo3d_launcher.dart';
 import '../nextgen/learning_lab_resume.dart';
 import '../nextgen/learning_coach_binding.dart';
+import '../baby_tutor_lesson.dart';
+import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
 import 'learning_lab_catalog.dart';
 import 'learning_manipulatives.dart';
 
@@ -34,11 +36,17 @@ class LearningLabScreen extends StatefulWidget {
     required this.appState,
     required this.topic,
     this.seed = 0,
+    this.startBridgeTutor = false,
+    this.createTutorClip,
+    this.loadTutorCues,
   });
 
   final LumoAppState appState;
   final LabTopic topic;
   final int seed;
+  final bool startBridgeTutor;
+  final TutorClip Function()? createTutorClip;
+  final Future<Map<TutorLine, TutorRecording>> Function()? loadTutorCues;
 
   @override
   State<LearningLabScreen> createState() => _LearningLabScreenState();
@@ -60,6 +68,15 @@ class _LearningLabScreenState extends State<LearningLabScreen>
   LumoCompanionTaskContext? _published;
   _Phase _phase = _Phase.example;
   bool _loading = true;
+  bool _tutorOpen = false;
+  final _classroom = GlobalKey<BabyTutorClassroomState>();
+  bool get _tutorAllowed =>
+      widget.appState.state.sessionKind != LumoSessionKind.test &&
+      widget.appState.state.sessionKind != LumoSessionKind.schoolwork;
+  bool get _tutorProblem =>
+      _tutorAllowed &&
+      _current.id == 'bridge-7-5' &&
+      (_phase == _Phase.recall || _phase == _Phase.transfer);
   bool _invalid = false;
   bool _busy = false;
   bool _done = false;
@@ -145,6 +162,10 @@ class _LearningLabScreenState extends State<LearningLabScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.startBridgeTutor) {
+      _phase = _Phase.recall;
+      _tutorOpen = true;
+    }
     _coach = LearningCoachBinding(
       isActive: () => _active,
       onHint: _help,
@@ -210,8 +231,12 @@ class _LearningLabScreenState extends State<LearningLabScreen>
             'Deine gespeicherten Antworten bleiben erhalten.';
       }
       if (!mounted) return;
-      setState(() => _loading = false);
+      setState(() {
+        _loading = false;
+        _tutorOpen = _tutorOpen && _tutorProblem;
+      });
       _publish();
+      if (_tutorOpen && !_done) _tutorHint(1);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -682,7 +707,7 @@ class _LearningLabScreenState extends State<LearningLabScreen>
           : LumoLearningEventKind.answerIncorrect);
       await _checkpoint();
       correct ? _fox.cheer() : _fox.think();
-      unawaited(_read(_feedback, automatic: true));
+      if (!_tutorOpen) unawaited(_read(_feedback, automatic: true));
     }
   }
 
@@ -741,6 +766,10 @@ class _LearningLabScreenState extends State<LearningLabScreen>
   }
 
   void _help({bool differently = false}) {
+    if (_tutorOpen) {
+      _classroom.currentState?.requestHelp();
+      return;
+    }
     if (!_active || !_canAnswer || _phase == _Phase.reflection) return;
     setState(() {
       _hint = differently && _hint < 3 ? 3 : (_hint + 1).clamp(1, 5);
@@ -764,6 +793,10 @@ class _LearningLabScreenState extends State<LearningLabScreen>
   }
 
   Future<void> _repeat() async {
+    if (_tutorOpen) {
+      _classroom.currentState?.repeat();
+      return;
+    }
     if (!_safe || _busy) return;
     _event(LumoLearningEventKind.taskRepeated);
     if (_lastSegments != null) {
@@ -774,6 +807,10 @@ class _LearningLabScreenState extends State<LearningLabScreen>
   }
 
   Future<void> _slower() async {
+    if (_tutorOpen) {
+      _classroom.currentState?.repeat(slow: true);
+      return;
+    }
     if (!_safe || _busy) return;
     _slow = true;
     if (_current.mode == LabMode.word && (_modelPhase || _hint >= 3)) {
@@ -883,8 +920,7 @@ class _LearningLabScreenState extends State<LearningLabScreen>
           phase == _Phase.build ? _current.guidedPrompt : _current.prompt,
     );
     if (activity == null) {
-      setState(() => _feedback =
-          'Dieses Modell bleibt in der Lernaufgabe. '
+      setState(() => _feedback = 'Dieses Modell bleibt in der Lernaufgabe. '
           'Hier kannst du die Teile weiter selbst bewegen.');
       return;
     }
@@ -947,12 +983,19 @@ class _LearningLabScreenState extends State<LearningLabScreen>
       _safe &&
       _foreground &&
       !_nativeLearningOpen &&
+      !_tutorOpen &&
       _routeVisible &&
       widget.appState.state.settings.voiceEnabled &&
       serial == _voiceSerial;
 
   Future<void> _read(String text, {bool automatic = false, bool? slow}) async {
-    if (!_safe || !_foreground || !_routeVisible || _nativeLearningOpen) return;
+    if (!_safe ||
+        !_foreground ||
+        !_routeVisible ||
+        _nativeLearningOpen ||
+        _tutorOpen) {
+      return;
+    }
     final settings = widget.appState.state.settings;
     if (!settings.voiceEnabled ||
         (automatic && (!settings.autoReadEnabled || settings.calmMode))) {
@@ -1057,6 +1100,7 @@ class _LearningLabScreenState extends State<LearningLabScreen>
 
   Future<void> _stopSpeech() async {
     ++_voiceSerial;
+    if (_tutorOpen) await _classroom.currentState?.stop();
     _pendingSyllable = null;
     _activeSyllable = null;
     await _narration.stop();
@@ -1309,6 +1353,7 @@ class _LearningLabScreenState extends State<LearningLabScreen>
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(p.prompt,
           style: _body.copyWith(fontSize: 20, fontWeight: FontWeight.w900)),
+      if (_tutorProblem && !_done) BabyTutorEntry(onOpen: _openTutor),
       const SizedBox(height: 12),
       if (p.mode == LabMode.pattern || (_hint >= 3 && !_selfTry)) ...[
         KeyedSubtree(
@@ -1348,8 +1393,76 @@ class _LearningLabScreenState extends State<LearningLabScreen>
     ]);
   }
 
+  Future<void> _openTutor() async {
+    if (!_editable || !_tutorProblem || !_coach.ownsCurrentTask) return;
+    final problem = _current;
+    await _stopSpeech();
+    if (!_editable || _current != problem || !_tutorAllowed) return;
+    setState(() => _tutorOpen = true);
+    _tutorHint(1);
+  }
+
+  void _tutorHint(int level) {
+    if (!_editable || !_tutorOpen || !_tutorProblem) return;
+    setState(() {
+      _hint = math.max(_hint, level);
+      _support = math.max(_support, level);
+      _selfTry = false;
+      _focusObjectId = level == 1 ? 'ten_frame' : 'addend';
+      _feedback = _current.hints[_hint - 1];
+    });
+    _publish();
+    _event(LumoLearningEventKind.hintRequested);
+    _event(LumoLearningEventKind.hintAccepted);
+    unawaited(_checkpoint());
+  }
+
+  Future<bool?> _submitTutorAnswer(int value) async {
+    if (!_editable || !_tutorOpen || !_tutorProblem) return null;
+    final before = _lastSavedAttemptId;
+    _answer.text = '$value';
+    await _checkAnswer();
+    if (!_safe || before == _lastSavedAttemptId) return null;
+    return _done;
+  }
+
+  void _closeTutor() {
+    if (widget.startBridgeTutor) {
+      Navigator.maybePop(context);
+    } else {
+      setState(() => _tutorOpen = false);
+      _publish();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (!_loading && _safe && _tutorOpen && _tutorProblem) {
+      return BabyTutorClassroom(
+        key: _classroom,
+        appState: widget.appState,
+        problem: _current,
+        moved: _moved,
+        answer: _answer.text,
+        solved: _done,
+        editable: _editable,
+        directEntry: widget.startBridgeTutor,
+        busy: _busy || _progress.hasPending,
+        wrongBefore: _wrongBefore,
+        onHelp: _tutorHint,
+        onMove: (value) => _modelChanged(
+            () => _moved = value.clamp(0, _current.modelTarget),
+            value == _current.modelTarget ? 'addend' : 'ten_frame'),
+        submit: _submitTutorAnswer,
+        onClose: _closeTutor,
+        onNext: () {
+          setState(() => _tutorOpen = false);
+          unawaited(_next());
+        },
+        createClip: widget.createTutorClip,
+        loadCues: widget.loadTutorCues,
+      );
+    }
     const captions = [
       'Beispiel',
       'Gemeinsam bauen',

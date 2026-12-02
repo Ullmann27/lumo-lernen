@@ -379,6 +379,14 @@ class LumoActorStageState extends State<LumoActorStage>
       }
     }
 
+    if (widget.listening &&
+        (_phase == LumoStagePhase.home || _phase == LumoStagePhase.toHome)) {
+      // A real open microphone takes precedence over walking back to a
+      // newly computed home position after the listening controls appear.
+      _foot = homeFoot;
+      _walking = false;
+      _setPhase(LumoStagePhase.home);
+    }
     switch (_phase) {
       case LumoStagePhase.home:
         _setDucked(home == null);
