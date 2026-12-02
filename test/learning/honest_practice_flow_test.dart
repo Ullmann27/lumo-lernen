@@ -20,6 +20,7 @@ import 'package:lumo_lernen/features/learning/widgets/lumo_mistake_help_card.dar
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_animated_fox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _quiet = AppSettings(
@@ -90,7 +91,9 @@ Future<void> _drain(WidgetTester tester, LumoAppState app) async {
   unawaited(Future.wait<void>([
     app.flushLearningProgress(),
     app.flushTutorEvidence(),
-  ]).then<void>((_) {}, onError: (Object _) {}).whenComplete(() => done = true));
+  ])
+      .then<void>((_) {}, onError: (Object _) {})
+      .whenComplete(() => done = true));
   for (var round = 0; round < 600 && !done; round++) {
     await _settle(tester, 1);
   }
@@ -176,7 +179,8 @@ Future<void> _tap(WidgetTester tester, AnswerOption option) async {
     final count = int.parse(_value(option));
     final exercise = tester.widget<DataChartAnswer>(workbench).exercise;
     if (exercise.tallyToTable) {
-      await _tapControl(tester, find.byKey(ValueKey('data-table-choice-$count')));
+      await _tapControl(
+          tester, find.byKey(ValueKey('data-table-choice-$count')));
     } else {
       final zero = find.byKey(const ValueKey('data-chart-zero'));
       if (tester.widget<OutlinedButton>(zero).onPressed != null) {
@@ -256,6 +260,69 @@ void main() {
   });
   tearDown(() => LumoVoice.instance.isEnabled = true);
 
+  for (final width in [360.0, 690.0]) {
+    testWidgets('Baby Lumo reacts to real answers at ${width.toInt()} dp',
+        (tester) async {
+      await _open(tester,
+          grade: 2,
+          unit: 'Alle',
+          taskSeed: _optionsSeed,
+          size: Size(width, 860));
+      const avatar = ValueKey('lesson-baby-lumo-original-rig');
+      LumoAnimatedFox fox() =>
+          tester.widget<LumoAnimatedFox>(find.byKey(avatar));
+      expect(fox().mouthOverride, 0);
+      expect(fox().reducedMotion, isTrue);
+      expect(find.text('Du schaffst das!'), findsOneWidget);
+
+      final task = _renderer(tester).task;
+      await _tap(tester, _wrongOptions(task).first);
+      expect(fox().expression, LumoFoxExpression.comfort);
+      expect(find.text('Versuch’s noch mal'), findsOneWidget);
+      await _tap(tester, _rightOption(task));
+      expect(fox().expression, LumoFoxExpression.celebrate);
+      expect(find.text('Gut gemacht!'), findsOneWidget);
+      expect(fox().mouthOverride, 0);
+
+      await _next(tester);
+      expect(fox().expression, LumoFoxExpression.idle);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+      'a real division lesson speaks the current method and offers transfer',
+      (tester) async {
+    final voice = _Voice();
+    final app = await _open(tester,
+        grade: 3,
+        unit: 'Division einstellig',
+        taskSeed: 1,
+        voice: voice,
+        settings: const AppSettings(
+          aiProxyEnabled: false,
+          voiceEnabled: true,
+          localVoiceLicenseAccepted: true,
+          autoReadEnabled: false,
+          soundEnabled: false,
+          reduceAnimations: true,
+        ));
+    final renderer = _renderer(tester);
+    expect(renderer.offerLearningWayTransfer, isTrue);
+    expect(renderer.task.visualPayload.data['operation'], 'division');
+    final explanation = find.byKey(const ValueKey('division-explain'));
+    await _tapControl(tester, explanation);
+    await _settle(tester);
+    expect(find.text('Schau mit mir'), findsOneWidget);
+    expect(voice.spoken.any((text) => text.contains('Steine gehören')), isTrue);
+    await _tap(tester, _rightOption(renderer.task));
+    final transfer = find.byKey(const ValueKey('learning-way-transfer'));
+    await _tapControl(tester, transfer);
+    expect(
+        find.textContaining('Wie viele bekommt jede Gruppe?'), findsOneWidget);
+    await _drain(tester, app);
+  });
+
   group('1 · independent means first try without help', () {
     testWidgets('right on the first try is solved alone', (tester) async {
       final app = await _open(tester);
@@ -265,8 +332,8 @@ void main() {
       expect(find.text('Allein gelöst'), findsOneWidget);
       expect(find.text('Gemeinsam gelöst'), findsNothing);
       expect(find.text('+6 Sterne'), findsOneWidget);
-      expect(_crystal(tester, _rightOption(task)).state,
-          LumoCrystalState.correct);
+      expect(
+          _crystal(tester, _rightOption(task)).state, LumoCrystalState.correct);
       expect(find.byKey(const ValueKey('lesson-hint-button')), findsNothing);
       expect(app.state.stars, 6);
       // No ability claim after a single answer.
@@ -362,7 +429,8 @@ void main() {
       await tester.ensureVisible(tip);
       await tester.tap(tip);
       await tester.pump();
-      expect(find.byKey(const ValueKey('mistake-feedback-hint')), findsOneWidget);
+      expect(
+          find.byKey(const ValueKey('mistake-feedback-hint')), findsOneWidget);
     });
 
     testWidgets('an unrecognised mistake gets a neutral sentence, no lottery',
@@ -456,8 +524,8 @@ void main() {
 
       await _tap(tester, _rightOption(task));
       expect(find.text('Gemeinsam gelöst'), findsWidgets);
-      expect(_crystal(tester, _rightOption(task)).state,
-          LumoCrystalState.correct,
+      expect(
+          _crystal(tester, _rightOption(task)).state, LumoCrystalState.correct,
           reason: 'the tapped solution is marked as right');
       expect(find.byType(LumoWorkedSolutionCard), findsNothing);
       expect(app.state.stars, 2);
@@ -510,8 +578,7 @@ void main() {
       expect(find.textContaining('ganz allein geschafft'), findsOneWidget);
       expect(find.text('Allein gelöst'), findsOneWidget);
       expect(app.state.stars, 2 + 6 + 6);
-      final record =
-          await _stored(tester, app, 'Mathematik', '$sourceUnit');
+      final record = await _stored(tester, app, 'Mathematik', '$sourceUnit');
       expect(record.assessed.correct, greaterThanOrEqualTo(1));
     });
 
@@ -785,8 +852,8 @@ void main() {
         app = LumoAppState(walletRepository: RewardWalletRepository());
         await app.loadLearningProfile();
         app.updateSettings(_quiet);
-        app.update(app.state.copyWith(
-            grade: 1, subject: 'Mathematik', unit: 'Plus bis 10'));
+        app.update(app.state
+            .copyWith(grade: 1, subject: 'Mathematik', unit: 'Plus bis 10'));
       });
       addTearDown(app.dispose);
       await tester.pumpWidget(MaterialApp(

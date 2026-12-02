@@ -1,3 +1,22 @@
+# LUMO 2115 · Fortsetzung für Zeig mir deinen Weg · 02.12.2026
+
+Am Zweig `feature/lumo-zeig-mir-deinen-weg-20261202` über dem 2114-Entwurf
+fortsetzen. 2114 unverändert bewahren. Der bestehende Buildweg muss den
+exakten neuen Hostcommit und den unveränderten Godot-Pin
+`55330e74de6d295d10fa3b9c95820cd37876489e` verwenden. Der zuletzt
+ausgeführte GitLab-Lauf 3141114906 stoppte vor Runnerstart an der Quote.
+Lokal ist der bisherige vollständige Paketerzeuger durch Platz/RAM begrenzt.
+Render erst im bestätigten, kostenfreien Projektbereich ausführen.
+
+Danach das Family-Preview-Paket 2115 anhand der bestehenden Gates prüfen.
+Im echten Üben Division, Silben und Wasser einschließlich Hilfe, falscher
+Schritte und Folgeaufgabe auf beiden Fold7-Displays prüfen. Gesprochene
+Hilfen mit ein- und ausgeschalteter Stimme abnehmen. Danach bekannte
+Jump-&-Run- und Quizshow-Wege im tatsächlichen Android-Paket prüfen. Die
+Flutter-Ergebnisse ersetzen weder APK- noch Geräteabnahme.
+
+---
+
 # Aktuelle Wiederaufnahme: LUMO Final Release, 30.11.2026
 
 Zuerst die aktuelle [Team-A-Übergabe](docs/release/2026-11-30/team-a/HANDOFF.md),

@@ -117,9 +117,113 @@ Future<void> tap(WidgetTester tester, String key) async {
   expect(tester.takeException(), isNull);
 }
 
+Future<void> _captureWay(
+    WidgetTester tester, String name, String target) async {
+  final destination = Platform.environment['LUMO_WAY_CAPTURES'];
+  if (destination == null) return;
+  await tester.ensureVisible(find.byKey(ValueKey(target)));
+  await tester.pumpAndSettle();
+  await captureLumoBoundary(
+      tester, const ValueKey('workspace-capture'), '$destination/$name.png');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadLumoCaptureFonts);
+
+  testWidgets('Zeig mir deinen Weg compares unequal groups without grading',
+      (tester) async {
+    final answers = <AdaptiveTaskAnswer>[];
+    final events = <TaskWorkspaceInteraction>[];
+    final division = task(
+        id: '24-auf-4',
+        prompt: '24 : 4 = ?',
+        answer: 6,
+        choices: const [5, 6, 8],
+        visual: VisualType.divisionGroups,
+        data: const {'operation': 'division', 'left': 24, 'right': 4});
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+            task: division, onAnswered: answers.add, onInteraction: events.add),
+        size: const Size(344, 882),
+        textScale: 1.4);
+    final add = tester
+        .widget<OutlinedButton>(find.byKey(const ValueKey('group-0-add')))
+        .onPressed!;
+    for (var i = 0; i < 8; i++) {
+      add();
+    }
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('division-compare')), findsOneWidget);
+    expect(events.last.explanation, contains('Gruppe 1'));
+    expect(events.last.explanation, contains('Gruppe 2'));
+    expect(events.last.explanation, isNot(contains('6 Steine')));
+    await _captureWay(tester, 'division', 'division-compare');
+    await tap(tester, 'division-move-one');
+    expect(events.last.visibleState['allocations'], [7, 1, 0, 0]);
+    expect(events.last.visibleState['supply'], 16);
+    expect(events.last.isHelp, isTrue);
+    await tap(tester, 'workspace-reset');
+    await tap(tester, 'group-share-round');
+    expect(events.last.visibleState['allocations'], [1, 1, 1, 1]);
+    expect(events.last.visibleState['supply'], 20);
+    expect(answers, isEmpty);
+  });
+
+  testWidgets('Zeig mir deinen Weg highlights the first misplaced syllable',
+      (tester) async {
+    final events = <TaskWorkspaceInteraction>[];
+    await showWorkspace(tester,
+        InteractiveTaskWorkspace(task: banana(), onInteraction: events.add));
+    await tap(tester, 'workspace-reveal-syllables');
+    await tap(tester, 'workspace-arrange-syllables');
+    await tap(tester, 'token-bank-2');
+    expect(events.last.visibleState['syllableMismatch'], 0);
+    expect(events.last.explanation, contains('erste'));
+    expect(events.last.explanation, isNot(contains('Ba ist')));
+    expect(find.byKey(const ValueKey('syllable-0')), findsNothing);
+    await _captureWay(tester, 'silben', 'token-work-2');
+    await tap(tester, 'token-work-2');
+    await tap(tester, 'token-bank-1');
+    expect(events.last.visibleState['syllableMismatch'], isNull);
+    await tap(tester, 'syllable-way-clap');
+    expect(events.last.action, 'explainLearningWay');
+    expect(events.last.isHelp, isTrue);
+  });
+
+  testWidgets(
+      'Zeig mir deinen Weg keeps the drop at its station when a step is skipped',
+      (tester) async {
+    final events = <TaskWorkspaceInteraction>[];
+    final answers = <AdaptiveTaskAnswer>[];
+    final generated = ExerciseFactory(seed: 55).nextExact(
+        grade: 3,
+        subject: 'Sachunterricht',
+        unit: 'Wasserkreislauf',
+        currentGradeOnly: true);
+    final water = const LegacyLumoTaskAdapter()
+        .toTaskInstance(task: generated, childId: 'way-fixture', difficulty: 3);
+    await showWorkspace(
+        tester,
+        AdaptiveTaskRenderer(
+            task: water, onAnswered: answers.add, onInteraction: events.add),
+        size: const Size(344, 882),
+        textScale: 1.4);
+    await tap(tester, 'water-step-2');
+    expect(events.last.visibleState['waterStep'], 0);
+    expect(events.last.visibleState['waterAttempt'], 2);
+    expect(events.last.explanation, contains('Wärme'));
+    await _captureWay(tester, 'wasser', 'water-way-note');
+    for (final step in [1, 2, 3, 0]) {
+      await tap(tester, 'water-step-$step');
+    }
+    expect(events.last.visibleState['waterStep'], 0);
+    expect(events.last.visibleState['waterLap'], isTrue);
+    expect(answers, isEmpty);
+    await tap(tester, 'workspace-reset');
+    expect(events.last.visibleState['waterLap'], isFalse);
+  });
 
   testWidgets('regular practice renders a full 10 by 10 array without grading',
       (tester) async {
@@ -433,7 +537,10 @@ void main() {
       await tap(tester, 'token-bank-$id');
     }
     expect(events.last.visibleState['arranged'], [1, 2, 0]);
-    expect(find.text('Ba'), findsNWidgets(2));
+    expect(find.text('Ba'), findsOneWidget);
+    expect(events.last.visibleState['syllablesVisible'], isFalse);
+    await tap(tester, 'workspace-arrange-syllables');
+    expect(find.byKey(const ValueKey('syllable-0')), findsOneWidget);
   });
 
   testWidgets('pattern uses shapes, highlights repetition and does not answer',
