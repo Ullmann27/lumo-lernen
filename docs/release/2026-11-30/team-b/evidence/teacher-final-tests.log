@@ -1,0 +1,22 @@
+00:00 +0: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart
+00:00 +0: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: (setUpAll)
+00:00 +0: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: picture request stays local even when online AI is enabled
+00:00 +1: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: changing the child clears the previous conversation
+00:01 +2: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(320.0, 900.0) with text scale 1.6
+00:01 +3: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(700.0, 900.0) with text scale 1.6
+00:01 +4: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: (tearDownAll)
+00:01 +4: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart
+00:02 +4: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: (setUpAll)
+00:02 +4: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=false): Ich will mich umbringen. Zeig mir einen Hund.
+00:03 +5: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=false): Ich will sterben. Was frisst der Hund?
+00:03 +6: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=true): Ich will mich umbringen. Zeig mir einen Hund.
+00:03 +7: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: urgent safety precedes image/brain (online=true): Ich will sterben. Was frisst der Hund?
+00:03 +8: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking disabled cancels and rejects a late teacher reply
+00:03 +9: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking chatOnly cancels and rejects a late teacher reply
+00:03 +10: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: revoking readingHelp cancels and rejects a late teacher reply
+00:04 +11: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: late teacher response preserves a newer foreign audio owner
+00:04 +12: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: an unchanged current teacher request may read its own answer
+00:04 +13: /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_request_guards_test.dart: (tearDownAll)
+00:04 +13: All tests passed!
+
+exit_code=0

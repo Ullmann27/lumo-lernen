@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scope": "local adapter tests and syntax; no Flutter/Godot/Android build or private upload",
+  "source_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+  "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "workflow_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a",
+  "python_files": [
+    ".gitlab/ci/artifact_transport.py",
+    ".gitlab/ci/git_credential.py",
+    ".gitlab/ci/host_ci.py",
+    ".gitlab/ci/tests/test_host_port.py",
+    ".gitlab/ci/tests/verify_gradle_limits.py",
+    ".gitlab/ci/tests/verify_port.py",
+    ".gitlab/ci/toolchain.py"
+  ],
+  "yaml_files": [
+    ".gitlab-ci.yml",
+    ".gitlab/ci/host.yml"
+  ],
+  "original_workflow_run_blocks": 34,
+  "android_action_script_blocks": 1,
+  "embedded_python_blocks": 3,
+  "adaptations": [
+    {
+      "job": "native-qa",
+      "index": 5,
+      "changes": [
+        "Exact native depth1 checkout with commit and tree verification"
+      ]
+    },
+    {
+      "job": "apk",
+      "index": 6,
+      "changes": [
+        "Exact native depth1 checkout with commit and tree verification"
+      ]
+    },
+    {
+      "job": "apk",
+      "index": 7,
+      "changes": [
+        "Pass existing clean pinned checkout to supported --repo option"
+      ]
+    }
+  ],
+  "native_transport_mode": "github_public_bootstrap",
+  "native_repository_migration_complete": false,
+  "unexecuted": [
+    "GitLab CI server lint",
+    "Full Flutter/Android toolchain download/install",
+    "Actual native source fetch on GitLab",
+    "Private package upload/download",
+    "Full Flutter/native QA",
+    "APK build/signature verification",
+    "Android emulator tour"
+  ]
+}

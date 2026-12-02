@@ -1,0 +1,134 @@
+{
+  "base": "8046097e3bce3f1fb9852cac851163b7e385e78d",
+  "source_test_freeze": "136ef156213c54e1bde6f4d50d2c5fed23869961",
+  "product_checkpoint": "6f1c315e5422e09d57f1b452028f17dc9a73a444",
+  "remote_product_checkpoint": "3fca565b8a57d3e2c2d62ee888e4d55920662b1c",
+  "remote_product_tree": "827b5ef081853f187d7acaf81419710810533b0a",
+  "files": {
+    "lib/core/ai_tutor_service.dart": {
+      "sha256": "fdd5971e83d5f7ff894133c4dfc7e70b3c606be03a35a360cc532c152911fc93",
+      "bytes": 5571
+    },
+    "lib/core/app_settings.dart": {
+      "sha256": "d1936e5ba36000b0e1bcdbb68d611f7cda9c488fb0a40f82645b5b2b3048a20b",
+      "bytes": 14462
+    },
+    "lib/core/lumo_ai_learning_policy_bridge.dart": {
+      "sha256": "3eba08956d904fab9ecf5c4f07ace62a72c9d5801db116052ae05b989f441c3c",
+      "bytes": 1509
+    },
+    "lib/core/lumo_ai_proxy_client.dart": {
+      "sha256": "bb167a278fd805b401d4ed70b09f67de4a309e4de1f6e1e71d6b03c8f5cdec5c",
+      "bytes": 44629
+    },
+    "lib/core/lumo_external_service_policy.dart": {
+      "sha256": "f58e64bf8d5e7dcc42c608005e2475fab864bd18f6e6d62d686d6d01f41fe3ee",
+      "bytes": 2482
+    },
+    "lib/core/lumo_speech_readiness.dart": {
+      "sha256": "ed879fccc486b09d18cb0a55d214700f008c0f3a0c656ef17456c4ad6c8f2fa6",
+      "bytes": 3441
+    },
+    "lib/core/lumo_sulafat_client.dart": {
+      "sha256": "e8ac3a3a2bae2cec775d4f342f08a102b81718d39c8e57db2a4c66d85bd18c85",
+      "bytes": 7388
+    },
+    "lib/core/lumo_voice.dart": {
+      "sha256": "ae98b26851661c6a3f797783b444ac095898b62cd550b48c8910b8ff8a0aa326",
+      "bytes": 30652
+    },
+    "lib/features/agent/lumo_agent_content.dart": {
+      "sha256": "4555c17f3f96ec5f332fe8ba11b12c0f31cec56fcb93af1ffe0db0cbbb7266eb",
+      "bytes": 39324
+    },
+    "lib/features/learning/learning_content.dart": {
+      "sha256": "76475acdfe930e76008f5e159527aca65907e7b299ecc461ee8e587127101de1",
+      "bytes": 229656
+    },
+    "lib/features/parents/lumo_insight_dashboard.dart": {
+      "sha256": "56faa8a1175b09e6f8784575625d611b5d40595bde9195db7033f5a82cd8fa72",
+      "bytes": 35916
+    },
+    "lib/features/settings/local_lumo_help_notice.dart": {
+      "sha256": "55d2db345c9db8f15a8ea26f7934bdf339c524dec577f759ddffe9cea24392cf",
+      "bytes": 1608
+    },
+    "lib/features/settings/parent_report_card.dart": {
+      "sha256": "f69a5306469aecb0a1d86a87e477ef847595a070086171b1a7ef32890057c9fa",
+      "bytes": 22013
+    },
+    "lib/features/settings/settings_content.dart": {
+      "sha256": "bc7cefaed34c91468c2cba2312d6e15056d910b4d0483e9a658c5d54ee47d966",
+      "bytes": 97904
+    },
+    "test/ai_health_regression_test.dart": {
+      "sha256": "5171ba1a3b631b2b49b90d0addcbcdba24ce5c4f0b9f99674f777665354d62bd",
+      "bytes": 1534
+    },
+    "test/ai_transport_regression_test.dart": {
+      "sha256": "54a3fb53575b242036dae6799c69f043782e97aa9029bed6707e50fd78a4c050",
+      "bytes": 16618
+    },
+    "test/external_service_candidate_test.dart": {
+      "sha256": "0d7af0a6389b388e1c1bdd7e581cb67326e92f51501e50f8e67fbfad68784f39",
+      "bytes": 9185
+    },
+    "test/external_service_candidate_widget_test.dart": {
+      "sha256": "e7fe676e5c7e544ad303a70b41babae44ce45b4206a171abc1df128f5c8cdc7e",
+      "bytes": 9383
+    },
+    "test/external_service_transport_confinement_test.dart": {
+      "sha256": "6a020441650b22556657f3aef8ce4dadb06958fa944d009e60a0a248384106ca",
+      "bytes": 6290
+    },
+    "test/lumo_context_conversation_test.dart": {
+      "sha256": "5b6cb083eaa8903bb5915cfc664519b62f86bc2c12b3806bb8ee578a3b944e4d",
+      "bytes": 11836
+    },
+    "test/lumo_conversation_playback_ownership_test.dart": {
+      "sha256": "9e30138b482e255ca0203c361a2c384899bceba9ca8a37a529c2a0ca876ed7b6",
+      "bytes": 17161
+    },
+    "test/lumo_learning_dialogue_contract_test.dart": {
+      "sha256": "d3c623864908770e00352cf633b4b4ae7a791858145cea049def9563de08e39a",
+      "bytes": 21606
+    },
+    "test/lumo_speech_readiness_test.dart": {
+      "sha256": "6f07972367224350e113744901fa2c44bd0b255da5ccbddc9606c1484e4965fa",
+      "bytes": 2361
+    },
+    "test/lumo_sulafat_client_test.dart": {
+      "sha256": "343dfbe13a23fef8a329f4041cce667386bd77dc81e0a190da663efd059c4ef4",
+      "bytes": 7536
+    },
+    "test/lumo_voice_clips_test.dart": {
+      "sha256": "b58d21a15d5e0fc1072f15635e9beb44916cff57c76302a6655f09e2ae972e25",
+      "bytes": 27574
+    },
+    "test/parents/learning_dna_dashboard_evidence_test.dart": {
+      "sha256": "5d0ec4a8dbe19625ff01b0b4712313f1ac887a4e74255b1c37e3a7dc0e42fb16",
+      "bytes": 6480
+    },
+    "test/parents/lumo_insight_kennzahlen_test.dart": {
+      "sha256": "4cc5e56a1b56fba2396f2a3155cf3cdc77e29a2e5856c9d215ca3bfcbb1290f1",
+      "bytes": 15858
+    },
+    "test/parents/parent_report_request_privacy_test.dart": {
+      "sha256": "27f9e0f248758500adf6e802f6a8fba7203758dedfec2282dbf05e041a023535",
+      "bytes": 12482
+    },
+    "test/policy/external_service_build_probe.dart": {
+      "sha256": "e21eb1215f15be6ccd079849fcc034bceeacb2279a442993a5a7e1f234f4c239",
+      "bytes": 876
+    },
+    "test/support/authorized_loopback_transport.dart": {
+      "sha256": "82e3b427f5289a577f70e54826e45047479b4adfe17bee0ae060a726795232b0",
+      "bytes": 700
+    },
+    "test/tutoring/learning_profile_boundaries_test.dart": {
+      "sha256": "fd44907b2270f35cfb107ca060f877525a8532b6822e1dce88fdc634ee55db97",
+      "bytes": 18580
+    }
+  },
+  "scope": "Product and test source only. Flutter verdict remains pending. Documentation and historical raw evidence are supplied separately."
+}

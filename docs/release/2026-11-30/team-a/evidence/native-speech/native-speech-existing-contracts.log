@@ -1,0 +1,12 @@
+test_actual_android36_flutter_api_compilation (scripts.tests.test_local_recognition_contract.LocalRecognitionContractTest.test_actual_android36_flutter_api_compilation) ... ok
+test_pinned_channel_wiring_and_no_remote_constructor (scripts.tests.test_local_recognition_contract.LocalRecognitionContractTest.test_pinned_channel_wiring_and_no_remote_constructor) ... ok
+test_production_boundary_behavior (scripts.tests.test_local_recognition_contract.LocalRecognitionContractTest.test_production_boundary_behavior) ... ok
+test_production_native_scope_permissions_and_stale_callbacks (scripts.tests.test_learning_conversation_contract.LearningConversationContractTest.test_production_native_scope_permissions_and_stale_callbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 13.631s
+
+OK
+LUMO_LOCAL_RECOGNITION_ANDROID36_COMPILE_PASS genuine_sdk=true no_runtime_claim=true
+LUMO_LOCAL_RECOGNITION_PASS checks=50 platform=synthetic_JVM_boundary no_Android_microphone_claim=true
+LUMO_NATIVE_DIALOGUE_GATES_PASS checks=81 boundary=synthetic_JVM no_Android_playback_claim=true

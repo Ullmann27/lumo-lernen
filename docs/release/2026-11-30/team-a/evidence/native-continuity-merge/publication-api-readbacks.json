@@ -1,0 +1,132 @@
+{
+  "before": {
+    "ref": "refs/heads/release/team-a-world-handoff-20261130",
+    "node_id": "REF_kwDOSpcSONoAMHJlZnMvaGVhZHMvcmVsZWFzZS90ZWFtLWEtd29ybGQtaGFuZG9mZi0yMDI2MTEzMA",
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/refs/heads/release/team-a-world-handoff-20261130",
+    "object": {
+      "sha": "54b775611e300e3b07b62a0815da434aa6c0aff0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/commits/54b775611e300e3b07b62a0815da434aa6c0aff0"
+    }
+  },
+  "after": {
+    "ref": "refs/heads/release/team-a-world-handoff-20261130",
+    "node_id": "REF_kwDOSpcSONoAMHJlZnMvaGVhZHMvcmVsZWFzZS90ZWFtLWEtd29ybGQtaGFuZG9mZi0yMDI2MTEzMA",
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/refs/heads/release/team-a-world-handoff-20261130",
+    "object": {
+      "sha": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/commits/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a"
+    }
+  },
+  "commit": {
+    "sha": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "node_id": "C_kwDOSpcSONoAKGEyMWE4YjMwMTNiZDViMTE0ZGMxYmY4MTgyM2Q5M2JiODAxM2ZkMWE",
+    "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/commits/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "html_url": "https://github.com/Ullmann27/lumo-godot/commit/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "author": {
+      "name": "Ullmann27",
+      "email": "64243701+Ullmann27@users.noreply.github.com",
+      "date": "2026-11-30T21:53:27Z"
+    },
+    "committer": {
+      "name": "Ullmann27",
+      "email": "64243701+Ullmann27@users.noreply.github.com",
+      "date": "2026-11-30T21:53:27Z"
+    },
+    "tree": {
+      "sha": "160d98d121087a8d193ca628890f404bc6d27fb4",
+      "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/trees/160d98d121087a8d193ca628890f404bc6d27fb4"
+    },
+    "message": "Merge native continuity handoff into Team A source checkpoint [skip ci]\n\nPreserve the complete reviewed Kart seat and Hub-to-World source trees. Merge PR247 helpers and additive CI checks with explicit historical-status, Render-priority and branch-boundary guidance.\n\nThe 39 isolated Git-helper checks passed. Full native provider, PCK, Android, device and store acceptance remain open. No host pin or production package is changed.",
+    "parents": [
+      {
+        "sha": "54b775611e300e3b07b62a0815da434aa6c0aff0",
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/commits/54b775611e300e3b07b62a0815da434aa6c0aff0",
+        "html_url": "https://github.com/Ullmann27/lumo-godot/commit/54b775611e300e3b07b62a0815da434aa6c0aff0"
+      },
+      {
+        "sha": "6025663aac908667c3d4c58d0caf6af54eb5130e",
+        "url": "https://api.github.com/repos/Ullmann27/lumo-godot/git/commits/6025663aac908667c3d4c58d0caf6af54eb5130e",
+        "html_url": "https://github.com/Ullmann27/lumo-godot/commit/6025663aac908667c3d4c58d0caf6af54eb5130e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref_update_request": {
+    "repository_full_name": "Ullmann27/lumo-godot",
+    "branch_name": "release/team-a-world-handoff-20261130",
+    "sha": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "expected_sha": "54b775611e300e3b07b62a0815da434aa6c0aff0",
+    "force": false
+  },
+  "ref_update_result": {
+    "success": true
+  },
+  "pr": {
+    "url": "https://github.com/Ullmann27/lumo-godot/pull/251",
+    "number": 251,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Quellfix und Continuity-Integration; vollst\u00e4ndige native und Android-Abnahme offen\n\nDer eingebettete Spielehub konnte World \u00f6ffnen, behielt dabei jedoch die urspr\u00fcngliche `games`-Activity-Sitzung. Der strenge World-Schulvertrag lehnte anschlie\u00dfend den R\u00fcckweg zur Lernrunde ab.\n\nDer erhaltene Hub\u2192World-Fix erg\u00e4nzt einen dedizierten, f\u00e4higkeitsgepr\u00fcften Wunsch an den Host. Ausstehende Belohnungen werden zuerst gesichert; nur eine dauerhaft best\u00e4tigte R\u00fcckgabe beendet den Hub. Die passende Flutter-/Android-\u00c4nderung startet danach den vorhandenen World-Fluss mit der urspr\u00fcnglichen Profil-Lease und einer eigenen World-Sitzung. **WorldMissionContract bleibt strikt. Der passende Host ist erforderlich.**\n\nDieser Draft f\u00fchrt zus\u00e4tzlich die unabh\u00e4ngig gepr\u00fcften Continuity-/Git-Helfer aus PR #247 zusammen und erg\u00e4nzt einen aktuellen Integrationshinweis. Die Sitzkorrektur aus PR #248 und s\u00e4mtliche vorhandenen Hub-Dateien bleiben unver\u00e4ndert.\n\n## Kanonische Integration\n\n- Neuer Merge-Commit: `a21a8b3013bd5b114dc1bf81823d93bb8013fd1a`, Tree `160d98d121087a8d193ca628890f404bc6d27fb4`.\n- Erster Elterncommit: `54b775611e300e3b07b62a0815da434aa6c0aff0`, der bereits zur\u00fcckgelesene Sitz-/Hub-Checkpoint.\n- Zweiter Elterncommit: `6025663aac908667c3d4c58d0caf6af54eb5130e`, der exakt gepr\u00fcfte PR-247-Stand.\n- PR-Ziel bleibt `fix/lumo-kart-seated-root-binding-20261130`; kein Main-Update.\n- Die 40 Continuity-Pfade \u00fcberschneiden sich mit keinem der 16 seit `9616e292c468cea6022351d0eae527248b30d3bf` erhaltenen Sitz-/Hub-Pfade.\n- Alle acht gemeinsamen Helper-/README-/Testdateien sind vollst\u00e4ndig \u00fcbernommen. CI-\u00c4nderungen erg\u00e4nzen Tests; vorhandene Produkt- und Release-Gates bleiben erhalten.\n- Der aktuelle Hinweis ist aus AGENTS.md und CLAUDE.md verlinkt. Historische Continuity-/Config-Werte sind keine jetzige Produktfreigabe. Render ist f\u00fcr den aktiven Auftrag bevorzugt; bei technischem Blocker gilt der vorhandene nachgewiesene Alternativweg. Die bestehenden Helper-Zweiggrenzen bleiben erhalten.\n\n## Tats\u00e4chlich gepr\u00fcft\n\n- Unabh\u00e4ngige Git-Helferpr\u00fcfung der unver\u00e4nderten PR-247-Dateien: **15 Transport + 15 Handoff + 9 Vendor = 39 bestanden, kein Skip**, ausschlie\u00dflich tempor\u00e4re lokale Git-Repositories.\n- 47 eingelesene Git-Treeobjekte unabh\u00e4ngig kanonisch nachgehasht; der erzeugte Zieltree stimmt mit der unabh\u00e4ngigen Berechnung \u00fcberein.\n- Alle 16 ver\u00e4nderten Ziel-Unterb\u00e4ume mit 452 direkten Eintr\u00e4gen erneut aus GitHub gelesen; alle 45 \u00c4nderungspfade gegen\u00fcber dem ersten Elterncommit stimmen mit der geplanten Zusammenf\u00fchrung \u00fcberein.\n- Alle **58 Textblobs** der \u00fcbernommenen und erhaltenen Pfade vollst\u00e4ndig aus GitHub zur\u00fcckgelesen und unabh\u00e4ngig gehasht; die sieben neu geschriebenen Textdateien zus\u00e4tzlich byteweise verglichen. Die drei historischen komprimierten Belege bleiben durch identische Git-Blob-IDs erhalten und wurden nicht als aktuelle Produktnachweise neu validiert.\n- Ganze bestehende `assets`-, `scenes`-, `scripts`- und `ci`-B\u00e4ume sowie Engine-/Exportkonfiguration, Kandidatenadapter und Source-/Provenance-Vertr\u00e4ge bleiben unver\u00e4ndert.\n- Erhaltene fr\u00fchere Hub-Nachweise: originale Kotlin-Produktprobe reproduziert den abgewiesenen Hub-Schulr\u00fcckweg bei erfolgreichem direktem World-R\u00fcckweg; erweiterte JVM-Grenzregression Original 15 F\u00e4lle / 7 Fehler / 0 Skips, ge\u00e4nderter Host mit bestehenden relevanten Store-/World-Tests 37 bestanden / 0 Skips.\n- Erhaltene Godot-4.6.3-Methodenprobe: Original Exit 1, ge\u00e4nderter Code Exit 0; tats\u00e4chliche HostBridge und wortgetreuer Hub-Klickmethodenk\u00f6rper mit beobachtbaren Host-/Router-Adaptern. Kein vollst\u00e4ndiger Ressourcen- oder Ger\u00e4tespieltest.\n\n[Aktueller Integrationshinweis](https://github.com/Ullmann27/lumo-godot/blob/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a/docs/engineering/TEAM_A_CONTINUITY_INTEGRATION_20261130.md) \u00b7 [Git-Helfertests und Rohlogs](https://github.com/Ullmann27/lumo-godot/blob/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a/docs/evidence/team-a-continuity-integration-20261130/independent-git-helper-tests.json) \u00b7 [Hub-Handoff](https://github.com/Ullmann27/lumo-godot/blob/a21a8b3013bd5b114dc1bf81823d93bb8013fd1a/docs/engineering/HUB_WORLD_HANDOFF_20261130.md)\n\n## Weiter offen\n\nDie Git-Helfer- und Methoden-/JVM-Pr\u00fcfungen sind keine vollst\u00e4ndige native oder Android-Abnahme. Erforderlich bleiben der volle urspr\u00fcngliche Ressourcenlauf mit dem unver\u00e4nderten 49er-Pr\u00fcfumfang, die Anbieter-/Source-/PCK-Nachweise, der passende Host samt Fluttertests sowie tats\u00e4chliche Android-Paket-/World-Schulrunden-Tests. Die offenen PR-248-Geometrie-/Grafikpr\u00fcfungen bleiben ebenfalls offen.\n\nKein Hostpin ge\u00e4ndert, kein neuer PCK/APK/AAB gebaut, keine Ger\u00e4te- oder Storefreigabe. Der PR bleibt Draft. `[skip ci]` kennzeichnet ausschlie\u00dflich diesen ausdr\u00fccklich ungepr\u00fcften Sourcecheckpoint; bestehende CI- und Annahmekriterien sind nicht gelockert.\n",
+    "title": "Hub\u2192World und Continuity: Quellfix; native und Android-Abnahme offen",
+    "base": "fix/lumo-kart-seated-root-binding-20261130",
+    "base_sha": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+    "head": "release/team-a-world-handoff-20261130",
+    "head_sha": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+    "head_repo_id": 1251414584,
+    "head_repo_full_name": "Ullmann27/lumo-godot",
+    "merge_commit_sha": "b0dde096ea7b376fe86d37cb7563c75a5a3764c4",
+    "user": {
+      "login": "Ullmann27",
+      "name": "Ullmann27",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/64243701?v=4",
+      "id": 64243701
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-30T21:32:43Z",
+    "updated_at": "2026-11-30T21:59:24Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 5,
+    "changed_files": 57,
+    "additions": 4717,
+    "deletions": 612,
+    "display_url": "https://github.com/Ullmann27/lumo-godot/pull/251",
+    "display_title": "Hub\u2192World und Continuity: Quellfix; native und Android-Abnahme offen"
+  },
+  "independent_review": {
+    "reviewer": "/root/android_release_audit",
+    "reviewed_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+    "delivery": "Direct collaborator review message received before branch update",
+    "mode": "Read-only independent metadata reconstruction, source review and byte/hash inspection; no compiler or device run",
+    "verdict": "No concrete blocker in the exact merge scope; publication and device acceptance remain open",
+    "canonical_input_trees_recomputed": 47,
+    "overlay_paths": 45,
+    "resulting_trees_compared": 16,
+    "preserved_seat_and_hub_paths": 16,
+    "text_readbacks_rehashed": 58,
+    "new_text_files_compared_bytewise": 7,
+    "scope_notes": "Whole assets/scenes/scripts/ci/project/export/tools-cloud and additional art/evidence/build scripts preserved. Workflow additions, archived CLAUDE with active quality requirements, current Render and historical-status guidance reviewed.",
+    "separate_report_not_used_as_gate": true,
+    "report": {
+      "path": "independent-native-review.json",
+      "sha256": "f006c63ff103b54fddbeef74a3634e399fb537fb5778b6d0c50996f857961fa1",
+      "bytes": 6179,
+      "verdict": "accepted_within_metadata_integration_scope",
+      "scope": "Prepared source/tree integration before ref update; actual subsequent ref update is separately bound by before/after API readbacks in this record."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+test_ambiguous_push_destination (test_git_bridge.BridgeTests.test_ambiguous_push_destination) ... ok
+test_dirty_and_main_rejected (test_git_bridge.BridgeTests.test_dirty_and_main_rejected) ... ok
+test_divergence_no_push (test_git_bridge.BridgeTests.test_divergence_no_push) ... ok
+test_export_inside_checkout_rejected (test_git_bridge.BridgeTests.test_export_inside_checkout_rejected) ... ok
+test_full_transfer (test_git_bridge.BridgeTests.test_full_transfer) ... ok
+test_incremental_transfer (test_git_bridge.BridgeTests.test_incremental_transfer) ... ok
+test_partial_sync_report (test_git_bridge.BridgeTests.test_partial_sync_report) ... ok
+test_tamper (test_git_bridge.BridgeTests.test_tamper) ... ok
+test_two_remote_sync (test_git_bridge.BridgeTests.test_two_remote_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.731s
+
+OK

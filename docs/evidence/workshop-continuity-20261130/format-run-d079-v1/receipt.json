@@ -1,0 +1,69 @@
+{
+  "schema": "lumo.workshop-dart-format/v1",
+  "memory_before": {
+    "MemAvailable": 3012612096
+  },
+  "dart": {
+    "path": "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/dart-sdk/bin/dart",
+    "bytes": 5009992,
+    "sha256": "c03ad868b5c53e31461b0fef22dc6eb6aeb56b7567efff6ca488ce9c4a6f8a6a"
+  },
+  "files_before": {
+    "/workspace/scratch/a419059a55eb/workshop-review-20261130/pure_dart/check_workshop_continuity.dart": {
+      "bytes": 12015,
+      "sha256": "bc652bdcfba0121eeef2d94e38d9bab78efce096b3887d23d235f33c35d0cbcf"
+    },
+    "/workspace/scratch/a419059a55eb/workshop-review-20261130/test/learning/learning_workshop_place_value_continuity_test.dart": {
+      "bytes": 10393,
+      "sha256": "d6117e88d77a9fb5e96ef6c55a65df97e1a614eb0533a079505a15346b14dd97"
+    }
+  },
+  "steps": [
+    {
+      "id": "format",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/dart-sdk/bin/dart",
+        "format",
+        "/workspace/scratch/a419059a55eb/workshop-review-20261130/pure_dart/check_workshop_continuity.dart",
+        "/workspace/scratch/a419059a55eb/workshop-review-20261130/test/learning/learning_workshop_place_value_continuity_test.dart"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.11418169500029762,
+      "children_max_rss_kib": 40784,
+      "log": {
+        "bytes": 287,
+        "sha256": "8af1d3af4e3c528d78f77522e816b6c3661652a2fbd49a88c8175d7a7123a88c"
+      }
+    },
+    {
+      "id": "format-check",
+      "command": [
+        "/workspace/library-files/lumo-production-a5882150/flutter/bin/cache/dart-sdk/bin/dart",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "/workspace/scratch/a419059a55eb/workshop-review-20261130/pure_dart/check_workshop_continuity.dart",
+        "/workspace/scratch/a419059a55eb/workshop-review-20261130/test/learning/learning_workshop_place_value_continuity_test.dart"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0650596499999665,
+      "children_max_rss_kib": 40784,
+      "log": {
+        "bytes": 47,
+        "sha256": "86cbe6234237454cd872d2340a34541d75abeb076ec9f849ac6f88fbd2f5cdeb"
+      }
+    }
+  ],
+  "scope": "source formatting/parsing only; no Flutter analyzer or widget execution",
+  "files_after": {
+    "/workspace/scratch/a419059a55eb/workshop-review-20261130/pure_dart/check_workshop_continuity.dart": {
+      "bytes": 12615,
+      "sha256": "04f18493ceb33e1d692362f9f28cb3e09b6019c97318655c91a007baf822b252"
+    },
+    "/workspace/scratch/a419059a55eb/workshop-review-20261130/test/learning/learning_workshop_place_value_continuity_test.dart": {
+      "bytes": 11209,
+      "sha256": "7abf6f9ffabceb6be4e1a1e4deab079e19b8e3ab7f89397dc07308d16353709c"
+    }
+  },
+  "status": "passed"
+}

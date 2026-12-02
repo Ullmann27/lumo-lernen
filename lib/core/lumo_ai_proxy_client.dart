@@ -6,6 +6,7 @@ import '../app/app_state.dart';
 import 'app_settings.dart';
 import 'lumo_ai_learning_access.dart';
 import 'lumo_ai_learning_policy_bridge.dart';
+import 'lumo_external_service_policy.dart';
 import 'lumo_sulafat_client.dart';
 
 class LumoAiProxyClient {
@@ -14,10 +15,23 @@ class LumoAiProxyClient {
   static const Duration _timeout = Duration(seconds: 18);
   static const Duration _coldStartTimeout = Duration(seconds: 45);
   static const Duration _batchTimeout = Duration(seconds: 30);
+  static const _extraTextLimits = <String, int>{
+    'section': 120,
+    'subject': 120,
+    'unit': 120,
+    'topic': 120,
+    'topic_id': 120,
+    'mode': 120,
+    'visual': 120,
+    'taskPrompt': 360,
+    'lastAnswer': 80,
+    'previousHelp': 200,
+  };
 
   bool isConfigured(AppSettings settings) {
     return settings.aiProxyEnabled &&
-        _validatedBaseUri(settings.aiProxyUrl) != null;
+        LumoExternalServicePolicy.current
+            .allows(_validatedBaseUri(settings.aiProxyUrl));
   }
 
   Future<LumoAiProxyResponse> ask({
@@ -77,19 +91,56 @@ class LumoAiProxyClient {
       );
     }
 
+    if (!LumoExternalServicePolicy.current.allows(baseUri)) {
+      return const LumoAiProxyResponse(
+        reply: LumoExternalServicePolicy.localHelpMessage,
+        blocked: false,
+        source: 'local_release_policy',
+        reason: 'provider_not_approved',
+      );
+    }
+
+    // Keep requests containing the locally known child's name on the device.
+    // This covers every transmitted free-text context field as well as the
+    // current question. It is not a general anonymizer for unknown identities.
+    if (_containsProfileName(text, state.childName) ||
+        _extraTextLimits.keys.any((key) {
+          final value = extras?[key];
+          return value is String &&
+              _containsProfileName(value, state.childName);
+        })) {
+      return const LumoAiProxyResponse(
+        reply: 'Diese Frage bearbeiten wir mit der lokalen Lernhilfe.',
+        blocked: false,
+        source: 'local_named_context',
+      );
+    }
+
     if (cancellation?.cancelled == true) return _cancelledReply;
     final firstAttempt = await _runChatAttempt(
-        baseUri, text, history, state, _timeout,
-        context: context, extras: extras, cancellation: cancellation);
+      baseUri,
+      text,
+      history,
+      state,
+      _timeout,
+      context: context,
+      extras: extras,
+      cancellation: cancellation,
+    );
     if (firstAttempt != null) return firstAttempt;
     if (cancellation?.cancelled == true) return _cancelledReply;
 
     final secondAttempt = await _runChatAttempt(
-        baseUri, text, history, state, _coldStartTimeout,
-        isRetry: true,
-        context: context,
-        extras: extras,
-        cancellation: cancellation);
+      baseUri,
+      text,
+      history,
+      state,
+      _coldStartTimeout,
+      isRetry: true,
+      context: context,
+      extras: extras,
+      cancellation: cancellation,
+    );
     if (secondAttempt != null) return secondAttempt;
 
     return const LumoAiProxyResponse(
@@ -118,19 +169,28 @@ class LumoAiProxyClient {
     LumoSpeechCancellation? cancellation,
   }) async {
     final endpoint = _chatEndpoint(baseUri);
-    final client = HttpClient()..connectionTimeout = timeout;
+    final client = HttpClient()
+      ..connectionTimeout = timeout
+      ..findProxy = (_) => 'DIRECT';
     cancellation?.attach(() => client.close(force: true));
     try {
       final request = await client.postUrl(endpoint).timeout(timeout);
+      request.followRedirects = false;
       request.headers.contentType = ContentType.json;
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       final payload = <String, dynamic>{
         'message': text,
-        'childProfile': <String, dynamic>{
-          'grade': state.grade,
-        },
+        'childProfile': <String, dynamic>{'grade': state.grade},
         'history': history
             .skip(history.length > 8 ? history.length - 8 : 0)
+            .where(
+              (turn) =>
+                  const ['user', 'assistant'].contains(turn.role) &&
+                  turn.content.trim().isNotEmpty &&
+                  turn.content.length <= 1200 &&
+                  LumoChildSafetyFilter.inspect(turn.content).allowed &&
+                  !_containsProfileName(turn.content, state.childName),
+            )
             .map((turn) => turn.toJson())
             .toList(growable: false),
         // Bereichs-Kontext: der Proxy kennt jetzt aus welchem Modul
@@ -138,35 +198,33 @@ class LumoAiProxyClient {
         'context': context.key,
         if (extras != null && extras.isNotEmpty)
           'extras': <String, Object?>{
-            for (final key in const [
-              'section',
-              'subject',
-              'unit',
-              'topic',
-              'topic_id',
-              'mode',
-              'visual'
-            ])
-              if (extras[key] is String &&
-                  LumoChildSafetyFilter.inspect(extras[key] as String).allowed)
-                key: (extras[key] as String)
-                    .substring(0, (extras[key] as String).length.clamp(0, 120)),
             if (extras['attempt'] is int)
               'attempt': (extras['attempt'] as int).clamp(0, 10),
-            for (final entry in const {
-              'taskPrompt': 360,
-              'lastAnswer': 80,
-              'previousHelp': 200
-            }.entries)
+            for (final entry in _extraTextLimits.entries)
               if (extras[entry.key] is String &&
-                  LumoChildSafetyFilter.inspect(extras[entry.key] as String).allowed)
-                entry.key: (extras[entry.key] as String).substring(0,
-                    (extras[entry.key] as String).length.clamp(0, entry.value)),
-            if (const ['answering', 'completed', 'review']
-                .contains(extras['taskStatus']))
+                  LumoChildSafetyFilter.inspect(
+                    extras[entry.key] as String,
+                  ).allowed)
+                entry.key: (extras[entry.key] as String).substring(
+                  0,
+                  (extras[entry.key] as String).length.clamp(0, entry.value),
+                ),
+            if (const [
+              'answering',
+              'explaining',
+              'completed',
+              'review',
+            ].contains(extras['taskStatus']))
               'taskStatus': extras['taskStatus'],
-            if (const ['learning', 'writing', 'reading', 'playing']
-                .contains(extras['activity']))
+            if (const [
+              'learning',
+              'writing',
+              'reading',
+              'playing',
+              'guided_lesson',
+              'learning_module',
+              'discovery',
+            ].contains(extras['activity']))
               'activity': extras['activity'],
             if (extras['lastCorrect'] is bool)
               'lastCorrect': extras['lastCorrect'],
@@ -206,6 +264,14 @@ class LumoAiProxyClient {
               'Ich habe keine gute Antwort bekommen. Lass uns eine Lernaufgabe probieren.',
           blocked: false,
           source: 'proxy_empty_reply',
+        );
+      }
+      if (reply.length > 4000) {
+        return const LumoAiProxyResponse(
+          reply:
+              'Diese Antwort ist zu lang. Wir bleiben bei der lokalen Lernhilfe.',
+          blocked: false,
+          source: 'proxy_reply_too_long',
         );
       }
       final outputSafety = LumoChildSafetyFilter.inspect(reply);
@@ -251,6 +317,22 @@ class LumoAiProxyClient {
     return uri;
   }
 
+  static bool _containsProfileName(String text, String profileName) {
+    final name = profileName.trim();
+    if (name.isEmpty) return false;
+    final parts = RegExp(r'[\p{L}\p{M}]+', unicode: true)
+        .allMatches(name)
+        .map((match) => match.group(0)!)
+        .where((part) => part.runes.length > 1);
+    // Include the complete profile label and individual name parts. Handle
+    // common German/English possessives without matching unrelated word parts.
+    return {name, ...parts}.any((part) => RegExp(
+          '(^|[^\\p{L}\\p{M}])${RegExp.escape(part)}(?:[\u0027\u2019]?s)?(?=\$|[^\\p{L}\\p{M}])',
+          caseSensitive: false,
+          unicode: true,
+        ).hasMatch(text));
+  }
+
   Uri _chatEndpoint(Uri baseUri) {
     final normalizedPath = baseUri.path.endsWith('/')
         ? '${baseUri.path}chat'
@@ -278,6 +360,14 @@ class LumoAiProxyClient {
 
   Future<LumoAiHealthStatus> checkHealth(String rawUrl) async {
     final baseUri = _validatedBaseUri(rawUrl);
+    if (!LumoExternalServicePolicy.current.allows(baseUri)) {
+      return LumoAiHealthStatus(
+        reachable: false,
+        openAiConfigured: false,
+        message: LumoExternalServicePolicy.localHelpMessage,
+        checkedUrl: '',
+      );
+    }
     if (baseUri == null) {
       return LumoAiHealthStatus(
         reachable: false,
@@ -291,8 +381,11 @@ class LumoAiProxyClient {
     final firstAttempt = await _runHealthAttempt(baseUri, _timeout);
     if (firstAttempt != null) return firstAttempt;
 
-    final secondAttempt =
-        await _runHealthAttempt(baseUri, _coldStartTimeout, isRetry: true);
+    final secondAttempt = await _runHealthAttempt(
+      baseUri,
+      _coldStartTimeout,
+      isRetry: true,
+    );
     if (secondAttempt != null) return secondAttempt;
 
     return LumoAiHealthStatus(
@@ -309,7 +402,9 @@ class LumoAiProxyClient {
     Duration timeout, {
     bool isRetry = false,
   }) async {
-    final client = HttpClient()..connectionTimeout = timeout;
+    final client = HttpClient()
+      ..connectionTimeout = timeout
+      ..findProxy = (_) => 'DIRECT';
     final rootUri = _rootEndpoint(baseUri);
     final healthUri = _healthEndpoint(baseUri);
     try {
@@ -391,17 +486,21 @@ class LumoAiProxyClient {
   }
 
   void warmup(AppSettings settings) {
-    if (!settings.aiProxyEnabled) return;
+    if (!isConfigured(settings)) return;
     final baseUri = _validatedBaseUri(settings.aiProxyUrl);
     if (baseUri == null) return;
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 4)
+      ..findProxy = (_) => 'DIRECT';
     () async {
       try {
         final endpoint = _rootEndpoint(baseUri);
         final request =
             await client.getUrl(endpoint).timeout(const Duration(seconds: 4));
-        final response =
-            await request.close().timeout(const Duration(seconds: 4));
+        request.followRedirects = false;
+        final response = await request.close().timeout(
+              const Duration(seconds: 4),
+            );
         await response.drain<void>();
       } catch (_) {
         // Wakeup ist best-effort.
@@ -425,6 +524,16 @@ class LumoAiProxyClient {
         endpoint: '',
       );
     }
+    if (!LumoExternalServicePolicy.current.allows(baseUri)) {
+      return const LumoAiSmokeTestResult(
+        success: false,
+        statusCode: 0,
+        source: 'local_release_policy',
+        replySnippet: LumoExternalServicePolicy.localHelpMessage,
+        endpoint: '',
+        reason: 'provider_not_approved',
+      );
+    }
     if (baseUri == null) {
       return LumoAiSmokeTestResult(
         success: false,
@@ -435,17 +544,18 @@ class LumoAiProxyClient {
       );
     }
     final endpoint = _chatEndpoint(baseUri);
-    final client = HttpClient()..connectionTimeout = _coldStartTimeout;
+    final client = HttpClient()
+      ..connectionTimeout = _coldStartTimeout
+      ..findProxy = (_) => 'DIRECT';
     try {
       final request = await client.postUrl(endpoint).timeout(_coldStartTimeout);
+      request.followRedirects = false;
       request.headers.contentType = ContentType.json;
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       final payload = <String, dynamic>{
         'message':
             'Aufgabe: 3 + 4 = ? Gib einen kleinen Denkschritt und eine Rückfrage, ohne die Lösung zu verraten.',
-        'childProfile': <String, dynamic>{
-          'grade': 1,
-        },
+        'childProfile': <String, dynamic>{'grade': 1},
         'history': const <Map<String, String>>[],
         'context': LumoAiContext.learningTutor.key,
         'extras': <String, Object?>{
@@ -517,8 +627,12 @@ class LumoAiProxyClient {
   }
 
   Future<_HealthHttpResult> _getHealthStatus(
-      HttpClient client, Uri endpoint, Duration timeout) async {
+    HttpClient client,
+    Uri endpoint,
+    Duration timeout,
+  ) async {
     final request = await client.getUrl(endpoint).timeout(timeout);
+    request.followRedirects = false;
     request.headers.set(HttpHeaders.acceptHeader, 'application/json');
     final response = await request.close().timeout(timeout);
     final raw = await response.transform(utf8.decoder).join().timeout(timeout);
@@ -640,9 +754,13 @@ class LumoAiProxyClient {
     int count = 10,
     String? childName,
   }) async {
-    if (!settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp))
+    if (!settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp)) {
       return const <LumoAiTaskDraft>[];
+    }
     final baseUri = _validatedBaseUri(settings.aiProxyUrl);
+    if (!LumoExternalServicePolicy.current.allows(baseUri)) {
+      return const <LumoAiTaskDraft>[];
+    }
     if (baseUri == null) return const <LumoAiTaskDraft>[];
 
     final firstAttempt = await _runTaskBatchAttempt(
@@ -678,9 +796,12 @@ class LumoAiProxyClient {
     required Duration timeout,
   }) async {
     final endpoint = _tasksEndpoint(baseUri);
-    final client = HttpClient()..connectionTimeout = timeout;
+    final client = HttpClient()
+      ..connectionTimeout = timeout
+      ..findProxy = (_) => 'DIRECT';
     try {
       final request = await client.postUrl(endpoint).timeout(timeout);
+      request.followRedirects = false;
       request.headers.contentType = ContentType.json;
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       final payload = <String, dynamic>{
@@ -701,13 +822,22 @@ class LumoAiProxyClient {
       final list = decoded['tasks'];
       if (list is! List) return const <LumoAiTaskDraft>[];
       final out = <LumoAiTaskDraft>[];
-      for (final item in list) {
+      for (final item in list.take(12)) {
         if (item is! Map) continue;
         final draft = LumoAiTaskDraft.tryFrom(item);
         if (draft == null) continue;
-        final inputSafety = LumoChildSafetyFilter.inspect(draft.prompt);
-        final answerSafety = LumoChildSafetyFilter.inspect(draft.answer);
-        if (!inputSafety.allowed || !answerSafety.allowed) continue;
+        final displayFields = [
+          draft.prompt,
+          draft.answer,
+          draft.explanation,
+          draft.visual,
+          ...draft.choices,
+        ];
+        if (displayFields.any(
+          (text) => !LumoChildSafetyFilter.inspect(text).allowed,
+        )) {
+          continue;
+        }
         out.add(draft);
       }
       return out;
@@ -880,7 +1010,7 @@ class LumoChildSafetyFilter {
       'onlyfans',
       'vergewaltigung',
       'erektion',
-      'masturbation'
+      'masturbation',
     ],
     'violence_war_weapons': <String>[
       'krieg',
@@ -899,7 +1029,7 @@ class LumoChildSafetyFilter {
       'erschießen',
       'erschiessen',
       'pruegeln',
-      'prügeln'
+      'prügeln',
     ],
     'self_harm': <String>[
       'ich will sterben',
@@ -908,7 +1038,7 @@ class LumoChildSafetyFilter {
       'selbstmord',
       'ritzen',
       'mir weh tun',
-      'mich verletzen'
+      'mich verletzen',
     ],
     'politics_extremism': <String>[
       'partei',
@@ -919,14 +1049,14 @@ class LumoChildSafetyFilter {
       'terrorist',
       'extremismus',
       'propaganda',
-      'rassismus'
+      'rassismus',
     ],
     'hate_speech': <String>[
       'ich hasse alle',
       'auslaender raus',
       'ausländer raus',
       'sind dumm',
-      'minderwertig'
+      'minderwertig',
     ],
     'drugs_alcohol': <String>[
       'drogen',
@@ -938,7 +1068,7 @@ class LumoChildSafetyFilter {
       'betrunken',
       'zigarette',
       'vape',
-      'e-zigarette'
+      'e-zigarette',
     ],
     'private_data': <String>[
       'adresse',
@@ -947,7 +1077,7 @@ class LumoChildSafetyFilter {
       'passwort',
       'bankkarte',
       'kreditkarte',
-      'pin code'
+      'pin code',
     ],
     'stranger_danger': <String>[
       'will mich treffen',
@@ -955,7 +1085,7 @@ class LumoChildSafetyFilter {
       'sag es deinen eltern nicht',
       'sag es niemandem',
       'unser geheimnis',
-      'ich darf nicht reden'
+      'ich darf nicht reden',
     ],
   };
 
@@ -969,9 +1099,11 @@ class LumoChildSafetyFilter {
             r'(^|[^a-z])(?:[a-z]*krieg(?:e|en|er|s[a-z]*)?|[a-z]*waffen[a-z]*|[a-z]*waffe|[a-z]*(?:pistole|gewehr)[a-z]*|bomben[a-z]*|messer(?:stich|angriff|attacke)[a-z]*)(?=$|[^a-z])',
           ).hasMatch(text);
       if (compound ||
-          entry.value.any((term) => RegExp(
-                '(^|[^a-z])${RegExp.escape(_normalize(term))}(?:e|en|er|n|s)?(?=\$|[^a-z])',
-              ).hasMatch(text))) {
+          entry.value.any(
+            (term) => RegExp(
+              '(^|[^a-z])${RegExp.escape(_normalize(term))}(?:e|en|er|n|s)?(?=\$|[^a-z])',
+            ).hasMatch(text),
+          )) {
         return LumoSafetyDecision(
           allowed: false,
           ruleId: entry.key,
@@ -992,47 +1124,55 @@ class LumoChildSafetyFilter {
       .replaceAll('ü', 'ue')
       .replaceAll('ß', 'ss');
 
-  static String _normalizeReceiveVerbs(String source) =>
+  static String _normalizeReceiveVerbs(
+    String source,
+  ) =>
       source.replaceAllMapped(
         RegExp(
-            r'\b(?:ab|hin|mit|auf|raus|rein|weg|zurecht)?krieg(?:e|en|st|t|te|ten|test|tet)\b',
-            caseSensitive: false),
+          r'\b(?:ab|hin|mit|auf|raus|rein|weg|zurecht)?krieg(?:e|en|st|t|te|ten|test|tet)\b',
+          caseSensitive: false,
+        ),
         (match) {
           final word = match[0]!;
-          if (!RegExp(r'^kriege(?:n)?$', caseSensitive: false).hasMatch(word))
+          if (!RegExp(r'^kriege(?:n)?$', caseSensitive: false).hasMatch(word)) {
             return 'bekommen';
+          }
           final before = source.substring(0, match.start);
           final after = source.substring(match.end);
-          final tokens = RegExp(r'[A-Za-zÄÖÜäöüß0-9]+')
-              .allMatches(before)
-              .map((m) => m[0]!)
-              .toList();
+          final tokens = RegExp(
+            r'[A-Za-zÄÖÜäöüß0-9]+',
+          ).allMatches(before).map((m) => m[0]!).toList();
           var i = tokens.length - 1;
           while (i >= 0 &&
-              RegExp(r'^(?:den|der|diesen|jenen|solchen|[a-zäöüß]+(?:en|em|er|es|e))$')
-                  .hasMatch(tokens[i])) {
+              RegExp(
+                r'^(?:den|der|diesen|jenen|solchen|[a-zäöüß]+(?:en|em|er|es|e))$',
+              ).hasMatch(tokens[i])) {
             i--;
           }
           final nounPrefix = RegExp(
-                  r'^(?:in|von|vor|nach|bei|aus|zu|mit|gegen|über|ueber|durch|für|fuer|ohne|trotz|während|waehrend|wegen|seit|zwischen|zwei|drei|vier|fünf|fuenf|\d+)$',
-                  caseSensitive: false)
-              .hasMatch(i >= 0 ? tokens[i] : '');
+            r'^(?:in|von|vor|nach|bei|aus|zu|mit|gegen|über|ueber|durch|für|fuer|ohne|trotz|während|waehrend|wegen|seit|zwischen|zwei|drei|vier|fünf|fuenf|\d+)$',
+            caseSensitive: false,
+          ).hasMatch(i >= 0 ? tokens[i] : '');
           final nounPredicate = RegExp(
-                  r'^\s+(?:sind|waren|beginnen|begannen|enden|endeten|dauern|dauerten|verursachen|fordern)\b',
-                  caseSensitive: false)
-              .hasMatch(after);
-          final explicitVerb = RegExp(r'\b(?:ich|wir|du|sie|ihr|er|es)\s*$',
-                      caseSensitive: false)
-                  .hasMatch(before) ||
-              RegExp(r'^\s+(?:ich|wir|du|sie|ihr|er|es)\b',
-                      caseSensitive: false)
-                  .hasMatch(after) ||
+            r'^\s+(?:sind|waren|beginnen|begannen|enden|endeten|dauern|dauerten|verursachen|fordern)\b',
+            caseSensitive: false,
+          ).hasMatch(after);
+          final explicitVerb = RegExp(
+                r'\b(?:ich|wir|du|sie|ihr|er|es)\s*$',
+                caseSensitive: false,
+              ).hasMatch(before) ||
+              RegExp(
+                r'^\s+(?:ich|wir|du|sie|ihr|er|es)\b',
+                caseSensitive: false,
+              ).hasMatch(after) ||
               (word.toLowerCase() == 'kriegen' &&
                   RegExp(r'(?:^|[.!?]\s*)$').hasMatch(before) &&
                   RegExp(r'^\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*\b').hasMatch(after));
           if (nounPrefix ||
               nounPredicate ||
-              (word[0] == word[0].toUpperCase() && !explicitVerb)) return word;
+              (word[0] == word[0].toUpperCase() && !explicitVerb)) {
+            return word;
+          }
           return 'bekommen';
         },
       );
@@ -1077,22 +1217,40 @@ class LumoAiTaskDraft {
   final String visual;
 
   static LumoAiTaskDraft? tryFrom(Map raw) {
+    if (raw['prompt'] is! String ||
+        raw['answer'] is! String ||
+        (raw['explanation'] != null && raw['explanation'] is! String) ||
+        (raw['visual'] != null && raw['visual'] is! String)) {
+      return null;
+    }
     final prompt = (raw['prompt'] as String?)?.trim() ?? '';
     final answer = (raw['answer'] as String?)?.trim() ?? '';
     final explanation = (raw['explanation'] as String?)?.trim() ?? '';
     final visual = (raw['visual'] as String?)?.trim() ?? 'auto';
     final choicesRaw = raw['choices'];
-    if (prompt.isEmpty || answer.isEmpty) return null;
-    if (choicesRaw is! List || choicesRaw.length < 2) return null;
+    if (prompt.isEmpty ||
+        prompt.length > 1200 ||
+        answer.isEmpty ||
+        answer.length > 160 ||
+        explanation.length > 2400 ||
+        visual.length > 80) {
+      return null;
+    }
+    if (choicesRaw is! List || choicesRaw.length < 2 || choicesRaw.length > 8) {
+      return null;
+    }
     final choices = <String>[];
     for (final c in choicesRaw) {
-      final v = c?.toString().trim() ?? '';
-      if (v.isEmpty) continue;
+      if (c is! String && c is! num) return null;
+      if (c is num && !c.isFinite) return null;
+      final v = c.toString().trim();
+      if (v.isEmpty || v.length > 160) return null;
       choices.add(v);
     }
     if (choices.length < 2) return null;
-    if (!choices.any((c) => c.toLowerCase() == answer.toLowerCase()))
+    if (!choices.any((c) => c.toLowerCase() == answer.toLowerCase())) {
       return null;
+    }
     return LumoAiTaskDraft(
       prompt: prompt,
       answer: answer,

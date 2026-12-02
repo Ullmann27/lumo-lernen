@@ -1,0 +1,119 @@
+{
+  "status": "PASS_BOUNDED_FIX_READY_FOR_CI",
+  "expected_parent_commit": "f149e433d6fa654b5a9a47a45a089e5c6733c055",
+  "host_product_base_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+  "host_product_base_tree": "27d4aa241e74aeb275d2e233cd5c64e3f545eb85",
+  "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+  "failed_pipeline": 3130444864,
+  "failed_child_pipeline": 3130444980,
+  "failed_job": 18474477880,
+  "failed_job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18474477880",
+  "original_trace": {
+    "local_path": "/tmp/lumo-gitlab-host-run-3130444864/job-18474477880-complete.trace",
+    "bytes": 146714,
+    "git_blob": "42f6ead5bce770a2f429a98ad0224f2f1fff9b9e",
+    "sha256": "8e702688a9304092a6e0600480b4b21917b35d53702e834b2b0058da1f672611",
+    "complete_through_terminal_exit": true
+  },
+  "actual_ci_contract_tests": {
+    "tests": 96,
+    "elapsed_seconds": 4.042,
+    "status": "PASS"
+  },
+  "first_error": "HTTP404/NoSuchKey retrieving an incorrect official Flutter metadata object before SDK installation",
+  "fix_scope": "Exactly two executable lines: remove the spurious /flutter segment from the metadata URL and bind the official releases base URL. Preserve exact3.44.9, archive SHA256, installed version/channel checks, every QA gate and current source bindings.",
+  "primary_source": {
+    "url": "https://github.com/subosito/flutter-action/blob/v2/setup.sh",
+    "git_blob": "b3c0b7b688265169934775222e08146e08f69e79",
+    "manifest_base_url": "https://storage.googleapis.com/flutter_infra_release/releases"
+  },
+  "actual_metadata_get": {
+    "url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json",
+    "bytes": 273704,
+    "sha256": "d148d115bcb472f7eab4890695af2cb28023ebabad23b1559248d11abce96ad7",
+    "expected_sha256": null,
+    "base_url": "https://storage.googleapis.com/flutter_infra_release/releases",
+    "selected_release": {
+      "hash": "6b182d2c7585eba26d4edce0f97630effd256c33",
+      "channel": "stable",
+      "version": "3.44.9",
+      "dart_sdk_version": "3.12.2",
+      "dart_sdk_arch": "x64",
+      "release_date": "2026-08-06T17:45:05.228366Z",
+      "archive": "stable/linux/flutter_linux_3.44.9-stable.tar.xz",
+      "sha256": "a9120fa4a01048bdef438ddc3a2d4b7389662ea98a95db86eeaf10382bc4efcb"
+    },
+    "scope": "Actual stdlib downloader metadata GET only; SDK bytes not downloaded or installed."
+  },
+  "actual_archive_head": {
+    "url": "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.9-stable.tar.xz",
+    "http_status": 200,
+    "content_length": 1546711080,
+    "headers_sha256": "2d7972f1a747d822456544578f58c15e27ac7d32ac60bab53523d607df9e9409",
+    "sdk_downloaded_or_installed_locally": false
+  },
+  "red_green": {
+    "old_code": "One targeted new regression FAILED because of the original extra path segment",
+    "new_code": "All24 adapter tests PASS, including exact official SDK selection and unchanged wrong-origin/version/duplicate/missing-digest rejection"
+  },
+  "validation": {
+    "status": "PASS",
+    "scope": "local adapter tests and syntax; no Flutter/Godot/Android build or private upload",
+    "source_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+    "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+    "workflow_blob": "eb5f2dc7cf9e51599cd08a61d3041e2c44c5615a",
+    "python_files": [
+      ".gitlab/ci/artifact_transport.py",
+      ".gitlab/ci/git_credential.py",
+      ".gitlab/ci/host_ci.py",
+      ".gitlab/ci/tests/test_host_port.py",
+      ".gitlab/ci/tests/verify_gradle_limits.py",
+      ".gitlab/ci/tests/verify_port.py",
+      ".gitlab/ci/toolchain.py"
+    ],
+    "yaml_files": [
+      ".gitlab-ci.yml",
+      ".gitlab/ci/host.yml"
+    ],
+    "original_workflow_run_blocks": 34,
+    "android_action_script_blocks": 1,
+    "embedded_python_blocks": 3,
+    "adaptations": [
+      {
+        "job": "native-qa",
+        "index": 5,
+        "changes": [
+          "Exact native depth1 checkout with commit and tree verification"
+        ]
+      },
+      {
+        "job": "apk",
+        "index": 6,
+        "changes": [
+          "Exact native depth1 checkout with commit and tree verification"
+        ]
+      },
+      {
+        "job": "apk",
+        "index": 7,
+        "changes": [
+          "Pass existing clean pinned checkout to supported --repo option"
+        ]
+      }
+    ],
+    "native_transport_mode": "github_public_bootstrap",
+    "native_repository_migration_complete": false,
+    "unexecuted": [
+      "GitLab CI server lint",
+      "Full Flutter/Android toolchain download/install",
+      "Actual native source fetch on GitLab",
+      "Private package upload/download",
+      "Full Flutter/native QA",
+      "APK build/signature verification",
+      "Android emulator tour"
+    ]
+  },
+  "apk_built": false,
+  "android_tour_passed": false,
+  "remote_mutations": false
+}

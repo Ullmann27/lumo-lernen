@@ -1,0 +1,36 @@
+{
+  "schema": "lumo.kart.original-seated-root-reference/v1",
+  "native_source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "original_glb_path": "assets/characters/lumo_facial/Lumo-Facial-Mobile.glb",
+  "original_glb_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+  "source_capture_sha256": "955fbe1687a05b5e091f7355bf39ab1829acfbfa68364b29226a459fa4dc1aa7",
+  "source_channel_inspection_sha256": "0e270c6928f9c478598cbb0998264f6552812ec04ce5f4c4816e164228e44557",
+  "capture_seconds": 0.6,
+  "original_root_translation_delta_model_m": [
+    -9.778879539457108e-9,
+    0.026903805266160874,
+    0
+  ],
+  "original_root_key_times": [
+    0.5666666626930237,
+    0.6000000238418579
+  ],
+  "original_root_key_values": [
+    [
+      0.0033203097991645336,
+      0.6770195960998535,
+      0.12285153567790985
+    ],
+    [
+      0.003320299321785569,
+      0.6810052394866943,
+      0.12285153567790985
+    ]
+  ],
+  "original_seated_root_translation_model_m": [
+    0.0033203091006726027,
+    0.6541014313697815,
+    0.12285153567790985
+  ],
+  "scope": "Original decoded GLB channel reference only. No modified model or authored replacement pose."
+}

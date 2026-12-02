@@ -1,0 +1,22 @@
+test_actual_git_reconstruction_preserves_all_51_files_and_repository (test_workshop_offline_repro.OfflineReproductionTests.test_actual_git_reconstruction_preserves_all_51_files_and_repository) ... ok
+test_after_preparation_source_tampering_fails (test_workshop_offline_repro.OfflineReproductionTests.test_after_preparation_source_tampering_fails) ... ok
+test_changed_committed_checker_fails_its_independent_pin (test_workshop_offline_repro.OfflineReproductionTests.test_changed_committed_checker_fails_its_independent_pin) ... ok
+test_changed_committed_product_fails_before_materialization (test_workshop_offline_repro.OfflineReproductionTests.test_changed_committed_product_fails_before_materialization) ... ok
+test_committed_symlink_is_rejected (test_workshop_offline_repro.OfflineReproductionTests.test_committed_symlink_is_rejected) ... ok
+test_dirty_working_files_do_not_replace_committed_inputs (test_workshop_offline_repro.OfflineReproductionTests.test_dirty_working_files_do_not_replace_committed_inputs) ... ok
+test_duplicate_and_escaping_paths_are_rejected (test_workshop_offline_repro.OfflineReproductionTests.test_duplicate_and_escaping_paths_are_rejected) ... ok
+test_false_green_results_are_rejected (test_workshop_offline_repro.OfflineReproductionTests.test_false_green_results_are_rejected) ... ok
+test_missing_history_fails_without_fetch (test_workshop_offline_repro.OfflineReproductionTests.test_missing_history_fails_without_fetch) ... ok
+test_oracle_decode_rejects_bad_encoding_and_wrong_content (test_workshop_offline_repro.OfflineReproductionTests.test_oracle_decode_rejects_bad_encoding_and_wrong_content) ... ok
+test_original_runner_command_and_analytics_suppression (test_workshop_offline_repro.OfflineReproductionTests.test_original_runner_command_and_analytics_suppression) ... ok
+test_output_never_overwrites_or_escapes_through_symlinks (test_workshop_offline_repro.OfflineReproductionTests.test_output_never_overwrites_or_escapes_through_symlinks) ... ok
+test_partial_clone_configuration_is_refused (test_workshop_offline_repro.OfflineReproductionTests.test_partial_clone_configuration_is_refused) ... ok
+test_prepare_only_does_not_call_a_runner_or_claim_a_pass (test_workshop_offline_repro.OfflineReproductionTests.test_prepare_only_does_not_call_a_runner_or_claim_a_pass) ... ok
+test_replace_refs_cannot_substitute_the_recorded_commit (test_workshop_offline_repro.OfflineReproductionTests.test_replace_refs_cannot_substitute_the_recorded_commit) ... ok
+test_timeout_terminates_only_the_new_runner_process_group (test_workshop_offline_repro.OfflineReproductionTests.test_timeout_terminates_only_the_new_runner_process_group) ... ok
+test_wrong_repository_or_incomplete_roster_is_rejected (test_workshop_offline_repro.OfflineReproductionTests.test_wrong_repository_or_incomplete_roster_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.204s
+
+OK

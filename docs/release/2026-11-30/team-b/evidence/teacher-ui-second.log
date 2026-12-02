@@ -1,0 +1,62 @@
+00:00 +0: loading /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: picture request stays local even when online AI is enabled
+00:01 +1: changing the child clears the previous conversation
+00:01 +2: local teacher fits Size(320.0, 900.0) with text scale 1.6
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <48>
+  Actual: <40.0>
+   Which: is not a value greater than or equal to <48>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart:191:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart line 191
+The test description was:
+  local teacher fits Size(320.0, 900.0) with text scale 1.6
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +2 -1: local teacher fits Size(320.0, 900.0) with text scale 1.6 [E]
+  Test failed. See exception logs above.
+  The test description was: local teacher fits Size(320.0, 900.0) with text scale 1.6
+  
+00:01 +2 -1: local teacher fits Size(700.0, 900.0) with text scale 1.6
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <48>
+  Actual: <40.0>
+   Which: is not a value greater than or equal to <48>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart:191:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart line 191
+The test description was:
+  local teacher fits Size(700.0, 900.0) with text scale 1.6
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +2 -2: local teacher fits Size(700.0, 900.0) with text scale 1.6 [E]
+  Test failed. See exception logs above.
+  The test description was: local teacher fits Size(700.0, 900.0) with text scale 1.6
+  
+00:02 +2 -2: (tearDownAll)
+00:02 +2 -2: Some tests failed.
+
+Failing tests:
+  /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(320.0, 900.0) with text scale 1.6
+  /workspace/scratch/e8eb9d539d2f/lumo-lernen/test/learning/teacher_local_interaction_test.dart: local teacher fits Size(700.0, 900.0) with text scale 1.6

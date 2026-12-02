@@ -1,0 +1,37 @@
+{
+  "schema": "lumo.host-source-contract-validation/v1",
+  "native_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+  "native_tree": "8bb17a55e171fc8915f6255cdf30237006b9dc13",
+  "host_preceding_github_commit": "329e057246b41ac9ac7762aa9e36be433f5b7151",
+  "test_count": 176,
+  "tests": [
+    {
+      "label": "packaging-final-native",
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "96",
+          "3.517"
+        ]
+      ],
+      "log": "packaging-final-native.txt",
+      "native_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "log_sha256": "ed49be869f019edf5de50a976b3e2edd53529bb19313cdc81e63668646861dc4"
+    },
+    {
+      "label": "adapter-final-native",
+      "exit_code": 0,
+      "test_totals": [
+        [
+          "80",
+          "3.959"
+        ]
+      ],
+      "log": "adapter-final-native.txt",
+      "native_commit": "fcf371340b027d232197c82fdc7765d93cc39575",
+      "log_sha256": "5c9b3c005bbae159e23ec610e70e607b269ca0d11ab475c61733ab316c12ae46"
+    }
+  ],
+  "scope": "Fresh local execution of the 96 packaging/import/notice/APK fixture contracts and 80 adapter/canonical-source/proof/shell contracts after final native binding. Original logs are preserved. The other 90 previously passed contract tests cover unchanged code; no complete product/runtime/signature/device/provider result is inferred.",
+  "runtime_acceptance": "pending"
+}

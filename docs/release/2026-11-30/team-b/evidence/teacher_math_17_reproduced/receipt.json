@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-11-30T20:45:01.218485+00:00",
+  "baseline_commit": "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3",
+  "current_git_head": "22b312680562d41a8fc162e4c985b30ad317781b",
+  "current_source_kind": "working-tree byte snapshot, not an assumed HEAD match",
+  "dart_executable": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+  "dart_version": "Dart SDK version: 3.12.2 (stable) (Tue Jun 9 01:11:39 2026 -0700) on \"linux_x64\"",
+  "wrapper_sha256": "10b75218973aed0fc5508a164fce19cfa9c5b55dd188516114003b7ee9b03971",
+  "probe": {
+    "path": "test/learning/local_teacher_math_17_probe.dart",
+    "sha256": "023cb1c5f5d2fbde20481b392d72f52e7ca76cee764d19ecf169f3f5e6042636"
+  },
+  "historical_logs_sha256": {
+    "teacher_math_before.log": "c6d62980225f7e0394e502362729085cd8988dd476eb7fd82c13102e56ad1a0b",
+    "teacher_math_after.log": "16ba47d6120b10ecdc1233f821d67f94ad447fec6a4836e77e5e86721599e272"
+  },
+  "runs": {
+    "before": {
+      "source_sha256": {
+        "lib/core/lumo_brain.dart": "60e85b986cf608f1f2180ae1ee5a8c68579d931489f13a02057385a039d4d60e"
+      },
+      "executed_probe_sha256": "023cb1c5f5d2fbde20481b392d72f52e7ca76cee764d19ecf169f3f5e6042636",
+      "exit_code": 1,
+      "stdout": "Local tutor arithmetic: 17 checks, 12 failures.\n",
+      "stderr": "FAIL: does not silently solve a substring: 1,5 + 2\nFAIL: does not silently solve a substring: 1.5 + 2\nFAIL: does not silently solve a substring: -3 + 5\nFAIL: does not silently solve a substring: −3 + 5\nFAIL: does not silently solve a substring: 2 + 3 * 4\nFAIL: does not silently solve a substring: 2 + 3 = 9\nFAIL: does not silently solve a substring: 1/2 + 3/4\nFAIL: does not silently solve a substring: 12 : 3 : 2\nFAIL: does not silently solve a substring: 3 + 2 Äpfel\nFAIL: does not silently solve a substring: 12 + 7 Uhr\nFAIL: does not silently solve a substring: 3 + 5 und 4 + 2\nFAIL: does not throw on input: 999999999999999999999999 + 1 (FormatException: Positive input exceeds the limit of integer\n999999999999999999999999)\n"
+    },
+    "after": {
+      "source_sha256": {
+        "lib/core/lumo_brain.dart": "23c1e185b531c83846fece34751aa0b706e5dd7e34595eed68073393c547620f",
+        "lib/domain/learning/local_teacher_math.dart": "09751e878f63a0aa784cb4b36fadbd2913cef5a79aab8013e972d5119183e104",
+        "lib/domain/learning/whole_arithmetic.dart": "458de07c161f027d58f3b310cf019b8f9d58ff3340b33803b993c37aefa1bbc5"
+      },
+      "executed_probe_sha256": "023cb1c5f5d2fbde20481b392d72f52e7ca76cee764d19ecf169f3f5e6042636",
+      "exit_code": 0,
+      "stdout": "Local tutor arithmetic: 17 checks, 0 failures.\n",
+      "stderr": ""
+    }
+  },
+  "historical_logs_unchanged": true,
+  "expected_before_after_reproduced": true
+}

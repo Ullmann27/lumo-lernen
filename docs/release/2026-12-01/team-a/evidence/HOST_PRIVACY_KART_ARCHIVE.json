@@ -1,0 +1,190 @@
+{
+  "archive": "host-privacy-kart-and-complete-test-attempt.tar.gz",
+  "bytes": 3259343,
+  "sha256": "c2d448c3da8dc0dd618fa26d235f4f5ae4bf4770d09a29b631fe04bd22243ceb",
+  "entries": [
+    {
+      "path": "android-agent/kart-candidate-independent-review.json",
+      "bytes": 3017,
+      "sha256": "8141fe7a6f526764b150342d48aebba3f24b408735192cb2bb77d5c448decc1a"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/FILES_SHA256.json",
+      "bytes": 1040,
+      "sha256": "bc4aae71fdbdda9707fde8b5a0013ce907f60f68509b5e7f34de9c5b99ecb3a2"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/OFFICIAL_SOURCES.json",
+      "bytes": 6386,
+      "sha256": "9e58b2440a0a1b28c4d883f8fee8cf76abb5f6a1772adc2a2e681cdff4623248"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/PRIORITIZED_TASKS.json",
+      "bytes": 8888,
+      "sha256": "3259291ec8b2eb9aa263167fc3d4ec682bd5f18d9d365c69ab95fa0b435c950a"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/PRIVACY_SOURCE_REVIEW.json",
+      "bytes": 3332,
+      "sha256": "2c3c5de75ce22215855515138269bc93c3acc75cc0e003aaef8e2702dbd8ac39"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/SOURCE_RECHECK.json",
+      "bytes": 25525,
+      "sha256": "767f008553ca3f1196a7a8420b89ab9c66d52c428fd40b07a652ce91d7838b82"
+    },
+    {
+      "path": "production-agent/store-recheck-20261201/STORE_PRIVACY_LICENSE_RECHECK.md",
+      "bytes": 14885,
+      "sha256": "c5a9688e81a2ce1c2a1858c1a0240681cc6e4d4839e1f9a5829d2370bde1eea6"
+    },
+    {
+      "path": "root-evidence/console-short-path-correction/execution.json",
+      "bytes": 507,
+      "sha256": "02ab7d1bf6c1c44d5c7da7ef4d2651f1c3537386735d3946b707cbdcc1fc40ae"
+    },
+    {
+      "path": "root-evidence/console-short-path-correction/tests.log",
+      "bytes": 6470,
+      "sha256": "56d3cd013a722a342fe151bbaa38ea90c9126cbe038bf754d4391e16a943ebc5"
+    },
+    {
+      "path": "root-evidence/full-host-01/execution.json",
+      "bytes": 1805,
+      "sha256": "5a4c1899b8ae5b740bd6f2ed13c3c2cca61d25720f00d14671a53737620f5e39"
+    },
+    {
+      "path": "root-evidence/full-host-01/original/proxy-tests.log",
+      "bytes": 9160,
+      "sha256": "60f8623fb3c524edba09acd7b24486a26e39ad362e72c1852c12f41e8ff42e11"
+    },
+    {
+      "path": "root-evidence/full-host-01/original/pub-get.log",
+      "bytes": 1436,
+      "sha256": "46cde035dc08779e695899b11383aab86e580f0af38d46f4d164e423441af090"
+    },
+    {
+      "path": "root-evidence/full-host-01/original/script-tests.log",
+      "bytes": 71139,
+      "sha256": "224ec295290e932de482d73d2a7cc5d7e31c6aca3bd8736d008e8fb4489cdff1"
+    },
+    {
+      "path": "root-evidence/full-host-01/pipeline.log",
+      "bytes": 82648,
+      "sha256": "df686ed003abc333ad80df354a323339af70f9d4f7799096c9cdedf3b41bc0be"
+    },
+    {
+      "path": "root-evidence/full-host-01/resources.jsonl",
+      "bytes": 54881,
+      "sha256": "c725fc75c42abce4ed40ad1bba86edec2efce30462198bf958d1e22d4dddbd60"
+    },
+    {
+      "path": "root-evidence/full-host-01/source-before.json",
+      "bytes": 2223644,
+      "sha256": "d62c781d42eea3158ca8802196d3e7a33cf1567e2d38c389bdcef89ccf79b722"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/captures/privacy-320x640-scale-2.0.png",
+      "bytes": 58776,
+      "sha256": "3e9b85c73b12ecac70d00e60a34d9d0de476480d0e3463a8019e1197ca8c1a65"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/captures/privacy-360x800-scale-1.0.png",
+      "bytes": 98591,
+      "sha256": "10165d40b69182010c101aa05bc6e11551032c6829556ae36ee7e2a59de6d97c"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/captures/privacy-840x1100-scale-1.8.png",
+      "bytes": 245121,
+      "sha256": "2e34ba94e709a645b6c8cf01c0a7ed9c3d39d07acb4891fa3674e6037390cc39"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/execution.json",
+      "bytes": 2681,
+      "sha256": "c9cbba4f24fd036511c8108c70c774ea1822cbc681a90efd62f2215d97965e9f"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/flutter.log",
+      "bytes": 22995,
+      "sha256": "44961634a8ab33c60062862a52072e498b56e43e69f88e6d51cc3ff1bb99155f"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/json-jvm.log",
+      "bytes": 1115,
+      "sha256": "39187abf823e17723b77d35faf24bd02c4291d96657b4307d69bbb165526923c"
+    },
+    {
+      "path": "root-evidence/kart-privacy-and-json-targeted/source-before.json",
+      "bytes": 176250,
+      "sha256": "9176d4ac88d3680e34f95b78e65a3122a660873ce7406c52b4dd3c9692a84d73"
+    },
+    {
+      "path": "root-evidence/local-disk-migration.json",
+      "bytes": 1034,
+      "sha256": "e27f6a0f2ffe48144c14f2f4f1e38b2df02f8dc7bfd7efc10e066b1bb2aa546d"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/execution.json",
+      "bytes": 7164,
+      "sha256": "6682913d4c0ef2d91ca399af206e56b096891c50d07d57f4b7a430d78083e658"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/flutter-machine.jsonl",
+      "bytes": 194231,
+      "sha256": "f2805a4b1a04fb884f4fadfc8890931861db8769141d259e701acaf94d07d599"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/frontend/frontend-155-IGGJJL/events.jsonl",
+      "bytes": 1076,
+      "sha256": "c60a93fda4b3fdbe95c5ee5b581f3fbb6550803bb683bc6241e7db5d01fa8cef"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/policy-ui/local-child-help-360x800.png",
+      "bytes": 308048,
+      "sha256": "0b85865f36d3b5833a0b15676870bb1bb513374365a55870c500f2060cc6aaa1"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/policy-ui/local-help-insight-360x800.png",
+      "bytes": 335400,
+      "sha256": "6b38ef729976b0b36e7335993ce4de927bcd7cc6dcaaadc2156de5d0a2bf6d9a"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/policy-ui/local-help-report-360x800.png",
+      "bytes": 213249,
+      "sha256": "bb98b67b9bea68b782fd58dae0cfe578402c1fe2a630918235594a3024ffeff7"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/policy-ui/local-help-settings-360x800.png",
+      "bytes": 327975,
+      "sha256": "b59aa2349378ad8366d18612680bb6d9f136136dcd7c251879f24add375cbede"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/resources.jsonl",
+      "bytes": 17666,
+      "sha256": "bfcec3bb84652d8dcec3b75acd066650ea147d303244f49f586b0f5801430ef7"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/source-before.json",
+      "bytes": 227164,
+      "sha256": "f31d097405cecda12fb531ec969738e2c8e4c526697a595e12476f1255f40f26"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/teacher-local-picture.png",
+      "bytes": 132278,
+      "sha256": "abeadb3b6db018ba208210c9d592bb4983797d3d6d24dcf1cd16b4b3b5c487c0"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/workshop-ui/tutor-fold-open.png",
+      "bytes": 433534,
+      "sha256": "94ce9d3f123bad6c40ef442e1216355d4c3f624a639bc57e5e1b418c738af259"
+    },
+    {
+      "path": "root-evidence/run-03-combined-corrected/workshop-ui/tutor-phone.png",
+      "bytes": 357455,
+      "sha256": "8dd429dc799003a034a6106707320bf5de15b9d5d356d7462fce0d7ba3315cb3"
+    }
+  ],
+  "roundtrip_all_entries_identical": true,
+  "secret_pattern_hits": 0,
+  "scope": "Original test outcomes, including failures, corrections and Flutter host-only visual captures; no APK/device/store/overall acceptance"
+}

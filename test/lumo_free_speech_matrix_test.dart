@@ -121,7 +121,7 @@ void main() {
       () {
     expect(scenarios, hasLength(50));
     expect(scenarios.map((row) => row.$3).toSet(), hasLength(50));
-    expect(LumoVoiceClips.freeCount, 155);
+    expect(LumoVoiceClips.freeCount, 178);
   });
   for (var i = 0; i < scenarios.length; i++) {
     final (area, occasion, text) = scenarios[i];

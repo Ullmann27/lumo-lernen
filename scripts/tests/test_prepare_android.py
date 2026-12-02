@@ -8,6 +8,11 @@ import xml.etree.ElementTree as ET
 spec = importlib.util.spec_from_file_location('prepare_android', Path(__file__).resolve().parents[1] / 'prepare_android.py')
 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 
+def generated_wrapper(root):
+    path = root / 'android/gradle/wrapper/gradle-wrapper.properties'
+    path.parent.mkdir(parents=True)
+    path.write_text('distributionUrl=https\\://services.gradle.org/distributions/gradle-9.1.0-all.zip\n')
+
 class AndroidHostTest(unittest.TestCase):
     def test_actual_local_voice_templates_preserve_host_namespace_and_user_files(self):
         """Real new source templates; fixtures do not prove Android compilation."""
@@ -18,6 +23,7 @@ class AndroidHostTest(unittest.TestCase):
                 root = Path(tmp)
                 main = root / 'android/app/src/main'
                 main.mkdir(parents=True)
+                generated_wrapper(root)
                 (main / 'AndroidManifest.xml').write_text(
                     '<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
                     '<application><activity android:name=".MainActivity"/>'
@@ -27,7 +33,10 @@ class AndroidHostTest(unittest.TestCase):
                     f' defaultConfig {{ applicationId = "{namespace}" }} }}')
                 templates = root / 'tools/auto_install'
                 templates.mkdir(parents=True)
-                for name in ('MainActivity.kt', 'LumoOfflineSpeechBridge.kt',
+                for name in ('MainActivity.kt', 'LumoOfflineSpeechBridge.kt', 'LumoLearningSpeech.kt',
+                             'LumoLocalRecognition.kt',
+                             'LumoSpeechEnvelope.kt',
+                             'LumoLocalBackupBridge.kt', 'LumoBackupTransaction.java',
                              'LumoOfflineSpeechEngine.java', 'lumo_file_paths.xml'):
                     shutil.copyfile(source / name, templates / name)
                 (root / 'tools/lumo-debug.keystore').write_bytes(b'test-fixture')
@@ -39,6 +48,11 @@ class AndroidHostTest(unittest.TestCase):
                     for name, language in (
                         ('LumoOfflineSpeechEngine.java', 'java'),
                         ('LumoOfflineSpeechBridge.kt', 'kotlin'),
+                        ('LumoLocalRecognition.kt', 'kotlin'),
+                        ('LumoLearningSpeech.kt', 'kotlin'),
+                        ('LumoSpeechEnvelope.kt', 'kotlin'),
+                        ('LumoLocalBackupBridge.kt', 'kotlin'),
+                        ('LumoBackupTransaction.java', 'java'),
                         ('MainActivity.kt', 'kotlin'),
                     ):
                         target = main / language / Path(*namespace.split('.')) / name
@@ -55,6 +69,7 @@ class AndroidHostTest(unittest.TestCase):
     def test_namespace_permissions_signing_and_idempotence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); main=root/'android/app/src/main'; main.mkdir(parents=True)
+            generated_wrapper(root)
             (main/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name=".MainActivity" android:exported="true"/></application></manifest>')
             (root/'android/app/build.gradle.kts').write_text('android { namespace = "dev.ullmann.lumo.lumo_lernen"\n defaultConfig { applicationId = "dev.ullmann.lumo.lumo_lernen" } }')
             (root/'tools/auto_install').mkdir(parents=True)
@@ -62,6 +77,9 @@ class AndroidHostTest(unittest.TestCase):
             (root/'tools/auto_install/lumo_file_paths.xml').write_text('<paths/>')
             (root/'tools/lumo-debug.keystore').write_bytes(b'test-fixture')
             for _ in range(2): module.prepare(root,root/'keystore')
+            wrapper = (root / 'android/gradle/wrapper/gradle-wrapper.properties').read_text()
+            self.assertIn('gradle-9.1.0-bin.zip', wrapper)
+            self.assertIn('distributionSha256Sum=' + module.GRADLE_DISTRIBUTION_SHA256['bin'], wrapper)
             proguard = (root/'android/app/proguard-rules.pro').read_text()
             expected_rules = {
                 f'-dontwarn com.google.mlkit.vision.text.{language}.**'
@@ -87,7 +105,13 @@ class AndroidHostTest(unittest.TestCase):
             doc=ET.parse(main/'AndroidManifest.xml').getroot(); attr=module.attr
             self.assertEqual(len(doc.findall('uses-permission')),4)
             self.assertEqual(len(doc.findall('application/provider')),1)
-            self.assertEqual(len(doc.findall('application/activity/intent-filter')),1)
+            # lumolernen:-Link plus „Lumo-Geist“ öffnen (VIEW) und empfangen (SEND), je einmal
+            # auch nach doppelter Vorbereitung; keine zusätzliche Berechtigung.
+            filters = doc.findall('application/activity/intent-filter')
+            self.assertEqual(len(filters),3)
+            ghost_actions = sorted(f.find('action').get(attr('name')) for f in filters
+                                   if f.find('data').get(attr('mimeType')) == 'application/vnd.lumo.geist')
+            self.assertEqual(ghost_actions, ['android.intent.action.SEND', 'android.intent.action.VIEW'])
             self.assertEqual(doc.find('queries/package').get(attr('name')),'dev.ullmann.lumo3d')
             activity=main/'kotlin/dev/ullmann/lumo/lumo_lernen/MainActivity.kt'
             self.assertTrue(activity.read_text().startswith('package dev.ullmann.lumo.lumo_lernen'))
@@ -104,6 +128,7 @@ class AndroidHostTest(unittest.TestCase):
                 root = Path(tmp)
                 main = root/'android/app/src/main'
                 main.mkdir(parents=True)
+                generated_wrapper(root)
                 (main/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="old"><activity android:name=".MainActivity"/></application></manifest>')
                 gradle = root/'android/app'/gradle_name
                 gradle.write_text(template)

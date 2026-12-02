@@ -1,0 +1,47 @@
+{
+  "scope": "Git tree identity check only; no current APK, runtime or provider acceptance",
+  "host_2112": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
+  "host_2111": "1407cb669dbd7f3d115bd8ed2457649fdc6d93a0",
+  "native_commit": "5e3e136ce99c2c44db27152b911281de4909200c",
+  "native_tree": "946525e32b9955338e0fcddd82c8b5f9b3069fc0",
+  "version": "0.15.23+2113",
+  "original_assets": [
+    [
+      "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      4998144
+    ],
+    [
+      "assets/creative/lumo_world/meshy/market_stall.glb",
+      "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      3894360
+    ],
+    [
+      "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      6012864
+    ],
+    [
+      "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "9bee187219a8a131e97fca4588ce1f7349a31987",
+      1109
+    ],
+    [
+      "assets/kart/gates/lumo_kart_start_finish_gate_mobile.glb",
+      "46e1a6d2246f150c60410885dbaa11153a53a627",
+      4444536
+    ]
+  ],
+  "original_identity_reference": "docs/integration/2026-12-01/2111-source-binding.json",
+  "native_pin_final": false,
+  "build_started": false,
+  "release_accepted": false,
+  "native_previous": "b909e402bd202de0e8440fe2f40a3ca454209675",
+  "native_assets_tree": "fd0d25cfd197bc7fae83e04d000f58fb1c407bc1",
+  "changed_native_paths": [
+    "scripts/tests/kart_complete_menu_journey.gd"
+  ],
+  "host_2112_recovery": "c5655a96149054eb8e4e8f21aaed73e7519fe655",
+  "host_2112_track_repair": "473d0153515eab6fa8a69be4d6cd8709c4274a9c",
+  "host_2112_menu_journey_repair": "0577cbb10e726f946675a9365712d775f3cd1324"
+}

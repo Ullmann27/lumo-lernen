@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-11-30T20:28:28.997405+00:00",
+  "finished_at": "2026-11-30T20:28:29.406896+00:00",
+  "command": [
+    "/tmp/lumo-release-a-20261130/production-agent/tools/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--verbose",
+    "--path",
+    "/dev/shm/lumo-native-root-review-20261130/red-base",
+    "--script",
+    "res://scripts/tests/kart_seated_root_regression.gd",
+    "--",
+    "--adapter=res://review/pr248-adapter.gd",
+    "--output=/dev/shm/lumo-native-root-review-20261130/evidence/same-red-import-pr248-adapter/regression.json"
+  ],
+  "exit_code": 0,
+  "seconds": 0.4095732799999041,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "adapter_sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+  "unchanged_red_import_scn_sha256_before": "18bb1243fcca3bb1d2eda82889ae1a26b81822b2080000039aa73ef394ca3cbf",
+  "unchanged_red_import_scn_sha256_after": "18bb1243fcca3bb1d2eda82889ae1a26b81822b2080000039aa73ef394ca3cbf",
+  "original_input_changes": [],
+  "regression_status": "PASS",
+  "regression_checks": 63,
+  "regression_failure_count": 0,
+  "fatal_diagnostics": [],
+  "log_sha256": "0b9d17ce62b8f79b42dde28f246858faa22e274d70947f75fab94a31f82e1f1e",
+  "regression_sha256": "fa7d75c6a0cf2f1e174f985270bf50d917db69b09937a058cdbf3d76c008e20e",
+  "peak_child_rss_kib": 137584,
+  "scope": "Same unchanged test and same exact imported scene bytes previously exercised by the RED base adapter; only adapter selected with the existing test argument. No reimport or source edits.",
+  "release_accepted": false
+}

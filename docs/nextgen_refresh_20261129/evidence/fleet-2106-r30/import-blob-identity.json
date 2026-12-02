@@ -1,0 +1,95 @@
+{
+  "format_version": 1,
+  "purpose": "Exact recovered-import and notice-source identity for corrected fleet/audio candidate 2106 requests 30/86",
+  "repository": "https://github.com/Ullmann27/lumo-godot",
+  "baseline_native_revision": "a67345d72a5c055d56fa4447c964a02deddc564e",
+  "previous_native_revision": "b69baef6e11c05cf33900039786d4e2a92d9248d",
+  "candidate_native_revision": "1049f441efac2052da6255b62e3cc64262279a6e",
+  "candidate_native_tree": "c1b6c1b32f992b1cb178377b4894f4accb016e23",
+  "verification": "Read complete untruncated recursive Git trees; compare type, mode, size and blob SHA for all four exact import-contract paths; independently verify candidate commit tree. Compare every configured notice source with its exact Git blob and byte count. No binary assets or notice policy were rewritten.",
+  "tree_responses_truncated": [
+    false,
+    false,
+    false
+  ],
+  "files": [
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "baseline_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "previous_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "candidate_blob_sha": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "bytes": 3894360,
+      "type": "blob",
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "baseline_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "previous_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "candidate_blob_sha": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "bytes": 4998144,
+      "type": "blob",
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "baseline_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "previous_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "candidate_blob_sha": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "bytes": 6012864,
+      "type": "blob",
+      "mode": "100644",
+      "identical": true
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "baseline_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "previous_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "candidate_blob_sha": "e43f5d5ead64e9c71be3e8ac9839cdd04d3f356f",
+      "bytes": 1083,
+      "type": "blob",
+      "mode": "100644",
+      "identical": true
+    }
+  ],
+  "notices": [
+    {
+      "source": "host",
+      "path": "assets/fonts/OFL.txt",
+      "sha": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "bytes": 4385,
+      "verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "sha": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "bytes": 4385,
+      "verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "sha": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+      "bytes": 1640,
+      "verified": true
+    },
+    {
+      "source": "native",
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "sha": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+      "bytes": 2626,
+      "verified": true
+    },
+    {
+      "source": "native",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha": "1f6f39b6899b79c232475c9f91107b0aca2260be",
+      "bytes": 3090,
+      "verified": true
+    }
+  ],
+  "scope": "Only the candidate full native SHA is added to the existing allowlist. Original GLB/embedded-PNG/UID-only checks and all cleanup paths are unchanged."
+}

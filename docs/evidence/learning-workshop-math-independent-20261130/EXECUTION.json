@@ -1,0 +1,7 @@
+{
+  "command": "python3 independent_math_review.py",
+  "exit_code": 0,
+  "output": "{\"source_sha256\": \"fecbef3b2ae77df882c8b2fc5685c5a9e5e9bad80b36a73cc8f60981000d8cc3\", \"counts\": {\"guides\": 53, \"accepted_aliases\": 148, \"specific_wrong_answer_aliases\": 118, \"worked_example_arithmetic_checks\": 98, \"resolved_findings\": 1, \"remaining_findings\": 0}, \"findings\": [{\"id\": \"MATH-CONTENT-001\", \"status\": \"resolved_in_reviewed_source\"}], \"report\": \"/workspace/scratch/a419059a55eb/math-independent-review-20261130/independent-review.json\"}\n",
+  "tool_wall_time_seconds": 0.000035792,
+  "scope": "Actual small Python oracle execution only; original Dart/Flutter/Android not executed by this reviewer."
+}

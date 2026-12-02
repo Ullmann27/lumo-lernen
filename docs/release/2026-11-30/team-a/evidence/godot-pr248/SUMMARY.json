@@ -1,0 +1,131 @@
+{
+  "schema": "lumo.pr248.independent-isolated-root-regression/v1",
+  "created_at": "2026-11-30T20:27:31.035575+00:00",
+  "source_repository": "https://github.com/Ullmann27/lumo-godot",
+  "head_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "regression_and_fixture_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "original_model_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+  "original_import_profile_sha256": "ea8637187b5af2f1315958c27117d05d594873c61727f6bdf0e2d910581dfb5a",
+  "regression_sha256": "fdc1b78cfcf77b457df225276c543431ea74a34e81fbefe46f2590884278acad",
+  "fixture_sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+  "fresh_import_derivatives_byte_identical": false,
+  "import_derivative_observation": "Separately generated .scn files have different hashes and lengths 8419370/8419372 bytes. Their original model and original import profile are identical and unchanged. Separate derivative manifests are retained; no deterministic binary-export claim is made.",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "renderer": "headless dummy; no visual acceptance",
+    "isolated_scripts_and_assets": 14
+  },
+  "results": {
+    "red-base": {
+      "product_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "product_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "process_exit_code": 1,
+      "checks": 63,
+      "failures": [
+        "finish_30hz keeps the actual seated Root position through every sampled frame",
+        "finish_60hz keeps the actual seated Root position through every sampled frame",
+        "finish_120hz keeps the actual seated Root position through every sampled frame",
+        "parked_finish keeps the actual seated Root position through every sampled frame",
+        "menu_celebrate keeps the actual seated Root position through every sampled frame",
+        "direct_visual keeps the actual seated Root position through every sampled frame"
+      ],
+      "max_root_error_m": 0.0424058437347412,
+      "max_supporting_hand_error_m": 0.00114813190884888,
+      "standalone_root_delta_model_m": [
+        -9.77888703346252e-09,
+        0.0269038081169128,
+        0.0
+      ],
+      "head_motion_non_reduced_rad": [
+        0.039649710059166
+      ],
+      "fresh_import": true,
+      "input_changes": [],
+      "test_log_sha256": "5db1f064fad5c0371272846c9faecb15d01e6465391421651aed415a80a10776",
+      "regression_json_sha256": "5a9d7be863605b541566f03b27051f7b4c5bf6f6cde91f47bb3a6bd4fd6e876b",
+      "import_log_sha256": "6bb12430b7e3c9e21e57b37b139775294806bb04778d02d7704ece36657b48b2",
+      "adapter_sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+      "non_assertion_errors": [],
+      "other_observed_log_messages": [
+        "Four startup SDL mappings report unrecognized output string misc2; present in both runs."
+      ],
+      "test_peak_child_rss_kib": 139628,
+      "import_peak_child_rss_kib": 772900
+    },
+    "green-pr248": {
+      "product_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+      "product_tree": "3ea072c38c44327f58da0ddd8de7d8040266a3e1",
+      "process_exit_code": 0,
+      "checks": 63,
+      "failures": [],
+      "max_root_error_m": 0,
+      "max_supporting_hand_error_m": 0.00114359008148313,
+      "standalone_root_delta_model_m": [
+        -9.77888703346252e-09,
+        0.0269038081169128,
+        0.0
+      ],
+      "head_motion_non_reduced_rad": [
+        0.039649710059166
+      ],
+      "fresh_import": true,
+      "input_changes": [],
+      "test_log_sha256": "02de1de629a9b2f3dface1f8fa2d658f5b9cbbd48a004ced65c18a01d686eda4",
+      "regression_json_sha256": "b9420c91b17063ec7f792ae18bfd443d56fe3d65bd7edeb14dff2411e7e0bf70",
+      "import_log_sha256": "50d15ba612508d1ad611e819bcb979746a28044601dbc1e5e55f15c7c6b281e1",
+      "adapter_sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+      "non_assertion_errors": [],
+      "other_observed_log_messages": [
+        "Four startup SDL mappings report unrecognized output string misc2; present in both runs."
+      ],
+      "test_peak_child_rss_kib": 139648,
+      "import_peak_child_rss_kib": 773244
+    }
+  },
+  "release_accepted": false,
+  "scope": "Same unchanged original regression and fixture against original base and PR248 adapter, each with a separate fresh import and user profile. Original GLB, import profile and all production scripts remain unchanged. No missing preload dependencies or replacement stubs. Minimal project configuration omits unrelated application autoloads; this is not a full project or provider acceptance.",
+  "not_tested": [
+    "actual vehicle geometry or upholstery contact",
+    "all 24 vehicles, all tracks, complete 27-pose/BVH gates",
+    "real rendered FPS, image quality, hardware performance",
+    "Android, host integration, APK/PCK construction",
+    "full GitHub/GitLab provider acceptance"
+  ],
+  "storage_directory_bytes": 59474217,
+  "same_import_causal_crosscheck": {
+    "started_at": "2026-11-30T20:28:28.997405+00:00",
+    "finished_at": "2026-11-30T20:28:29.406896+00:00",
+    "command": [
+      "/tmp/lumo-release-a-20261130/production-agent/tools/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--verbose",
+      "--path",
+      "/dev/shm/lumo-native-root-review-20261130/red-base",
+      "--script",
+      "res://scripts/tests/kart_seated_root_regression.gd",
+      "--",
+      "--adapter=res://review/pr248-adapter.gd",
+      "--output=/dev/shm/lumo-native-root-review-20261130/evidence/same-red-import-pr248-adapter/regression.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.4095732799999041,
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "adapter_sha256": "a89b7709689d9589554880863c6750c867a0d64e3261a0ae1908b716b5aacff5",
+    "unchanged_red_import_scn_sha256_before": "18bb1243fcca3bb1d2eda82889ae1a26b81822b2080000039aa73ef394ca3cbf",
+    "unchanged_red_import_scn_sha256_after": "18bb1243fcca3bb1d2eda82889ae1a26b81822b2080000039aa73ef394ca3cbf",
+    "original_input_changes": [],
+    "regression_status": "PASS",
+    "regression_checks": 63,
+    "regression_failure_count": 0,
+    "fatal_diagnostics": [],
+    "log_sha256": "0b9d17ce62b8f79b42dde28f246858faa22e274d70947f75fab94a31f82e1f1e",
+    "regression_sha256": "fa7d75c6a0cf2f1e174f985270bf50d917db69b09937a058cdbf3d76c008e20e",
+    "peak_child_rss_kib": 137584,
+    "scope": "Same unchanged test and same exact imported scene bytes previously exercised by the RED base adapter; only adapter selected with the existing test argument. No reimport or source edits.",
+    "release_accepted": false
+  }
+}

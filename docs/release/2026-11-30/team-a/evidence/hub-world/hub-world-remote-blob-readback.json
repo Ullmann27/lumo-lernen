@@ -1,0 +1,89 @@
+{
+  "schema": "lumo.hub-world-remote-blob-readback/v1",
+  "files": [
+    {
+      "path": "docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "sha256": "73d5c8c09839cae0c65012cfe6805b8b2b137f9e7a7d04b77fc19d3de17cf286",
+      "git_blob": "c602133a36af5bc148401cb25a5269107a1ae395",
+      "bytes": 4494,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af",
+      "git_blob": "f72b22b92bd3513d2becdca0bb160c7761489a21",
+      "bytes": 9356,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9",
+      "git_blob": "7951fa5191ea0171f91a20dad69ffab7ab7db19a",
+      "bytes": 1028,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca",
+      "git_blob": "2537c8242e896a1b7c2bbc9502f3b81852c575ee",
+      "bytes": 1981,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253",
+      "git_blob": "3659212e2f6266431a0c8b8f7a31ee7218958ad3",
+      "bytes": 1578,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b",
+      "git_blob": "64dd4db36cadabd41179659b6302631335bda5c9",
+      "bytes": 4677,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "sha256": "5532f4cd7724c742f8585171aaa8aadb05df722c31cbaed0b7b20c528bcc4ca3",
+      "git_blob": "46a89415ff957792453e12d9ecbd676cc23ac342",
+      "bytes": 1670,
+      "verified": true
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "sha256": "c4bd8f592749fe412511ecc3ea781d159a2ab41432fa2b3c6c7f3e11516a0410",
+      "git_blob": "98993ad0c71753e61b59de49d8f16cc0368e28ad",
+      "bytes": 5028,
+      "verified": true
+    },
+    {
+      "path": "scripts/games/game_hub.gd",
+      "sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d",
+      "git_blob": "00d79411590fa2ebec1051912d409ea7af0821eb",
+      "bytes": 16379,
+      "verified": true
+    },
+    {
+      "path": "scripts/systems/host_bridge.gd",
+      "sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657",
+      "git_blob": "3d51a1113ab86a728d55f695b4e63cbfc1b96119",
+      "bytes": 8041,
+      "verified": true
+    },
+    {
+      "path": "scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97",
+      "git_blob": "cc966d88f4b2f5c66fdb1c502264dc6209911ef1",
+      "bytes": 6133,
+      "verified": true
+    },
+    {
+      "path": "scripts/tests/host_bridge_regression.gd",
+      "sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6",
+      "git_blob": "1e9d9f21f388d8ad944d4a2a486d33f023528c7c",
+      "bytes": 12445,
+      "verified": true
+    }
+  ]
+}

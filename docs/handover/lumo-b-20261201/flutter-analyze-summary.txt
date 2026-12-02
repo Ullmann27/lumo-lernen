@@ -1,0 +1,11 @@
+# flutter analyze (gesamtes Projekt, Flutter 3.44.9, 01.12.2026)
+333 issues found. (ran in 101.1s)
+errors: 0
+warnings: 7 (alle in bestehenden Dateien, keine in Lumo-B-Dateien):
+warning • The '!' will have no effect because the receiver can't be null. Try removing the '!' operator • docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend_exit_probe.dart:58:45 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null. Try removing the '!' operator • docs/release/2026-11-30/team-a/evidence/flutter-diagnosis/frontend_exit_probe_v2.dart:68:45 • unnecessary_non_null_assertion
+warning • Duplicate import. Try removing all but one import of the library • lib/features/home/home_content.dart:33:8 • duplicate_import
+warning • Unused import: '../../widgets/premium/lumo_magic_background.dart'. Try removing the import directive • lib/features/magic_hub/lumo_magic_hub_screen.dart:16:8 • unused_import
+warning • The value of the field '_ink' isn't used. Try removing the field, or using it • lib/features/story/widgets/lumo_story_scene.dart:150:16 • unused_field
+warning • Unused import: 'package:lumo_lernen/features/tests/iq_test_screen.dart'. Try removing the import directive • test/design/denkprofil_knobel_before_after_capture_test.dart:11:8 • unused_import
+warning • Unused import: 'package:lumo_lernen/features/tests/iq_test_screen.dart'. Try removing the import directive • test/iq/iq_extended_adventure_test.dart:5:8 • unused_import

@@ -1,0 +1,189 @@
+{
+  "schema": "lumo.frontend-starter-smoke/v1",
+  "scope": "Small Dart starter and freshly created harmless Python children only",
+  "flutter_compiler_started": false,
+  "sdk_modified": false,
+  "foreign_processes_touched": false,
+  "dart": "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dart",
+  "starter_sha256": "b12c5222f07ac33e40bdc76e741c36241a8728aed6bc3373a77b5170e33ef742",
+  "test_sha256": "e461cbe5c4766013721133f5282a021a1a8b02c0ee6972d71229a6e9e29e1d4a",
+  "passed": 4,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "arguments_and_stdio",
+      "passed": true,
+      "seconds": 0.568,
+      "process_exit_code": 0,
+      "stdout_base64": "WyItLXNkay1yb290IiwgIi9saXRlcmFsIHBhdGgvw7wiLCAiIiwgIiQoKSBgbGl0ZXJhbGAiLCAibGluZVxuYnJlYWsiXQpjb21waWxlci1wcm90b2NvbAD/CmFjY2VwdApyZXNldAo=",
+      "stderr_base64": "ZGlhZ25vc3RpYy1zdGRlcnIACg==",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.557120Z",
+          "wrapper_pid": 5,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 5,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "environment_values_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.584554Z",
+          "wrapper_pid": 5,
+          "event": "child_started",
+          "child_pid": 13
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.604167Z",
+          "wrapper_pid": 5,
+          "event": "child_exited",
+          "child_pid": 13,
+          "child_exit_code": 0,
+          "child_signal": null,
+          "wrapper_exit_code": 0,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "nonzero_exit",
+      "passed": true,
+      "seconds": 0.367,
+      "process_exit_code": 7,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.937277Z",
+          "wrapper_pid": 15,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "environment_values_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.958881Z",
+          "wrapper_pid": 15,
+          "event": "child_started",
+          "child_pid": 23
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:04.970028Z",
+          "wrapper_pid": 15,
+          "event": "child_exited",
+          "child_pid": 23,
+          "child_exit_code": 7,
+          "child_signal": null,
+          "wrapper_exit_code": 7,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "child_signal",
+      "passed": true,
+      "seconds": 0.176,
+      "process_exit_code": 143,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.114384Z",
+          "wrapper_pid": 25,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "environment_values_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.138256Z",
+          "wrapper_pid": 25,
+          "event": "child_started",
+          "child_pid": 33
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.149018Z",
+          "wrapper_pid": 25,
+          "event": "child_exited",
+          "child_pid": 33,
+          "child_exit_code": -15,
+          "child_signal": 15,
+          "wrapper_exit_code": 143,
+          "wrapper_received_signals": []
+        }
+      ]
+    },
+    {
+      "case": "wrapper_signal",
+      "passed": true,
+      "seconds": 0.152,
+      "process_exit_code": 143,
+      "stdout_base64": "",
+      "stderr_base64": "",
+      "events": [
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.271011Z",
+          "wrapper_pid": 35,
+          "event": "wrapper_started",
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "prefix_argument_count": 2,
+          "forwarded_argument_count": 0,
+          "stdio": "inheritStdio",
+          "argument_values_logged": false,
+          "environment_values_logged": false
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.288083Z",
+          "wrapper_pid": 35,
+          "event": "child_started",
+          "child_pid": 43
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.298439Z",
+          "wrapper_pid": 35,
+          "event": "wrapper_signal",
+          "signal": 15,
+          "child_pid": 43,
+          "forwarded": true
+        },
+        {
+          "schema": "lumo.frontend-process-exit/v1",
+          "utc": "2026-11-30T21:33:05.299527Z",
+          "wrapper_pid": 35,
+          "event": "child_exited",
+          "child_pid": 43,
+          "child_exit_code": -15,
+          "child_signal": 15,
+          "wrapper_exit_code": 143,
+          "wrapper_received_signals": [
+            15
+          ]
+        }
+      ]
+    }
+  ]
+}

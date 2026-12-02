@@ -1,0 +1,29 @@
+{
+  "sourceParents": [
+    "da4b2b0606c118c1bdeac533ebaaa2d407370b28",
+    "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3"
+  ],
+  "stagedSourceTree": "b5ee3aa6f7c8bd56b3bf6ca594de1f58ea1dffdf",
+  "sourceFilesChecked": 1845,
+  "command": [
+    "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/flutter",
+    "--no-version-check",
+    "--suppress-analytics",
+    "test",
+    "--no-pub",
+    "--concurrency=1",
+    "--reporter=expanded",
+    "--timeout=45s",
+    "test/learning/learning_workshop_catalog_test.dart",
+    "test/learning/learning_workshop_math_coverage_test.dart",
+    "test/learning/learning_workshop_models_test.dart",
+    "test/learning/learning_workshop_place_value_continuity_test.dart",
+    "test/learning/learning_workshop_navigation_test.dart"
+  ],
+  "initialAvailableBytes": 1831096320,
+  "startedAt": "2026-11-30T21:01:59.211871+00:00",
+  "status": "not_started",
+  "release_accepted": false,
+  "scope": "Actual Flutter catalog/model/navigation/widget tests only if process starts; no Android runtime or whole-product acceptance.",
+  "blocker": "Available memory below 2 GiB"
+}

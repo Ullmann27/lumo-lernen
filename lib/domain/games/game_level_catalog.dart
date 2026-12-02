@@ -5,7 +5,12 @@
 ///   11-20 Minus + Zahlenstrahl + Zehnerübergang (Klasse 1-2)
 ///   21-30 Lesen + Silben + Wort-Bild (Klasse 1-2)
 ///   31-40 Sachaufgaben + Logik (Klasse 2-3)
-///   41-50 gemischte Herausforderungen (Klasse 3-4)
+///   41-50 gemischte Herausforderungen (Klasse 2-4)
+///
+/// Einstufung laut Lehrplan (Heinz, 26.11.2026): Plus/Minus bis 100 und das
+/// Einmaleins (auch 3er- und 10er-Reihe) gehören in die 2. Schulstufe,
+/// schriftliches Plus und Minus in die 3. Die Level-IDs und ihre Reihenfolge
+/// bleiben, damit Sterne, Freigaben und Spielstände erhalten bleiben.
 library;
 
 import 'game_level_model.dart';
@@ -22,7 +27,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
-        learningGoal: 'Erste Plus-Aufgaben bis 5 sicher loesen'),
+        learningGoal: 'Erste Plus-Aufgaben bis 5 sicher lösen'),
     GameLevel(
         id: 2,
         title: 'Mengen anmalen',
@@ -36,14 +41,14 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
-        learningGoal: 'Plus bis 7 mit Zaehlbild'),
+        learningGoal: 'Plus bis 7 mit Zählbild'),
     GameLevel(
         id: 4,
         title: 'Punkt-Gruppen',
         gradeFloor: 1,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
-        learningGoal: 'Punktgruppen ohne Zaehlen erkennen'),
+        learningGoal: 'Punktgruppen ohne Zählen erkennen'),
     GameLevel(
         id: 5,
         title: 'Plus bis 10',
@@ -102,7 +107,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
-        learningGoal: 'Minus bis 10 mit Zaehlbild'),
+        learningGoal: 'Minus bis 10 mit Zählbild'),
     GameLevel(
         id: 13,
         title: 'Zahlenweg 1-10',
@@ -116,7 +121,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.numberPath,
         subject: 'Mathe',
-        learningGoal: 'Luecken im Zahlenstrahl'),
+        learningGoal: 'Lücken im Zahlenstrahl'),
     GameLevel(
         id: 15,
         title: 'Zehnerübergang',
@@ -168,21 +173,21 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Anfangslaute hoeren und zuordnen'),
+        learningGoal: 'Anfangslaute hören und zuordnen'),
     GameLevel(
         id: 22,
         title: 'Endlaute',
         gradeFloor: 1,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Endlaute am Wortende hoeren'),
+        learningGoal: 'Endlaute am Wortende hören'),
     GameLevel(
         id: 23,
         title: 'Silben klatschen',
         gradeFloor: 1,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Woerter in Silben zerlegen'),
+        learningGoal: 'Wörter in Silben zerlegen'),
     GameLevel(
         id: 24,
         title: 'Reime finden',
@@ -196,21 +201,21 @@ abstract class GameLevelCatalog {
         gradeFloor: 1,
         miniType: GameMiniType.letterFill,
         subject: 'Deutsch',
-        learningGoal: 'Buchstaben-Luecken in Woertern ergaenzen'),
+        learningGoal: 'Buchstaben-Lücken in Wörtern ergänzen'),
     GameLevel(
         id: 26,
-        title: 'Kurze Woerter',
+        title: 'Kurze Wörter',
         gradeFloor: 1,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Erste kurze Woerter (3-4 Buchstaben) lesen'),
+        learningGoal: 'Erste kurze Wörter (3-4 Buchstaben) lesen'),
     GameLevel(
         id: 27,
         title: 'Artikel der/die/das',
         gradeFloor: 2,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Den passenden Artikel waehlen'),
+        learningGoal: 'Den passenden Artikel wählen'),
     GameLevel(
         id: 28,
         title: 'Einzahl - Mehrzahl',
@@ -224,7 +229,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 2,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Verwandte Woerter finden'),
+        learningGoal: 'Verwandte Wörter finden'),
     GameLevel(
         id: 30,
         title: 'Lese-Meister',
@@ -255,7 +260,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 2,
         miniType: GameMiniType.mixedQuiz,
         subject: 'Sachunterricht',
-        learningGoal: 'Tiere und Lebensraeume zuordnen'),
+        learningGoal: 'Tiere und Lebensräume zuordnen'),
     GameLevel(
         id: 34,
         title: 'Wetter',
@@ -272,11 +277,11 @@ abstract class GameLevelCatalog {
         learningGoal: 'Pflanzenteile erkennen'),
     GameLevel(
         id: 36,
-        title: 'Zaehlen in Sprüngen',
+        title: 'Zählen in Sprüngen',
         gradeFloor: 3,
         miniType: GameMiniType.numberPath,
         subject: 'Mathe',
-        learningGoal: 'In 2er- und 5er-Schritten zaehlen'),
+        learningGoal: 'In 2er- und 5er-Schritten zählen'),
     GameLevel(
         id: 37,
         title: 'Verdoppeln-Halbieren',
@@ -294,7 +299,7 @@ abstract class GameLevelCatalog {
     GameLevel(
         id: 39,
         title: 'Plus bis 100',
-        gradeFloor: 3,
+        gradeFloor: 2,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: 'Plus im Hunderterraum'),
@@ -311,14 +316,14 @@ abstract class GameLevelCatalog {
     GameLevel(
         id: 41,
         title: 'Einmaleins Start',
-        gradeFloor: 3,
+        gradeFloor: 2,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: '2er- und 5er-Reihe'),
     GameLevel(
         id: 42,
         title: 'Einmaleins 3er',
-        gradeFloor: 3,
+        gradeFloor: 2,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: '3er-Reihe Einmaleins'),
@@ -328,7 +333,7 @@ abstract class GameLevelCatalog {
         gradeFloor: 3,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Woerter mit aehnlicher Bedeutung'),
+        learningGoal: 'Wörter mit ähnlicher Bedeutung'),
     GameLevel(
         id: 44,
         title: 'Zeitformen',
@@ -339,14 +344,14 @@ abstract class GameLevelCatalog {
     GameLevel(
         id: 45,
         title: 'Minus bis 100',
-        gradeFloor: 3,
+        gradeFloor: 2,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: 'Minus im Hunderterraum'),
     GameLevel(
         id: 46,
         title: 'Einmaleins 10er',
-        gradeFloor: 4,
+        gradeFloor: 2,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: '10er- und 4er-Reihe'),
@@ -356,18 +361,18 @@ abstract class GameLevelCatalog {
         gradeFloor: 4,
         miniType: GameMiniType.wordForest,
         subject: 'Deutsch',
-        learningGoal: 'Saetze in richtige Reihenfolge'),
+        learningGoal: 'Sätze in richtige Reihenfolge'),
     GameLevel(
         id: 48,
         title: 'Schriftliches Plus',
-        gradeFloor: 4,
+        gradeFloor: 3,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: 'Schriftliche Addition'),
     GameLevel(
         id: 49,
         title: 'Schriftliches Minus',
-        gradeFloor: 4,
+        gradeFloor: 3,
         miniType: GameMiniType.starsPath,
         subject: 'Mathe',
         learningGoal: 'Schriftliche Subtraktion'),

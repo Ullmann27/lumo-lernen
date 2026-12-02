@@ -1,0 +1,117 @@
+{
+  "schema": "lumo.hub-world-source-status/v1",
+  "release_accepted": false,
+  "native_base_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+  "native_base_tree": "3ea072c38c44327f58da0ddd8de7d8040266a3e1",
+  "original_tested_native_base": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "changed_native_sources": {
+    "scripts/games/game_hub.gd": {
+      "before_sha256": "7ae63d6453eacc72ee199bd6701a7cb3b2f674aaa56e4e0f799c0af84faa4795",
+      "after_sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d",
+      "bytes": 16379
+    },
+    "scripts/systems/host_bridge.gd": {
+      "before_sha256": "b48850100f279c6de881f87793f91a566293f6af5de0d160c9ee6990779e6820",
+      "after_sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657",
+      "bytes": 8041
+    },
+    "scripts/tests/host_bridge_regression.gd": {
+      "before_sha256": "10d1460a5f0033f7c80622f78f9e2b78154771d52d623d5ed58de1b98bc08ba2",
+      "after_sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6",
+      "bytes": 12445
+    },
+    "scripts/tests/helpers/hub_world_handoff_checks.gd": {
+      "before_sha256": null,
+      "after_sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97",
+      "bytes": 6133
+    }
+  },
+  "companion_host_source_hashes": {
+    "lib/features/games/games_content.dart": {
+      "before_sha256": "fd6da3a66ead7c64ad80c5662d1a369866319379bd8316d4b863095ce85289cb",
+      "after_sha256": "b8482cf8dd3bcda45f3f97dc0a0156e247c67a0826cb6534d84424bf61573743",
+      "bytes": 66855
+    },
+    "lib/features/lumo3d/lumo3d_launcher.dart": {
+      "before_sha256": "60bf16362904d75a17db2e03c3d250bdf5736eecae526aa7b1fbc36e63a9c7b6",
+      "after_sha256": "b35ae6efea476ef847aea2204344a1588eccbb9de6c2a6e060cd0c04984dfdf7",
+      "bytes": 20490
+    },
+    "tools/auto_install/MainActivity.kt": {
+      "before_sha256": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+      "after_sha256": "c1748e11edf1eec33ee55c051120e1313b60bdcbbd599e3ed73af93e635e1df7",
+      "bytes": 35930
+    },
+    "tools/auto_install/LumoGameActivity.kt": {
+      "before_sha256": "a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa",
+      "after_sha256": "44b314f7f2967a487e8026e290fd676ab516ba788a7768b4ba3366c9c0369f68",
+      "bytes": 18188
+    },
+    "scripts/tests/test_embedded_android.py": {
+      "before_sha256": "105137b5dc3295a895d00f3976bd1ef4779b590074a9534dccabb1bba87c7410",
+      "after_sha256": "f59d6df4dca71fd488037c85d7717e20997a3b9a2dbd44361c16d2e604e52f27",
+      "bytes": 42982
+    },
+    "scripts/tests/test_game_return_contract.py": {
+      "before_sha256": "37342e3ff2798aace701ce3bdac1752f3ac13c928804563241455226ef028455",
+      "after_sha256": "ee82388c4af71e9aec346e9c0b5be8c6aa865640860ae77d9ad0c4dc40d1e46a",
+      "bytes": 36785
+    },
+    "test/games/native_3d_hub_entry_test.dart": {
+      "before_sha256": "acb5236fdbce38cd312d8cd454a1e68a91709165118a30ff9bc4ccb1b18221e0",
+      "after_sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf",
+      "bytes": 5911
+    },
+    "test/lumo_hub_world_launcher_contract_test.dart": {
+      "before_sha256": null,
+      "after_sha256": "578b341bbae19b02a1c5ff626b8076a0201700d6af837d910133a829e044f636",
+      "bytes": 6448
+    }
+  },
+  "jvm_original": {
+    "tests": 15,
+    "failures": 7,
+    "skips": 0
+  },
+  "jvm_fixed": {
+    "tests": 37,
+    "failures": 0,
+    "skips": 0
+  },
+  "native_method_original_exit": 1,
+  "native_method_fixed_exit": 0,
+  "not_executed": [
+    "full native 49-check original-resource producer",
+    "new PCK export and boot",
+    "actual Android APK/AAB compile and runtime",
+    "Flutter tests for this native checkpoint"
+  ],
+  "evidence": {
+    "docs/evidence/hub-world-handoff-20261130/parent-identity.json": {
+      "sha256": "5532f4cd7724c742f8585171aaa8aadb05df722c31cbaed0b7b20c528bcc4ca3",
+      "bytes": 1670
+    },
+    "docs/evidence/hub-world-handoff-20261130/native-method-red.json": {
+      "sha256": "52cd6fc289f3b79d472f219b3c766beb5381ace92927667fa86b8ccdc2da5253",
+      "bytes": 1578
+    },
+    "docs/evidence/hub-world-handoff-20261130/native-method-green.json": {
+      "sha256": "fe7656edad477bd0c78f36b1612e18b948253ae0e4a35b7a0fde7b62584bf5ca",
+      "bytes": 1981
+    },
+    "docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json": {
+      "sha256": "3b7feee85cf3f0792b12b0e61f82e93e332ae2a58dcd1124bb5c4e18a9d138a9",
+      "bytes": 1028
+    },
+    "docs/evidence/hub-world-handoff-20261130/android-jvm-green.log": {
+      "sha256": "fa46f59c3c3774856a795aee2e477497d35055830040fac8836e07c3358ee6af",
+      "bytes": 9356
+    },
+    "docs/evidence/hub-world-handoff-20261130/original-method-harness.py": {
+      "sha256": "7a430e547bb7c9cce97a7b3628079bc96a74e68579340a22516d75cad23f2c5b",
+      "bytes": 4677
+    }
+  }
+}

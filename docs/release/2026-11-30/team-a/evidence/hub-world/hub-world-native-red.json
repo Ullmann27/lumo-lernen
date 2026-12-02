@@ -1,0 +1,25 @@
+{
+  "scope": "Godot 4.6.3 actual HostBridge and exact Hub._open_game body; observable host/router adapters",
+  "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "original_sources": true,
+  "available_bytes_before": 2073190400,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "source_hashes": {
+    "host_bridge.gd": "b48850100f279c6de881f87793f91a566293f6af5de0d160c9ee6990779e6820",
+    "game_hub.gd": "7ae63d6453eacc72ee199bd6701a7cb3b2f674aaa56e4e0f799c0af84faa4795",
+    "game_hub_routes.gd": "6ea842519a9409c97aa3821cbc4da3f48cae2e8bc9ea770f2061ca175bbc2d91",
+    "checks.gd": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97"
+  },
+  "adapter_hashes": {
+    "exact_click_body": "defbcc72065abbc84eadc8b0695c394c36ce745cbfb0eadee3848022e2464cfb",
+    "hub_wrapper": "7768c79175ef5dd44c679951e7f23d146eaf4e54948b47619896917a60710ffe",
+    "router": "24ae44cd4c6f262ce2aefe2a68047288c2f55e8328addd712af4e9feca6d1294",
+    "driver": "ab3d04161a5478f9beda5f4e60fb57765ad6f7cfafbf1f40297c12d35b1fb456"
+  },
+  "full_game_import_tested": false,
+  "apk_tested": false,
+  "pck_tested": false,
+  "exit_code": 1,
+  "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\n\n",
+  "stderr": "ERROR: [HubWorldHandoff] Embedded hub lacks the caller-owned World handoff\n   at: push_error (core/variant/variant_utility.cpp:1024)\n   GDScript backtrace (most recent call first):\n       [0] run (res://scripts/tests/helpers/hub_world_handoff_checks.gd:50)\n       [1] _run (res://run.gd:6)\n"
+}

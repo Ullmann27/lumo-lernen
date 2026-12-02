@@ -4,6 +4,11 @@ Stand: 30.11.2026. Verbindlich zusammen mit [APK-Produktion und Auslieferung](do
 
 ## Quelle und richtiger Einstieg
 
+Dieser PR richtet sich an den unten genannten aktiven Produktzweig. Er bleibt
+unzusammengeführt; die aktive Quellrevision und vorhandene Kandidatenpins werden
+nicht verschoben. Die separate Dokumentationsübernahme in `main` ersetzt diesen
+aktuellen Produktstand nicht.
+
 - GitHub: https://github.com/Ullmann27/lumo-lernen
 - GitLab-Sicherung/Prüfquelle: https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen (Projekt 88341389).
 - Beim Dokumentationsauftrag geprüfter aktiver Arbeitszweig: `fix/lumo-local-output-budget-20261130`, Kopf `083b11b39b15cba265f6ccdad4113b974349ef5e`.

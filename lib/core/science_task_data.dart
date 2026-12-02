@@ -136,9 +136,9 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       1,
       'Familie und Gemeinschaft',
       'Du findest eine fremde Jausenbox. Was machst du?',
-      'Ich gebe sie einer Betreuungsperson.',
+      'Ich gebe sie einer Lehrerin oder einem Lehrer.',
       ['Ich verstecke sie.', 'Ich werfe sie weg.', 'Ich esse sofort alles.'],
-      'Eine Betreuungsperson kann helfen, die Jausenbox zurückzugeben.'),
+      'Eine Lehrerin oder ein Lehrer kann helfen, die Jausenbox zurückzugeben.'),
   ScienceQuestion.item(
       1,
       'Familie und Gemeinschaft',
@@ -393,7 +393,7 @@ const scienceExtensionQuestions = <ScienceQuestion>[
   ScienceQuestion.item(
       1,
       'Wetter',
-      'Was hilft beim Regen trocken zu bleiben?',
+      'Was hilft dir, bei Regen trocken zu bleiben?',
       'eine Regenjacke',
       ['eine Badehose allein', 'ein Papierhut', 'offene Sandalen allein'],
       'Eine Regenjacke hält viele Regentropfen von der Kleidung ab.'),
@@ -424,9 +424,9 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       'Wie behandeln wir ein kleines Tier beim Beobachten?',
       'vorsichtig, ohne es zu verletzen',
       [
-        'wir reißen ihm Beine aus',
-        'wir legen es in die pralle Sonne',
-        'wir treten darauf'
+        'wir nehmen es mit nach Hause',
+        'wir schütteln das Glas',
+        'wir lassen es lange in der Sonne stehen'
       ],
       'Lebewesen brauchen Schutz. Beobachte vorsichtig und lass das Tier in seinem Lebensraum.'),
   ScienceQuestion.item(2, 'Zeit und Kalender', 'Wie viele Monate hat ein Jahr?',
@@ -458,31 +458,31 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       'Du fährst mit dem Rad und willst abbiegen. Was hilft anderen?',
       'ein deutliches Handzeichen',
       ['geschlossene Augen', 'die Klingel ausbauen', 'das Licht verdecken'],
-      'Ein Handzeichen zeigt deine Absicht. Prüfe vorher den Verkehr und halte das Rad sicher.'),
+      'Ein Handzeichen zeigt, wohin du fahren willst. Unter 12 Jahren fährst du auf der Straße nur mit einer Begleitperson – außer du hast schon den Radfahrausweis.'),
   ScienceQuestion.item(
       2,
       'Verkehr',
       'Warum lässt du beim Radfahren Abstand?',
       'damit du rechtzeitig bremsen kannst',
-      [
-        'damit du nichts siehst',
-        'damit du schneller auffährst',
-        'damit dein Helm unnötig wird'
-      ],
+      ['damit du den Helm nicht brauchst', 'damit du schneller auffahren kannst', 'damit du weniger von der Straße siehst'],
       'Mit Abstand hast du mehr Zeit zu reagieren und zu bremsen.'),
   ScienceQuestion.item(
       2,
       'Berufe',
       'Wer hilft, einen Brand zu löschen?',
       'die Feuerwehr',
-      ['die Büchereimitarbeiterin', 'der Bäcker', 'die Gärtnerin'],
+      ['die Rettung', 'die Polizei', 'die Müllabfuhr'],
       'Die Feuerwehr löscht Brände und hilft bei vielen Notfällen.'),
   ScienceQuestion.item(
       2,
       'Berufe',
       'Wer repariert eine undichte Wasserleitung?',
-      'ein Installateur',
-      ['ein Busfahrer', 'eine Lehrerin', 'ein Briefträger'],
+      'eine Installateurin oder ein Installateur',
+      [
+        'eine Busfahrerin oder ein Busfahrer',
+        'eine Lehrerin oder ein Lehrer',
+        'eine Briefträgerin oder ein Briefträger'
+      ],
       'Installateurinnen und Installateure arbeiten unter anderem an Wasserleitungen.'),
   ScienceQuestion.item(
       2,
@@ -499,13 +499,13 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       2,
       'Körper',
       'Was machst du bei einer Verletzung in der Schule?',
-      'einer Betreuungsperson Bescheid sagen',
+      'einer Lehrerin oder einem Lehrer Bescheid sagen',
       [
         'sie immer verstecken',
         'Schmutz in die Wunde reiben',
         'unbekannte Medikamente nehmen'
       ],
-      'Eine Betreuungsperson kann die Verletzung versorgen und weitere Hilfe holen.'),
+      'Eine Lehrerin oder ein Lehrer kann die Verletzung versorgen und weitere Hilfe holen.'),
   ScienceQuestion.item(
       2,
       'Familie und Gemeinschaft',
@@ -531,11 +531,11 @@ const scienceExtensionQuestions = <ScienceQuestion>[
   ScienceQuestion.item(
       2,
       'Wetter',
-      'Wasser liegt bei Frost draußen. Was kann passieren?',
+      'Ein Kübel Wasser steht bei Frost draußen. Was kann passieren?',
       'Es kann zu Eis gefrieren.',
       [
         'Es wird zu Sand.',
-        'Es verliert sein Gewicht vollständig.',
+        'Es wird zu Dampf.',
         'Es wird zu Holz.'
       ],
       'Bei ausreichend niedriger Temperatur gefriert Wasser zu Eis.'),
@@ -558,7 +558,7 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       [
         'Es wird zu Stein.',
         'Es wird zu Salz.',
-        'Es verschwindet ohne Stoffänderung aus der Welt.'
+        'Es verschwindet für immer.'
       ],
       'Beim Verdunsten wird flüssiges Wasser gasförmig. Es bleibt als Wasserdampf vorhanden.'),
   ScienceQuestion.item(
@@ -609,22 +609,14 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       'Verkehr',
       'Warum braucht ein fahrendes Auto einen Bremsweg?',
       'Es kann nicht sofort zum Stillstand kommen.',
-      [
-        'Jede Straße ist gleich lang.',
-        'Autos brauchen keinen Abstand.',
-        'Nur die Farbe bestimmt das Bremsen.'
-      ],
+      ['Nur die Farbe des Autos bestimmt das Bremsen.', 'Jede Straße ist gleich lang.', 'Autos brauchen nie Abstand zu anderen.'],
       'Bis ein Auto steht, legt es einen Weg zurück. Geschwindigkeit und Straßenverhältnisse beeinflussen ihn.'),
   ScienceQuestion.item(
       3,
       'Pflanzen',
       'Warum sind Wurzeln für eine Pflanze wichtig?',
-      'Sie nehmen Wasser auf und verankern die Pflanze.',
-      [
-        'Sie ersetzen jede Blüte.',
-        'Sie machen Licht.',
-        'Sie treiben das Fahrrad an.'
-      ],
+      'Sie halten die Pflanze und nehmen Wasser auf.',
+      ['Sie treiben die Pflanze wie ein Motor an.', 'Sie ersetzen bei jeder Pflanze die Blüte.', 'Sie machen in der dunklen Erde Licht für die Pflanze.'],
       'Viele Wurzeln nehmen Wasser und Mineralstoffe auf und geben Halt im Boden.'),
   ScienceQuestion.item(
       3,
@@ -636,7 +628,7 @@ const scienceExtensionQuestions = <ScienceQuestion>[
   ScienceQuestion.item(
       3,
       'Zeit und Kalender',
-      'Warum dauert ein Schaltjahr einen Tag länger?',
+      'Was ist in einem Schaltjahr anders?',
       'Der Februar hat dann 29 Tage.',
       [
         'Jeder Monat hat einen zusätzlichen Tag.',
@@ -660,22 +652,14 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       'Stromkreise',
       'Womit üben Kinder einen einfachen Stromkreis sicher unter Anleitung?',
       'mit einer geeigneten kleinen Batterie',
-      [
-        'mit einer Steckdose',
-        'mit einer offenen Netzleitung',
-        'mit einem beschädigten Ladekabel'
-      ],
+      ['mit einem beschädigten alten Ladekabel', 'mit einer offenen Stromleitung im Haus', 'mit einer Steckdose'],
       'Für Schulversuche verwenden wir unter Anleitung sichere Kleinspannung. Steckdosen und Netzleitungen sind kein Experimentiermaterial.'),
   ScienceQuestion.item(
       4,
       'Stromkreise',
       'Warum sind elektrische Kabel außen oft mit Kunststoff umhüllt?',
       'Kunststoff isoliert den leitenden Draht.',
-      [
-        'Kunststoff erzeugt den ganzen Strom.',
-        'Kunststoff ersetzt die Batterie.',
-        'Kunststoff macht Kabel essbar.'
-      ],
+      ['Kunststoff erzeugt den ganzen Strom selbst.', 'Kunststoff ersetzt die Batterie.', 'Kunststoff macht Kabel essbar.'],
       'Die isolierende Hülle schützt vor Kontakt mit dem leitenden Metall.'),
   ScienceQuestion.item(
       4,
@@ -780,7 +764,7 @@ const scienceExtensionQuestions = <ScienceQuestion>[
       'Kontinente und Ozeane',
       'Auf welchem Kontinent liegt Österreich?',
       'Europa',
-      ['Australien', 'Antarktika', 'Südamerika'],
+      ['Australien', 'Antarktis', 'Südamerika'],
       'Österreich liegt in Europa.'),
   ScienceQuestion.item(
       4,
@@ -793,4 +777,33 @@ const scienceExtensionQuestions = <ScienceQuestion>[
         'Salz ist ein Fisch.'
       ],
       'Im Meerwasser sind Salze gelöst. Deshalb ist es kein Trinkwasser.'),
+  ScienceQuestion.item(
+      3,
+      'Wasserkreislauf',
+      'Was passiert, wenn Wasserdampf hoch oben am Himmel abkühlt?',
+      'Es bilden sich Wolken.',
+      [
+        'Es entsteht Sand.',
+        'Der Dampf wird zu Stein.',
+        'Die Sonne geht unter.'
+      ],
+      'Kühlt Wasserdampf ab, werden daraus winzige Wassertröpfchen. Viele davon zusammen sehen wir als Wolke.'),
+  ScienceQuestion.item(
+      3,
+      'Wasserkreislauf',
+      'Was passiert mit Schnee, wenn es im Frühling warm wird?',
+      'Er schmilzt zu Wasser.',
+      ['Er wird zu Holz.', 'Er bleibt immer liegen.', 'Er wird zu Luft aus Eis.'],
+      'Wärme lässt Schnee und Eis schmelzen. Das Schmelzwasser fließt in Bäche und Flüsse.'),
+  ScienceQuestion.item(
+      3,
+      'Wasserkreislauf',
+      'Warum gehen wir sparsam mit Trinkwasser um?',
+      'Sauberes Trinkwasser ist wertvoll.',
+      [
+        'Wasser wächst auf Bäumen.',
+        'Leitungswasser ist immer schmutzig.',
+        'Wasser braucht niemand.'
+      ],
+      'Menschen, Tiere und Pflanzen brauchen sauberes Wasser. Darum drehen wir den Wasserhahn beim Zähneputzen zu.'),
 ];

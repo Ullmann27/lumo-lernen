@@ -1,0 +1,105 @@
+{
+  "scope": "Actual 9616 PCK and focused audio; old e0a pre-Gradle import, later failed full source gate; observed device discovery and preserved exact tools. No full acceptance.",
+  "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "release_accepted": false,
+  "files": [
+    {
+      "path": "native-producer-result.json",
+      "bytes": 287,
+      "sha256": "1a076e43d2ab8be03b22fcf156d28228b4d5fb9bf2ce32c328e9f1b52c038ea7"
+    },
+    {
+      "path": "native-producer-running.json",
+      "bytes": 715,
+      "sha256": "acc35f5104b817e6accd9c8094c9e66bd6928b6e0b17eda79e653fe76b81864b"
+    },
+    {
+      "path": "native-candidate.json",
+      "bytes": 11937,
+      "sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf"
+    },
+    {
+      "path": "native-boot-runtime.json",
+      "bytes": 3191,
+      "sha256": "4b1c03d4a72887eb8b03542dcc18d32bd49d6680dfbd3d8d227ec88169ea7a69"
+    },
+    {
+      "path": "native-source-sidecar.json",
+      "bytes": 553,
+      "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6"
+    },
+    {
+      "path": "motor-result.json",
+      "bytes": 551,
+      "sha256": "c31b314743e21c54f783efb8d70355b4b30083d3fa632b3313b0abad2b68e089"
+    },
+    {
+      "path": "motor.log",
+      "bytes": 4037,
+      "sha256": "1c6dbaf0a78e3dbef619b5fa9fd51f4a7442598b35e350419297ab901e98156f"
+    },
+    {
+      "path": "motor-probe.gd",
+      "bytes": 10709,
+      "sha256": "44e5029e52ea0382ce7586ba4dc5c69c5270387412188bd38dbce3235e4a36f3"
+    },
+    {
+      "path": "host-import-receipt.json",
+      "bytes": 5103,
+      "sha256": "c4d4e00be4bfac94d8e7bd449f7af530c2b68e103209e5b0f7674e1d0ded8176"
+    },
+    {
+      "path": "own-checkout-cleanup.json",
+      "bytes": 412,
+      "sha256": "74a3e31374b43ce9feb596983582c9675e1a741d9c5122bcba72dc4e3cf4ef18"
+    },
+    {
+      "path": "own-checkout-inventory-verification.json",
+      "bytes": 856,
+      "sha256": "5d0d46690751a0d0e0ce2ef58223d7608fc77a46b0b1dfef89d7bbe18a58c8f1"
+    },
+    {
+      "path": "native-producer.log.gz",
+      "bytes": 113499,
+      "sha256": "8e90506cfb5b94cb91dba1bcad558aa54ffe92e15ee473f751596a4c3ff2d419",
+      "uncompressed_bytes": 1517195,
+      "uncompressed_sha256": "65846e473684807e6fb6de07b3906674baef11ae6626fd7f6fd7952aa91cb0d2"
+    },
+    {
+      "path": "source-files.json.gz",
+      "bytes": 773532,
+      "sha256": "c21d89f741bf9bcc5354ba19966088dcf13b75973c50c3802bc783b381d3be69",
+      "uncompressed_bytes": 2750158,
+      "uncompressed_sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f"
+    },
+    {
+      "path": "motor-capture.wav.gz",
+      "bytes": 217015,
+      "sha256": "8fda62fc1147aff5b609f9128b61da945adba4074a24ea02d8151a8778c059b9",
+      "uncompressed_bytes": 635084,
+      "uncompressed_sha256": "03d25c85d9dbeee63bbef49eb99c906fc752ab79d3c97fdc7f03d3c1a467911c"
+    },
+    {
+      "path": "adb-result.json",
+      "bytes": 369,
+      "sha256": "858eb49ce8cd83b36e9f90a14b6fcf310bcfafba6fcc0cd475d9f11dc7b2f68d"
+    },
+    {
+      "path": "adb-stdout.txt",
+      "bytes": 26,
+      "sha256": "36f15c2fe32964a6fbe902e914a47739d4e6304b0d3e812bf08096ff0419b7ae"
+    },
+    {
+      "path": "adb-stderr.txt",
+      "bytes": 77,
+      "sha256": "d84aaa3222b49c6dfc6c07666347890c6ad2ff255b911fa83525c5814e54963c"
+    },
+    {
+      "path": "exact-tool-reuse.json",
+      "bytes": 718,
+      "sha256": "3463a0e0cd66ceb9ce3c272bbbec452fedf49c0d64d5656f4df484a991d69091"
+    }
+  ],
+  "host_import_receipt_applies_to": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+  "host_import_receipt_is_complete_source_validation": false
+}

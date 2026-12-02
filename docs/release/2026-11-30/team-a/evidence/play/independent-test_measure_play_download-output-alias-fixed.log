@@ -1,0 +1,15 @@
+test_bad_zip_unsafe_archive_and_missing_payload_are_rejected (__main__.PlayDownloadMeasurementTests.test_bad_zip_unsafe_archive_and_missing_payload_are_rejected) ... ok
+test_base_and_install_sizes_are_actual_tool_results_with_retained_raw_csv (__main__.PlayDownloadMeasurementTests.test_base_and_install_sizes_are_actual_tool_results_with_retained_raw_csv) ... ok
+test_device_filter_is_applied_to_both_measurements_and_hash_bound (__main__.PlayDownloadMeasurementTests.test_device_filter_is_applied_to_both_measurements_and_hash_bound) ... ok
+test_existing_input_output_and_symlink_are_never_overwritten (__main__.PlayDownloadMeasurementTests.test_existing_input_output_and_symlink_are_never_overwritten) ... ok
+test_invalid_cli_measurement_never_writes_a_report (__main__.PlayDownloadMeasurementTests.test_invalid_cli_measurement_never_writes_a_report) ... ok
+test_invalid_device_spec_is_rejected_before_java (__main__.PlayDownloadMeasurementTests.test_invalid_device_spec_is_rejected_before_java) ... ok
+test_malformed_empty_nonfinite_negative_and_reversed_results_are_rejected (__main__.PlayDownloadMeasurementTests.test_malformed_empty_nonfinite_negative_and_reversed_results_are_rejected) ... ok
+test_mutated_apks_jar_or_device_spec_is_detected_before_writing (__main__.PlayDownloadMeasurementTests.test_mutated_apks_jar_or_device_spec_is_detected_before_writing) ... ok
+test_size_process_failure_does_not_create_success_evidence (__main__.PlayDownloadMeasurementTests.test_size_process_failure_does_not_create_success_evidence) ... ok
+test_timeout_remains_a_failed_measurement (__main__.PlayDownloadMeasurementTests.test_timeout_remains_a_failed_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.088s
+
+OK

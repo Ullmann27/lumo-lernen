@@ -24,3 +24,20 @@ __pycache__/
 
 # Testausgaben von test/lumo_cards_session_visual_test.dart (CI lädt sie als Artefakt hoch)
 /ci-out/
+
+# Bildausgaben lokaler Testläufe (z. B. Memory-Bildtest)
+.ci-results/
+
+# Fresh dual-provider build outputs, never source or acceptance inputs.
+.ci-tools/
+.ci-state/
+ci-evidence/
+toolchain-proof/
+intelligence-proof/
+build-proof/
+release/
+# Versioned release coordination is source documentation, not build output.
+!docs/release/
+!docs/release/**
+/artifacts/source-provenance/
+/dual-platform-proof/

@@ -1,0 +1,120 @@
+{
+  "schema": "lumo.native-consumption-pause/v1",
+  "status": "native_import_and_original_notices_completed_pub_get_exit_zero",
+  "created_utc": "2026-11-30T12:00:53.862687+00:00",
+  "nonce": "803ab62757bae21038ed9100317dbcdaa04d56068024b45d",
+  "host": {
+    "commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+    "tree": "b7a986b03b8c5b696ffb0c740879a3ea32a46201",
+    "tracked_source_clean": true
+  },
+  "native": {
+    "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+    "tracked_source_clean": true
+  },
+  "native_checkout": "/workspace/scratch/a419059a55eb/lumo-native-current",
+  "receipt": {
+    "schema": "game.host-native-candidate-import/v1",
+    "source": {
+      "repository": "Ullmann27/lumo-godot",
+      "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "files_sha256": "154b1227f4940cbbd7046d51712097ed3fc46dd9db6da5144859383b74959587",
+      "resources_sha256": "e3beee873cdeef958064052e46411b9eea0db2e8029f3e50d7ce321f86318062",
+      "dependencies_sha256": "494ec92b76460e03d2d8542331eca64eedac7bf19e8da19ac73d0f76f5e60ca3"
+    },
+    "native_candidate_sha256": "0e5d8982d557ceb0f9c6177ff16f2a2e851a8945aa7ea88fcab7413cbbe7dfbf",
+    "pck": {
+      "kind": "pck",
+      "path": "lumo3d.pck",
+      "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "bytes": 479107220,
+      "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"
+    },
+    "source_sidecar": {
+      "path": "lumo_game_source.json",
+      "sha256": "c8f44c91f60d3bfcc1d08d569731c0c79d20a0785b00d1bbaa8a3da5cc1eeaa6",
+      "bytes": 553
+    },
+    "source_manifest": {
+      "path": "source-files.json",
+      "sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f",
+      "bytes": 2750158
+    },
+    "boot_runtime_sha256": "4b1c03d4a72887eb8b03542dcc18d32bd49d6680dfbd3d8d227ec88169ea7a69",
+    "boot_probe_sha256": "b4b7adbd3335558e3c0a419fa9ef33b910d32ac2ac12818932722f6baf524ddc",
+    "method": "original native producer output imported byte-for-byte; no second export",
+    "release_accepted": false,
+    "scope": "Exact native source and test-PCK handoff only; APK signing, Android and full provider acceptance remain separate."
+  },
+  "receipt_sha256": "e4ea6fd44e7fbdebcfbe82ba5f4dd613b2838635497e85263c0b431a26e508c5",
+  "source_manifest_sha256": "2e4e574facb1bfb57d88c35d5bc30fb19413864be4cdd3f9019c8456c6d9b21f",
+  "generated_notices": {
+    "status": "verified",
+    "policySha256": "006fcd5518687ab36a8579e7d453c41425dabb39c5bffbbf350341950a74cc95",
+    "nativeRevision": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "files": [
+      {
+        "source": "host",
+        "path": "assets/fonts/OFL.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/host/assets/fonts/OFL.txt"
+      },
+      {
+        "source": "native",
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 4859,
+        "sha256": "eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4",
+        "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+        "entry": "assets/lumo_notices/native/THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+        "bytes": 1640,
+        "sha256": "aebbc082bd8737234cddeb6d1ddc4202b807aafb1509a294f4a080615c62baca",
+        "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_animated/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+        "bytes": 2626,
+        "sha256": "4bf37300273f8edc20b1557f7284da30d235ed1dc4f1999af4947bbb0056aa85",
+        "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+        "entry": "assets/lumo_notices/native/assets/characters/lumo_facial/ATTRIBUTION.md"
+      },
+      {
+        "source": "native",
+        "path": "assets/fonts/Nunito-LICENSE.txt",
+        "bytes": 4385,
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+        "entry": "assets/lumo_notices/native/assets/fonts/Nunito-LICENSE.txt"
+      }
+    ],
+    "scope": "Exact original outer-package assets; no rights or PCK-content approval"
+  },
+  "pck_hardlink": {
+    "device": 40,
+    "inode": 24670,
+    "bytes": 479107220,
+    "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db"
+  },
+  "build_log_prefix": {
+    "path": "/run/lumo-host-2110-control/build.log",
+    "bytes": 9031,
+    "sha256": "427df075ff2579bfcf4d0a9fcd42f6474607475acaccad580e2780a938455d04"
+  },
+  "actual_pub_arguments": [
+    "pub",
+    "get",
+    "--enforce-lockfile"
+  ],
+  "actual_pub_return_code": 0,
+  "gradle_not_started_by_this_builder": true,
+  "release_accepted": false
+}

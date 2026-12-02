@@ -1,0 +1,24 @@
+{
+  "pid": 6,
+  "started_at": "2026-11-30T11:34:54.053190+00:00",
+  "command": [
+    "python",
+    "tools/cloud/lumo_candidate.py",
+    "pck",
+    "--commit",
+    "9616e292c468cea6022351d0eae527248b30d3bf",
+    "--output",
+    "/workspace/scratch/a419059a55eb/native-candidate-9616e292",
+    "--tools-directory",
+    "/workspace/scratch/a419059a55eb/native-tools",
+    "--work-directory",
+    "/run/lumo-pck-9616e292-20261130",
+    "--disk-budget-mib",
+    "3328",
+    "--memory-budget-mib",
+    "2048",
+    "--budget-reason",
+    "Fresh 9616 source: prior actual worktree growth 2075670197 bytes; reused policy-pinned tools; separate persistent output and measured tmpfs reservation."
+  ],
+  "status": "running"
+}

@@ -1,0 +1,185 @@
+{
+  "archive": "toolchain-and-production-recovery.tar.gz",
+  "sha256": "719af8aa28b05fb04f37af1e61399dfa560c0a380e0c83b98761d9068b76946c",
+  "bytes": 169138,
+  "file_count": 44,
+  "all_members_roundtrip_verified": true,
+  "members": {
+    "production-agent/PRODUCTION_HANDOFF.md": {
+      "bytes": 14277,
+      "sha256": "60de1cf07040e3e25880941120fb6122d74f034b163c56f71fcf9b7af975bdb6"
+    },
+    "production-agent/PRODUCTION_OBSERVATIONS.json": {
+      "bytes": 43419,
+      "sha256": "4a4f50a64f7fd52e6011e45a6a2d6c90b25e37c326c0aae19b00df904ec5b673"
+    },
+    "production-agent/SECRET_PATTERN_CHECK.json": {
+      "bytes": 252,
+      "sha256": "f2e7a41c334b3207a814382f5e9bb3cbf21b58d9a1df61f331826d90631fb733"
+    },
+    "production-agent/gitlabhost-transport.json": {
+      "bytes": 274,
+      "sha256": "90d3ae142b7ee38d1bafbdd8fb0555dfd7c3f834ddb47c3350d4f5d66a7edd82"
+    },
+    "production-agent/gitlabnative-transport.json": {
+      "bytes": 276,
+      "sha256": "b35fcd414aaff5a8880a01dddb26eaf9c286e8fd38d281364ca05d798d763c07"
+    },
+    "production-agent/http-health.json": {
+      "bytes": 398,
+      "sha256": "6fd93ba0df9bce74b228f3ba600131e9dde8025250c8f6b4868c09be9fd83896"
+    },
+    "production-agent/render-adapter/ADAPTER_HANDOFF.json": {
+      "bytes": 2351,
+      "sha256": "d9e6760973c1ba29c9e711691544d283fbdf2e090eb1ad4f73e86b56047d2758"
+    },
+    "production-agent/render-adapter/candidate/render-apk.yaml": {
+      "bytes": 369,
+      "sha256": "7800811fe9b0456c33a3c10196c1b79e1b55716967bbe8158de4df5ef27d0797"
+    },
+    "production-agent/render-adapter/candidate/scripts/publish_render_preview.py": {
+      "bytes": 5058,
+      "sha256": "1ee07a5355d7bed88ae43294c07b89658261d132c22a674fce54bd9513a0f50a"
+    },
+    "production-agent/render-adapter/candidate/scripts/render-android.sh": {
+      "bytes": 4307,
+      "sha256": "19412557743370dfae4532a545710748d5006d567836643c130a95bfeb7e0b75"
+    },
+    "production-agent/render-adapter/candidate/scripts/tests/test_render_preview_publication.py": {
+      "bytes": 6529,
+      "sha256": "7c3bda507fade249b8fa4d51a9e3905bfee8801088214f4a26edccb2a2056103"
+    },
+    "production-agent/render-adapter/candidate-bash-syntax.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production-agent/render-adapter/candidate-naming-green.json": {
+      "bytes": 1356,
+      "sha256": "7a6994491447a1fb1a33272dd11527a66aa7f8b68334863d7931b9b2dc120120"
+    },
+    "production-agent/render-adapter/candidate-naming-green.log": {
+      "bytes": 1604,
+      "sha256": "8b71bfe58ee69697751e1e6e92a4d24d1d7c3b98fc66e7c51a25ccd4455ae4ac"
+    },
+    "production-agent/render-adapter/candidate-naming-red.json": {
+      "bytes": 722,
+      "sha256": "eb55a8e8d817bfbe36cc350dcd12a3a40db91d6d7238bc5921781744fba2bf05"
+    },
+    "production-agent/render-adapter/candidate-naming-red.log": {
+      "bytes": 9973,
+      "sha256": "bbbeb890d0e62a3ab13d7a6a49acee97e6616a9e0a1dcc538e10ad63c63594be"
+    },
+    "production-agent/render-adapter/origin-adjustment-apply-check.json": {
+      "bytes": 441,
+      "sha256": "a677a8068a30e8dfaa3528c68a8cee263ef8102a450011866d7c3e973fe3c221"
+    },
+    "production-agent/render-adapter/original/render-apk.yaml": {
+      "bytes": 369,
+      "sha256": "7800811fe9b0456c33a3c10196c1b79e1b55716967bbe8158de4df5ef27d0797"
+    },
+    "production-agent/render-adapter/original/scripts/publish_render_preview.py": {
+      "bytes": 4491,
+      "sha256": "720034e65836ae4e2212c38f0539ce3ce707961245f17485563062243eacf70f"
+    },
+    "production-agent/render-adapter/original/scripts/render-android.sh": {
+      "bytes": 4307,
+      "sha256": "19412557743370dfae4532a545710748d5006d567836643c130a95bfeb7e0b75"
+    },
+    "production-agent/render-adapter/original/scripts/tests/test_render_preview_publication.py": {
+      "bytes": 3652,
+      "sha256": "0187022fe1cef1d9491eadd1538c83d5c8be4225bc2d029afc31cc0d7b2ce2de"
+    },
+    "production-agent/render-adapter/original-bash-syntax.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production-agent/render-adapter/original-byte-verification.json": {
+      "bytes": 1554,
+      "sha256": "e75e389d5c03d7525beb4124f55f82230902f3d6af4a19a4f4bda6425e5c017e"
+    },
+    "production-agent/render-adapter/original-publication-tests.log": {
+      "bytes": 890,
+      "sha256": "c761c53c006f8874eb5b5c027d6f871cfa186f968e2fa8aaef5ec35fbed9e4e8"
+    },
+    "production-agent/render-adapter/original-source.json": {
+      "bytes": 704,
+      "sha256": "92085ccfd1b8526cd840dd89d708d37cd5361577ef0f675158adc4a915038546"
+    },
+    "production-agent/render-adapter/original-tests.json": {
+      "bytes": 1049,
+      "sha256": "d8e5a9cc9e0e232c225cb2744fddd57bbaff027ed5c574bb9ace1451aa7e0c32"
+    },
+    "production-agent/render-adapter/patch-apply-check.json": {
+      "bytes": 248,
+      "sha256": "1276a568849fed239840edc908e7d03adc542d5cc7836b170232e441911e61df"
+    },
+    "production-agent/render-adapter/render-adapter-additions.patch": {
+      "bytes": 17589,
+      "sha256": "9d44acbaf1f0aabc4dcf869aa1119ee784c1a1ae14ae4e68e9d4adab63adf599"
+    },
+    "production-agent/render-adapter/render-adapter-origin-adjustment.patch": {
+      "bytes": 6573,
+      "sha256": "f50b488ff4cba0dd32e396a33ccc11ad19bdd6181ae2c07717a33f4236df7d5a"
+    },
+    "production-agent/source-input-hashes.json": {
+      "bytes": 2483,
+      "sha256": "578cde4536863b1bcdf9fcf2ddbc077b1fa90a7cc0fcd48c4cb23319d1f63022"
+    },
+    "production-agent/version-current-ref-summary.json": {
+      "bytes": 3954,
+      "sha256": "9d9f55dd5bb9dd2a8c342450341c4980c3a4fd39487e28aa0b8ab8d1746d90fa"
+    },
+    "production-agent/version-ref-scan.json": {
+      "bytes": 65095,
+      "sha256": "010e6bc3354f2733c9ef594f965f5b27cca4c00b184f75e0865496ebb827bf95"
+    },
+    "production-agent/PRODUCTION_FILE_HASHES.json": {
+      "bytes": 5728,
+      "sha256": "e3f3e62fe4d4a3e204368893cbcb185d1b196cda65b8ee0ae0b4a8228d413bb5"
+    },
+    "android-agent/post-pub-cache-verification.json": {
+      "bytes": 42183,
+      "sha256": "3e373e8114d4de0ecf556753f1abec47671a8796bc106452737780cd2fe21fcc"
+    },
+    "android-agent/pub-cache-exact-inventory.json": {
+      "bytes": 47305,
+      "sha256": "7c81ea9ff0d891a6296e028256eed8688372aeb0083fe5d2e646f37cfff16c33"
+    },
+    "android-agent/pub-cache-rehydration.json": {
+      "bytes": 337755,
+      "sha256": "ab4f962e96f545c27765893173409a039892c5324310879f357f069f96d22dc4"
+    },
+    "android-agent/test-signing-inventory.json": {
+      "bytes": 613,
+      "sha256": "430c489b20c4043a0f37620b7cd9cad81990336f290e04e3d650b640614cda45"
+    },
+    "android-agent/device-inventory.json": {
+      "bytes": 1661,
+      "sha256": "ee0b469659ba0e98ae8ddccede69034700a738d49bc6f7de3591497a635b8098"
+    },
+    "android-agent/render-publisher-independent-review.json": {
+      "bytes": 3828,
+      "sha256": "e5bd659af76b1f14c2f3970611774211164cc356892a1c83d3fd33761f741fc5"
+    },
+    "android-agent/teacher-guard-harness/review.json": {
+      "bytes": 2743,
+      "sha256": "4994cefb132ac0d40e9d2815dc819a8ad7757f1f29a5edf42ba8dbac6ab77718"
+    },
+    "android-agent/teacher-guard-harness/uri_contract_probe.dart": {
+      "bytes": 1092,
+      "sha256": "84dac3201036de070c80cf416385458cb636be0a0dec2d757e2d68cc67bf7851"
+    },
+    "android-agent/teacher-guard-harness/teacher-request-endpoint.patch": {
+      "bytes": 569,
+      "sha256": "61931f30c655f0df937f90f3306e6853d592e671e1c4796139b230f1704d1b11"
+    },
+    "android-agent/teacher-guard-harness/original.dart": {
+      "bytes": 11798,
+      "sha256": "4cb4641868dc00c650f3554e3dbcfe744b82633345350c2a38a1174fdff233f7"
+    },
+    "android-agent/teacher-guard-harness/candidate/test/learning/teacher_request_guards_test.dart": {
+      "bytes": 11953,
+      "sha256": "958ee15b550d8eed94fef14ee6298a498a715620776d2d7f94a46a9923a9bdac"
+    }
+  }
+}

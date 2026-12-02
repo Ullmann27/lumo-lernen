@@ -1,0 +1,110 @@
+{
+	"adapter_path": "res://scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+	"adapter_sha256": "e7ee9141f00e7db3e90c2af79b8c3841ac63127e927046fdc4de00a21f9d0e1a",
+	"cases": [
+		{
+			"actual_root_translation_delta_model_m": [
+				-0.00000000977888703346252,
+				0.0269038081169128,
+				0.0
+			],
+			"case": "original_standalone_clip",
+			"expected_delta_model_m": [
+				-0.00000000977887953945711,
+				0.0269038052661609,
+				0.0
+			]
+		},
+		{
+			"case": "finish_30hz",
+			"direct_visual_entry": false,
+			"fps": 30,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.00113990064710379,
+			"menu": false,
+			"moving": true,
+			"reduced_motion": false
+		},
+		{
+			"case": "finish_60hz",
+			"direct_visual_entry": false,
+			"fps": 60,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.00113990064710379,
+			"menu": false,
+			"moving": true,
+			"reduced_motion": false
+		},
+		{
+			"case": "finish_120hz",
+			"direct_visual_entry": false,
+			"fps": 120,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.00113990064710379,
+			"menu": false,
+			"moving": true,
+			"reduced_motion": false
+		},
+		{
+			"case": "parked_finish",
+			"direct_visual_entry": false,
+			"fps": 60,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.0,
+			"menu": false,
+			"moving": false,
+			"reduced_motion": false
+		},
+		{
+			"case": "menu_celebrate",
+			"direct_visual_entry": false,
+			"fps": 60,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.00114813190884888,
+			"menu": true,
+			"moving": false,
+			"reduced_motion": false
+		},
+		{
+			"case": "reduced_motion",
+			"direct_visual_entry": false,
+			"fps": 60,
+			"maximum_head_motion_rad": 0.0,
+			"maximum_root_error_m": 0.0,
+			"maximum_supporting_hand_error_m": 0.0,
+			"menu": true,
+			"moving": false,
+			"reduced_motion": true
+		},
+		{
+			"case": "direct_visual",
+			"direct_visual_entry": true,
+			"fps": 30,
+			"maximum_head_motion_rad": 0.039649710059166,
+			"maximum_root_error_m": 0.0424058437347412,
+			"maximum_supporting_hand_error_m": 0.00113990064710379,
+			"menu": false,
+			"moving": true,
+			"reduced_motion": false
+		}
+	],
+	"checks": 63,
+	"engine": "4.6.3-stable (official)",
+	"failures": [
+		"finish_30hz keeps the actual seated Root position through every sampled frame",
+		"finish_60hz keeps the actual seated Root position through every sampled frame",
+		"finish_120hz keeps the actual seated Root position through every sampled frame",
+		"parked_finish keeps the actual seated Root position through every sampled frame",
+		"menu_celebrate keeps the actual seated Root position through every sampled frame",
+		"direct_visual keeps the actual seated Root position through every sampled frame"
+	],
+	"fixture_sha256": "41bd9d32488ae05a4f2cda9047508f765aaa45c31d174ac261c46abf3044a3b8",
+	"original_glb_sha256": "e14aea79eb9918f5184c8ded64e8c1343bf71f553772a4f59298ada6862d9524",
+	"scope": "Kart-only Root translation, original clip preservation and supporting-hand fixture. Actual seat-surface contact, original vehicle geometry, complete skin BVH, all 24 designs and provider acceptance remain separate required gates.",
+	"status": "FAIL"
+}

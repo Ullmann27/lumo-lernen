@@ -1,0 +1,156 @@
+from pathlib import Path
+import hashlib, json, os, re, subprocess, sys, unittest, warnings
+import yaml
+import argparse
+parser = argparse.ArgumentParser(description='Run the complete 96 host contracts against an exact source-bound candidate.')
+parser.add_argument('--repo', type=Path, required=True)
+parser.add_argument('--baseline-workflow', type=Path)
+args = parser.parse_args()
+ROOT = args.repo.resolve()
+os.chdir(ROOT)
+sys.path[:0] = [str(ROOT / 'scripts/tests'), str(ROOT / 'scripts'), str(ROOT)]
+warnings.simplefilter('error', ResourceWarning)
+PIN = '67ba1b0e516bb685dbbb84350f180715a0213077'
+VERSION = '0.15.23+2106'
+PROOF = ROOT / 'docs/nextgen_refresh_20261129/evidence/fleet-2106-native67'
+PROOF.mkdir(parents=True, exist_ok=True)
+PROOF_PATHS = [".github/workflows/lumo-intelligence-2-0.yml","config/godot-source.json","config/intelligence-2-0-apk-request.json","config/lumo-notices.json","config/test-apk-request.json","docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json","docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/import-blob-identity.json","docs/nextgen_refresh_20261129/evidence/fleet-2106-r30/initial-ci-outcome.json","docs/nextgen_refresh_20261129/evidence/fleet-2106/import-blob-identity.json","pubspec.yaml","scripts/export_embedded_game.py","scripts/lumo_recovered_import_cleanup.py","scripts/package_notices.py","scripts/prepare_android.py","scripts/tests/notice_fixtures.py","scripts/tests/test_export_embedded_game.py","scripts/tests/test_packaged_notices.py","scripts/tests/test_recovered_import_cleanup.py","scripts/tests/test_verify_test_apk_candidate.py","scripts/verify_android_apk.py","scripts/verify_play_bundle.py","scripts/verify_test_apk_candidate.py","scripts/verify_unified_apk.py","tools/nextgen/build_lumo_dossier.py","docs/nextgen_refresh_20261129/evidence/fleet-2106-native67/import-blob-identity.json","docs/nextgen_refresh_20261129/FLEET_AUDIO_INTEGRATION_2106.md"]
+UNCHANGED = {"docs/nextgen_refresh_20261129/evidence/audio-2105/import-blob-identity.json":"125dabec3047b422b4398f052b54c9220d496924","docs/nextgen_refresh_20261129/evidence/fleet-2106/import-blob-identity.json":"07c066bc9b9d7ab27598b100b627a214ce654bea","pubspec.yaml":"7ab05899333e4690628e3e7193812351ced125a8","scripts/export_embedded_game.py":"76d162b80b266686a24b263f58fa7321eeb15881","scripts/package_notices.py":"e706edf1d87c4222f17498ff8ef67ade30443dfc","scripts/prepare_android.py":"9cde270bb94cd3d06aeb34c54bf588c5bcb9adc2","scripts/tests/notice_fixtures.py":"fc99b36bce1f647ca6134acd37cc2fc6247e527c","scripts/tests/test_export_embedded_game.py":"f69c54fccae8dee347cd6a41cefb89bd233f13e3","scripts/tests/test_packaged_notices.py":"f6dba61589a15220cea4fe3eb7800d6c58b5f776","scripts/tests/test_verify_test_apk_candidate.py":"50ce72ee1ec5e0906d1864355de03f3883527643","scripts/verify_android_apk.py":"02b08f5aff49e9dc71c30ff9f37fa686c4d73d64","scripts/verify_play_bundle.py":"1a7aac51f55132aac2d607867e3bdee8bf5787ab","scripts/verify_test_apk_candidate.py":"2a8b436345f57fe62f7de19438f4c11be225c066","scripts/verify_unified_apk.py":"7a7d8ef42c3c38e7106e2a3f6ba01ca1eda24f40","tools/nextgen/build_lumo_dossier.py":"96199c43922991206b8963a1e77d6bd9d237a4fa"}
+def git_blob(raw):
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+for name, expected in UNCHANGED.items():
+    assert git_blob((ROOT / name).read_bytes()) == expected, 'Unchanged source identity: ' + name
+native = json.loads((ROOT / 'config/godot-source.json').read_text())
+request = json.loads((ROOT / 'config/intelligence-2-0-apk-request.json').read_text())
+test_request = json.loads((ROOT / 'config/test-apk-request.json').read_text())
+assert native['revision'] == request['godot_revision'] == PIN
+assert native['engine'] == '4.6.3'
+assert request['request'] == 30 and test_request['request'] == 86
+assert request['version'] == test_request['version'] == VERSION
+assert request['publish'] is False
+assert re.search(r'^version: (.+)$', (ROOT / 'pubspec.yaml').read_text(), re.M).group(1) == VERSION
+workflow_text = (ROOT / '.github/workflows/lumo-intelligence-2-0.yml').read_text()
+workflow = yaml.safe_load(workflow_text)
+baseline_text = (args.baseline_workflow.read_text() if args.baseline_workflow else subprocess.check_output(
+    ['git', '-C', str(ROOT), 'show', '715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4:.github/workflows/lumo-intelligence-2-0.yml'],
+    text=True))
+assert git_blob(baseline_text.encode()) == git_blob((ROOT / 'workflow-before-r30.yml').read_bytes()) if (ROOT / 'workflow-before-r30.yml').is_file() else True
+baseline = yaml.safe_load(baseline_text)
+assert set(workflow['jobs']) == set(baseline['jobs']) == {'intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa', 'apk', 'android-tour', 'publish'}
+assert workflow['jobs']['publish']['needs'] == baseline['jobs']['publish']['needs']
+assert workflow['jobs']['publish'] == baseline['jobs']['publish']
+assert workflow.get('permissions') == baseline.get('permissions')
+assert workflow['concurrency'] == baseline['concurrency']
+assert workflow['concurrency']['cancel-in-progress'] is False
+new_steps = workflow['jobs']['native-qa']['steps']
+old_steps = baseline['jobs']['native-qa']['steps']
+brake_steps = [step for step in new_steps if 'kart_brake_reverse_feedback_regression.gd' in step.get('run', '')]
+assert len(brake_steps) == 1
+brake_step = brake_steps[0]
+assert brake_step['if'] == "matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'"
+assert "--timeout 180 --required '[KartBrakeReverse] PASS:'" in brake_step['run']
+assert 'run_godot_probe.py' in brake_step['run']
+assert [step for step in new_steps if step is not brake_step] == old_steps
+early_steps = workflow['jobs']['intelligence-tests']['steps']
+early = [step for step in early_steps if 'HOST-PACKAGING-CONTRACTS.txt' in step.get('run', '')]
+assert len(early) == 1
+early_step = early[0]
+assert early_steps.index(early_step) == 1
+assert early_steps[0]['uses'] == 'actions/checkout@v4'
+assert early_steps[2]['uses'] == 'subosito/flutter-action@v2'
+assert early_step['shell'] == 'bash'
+assert 'set -euo pipefail' in early_step['run']
+assert 'python3 -W error::ResourceWarning -m unittest' in early_step['run']
+for module in ['test_recovered_import_cleanup', 'test_export_embedded_game', 'test_packaged_notices', 'test_verify_test_apk_candidate']:
+    assert module in early_step['run']
+assert [step for step in early_steps if step is not early_step] == baseline['jobs']['intelligence-tests']['steps']
+for key in workflow['jobs']:
+    if key not in ('native-qa', 'intelligence-tests'):
+        assert workflow['jobs'][key] == baseline['jobs'][key]
+assert {k: v for k, v in workflow['jobs']['intelligence-tests'].items() if k != 'steps'} == {
+    k: v for k, v in baseline['jobs']['intelligence-tests'].items() if k != 'steps'}
+shell_count = 0
+embedded_count = 0
+for job_name, job in workflow['jobs'].items():
+    for index, step in enumerate(job.get('steps', [])):
+        if 'run' not in step:
+            continue
+        result = subprocess.run(['bash', '-n'], input=step['run'], text=True, capture_output=True)
+        assert result.returncode == 0, (job_name, index, result.stderr)
+        shell_count += 1
+        for match in re.finditer(r"(?m)^python3 - <<'(?P<tag>[A-Z_]+)'[ \t]*\n(?P<body>[\s\S]*?)^(?P=tag)[ \t]*$", step['run']):
+            compile(match.group('body'), job_name + ':' + match.group('tag'), 'exec')
+            embedded_count += 1
+assert embedded_count == 3, embedded_count
+
+proof = json.loads((PROOF / 'import-blob-identity.json').read_text())
+assert proof['candidate_native_revision'] == PIN
+assert proof['tree_response_truncated'] is False
+assert len(proof['files']) == 4
+assert sum(entry['identical_to_previous'] for entry in proof['files']) == 4
+uid_entry = next(entry for entry in proof['files'] if entry['path'].endswith('.import'))
+assert uid_entry['candidate_blob_sha'] == '9bee187219a8a131e97fca4588ce1f7349a31987'
+assert uid_entry['bytes'] == 1109
+notice_policy = json.loads((ROOT / 'config/lumo-notices.json').read_text())
+assert len(notice_policy['notices']) == 5
+notice = next(entry for entry in notice_policy['notices']
+              if entry['source'] == 'native' and entry['path'] == 'THIRD_PARTY_NOTICES.md')
+assert notice == {
+    'source': 'native', 'path': 'THIRD_PARTY_NOTICES.md', 'bytes': 4859,
+    'sha256': 'eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4',
+    'git_blob': '8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba'}
+from scripts import lumo_recovered_import_cleanup as cleanup
+assert cleanup.PINNED_ACTOR_IMPORT_IDENTITIES == {
+    '994ae4750cd2ddb051ee2399b744538df696b631': (1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819'),
+    PIN: (1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819')}
+assert cleanup.NATIVE_ALLOWED_REVISIONS == frozenset((
+    '76e9da9c572ddfdb050a7e5f7da3479cf8086515',
+    'c8c1ed222f73496290fbb4e0a3a24e13689586a4',
+    'a67345d72a5c055d56fa4447c964a02deddc564e',
+    '43b0bd36abb80928d12a45c4042250af324e6c53',
+    'b69baef6e11c05cf33900039786d4e2a92d9248d',
+    '1049f441efac2052da6255b62e3cc64262279a6e',
+    '994ae4750cd2ddb051ee2399b744538df696b631', PIN))
+for name, expected_size, expected_sha256, expected_blob in (
+    ('native-uid.import', 1109, 'e928a45794da3ab6da4b7dce9a69f5e97fb9e89b0aa96cdba904d9996428a819', '9bee187219a8a131e97fca4588ce1f7349a31987'),
+    ('native-notice.md', 4859, 'eb9a44de165cb4ce5c1f3aaf026efbd390a793e403d3f8b71f9dae1f78f0cbc4', '8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba'),
+):
+    raw = (ROOT / name).read_bytes()
+    assert (len(raw), hashlib.sha256(raw).hexdigest(), git_blob(raw)) == (expected_size, expected_sha256, expected_blob), name
+assert PIN in cleanup.NATIVE_ALLOWED_REVISIONS
+
+modules = ['test_recovered_import_cleanup', 'test_export_embedded_game', 'test_packaged_notices', 'test_verify_test_apk_candidate']
+suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
+assert suite.countTestCases() == 96, suite.countTestCases()
+result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
+bindings = []
+for name in PROOF_PATHS:
+    raw = (ROOT / name).read_bytes()
+    bindings.append({'path': name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'git_blob': git_blob(raw)})
+summary = {
+    'version': VERSION, 'host_base_revision': '715fe8e1c4f4aa8131ea28aa28387bfc991ba0c4',
+    'native_revision': PIN, 'native_tree': 'c024d3dda9eaa544533066826fdef3d4319f159e',
+    'request': 30, 'test_request': 86,
+    'tested': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors),
+    'skipped': len(result.skipped), 'passed': result.wasSuccessful(),
+    'warnings_policy': 'ResourceWarning becomes an error',
+    'workflow_yaml': 'PASS', 'workflow_shell_blocks': shell_count,
+    'workflow_embedded_evidence_python_blocks': embedded_count,
+    'all_seven_workflow_jobs_retained': True, 'all_previous_steps_retained': True,
+    'early_96_contract_ci_gate_before_flutter': True,
+    'historical_994_96_test_evidence_preserved': True,
+    'native_runtime_and_apk_acceptance': 'PENDING; GitHub reports runner start blocked by billing lock',
+    'all_publication_dependencies_retained': True, 'permissions_and_concurrency_unchanged': True,
+    'new_brake_reverse_runtime_gate': {'native_test_blob': '5871a221549dd554d0c6ceb3ac071c4223b119de', 'required_marker': '[KartBrakeReverse] PASS:', 'timeout_seconds': 180, 'execution': 'delegated to the complete host CI, not executed by these local Python tests'},
+    'publication_enabled': False,
+    'historical_89_test_evidence_preserved': True,
+    'existing_pinned_uid_regression_tests_run_for_both_reviewed_pins': 7,
+    'current_uid_metadata_must_remain_byte_identical': True,
+    'notice_policy_exact_final_native_bytes': True,
+    'python_version': sys.version, 'yaml_version': yaml.__version__,
+    'modules': modules
+}
+(PROOF / 'host-regression.json').write_text(json.dumps(summary, indent=2) + '\n')
+(PROOF / 'host-source-bindings.json').write_text(json.dumps({'format_version': 1, 'native_revision': PIN, 'files': bindings}, indent=2) + '\n')
+print(json.dumps(summary, indent=2))
+sys.exit(0 if result.wasSuccessful() else 1)

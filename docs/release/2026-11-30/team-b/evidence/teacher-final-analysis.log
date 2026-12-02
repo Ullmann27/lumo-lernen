@@ -1,0 +1,10 @@
+Analyzing lumo_brain.dart, local_teacher_math.dart, local_teacher_picture.dart, lumo_teacher_screen.dart, local_teacher_math_probe.dart, teacher_local_interaction_test.dart, teacher_request_guards_test.dart, local_teacher_math_17_probe.dart...
+
+   info - test/learning/local_teacher_math_17_probe.dart:3:8 - Can't use a relative path to import a library in 'lib'. Try fixing the relative path or changing the import to a 'package:' import. - avoid_relative_lib_imports
+   info - test/learning/local_teacher_math_probe.dart:3:8 - Can't use a relative path to import a library in 'lib'. Try fixing the relative path or changing the import to a 'package:' import. - avoid_relative_lib_imports
+   info - test/learning/local_teacher_math_probe.dart:4:8 - Can't use a relative path to import a library in 'lib'. Try fixing the relative path or changing the import to a 'package:' import. - avoid_relative_lib_imports
+   info - test/learning/local_teacher_math_probe.dart:5:8 - Can't use a relative path to import a library in 'lib'. Try fixing the relative path or changing the import to a 'package:' import. - avoid_relative_lib_imports
+
+4 issues found.
+
+exit_code=0

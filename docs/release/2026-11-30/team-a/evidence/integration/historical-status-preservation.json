@@ -1,0 +1,19 @@
+{
+  "scope": "Current resume prefix added; all prior STATUS/CONTINUE bytes preserved unchanged",
+  "files": [
+    {
+      "path": "STATUS.md",
+      "historical_bytes": 136799,
+      "historical_sha256": "417d8f3c25f367b82914ea716ef6e9dee4a1c1345abb61491cf5eeab3cbb306f",
+      "prefix_bytes": 997,
+      "historical_suffix_preserved": true
+    },
+    {
+      "path": "CONTINUE.md",
+      "historical_bytes": 156800,
+      "historical_sha256": "890e88038e6a52612e9e97e52e56fae83b561f4e52f944b60d1fc0a397ddfd86",
+      "prefix_bytes": 1098,
+      "historical_suffix_preserved": true
+    }
+  ]
+}

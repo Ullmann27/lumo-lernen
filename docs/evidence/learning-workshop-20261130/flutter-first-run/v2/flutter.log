@@ -1,0 +1,137 @@
+00:00 +0: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart
+00:00 +0: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: ninety-three authored guides retain complete examples and real exercise targets
+00:00 +1: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: all twenty direct module entries target existing builders
+00:00 +2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: all sixty existing projects remain individually reachable in their own class
+00:00 +3: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: cross-grade browsing cannot launch profile-scoped native modules or locked labs
+00:00 +4: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: search handles case, umlauts, multiple words and explicit empty results
+00:00 +5: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_catalog_test.dart: spelling self-check preserves required capitals and decimals are marked as extension
+00:00 +6: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_math_coverage_test.dart
+00:00 +6: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_math_coverage_test.dart: the seven-o-clock question explicitly fixes the morning context
+00:00 +7: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_math_coverage_test.dart: each current mathematics unit has an authored reachable explanation
+00:00 +8: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_math_coverage_test.dart: alternative reasoning and precise feedback are present in new guides
+00:00 +9: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_math_coverage_test.dart: 105 minutes accepts both correct German number-word variants
+00:00 +10: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart
+00:01 +10: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: seven explicit model types bind nine existing guides without text parsing
+00:01 +11: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: clock has a moving hour hand and wraps forward and backward at twelve
+00:01 +12: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: invalid token orders and unreachable clock targets fail metadata validation
+00:01 +13: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:02 +14: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: multiplication gives every plate equal real counters
+00:03 +15: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: division rejects neither experimenting nor conservation of twelve
+00:03 +16: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: fraction changes equal partitions of the same whole and shows equivalence
+00:04 +17: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: syllables can be placed incorrectly, undone and rebuilt into Banane
+00:04 +18: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: sentence keeps words and spaces separate
+00:04 +19: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: water follows real phase order and closes its local cycle
+00:04 +20: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: clock taps update both actual hand values and the displayed time
+00:05 +21: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: ten-bridge-8-5 is usable at 320 dp and text scale 2
+00:05 +22: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three is usable at 320 dp and text scale 2
+00:05 +23: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: three-quarters is usable at 320 dp and text scale 2
+00:05 +24: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: build-banana-syllables is usable at 320 dp and text scale 2
+00:05 +25: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: water-cycle is usable at 320 dp and text scale 2
+00:05 +26: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: clock-half-past-three is usable at 320 dp and text scale 2
+00:05 +27: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three uses the wide surface without clipping
+00:05 +28: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: clock-half-past-three uses the wide surface without clipping
+00:05 +29: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:06 +30: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_models_test.dart: profile switch removes the active ungraded model
+00:06 +31: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart
+00:07 +31: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: the original place-value model is explicitly bound and bounded
+00:07 +32: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: specific hints retain the original answer and honest unknown fallback
+00:07 +33: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(320.0, 740.0) scale 2.0
+00:08 +34: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: place-value model fits unbounded vertical content at Size(840.0, 900.0) scale 1.0
+00:08 +35: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: actual guide preserves the model and its completed transfer stays local
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2482:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2439:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#6      workshopShow (file:///run/lumo-workshop-tests-0530175-20261130/test/helpers/learning_workshop_model_harness.dart:26:5)
+<asynchronous suspension>
+#7      main.<anonymous closure> (file:///run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart:166:7)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  actual guide preserves the model and its completed transfer stays local
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +35 -1: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: actual guide preserves the model and its completed transfer stays local [E]
+  Test failed. See exception logs above.
+  The test description was: actual guide preserves the model and its completed transfer stays local
+  
+00:09 +35 -1: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: profile retirement removes the interactive workshop and callbacks
+00:09 +36 -1: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: alternative explanation and error feedback stay separate from grading
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'workshop-check'>]: [
+  FilledButton-[<'workshop-check'>](style: ButtonStyle#fe7fd(textStyle: WidgetStatePropertyAll(null), minimumSize: WidgetStatePropertyAll(Size(48.0, 48.0)), mouseCursor: WidgetStateMapper<MouseCursor?>({WidgetState.disabled: null, WidgetState.any: null})), dependencies: [IconTheme, InheritedCupertinoTheme, MediaQuery, _InheritedTheme, _LocalizationsScope-[GlobalKey#997b6], _ScrollableScope], state: _ButtonStyleState#96b51),
+]" derived an Offset (Offset(160.0, 92.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#c13cd relayoutBoundary=up6
+The hit test result at that offset is: HitTestResult(RenderPointerListener#613cf@Offset(160.0, 36.0), RenderSemanticsGestureHandler#6073a@Offset(160.0, 36.0), RenderPointerListener#01089@Offset(160.0, 36.0), _RenderScrollSemantics#8fcab@Offset(160.0, 36.0), RenderClipRect#7f155@Offset(160.0, 36.0), RenderConstrainedBox#10615@Offset(160.0, 36.0), RenderPositionedBox#d7dfd@Offset(160.0, 36.0), RenderPadding#73643@Offset(160.0, 36.0), RenderCustomMultiChildLayoutBox#18f93@Offset(160.0, 92.0), _RenderInkFeatures#e0a70@Offset(160.0, 92.0), RenderPhysicalModel#8d221@Offset(160.0, 92.0), RenderSemanticsAnnotations#8b501@Offset(160.0, 92.0), RenderRepaintBoundary#a3c00@Offset(160.0, 92.0), RenderIgnorePointer#11672@Offset(160.0, 92.0), RenderRepaintBoundary#0687d@Offset(160.0, 92.0), RenderSemanticsAnnotations#f96ce@Offset(160.0, 92.0), RenderOffstage#326cc@Offset(160.0, 92.0), RenderSemanticsAnnotations#ddbba@Offset(160.0, 92.0), _RenderTheater#6623f@Offset(160.0, 92.0), RenderAbsorbPointer#cd665@Offset(160.0, 92.0), RenderPointerListener#75dc7@Offset(160.0, 92.0), RenderSemanticsAnnotations#52a8a@Offset(160.0, 92.0), RenderRepaintBoundary#32f7d@Offset(160.0, 92.0), RenderCustomPaint#cab18@Offset(160.0, 92.0), RenderSemanticsAnnotations#bbe3d@Offset(160.0, 92.0), RenderSemanticsAnnotations#de81e@Offset(160.0, 92.0), RenderSemanticsAnnotations#ac224@Offset(160.0, 92.0), RenderTapRegionSurface#76d81@Offset(160.0, 92.0), RenderSemanticsAnnotations#b14b6@Offset(160.0, 92.0), RenderSemanticsAnnotations#23a8e@Offset(160.0, 92.0), HitTestEntry<HitTestTarget>#7fdf4(_ReusableRenderView#a6e00), HitTestEntry<HitTestTarget>#e6105(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      workshopTap (file:///run/lumo-workshop-tests-0530175-20261130/test/helpers/learning_workshop_model_harness.dart:39:16)
+<asynchronous suspension>
+#4      enterAndCheck (file:///run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart:61:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart:269:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#8      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.widget (package:flutter_test/src/controller.dart:828:30)
+#2      main.<anonymous closure> (file:///run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart:272:14)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  alternative explanation and error feedback stay separate from grading
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +36 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: alternative explanation and error feedback stay separate from grading [E]
+  Test failed. See exception logs above.
+  The test description was: alternative explanation and error feedback stay separate from grading
+  
+00:12 +36 -2: loading /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart
+00:12 +36 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: existing learning model remains reachable through the new hub
+00:13 +37 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: guide self-check does not award mastery and leads to the exact real unit
+00:14 +38 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:15 +39 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:15 +40 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: empty searches recover without changing the selected class
+00:15 +41 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(320.0, 740.0) with text scale 2.0
+00:15 +42 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(840.0, 720.0) with text scale 1.0
+00:16 +43 -2: /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(915.0, 412.0) with text scale 1.4
+00:16 +44 -2: Some tests failed.
+
+Failing tests:
+  /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: actual guide preserves the model and its completed transfer stays local
+  /run/lumo-workshop-tests-0530175-20261130/test/learning/learning_workshop_place_value_continuity_test.dart: alternative explanation and error feedback stay separate from grading

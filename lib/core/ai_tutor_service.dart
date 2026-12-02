@@ -23,8 +23,8 @@ class AiTutorService {
   const AiTutorService({
     LumoAiProxyClient client = const LumoAiProxyClient(),
     AiTaskCache cache = const AiTaskCache(),
-  }) : _client = client,
-       _cache = cache;
+  })  : _client = client,
+        _cache = cache;
 
   final LumoAiProxyClient _client;
   final AiTaskCache _cache;
@@ -46,6 +46,10 @@ class AiTutorService {
   }) async {
     if (!settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp)) {
       return const AiTutorRefillResult(skipped: true, reason: 'proxy_disabled');
+    }
+    if (!_client.isConfigured(settings)) {
+      return const AiTutorRefillResult(
+          skipped: true, reason: 'provider_not_approved');
     }
     final fresh = await _cache.freshCount(
       childId: childId,
@@ -147,7 +151,12 @@ class AiTutorService {
     required String childId,
     required String subject,
     int grade = 1,
+    AppSettings settings = const AppSettings(),
   }) async {
+    if (!_client.isConfigured(settings) ||
+        !settings.lumoAiLearningAccess.allows(LumoAiLearningArea.taskHelp)) {
+      return null;
+    }
     final fresh = await _cache.loadFresh(
       childId: childId,
       subject: subject,

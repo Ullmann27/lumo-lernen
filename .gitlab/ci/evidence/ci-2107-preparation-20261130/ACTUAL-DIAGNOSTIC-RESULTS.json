@@ -1,0 +1,91 @@
+{
+  "scope": "Completed prior2106 product diagnostics; not2107 material acceptance",
+  "pipeline_id": 3130604708,
+  "pipeline_status": "success",
+  "commit": "2513b495cbdcd4b5e6964cc0cb97746ede55c78b",
+  "native_contracts": {
+    "project_id": 88341389,
+    "pipeline_id": 3130604708,
+    "job_id": 18475353056,
+    "status": "success",
+    "commit": "2513b495cbdcd4b5e6964cc0cb97746ede55c78b",
+    "started_at": "2026-11-30T05:14:35.730Z",
+    "finished_at": "2026-11-30T05:17:07.090Z",
+    "job_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18475353056",
+    "artifact": {
+      "filename": "artifacts.zip",
+      "size": 25473
+    },
+    "trace_path": "/tmp/lumo-gitlab-host-run-3130604708/job-18475353056-complete.trace",
+    "trace_bytes": 289388,
+    "trace_sha256": "7ff1145317d31a0cf135c6185f75877066767323becb52ee31ca5b25318311ba",
+    "adapter_tests": 27,
+    "native_contract_tests": 39,
+    "native_contract_skips": 0,
+    "actual_api36_saf_compile": "PASS",
+    "full_host_acceptance": false,
+    "apk_rebuilt": false
+  },
+  "flutter_full": {
+    "job_id": 18475353058,
+    "status": "success",
+    "started_at": "2026-11-30T05:14:35.814Z",
+    "finished_at": "2026-11-30T05:45:10.074Z",
+    "duration": 1834.260888,
+    "artifact": {
+      "filename": "artifacts.zip",
+      "size": 2917731
+    },
+    "project_id": 88341389,
+    "pipeline_id": 3130604708,
+    "commit": "2513b495cbdcd4b5e6964cc0cb97746ede55c78b",
+    "host_product_commit": "549b9259608bb7b04cacccd65dcbab979bb2467d",
+    "native_commit": "76d7f0ab8996728e294665ef2c9dc3f8b84c6bed",
+    "flutter_tests_passed": 4272,
+    "flutter_tests_skipped": 193,
+    "flutter_tests_failed": 0,
+    "adapter_preflight_tests_passed": 27,
+    "trace_path": "/tmp/lumo-gitlab-host-run-3130604708/job-18475353058-complete.trace",
+    "trace_bytes": 1147751,
+    "trace_sha256": "be23b4bd417f73359139e8bf237aca9e4106c2e0075c342c798471c9fdf61cfa",
+    "apk_rebuilt": false,
+    "android_tour_performed": false,
+    "full_same_pipeline_host_acceptance": false,
+    "artifact_zip_downloaded_locally": false
+  },
+  "private_native_read": {
+    "project_id": 88341389,
+    "pipeline_id": 3130686365,
+    "job_id": 18475789532,
+    "commit": "ef53d07b91d6d02f217297b178c95420e3538a13",
+    "status": "failed",
+    "started_at": "2026-11-30T05:38:38.152Z",
+    "finished_at": "2026-11-30T05:39:16.124Z",
+    "artifact_metadata": {
+      "filename": "artifacts.zip",
+      "size": 816
+    },
+    "files": [
+      {
+        "file": "job-18475789532-complete.trace",
+        "bytes": 23713,
+        "sha256": "ae7ca7b1c50173e8d1275d466dcb15467eee10328829d6cc089e923ecadcb661",
+        "git_blob": "1998177b8556eecaa0f0a5a04cb268a1cbfe3b94"
+      },
+      {
+        "file": "RESULT.from-stdout.json",
+        "bytes": 1128,
+        "sha256": "ee4aaee1767c6ef46371af622555e35df916284971c7a5e3fd45fc31bcddb621",
+        "git_blob": "ae30e3bd54c3cab76971ddb5d50e3360d4bfabd8"
+      }
+    ],
+    "result_origin": "Original JSON stdout body, timestamp prefixes removed; artifact ZIP not downloaded",
+    "observed_git_exit_code": 128,
+    "observed_raw_file_http_status": 403,
+    "underlying_permission_cause": "not established",
+    "permissions_changed": false,
+    "fallback_used": false
+  },
+  "full_same_pipeline_host_acceptance": false,
+  "apk_rebuilt_by_diagnostic": false
+}

@@ -1,0 +1,73 @@
+{
+  "captured_at_utc": "2026-11-30T21:39:12.797458+00:00",
+  "status": "PASS_STATIC_HTML_AND_PROVENANCE",
+  "scope": "Static HTML, metadata, embedded resource paths and original-document binding only. No compiler, browser render, network request, public hosting, device, store or new legal review.",
+  "team_b_commit": "58759111f3c3d7d4f4cb1e3d3406f8977623a496",
+  "source_commit": "f4e5fa752a4d7b5a203338e17d4aed5c56003ce7",
+  "original": {
+    "bytes": 14108,
+    "sha256": "a376575a840d11d3d50f8be4cd4ecec293a07686ecd8c5c901dda8247090cdcb"
+  },
+  "candidate": {
+    "bytes": 16952,
+    "sha256": "97d47fba191a33318b3c9d190eb3d563d5d52b577b0675e150f8da6d1d4511d0"
+  },
+  "diff": {
+    "bytes": 16969,
+    "sha256": "ec913e56b46ce7b9f24e443ef843fe3f1405752e97db4deda8250e3a90c47b53"
+  },
+  "reviewer_notes": {
+    "bytes": 9480,
+    "sha256": "364f77ad91e774d7d4196576418202266f21ba3c4fe3a785d17f5ea49241980c"
+  },
+  "validator": {
+    "bytes": 9269,
+    "sha256": "673334c73267adc9bc8d941065b6b046330b584dbb34f350f2aa0a4db7449f01"
+  },
+  "checks": {
+    "original_git_bound_copy_unchanged": true,
+    "original_commit_bound": true,
+    "html5_doctype": true,
+    "balanced_explicit_structure": true,
+    "one_document_head_body_main_title_h1": true,
+    "german_document_language": true,
+    "utf8_charset": true,
+    "responsive_viewport": true,
+    "draft_noindex_nofollow": true,
+    "meaningful_description": true,
+    "source_commit_metadata": true,
+    "meaningful_title": true,
+    "no_forbidden_active_or_fetch_elements": true,
+    "no_event_handlers": true,
+    "no_resource_attributes": true,
+    "no_http_equiv_refresh_or_other_directives": true,
+    "no_non_anchor_hrefs": true,
+    "same_five_explicit_source_links": true,
+    "source_links_https_only": true,
+    "no_embedded_style_attributes": true,
+    "original_inline_styles_unchanged": true,
+    "no_css_import_or_url_loads": true,
+    "unique_ids": true,
+    "accessible_section_labels_resolve": true,
+    "all_nine_original_sections_retained": true,
+    "draft_status_and_open_contact_present": true,
+    "no_unconfirmed_postal_address_block": true,
+    "fixed_chat_task_speech_boundaries_present": true,
+    "retained_unused_old_drafts_explained": true,
+    "other_data_paths_and_limits_retained": true,
+    "inherited_legal_basis_section_unchanged": true
+  },
+  "passed": 31,
+  "failed": [],
+  "structure_errors": [],
+  "automatic_resource_loads_declared": 0,
+  "script_elements": 0,
+  "external_source_hyperlinks": [
+    "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679",
+    "https://www.ris.bka.gv.at/eli/bgbl/i/1999/165/A2P4/NOR40212006",
+    "https://dsb.gv.at/ueber-die-datenschutzbehoerde/teens-kids",
+    "https://dsb.gv.at/faqs/faq",
+    "https://developers.google.com/ml-kit/android-data-disclosure"
+  ],
+  "hyperlink_scope": "Five unchanged explicit source hyperlinks. They are navigation links, not embedded resources."
+}

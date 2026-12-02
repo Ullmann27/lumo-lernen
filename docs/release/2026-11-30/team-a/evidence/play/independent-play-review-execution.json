@@ -1,0 +1,18 @@
+{
+  "hashes": {
+    "scripts/build_play_bundle.sh": "7e9cbbdb6bba73aae1ef4e429f535edf713733cd6a6296a9cb0a6ad3d7a2a988",
+    "scripts/tests/test_build_play_bundle.py": "ef1f6ee87cea5112006ad09e700eebb06d92f2f80e54c2c976d6df9271f7013c",
+    "scripts/measure_play_download.py": "a3ab3b85faa3e7b9e4e2170e1a9ef04f8b23d08818524129839bc791c3c26f98",
+    "scripts/tests/test_measure_play_download.py": "71ad7e4066f26847cb706378e15735d3f2693633a5f0a244faae3deb30461841"
+  },
+  "tests": {
+    "test_build_play_bundle": {
+      "exit_code": 0,
+      "log": "independent-test_build_play_bundle-output-alias-fixed.log"
+    },
+    "test_measure_play_download": {
+      "exit_code": 0,
+      "log": "independent-test_measure_play_download-output-alias-fixed.log"
+    }
+  }
+}

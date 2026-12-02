@@ -1,0 +1,12 @@
+test_exact_stable_engine_is_reused (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_exact_stable_engine_is_reused) ... ok
+test_failed_version_command_is_not_accepted (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_failed_version_command_is_not_accepted) ... ok
+test_newer_host_engine_cannot_silently_replace_the_pin (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_newer_host_engine_cannot_silently_replace_the_pin) ... ok
+test_older_host_engine_is_rejected (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_older_host_engine_is_rejected) ... ok
+test_release_candidate_is_not_the_stable_release (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_release_candidate_is_not_the_stable_release) ... ok
+test_similar_patch_number_is_not_the_exact_pin (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_similar_patch_number_is_not_the_exact_pin) ... ok
+test_stable_build_without_metadata_is_accepted (scripts.tests.test_install_godot_version.InstallGodotVersionTests.test_stable_build_without_metadata_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK

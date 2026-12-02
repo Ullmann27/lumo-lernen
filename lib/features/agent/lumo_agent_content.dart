@@ -6,7 +6,7 @@ import '../../app/app_state.dart';
 import '../../app/app_theme.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
-import '../../widgets/fox/lumo_character.dart';
+import '../../widgets/fox/lumo_baby_conversation_avatar.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice.dart';
@@ -15,10 +15,14 @@ import '../../core/lumo_conversation_controller.dart';
 
 class LumoAgentContent extends StatefulWidget {
   const LumoAgentContent(
-      {super.key, required this.appState, required this.onSection});
+      {super.key,
+      required this.appState,
+      required this.onSection,
+      this.proxy = const LumoAiProxyClient()});
 
   final LumoAppState appState;
   final ValueChanged<LumoSection> onSection;
+  final LumoAiProxyClient proxy;
 
   @override
   State<LumoAgentContent> createState() => _LumoAgentContentState();
@@ -27,15 +31,17 @@ class LumoAgentContent extends StatefulWidget {
 class _LumoAgentContentState extends State<LumoAgentContent>
     with WidgetsBindingObserver {
   final TextEditingController _controller = TextEditingController();
-  final LumoAiProxyClient _proxy = const LumoAiProxyClient();
+  late final LumoAiProxyClient _proxy = widget.proxy;
   late final LumoContextEngine _contextEngine;
   late final LumoConversationController _conversation;
-  final LumoSpeechListener _speech = LumoSpeechListener();
+  late final LumoSpeechListener _speech;
 
   bool _loading = false;
   bool _speechReady = false;
   bool _speechListening = false;
   bool _speechInitStarted = false;
+  // Explicit, view-local opt-in. Never persisted and never opened on resume.
+  bool _continuousConversation = false;
   String _answer =
       'Ich bin Lumo. Frag mich etwas zu Mathe, Deutsch, Lesen, Englisch, Sachunterricht, Natur oder einer Geschichte.';
   String _source = 'local_ready';
@@ -45,14 +51,26 @@ class _LumoAgentContentState extends State<LumoAgentContent>
   bool _blocked = false;
   bool _verifiedCloudReply = false;
   bool _foreground = true;
+  bool _attached = true;
+  ModalRoute<dynamic>? _route;
   int _questionGeneration = 0;
+  int? _microphoneVoiceRevision;
+  String _displayScope = '';
+
+  bool get _canInteract =>
+      mounted && _attached && _foreground && (_route?.isCurrent ?? true);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // The controller stops the speaker once, before microphone preparation.
+    // The listener checks that lease instead of issuing a later global stop.
+    _speech = LumoSpeechListener(stopPlayback: _checkListeningOwner);
     _contextEngine = LumoContextEngine(widget.appState);
-    _conversation = LumoConversationController(_contextEngine);
+    _conversation = LumoConversationController(_contextEngine,
+        proxy: _proxy, onInterrupt: _cancelListening);
+    _displayScope = _contextEngine.conversationScope;
     _contextEngine.addListener(_situationChanged);
     _speech.addListener(_speechChanged);
     // Render-Warmup: Wenn KI freigegeben ist, Server bereits beim
@@ -65,15 +83,37 @@ class _LumoAgentContentState extends State<LumoAgentContent>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Cancellation can notify while the element is being deactivated. Keep
+    // the route reference without looking up ancestors from that callback.
+    _route = ModalRoute.of(context);
+  }
+
+  @override
+  void deactivate() {
+    _attached = false;
+    _questionGeneration++;
+    _continuousConversation = false;
+    _cancelListening();
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _attached = true;
+  }
+
+  @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _questionGeneration++;
     _contextEngine.removeListener(_situationChanged);
+    _speech.removeListener(_speechChanged);
     _conversation.dispose();
     _contextEngine.dispose();
-    _speech.removeListener(_speechChanged);
     _speech.dispose();
-    unawaited(LumoVoice.instance.stop());
     _controller.dispose();
     super.dispose();
   }
@@ -82,29 +122,37 @@ class _LumoAgentContentState extends State<LumoAgentContent>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _foreground = state == AppLifecycleState.resumed;
     if (!_foreground) {
+      _continuousConversation = false;
       _questionGeneration++;
       _conversation.pause();
-      unawaited(_speech.cancel());
-      unawaited(LumoVoice.instance.stop());
-      if (mounted)
+      _cancelListening();
+      if (mounted) {
         setState(() {
           _speechListening = false;
           _loading = false;
         });
+      }
     } else {
       _conversation.resume();
     }
   }
 
   void _situationChanged() {
+    if (_conversation.handlingCurrentLessonAction) return;
+    _continuousConversation = false;
+    final changedTask = _displayScope != _contextEngine.conversationScope;
+    _displayScope = _contextEngine.conversationScope;
     _questionGeneration++;
-    unawaited(_speech.cancel());
-    _controller.clear();
+    _cancelListening();
+    if (changedTask) _controller.clear();
     if (mounted) {
       setState(() {
         _loading = false;
         _speechListening = false;
-        _answer = 'Die Situation hat sich geändert. Frag mich zur aktuellen Aufgabe.';
+        if (changedTask) {
+          _answer =
+              'Wir sind bei einer neuen Aufgabe. Was möchtest du dazu wissen?';
+        }
         _verifiedCloudReply = false;
       });
     }
@@ -145,28 +193,75 @@ class _LumoAgentContentState extends State<LumoAgentContent>
   }
 
   void _speechChanged() {
-    if (!mounted || !_foreground) return;
+    if (!_canInteract) return;
     _conversation.listening(_speech.listening);
     setState(() {
       _speechListening = _speech.listening;
       _speechError = _speech.error;
+      if (_speech.error != null) _continuousConversation = false;
     });
   }
 
+  void _endContinuous() {
+    if (_continuousConversation && mounted) {
+      setState(() => _continuousConversation = false);
+    }
+  }
+
+  Future<void> _toggleContinuous() async {
+    if (!_canInteract) return;
+    if (_continuousConversation) {
+      _stopConversation();
+      return;
+    }
+    final settings = widget.appState.state.settings;
+    if (_contextEngine.isAssessment ||
+        !settings.microphoneEnabled ||
+        !settings.voiceEnabled ||
+        _speechListening ||
+        _speech.starting ||
+        _speech.awaitingFinalResult) return;
+    setState(() => _continuousConversation = true);
+    await _startVoiceQuestion();
+  }
+
   Future<void> _startVoiceQuestion() async {
-    if (_loading || _speechListening) return;
+    if (_speechListening ||
+        _speech.starting ||
+        _speech.awaitingFinalResult ||
+        !_canInteract) return;
+    final generation = ++_questionGeneration;
+    final preparing = _conversation.prepareListening();
+    final voiceRevision = LumoVoice.instance.requestRevision;
+    _microphoneVoiceRevision = voiceRevision;
+    // Preparation belongs to this tap, even if a pause is followed by resume.
+    bool isCurrent() =>
+        _canInteract &&
+        generation == _questionGeneration &&
+        _microphoneVoiceRevision == voiceRevision &&
+        LumoVoice.instance.requestRevision == voiceRevision;
+    setState(() => _loading = false);
     await widget.appState.ensureSettingsLoaded();
-    if (!mounted || !_foreground) return;
+    if (!isCurrent()) return;
     final settings = widget.appState.state.settings;
     if (!settings.microphoneEnabled) {
+      _endContinuous();
       setState(
           () => _speechError = 'Mikrofon ist im Elternbereich ausgeschaltet.');
       return;
     }
 
-    await LumoVoice.instance.stop();
+    if (!await preparing || !isCurrent()) {
+      if (mounted && generation == _questionGeneration) _endContinuous();
+      return;
+    }
     await _ensureSpeechReady();
-    if (!mounted || !_speechReady) return;
+    if (!isCurrent() ||
+        !_speechReady ||
+        !widget.appState.state.settings.microphoneEnabled) {
+      if (mounted && generation == _questionGeneration) _endContinuous();
+      return;
+    }
 
     setState(() {
       _liveSpeech = '';
@@ -177,7 +272,7 @@ class _LumoAgentContentState extends State<LumoAgentContent>
     try {
       await _speech.startListening(
         onResult: (recognized) {
-          if (!mounted || !_foreground) return;
+          if (!isCurrent()) return;
           final words = recognized.trim();
           setState(() {
             _liveSpeech = words;
@@ -185,45 +280,69 @@ class _LumoAgentContentState extends State<LumoAgentContent>
           });
         },
         onFinalResult: (words) {
-          if (mounted && _foreground) unawaited(_finishVoiceQuestion(words));
+          if (isCurrent()) unawaited(_finishVoiceQuestion(words));
+        },
+        // Silence or an incomplete transcript never triggers an endless
+        // automatic recording loop. A fresh explicit tap is required.
+        onNoMatch: () {
+          if (isCurrent()) _endContinuous();
         },
       );
     } catch (e) {
-      if (!mounted) return;
+      if (!isCurrent()) return;
       setState(() {
         _speechListening = false;
         _speechError = 'Sprachaufnahme konnte nicht starten: $e';
+        _continuousConversation = false;
       });
     }
   }
 
-  Future<void> _finishVoiceQuestion(String words) async {
-    try {
-      await _speech.stopListening();
-    } catch (_) {}
-    if (!mounted || !_foreground) return;
-    setState(() => _speechListening = false);
-    await _ask(words);
+  void _cancelListening() {
+    _microphoneVoiceRevision = null;
+    unawaited(_speech.cancel());
   }
 
-  Future<void> _stopVoiceQuestion() async {
-    try {
-      await _speech.stopListening();
-    } catch (_) {}
-    if (!mounted) return;
-    final words = _liveSpeech.trim().isNotEmpty
-        ? _liveSpeech.trim()
-        : _controller.text.trim();
-    setState(() => _speechListening = false);
-    if (words.isNotEmpty && !_loading) {
-      await _ask(words);
+  Future<void> _checkListeningOwner() async {
+    if (!_canInteract ||
+        _microphoneVoiceRevision == null ||
+        _microphoneVoiceRevision != LumoVoice.instance.requestRevision) {
+      await _speech.cancel();
     }
   }
 
-  Future<void> _ask([String? raw]) async {
+  Future<void> _finishVoiceQuestion(String words) async {
+    final generation = _questionGeneration;
+    final voiceRevision = _microphoneVoiceRevision;
+    await _speech.cancel();
+    if (!_canInteract ||
+        generation != _questionGeneration ||
+        voiceRevision == null ||
+        _microphoneVoiceRevision != voiceRevision ||
+        LumoVoice.instance.requestRevision != voiceRevision) {
+      return;
+    }
+    setState(() => _speechListening = false);
+    await _ask(words, true);
+  }
+
+  Future<void> _stopVoiceQuestion() async {
+    final generation = _questionGeneration;
+    try {
+      await _speech.stopListening();
+    } catch (_) {}
+    if (!_canInteract || generation != _questionGeneration) return;
+    setState(() => _speechListening = false);
+    // The recognizer's one final callback sends the recognized text. Sending
+    // it again here could create two turns from a single microphone tap.
+  }
+
+  Future<void> _ask([String? raw, bool fromMicrophone = false]) async {
     final question = (raw ?? _controller.text).trim();
-    if (question.isEmpty || _loading || !_foreground) return;
+    if (question.isEmpty || !_canInteract) return;
+    if (!fromMicrophone) _endContinuous();
     final generation = ++_questionGeneration;
+    final scope = _contextEngine.conversationScope;
     FocusManager.instance.primaryFocus?.unfocus();
 
     setState(() {
@@ -233,9 +352,12 @@ class _LumoAgentContentState extends State<LumoAgentContent>
     });
 
     final response = await _conversation.ask(question);
-    if (!mounted || !_foreground || generation != _questionGeneration) return;
+    if (!_canInteract || generation != _questionGeneration) return;
     if (response.source == 'cancelled') {
-      setState(() => _loading = false);
+      setState(() {
+        _loading = false;
+        _continuousConversation = false;
+      });
       return;
     }
     _controller.clear();
@@ -247,106 +369,241 @@ class _LumoAgentContentState extends State<LumoAgentContent>
       _loading = false;
       _liveSpeech = '';
     });
-    _applyReply(response.reply, blocked: response.blocked);
+    final mayContinue = fromMicrophone &&
+        _continuousConversation &&
+        !response.blocked &&
+        !_contextEngine.isAssessment &&
+        response.source != 'local_stopped' &&
+        response.source != 'local_try_myself' &&
+        response.source != 'local_assessment_no_help';
+    if (!mayContinue) _endContinuous();
+    final playback = _applyReply(response.reply, blocked: response.blocked);
+    if (!mayContinue) {
+      unawaited(playback.then<void>((_) {}));
+      return;
+    }
+    // Only the exact owned, completed audio response can reopen the mic.
+    // A stale/failed/silent response, another speaker, changed task, parent
+    // permission, background, or Stop must never start a new capture.
+    final completed = await playback;
+    if (!_canInteract ||
+        generation != _questionGeneration ||
+        scope != _contextEngine.conversationScope ||
+        !_continuousConversation) return;
+    final settings = widget.appState.state.settings;
+    if (!completed ||
+        !_conversation.responseMaySpeak ||
+        !settings.microphoneEnabled ||
+        !settings.voiceEnabled ||
+        _contextEngine.isAssessment) {
+      _endContinuous();
+      return;
+    }
+    await _startVoiceQuestion();
   }
 
-  void _applyReply(String reply, {required bool blocked}) {
+  Future<bool> _applyReply(String reply, {required bool blocked}) async {
     widget.appState.update(widget.appState.state.copyWith(
       lumoMessage: reply,
       mood: blocked ? LumoMood.comfort : LumoMood.greet,
     ));
-    if (widget.appState.state.settings.voiceEnabled) {
-      unawaited(_conversation.speak(reply,
-          style: blocked ? VoiceStyle.comfort : VoiceStyle.explain));
+    if (_conversation.responseMaySpeak &&
+        widget.appState.state.settings.voiceEnabled) {
+      try {
+        return await _conversation.speakCompleted(reply,
+            style: blocked ? VoiceStyle.comfort : VoiceStyle.explain);
+      } catch (_) {
+        return false;
+      }
     }
+    return false;
   }
 
   void _quickAsk(String text) => _ask(text);
 
+  void _stopConversation() {
+    if (!_canInteract) return;
+    _questionGeneration++;
+    _conversation.interrupt();
+    if (!mounted) return;
+    setState(() {
+      _loading = false;
+      _continuousConversation = false;
+      _speechListening = false;
+      _liveSpeech = '';
+      _answer = 'Ich habe aufgehört. Du kannst in Ruhe weitermachen.';
+      _source = 'local_stopped';
+      _verifiedCloudReply = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = widget.appState.state.settings;
-    final proxyReady = settings.aiProxyEnabled && _verifiedCloudReply;
+    final proxyReady = _proxy.isConfigured(settings) && _verifiedCloudReply;
     return LumoSceneBackground(
-      scene: LumoScene.learning,
-      dimmed: true,
-      child: SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 820),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            _AgentHeader(
-                proxyReady: proxyReady,
-                enabled: settings.aiProxyEnabled,
-                reduceMotion: settings.reduceAnimations || settings.calmMode,
-                onSettings: () => widget.onSection(LumoSection.settings)),
-            const SizedBox(height: 16),
-            _SafetyFrame(proxyReady: proxyReady),
-            const SizedBox(height: 16),
-            _AnswerBubble(
-              answer: _answer,
-              loading: _loading,
-              blocked: _blocked,
-              source: _source,
-              onSpeak: () => LumoVoice.instance.speak(_answer,
-                  style: _blocked ? VoiceStyle.comfort : VoiceStyle.explain),
-              onStop: LumoVoice.instance.stop,
+        scene: LumoScene.learning,
+        dimmed: true,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 820),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _AgentHeader(
+                        proxyReady: proxyReady,
+                        enabled: _proxy.isConfigured(settings),
+                        reduceMotion:
+                            settings.reduceAnimations || settings.calmMode,
+                        conversation: _conversation,
+                        listening: _speechListening,
+                        thinking: _loading,
+                        blocked: _blocked,
+                        onGreet: _source == 'local_ready' &&
+                                _contextEngine.task == null &&
+                                !_contextEngine.isAssessment &&
+                                !_loading &&
+                                !_speechListening
+                            ? () => _ask('Hallo Lumo!')
+                            : null,
+                        onSettings: () =>
+                            widget.onSection(LumoSection.settings)),
+                    const SizedBox(height: 16),
+                    if (_contextEngine.task != null)
+                      LumoGlassCard(
+                        key: const ValueKey('lumo-conversation-current-task'),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Deine Aufgabe',
+                                  style: LumoTextStyles.heading3),
+                              const SizedBox(height: 8),
+                              Text(_contextEngine.task!.prompt,
+                                  style: LumoTextStyles.body
+                                      .copyWith(color: LumoVisualTokens.white)),
+                              const SizedBox(height: 6),
+                              const Text(
+                                  'Frag nach, wiederhole einen Schritt oder ändere '
+                                  'deinen Antwortvorschlag.',
+                                  style:
+                                      TextStyle(color: LumoVisualTokens.muted)),
+                            ]),
+                      )
+                    else
+                      _SafetyFrame(proxyReady: proxyReady),
+                    const SizedBox(height: 16),
+                    _AnswerBubble(
+                      answer: _answer,
+                      loading: _loading,
+                      blocked: _blocked,
+                      source: _source,
+                      canSpeak: _conversation.responseMaySpeak,
+                      onSpeak: () => _conversation.speak(_answer,
+                          style: _blocked
+                              ? VoiceStyle.comfort
+                              : VoiceStyle.explain),
+                      onStop: _stopConversation,
+                    ),
+                    const SizedBox(height: 16),
+                    _QuestionInput(
+                      controller: _controller,
+                      loading: _loading,
+                      microphoneEnabled: settings.microphoneEnabled,
+                      speechReady: _speechReady,
+                      listening: _speechListening,
+                      liveSpeech: _liveSpeech,
+                      speechLocale: _speechLocale,
+                      speechError: _speechError,
+                      onAsk: _ask,
+                      onMic: _startVoiceQuestion,
+                      onStopMic: _stopVoiceQuestion,
+                    ),
+                    if (!_contextEngine.isAssessment) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        key: const ValueKey('lumo-continuous-conversation'),
+                        onPressed: _continuousConversation ||
+                                (settings.microphoneEnabled &&
+                                    settings.voiceEnabled &&
+                                    !_speechListening)
+                            ? _toggleContinuous
+                            : null,
+                        style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(48, 48)),
+                        icon: Icon(_continuousConversation
+                            ? Icons.stop_circle_outlined
+                            : Icons.record_voice_over_rounded),
+                        label: Text(_continuousConversation
+                            ? 'Gespräch beenden'
+                            : 'Freisprechen starten'),
+                      ),
+                      Text(
+                        _continuousConversation
+                            ? 'Lumo hört nach seiner Antwort wieder zu. Stopp beendet das Gespräch.'
+                            : 'Lumo und du sprechen abwechselnd. Das Mikrofon ist nur beim Zuhören aktiv.',
+                        style: LumoTextStyles.caption
+                            .copyWith(color: LumoVisualTokens.muted),
+                      ),
+                    ],
+                    const SizedBox(height: 14),
+                    if (_contextEngine.task != null)
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        _QuickChip(
+                            label: 'Erklären',
+                            onTap: () =>
+                                _quickAsk('Erklär mir diesen Schritt.')),
+                        _QuickChip(
+                            label: 'Noch einmal',
+                            onTap: () => _quickAsk('Bitte wiederholen.')),
+                        _QuickChip(
+                            label: 'Langsamer',
+                            onTap: () =>
+                                _quickAsk('Bitte langsamer erklären.')),
+                        _QuickChip(
+                            label: 'Hinweis',
+                            onTap: () => _quickAsk('Gib mir einen Hinweis.')),
+                      ])
+                    else
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        _QuickChip(
+                            label: '🧮 Mathehilfe',
+                            onTap: () => _quickAsk(
+                                'Erklär mir 7 plus 5 in kleinen Schritten, bitte mit Beispiel.')),
+                        _QuickChip(
+                            label: '📖 Deutschhilfe',
+                            onTap: () => _quickAsk(
+                                'Hilf mir bei einem deutschen Satz und erklär ihn kurz.')),
+                        _QuickChip(
+                            label: '🦊 Lies mit mir',
+                            onTap: () => _quickAsk(
+                                'Erzähl mir eine kurze Geschichte zum Lesen, mit drei Sätzen.')),
+                        _QuickChip(
+                            label: '🐝 Tiere',
+                            onTap: () => _quickAsk(
+                                'Erzähl mir etwas Kurzes über ein interessantes Tier, kindgerecht.')),
+                        _QuickChip(
+                            label: '🌍 Sachunterricht',
+                            onTap: () => _quickAsk(
+                                'Erzähl mir eine spannende Sache aus dem Sachunterricht.')),
+                        _QuickChip(
+                            label: '🎈 Englisch',
+                            onTap: () => _quickAsk(
+                                'Übe mit mir drei einfache englische Wörter und übersetze sie.')),
+                        _QuickChip(
+                            label: '😊 Witz erzählen',
+                            onTap: () => _quickAsk(
+                                'Erzähl mir bitte einen kindgerechten Witz.')),
+                        _QuickChip(
+                            label: '💡 Lerntipp',
+                            onTap: () => _quickAsk(
+                                'Gib mir einen kleinen Lerntipp für heute.')),
+                      ]),
+                  ]),
             ),
-            const SizedBox(height: 16),
-            _QuestionInput(
-              controller: _controller,
-              loading: _loading,
-              microphoneEnabled: settings.microphoneEnabled,
-              speechReady: _speechReady,
-              listening: _speechListening,
-              liveSpeech: _liveSpeech,
-              speechLocale: _speechLocale,
-              speechError: _speechError,
-              onAsk: _ask,
-              onMic: _startVoiceQuestion,
-              onStopMic: _stopVoiceQuestion,
-            ),
-            const SizedBox(height: 14),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              _QuickChip(
-                  label: '🧮 Mathehilfe',
-                  onTap: () => _quickAsk(
-                      'Erklär mir 7 plus 5 in kleinen Schritten, bitte mit Beispiel.')),
-              _QuickChip(
-                  label: '📖 Deutschhilfe',
-                  onTap: () => _quickAsk(
-                      'Hilf mir bei einem deutschen Satz und erklär ihn kurz.')),
-              _QuickChip(
-                  label: '🦊 Lies mit mir',
-                  onTap: () => _quickAsk(
-                      'Erzähl mir eine kurze Geschichte zum Lesen, mit drei Sätzen.')),
-              _QuickChip(
-                  label: '🐝 Tiere',
-                  onTap: () => _quickAsk(
-                      'Erzähl mir etwas Kurzes über ein interessantes Tier, kindgerecht.')),
-              _QuickChip(
-                  label: '🌍 Sachunterricht',
-                  onTap: () => _quickAsk(
-                      'Erzähl mir eine spannende Sache aus dem Sachunterricht.')),
-              _QuickChip(
-                  label: '🎈 Englisch',
-                  onTap: () => _quickAsk(
-                      'Übe mit mir drei einfache englische Wörter und übersetze sie.')),
-              _QuickChip(
-                  label: '😊 Witz erzählen',
-                  onTap: () =>
-                      _quickAsk('Erzähl mir bitte einen kindgerechten Witz.')),
-              _QuickChip(
-                  label: '💡 Lerntipp',
-                  onTap: () =>
-                      _quickAsk('Gib mir einen kleinen Lerntipp für heute.')),
-            ]),
-          ]),
-        ),
-      ),
-    ));
+          ),
+        ));
   }
 }
 
@@ -355,50 +612,96 @@ class _AgentHeader extends StatelessWidget {
       {required this.proxyReady,
       required this.enabled,
       required this.reduceMotion,
+      required this.conversation,
+      required this.listening,
+      required this.thinking,
+      required this.blocked,
+      required this.onGreet,
       required this.onSettings});
 
   final bool proxyReady;
   final bool enabled;
   final bool reduceMotion;
+  final LumoConversationController conversation;
+  final bool listening, thinking, blocked;
+  final VoidCallback? onGreet;
   final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
-    final title = proxyReady
-        ? 'Lumo-KI mit ChatGPT'
+    final helpStatus = proxyReady
+        ? 'Antwort mit Online-Hilfe'
         : enabled
-            ? 'Lumo-KI ist eingeschaltet'
+            ? 'Online-Hilfe erlaubt'
             : 'Lumo hilft lokal';
-    final subtitle = proxyReady
-        ? 'Die letzte Antwort kam erfolgreich von der Online-KI.'
-        : enabled
-            ? 'Die Online-Verbindung wird bei deiner Frage geprüft. Lokale Lernhilfen stehen dir auch ohne Verbindung zur Verfügung.'
-            : 'Es wird keine Cloud verwendet. Lumo nutzt nur die lokale Lernhilfe.';
     return LumoGlassCard(
       key: const ValueKey('lumo-agent-hologlass-hero'),
       child: LayoutBuilder(builder: (context, bounds) {
         final compact = bounds.maxWidth < 460;
-        final fox = LumoCharacter(
-          pose: LumoDesignFoxPose.teacherStick,
-          size: compact ? 100 : 130,
-          idleHops: false,
-          intro: false,
-          reduceMotion: reduceMotion || MediaQuery.disableAnimationsOf(context),
+        final narrow = bounds.maxWidth < 340;
+        final fox = LumoBabyConversationAvatar(
+          conversation: conversation,
+          listening: listening,
+          thinking: thinking,
+          blocked: blocked,
+          size: compact ? 152 : 190,
+          reducedMotion: reduceMotion,
         );
         final intro = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('DEIN LERNBEGLEITER', style: TextStyle(
-                color: LumoVisualTokens.cyanBright, fontWeight: FontWeight.w900,
-                letterSpacing: 1.1, fontSize: 11)),
+            const Text('DEIN LERNBEGLEITER',
+                style: TextStyle(
+                    color: LumoVisualTokens.cyanBright,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.1,
+                    fontSize: 11)),
             const SizedBox(height: 6),
-            Text(title, key: const ValueKey('lumo-agent-title'),
-                style: const TextStyle(color: LumoVisualTokens.white,
-                    fontSize: 22, fontWeight: FontWeight.w900, height: 1.13)),
+            const Text('Hallo, ich bin Lumo!',
+                key: ValueKey('lumo-agent-title'),
+                style: TextStyle(
+                    color: LumoVisualTokens.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    height: 1.13)),
             const SizedBox(height: 8),
-            Text(subtitle, style: const TextStyle(
-                color: LumoVisualTokens.muted, height: 1.38, fontSize: 14)),
+            const Text('Wir entdecken es zusammen.',
+                style: TextStyle(
+                    color: LumoVisualTokens.muted, height: 1.38, fontSize: 14)),
+            const SizedBox(height: 10),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(
+                proxyReady
+                    ? Icons.cloud_done_rounded
+                    : enabled
+                        ? Icons.cloud_outlined
+                        : Icons.offline_bolt_outlined,
+                color: LumoVisualTokens.cyanBright,
+                size: 16,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(helpStatus,
+                    key: const ValueKey('lumo-agent-help-status'),
+                    style: const TextStyle(
+                        color: LumoVisualTokens.cyanBright,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3)),
+              ),
+            ]),
+            if (onGreet != null)
+              TextButton.icon(
+                key: const ValueKey('baby-lumo-greeting'),
+                onPressed: onGreet,
+                style: TextButton.styleFrom(
+                  foregroundColor: LumoVisualTokens.cyanBright,
+                  minimumSize: const Size(48, 48),
+                ),
+                icon: const Icon(Icons.waving_hand_rounded),
+                label: const Text('Hallo, Lumo!'),
+              ),
           ],
         );
         final parents = OutlinedButton.icon(
@@ -412,19 +715,25 @@ class _AgentHeader extends StatelessWidget {
               minimumSize: const Size(90, 48)),
         );
         if (compact) {
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                  SizedBox(width: 100, height: 120, child: fox),
-                  const SizedBox(width: 8),
-                  Expanded(child: intro),
-                ]),
+                if (narrow) ...[
+                  Center(child: fox),
+                  const SizedBox(height: 8),
+                  intro,
+                ] else
+                  Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                    SizedBox(width: 152, child: fox),
+                    const SizedBox(width: 8),
+                    Expanded(child: intro),
+                  ]),
                 const SizedBox(height: 10),
                 Align(alignment: Alignment.centerRight, child: parents),
               ]);
         }
         return Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          SizedBox(width: 138, height: 154, child: fox),
+          SizedBox(width: 190, child: fox),
           const SizedBox(width: 14),
           Expanded(child: intro),
           const SizedBox(width: 12),
@@ -443,20 +752,39 @@ class _SafetyFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
       decoration: lumoCard(color: LumoVisualTokens.navigation),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(proxyReady ? Icons.verified_user_rounded : Icons.shield_rounded,
-            color: LumoVisualTokens.cyanBright),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            'Sicherheitsrahmen: Lumo spricht nur über kindgerechte Themen wie Schule, Freunde, Cartoons, Lesen, Mathe, Deutsch, Englisch, Sachunterricht und Natur. Verbotene Themen werden freundlich umgelenkt.',
-            style: LumoTextStyles.body.copyWith(
-                color: LumoVisualTokens.white, fontWeight: FontWeight.w800),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(32),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            key: const ValueKey('lumo-agent-parent-details'),
+            tilePadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            iconColor: LumoVisualTokens.cyanBright,
+            collapsedIconColor: LumoVisualTokens.cyanBright,
+            leading: const Icon(Icons.info_outline_rounded,
+                color: LumoVisualTokens.cyanBright),
+            title: Text('Hinweise für Eltern',
+                style: LumoTextStyles.body.copyWith(
+                    color: LumoVisualTokens.white,
+                    fontWeight: FontWeight.w700)),
+            children: [
+              Text(
+                '${proxyReady ? 'Die letzte Antwort kam mit Online-Hilfe. ' : ''}'
+                'Lumo verwendet Filter für kindgerechte Lern- und Alltagsthemen. '
+                'Antworten können Fehler enthalten. Bei Unsicherheit gemeinsam nachprüfen. '
+                'Online-Hilfe, Stimme und Mikrofon lassen sich über „Eltern“ steuern.',
+                style: LumoTextStyles.body
+                    .copyWith(color: LumoVisualTokens.muted, height: 1.4),
+              ),
+            ],
           ),
         ),
-      ]),
+      ),
     );
   }
 }
@@ -469,6 +797,7 @@ class _AnswerBubble extends StatelessWidget {
     required this.source,
     required this.onSpeak,
     required this.onStop,
+    required this.canSpeak,
   });
 
   final String answer;
@@ -477,6 +806,7 @@ class _AnswerBubble extends StatelessWidget {
   final String source;
   final VoidCallback onSpeak;
   final VoidCallback onStop;
+  final bool canSpeak;
 
   String get _friendlySource {
     switch (source) {
@@ -518,11 +848,14 @@ class _AnswerBubble extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Icon(blocked ? Icons.front_hand_rounded : Icons.chat_bubble_rounded,
-              color: blocked ? LumoVisualTokens.gold : LumoVisualTokens.cyanBright),
+              color: blocked
+                  ? LumoVisualTokens.gold
+                  : LumoVisualTokens.cyanBright),
           const SizedBox(width: 8),
           Expanded(
               child: Text(loading ? 'Lumo denkt nach …' : 'Lumo antwortet',
-                  style: LumoTextStyles.heading3.copyWith(color: LumoVisualTokens.white))),
+                  style: LumoTextStyles.heading3
+                      .copyWith(color: LumoVisualTokens.white))),
           if (loading)
             const SizedBox(
                 width: 18,
@@ -547,12 +880,17 @@ class _AnswerBubble extends StatelessWidget {
                   style: LumoTextStyles.caption
                       .copyWith(color: LumoVisualTokens.muted)),
               OutlinedButton.icon(
-                onPressed: loading ? null : onSpeak,
+                onPressed: loading || !canSpeak ? null : onSpeak,
+                style:
+                    OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
                 icon: const Icon(Icons.volume_up_rounded, size: 18),
                 label: const Text('Vorlesen'),
               ),
               OutlinedButton.icon(
+                key: const ValueKey('lumo-conversation-stop'),
                 onPressed: onStop,
+                style:
+                    OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
                 icon: const Icon(Icons.stop_circle_rounded, size: 18),
                 label: const Text('Stopp'),
               ),
@@ -602,7 +940,11 @@ class _QuestionInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final micLabel = listening ? 'Zuhören …' : 'Sprechen';
+    final micLabel = listening
+        ? 'Zuhören …'
+        : loading
+            ? 'Unterbrechen'
+            : 'Sprechen';
     final micIcon = listening ? Icons.graphic_eq_rounded : Icons.mic_rounded;
     final statusText = listening
         ? (liveSpeech.trim().isEmpty
@@ -625,7 +967,7 @@ class _QuestionInput extends StatelessWidget {
             maxLines: 4,
             textInputAction: TextInputAction.send,
             style: const TextStyle(color: LumoVisualTokens.white),
-            onSubmitted: loading ? null : (value) => onAsk(value),
+            onSubmitted: (value) => onAsk(value),
             decoration: const InputDecoration(
               labelText: 'Frag Lumo',
               hintText: 'Zum Beispiel: Erklär mir 12 minus 5.',
@@ -638,19 +980,22 @@ class _QuestionInput extends StatelessWidget {
           );
           final send = FilledButton.icon(
             key: const ValueKey('lumo-agent-send'),
-            onPressed: loading ? null : () => onAsk(controller.text),
+            onPressed: () => onAsk(controller.text),
             icon: const Icon(Icons.send_rounded),
-            label: const Text('Senden'),
+            label: Text(loading ? 'Neu fragen' : 'Senden'),
             style: FilledButton.styleFrom(
-              backgroundColor: LumoVisualTokens.cyanBright,
-              foregroundColor: LumoVisualTokens.navigation,
-              minimumSize: const Size(116, 48)),
+                backgroundColor: LumoVisualTokens.cyanBright,
+                foregroundColor: LumoVisualTokens.navigation,
+                minimumSize: const Size(116, 48)),
           );
           return small
-              ? Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [field, const SizedBox(height: 10), send])
               : Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  Expanded(child: field), const SizedBox(width: 10), send,
+                  Expanded(child: field),
+                  const SizedBox(width: 10),
+                  send,
                 ]);
         }),
         const SizedBox(height: 10),
@@ -660,15 +1005,18 @@ class _QuestionInput extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               FilledButton.icon(
-                onPressed: loading || !microphoneEnabled
-                    ? null
-                    : (listening ? onStopMic : onMic),
+                key: const ValueKey('lumo-conversation-microphone'),
+                onPressed:
+                    !microphoneEnabled ? null : (listening ? onStopMic : onMic),
                 icon: Icon(micIcon),
                 label: Text(micLabel),
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
               ),
               Text(statusText,
                   style: LumoTextStyles.caption.copyWith(
-                      color: listening ? LumoVisualTokens.gold : LumoVisualTokens.muted,
+                      color: listening
+                          ? LumoVisualTokens.gold
+                          : LumoVisualTokens.muted,
                       fontWeight: FontWeight.w800)),
             ]),
         if (speechError != null) ...[
@@ -710,13 +1058,17 @@ class _QuickChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ActionChip(
-      label: Text(label, style: const TextStyle(color: LumoVisualTokens.white)),
-      avatar: const Icon(Icons.auto_awesome_rounded, size: 18,
-          color: LumoVisualTokens.cyanBright),
-      backgroundColor: LumoVisualTokens.glassRow,
-      side: const BorderSide(color: LumoVisualTokens.cyan),
-      onPressed: onTap,
-    );
+    return ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: ActionChip(
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          label: Text(label,
+              style: const TextStyle(color: LumoVisualTokens.white)),
+          avatar: const Icon(Icons.auto_awesome_rounded,
+              size: 18, color: LumoVisualTokens.cyanBright),
+          backgroundColor: LumoVisualTokens.glassRow,
+          side: const BorderSide(color: LumoVisualTokens.cyan),
+          onPressed: onTap,
+        ));
   }
 }

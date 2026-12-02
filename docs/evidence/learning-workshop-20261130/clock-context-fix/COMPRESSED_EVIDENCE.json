@@ -1,0 +1,14 @@
+[
+  {
+    "source": "result.json",
+    "source_bytes": 1063204,
+    "source_sha256": "e46ca9d24f94d19e7df15c4267c3fa62fc702a627f385edf68629cbe885a9bc8",
+    "file": "result.json.gz.base64"
+  },
+  {
+    "source": "authored-math-oracle.json",
+    "source_bytes": 117159,
+    "source_sha256": "ad4926d11a1c5c8a53fef0241ff922b9559c7636fee26bfa89d3d5390d4a4308",
+    "file": "authored-math-oracle.json.gz.base64"
+  }
+]

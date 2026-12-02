@@ -1,0 +1,28 @@
+[doctor] PASS  Linux x86_64 host
+[doctor] PASS  tool git
+[doctor] PASS  tool python3
+[doctor] PASS  tool sha256sum
+[doctor] PASS  tool curl
+[doctor] PASS  tool unzip
+[doctor] PASS  tool timeout
+[doctor] PASS  tool flutter
+[doctor] PASS  tool dart
+[doctor] PASS  tool java
+[doctor] PASS  tool node
+[doctor] PASS  tool rg
+[doctor] PASS  pinned Godot source 9616e292c468cea6022351d0eae527248b30d3bf
+[doctor] PASS  Godot 4.6.3.stable.official.7d41c59c4
+[doctor] PASS  Flutter 3.44.9
+[doctor] WARN  JDK 21 works with Gradle, but the reviewed CI build uses JDK 17
+[doctor] PASS  tesseract + Pillow (Android QA unit tests)
+[doctor] PASS  Android SDK /workspace/scratch/4b4db79c455b/toolchain/sdk
+[doctor] PASS  sdkmanager
+[doctor] PASS  platform android-36
+[doctor] PASS  Android SDK license accepted
+[doctor] WARN  NDK 28.2.13676358 missing; preview-apk installs it via scripts/install_ndk_for_build.sh
+[doctor] PASS  build-tools /workspace/scratch/4b4db79c455b/toolchain/sdk/build-tools/35.0.0
+[doctor] PASS  public Lumo test keystore (never a Play upload key)
+[doctor] PASS  memory 9 GiB
+[doctor] WARN  free disk 0 GiB; SDK, NDK, Gradle and Godot need about 20 GiB
+[doctor] WARN  xvfb-run missing; Godot validate_project.sh skips its renderer regressions
+Lumo android preflight passed (no Android build executed).

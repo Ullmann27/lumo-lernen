@@ -1,0 +1,50 @@
+{
+  "schema": "lumo.workshop-flutter-execution/v1",
+  "candidate_commit": "dc329505131f9bc91d22e63102ec1b64271db281",
+  "candidate_tree": "418aeab5308092e4d0c9b57b12cd2680e3b64478",
+  "started_at": "2026-11-30T14:12:24.177164+00:00",
+  "command": [
+    "/workspace/library-files/lumo-production-a5882150/flutter/bin/flutter",
+    "--no-version-check",
+    "--suppress-analytics",
+    "test",
+    "--no-pub",
+    "--concurrency=1",
+    "--reporter=expanded",
+    "--timeout=45s",
+    "tools/qa/capture_workshop_continuity.dart"
+  ],
+  "working_directory": "/run/lumo-workshop-tests-0530175-20261130",
+  "preflight_available_bytes": 2792095744,
+  "process_pss_budget_bytes": 1879048192,
+  "output_budget_bytes": 402653184,
+  "global_reserve_bytes": 536870912,
+  "existing_output_bytes": 143151095,
+  "additional_output_reservation_bytes": 259502089,
+  "status": "passed",
+  "apk_runtime_checked": false,
+  "release_accepted": false,
+  "supervisor_sha256": "d324d235647cd3b9a42f701c0b81dd5ad6a8e1d432b0fd5de5e543189da4c73d",
+  "flutter_launcher_sha256": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+  "source_count": 1170,
+  "exit_code": 0,
+  "source_hashes_unchanged": true,
+  "elapsed_seconds": 6.165435783997964,
+  "finished_at": "2026-11-30T14:12:30.342972+00:00",
+  "peak_observed_pss_bytes": 925074432,
+  "peak_observed_rss_bytes": 927834112,
+  "minimum_available_bytes": 1825308672,
+  "peak_output_bytes": 256005592,
+  "flutter.log": {
+    "bytes": 321,
+    "sha256": "b6b67078a8dbbcae3101aa2931fbff5da4683be0d7b45b7a21e90ab23d2e45ed"
+  },
+  "source-before.json": {
+    "bytes": 137577,
+    "sha256": "1945227aa4128e70abdadd3ce4c2f5944467dc1ed36a844a2e5ce4b13a9f0c81"
+  },
+  "resources.json": {
+    "bytes": 3966,
+    "sha256": "4bd757d84907700055ab3ce1923b9e0b96b2fd0cf71e0998265691b03a192985"
+  }
+}

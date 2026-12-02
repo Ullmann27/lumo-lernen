@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "required_scenes": {
+    "run": {
+      "router_loaded_after_s": 5.2,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 6889,
+      "router_loaded_line": "11-29 14:54:08.544  6889  6908 I godot   : [Router] loaded:run (res://scenes/games/lumo_run.tscn)"
+    },
+    "quiz": {
+      "router_loaded_after_s": 5.3,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 7223,
+      "router_loaded_line": "11-29 14:55:17.580  7223  7243 I godot   : [Router] loaded:quiz (res://scenes/games/quiz_studio.tscn)"
+    },
+    "memory": {
+      "router_loaded_after_s": 5.2,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 7548,
+      "router_loaded_line": "11-29 14:56:25.751  7548  7568 I godot   : [Router] loaded:memory (res://scenes/games/memory_table.tscn)"
+    },
+    "chess": {
+      "router_loaded_after_s": 5.4,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 7834,
+      "router_loaded_line": "11-29 14:57:33.834  7834  7852 I godot   : [Router] loaded:chess (res://scenes/games/chess_table.tscn)"
+    },
+    "kart": {
+      "router_loaded_after_s": 10.3,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 8139,
+      "router_loaded_line": "11-29 14:58:50.234  8139  8158 I godot   : [Router] loaded:kart (res://scenes/games/kart_island.tscn)"
+    },
+    "cards": {
+      "router_loaded_after_s": 5.3,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 8753,
+      "router_loaded_line": "11-29 15:00:57.672  8753  8772 I godot   : [Router] loaded:cards (res://scenes/games/cards_table.tscn)"
+    },
+    "world": {
+      "router_loaded_after_s": 10.5,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 9046,
+      "router_loaded_line": "11-29 15:02:07.789  9046  9064 I godot   : [Router] loaded:world (res://scenes/creative/lumo_world.tscn)"
+    },
+    "stars": {
+      "router_loaded_after_s": 5.5,
+      "ui_route": true,
+      "process_alive": true,
+      "native_process_name": "dev.ullmann.lumo.lumo_lernen.coachpreview:lumo_game",
+      "native_pid": 8444,
+      "router_loaded_line": "11-29 14:59:51.507  8444  8462 I godot   : [Router] loaded:stars (res://scenes/games/star_collect.tscn)"
+    }
+  },
+  "scope": "Observed UI launch and process survival, not full gameplay or physical-device FPS."
+}

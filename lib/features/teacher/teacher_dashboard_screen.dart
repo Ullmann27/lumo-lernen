@@ -7,6 +7,7 @@ import '../../domain/school/learning_analysis.dart';
 import '../../domain/school/school_model.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
+import '../teacher_demo/teacher_demo_entry_card.dart';
 import 'assign_task_sheet.dart';
 import 'teacher_student_screen.dart';
 import 'teacher_widgets.dart';
@@ -233,7 +234,7 @@ class _TeacherDashboardScreenState extends State<TeacherDashboardScreen> {
       var open = 0;
       for (final r in rows) {
         if (!_dir.assignmentAppliesTo(a, r.student)) continue;
-        if (!AssignmentProgress.of(a, r.attempts).completed) open++;
+        if (!AssignmentProgress.of(a, r.attempts, studentId: r.student.id).completed) open++;
       }
       return open;
     }
@@ -242,10 +243,11 @@ class _TeacherDashboardScreenState extends State<TeacherDashboardScreen> {
     final needHelp = rows.where((r) => r.analysis.weak.isNotEmpty).toList();
 
     // Kompetenzen, bei denen mehrere Kinder Hilfe brauchen.
-    final weakCount = <String, int>{};
+    final weakCount = <(String, String), int>{};
     for (final r in rows) {
       for (final w in r.analysis.weak) {
-        weakCount[w.competency] = (weakCount[w.competency] ?? 0) + 1;
+        final key = (w.subject, w.competency);
+        weakCount[key] = (weakCount[key] ?? 0) + 1;
       }
     }
     final weakSorted = weakCount.entries.toList()
@@ -257,6 +259,8 @@ class _TeacherDashboardScreenState extends State<TeacherDashboardScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
           children: [
+            const TeacherDemoEntryCard(),
+            const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               for (final c in classes)
                 ChoiceChip(
@@ -365,7 +369,7 @@ class _TeacherDashboardScreenState extends State<TeacherDashboardScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Text(
-                          '${e.key}: ${e.value} ${e.value == 1 ? 'Kind' : 'Kinder'}',
+                          '${e.key.$1} · ${e.key.$2}: ${e.value} ${e.value == 1 ? 'Kind' : 'Kinder'}',
                           style: kTeacherLabel.copyWith(fontSize: 14)),
                     ),
                 ]),
@@ -413,7 +417,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.school_rounded, color: LumoVisualTokens.cyanBright, size: 56),
@@ -433,6 +437,8 @@ class _EmptyState extends StatelessWidget {
               icon: Icons.add_rounded,
               onTap: onAdd,
             ),
+            const SizedBox(height: 20),
+            const TeacherDemoEntryCard(),
           ]),
         ),
       );
@@ -554,7 +560,8 @@ class _ClassAssignmentRow extends StatelessWidget {
     for (final r in rows) {
       if (!dir.assignmentAppliesTo(assignment, r.student)) continue;
       total++;
-      if (AssignmentProgress.of(assignment, r.attempts).completed) done++;
+      if (AssignmentProgress.of(assignment, r.attempts,
+          studentId: r.student.id).completed) done++;
     }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -581,3 +588,4 @@ class _ClassAssignmentRow extends StatelessWidget {
     );
   }
 }
+

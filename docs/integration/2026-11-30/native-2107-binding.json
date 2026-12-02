@@ -1,0 +1,61 @@
+{
+  "schema": "lumo.native-source-binding/v1",
+  "host_version": "0.15.23+2107",
+  "native_commit": "ef7465c350293509194be4f1f747a4dc7ce2f677",
+  "native_tree": "1b992ac69918739228bb300fa5183ab7b5ae761f",
+  "tree_response_truncated": false,
+  "tree_entries": 11351,
+  "exact_original_import_files": [
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb",
+      "git_blob": "a294871f5bfa3e11b8d1bf9f0e6fd2e11b74618d",
+      "bytes": 6012864,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/characters/lumo_nextgen_chat3/Lumo-Learning-Animated.glb.import",
+      "git_blob": "9bee187219a8a131e97fca4588ce1f7349a31987",
+      "bytes": 1109,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/lumo_house.glb",
+      "git_blob": "33a3418ed04139d289c14b6b92eecde6eb3b78f7",
+      "bytes": 4998144,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/creative/lumo_world/meshy/market_stall.glb",
+      "git_blob": "895d817ea7b0bddebfb8a682af5ea3dd7a102ced",
+      "bytes": 3894360,
+      "mode": "100644"
+    }
+  ],
+  "notice_files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob": "8c9a000d20c514403a8eee7f5f9ffd0cfaf099ba",
+      "bytes": 4859,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/characters/lumo_animated/ATTRIBUTION.md",
+      "git_blob": "3b3f2070c9ef502498b53bb94429cbfae0dceaa7",
+      "bytes": 1640,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/characters/lumo_facial/ATTRIBUTION.md",
+      "git_blob": "50f43591977dc46683fe8c547bbba2fa6e73f216",
+      "bytes": 2626,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/fonts/Nunito-LICENSE.txt",
+      "git_blob": "c8210f08ca3cece05b4f7baa428afe8e1abe3293",
+      "bytes": 4385,
+      "mode": "100644"
+    }
+  ],
+  "scope": "Source identity comparison. All four original recovered-import Git blobs, actor UID sidecar and notice blobs match the reviewed native76 baseline. No source replacement/UID restoration/new cleanup path is permitted. Native runtime and APK evidence are separate."
+}

@@ -1,0 +1,1705 @@
+{
+  "schema": "lumo-stellar-graph/1",
+  "source": "lib/features/story/stellar_crystal_graph.dart + stellar_observatory_graph.dart",
+  "note": "Generated from the Dart data model by test/stellar_observatory_graph_test.dart. Not an articy:draft export or import.",
+  "missions": [
+    {
+      "id": "sternenkristalle",
+      "title": "Die Sternenkristalle",
+      "start": "welcome",
+      "end": "end",
+      "crystals": 3,
+      "grades": {
+        "2": {
+          "welcome": {
+            "stableId": "sternenkristalle.welcome",
+            "title": "Das Tor der Sterneninsel",
+            "text": "Hallo, Entdecker! Drei Sternenkristalle bringen unser Wissensportal wieder zum Leuchten. Wir finden sie gemeinsam.",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Zum Portal",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenkristalle.first",
+            "title": "Der erste Kristall",
+            "text": "Auf dem Tor leuchten 18 Sterne. Sieben weitere kommen dazu. Wie viele Sterne leuchten jetzt insgesamt?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "24 Sterne",
+                "target": "sternenkristalle.first_hint_a"
+              },
+              {
+                "label": "25 Sterne",
+                "target": "sternenkristalle.first_success"
+              },
+              {
+                "label": "11 Sterne",
+                "target": "sternenkristalle.first_hint_b"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenkristalle.first_hint_a",
+            "title": "Ein Schritt bis 20",
+            "text": "Du bist nah dran! Von 18 bis 20 sind es zwei. Von den sieben neuen Sternen bleiben dann noch fünf übrig. Rechne 20 + 5.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenkristalle.first_hint_b",
+            "title": "Plus bedeutet mehr",
+            "text": "Es kommen sieben Sterne dazu. Darum wird die Zahl größer, nicht kleiner. Nimm zuerst zwei, um auf 20 zu kommen, und dann die übrigen fünf.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenkristalle.first_success",
+            "title": "Kristall des Rechnens",
+            "text": "25 ist richtig! 18 + 2 = 20 und 20 + 5 = 25. Du hast den ersten Kristall entdeckt.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zum Wegweiser",
+                "target": "sternenkristalle.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenkristalle.choose",
+            "title": "Wähle dein Abenteuer",
+            "text": "Vor uns liegen die Brücke der Zahlen und der Wald der Geschichten. Welchen Weg möchtest du entdecken?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Brücke der Zahlen",
+                "target": "sternenkristalle.math"
+              },
+              {
+                "label": "Wald der Geschichten",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "math": {
+            "stableId": "sternenkristalle.math",
+            "title": "Brücke der Zahlen",
+            "text": "Vier kleine Boote transportieren jeweils drei Kristalle. Wie viele Kristalle tragen alle Boote zusammen?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "7",
+                "target": "sternenkristalle.math_hint"
+              },
+              {
+                "label": "16",
+                "target": "sternenkristalle.math_hint2"
+              },
+              {
+                "label": "12",
+                "target": "sternenkristalle.math_success"
+              }
+            ]
+          },
+          "math_hint": {
+            "stableId": "sternenkristalle.math_hint",
+            "title": "Gleiche Gruppen",
+            "text": "Vier Boote mit je drei Kristallen bedeutet viermal die Drei: 3 + 3 + 3 + 3. Zähle die Gruppen zusammen.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_hint2": {
+            "stableId": "sternenkristalle.math_hint2",
+            "title": "Genau hinsehen",
+            "text": "Es gibt vier Boote, aber auf jedem liegen drei Kristalle, nicht vier. Zähle vier Gruppen mit je drei.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_success": {
+            "stableId": "sternenkristalle.math_success",
+            "title": "Kristall der Gruppen",
+            "text": "Richtig, viermal drei ist zwölf! Du hast den zweiten Kristall. Jetzt folgt das letzte Tor.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "read": {
+            "stableId": "sternenkristalle.read",
+            "title": "Wald der Geschichten",
+            "text": "Lies: „Mira legt ihren roten Schal auf die Bank. Als es kalt wird, holt sie ihn wieder.“ Was holt Mira?",
+            "rewardSlot": 0,
+            "motionCue": "listen",
+            "choices": [
+              {
+                "label": "Den roten Schal",
+                "target": "sternenkristalle.read_success"
+              },
+              {
+                "label": "Die Bank",
+                "target": "sternenkristalle.read_hint"
+              },
+              {
+                "label": "Einen blauen Hut",
+                "target": "sternenkristalle.read_hint2"
+              }
+            ]
+          },
+          "read_hint": {
+            "stableId": "sternenkristalle.read_hint",
+            "title": "Auf das Wort achten",
+            "text": "„Ihn“ bezieht sich hier auf den Schal. Die Bank ist nur der Ort, an dem er liegt. Lies den ersten Satz noch einmal.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_hint2": {
+            "stableId": "sternenkristalle.read_hint2",
+            "title": "Spurensuche im Satz",
+            "text": "Im Text steht kein blauer Hut. Suche den Gegenstand und seine Farbe im ersten Satz.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_success": {
+            "stableId": "sternenkristalle.read_success",
+            "title": "Kristall des Lesens",
+            "text": "Genau, Mira holt ihren roten Schal. Du hast die richtige Information im Text gefunden! Der zweite Kristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenkristalle.final_question",
+            "title": "Das letzte Tor",
+            "text": "Im Portal liegen 20 Kristallstücke. Acht werden für den nächsten Weg gebraucht. Wie viele bleiben zurück?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "28",
+                "target": "sternenkristalle.final_hint_a"
+              },
+              {
+                "label": "12",
+                "target": "sternenkristalle.final_success"
+              },
+              {
+                "label": "8",
+                "target": "sternenkristalle.final_hint_b"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenkristalle.final_hint_a",
+            "title": "Wegnehmen statt dazuzählen",
+            "text": "Acht werden weggenommen. Rechne deshalb 20 minus 8. Du kannst erst 10 wegnehmen und dann 2 zurückgeben.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenkristalle.final_hint_b",
+            "title": "Was bleibt?",
+            "text": "Die acht Kristallstücke gehen mit uns. Gefragt ist die Menge, die zurückbleibt. Von 20 ziehen wir 8 ab.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenkristalle.final_success",
+            "title": "Das Portal erwacht",
+            "text": "12 ist richtig! Du hast alle drei Kristalle gesammelt. Das Portal leuchtet, weil du aufmerksam geblieben bist.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Abenteuer abschließen",
+                "target": "sternenkristalle.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenkristalle.end",
+            "title": "Du hast es geschafft!",
+            "text": "Du hast gerechnet, nachgedacht und deinen eigenen Weg gewählt. Fehler durften dir beim Lernen helfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        },
+        "3": {
+          "welcome": {
+            "stableId": "sternenkristalle.welcome",
+            "title": "Das Tor der Sterneninsel",
+            "text": "Hallo, Entdecker! Drei Sternenkristalle bringen unser Wissensportal wieder zum Leuchten. Wir finden sie gemeinsam.",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Zum Portal",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenkristalle.first",
+            "title": "Der erste Kristall",
+            "text": "Auf dem Tor leuchten 186 Sterne. 47 weitere kommen dazu. Wie viele Sterne leuchten insgesamt?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "233 Sterne",
+                "target": "sternenkristalle.first_success"
+              },
+              {
+                "label": "223 Sterne",
+                "target": "sternenkristalle.first_hint_a"
+              },
+              {
+                "label": "139 Sterne",
+                "target": "sternenkristalle.first_hint_b"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenkristalle.first_hint_a",
+            "title": "Zehner richtig bündeln",
+            "text": "Zerlege die 47 in 14 und 33. Mit 186 + 14 erreichst du 200. Addiere jetzt die übrigen 33.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenkristalle.first_hint_b",
+            "title": "Dazu statt weg",
+            "text": "139 ist das Ergebnis von 186 minus 47. Die Sterne kommen aber dazu. Rechne 186 plus 47.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenkristalle.first_success",
+            "title": "Kristall des Rechnens",
+            "text": "233 ist richtig! 186 + 14 = 200 und 200 + 33 = 233. Der erste Kristall leuchtet.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zum Wegweiser",
+                "target": "sternenkristalle.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenkristalle.choose",
+            "title": "Wähle dein Abenteuer",
+            "text": "Vor uns liegen die Brücke der Zahlen und der Wald der Geschichten. Welchen Weg möchtest du entdecken?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Brücke der Zahlen",
+                "target": "sternenkristalle.math"
+              },
+              {
+                "label": "Wald der Geschichten",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "math": {
+            "stableId": "sternenkristalle.math",
+            "title": "Brücke der Zahlen",
+            "text": "Sechs Boote transportieren jeweils acht Kristalle. Wie viele Kristalle tragen alle Boote zusammen?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "14",
+                "target": "sternenkristalle.math_hint"
+              },
+              {
+                "label": "48",
+                "target": "sternenkristalle.math_success"
+              },
+              {
+                "label": "36",
+                "target": "sternenkristalle.math_hint2"
+              }
+            ]
+          },
+          "math_hint": {
+            "stableId": "sternenkristalle.math_hint",
+            "title": "Gleiche Gruppen",
+            "text": "Sechs und acht zu addieren ergibt 14. Es sind aber sechs gleich große Gruppen mit je acht. Rechne 6 mal 8.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_hint2": {
+            "stableId": "sternenkristalle.math_hint2",
+            "title": "Achte auf die Gruppengröße",
+            "text": "36 wäre 6 mal 6. Jedes Boot trägt acht Kristalle. Zähle sechs Achtergruppen.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_success": {
+            "stableId": "sternenkristalle.math_success",
+            "title": "Kristall der Gruppen",
+            "text": "Richtig, 6 mal 8 ist 48! Du hast den zweiten Kristall. Jetzt folgt das letzte Tor.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "read": {
+            "stableId": "sternenkristalle.read",
+            "title": "Wald der Geschichten",
+            "text": "Lies: „Mira sieht dunkle Wolken. Sie steckt ihren Regenschirm ein, obwohl es noch trocken ist.“ Warum nimmt Mira den Schirm mit?",
+            "rewardSlot": 0,
+            "motionCue": "listen",
+            "choices": [
+              {
+                "label": "Weil sie friert",
+                "target": "sternenkristalle.read_hint"
+              },
+              {
+                "label": "Weil sie Regen erwartet",
+                "target": "sternenkristalle.read_success"
+              },
+              {
+                "label": "Weil es schon stark regnet",
+                "target": "sternenkristalle.read_hint2"
+              }
+            ]
+          },
+          "read_hint": {
+            "stableId": "sternenkristalle.read_hint",
+            "title": "Hinweise verbinden",
+            "text": "Im Text steht nichts von Kälte. Dunkle Wolken können ankündigen, dass bald Regen kommt.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_hint2": {
+            "stableId": "sternenkristalle.read_hint2",
+            "title": "Auf die Zeit achten",
+            "text": "Es ist ausdrücklich noch trocken. Mira bereitet sich auf etwas vor, das später passieren könnte.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_success": {
+            "stableId": "sternenkristalle.read_success",
+            "title": "Kristall des Lesens",
+            "text": "Genau! Mira erwartet Regen. Du hast aus den Hinweisen im Text die richtige Schlussfolgerung gezogen.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenkristalle.final_question",
+            "title": "Das letzte Tor",
+            "text": "Im Portal liegen 320 Kristallstücke. 85 werden für den nächsten Weg gebraucht. Wie viele bleiben zurück?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "405",
+                "target": "sternenkristalle.final_hint_a"
+              },
+              {
+                "label": "85",
+                "target": "sternenkristalle.final_hint_b"
+              },
+              {
+                "label": "235",
+                "target": "sternenkristalle.final_success"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenkristalle.final_hint_a",
+            "title": "Wegnehmen statt dazuzählen",
+            "text": "85 werden weggenommen. Ziehe zuerst 80 von 320 ab und dann noch 5.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenkristalle.final_hint_b",
+            "title": "Was bleibt?",
+            "text": "85 werden mitgenommen. Gefragt ist der Rest. Rechne 320 minus 85.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenkristalle.final_success",
+            "title": "Das Portal erwacht",
+            "text": "235 ist richtig! 320 minus 80 sind 240, minus 5 sind 235. Alle drei Kristalle leuchten.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Abenteuer abschließen",
+                "target": "sternenkristalle.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenkristalle.end",
+            "title": "Du hast es geschafft!",
+            "text": "Du hast gerechnet, nachgedacht und deinen eigenen Weg gewählt. Fehler durften dir beim Lernen helfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        },
+        "4": {
+          "welcome": {
+            "stableId": "sternenkristalle.welcome",
+            "title": "Das Tor der Sterneninsel",
+            "text": "Hallo, Entdecker! Drei Sternenkristalle bringen unser Wissensportal wieder zum Leuchten. Wir finden sie gemeinsam.",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Zum Portal",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenkristalle.first",
+            "title": "Der erste Kristall",
+            "text": "Auf dem Tor leuchten 1 875 Sterne. 348 weitere kommen dazu. Wie viele Sterne leuchten insgesamt?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "1 527 Sterne",
+                "target": "sternenkristalle.first_hint_b"
+              },
+              {
+                "label": "2 123 Sterne",
+                "target": "sternenkristalle.first_hint_a"
+              },
+              {
+                "label": "2 223 Sterne",
+                "target": "sternenkristalle.first_success"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenkristalle.first_hint_a",
+            "title": "Der Hunderterübergang",
+            "text": "Von 1 875 bis 2 000 fehlen 125. Zerlege 348 in 125 und den Rest. Addiere diesen Rest zu 2 000.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenkristalle.first_hint_b",
+            "title": "Dazu statt weg",
+            "text": "1 527 entsteht beim Subtrahieren von 348. Es kommen Sterne hinzu, also rechne mit Plus.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenkristalle.first_success",
+            "title": "Kristall des Rechnens",
+            "text": "2 223 ist richtig! 1 875 + 125 = 2 000. Von 348 bleiben 223 übrig. Damit sind es 2 223 Sterne.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zum Wegweiser",
+                "target": "sternenkristalle.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenkristalle.choose",
+            "title": "Wähle dein Abenteuer",
+            "text": "Vor uns liegen die Brücke der Zahlen und der Wald der Geschichten. Welchen Weg möchtest du entdecken?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Brücke der Zahlen",
+                "target": "sternenkristalle.math"
+              },
+              {
+                "label": "Wald der Geschichten",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "math": {
+            "stableId": "sternenkristalle.math",
+            "title": "Brücke der Zahlen",
+            "text": "Zwölf Kisten enthalten jeweils 24 Kristalle. Wie viele Kristalle sind insgesamt in den Kisten?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "288",
+                "target": "sternenkristalle.math_success"
+              },
+              {
+                "label": "36",
+                "target": "sternenkristalle.math_hint"
+              },
+              {
+                "label": "144",
+                "target": "sternenkristalle.math_hint2"
+              }
+            ]
+          },
+          "math_hint": {
+            "stableId": "sternenkristalle.math_hint",
+            "title": "Multiplizieren statt addieren",
+            "text": "12 + 24 zählt nicht alle Kisten. Zerlege zwölf Kisten in zehn Kisten und zwei Kisten. Beide Gruppen enthalten je 24 pro Kiste.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_hint2": {
+            "stableId": "sternenkristalle.math_hint2",
+            "title": "Gruppen nicht verwechseln",
+            "text": "144 ist 12 mal 12. Pro Kiste sind es jedoch 24. Berechne 10 mal 24 und 2 mal 24 und addiere.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich versuche es",
+                "target": "sternenkristalle.math"
+              }
+            ]
+          },
+          "math_success": {
+            "stableId": "sternenkristalle.math_success",
+            "title": "Kristall der Gruppen",
+            "text": "288 ist richtig! 10 mal 24 sind 240, 2 mal 24 sind 48. Zusammen sind es 288 Kristalle.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "read": {
+            "stableId": "sternenkristalle.read",
+            "title": "Wald der Geschichten",
+            "text": "Lies: „Mira findet vor dem Tor nasse Fußspuren. Der Wächter erklärt, dass heute niemand durch den Garten kam. Mira entdeckt jedoch eine kleine Lücke im Zaun.“ Welche Erklärung passt am besten zu den Hinweisen?",
+            "rewardSlot": 0,
+            "motionCue": "listen",
+            "choices": [
+              {
+                "label": "Die Fußspuren beweisen, dass es geschneit hat",
+                "target": "sternenkristalle.read_hint2"
+              },
+              {
+                "label": "Jemand könnte durch die Zaunlücke gekommen sein",
+                "target": "sternenkristalle.read_success"
+              },
+              {
+                "label": "Der Wächter hat sicher gelogen",
+                "target": "sternenkristalle.read_hint"
+              }
+            ]
+          },
+          "read_hint": {
+            "stableId": "sternenkristalle.read_hint",
+            "title": "Vermutung oder Beweis?",
+            "text": "Ob der Wächter gelogen hat, wissen wir nicht. Die Lücke im Zaun ist ein Hinweis auf einen möglichen anderen Weg.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_hint2": {
+            "stableId": "sternenkristalle.read_hint2",
+            "title": "Bei den Hinweisen bleiben",
+            "text": "Nasse Spuren allein beweisen keinen Schnee. Welche Information erklärt einen möglichen Weg zum Tor?",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal lesen",
+                "target": "sternenkristalle.read"
+              }
+            ]
+          },
+          "read_success": {
+            "stableId": "sternenkristalle.read_success",
+            "title": "Kristall des Lesens",
+            "text": "Genau. Die Zaunlücke liefert eine plausible Erklärung, ohne dass wir sie als bewiesen ausgeben. Der zweite Kristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum letzten Tor",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenkristalle.final_question",
+            "title": "Das letzte Tor",
+            "text": "Im Portal liegen 1 500 Kristallstücke. 675 werden für den nächsten Weg gebraucht. Wie viele bleiben zurück?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "825",
+                "target": "sternenkristalle.final_success"
+              },
+              {
+                "label": "2 175",
+                "target": "sternenkristalle.final_hint_a"
+              },
+              {
+                "label": "675",
+                "target": "sternenkristalle.final_hint_b"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenkristalle.final_hint_a",
+            "title": "In Schritten subtrahieren",
+            "text": "Es werden Stücke weggenommen. Ziehe zuerst 600 von 1 500 ab und danach die übrigen 75.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenkristalle.final_hint_b",
+            "title": "Die Frage genau lesen",
+            "text": "675 ist die Anzahl, die mitgenommen wird. Gesucht ist der verbleibende Rest: 1 500 minus 675.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenkristalle.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenkristalle.final_success",
+            "title": "Das Portal erwacht",
+            "text": "825 ist richtig! 1 500 minus 600 sind 900, minus 75 sind 825. Alle drei Kristalle leuchten.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Abenteuer abschließen",
+                "target": "sternenkristalle.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenkristalle.end",
+            "title": "Du hast es geschafft!",
+            "text": "Du hast gerechnet, nachgedacht und deinen eigenen Weg gewählt. Fehler durften dir beim Lernen helfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        }
+      }
+    },
+    {
+      "id": "sternenobservatorium",
+      "title": "Das Sternenobservatorium",
+      "start": "welcome",
+      "end": "end",
+      "crystals": 3,
+      "grades": {
+        "2": {
+          "welcome": {
+            "stableId": "sternenobservatorium.welcome",
+            "title": "Das Sternenobservatorium",
+            "text": "Willkommen zurück, Entdecker! Das Fernrohr der Sterneninsel ist dunkel geworden. Drei Himmelskristalle bringen es wieder zum Leuchten. Hilfst du mir?",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Ins Observatorium",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenobservatorium.first",
+            "title": "Die Sternenfolge",
+            "text": "Am Himmel leuchten Sterne in einer Reihe: 3, 6, 9, 12. Welche Zahl kommt als Nächstes?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "13",
+                "target": "sternenobservatorium.first_hint_a"
+              },
+              {
+                "label": "15",
+                "target": "sternenobservatorium.first_success"
+              },
+              {
+                "label": "18",
+                "target": "sternenobservatorium.first_hint_b"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenobservatorium.first_hint_a",
+            "title": "Den Sprung finden",
+            "text": "Schau, wie groß jeder Sprung ist: Von 3 zu 6 sind es drei. Die Reihe wächst immer um drei, nicht um eins.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenobservatorium.first_hint_b",
+            "title": "Ein Stern zu weit",
+            "text": "18 kommt erst später. Gefragt ist die Zahl direkt nach 12. Rechne 12 + 3.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenobservatorium.first_success",
+            "title": "Kristall der Muster",
+            "text": "15 ist richtig! Die Reihe wächst immer um drei. Der erste Himmelskristall leuchtet.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zur Kuppel",
+                "target": "sternenobservatorium.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenobservatorium.choose",
+            "title": "Zwei Wege in der Kuppel",
+            "text": "In der Kuppel stehen das Fernrohr der Formen und die Uhr der Sterne. Wohin möchtest du zuerst schauen?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Fernrohr der Formen",
+                "target": "sternenobservatorium.shape"
+              },
+              {
+                "label": "Uhr der Sterne",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "shape": {
+            "stableId": "sternenobservatorium.shape",
+            "title": "Fernrohr der Formen",
+            "text": "Ein Sternbild hat vier Ecken, vier gleich lange Seiten und vier rechte Winkel. Welche Form ist das?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ein Dreieck",
+                "target": "sternenobservatorium.shape_hint"
+              },
+              {
+                "label": "Ein Kreis",
+                "target": "sternenobservatorium.shape_hint2"
+              },
+              {
+                "label": "Ein Quadrat",
+                "target": "sternenobservatorium.shape_success"
+              }
+            ]
+          },
+          "shape_hint": {
+            "stableId": "sternenobservatorium.shape_hint",
+            "title": "Ecken zählen",
+            "text": "Ein Dreieck hat nur drei Ecken. Unser Sternbild hat vier Ecken. Welche Form hat vier gleich lange Seiten?",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_hint2": {
+            "stableId": "sternenobservatorium.shape_hint2",
+            "title": "Ecken oder rund?",
+            "text": "Ein Kreis ist rund und hat gar keine Ecken. Das Sternbild hat aber vier Ecken.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_success": {
+            "stableId": "sternenobservatorium.shape_success",
+            "title": "Kristall der Formen",
+            "text": "Genau, ein Quadrat! Vier gleich lange Seiten und vier rechte Winkel. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "time": {
+            "stableId": "sternenobservatorium.time",
+            "title": "Uhr der Sterne",
+            "text": "Die Sternschnuppen-Show beginnt um 7 Uhr und dauert eine halbe Stunde. Wann ist sie vorbei?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Um halb 8",
+                "target": "sternenobservatorium.time_success"
+              },
+              {
+                "label": "Um 8 Uhr",
+                "target": "sternenobservatorium.time_hint"
+              },
+              {
+                "label": "Um halb 7",
+                "target": "sternenobservatorium.time_hint2"
+              }
+            ]
+          },
+          "time_hint": {
+            "stableId": "sternenobservatorium.time_hint",
+            "title": "Halbe oder ganze Stunde?",
+            "text": "Eine halbe Stunde sind 30 Minuten. Um 8 Uhr wäre schon eine ganze Stunde vergangen.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_hint2": {
+            "stableId": "sternenobservatorium.time_hint2",
+            "title": "Vorher oder nachher?",
+            "text": "Halb 7 ist noch vor 7 Uhr. Die Show endet später, als sie beginnt.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_success": {
+            "stableId": "sternenobservatorium.time_success",
+            "title": "Kristall der Zeit",
+            "text": "Richtig! 7 Uhr und 30 Minuten ist halb 8. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenobservatorium.final_question",
+            "title": "Das Himmelstor",
+            "text": "Im Sternenbuch steht: Der blaue Stern ist größer als der rote. Der rote Stern ist größer als der gelbe. Welcher Stern ist am kleinsten?",
+            "rewardSlot": 0,
+            "motionCue": "think",
+            "choices": [
+              {
+                "label": "Der blaue Stern",
+                "target": "sternenobservatorium.final_hint_a"
+              },
+              {
+                "label": "Der gelbe Stern",
+                "target": "sternenobservatorium.final_success"
+              },
+              {
+                "label": "Der rote Stern",
+                "target": "sternenobservatorium.final_hint_b"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenobservatorium.final_hint_a",
+            "title": "Der Größte von allen",
+            "text": "Der blaue Stern ist größer als der rote, und der rote ist größer als der gelbe. Der blaue ist also sogar der größte.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenobservatorium.final_hint_b",
+            "title": "Noch einer ist kleiner",
+            "text": "Der rote Stern ist größer als ein anderer Stern. Welcher Stern ist noch kleiner als der rote?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenobservatorium.final_success",
+            "title": "Das Fernrohr leuchtet",
+            "text": "Der gelbe Stern ist am kleinsten! Du hast die Hinweise klug verbunden. Alle drei Himmelskristalle leuchten.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Mission abschließen",
+                "target": "sternenobservatorium.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenobservatorium.end",
+            "title": "Der Himmel ist klar!",
+            "text": "Du hast Muster erkannt, genau hingeschaut und logisch gedacht. Fehler haben dir beim Lernen geholfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        },
+        "3": {
+          "welcome": {
+            "stableId": "sternenobservatorium.welcome",
+            "title": "Das Sternenobservatorium",
+            "text": "Willkommen zurück, Entdecker! Das Fernrohr der Sterneninsel ist dunkel geworden. Drei Himmelskristalle bringen es wieder zum Leuchten. Hilfst du mir?",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Ins Observatorium",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenobservatorium.first",
+            "title": "Die Sternenfolge",
+            "text": "Am Himmel leuchten Sterne in einer Reihe: 7, 14, 21, 28. Welche Zahl kommt als Nächstes?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "35",
+                "target": "sternenobservatorium.first_success"
+              },
+              {
+                "label": "32",
+                "target": "sternenobservatorium.first_hint_a"
+              },
+              {
+                "label": "42",
+                "target": "sternenobservatorium.first_hint_b"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenobservatorium.first_hint_a",
+            "title": "Den Sprung finden",
+            "text": "Von 7 zu 14 sind es sieben. Die Reihe wächst immer um sieben, nicht um vier.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenobservatorium.first_hint_b",
+            "title": "Ein Stern zu weit",
+            "text": "42 kommt erst nach 35. Gefragt ist die Zahl direkt nach 28. Rechne 28 + 7.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenobservatorium.first_success",
+            "title": "Kristall der Muster",
+            "text": "35 ist richtig! Das ist die Siebenerreihe. Der erste Himmelskristall leuchtet.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zur Kuppel",
+                "target": "sternenobservatorium.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenobservatorium.choose",
+            "title": "Zwei Wege in der Kuppel",
+            "text": "In der Kuppel stehen das Fernrohr der Formen und die Uhr der Sterne. Wohin möchtest du zuerst schauen?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Fernrohr der Formen",
+                "target": "sternenobservatorium.shape"
+              },
+              {
+                "label": "Uhr der Sterne",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "shape": {
+            "stableId": "sternenobservatorium.shape",
+            "title": "Fernrohr der Formen",
+            "text": "Das Fenster der Kuppel ist ein Quadrat mit 6 cm langen Seiten. Wie lang ist sein Umfang?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "12 cm",
+                "target": "sternenobservatorium.shape_hint"
+              },
+              {
+                "label": "24 cm",
+                "target": "sternenobservatorium.shape_success"
+              },
+              {
+                "label": "36 cm",
+                "target": "sternenobservatorium.shape_hint2"
+              }
+            ]
+          },
+          "shape_hint": {
+            "stableId": "sternenobservatorium.shape_hint",
+            "title": "Alle Seiten zählen",
+            "text": "Ein Quadrat hat vier Seiten, nicht zwei. Zähle alle vier Seiten zusammen: 6 + 6 + 6 + 6.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_hint2": {
+            "stableId": "sternenobservatorium.shape_hint2",
+            "title": "Umfang ist der Rand",
+            "text": "6 mal 6 beschreibt die Fläche. Der Umfang ist der Weg einmal um den Rand herum: vier Seiten mit je 6 cm.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_success": {
+            "stableId": "sternenobservatorium.shape_success",
+            "title": "Kristall der Formen",
+            "text": "Genau, 24 cm! Vier Seiten mit je 6 cm ergeben 24 cm Umfang. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "time": {
+            "stableId": "sternenobservatorium.time",
+            "title": "Uhr der Sterne",
+            "text": "Die Sternschnuppen-Show beginnt um 18:45 Uhr und dauert 35 Minuten. Wann ist sie vorbei?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Um 19:30 Uhr",
+                "target": "sternenobservatorium.time_hint"
+              },
+              {
+                "label": "Um 18:10 Uhr",
+                "target": "sternenobservatorium.time_hint2"
+              },
+              {
+                "label": "Um 19:20 Uhr",
+                "target": "sternenobservatorium.time_success"
+              }
+            ]
+          },
+          "time_hint": {
+            "stableId": "sternenobservatorium.time_hint",
+            "title": "Bis zur vollen Stunde",
+            "text": "Von 18:45 bis 19:00 sind es 15 Minuten. Von den 35 Minuten bleiben dann noch 20 übrig.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_hint2": {
+            "stableId": "sternenobservatorium.time_hint2",
+            "title": "Vorher oder nachher?",
+            "text": "18:10 Uhr liegt vor dem Beginn. Die Show endet später, darum rechnest du 35 Minuten dazu.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_success": {
+            "stableId": "sternenobservatorium.time_success",
+            "title": "Kristall der Zeit",
+            "text": "Richtig! 18:45 + 15 Minuten = 19:00, dann noch 20 Minuten: 19:20 Uhr. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenobservatorium.final_question",
+            "title": "Das Himmelstor",
+            "text": "Lea, Tim und Ada beobachten je einen anderen Planeten: Mars, Venus oder Jupiter. Tim beobachtet die Venus. Lea beobachtet nicht den Mars. Welchen Planeten beobachtet Lea?",
+            "rewardSlot": 0,
+            "motionCue": "think",
+            "choices": [
+              {
+                "label": "Den Mars",
+                "target": "sternenobservatorium.final_hint_a"
+              },
+              {
+                "label": "Die Venus",
+                "target": "sternenobservatorium.final_hint_b"
+              },
+              {
+                "label": "Den Jupiter",
+                "target": "sternenobservatorium.final_success"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenobservatorium.final_hint_a",
+            "title": "Genau lesen",
+            "text": "Im Sternenbuch steht ausdrücklich: Lea beobachtet nicht den Mars. Streiche den Mars für Lea.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenobservatorium.final_hint_b",
+            "title": "Schon vergeben",
+            "text": "Die Venus beobachtet schon Tim. Jeder beobachtet einen anderen Planeten. Welcher bleibt für Lea?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenobservatorium.final_success",
+            "title": "Das Fernrohr leuchtet",
+            "text": "Richtig, Lea beobachtet den Jupiter! Die Venus gehört Tim, den Mars schließt der Hinweis aus. Alle drei Himmelskristalle leuchten.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Mission abschließen",
+                "target": "sternenobservatorium.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenobservatorium.end",
+            "title": "Der Himmel ist klar!",
+            "text": "Du hast Muster erkannt, genau hingeschaut und logisch gedacht. Fehler haben dir beim Lernen geholfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        },
+        "4": {
+          "welcome": {
+            "stableId": "sternenobservatorium.welcome",
+            "title": "Das Sternenobservatorium",
+            "text": "Willkommen zurück, Entdecker! Das Fernrohr der Sterneninsel ist dunkel geworden. Drei Himmelskristalle bringen es wieder zum Leuchten. Hilfst du mir?",
+            "rewardSlot": 0,
+            "motionCue": "welcome_wave",
+            "choices": [
+              {
+                "label": "Ins Observatorium",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first": {
+            "stableId": "sternenobservatorium.first",
+            "title": "Die Sternenfolge",
+            "text": "Am Himmel leuchten Sterne in einer Reihe: 2, 4, 8, 16. Welche Zahl kommt als Nächstes?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "18",
+                "target": "sternenobservatorium.first_hint_a"
+              },
+              {
+                "label": "24",
+                "target": "sternenobservatorium.first_hint_b"
+              },
+              {
+                "label": "32",
+                "target": "sternenobservatorium.first_success"
+              }
+            ]
+          },
+          "first_hint_a": {
+            "stableId": "sternenobservatorium.first_hint_a",
+            "title": "Wachsende Sprünge",
+            "text": "Die Sprünge werden größer: 2, 4, 8. Die Reihe wächst also nicht immer um zwei. Vergleiche jede Zahl mit der vorherigen.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_hint_b": {
+            "stableId": "sternenobservatorium.first_hint_b",
+            "title": "Verdoppeln",
+            "text": "Jede Zahl ist das Doppelte der vorherigen: 2 · 2 = 4, 4 · 2 = 8, 8 · 2 = 16. Was ist 16 · 2?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal versuchen",
+                "target": "sternenobservatorium.first"
+              }
+            ]
+          },
+          "first_success": {
+            "stableId": "sternenobservatorium.first_success",
+            "title": "Kristall der Muster",
+            "text": "32 ist richtig! Jede Zahl wird verdoppelt. Der erste Himmelskristall leuchtet.",
+            "rewardSlot": 1,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Weiter zur Kuppel",
+                "target": "sternenobservatorium.choose"
+              }
+            ]
+          },
+          "choose": {
+            "stableId": "sternenobservatorium.choose",
+            "title": "Zwei Wege in der Kuppel",
+            "text": "In der Kuppel stehen das Fernrohr der Formen und die Uhr der Sterne. Wohin möchtest du zuerst schauen?",
+            "rewardSlot": 0,
+            "motionCue": "point",
+            "choices": [
+              {
+                "label": "Fernrohr der Formen",
+                "target": "sternenobservatorium.shape"
+              },
+              {
+                "label": "Uhr der Sterne",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "shape": {
+            "stableId": "sternenobservatorium.shape",
+            "title": "Fernrohr der Formen",
+            "text": "Das Fenster der Kuppel ist ein Rechteck, 8 cm lang und 5 cm breit. Wie groß ist seine Fläche?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "40 cm²",
+                "target": "sternenobservatorium.shape_success"
+              },
+              {
+                "label": "26 cm²",
+                "target": "sternenobservatorium.shape_hint"
+              },
+              {
+                "label": "13 cm²",
+                "target": "sternenobservatorium.shape_hint2"
+              }
+            ]
+          },
+          "shape_hint": {
+            "stableId": "sternenobservatorium.shape_hint",
+            "title": "Fläche oder Umfang?",
+            "text": "8 + 5 + 8 + 5 = 26 ist der Umfang, also der Rand. Die Fläche zählt die Quadratzentimeter im Inneren: 8 · 5.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_hint2": {
+            "stableId": "sternenobservatorium.shape_hint2",
+            "title": "Reihen mal Spalten",
+            "text": "Lege 5 Reihen mit je 8 Quadratzentimetern. Addieren reicht hier nicht, rechne Länge mal Breite.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.shape"
+              }
+            ]
+          },
+          "shape_success": {
+            "stableId": "sternenobservatorium.shape_success",
+            "title": "Kristall der Formen",
+            "text": "Genau, 40 cm²! 8 cm mal 5 cm ergibt 40 Quadratzentimeter. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "time": {
+            "stableId": "sternenobservatorium.time",
+            "title": "Uhr der Sterne",
+            "text": "Die Führung durch die Sternwarte beginnt um 20:35 Uhr und dauert 1 Stunde und 40 Minuten. Wann ist sie vorbei?",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Um 21:15 Uhr",
+                "target": "sternenobservatorium.time_hint"
+              },
+              {
+                "label": "Um 22:15 Uhr",
+                "target": "sternenobservatorium.time_success"
+              },
+              {
+                "label": "Um 22:25 Uhr",
+                "target": "sternenobservatorium.time_hint2"
+              }
+            ]
+          },
+          "time_hint": {
+            "stableId": "sternenobservatorium.time_hint",
+            "title": "Die Stunde nicht vergessen",
+            "text": "21:15 Uhr wären nur die 40 Minuten. Rechne zuerst eine Stunde dazu: 21:35 Uhr. Dann folgen die 40 Minuten.",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_hint2": {
+            "stableId": "sternenobservatorium.time_hint2",
+            "title": "Über die volle Stunde",
+            "text": "Von 21:35 bis 22:00 sind es 25 Minuten. Von den 40 Minuten bleiben danach noch 15 übrig.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Ich schaue noch einmal",
+                "target": "sternenobservatorium.time"
+              }
+            ]
+          },
+          "time_success": {
+            "stableId": "sternenobservatorium.time_success",
+            "title": "Kristall der Zeit",
+            "text": "Richtig! 20:35 + 1 Stunde = 21:35, plus 25 Minuten = 22:00, plus 15 Minuten = 22:15 Uhr. Der zweite Himmelskristall leuchtet.",
+            "rewardSlot": 2,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Zum Himmelstor",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_question": {
+            "stableId": "sternenobservatorium.final_question",
+            "title": "Das Himmelstor",
+            "text": "Vier Sterne stehen auf den Plätzen 1 bis 4 in einer Reihe. Der Polarstern steht auf Platz 1. Der Funkelstern steht direkt rechts daneben. Der Mondstern steht nicht ganz rechts. Wo steht der Glitzerstern?",
+            "rewardSlot": 0,
+            "motionCue": "think",
+            "choices": [
+              {
+                "label": "Auf Platz 2",
+                "target": "sternenobservatorium.final_hint_a"
+              },
+              {
+                "label": "Auf Platz 4",
+                "target": "sternenobservatorium.final_success"
+              },
+              {
+                "label": "Auf Platz 3",
+                "target": "sternenobservatorium.final_hint_b"
+              }
+            ]
+          },
+          "final_hint_a": {
+            "stableId": "sternenobservatorium.final_hint_a",
+            "title": "Schon besetzt",
+            "text": "Direkt rechts neben dem Polarstern, also auf Platz 2, steht der Funkelstern. Welche Plätze sind noch frei?",
+            "rewardSlot": 0,
+            "motionCue": "encourage",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_hint_b": {
+            "stableId": "sternenobservatorium.final_hint_b",
+            "title": "Prüfe den Mondstern",
+            "text": "Stünde der Glitzerstern auf Platz 3, bliebe für den Mondstern nur Platz 4, ganz rechts. Das schließt der Hinweis aus.",
+            "rewardSlot": 0,
+            "motionCue": "explain",
+            "choices": [
+              {
+                "label": "Noch einmal überlegen",
+                "target": "sternenobservatorium.final_question"
+              }
+            ]
+          },
+          "final_success": {
+            "stableId": "sternenobservatorium.final_success",
+            "title": "Das Fernrohr leuchtet",
+            "text": "Richtig! Polarstern 1, Funkelstern 2, Mondstern 3 und der Glitzerstern ganz rechts auf Platz 4. Alle drei Himmelskristalle leuchten.",
+            "rewardSlot": 3,
+            "motionCue": "celebrate",
+            "choices": [
+              {
+                "label": "Mission abschließen",
+                "target": "sternenobservatorium.end"
+              }
+            ]
+          },
+          "end": {
+            "stableId": "sternenobservatorium.end",
+            "title": "Der Himmel ist klar!",
+            "text": "Du hast Muster erkannt, genau hingeschaut und logisch gedacht. Fehler haben dir beim Lernen geholfen. Bis zum nächsten Abenteuer!",
+            "rewardSlot": 0,
+            "motionCue": "farewell",
+            "choices": []
+          }
+        }
+      }
+    }
+  ]
+}

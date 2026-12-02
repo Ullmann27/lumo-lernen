@@ -1,0 +1,274 @@
+{
+  "schema": "lumo.continuity-checkpoint/v1",
+  "observed_date": "2026-11-30",
+  "project_id": "lumo",
+  "scope": [
+    "Ullmann27/lumo-godot",
+    "Ullmann27/lumo-lernen"
+  ],
+  "release_accepted": false,
+  "nullstand": false,
+  "authority": "github",
+  "local_role": "existing independent candidate production",
+  "main_changes_authorized": false,
+  "branches": {
+    "native": "integration/lumo-geometry-cloud-20261130",
+    "host": "integration/lumo-portable-apk-20261130"
+  },
+  "source_checkpoints": {
+    "native": {
+      "commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "shallow": true,
+      "shallow_boundary": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf"
+    },
+    "host_next": {
+      "commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+      "version": "0.15.23",
+      "build": 2110,
+      "apk_proven": true,
+      "source_request_fix": "8e126427eba231945fd5434fe63c06f49d12f4e7",
+      "package_verification_passed": true,
+      "overall_builder_passed": false,
+      "device_verification_passed": false
+    }
+  },
+  "artifacts": {
+    "apk_2109": {
+      "bytes": 738343334,
+      "sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+      "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+      "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "version": "0.15.23",
+      "build": 2109,
+      "abi": [
+        "arm64-v8a"
+      ],
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "signer_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "apksigner_passed": true,
+      "zip_entries_verified": 1088,
+      "pck_bytes": 479104212,
+      "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+      "device_installation": "not_executed",
+      "device_start": "not_executed",
+      "verified_download_url": null,
+      "evidence_commit": "ce7d9c862d4c95f302b268724c3c1242aeb8f8bd"
+    },
+    "pck_9616": {
+      "bytes": 479107220,
+      "sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "source_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "source_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "engine": "4.6.3.stable",
+      "engine_binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+      "fresh_import": true,
+      "boot_passes": 28,
+      "producer_exit": 0,
+      "producer_seconds": 229.2107,
+      "producer_peak_child_rss_kib": 1087420,
+      "packed_motor_test_exit": 0,
+      "packed_motor_test_seconds": 14.5648,
+      "packed_motor_test_audio_driver": "Dummy",
+      "runtime_proof_bytes": 930930,
+      "runtime_proof_sha256": "58e22df9f9c4b65d88b284c4571e74e4600a85ecf394ec9c71e351bca805401c",
+      "durable_artifact_save_confirmed": true,
+      "complete_provider_jobs_supplied": 0,
+      "complete_provider_jobs_required": 49,
+      "release_accepted": false
+    },
+    "apk_2110": {
+      "bytes": 738346182,
+      "sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "version": "0.15.23",
+      "build": 2110,
+      "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "signer_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "apksigner_passed": true,
+      "pck_bytes": 479107220,
+      "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "original_package_verifier_exit": 0,
+      "original_arm64_identity_verifier_exit": 0,
+      "overall_builder_exit": 1,
+      "overall_builder_error": "Gradle build daemon disappeared unexpectedly",
+      "source": "original complete packaging output; subsequent incomplete Flutter copy excluded",
+      "device_installation": "not_executed",
+      "device_start": "not_executed",
+      "verified_download_url": null,
+      "evidence_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+      "release_accepted": false
+    }
+  },
+  "sync": {
+    "native_gitlab_projects": [
+      88341388,
+      89650561
+    ],
+    "host_gitlab_project": 88341389,
+    "three_way_parity_confirmed": false,
+    "gitlab_git_access": "authentication_blocked",
+    "filewise_copy_is_same_git_commit": false,
+    "full_history_backup": "blocked_by_shallow_native_checkout",
+    "private_drive_proof_archive": {
+      "bytes": 1021282,
+      "local_sha256": "00b54ffe0080c5299b2381293b8029401192f50a10cb1000661dda0bc6a95cb4",
+      "remote_size_verified": true,
+      "remote_sha256_verified": false,
+      "contains_apk": false
+    }
+  },
+  "platform_status": {
+    "github_native_run": 46404343555,
+    "github_native_steps_executed": 0,
+    "github_exact_run_failure_cause": "unverified_annotations_unavailable",
+    "gitlab_host_pipeline": 3131195848,
+    "gitlab_host_job": 18478559142,
+    "gitlab_host_blocker": "ci_quota_exceeded_before_job_start",
+    "render_build_executed": false,
+    "render_account_remaining_free_quota": null,
+    "claude_code_local_session_proven": false,
+    "claude_remote_control_connected": false,
+    "paid_resources_started": false,
+    "android_adb_discovery": {
+      "exit_code": 0,
+      "observed_at_utc": "2026-11-30T12:43:42.352715+00:00",
+      "connected_devices": 0,
+      "installation_performed": false
+    }
+  },
+  "final_passes": [
+    {
+      "id": 1,
+      "scope": "all original requirements",
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "scope": "integration, regressions, resources, exact APK",
+      "status": "open"
+    },
+    {
+      "id": 3,
+      "scope": "actual visual and functional game results",
+      "status": "open"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "LUMO-20261130-NATIVE-SEATED-ROOT",
+      "project_id": "native",
+      "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "branch": "fix/lumo-kart-seated-root-binding-20261130",
+      "allowed_paths": [
+        "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+        "scripts/tests/",
+        "docs/evidence/"
+      ],
+      "scope": "Preserve root translation for seated driver while keeping original clips, rotations, IK targets and geometry thresholds",
+      "required_checks": [
+        "identical-test original RED and candidate GREEN",
+        "full 24 vehicle x 3 LOD x 9 pose geometry",
+        "actual visual seat/tail review"
+      ],
+      "return_format": "commit plus raw logs and integration report",
+      "current_result": "narrow original RED 6/63; candidate GREEN 63/63; full fleet and visual acceptance open",
+      "return_commit": "0281237fa0a025ab855e4ccf6c465c582f9727ee",
+      "proof_commit": "1cff820b11f395725cca19ef67f8854629c45fe3"
+    },
+    {
+      "task_id": "LUMO-20261130-NATIVE-OFFLINE-INTRO",
+      "project_id": "native",
+      "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "branch": "checkpoint/lumo-offline-intro-20261130",
+      "allowed_paths": [
+        "scripts/games/kart_intro.gd",
+        "scripts/games/kart_intro_sequence.gd",
+        "scripts/games/kart_audio.gd",
+        "scripts/games/kart_island.gd",
+        "scripts/app/",
+        "shaders/kart_intro_logo.gdshader",
+        "tools/lumo_kart_art/film/",
+        "scripts/tests/",
+        "ci/dual_native/additional-checks.yml",
+        "project.godot",
+        "docs/evidence/"
+      ],
+      "scope": "Original offline action film and exact requested opening sequence",
+      "required_checks": [
+        "black/logo/3 second black/action six second skip",
+        "actual original material and vehicle rendering",
+        "offline audio and visual transition",
+        "actual Flutter-to-Godot start path"
+      ],
+      "return_commit": "e6dfc3ee34820e87455e0c09e6931263af199ad3",
+      "return_format": "commit plus source diff, runtime evidence and film frames",
+      "current_result": "Godot4.6.3 API review and transfer corrections preserved; engine snapshot and real CPU frame still unexecuted for e6df"
+    },
+    {
+      "task_id": "LUMO-20261130-HOST-2110",
+      "project_id": "host",
+      "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "branch": "integration/lumo-portable-apk-20261130",
+      "allowed_paths": [
+        "existing generated build outputs only"
+      ],
+      "scope": "Run existing exact-source host producer with PCK9616 and existing signer",
+      "required_checks": [
+        "original importer/notices/pub get",
+        "original Gradle build",
+        "actual APK signature and embedded PCK",
+        "package/version/ABI",
+        "device start separately"
+      ],
+      "return_format": "original APK, provenance, checksums and logs",
+      "current_result": "Olde0a preflight passed native import/notices/pub-get but original full source gate failed request versions; stopped before Gradle. Corrected2f8 fetched and fast-forwarded by regular Git, original source gate and18 existing regressions pass; new original build not completed.",
+      "previous_base_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13"
+    },
+    {
+      "task_id": "LUMO-20261130-WORKSHOP-MATH",
+      "project_id": "host",
+      "base_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "branch": "feature/lumo-workshop-continuity-20261130",
+      "allowed_paths": [
+        "lib/features/learning/lab/learning_workshop_catalog.dart",
+        "lib/features/learning/lab/learning_workshop_guides.dart",
+        "lib/features/learning/lab/learning_workshop_model_definitions.dart",
+        "lib/features/learning/lab/learning_workshop_visuals.dart",
+        "lib/features/learning/lab/learning_workshop_guide_screen.dart",
+        "lib/features/learning/lab/learning_workshop_continuity_guides.dart",
+        "test/learning/",
+        "docs/evidence/"
+      ],
+      "scope": "Preserve existing40 guides, reuse original local place-value model and complete53 missing current Math guide topics with authored alternatives and answer-specific feedback",
+      "required_checks": [
+        "original guide/answer regression",
+        "all53 arithmetic and factual answer oracles",
+        "narrow/nontouch layouts and model interaction/reset/keepalive",
+        "profile and reward non-mutation",
+        "actual host integration"
+      ],
+      "return_format": "commit and original test evidence",
+      "return_commit": "d079573df7c4b25fe2483c765596c943a852ac3e",
+      "current_result": "Five-file source checkpoint fully read back; widget/engine tests pending; new53 guides still being authored; not included in APK2110"
+    }
+  ],
+  "implementation_pull_requests": {
+    "native_procedure": 247,
+    "host_procedure": 573,
+    "seated_root_repair": 248
+  }
+}

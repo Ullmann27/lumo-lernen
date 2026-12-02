@@ -1,0 +1,14 @@
+{
+  "sourceParents": [
+    "da4b2b0606c118c1bdeac533ebaaa2d407370b28",
+    "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3"
+  ],
+  "stagedSourceTree": "b5ee3aa6f7c8bd56b3bf6ca594de1f58ea1dffdf",
+  "sourceFilesChecked": 1845,
+  "sourceChanges": [],
+  "steps": [],
+  "scope": "Prepared exact merged source and original assets for intended Flutter tests; this attempt executed no Flutter test and establishes no UI or product acceptance.",
+  "status": "blocked_before_launch",
+  "testsExecuted": false,
+  "blocker": "Available-memory precheck was below the required 2 GiB; no Flutter/pub process was started. Numeric value was not retained by that precheck."
+}

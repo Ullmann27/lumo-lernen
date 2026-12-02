@@ -16,7 +16,6 @@ import 'package:flutter/services.dart';
 
 import '../../app/app_state.dart';
 import '../../app/app_theme.dart';
-import '../../widgets/premium/lumo_magic_background.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'journal_repository.dart';
 
@@ -29,33 +28,148 @@ class LumoJournalScreen extends StatefulWidget {
 }
 
 class _LumoJournalScreenState extends State<LumoJournalScreen> {
-  final _repo = const JournalRepository();
+  late final LumoAppState _app;
+  late final int _generation;
+  LearningProfileLease? _owner;
+  JournalRepository? _repo;
   List<JournalEntry> _entries = const [];
   bool _writing = false;
   bool _loading = true;
+  bool _saving = false;
+  bool _profileChanged = false;
+  String? _error;
+
+  bool get _sameProfile => mounted &&
+      !_profileChanged &&
+      identical(_app, widget.appState) &&
+      _app.profileGeneration == _generation &&
+      !_app.resetting;
+
+  bool get _current {
+    final owner = _owner;
+    return _sameProfile && owner != null &&
+        _app.canUseLearningLease(owner) &&
+        _app.school.cachedActiveStudentId ==
+            (owner.logStudentId == 'self' ? null : owner.studentId);
+  }
 
   @override
   void initState() {
     super.initState();
-    _reload();
+    _app = widget.appState;
+    _generation = _app.profileGeneration;
+    _app.addListener(_checkProfile);
+    _open(_app.captureLearningProfile());
+  }
+
+  @override
+  void didUpdateWidget(covariant LumoJournalScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _checkProfile();
+  }
+
+  @override
+  void dispose() {
+    _app.removeListener(_checkProfile);
+    super.dispose();
+  }
+
+  void _checkProfile() {
+    if (!mounted || _profileChanged) return;
+    if (!_sameProfile || (_owner != null && !_current)) {
+      setState(() {
+        _profileChanged = true;
+        _entries = const [];
+        _owner = null;
+        _repo = null;
+        _writing = false;
+        _loading = false;
+        _saving = false;
+      });
+    }
+  }
+
+  Future<void> _open(Future<LearningProfileLease> captured) async {
+    try {
+      final owner = await captured;
+      if (!_sameProfile) return;
+      _owner = owner;
+      if (!_current) {
+        _checkProfile();
+        return;
+      }
+      _repo = JournalRepository(
+          schoolOwnerId: owner.logStudentId == 'self' ? null : owner.studentId);
+      await _reload();
+    } catch (_) {
+      if (!_sameProfile) return;
+      setState(() {
+        _loading = false;
+        _error = 'Dein Journal konnte nicht sicher geöffnet werden. '
+            'Bitte öffne es erneut.';
+      });
+    }
   }
 
   Future<void> _reload() async {
-    setState(() => _loading = true);
-    final entries = await _repo.load();
-    if (!mounted) return;
+    final owner = _owner;
+    final repo = _repo;
+    if (!_current || owner == null || repo == null) return;
     setState(() {
-      _entries = entries;
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final entries = await _app.runJournalStorage(
+          owner, () => repo.load(isCurrent: () => _current));
+      if (!_current) return;
+      setState(() {
+        _entries = entries;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!_current) return;
+      setState(() {
+        _entries = const [];
+        _loading = false;
+        _error = 'Dein Journal konnte nicht sicher gelesen werden. '
+            'Deine gespeicherten Texte bleiben erhalten.';
+      });
+    }
   }
 
   Future<void> _saveEntry(String title, String text) async {
-    await _repo.add(title: title, text: text);
-    HapticFeedback.mediumImpact();
-    setState(() => _writing = false);
-    await _reload();
+    final owner = _owner;
+    final repo = _repo;
+    if (!_current || _saving || owner == null || repo == null) return;
+    setState(() => _saving = true);
+    try {
+      await _app.runJournalStorage(owner, () => repo.add(
+          title: title, text: text,
+          isCurrent: () => _current && !_app.backupBusy));
+      if (!_current) return;
+      HapticFeedback.mediumImpact();
+      setState(() => _writing = false);
+      await _reload();
+    } catch (_) {
+      if (!_current) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Dein Text konnte nicht gespeichert werden. '
+            'Bitte versuche es erneut.'),
+      ));
+    } finally {
+      if (_current) setState(() => _saving = false);
+    }
   }
+
+  Widget _notice(String message) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 18)),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +189,7 @@ class _LumoJournalScreenState extends State<LumoJournalScreen> {
           ),
         ),
         actions: [
-          if (!_writing)
+          if (_current && !_loading && _error == null && !_writing)
             IconButton(
               icon: const Icon(Icons.add_rounded, size: 28),
               onPressed: () => setState(() => _writing = true),
@@ -86,19 +200,24 @@ class _LumoJournalScreenState extends State<LumoJournalScreen> {
         scene: LumoScene.library,
         dimmed: true,
         child: SafeArea(
-          child: _writing
-              ? _Editor(
-                  onSave: _saveEntry,
-                  onCancel: () => setState(() => _writing = false),
-                )
+          child: !_sameProfile || (_owner != null && !_current)
+              ? _notice('Das Kinderprofil hat gewechselt. '
+                  'Bitte öffne das Journal erneut.')
               : _loading
                   ? const Center(
-                      child: CircularProgressIndicator(
-                          color: Colors.white))
-                  : _EntriesList(
-                      entries: _entries,
-                      onNew: () => setState(() => _writing = true),
-                    ),
+                      child: CircularProgressIndicator(color: Colors.white))
+                  : _error != null
+                      ? _notice(_error!)
+                      : _writing
+                          ? _Editor(
+                              saving: _saving,
+                              onSave: _saveEntry,
+                              onCancel: () => setState(() => _writing = false),
+                            )
+                          : _EntriesList(
+                              entries: _entries,
+                              onNew: () => setState(() => _writing = true),
+                            ),
         ),
       ),
     );
@@ -108,7 +227,9 @@ class _LumoJournalScreenState extends State<LumoJournalScreen> {
 // ── EDITOR ────────────────────────────────────────────────────────────
 
 class _Editor extends StatefulWidget {
-  const _Editor({required this.onSave, required this.onCancel});
+  const _Editor({required this.onSave, required this.onCancel,
+      required this.saving});
+  final bool saving;
   final void Function(String title, String text) onSave;
   final VoidCallback onCancel;
 
@@ -137,19 +258,13 @@ class _EditorState extends State<_Editor> {
     HapticFeedback.mediumImpact();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _EditorHeader(),
-          const SizedBox(height: 12),
-          Container(
+  /// Readable daylight paper, independent of the app's dark-night tokens.
+  Widget _writingPaper() {
+    return Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              color: const Color(0xFFF7FAFF),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: const Color(0xFF74C7ED), width: 1.5),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.15),
@@ -169,14 +284,14 @@ class _EditorState extends State<_Editor> {
                     fontFamily: 'Nunito',
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
-                    color: LumoColors.ink900,
+                    color: Color(0xFF102943),
                   ),
                   decoration: const InputDecoration(
                     hintText: 'Titel deiner Geschichte ...',
                     hintStyle: TextStyle(
                       fontFamily: 'Nunito',
                       fontWeight: FontWeight.w800,
-                      color: LumoColors.ink300,
+                      color: Color(0xFF697F96),
                     ),
                     border: InputBorder.none,
                   ),
@@ -192,7 +307,7 @@ class _EditorState extends State<_Editor> {
                     fontFamily: 'Nunito',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: LumoColors.ink700,
+                    color: Color(0xFF27415F),
                     height: 1.5,
                   ),
                   decoration: const InputDecoration(
@@ -202,7 +317,7 @@ class _EditorState extends State<_Editor> {
                       fontFamily: 'Nunito',
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: LumoColors.ink300,
+                      color: Color(0xFF697F96),
                       height: 1.4,
                     ),
                     border: InputBorder.none,
@@ -212,6 +327,43 @@ class _EditorState extends State<_Editor> {
                 ),
               ],
             ),
+          );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1024),
+          child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // A Fold/tablet receives a reading desk with a proper
+              // editorial sidebar. A phone keeps the familiar vertical flow.
+              final isWide = constraints.maxWidth >= 720;
+              return Flex(
+                direction: isWide ? Axis.horizontal : Axis.vertical,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: isWide ? 230 : constraints.maxWidth,
+                    child: _EditorHeader(),
+                  ),
+                  SizedBox(width: isWide ? 16 : 0, height: isWide ? 0 : 12),
+                  if (isWide)
+                    Expanded(child: _writingPaper())
+                  else
+                    SizedBox(
+                      width: constraints.maxWidth,
+                      child: _writingPaper(),
+                    ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 16),
           if (_showPraise && _praise != null) ...[
@@ -222,7 +374,7 @@ class _EditorState extends State<_Editor> {
             children: [
               Expanded(
                 child: GestureDetector(
-                  onTap: widget.onCancel,
+                  onTap: widget.saving ? null : widget.onCancel,
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: 13),
@@ -273,13 +425,16 @@ class _EditorState extends State<_Editor> {
                         Icon(Icons.auto_awesome_rounded,
                             color: Colors.white, size: 16),
                         SizedBox(width: 6),
-                        Text(
-                          'Lumo liest',
-                          style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                        Flexible(
+                          child: Text(
+                            'Lumo liest',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Nunito',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],
@@ -292,7 +447,7 @@ class _EditorState extends State<_Editor> {
           if (_praise?.canSave ?? false) ...[
             const SizedBox(height: 10),
             GestureDetector(
-              onTap: () => widget.onSave(
+              onTap: widget.saving ? null : () => widget.onSave(
                   _titleCtrl.text, _textCtrl.text),
               child: Container(
                 width: double.infinity,
@@ -334,6 +489,8 @@ class _EditorState extends State<_Editor> {
             ),
           ],
         ],
+          ),
+        ),
       ),
     );
   }
@@ -699,13 +856,16 @@ class _Empty extends StatelessWidget {
                       Icon(Icons.edit_rounded,
                           color: Colors.white, size: 20),
                       SizedBox(width: 8),
-                      Text(
-                        'Jetzt schreiben',
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 15,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
+                      Flexible(
+                        child: Text(
+                          'Jetzt schreiben',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 15,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ],
@@ -768,7 +928,7 @@ class _EntryCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(99),
                 ),
                 child: Text(
-                  '${entry.wordCount} Woerter',
+                  '${entry.wordCount} Wörter',
                   style: const TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 11,
@@ -857,7 +1017,7 @@ class _LumoCritic {
       return const _PraiseResult(
         title: 'Schreib noch ein bisschen mehr',
         message:
-            'Das ist erst der Anfang. Schreib mindestens 5 Woerter dann lese ich richtig durch.',
+            'Das ist erst der Anfang. Schreib mindestens 5 Wörter, dann lese ich alles genau durch.',
         tips: [],
         canSave: false,
         cheer: false,
@@ -873,14 +1033,14 @@ class _LumoCritic {
     final tips = <String>[];
     if (!hasCapital) {
       tips.add(
-          'Tipp: Namenswoerter (Tisch, Mama, Hund) schreibst du gross.');
+          'Tipp: Namenwörter (Tisch, Mama, Hund) schreibst du groß.');
     }
     if (!hasPunctuation) {
       tips.add('Tipp: Setze einen Punkt am Ende von jedem Satz.');
     }
     if (sentenceCount < 2 && wordCount > 30) {
       tips.add(
-          'Tipp: Lange Texte in mehrere Saetze teilen, das liest sich leichter.');
+          'Tipp: Teile lange Texte in mehrere Sätze. Das liest sich leichter.');
     }
 
     String title;
@@ -889,27 +1049,27 @@ class _LumoCritic {
     if (wordCount >= 100) {
       title = '🌟 Spitzen-Geschichte!';
       message =
-          'Wow $wordCount Woerter! Das war richtig viel zu lesen. Du hast einen tollen Schreib-Fluss!';
+          'Wow, $wordCount Wörter! Das war richtig viel zu lesen. Du schreibst schon sehr flüssig!';
       cheer = true;
     } else if (wordCount >= 50) {
       title = '🦊 Schön gemacht!';
       message =
-          'Ich habe deine $wordCount Woerter gelesen. Eine richtig schoene Geschichte!';
+          'Ich habe deine $wordCount Wörter gelesen. Eine richtig schöne Geschichte!';
       cheer = true;
     } else if (wordCount >= 20) {
       title = '✨ Gut!';
       message =
-          'Du hast $wordCount Woerter geschrieben. Probier beim naechsten Mal noch ein paar Saetze dazu - dann wird die Geschichte noch reicher.';
+          'Du hast $wordCount Wörter geschrieben. Schreib beim nächsten Mal noch ein paar Sätze dazu – dann wird die Geschichte noch reicher.';
       cheer = false;
     } else {
       title = 'Toller Anfang!';
       message =
-          'Du hast $wordCount Woerter geschrieben. Schreib doch weiter, was als naechstes passiert?';
+          'Du hast $wordCount Wörter geschrieben. Schreib doch weiter: Was passiert als Nächstes?';
       cheer = false;
     }
 
     if (goodWords >= 3) {
-      message = '$message Du verwendest auch tolle Woerter wie '
+      message = '$message Du verwendest auch tolle Wörter wie '
           'gut beschreibende Adjektive!';
     }
 

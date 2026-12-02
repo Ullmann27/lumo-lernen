@@ -28,16 +28,30 @@ class ShapeTraceTaskRenderer extends StatelessWidget {
     super.key,
     required this.task,
     this.onSubmitted,
+    this.presentPrompt,
     this.allowRetry = true,
   });
 
   final TaskInstance task;
+  final Widget Function(Widget)? presentPrompt;
   final ValueChanged<ShapeTraceTaskResult>? onSubmitted;
   final bool allowRetry;
 
   @override
   Widget build(BuildContext context) {
     final shape = _shapeFrom(task);
+    final prompt = Text(
+      task.prompt,
+      style: const TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: 26,
+        fontWeight: FontWeight.w900,
+        color: LumoVisualTokens.white,
+        height: 1.12,
+        shadows: [Shadow(color: Color(0x8837D2FD), blurRadius: 10)],
+      ),
+    );
+
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
         width: double.infinity,
@@ -56,17 +70,7 @@ class ShapeTraceTaskRenderer extends StatelessWidget {
                 .copyWith(color: LumoVisualTokens.cyanBright, fontSize: 13),
           ),
           const SizedBox(height: 10),
-          Text(
-            task.prompt,
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
-              color: LumoVisualTokens.white,
-              height: 1.12,
-              shadows: [Shadow(color: Color(0x8837D2FD), blurRadius: 10)],
-            ),
-          ),
+          presentPrompt?.call(prompt) ?? prompt,
           const SizedBox(height: 14),
           LumoShapeTraceCanvas(
             shape: shape,

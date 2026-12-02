@@ -10,6 +10,19 @@ ET.register_namespace('tools', TOOLS)
 START = '// BEGIN LUMO EMBEDDED GODOT'
 END = '// END LUMO EMBEDDED GODOT'
 BLOCK = '''// BEGIN LUMO EMBEDDED GODOT
+val lumoLocalArm64Value = project.findProperty("lumoLocalArm64")?.toString() ?: "false"
+check(lumoLocalArm64Value == "true" || lumoLocalArm64Value == "false") {
+    "lumoLocalArm64 must be true or false"
+}
+val lumoLocalArm64 = lumoLocalArm64Value == "true"
+if (lumoLocalArm64) {
+    check(project.findProperty("split-per-abi") == "true") {
+        "Local ARM64 candidates require split-per-abi=true"
+    }
+    check(project.findProperty("target-platform") == "android-arm64") {
+        "Local ARM64 candidates require exactly target-platform=android-arm64"
+    }
+}
 android {
     defaultConfig {
         minSdk = 24
@@ -48,11 +61,15 @@ if (project.findProperty("split-per-abi") == "true") {
     tasks.register("verifyLumoSplitVersionCodes") {
         doLast {
             val expected = flutter.versionCode
+            val expectedAbis = if (lumoLocalArm64) setOf("arm64-v8a")
+                               else setOf("arm64-v8a", "x86_64")
             val observedAbis = mutableSetOf<String>()
             val releaseOutputs = android.applicationVariants
                 .filter { it.buildType.name == "release" }
                 .flatMap { it.outputs }
-            check(releaseOutputs.size == 2) { "Expected exactly two release APK outputs" }
+            check(releaseOutputs.size == expectedAbis.size) {
+                "Wrong release APK output count for $expectedAbis"
+            }
             releaseOutputs.forEach { output ->
                 @Suppress("DEPRECATION")
                 val apkOutput = output as com.android.build.gradle.api.ApkVariantOutput
@@ -65,7 +82,7 @@ if (project.findProperty("split-per-abi") == "true") {
                 }
                 println("Lumo split version preflight: $abi = $expected")
             }
-            check(observedAbis == setOf("arm64-v8a", "x86_64")) { "Wrong release APK ABI set" }
+            check(observedAbis == expectedAbis) { "Wrong release APK ABI set" }
         }
     }
 }
@@ -113,6 +130,47 @@ def prepare(root: Path):
         'theme': '@style/LumoGameTheme', 'enableOnBackInvokedCallback': 'false',
     }.items():
         activity.set(attr(key), value)
+    # A visible Cards activity depends on the existing Dart controller in the
+    # main process. A private bound service makes that dependency visible to
+    # Android's cached-process/freezer policy; it is never a started service.
+    service_name = namespace + '.CardsAuthorityService'
+    service = next((entry for entry in app.findall('service')
+                    if entry.get(attr('name')) == service_name), None)
+    if service is None:
+        service = ET.SubElement(app, 'service')
+    service.set(attr('name'), service_name)
+    service.set(attr('exported'), 'false')
+    service.attrib.pop(attr('process'), None)
+    c4_name = namespace + '.ConnectFourGameActivity'
+    c4 = next((a for a in app.findall('activity') if a.get(attr('name')) == c4_name), None)
+    if c4 is None:
+        c4 = ET.SubElement(app, 'activity')
+    c4.attrib.update(activity.attrib)
+    c4.set(attr('name'), c4_name)
+    c4.set(attr('screenOrientation'), 'sensor')
+    c4_service_name = namespace + '.ConnectFourAuthorityService'
+    c4_service = next((a for a in app.findall('service') if a.get(attr('name')) == c4_service_name), None)
+    if c4_service is None:
+        c4_service = ET.SubElement(app, 'service')
+    c4_service.set(attr('name'), c4_service_name)
+    c4_service.set(attr('exported'), 'false')
+    c4_service.attrib.pop(attr('process'), None)
+    # Memory and Quiz keep their own private transport and Dart authority.
+    table_name = namespace + '.TableGameActivity'
+    table = next((a for a in app.findall('activity') if a.get(attr('name')) == table_name), None)
+    if table is None:
+        table = ET.SubElement(app, 'activity')
+    table.attrib.update(activity.attrib)
+    table.set(attr('name'), table_name)
+    table.set(attr('screenOrientation'), 'sensor')
+    table_service_name = namespace + '.TableAuthorityService'
+    table_service = next((entry for entry in app.findall('service')
+                          if entry.get(attr('name')) == table_service_name), None)
+    if table_service is None:
+        table_service = ET.SubElement(app, 'service')
+    table_service.set(attr('name'), table_service_name)
+    table_service.set(attr('exported'), 'false')
+    table_service.attrib.pop(attr('process'), None)
     main_activity = next((a for a in app.findall('activity') if (a.get(attr('name')) or '').endswith('MainActivity')), None)
     if main_activity is not None:
         main_activity.set(attr('resizeableActivity'), 'true')
@@ -132,9 +190,17 @@ def prepare(root: Path):
     gradle.write_text(text)
     target = main / 'kotlin' / Path(*namespace.split('.'))
     target.mkdir(parents=True, exist_ok=True)
-    for filename in ('LumoGameActivity.kt', 'GameEventStore.kt'):
+    for filename in ('LumoGameActivity.kt', 'GameEventStore.kt', 'CardsTableBridge.kt', 'CardsAuthorityService.kt', 'ConnectFourBridge.kt', 'ConnectFourAuthorityService.kt', 'ConnectFourGameActivity.kt', 'TableGamesBridge.kt', 'TableAuthorityService.kt', 'TableGameActivity.kt'):
         source = (root / 'tools/auto_install' / filename).read_text()
         (target / filename).write_text(re.sub(r'^package [^\n]+', f'package {namespace}', source, count=1))
+    java_target = main / 'java' / Path(*namespace.split('.'))
+    java_target.mkdir(parents=True, exist_ok=True)
+    source = (root / 'tools/auto_install/CardsAuthorityRegistry.java').read_text()
+    (java_target / 'CardsAuthorityRegistry.java').write_text(
+        re.sub(r'^package [^\n]+', f'package {namespace};', source, count=1))
+    source = (root / 'tools/auto_install/TableGameIntent.java').read_text()
+    (java_target / 'TableGameIntent.java').write_text(
+        re.sub(r'^package [^\n]+', f'package {namespace};', source, count=1))
     resources = main / 'res/values'
     resources.mkdir(parents=True, exist_ok=True)
     (resources / 'lumo_game_styles.xml').write_text('''<resources>
@@ -148,6 +214,10 @@ def prepare(root: Path):
     rules = root / 'android/app/proguard-rules.pro'
     existing = rules.read_text() if rules.exists() else ''
     required_rules = (
+        ('Memory and Quiz Godot methods are reflected in their isolated Activity.',
+         '-keep class ' + namespace + '.TableGamesHostPlugin { *; }'),
+        ('C4 Godot methods are reflected in its isolated Activity.',
+         '-keep class ' + namespace + '.ConnectFourHostPlugin { *; }'),
         ('Godot registers the host methods through reflection.',
          '-keep class ' + namespace + '.LumoHostPlugin { *; }'),
         # Godot's native library resolves Java classes and callbacks by their

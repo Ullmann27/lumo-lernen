@@ -1,0 +1,10 @@
+{
+  "action": "Remove only verified duplicate compressed tool archive from this task; retained extracted exact engine and original durable source",
+  "archive": "/tmp/lumo-release-a-20261130/production-agent/materialized/LUMO-native-tools-4.6.3-20261130.tar.gz",
+  "bytes": 81668815,
+  "sha256": "4669b7d30bb5007025075d61d892fbc6ff17297a21ef3ee922e990637c52c90a",
+  "durable_original_library_file_id": "libfile_fde3_f-1616458e89e48191bbc2dcddca4ad1aa_6ebd937ff63881919793f20afab4b8a6",
+  "retained_engine": "/tmp/lumo-release-a-20261130/production-agent/tools/native-tools/bin/Godot_v4.6.3-stable_linux.x86_64",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "other_files_deleted": []
+}

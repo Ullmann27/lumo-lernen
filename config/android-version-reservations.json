@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "checked_at": "2026-11-30T11:02:20.883846+00:00",
+  "reservations": [
+    {
+      "version": "0.15.23+2106",
+      "status": "binary_exists",
+      "gitlab_job_id": 18474700728,
+      "apk_sha256": "b89c942e50dc78cedb460bd10b9991755a921ab2894cd3270f1eb514360cc645"
+    },
+    {
+      "version": "0.15.23+2107",
+      "status": "other_candidate_artifacts_exist_job_failed",
+      "gitlab_job_id": 18476795563,
+      "gitlab_pipeline_id": 3130873866,
+      "gitlab_config_commit": "f859e34735216ed70ee181a3f4045a8ca1f4060b",
+      "native_commit": "a47b73928f46265ba3e365f7da1089c313d4b20c",
+      "archive_bytes": 742288503
+    },
+    {
+      "version": "0.15.23+2108",
+      "status": "reserved_for_consolidated_candidate",
+      "github_branch": "integration/lumo-dual-ci-20261130",
+      "gitlab_branch": "integration/lumo-gitlab-2108-20261130",
+      "binary_exists": false
+    },
+    {
+      "version": "0.15.23+2109",
+      "status": "binary_exists_candidate_not_release",
+      "github_branch": "integration/lumo-portable-apk-20261130",
+      "github_pr": 567,
+      "host_parent_commit": "b58d2fdf60d22437f9d50acccfe69a99c0cc9cd1",
+      "native_commit": "bd7f66bcf20ebe05fcdadf5e751acaf7a90785cf",
+      "native_tree": "878d95dc966481adec9500482b057a6ba2e3e234",
+      "binary_exists": true,
+      "release_accepted": false,
+      "host_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "host_tree": "5b9869f70eb80cd98208ea010d9fbdea1d6e09ec",
+      "apk_sha256": "3746b88d30ba0607ca48017aff4b63d761fa7660932f23e1550d5f91940669b2",
+      "apk_bytes": 738343334,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "pck_sha256": "a155e1b96061db709e8ec14d89d1129b23244b7084675eb3e881e311ffed52d4",
+      "pck_bytes": 479104212,
+      "independent_verification_commit": "ce7d9c862d4c95f302b268724c3c1242aeb8f8bd",
+      "android_runtime_accepted": false
+    },
+    {
+      "version": "0.15.23+2110",
+      "status": "binary_exists_candidate_not_release",
+      "github_branch": "integration/lumo-portable-apk-20261130",
+      "github_pr": 567,
+      "host_parent_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+      "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+      "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+      "binary_exists": true,
+      "release_accepted": false,
+      "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+      "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+      "apk_sha256": "1ac422aeccdff015761c9476574474da0754523b2dc188d9df31da446e99e608",
+      "apk_bytes": 738346182,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+      "pck_bytes": 479107220,
+      "signing_certificate_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702",
+      "independent_verification_commit": "4231478f1659b253d1cda8d0fe2ef79798cf8bd7",
+      "android_runtime_accepted": false,
+      "original_builder_exit_code": 1,
+      "artifact_recompiled_for_recovery": false,
+      "evidence_paths": [
+        "docs/evidence/local-apk-toolchain-20261130/independent-2109-and-reuse/2110-recovered-package/APK-VERIFICATION.json",
+        "docs/evidence/local-apk-toolchain-20261130/independent-2109-and-reuse/2110-recovered-package/BUILD-PROVENANCE.json"
+      ],
+      "metadata_corrected_at": "2026-11-30T20:37:49.279832+00:00",
+      "correction_scope": "Read back immutable original package/provenance reports; no fresh binary download, build, signature verification or Android runtime acceptance. Original whole-builder exit remains 1; valid completed packaging stage was recovered without recompilation."
+    },
+    {
+      "version": "0.15.23+2111",
+      "status": "reserved_for_integrated_test_candidate",
+      "github_branch": "integration/lumo-2111-combined-20261201",
+      "host_parent_commit": "3d1df304db6180b658028b7d9053b1953665ffe4",
+      "native_commit": "c1468c5bccabf61eae1cb50920d47f685f40180e",
+      "native_tree": "2207f7497bec6e33af7893a33787c8e0e1d451c5",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2112",
+      "status": "reserved_for_corrected_test_candidate",
+      "github_branch": "integration/lumo-star-flight-20261201",
+      "host_parent_commit": "de09c8ee6d6e725263757726c349470d15bad5bc",
+      "native_commit": "5e3e136ce99c2c44db27152b911281de4909200c",
+      "native_tree": "946525e32b9955338e0fcddd82c8b5f9b3069fc0",
+      "binary_exists": false,
+      "release_accepted": false,
+      "previous_failed_attempts": [
+        {
+          "pipeline": 3138491382,
+          "job": 18533994939,
+          "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+          "reason": "rendered pause-layout watchdog exit 124; no APK"
+        },
+        {
+          "pipeline": 3138589248,
+          "job": 18534813007,
+          "native_commit": "bf49931c0354a4b97c7b35b6dcfa682201c73cd7",
+          "reason": "compact fleet selection clipping; no APK"
+        },
+        {
+          "pipeline": 3138742587,
+          "job": 18536092201,
+          "native_commit": "fcfef4b398e876bc0c7a0805d671e46e1e1681c0",
+          "reason": "TrackActionRefresh: two tracks did not fit both actions; no APK (operator-provided job evidence)"
+        }
+      ]
+    },
+    {
+      "version": "0.15.23+2113",
+      "status": "reserved_for_release_quality_candidate_pending_2112_success_and_integration_audit",
+      "github_branch": "integration/lumo-2113-release-candidate-20261201",
+      "host_parent_commit": "057d4466e83ab8bd8a057c00f7d2a7ea9b1ef6f0",
+      "native_commit": "5e3e136ce99c2c44db27152b911281de4909200c",
+      "native_tree": "946525e32b9955338e0fcddd82c8b5f9b3069fc0",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2114",
+      "status": "reserved_for_internal_learning_visual_diagnostic",
+      "github_branch": "feature/lumo-live-learning-visuals-20261202",
+      "host_parent_commit": "e5f83b765201b5a559918a11ec2b0e1d0f9c921a",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2115",
+      "status": "reserved_for_internal_learning_way_diagnostic",
+      "github_branch": "feature/lumo-zeig-mir-deinen-weg-20261202",
+      "host_parent_commit": "b7fb569a1d95a7b7ac593b78c08581c405619c85",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2116",
+      "status": "ci_package_verified",
+      "github_branch": "integration/lumo-lernobjekte-2116",
+      "host_parent_commit": "4886190a3bd461d5a3d5eb92ea7661877b189aa0",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": true,
+      "release_accepted": false,
+      "gitlab_job_id": 18559110082,
+      "apk_sha256": "6807b5ca0df579e065eeb56f6fc56f22f775c0a7878433b0c2a11ef62c015651",
+      "apk_bytes": 739901884
+    },
+    {
+      "version": "0.15.23+2117",
+      "status": "ci_package_verified",
+      "github_branch": "feature/lumo-echtzeit-nachhilfe",
+      "host_parent_commit": "9d59d0852ed1e8e26f18f38908e9803c9a369c79",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": true,
+      "release_accepted": false,
+      "gitlab_job_id": 18563407275,
+      "apk_sha256": "b8bb2eb75b7735974925801a2d6647ac18d55d5a71489b8126ad3ec2935bb538",
+      "apk_bytes": 740723578
+    },
+    {
+      "version": "0.15.23+2118",
+      "status": "flutter_validation_failed",
+      "github_branch": "feature/lumo-tafel-aktuelle-aufgabe",
+      "host_parent_commit": "7e6bd53c5e8331109d11cdf1924858eb45b7a58e",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_pipeline_id": 3142823248,
+      "gitlab_job_id": 18566902410
+    },
+    {
+      "version": "0.15.23+2119",
+      "status": "reserved_for_workshop_direction_and_child_paced_answer",
+      "github_branch": "feature/lumo-tafel-aktuelle-aufgabe",
+      "host_parent_commit": "b97b4cf79480550cc60727f3549836099cd3aaf0",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2120",
+      "status": "reserved_for_kugelwerkstatt_tutor_hint_regression",
+      "github_branch": "fix/lumo-kugelwerkstatt-2120-20261202",
+      "host_parent_commit": "00b2f239ce77553bc42dbe78cd3ea32c542a4c47",
+      "native_commit": "55330e74de6d295d10fa3b9c95820cd37876489e",
+      "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
+      "binary_exists": false,
+      "release_accepted": false
+    }
+  ],
+  "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
+  "live_check": {
+    "github_parallel_branch": "integration/lumo-local-apk-final-20261130",
+    "github_parallel_commit": "a834dc6d143f4890c7716a3dfc3185649a8e9687",
+    "github_parallel_version": "0.15.23+2109",
+    "github_parallel_apk_independently_verified": true,
+    "github_branch_refs_read": 897,
+    "github_2110_branch_matches": 0,
+    "github_latest_runs": [
+      46401951620,
+      46396618101,
+      46396617854,
+      46396617663
+    ],
+    "gitlab_project_id": 88341389,
+    "gitlab_latest_pipeline": 3131195848,
+    "gitlab_2110_branch_matches": 0,
+    "gitlab_recent_branch_count": 11,
+    "gitlab_latest_configuration_commit": "c94eefab771a4790856856213d74744a352cc219",
+    "gitlab_canonical_host_commit": "7861021b824f32a08d7e2fecbfb9fea4adf65432",
+    "gitlab_canonical_host_version": "0.15.23+2108",
+    "gitlab_configuration_pubspec_version": "0.15.23+2107",
+    "scope": "All GitHub branch refs, current open pull requests and active host pubspec files, current releases and workflow runs, all eleven GitLab branches dated 20261130, latest pipelines and explicit 2110 branch search. Independent local 2109 binary verification is recorded separately. This is a package-specific reservation, not Android runtime or full release acceptance."
+  },
+  "current_candidate_check": {
+    "date": "2026-12-01",
+    "github_branch_search_2113": [],
+    "gitlab_branch_search_2113": [],
+    "previous_2111_and_2112_preserved": true,
+    "scope": "Reservation; recent release list and exact branch search checked; final all-branch audit, device and provider gates pending. No automatic 2113 launch."
+  }
+}

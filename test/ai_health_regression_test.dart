@@ -4,8 +4,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/lumo_ai_proxy_client.dart';
 
+import 'support/authorized_loopback_transport.dart';
+
 void main() {
-  test('Health only confirms AI after a successful upstream request', () async {
+  authorizedLoopbackTest(
+      'Health only confirms AI after a successful upstream request', () async {
     var payload = <String, Object?>{};
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((request) {

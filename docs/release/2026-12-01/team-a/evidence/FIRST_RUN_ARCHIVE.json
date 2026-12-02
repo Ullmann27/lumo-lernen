@@ -1,0 +1,118 @@
+{
+  "archive": "flutter-first-run-and-harness-diagnosis.tar.gz",
+  "bytes": 244653,
+  "sha256": "97b9926f5b806b7f375f54ce00011f15dd7e42bece73707c8b43a89fc949d575",
+  "file_count": 27,
+  "all_members_roundtrip_verified": true,
+  "scope": "Original logs, source manifests, diagnostic harness and first targeted correction run. PNG render files are excluded and are not represented as Android captures.",
+  "members": {
+    "android-agent/flutter-run-diagnosis/frontend_exit_probe_v2.dart": {
+      "bytes": 4785,
+      "sha256": "69724dce7b25415fd184d00daa4d85339f25a6d636e7ec43dd5570afdd33833e"
+    },
+    "root-evidence/dart-startup/output.log": {
+      "bytes": 21,
+      "sha256": "23ebaa756bdccb0e8d1c2c12e1c59e3408c24d620bc6bd0c5ca21bf1ccd8860d"
+    },
+    "root-evidence/dart-startup/probe.dart": {
+      "bytes": 47,
+      "sha256": "b20991eeda76f82c1d3e002b2ec213b9c55daeadecb84e69f0de3e92b1b70fba"
+    },
+    "root-evidence/dart-startup/receipt.json": {
+      "bytes": 1605,
+      "sha256": "bedb8b1fd6a8e10d1369cec2483197a36cb473a50a6e4a8600be21c66ea17bf3"
+    },
+    "root-evidence/hub-trace/diagnostic-source.dart": {
+      "bytes": 6581,
+      "sha256": "a223b6dd23757f688e5040d01435e0bdbcf761a4ed63b841570d00b252116aaf"
+    },
+    "root-evidence/hub-trace/flutter-machine.jsonl": {
+      "bytes": 6025,
+      "sha256": "7e9e218b03dd898190f9b2ef1a22363a30ff1cde4f5033f9356bbeea9a12a602"
+    },
+    "root-evidence/hub-trace/flutter-offstage-machine.jsonl": {
+      "bytes": 6093,
+      "sha256": "2acc69b0aafd81b1357b95b6c04cf221f4e8e601f139b126356c88648278c9e1"
+    },
+    "root-evidence/hub-trace/original-sha256.txt": {
+      "bytes": 65,
+      "sha256": "9ad3fe206d1df7b8a5642cb3337bc3075b4b248407118d5d2422dcb5951a2e64"
+    },
+    "root-evidence/hub-trace/original.dart": {
+      "bytes": 5911,
+      "sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf"
+    },
+    "root-evidence/integrated-flutter-test-files.json": {
+      "bytes": 2292,
+      "sha256": "8e5d3afed36e449cffb7e2e043b036b504d2ed98ea573b1e263d3e3967fe4cfc"
+    },
+    "root-evidence/pub-resolution/network-probe.json": {
+      "bytes": 1300,
+      "sha256": "762123a31225775b6a06ee378ed22d4ddfe13d8b8f48cb1d7270e3353b101557"
+    },
+    "root-evidence/pub-resolution/pub-get.log": {
+      "bytes": 2738,
+      "sha256": "f879dc674be8ef500f9fec7d7466c4231a711941e2eeae5e5d0c9a725d544d86"
+    },
+    "root-evidence/pub-resolution/receipt.json": {
+      "bytes": 696,
+      "sha256": "23f47b1a354edadfec4918ddd96873817ec8ed78ba63ccea573c4cbe8da53be0"
+    },
+    "root-evidence/run-01-combined/execution.json": {
+      "bytes": 9195,
+      "sha256": "84363ceabfe9fd69956e33901a78cfb45c304b4b0111dd15b7476ac0ba0f7156"
+    },
+    "root-evidence/run-01-combined/flutter-machine.jsonl": {
+      "bytes": 434573,
+      "sha256": "818dbf5045b16254bd5ee5e4cd74f51c1650b651c831d248d5abc001f5501c77"
+    },
+    "root-evidence/run-01-combined/frontend/frontend-112-XBSWMR/events.jsonl": {
+      "bytes": 1076,
+      "sha256": "a067b210e16f565902edb133d5731afa874234bf00e648f68c02d74eab9e43e6"
+    },
+    "root-evidence/run-01-combined/resources.jsonl": {
+      "bytes": 22294,
+      "sha256": "781d52847e8794bf780b58e18fbc83dce909d682d38f5a75a5520ce46ebf26bb"
+    },
+    "root-evidence/run-01-combined/source-before.json": {
+      "bytes": 227164,
+      "sha256": "02d818d4e15550d21bb8b027369b4b31d87259d5a860ee5842b307aefd277548"
+    },
+    "root-evidence/run-02-hub-diagnosis/execution.json": {
+      "bytes": 2789,
+      "sha256": "455bd6bea345f761855565a810c26283809f7c60cccc1ee70c21d966951aade2"
+    },
+    "root-evidence/run-02-hub-diagnosis/flutter-machine.jsonl": {
+      "bytes": 4186,
+      "sha256": "b5d8543f9827d45d8071ba2840e7da18dfa3210e3714cae9f677e550bce056c1"
+    },
+    "root-evidence/run-02-hub-diagnosis/frontend/frontend-68-EMTRVF/events.jsonl": {
+      "bytes": 1069,
+      "sha256": "4f73bee9631afd2d0c68a6e9edfb133484ccb182ebb3845f4b7107e4a52d4222"
+    },
+    "root-evidence/run-02-hub-diagnosis/resources.jsonl": {
+      "bytes": 1616,
+      "sha256": "7eeee6f6f67f970abb4d5cbf574504d4a2219974d47db8a44ff26638cd70d741"
+    },
+    "root-evidence/run-02-hub-diagnosis/source-before.json": {
+      "bytes": 227164,
+      "sha256": "02d818d4e15550d21bb8b027369b4b31d87259d5a860ee5842b307aefd277548"
+    },
+    "root-evidence/run_integrated_flutter.py": {
+      "bytes": 11997,
+      "sha256": "7f4d9e54308592f417570150487800a35ee40556e71b8e1925b20e675b304fee"
+    },
+    "root-evidence/targeted-harness-corrections/flutter-machine.jsonl": {
+      "bytes": 12134,
+      "sha256": "c0328964b3c05823b67c7ced2a5b9b52237993f2a554ada7cdc24ee390671a02"
+    },
+    "root-evidence/targeted-harness-corrections/receipt.json": {
+      "bytes": 1578,
+      "sha256": "e89e9eb3d29e83c11b207664f7df2498b51be1c6f1064770da70c9ff352cb73e"
+    },
+    "root-evidence/targeted-harness-corrections/working-diff.patch": {
+      "bytes": 2214,
+      "sha256": "4183b6fc05bad3a1d9b5c950024afb56a80eba0e3bd5d66ba6b2a10d5af085d8"
+    }
+  }
+}

@@ -1,0 +1,737 @@
+00:00 +0: loading test/achievement_flow_test.dart
+00:00 +0: test/achievement_flow_test.dart: (setUpAll)
+00:00 +0: test/achievement_flow_test.dart: a real recorded answer unlocks and double-claim pays once without game inflation
+00:00 +1: test/achievement_flow_test.dart: global legacy balance never unlocks a childs stars badge, owned credits do
+00:00 +2: test/adaptive_task_help_test.dart: third help uses the actual ten bridge without supplying the result
+00:00 +3: test/achievement_flow_test.dart: wrong practice is a learning day but never a solved-task achievement
+00:00 +4: test/adaptive_task_help_test.dart: subtraction bridge takes away exactly the requested quantity
+00:01 +5: test/achievement_flow_test.dart: failed wallet write remains unclaimed, retry pays exactly once
+00:01 +7: test/adaptive_task_help_test.dart: repeated wrong answers change the unchanged local explanation
+00:01 +8: test/achievement_flow_test.dart: process loss after wallet commit is reconciled on restart without a second payout
+00:01 +14: test/achievement_flow_test.dart: a negative native commit with a visible memory receipt still requires positive retry
+00:01 +15: test/achievement_flow_test.dart: a claim settling during A-to-B hides A immediately and only A owns its receipt
+00:01 +16: test/achievement_flow_test.dart: delegator refuses locked achievements and receipts for another child
+00:01 +17: test/achievement_flow_test.dart: existing 150-star catalog bonus is paid in full with a stable profile receipt
+00:01 +18: test/achievement_flow_test.dart: actual AppState mission hooks respect preceding wrong=false
+00:01 +19: test/achievement_flow_test.dart: actual AppState mission hooks respect preceding wrong=true
+00:01 +20: test/achievement_flow_test.dart: achievement storage failure never retries or doubles the canonical school answer
+00:01 +21: test/achievement_flow_test.dart: accepted participation keeps its captured owner across profile change
+00:01 +22: test/achievement_flow_test.dart: real wall waits for storage, blocks double taps, and shows durable claimed state
+00:06 +30: test/achievement_flow_test.dart: actual LIVE speech callback unlocks only after a real result, not on opening
+00:08 +31: test/achievement_flow_test.dart: all four actual quests reach the saved completion hook through their real answers
+00:25 +53: test/design/all_learning_module_routes_test.dart: m1_plus10 opens its real module through academy navigation
+00:25 +54: test/design/all_learning_module_routes_test.dart: m1_minus10 opens its real module through academy navigation
+00:29 +55: test/design/all_learning_module_routes_test.dart: m1_formen opens its real module through academy navigation
+00:38 +56: test/design/all_learning_module_routes_test.dart: s1_tiere opens its real module through academy navigation
+00:41 +57 ~6: test/design/all_learning_module_routes_test.dart: m2_zahlen100 opens its real module through academy navigation
+00:43 +58 ~6: test/design/all_learning_module_routes_test.dart: m2_einmaleins opens its real module through academy navigation
+00:45 +59 ~6: test/design/honest_practice_capture_test.dart: help after a mistake, the similar task and the summary
+01:25 +65 ~6: test/design/all_learning_module_routes_test.dart: s2_wetter opens its real module through academy navigation
+01:26 +66 ~6: test/design/honest_practice_capture_test.dart: topic tiles say "Am Anfang", "In Übung" or "Sicher"
+01:27 +67 ~6: test/design/all_learning_module_routes_test.dart: s2_verkehr opens its real module through academy navigation
+01:28 +68 ~6: test/design/all_learning_module_routes_test.dart: m3_einmaleins_voll opens its real module through academy navigation
+01:30 +69 ~6: test/design/all_learning_module_routes_test.dart: d3_wortarten opens its real module through academy navigation
+01:32 +70 ~6: test/design/learning_adventure_layout_test.dart: m1_plus10 short landscape shows the task and every answer
+01:36 +73 ~6: test/design/all_learning_module_routes_test.dart: s1_farben opens its real module through academy navigation
+01:37 +75 ~6: test/design/learning_adventure_layout_test.dart: m1_plus10 phone visible answers and complete Lumo
+01:38 +76 ~6: test/design/learning_adventure_layout_test.dart: m1_plus10 phone-safe visible answers and complete Lumo
+01:39 +77 ~6: test/design/lumo_1992_modern_worlds_capture_test.dart: (setUpAll)
+01:39 +77 ~6: test/design/learning_adventure_layout_test.dart: m1_plus10 fold visible answers and complete Lumo
+01:40 +78 ~6: test/design/lumo_1992_modern_worlds_capture_test.dart: Magic, Mirror and Quest use real premium graphics on fold-cover
+01:41 +80 ~6: test/design/learning_adventure_layout_test.dart: m1_plus10 large text keeps all generated controls reachable
+01:41 +81 ~6: test/design/lumo_1992_modern_worlds_capture_test.dart: Magic, Mirror and Quest use real premium graphics on phone
+01:42 +82 ~6: test/design/learning_adventure_layout_test.dart: m1_minus10 short landscape shows the task and every answer
+01:42 +83 ~6: test/design/lumo_1992_modern_worlds_capture_test.dart: Magic, Mirror and Quest use real premium graphics on fold-open
+01:43 +84 ~6: test/design/learning_adventure_layout_test.dart: m1_minus10 large text landscape keeps answers reachable
+01:43 +85 ~6: test/design/learning_adventure_layout_test.dart: m1_minus10 phone visible answers and complete Lumo
+01:44 +86 ~6: test/design/learning_adventure_layout_test.dart: m1_minus10 phone-safe visible answers and complete Lumo
+01:45 +87 ~6: test/design/learning_adventure_layout_test.dart: m1_minus10 fold visible answers and complete Lumo
+01:46 +88 ~6: test/design/lumo_active_help_runtime_test.dart: real Plus help offer is usable at phone
+01:52 +101 ~6: test/design/learning_adventure_layout_test.dart: m1_formen phone-safe visible answers and complete Lumo
+01:53 +102 ~6: test/design/lumo_active_help_runtime_test.dart: real Plus help offer is usable at fold-outer
+01:56 +109 ~6: test/design/learning_adventure_layout_test.dart: m2_uhr phone-safe visible answers and complete Lumo
+01:56 +110 ~6: test/design/lumo_active_help_runtime_test.dart: real Plus help offer is usable at fold-inner
+01:58 +114 ~6: test/design/learning_adventure_layout_test.dart: Plus with eight or nine apples keeps every answer above the navigation
+02:09 +120 ~6: test/design/learning_adventure_layout_test.dart: visible Plus quantities equal the actual sum, without emoji
+02:09 +121 ~6: test/design/learning_adventure_layout_test.dart: Minus all 3 objects fit phone-safe
+02:10 +122 ~6: test/design/lumo_agent_hologlass_layout_test.dart: local helper fits phone, small cover and Fold with parents access
+02:14 +130 ~6: test/design/learning_adventure_layout_test.dart: Minus all 7 objects fit phone-safe
+02:14 +131 ~6: test/design/lumo_agent_hologlass_layout_test.dart: online status requires a verified reply: false
+02:16 +133 ~6: test/design/learning_adventure_layout_test.dart: Minus all 8 objects fit phone-safe
+02:16 +134 ~6: test/design/lumo_agent_hologlass_layout_test.dart: online status requires a verified reply: true
+02:16 +136 ~6: test/design/learning_adventure_layout_test.dart: Minus all 9 objects fit phone-safe
+02:17 +137 ~6: test/design/learning_adventure_layout_test.dart: Minus all 9 objects fit fold-safe
+02:17 +138 ~6: test/design/learning_adventure_layout_test.dart: Minus all 10 objects fit phone-safe
+02:18 +139 ~6: test/design/lumo_companion_runtime_capture_test.dart: (setUpAll)
+02:18 +139 ~6: test/design/learning_adventure_layout_test.dart: Minus all 10 objects fit fold-safe
+02:18 +140 ~8: test/design/learning_adventure_layout_test.dart: Zahlen counts all 1 points in phone-safe
+02:19 +141 ~8: test/design/learning_adventure_layout_test.dart: Zahlen counts all 2 points in phone-safe
+02:19 +142 ~8: test/design/learning_adventure_layout_test.dart: Zahlen counts all 3 points in phone-safe
+02:19 +143 ~8: test/design/learning_adventure_layout_test.dart: Zahlen counts all 4 points in phone-safe
+02:20 +144 ~8: test/design/learning_adventure_layout_test.dart: Zahlen counts all 5 points in phone-safe
+02:20 +145 ~44: test/design/learning_adventure_layout_test.dart: Zahlen counts all 6 points in phone-safe
+02:21 +146 ~44: test/design/learning_adventure_layout_test.dart: Zahlen counts all 7 points in phone-safe
+02:21 +147 ~44: test/design/learning_adventure_layout_test.dart: Zahlen counts all 8 points in phone-safe
+02:22 +148 ~44: test/design/learning_adventure_layout_test.dart: Zahlen counts all 9 points in phone-safe
+02:22 +149 ~44: test/design/learning_adventure_layout_test.dart: Zahlen counts all 10 points in phone-safe
+02:22 +150 ~47: test/design/learning_adventure_layout_test.dart: Zahlen successor of 0 in phone-safe
+02:23 +151 ~47: test/design/learning_adventure_layout_test.dart: Zahlen successor of 8 in phone-safe
+02:23 +152 ~47: test/design/learning_adventure_layout_test.dart: Zahlen successor of 9 in phone-safe
+02:24 +153 ~47: test/design/learning_adventure_layout_test.dart: Zahlen compares only 1 and 10 in phone-safe
+02:24 +154 ~47: test/design/learning_adventure_layout_test.dart: Zahlen counts all 1 points in fold-safe
+02:24 +155 ~47: test/design/lumo_story_actual_reader_visual_test.dart: story creation shows a saved-stories entry on the phone
+02:27 +163 ~47: test/design/learning_adventure_layout_test.dart: Zahlen counts all 9 points in fold-safe
+02:27 +164 ~47: test/design/lumo_story_actual_reader_visual_test.dart: real story text is visible before illustration on cover and Fold
+02:28 +167 ~47: test/design/learning_adventure_layout_test.dart: Zahlen successor of 8 in fold-safe
+02:28 +168 ~47: test/design/learning_adventure_layout_test.dart: Zahlen successor of 9 in fold-safe
+02:29 +169 ~47: test/design/learning_adventure_layout_test.dart: Zahlen compares only 1 and 10 in fold-safe
+02:29 +170 ~47: test/design/learning_adventure_layout_test.dart: Minus preserves every object and precisely the removed amount
+02:30 +171 ~47: test/design/lumo_tutor_brain_capture_test.dart: (setUpAll)
+02:30 +171 ~47: test/design/learning_adventure_layout_test.dart: real success reacts only after durable saving completes
+02:32 +172 ~47: test/design/lumo_tutor_brain_capture_test.dart: real home daily plan opens real task and workshop: phone
+02:37 +173 ~47: test/design/story_library_visual_test.dart: library real runtime phone and Fold
+02:38 +174 ~47: test/design/lumo_tutor_brain_capture_test.dart: real home daily plan opens real task and workshop: small-large-text
+02:41 +179 ~47: test/fox_living/lumo_fox_mesh_test.dart: no tearing where Lumo is visible, in every living state
+stretch report: greet 1.32, listen 1.55, think 1.25, explain 1.26, demonstrate 1.39, encourage 1.53, approve 1.13, idea 1.51, celebrate 1.34, pause 1.24, wait 1.12
+02:42 +180 ~47: test/design/lumo_tutor_brain_capture_test.dart: real home daily plan opens real task and workshop: fold-open
+02:44 +182 ~47: test/design/lumo_tutor_brain_capture_test.dart: (tearDownAll)
+02:44 +182 ~47: test/fox_living/lumo_living_capture_test.dart: every living state renders from the original poses
+02:50 +189 ~48: test/fox_stage/lumo_actor_stage_test.dart: läuft hin, zeigt mit Blase und läuft zurück (360×800)
+02:50 +190 ~48: test/fox_living/lumo_living_capture_test.dart: a blink closes both eyes with the original lids
+02:53 +197 ~48: test/fox_stage/lumo_stage_lesson_test.dart: (setUpAll)
+02:53 +197 ~48: test/fox_stage/lumo_stage_lesson_test.dart: „Hilf mir“: Lumo läuft zur Aufgabe und zurück (phone-360)
+03:00 +199 ~48: test/fox_stage/lumo_tutoring_hour_test.dart: Nachhilfestunde führt durch Aufwärmen, Erklären und Üben
+DEBUG Gemeinsam üben [Aufgabe 4 / 8] 0
+DEBUG Gemeinsam üben [Aufgabe 5 / 8] 0
+DEBUG Allein üben [Aufgabe 6 / 8] 0
+03:04 +200 ~48: test/fox_stage/lumo_tutoring_hour_test.dart: Nachhilfestunde führt durch Aufwärmen, Erklären und Üben
+03:05 +201 ~48: test/fox_stage/lumo_stage_lesson_test.dart: „Hilf mir“: Lumo läuft zur Aufgabe und zurück (phone-412)
+03:09 +202 ~48: test/games/flame_question_coach_test.dart: Flame question confirms a card before the existing answer check
+03:11 +203 ~48: test/fox_stage/lumo_stage_lesson_test.dart: „Hilf mir“: Lumo läuft zur Aufgabe und zurück (fold-open)
+03:14 +205 ~48: test/fox_stage/lumo_stage_lesson_test.dart: Antwort antippen bricht Lumos Weg ab und wird gewertet
+03:16 +206 ~48: test/games/learning_question_coach_lifecycle_test.dart: Stop removes the candidate and invalidates an old confirmation callback
+03:17 +209 ~48: test/fox_stage/lumo_stage_lesson_test.dart: „Frag Lumo“: Lumo hört zu und läuft bei „Hilf mir“ hin
+03:19 +212 ~48: test/games/learning_question_coach_lifecycle_test.dart: pause clears the scope and queued work; resume does not revive the candidate
+03:19 +213 ~48: test/fox_stage/lumo_stage_lesson_test.dart: „Frag Lumo“: eine gesagte Zahl wird nur vorgeschlagen
+03:20 +217 ~48: test/fox_stage/lumo_stage_lesson_test.dart: (tearDownAll)
+03:21 +217 ~48: test/games/mini_game_audio_owner_regression_test.dart: mini-game stop preserves a newer audio owner
+03:24 +218 ~48: test/games/mini_games_flow_test.dart: existing route 42 confirms every task and saves one original reward
+03:31 +224 ~48: test/games/star_trail_visual_test.dart: Sternenpfad original Lumo and play on phone 360x800
+03:34 +225 ~48: test/games/mini_games_flow_test.dart: existing route 7 confirms every task and saves one original reward
+03:36 +228 ~48: test/games/star_trail_visual_test.dart: Completed route credits five child stars exactly once per visit
+05:19 +229 ~48: test/games/mini_games_flow_test.dart: existing route 2 confirms every task and saves one original reward
+05:24 +230 ~48: test/home_hero_accessibility_test.dart: Home keeps the complete fox and welcome at 840.0 / 1.0
+05:26 +231 ~48: test/games/mini_games_flow_test.dart: existing route 25 confirms every task and saves one original reward
+05:27 +234 ~48: test/games/mini_games_flow_test.dart: existing route 13 confirms every task and saves one original reward
+05:34 +235 ~48: test/home_modern_worlds_integration_test.dart: Mirror studio opens directly from compact discovery
+05:36 +237 ~48: test/home_modern_worlds_integration_test.dart: Cosmos opens from Fold discovery without changing school grade
+05:38 +238 ~48: test/home_modern_worlds_integration_test.dart: Magic hub keeps all premium worlds on a readable 1992 scene
+05:39 +239 ~48: test/intelligence/live_alternative_scene_test.dart: failed first scene, actual alternative and fresh independent transfer survive restart
+LumoSound: SoundEffect.click skipped (MissingPluginException(No implementation found for method create on channel xyz.luan/audioplayers))
+LumoSound: SoundEffect.win skipped (MissingPluginException(No implementation found for method create on channel xyz.luan/audioplayers))
+05:45 +242 ~48: test/intelligence/transfer_help_route_test.dart: help during construction via companion remains assisted
+05:51 +243 ~48: test/iq/nextgen_thinking_flow_test.dart: all 50 cognitive answers survive failed save and retry once
+05:59 +245 ~48: test/learning/core_conversation_route_test.dart: actual Core header dialog retains current task and permitted help
+06:07 +253 ~48: test/learning/cross_grade_contract_test.dart: voice proposals require child confirmation and preserve grades
+06:12 +255 ~48: test/learning/core_conversation_route_test.dart: saved chat achievement keeps the owned dialog with animations enabled
+06:15 +256 ~48: test/learning/cross_grade_contract_test.dart: help repeat slower stop use current object and task scopes
+06:17 +258 ~48: test/learning/core_conversation_route_test.dart: task replacement retires the old dialog and its entry owner
+06:19 +260 ~48: test/learning/data_chart_workbench_flow_test.dart: grade 2 uses both formats and orientations with real data and zeros
+06:20 +261 ~48: test/learning/core_conversation_route_test.dart: actual Core and own dialog survive the shell width breakpoint
+06:21 +263 ~48: test/learning/data_chart_workbench_flow_test.dart: Fold cover reaches the real grade 1 lesson from mathematics
+06:25 +265 ~48: test/learning/core_conversation_route_test.dart: wide Core companion questions and menu use the current owner
+06:26 +266 ~48: test/learning/data_chart_workbench_flow_test.dart: grade 1 independent transfer follows guided repair and logs only submitted choices
+06:29 +269 ~48: test/learning/core_conversation_route_test.dart: pause and resume while menu closes retire its pending action
+06:29 +270 ~48: test/learning/data_chart_workbench_flow_test.dart: Fold cover reaches the real grade 2 lesson from mathematics
+06:29 +271 ~48: test/learning/data_chart_workbench_flow_test.dart: grade 2 independent transfer follows guided repair and logs only submitted choices
+06:32 +272 ~48: test/learning/honest_practice_flow_test.dart: 1 · independent means first try without help right on the first try is solved alone
+06:35 +273 ~48: test/learning/lab_conversation_return_test.dart: visible lab resume rebinds without a resize
+06:36 +274 ~48: test/learning/honest_practice_flow_test.dart: 1 · independent means first try without help right after one wrong pick is solved together, not alone
+06:37 +275 ~48: test/learning/lab_conversation_return_test.dart: own conversation return rebinds visible model (permission interruption: false)
+06:40 +279 ~48: test/learning/honest_practice_flow_test.dart: 2 · help that fits the mistake the sign tip appears only for the opposite operation
+06:41 +280 ~48: test/learning/lab_conversation_return_test.dart: own conversation return rebinds visible model (permission interruption: true)
+06:43 +282 ~48: test/learning/honest_practice_flow_test.dart: 3 · mistakes come back as a similar task the twin returns two tasks later, past the no-repeat guard
+06:45 +283 ~48: test/learning/lab_native_entry_test.dart: bridge: visible native entry preserves the exact task
+06:48 +284 ~48: test/learning/honest_practice_flow_test.dart: 3 · mistakes come back as a similar task a twin that fails again is solved together, not queued again
+06:48 +285 ~48: test/learning/lab_native_entry_test.dart: word: visible native entry preserves the exact task
+06:48 +286 ~48: test/learning/honest_practice_flow_test.dart: 3 · mistakes come back as a similar task the session grows by at most two tasks for waiting twins
+06:52 +290 ~48: test/learning/lab_native_entry_test.dart: pattern: visible native entry preserves the exact task
+06:52 +291 ~48: test/learning/honest_practice_flow_test.dart: 5 · tests and schoolwork LumoSessionKind.test: one try, no star loss, and the reason why
+06:52 +292 ~48: test/learning/lab_native_entry_test.dart: native return before resume keeps an ungraded recall candidate
+06:56 +295 ~48: test/learning/honest_practice_flow_test.dart: 7 · length, rounds and reading aloud quick practice in grade 2 has 8 tasks
+06:56 +296 ~48: test/learning/lab_native_entry_test.dart: native pattern proposal cannot move the hidden step or survive Stop
+07:04 +297 ~48: test/learning/honest_practice_flow_test.dart: 7 · length, rounds and reading aloud quick practice in grade 3 has 10 tasks
+07:05 +298 ~48: test/learning/honest_practice_flow_test.dart: 7 · length, rounds and reading aloud quick practice in grade 4 has 10 tasks
+07:08 +302 ~48: test/learning/honest_practice_flow_test.dart: 7 · length, rounds and reading aloud schoolwork runs in rounds of ten and resumes at the round
+07:11 +303 ~48: test/learning/honest_practice_flow_test.dart: 7 · length, rounds and reading aloud grade 1 hears each new task when the voice is on
+07:11 +304 ~48: test/learning/learning_content_commands_test.dart: spoken proposal is editable and never grades itself
+07:16 +310 ~48: test/learning/learning_voice_owner_test.dart: adaptive stop cannot stop a newer voice owner
+07:19 +312 ~48: test/learning/learning_content_commands_test.dart: task switch retires an old proposal without a learning error
+07:19 +313 ~48: test/learning/learning_voice_owner_test.dart: adaptive pause cannot stop a newer voice owner
+07:20 +314 ~48: test/learning/learning_content_commands_test.dart: trying alone after a hint retains assisted evidence
+07:20 +315 ~48: test/learning/learning_voice_owner_test.dart: adaptive dispose cannot stop a newer voice owner
+07:21 +316 ~48: test/learning/learning_content_commands_test.dart: assessment mode keeps its no-help boundary
+07:21 +317 ~48: test/learning/learning_voice_owner_test.dart: adaptive stop cancels its own pending transport
+07:22 +319 ~48: test/learning/learning_content_commands_test.dart: adaptive pause and route overlay retire proposals and keep the task
+07:23 +320 ~48: test/learning/learning_voice_owner_test.dart: guided stop cannot stop a newer voice owner
+07:23 +321 ~48: test/learning/learning_voice_owner_test.dart: guided pause cannot stop a newer voice owner
+07:24 +322 ~48: test/learning/learning_voice_owner_test.dart: guided dispose cannot stop a newer voice owner
+07:24 +323 ~48: test/learning/learning_voice_owner_test.dart: guided stop cancels its own pending transport
+07:25 +324 ~48: test/learning/learning_voice_owner_test.dart: guided delayed stop cannot restart speech over a newer owner
+07:25 +325 ~48: test/learning/learning_voice_owner_test.dart: guided delayed stop cannot restart syllables over a newer owner
+07:26 +326 ~48: test/learning/learning_voice_owner_test.dart: adaptive delayed preparation cannot replace a newer owner
+07:27 +327 ~48: test/learning/learning_workshop_tutor_test.dart: opening is silent, original Baby is visible and calm mode is static
+07:29 +329 ~48: test/learning/learning_voice_owner_test.dart: Banane keeps real segment events and a request-local slow rate
+07:29 +330 ~48: test/learning/learning_workshop_tutor_test.dart: read, pause, repeat and a new step retire only page audio
+07:30 +332 ~48: test/learning/learning_workshop_tutor_test.dart: background and covering route pause without automatic replay
+07:32 +333 ~48: test/learning/lumo_tutor_hint_hologlass_test.dart: Lumo tutor uses dark readable glass and transparent original art
+07:33 +335 ~48: test/learning/learning_workshop_tutor_test.dart: revoking voice preference stops reading and never replays
+07:33 +337 ~48: test/learning/learning_workshop_tutor_test.dart: missing offline clip keeps the authored explanation readable
+07:34 +338 ~48: test/learning/learning_workshop_tutor_test.dart: closing old guide preserves a newer audio owner
+07:35 +339 ~48: test/learning/learning_workshop_tutor_test.dart: tutor controls fit Size(320.0, 740.0), text scale 2.0
+07:35 +340 ~48: test/learning/learning_workshop_tutor_test.dart: tutor controls fit Size(840.0, 720.0), text scale 1.0
+07:35 +341 ~48: test/learning/module_coach_confirmation_test.dart: d2_artikel: pause, resize and overlay retain task and reject old confirmation
+07:41 +343 ~48: test/learning/module_frame_practical_links_test.dart: method help records assistance through the real module scope
+07:44 +345 ~48: test/learning/module_coach_confirmation_test.dart: m1_plus10: pause, resize and overlay retain task and reject old confirmation
+07:46 +346 ~48: test/learning/module_frame_practical_links_test.dart: practical cards open existing exact practice and protected journal
+07:47 +347 ~48: test/learning/module_coach_confirmation_test.dart: m1_plus10: unverified 3D context gives real local help without false scene
+07:49 +348 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own lab conversation keeps the stopped task and explains why two
+08:34 +351 ~48: test/learning/remaining_native_entry_test.dart: photo: real native entry preserves exact task through pause and return
+08:35 +352 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own conversation completion preserves a newer voice request
+08:36 +353 ~48: test/learning/remaining_native_entry_test.dart: photo: stopped or replaced proposal cannot use an old confirm callback
+08:37 +354 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own lab conversation rejects late reply after foreign route
+08:38 +356 ~48: test/learning/remaining_native_entry_test.dart: story: stopped or replaced proposal cannot use an old confirm callback
+08:39 +357 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own lab conversation rejects late reply after pause
+08:40 +359 ~48: test/learning/remaining_native_entry_test.dart: mini: stopped or replaced proposal cannot use an old confirm callback
+08:40 +360 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own lab conversation rejects late reply after profile
+08:42 +361 ~48: test/learning/nextgen_lab_bus_integration_test.dart: own lab conversation rejects late reply after dispose
+08:44 +362 ~48: test/learning_modules/artikel_help_scope_test.dart: Der/Die/Das: Hinweise beziehen sich auf das aktive Wort und vergeben keine Punkte
+08:47 +364 ~48: test/learning/nextgen_lab_bus_integration_test.dart: lab proposal needs confirmation and stop discards its candidate
+08:48 +365 ~48: test/learning_modules/artikel_help_scope_test.dart: Der/Die/Das: Profilwechsel entfernt den Hilfekontext
+08:48 +366 ~48: test/learning/nextgen_lab_bus_integration_test.dart: reopening the lab restores its saved model without new rewards
+08:50 +367 ~48: test/learning_modules/plus_bis_10_companion_test.dart: (setUpAll)
+08:50 +367 ~48: test/learning_modules/plus_bis_10_companion_test.dart: two real wrong taps offer help without explaining before acceptance
+08:55 +369 ~48: test/learning_selection_integration_test.dart: Woerter lesen stays a reading lesson after the finite bank repeats
+08:56 +370 ~48: test/learning_modules/plus_bis_10_companion_test.dart: actual Plus controls report answers and offer alternative local hints
+08:58 +371 ~48: test/learning_selection_integration_test.dart: Wörter lesen stays a reading lesson after the finite bank repeats
+08:59 +374 ~48: test/learning_selection_integration_test.dart: canonical Zahlenstrahl is not replaced by the old alias
+08:59 +375 ~48: test/learning_selection_integration_test.dart: test difficulty changes replace the task and companion context
+09:00 +376 ~48: test/learning_selection_integration_test.dart: Alle keeps its deliberate mixed-topic round
+09:00 +377 ~48: test/learning_selection_integration_test.dart: Mathematik keeps its deliberate mixed-topic round
+09:01 +378 ~48: test/live_pro_question_coach_test.dart: final text replaces a partial and participation follows only a corrected confirmation
+09:06 +379 ~48: test/lumo_agent_half_duplex_completion_test.dart: opt-in loop: complete, failed, stopped, changed and one-shot
+09:12 +383 ~48: test/lumo_agent_half_duplex_completion_test.dart: (tearDownAll)
+09:14 +383 ~48: test/lumo_animated_fox_motion_test.dart: complete sprite modes blend and settle instead of snapping
+09:17 +392 ~48: test/lumo_animated_fox_motion_test.dart: reduced motion freezes every decorative part and mouth
+09:17 +393 ~48: test/lumo_animated_fox_motion_test.dart: TTS word events animate mouth only during enabled speech
+09:18 +394 ~48: test/lumo_animated_fox_motion_test.dart: scoped Baby Lumo mouth never falls back to global speech
+09:21 +395 ~48: test/lumo_animated_fox_motion_test.dart: background and inactive routes freeze and safely resume motion
+09:22 +396 ~48: test/lumo_character_test.dart: im Leerlauf atmet und schwankt Lumo
+09:24 +397 ~48: test/lumo_character_test.dart: beim Jubeln springt Lumo in der Jubel-Pose und landet wieder
+09:24 +398 ~48: test/lumo_character_test.dart: beim Trösten neigt sich Lumo zur Seite
+09:24 +399 ~48: test/lumo_character_test.dart: Antippen ruft die Aktion auf und Lumo wackelt
+09:24 +400 ~48: test/lumo_character_test.dart: an explicit tap cheer keeps its requested pose
+09:24 +401 ~48: test/lumo_character_test.dart: system reduced motion stops a running character and star burst
+09:25 +402 ~48: test/lumo_character_test.dart: mit „Animationen reduzieren“ steht Lumo still
+09:25 +403 ~48: test/lumo_companion_host_test.dart: an invisible inline helper closes without creating a late ticker
+09:27 +404 ~48: test/lumo_companion_host_test.dart: automatic error help needs acceptance and never leaves the task
+09:30 +405 ~48: test/lumo_companion_host_test.dart: accepting the fox idea starts the concrete recommended topic
+09:30 +406 ~48: test/lumo_companion_host_test.dart: a stale help menu cannot act on the next task
+09:31 +407 ~48: test/lumo_companion_host_test.dart: a profile switch closes the old menu and starts a quiet new scope
+09:31 +408 ~48: test/lumo_companion_host_test.dart: a reading explanation closes when its task is left
+09:31 +409 ~48: test/lumo_companion_host_test.dart: task explanation requests help without navigating away
+09:31 +410 ~48: test/lumo_companion_host_test.dart: a genuine learning-module task enables help without changing topic
+09:32 +411 ~48: test/lumo_companion_host_test.dart: chat stays over the lesson and a local reply preserves its topic
+09:34 +423 ~48: test/lumo_companion_host_test.dart: the generic chat entry remains closed during a schoolwork
+09:36 +424 ~48: test/lumo_conversation_owner_lifecycle_test.dart: unowned speech cannot move the conversation avatar
+09:37 +425 ~48: test/lumo_conversation_owner_lifecycle_test.dart: task change has one bus invalidation, not a second old-owner stop
+09:37 +426 ~48: test/lumo_conversation_owner_lifecycle_test.dart: old pause preserves the new task, gesture and audio request
+09:37 +427 ~48: test/lumo_conversation_owner_lifecycle_test.dart: old dispose preserves the new task, gesture and audio request
+09:37 +428 ~48: test/lumo_conversation_owner_lifecycle_test.dart: a replaced controller cannot cancel its successor on the same task
+09:37 +429 ~48: test/lumo_conversation_owner_lifecycle_test.dart: explicit current Stop still cancels voice, mouth and figure together
+09:37 +430 ~48: test/lumo_conversation_owner_lifecycle_test.dart: disposing the old Agent preserves a newer task and transport
+09:38 +442 ~48: test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects foreign route
+09:39 +443 ~48: test/lumo_conversation_owner_lifecycle_test.dart: pending microphone initialization rejects new audio owner
+09:40 +444 ~48: test/lumo_free_companion_test.dart: fox explains app on request and suggestions require acceptance
+09:43 +461 ~48: test/lumo_free_companion_test.dart: task help stays in place; exams do not dispatch learning help
+09:44 +464 ~48: test/lumo_learning_events_test.dart: the learning view supplies genuine task context without cloud consent
+09:44 +465 ~48: test/lumo_free_companion_test.dart: motion and fold resize keep complete fox within reserved floor
+09:45 +470 ~48: test/lumo_free_companion_test.dart: backgrounding during a walk retains the visible fox position
+09:47 +471 ~48: test/lumo_native_origin_return_test.dart: learning native return retains actual origin route; result before resume=true
+[NativeOriginReturn] scene=learning resultBeforeResume=true reads=2 masked=0 consumed=1 originCurrent=true originRemoved=false originMounted=true
+09:54 +472 ~48: test/lumo_shell_layout_test.dart: profile displays the active school grade from the real shell
+09:54 +473 ~48: test/lumo_native_origin_return_test.dart: warm learning return drains and replays rewards once; result before resume=true
+Lumo-Spielstände werden beim nächsten Start erneut synchronisiert: PlatformException(storage, null, null, null)
+[NativeOriginReward] resultBeforeResume=true failedAck=1 replayedOnce=true originCurrent=true
+09:57 +474 ~48: test/lumo_shell_layout_test.dart: actual shell stays usable while resizing from phone to Fold and narrow phone
+10:00 +474 ~48: test/lumo_native_origin_return_test.dart: learning native return retains actual origin route; result before resume=false
+[NativeOriginReturn] scene=learning resultBeforeResume=false reads=2 masked=1 consumed=1 originCurrent=true originRemoved=false originMounted=true
+10:00 +475 ~48: test/lumo_shell_layout_test.dart: actual shell stays usable while resizing from phone to Fold and narrow phone
+10:02 +475 ~48: test/lumo_native_origin_return_test.dart: warm learning return drains and replays rewards once; result before resume=false
+Lumo-Spielstände werden beim nächsten Start erneut synchronisiert: PlatformException(storage, null, null, null)
+10:02 +476 ~48: test/lumo_native_origin_return_test.dart: warm learning return drains and replays rewards once; result before resume=false
+[NativeOriginReward] resultBeforeResume=false failedAck=1 replayedOnce=true originCurrent=true
+10:02 +477 ~48: test/lumo_native_origin_return_test.dart: legacy native Kart return still navigates to learn
+[NativeOriginLegacy] destination=learn navigated=true acknowledged=1
+10:03 +478 ~48: test/lumo_native_origin_return_test.dart: cold owner loss keeps durable return to learn
+[NativeOriginCold] destination=learn navigated=true acknowledged=1
+10:04 +479 ~48: test/lumo_native_origin_return_test.dart: legacy native Kart return still navigates to games
+[NativeOriginLegacy] destination=games navigated=true acknowledged=1
+10:04 +480 ~48: test/photo_lesson_learning_flow_test.dart: an uncertain spoken proposal is editable and never scores itself
+10:05 +480 ~48: test/lumo_native_origin_return_test.dart: cold owner loss keeps durable return to games
+[NativeOriginCold] destination=games navigated=true acknowledged=1
+10:05 +481 ~48: test/photo_lesson_learning_flow_test.dart: an uncertain spoken proposal is editable and never scores itself
+10:09 +482 ~48: test/reading_audio_owner_regression_test.dart: reading companion stop preserves a newer voice owner
+10:10 +483 ~48: test/photo_lesson_learning_flow_test.dart: rapid answer taps and failed storage retry keep one accepted attempt
+10:11 +485 ~48: test/reading_audio_owner_regression_test.dart: reading companion dispose preserves a newer voice owner
+10:11 +486 ~48: test/photo_lesson_learning_flow_test.dart: hints remain assisted after repeat stop and process-style remount
+10:14 +490 ~48: test/photo_lesson_learning_flow_test.dart: complete phone viewport retains the task and accessible controls
+10:14 +491 ~48: test/photo_lesson_learning_flow_test.dart: (tearDownAll)
+11:18 +491 ~48: test/reading_buddy_assessment_test.dart: all 24 actual stories have a bounded question tied to their exact text
+11:18 +492 ~48: test/reading_buddy_assessment_test.dart: recognition never grades: empty
+11:36 +493 ~48: test/scenes/zehner_werkstatt_view_test.dart: 84 animated from counting to explaining on phone
+12:51 +501 ~48: test/reading_buddy_assessment_test.dart: reading stop, background and resize preserve task and reject old proposals
+12:51 +502 ~48: test/scenes/zehner_werkstatt_view_test.dart: 84 animated from counting to explaining on fold-cover-text2
+13:00 +504 ~48: test/stellar_crystal_adventure_test.dart: fourth grade is rendered and respects reduced motion
+13:01 +505 ~48: test/scenes/zehner_werkstatt_view_test.dart: 84 animated from counting to explaining on fold-open
+13:05 +507 ~48: test/scenes/zehner_werkstatt_view_test.dart: 84 animated from counting to explaining on fold-open-landscape
+13:40 +518 ~48: test/scenes/zehner_werkstatt_view_test.dart: real independent success celebrates once
+13:42 +523 ~48: test/scenes/zehner_werkstatt_view_test.dart: reduce motion: end states at once, still demonstration
+13:42 +524 ~48: test/scenes/zehner_werkstatt_view_test.dart: eight rods form balanced four plus four rows at 412.0dp
+13:42 +525 ~48: test/scenes/zehner_werkstatt_view_test.dart: eight rods form balanced four plus four rows at 344.0dp
+13:42 +526 ~48: test/scenes/zehner_werkstatt_view_test.dart: original Lumo has responsive 96dp presence at 344.0dp
+13:42 +527 ~48: test/scenes/zehner_werkstatt_view_test.dart: original Lumo has responsive 132dp presence at 690.0dp
+13:42 +528 ~48: test/scenes/zehner_werkstatt_view_test.dart: original Lumo has responsive 164dp presence at 882.0dp
+13:43 +529 ~48: test/scenes/zehner_werkstatt_view_test.dart: Lumos moving demonstration hides its ten source cubes
+13:44 +530 ~48: test/stellar_observatory_adventure_test.dart: observatory mission plays with Baby-LUMO reactions at Size(412.0, 960.0)
+13:48 +532 ~48: test/stellar_observatory_adventure_test.dart: observatory mission plays with Baby-LUMO reactions at Size(840.0, 900.0)
+13:48 +533 ~48: test/stellar_observatory_graph_test.dart: sternenkristalle grade 2: valid, reachable, finishable graph
+13:48 +534 ~48: test/stellar_observatory_graph_test.dart: sternenkristalle grade 3: valid, reachable, finishable graph
+13:48 +535 ~48: test/stellar_observatory_graph_test.dart: sternenkristalle grade 4: valid, reachable, finishable graph
+13:48 +536 ~48: test/stellar_observatory_graph_test.dart: sternenobservatorium grade 2: valid, reachable, finishable graph
+13:48 +537 ~48: test/stellar_observatory_graph_test.dart: sternenobservatorium grade 3: valid, reachable, finishable graph
+13:48 +538 ~48: test/stellar_observatory_graph_test.dart: sternenobservatorium grade 4: valid, reachable, finishable graph
+13:48 +539 ~48: test/stellar_observatory_graph_test.dart: observatory keeps one topology across grades with distinct content
+13:49 +540 ~48: test/stellar_observatory_graph_test.dart: observatory grade 2 shape: all hints, rewards, end and restart
+13:49 +541 ~48: test/stellar_observatory_graph_test.dart: observatory grade 2 time: all hints, rewards, end and restart
+13:49 +542 ~48: test/stellar_observatory_graph_test.dart: observatory grade 3 shape: all hints, rewards, end and restart
+13:49 +543 ~48: test/stellar_observatory_graph_test.dart: observatory grade 3 time: all hints, rewards, end and restart
+13:49 +544 ~48: test/stellar_observatory_graph_test.dart: observatory grade 4 shape: all hints, rewards, end and restart
+13:49 +545 ~48: test/stellar_observatory_graph_test.dart: observatory grade 4 time: all hints, rewards, end and restart
+13:49 +546 ~48: test/stellar_observatory_graph_test.dart: end is locked without all crystals and stale taps are rejected
+13:49 +547 ~48: test/stellar_observatory_graph_test.dart: optional graph handoff export
+13:52 +548 ~48: test/story_android_reduced_motion_test.dart: Android reduce motion removes both page-turn animations
+13:55 +549 ~48: test/story_answer_retry_test.dart: wrong arithmetic answer stays correctable without awarding stars
+13:57 +550 ~48: test/story_book_adventure_test.dart: Twelve distinct mystery hooks have twelve readable pages, solved clues and independent book questions
+13:57 +551 ~48: test/story_audio_owner_regression_test.dart: story stop preserves a newer audio owner
+14:00 +553 ~48: test/story_book_adventure_test.dart: A child can read all pages without the mini-quiz interrupting text
+14:01 +555 ~48: test/story_audio_owner_regression_test.dart: story dispose preserves a newer audio owner
+14:01 +556 ~48: test/story_audio_owner_regression_test.dart: story profile preserves a newer audio owner
+14:02 +557 ~48: test/story_audio_owner_regression_test.dart: story next-page preserves a newer audio owner
+14:02 +558 ~48: test/story_audio_owner_regression_test.dart: story book-questions preserves a newer audio owner
+14:03 +559 ~48: test/story_audio_owner_regression_test.dart: delayed story preparation cannot replace a newer speaker
+14:03 +560 ~48: test/story_audio_owner_regression_test.dart: story stop rejects speech awaiting stop completion
+14:03 +561 ~48: test/story_book_evidence_hint_test.dart: Book questions point to real evidence pages without spoilers
+14:07 +566 ~48: test/story_completion_navigation_test.dart: completed story returns through setup to filtered library; cancellation keeps setup
+16:02 +567 ~48: test/story_completion_storage_test.dart: story completion waits for disk, rejects failed writes and retries once
+16:07 +568 ~48: test/story_entry_navigation_test.dart: home opens free story creation without changing profile grade
+16:12 +569 ~48: test/story_library_grade_filter_test.dart: optional grade filter preserves all stored stories and free library
+16:13 +570 ~48: test/story_entry_navigation_test.dart: deutsch opens free story creation without changing profile grade
+16:14 +571 ~48: test/story_entry_navigation_test.dart: reading opens free story creation without changing profile grade
+16:16 +573 ~48: test/story_entry_navigation_test.dart: learning path forwards its selected grade as a fixed story grade
+16:18 +574 ~48: test/story_entry_navigation_test.dart: story entries survive display resize and large text
+16:27 +581 ~48: test/story_nextgen_flow_test.dart: voice answer proposals need a matching confirmed choice
+16:27 +582 ~48: test/story_entry_navigation_test.dart: a pending microphone start cannot restart behind the library
+16:28 +585 ~48: test/story_nextgen_flow_test.dart: notebook excerpts belong to the actual visited story pages
+16:28 +586 ~48: test/story_nextgen_flow_test.dart: completion waits for the wallet and records one completed read
+16:28 +587 ~48: test/story_nextgen_flow_test.dart: opening twice or cancelling never counts as a completed read
+16:30 +588 ~48: test/story_persistence_race_test.dart: completed new story is persisted before finish dialog returns
+16:33 +592 ~48: test/story_setup_learning_path_grade_test.dart: learning path fixes story setup to grade 1
+16:37 +594 ~48: test/story_setup_profile_grade_test.dart: story setup starts with profile grade 2
+16:37 +595 ~48: test/story_setup_learning_path_grade_test.dart: learning path fixes story setup to grade 2
+16:38 +596 ~48: test/story_setup_profile_grade_test.dart: story setup starts with profile grade 3
+16:38 +597 ~48: test/story_setup_learning_path_grade_test.dart: learning path fixes story setup to grade 3
+16:39 +598 ~48: test/story_setup_profile_grade_test.dart: story setup starts with profile grade 4
+16:39 +599 ~48: test/story_setup_learning_path_grade_test.dart: learning path fixes story setup to grade 4
+16:39 +600 ~48: test/story_setup_profile_grade_test.dart: free story grade selection does not change profile grade
+16:39 +601 ~48: test/story_setup_learning_path_grade_test.dart: manual story creation uses the pinned learning path grade
+16:40 +602 ~48: test/story_setup_learning_path_grade_test.dart: library forwards its grade to the fixed story setup
+16:41 +603 ~48: test/story_setup_learning_path_grade_test.dart: learning path grade 0 is clamped to 1–4
+16:42 +605 ~48: test/story_summary_reward_integrity_test.dart: Fast repeated summary evaluation awards stars and XP only once
+16:46 +608 ~48: test/task_help_integration_test.dart: fox help respects LumoSessionKind.quickPractice and stays on the current task
+16:49 +609 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Englisch: Schritt für Schritt mit Lumo öffnet die Fach-Nachhilfe; Prüfaufgabe = Vergleichsaufgabe mit Bezug, keine Sterne
+16:50 +612 ~48: test/task_help_integration_test.dart: disposing helped lesson preserves the next screen task owner
+16:52 +613 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Englisch: „Hilf mir“ – jedes Mal anders, nie die Lösung
+16:52 +614 ~48: test/task_help_integration_test.dart: changing the selected activity replaces the active task and help
+16:53 +617 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Lesen: Schritt für Schritt mit Lumo öffnet die Fach-Nachhilfe; Prüfaufgabe = Vergleichsaufgabe mit Bezug, keine Sterne
+16:54 +618 ~48: test/task_help_integration_test.dart: a ten-task practice session ends instead of silently looping
+16:56 +619 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Lesen: „Hilf mir“ – jedes Mal anders, nie die Lösung
+16:56 +620 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Lesen test: keine Fach-Nachhilfe, keine Hilfe
+16:56 +621 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Lesen schoolwork: keine Fach-Nachhilfe, keine Hilfe
+16:57 +622 ~48: test/tutoring/fach_nachhilfe_flow_test.dart: Sachunterricht: Schritt für Schritt mit Lumo öffnet die Fach-Nachhilfe; Prüfaufgabe = Vergleichsaufgabe mit Bezug, keine Sterne
+16:58 +623 ~48: test/tutoring/guided_coach_binding_test.dart: guided speech is editable and only confirmation grades
+17:01 +628 ~48: test/tutoring/guided_coach_binding_test.dart: guided hints stay staged; stop and next task reject old candidates
+17:03 +628 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: real parent grant, discovery separation and persisted restart
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+17:04 +629 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: real parent grant, discovery separation and persisted restart
+QA actual step: bridge_hundred/greeting/Größere Zahlen, vertrauter Trick
+17:08 +631 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: real parent grant, discovery separation and persisted restart
+QA actual step: bridge_hundred/guidedTask/Zehner erkennen
+QA actual step: bridge_hundred/showExample/240 plus 70
+QA actual step: bridge_hundred/guidedTask/Gemeinsam zum Hunderter
+QA actual step: bridge_hundred/guidedTask/Den zweiten Teil finden
+QA actual step: bridge_hundred/independentTask/Jetzt probierst du
+QA actual step: bridge_hundred/independentTask/Ein neuer Hunderter
+QA actual step: bridge_hundred/recap/Bündeln hilft
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+17:38 +632 ~48: test/tutoring/holo_lesson_booking_test.dart: Holo-Textaufgabe wird einmal mit Hilfe gebucht
+17:38 +632 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: real parent grant, discovery separation and persisted restart
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+17:38 +632 ~48: test/tutoring/holo_lesson_booking_test.dart: Holo-Textaufgabe wird einmal mit Hilfe gebucht
+Holo-Textaufgabe bei taskSeed 7: Im Korb liegen 9 Äpfel. Lumo legt 6 dazu. Wie viele sind es jetzt?
+17:40 +632 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: real parent grant, discovery separation and persisted restart
+QA actual step: fraction_parts/greeting/Teile müssen gleich groß sein
+QA actual step: fraction_parts/guidedTask/Eine Hälfte
+QA actual step: fraction_parts/showExample/Viertel zusammenlegen
+QA actual step: fraction_parts/guidedTask/Teile als Bruch schreiben
+QA actual step: fraction_parts/independentTask/Deine Viertelrechnung
+17:42 +633 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: real parent grant, discovery separation and persisted restart
+QA actual step: fraction_parts/independentTask/Andere Teile, gleicher Trick
+QA actual step: fraction_parts/recap/Die Teilgröße bleibt gleich
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+17:44 +634 ~48: test/tutoring/holo_lesson_booking_test.dart: Holo-syllables wird einmal mit Hilfe gebucht
+17:44 +634 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+17:44 +635 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save phone
+QA actual step: bridge_hundred/greeting/Größere Zahlen, vertrauter Trick
+QA actual step: bridge_hundred/guidedTask/Zehner erkennen
+QA actual step: bridge_hundred/showExample/240 plus 70
+17:50 +636 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save phone
+QA actual step: bridge_hundred/guidedTask/Gemeinsam zum Hunderter
+QA actual step: bridge_hundred/guidedTask/Den zweiten Teil finden
+18:46 +637 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save phone
+QA actual step: bridge_hundred/independentTask/Jetzt probierst du
+QA actual step: bridge_hundred/independentTask/Ein neuer Hunderter
+QA actual step: bridge_hundred/recap/Bündeln hilft
+18:48 +638 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save fold
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_hundred/greeting/Größere Zahlen, vertrauter Trick
+QA actual step: bridge_hundred/guidedTask/Zehner erkennen
+QA actual step: bridge_hundred/showExample/240 plus 70
+QA actual step: bridge_hundred/guidedTask/Gemeinsam zum Hunderter
+QA actual step: bridge_hundred/guidedTask/Den zweiten Teil finden
+QA actual step: bridge_hundred/independentTask/Jetzt probierst du
+QA actual step: bridge_hundred/independentTask/Ein neuer Hunderter
+QA actual step: bridge_hundred/recap/Bündeln hilft
+19:09 +639 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/phone: complete real taps and subject-specific saved restart
+19:09 +639 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_hundred: actual course, error, hint, retry, save landscape
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_hundred/greeting/Größere Zahlen, vertrauter Trick
+QA actual step: bridge_hundred/guidedTask/Zehner erkennen
+QA actual step: bridge_hundred/showExample/240 plus 70
+QA actual step: bridge_hundred/guidedTask/Gemeinsam zum Hunderter
+QA actual step: bridge_hundred/guidedTask/Den zweiten Teil finden
+QA actual step: bridge_hundred/independentTask/Jetzt probierst du
+QA actual step: bridge_hundred/independentTask/Ein neuer Hunderter
+QA actual step: bridge_hundred/recap/Bündeln hilft
+19:13 +640 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/phone: complete real taps and subject-specific saved restart
+19:13 +640 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: actual course, error, hint, retry, save phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: fraction_parts/greeting/Teile müssen gleich groß sein
+QA actual step: fraction_parts/guidedTask/Eine Hälfte
+QA actual step: fraction_parts/showExample/Viertel zusammenlegen
+QA actual step: fraction_parts/guidedTask/Teile als Bruch schreiben
+QA actual step: fraction_parts/independentTask/Deine Viertelrechnung
+QA actual step: fraction_parts/independentTask/Andere Teile, gleicher Trick
+QA actual step: fraction_parts/recap/Die Teilgröße bleibt gleich
+19:15 +641 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/phone: complete real taps and subject-specific saved restart
+19:15 +641 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: actual course, error, hint, retry, save fold
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: fraction_parts/greeting/Teile müssen gleich groß sein
+QA actual step: fraction_parts/guidedTask/Eine Hälfte
+19:15 +642 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: actual course, error, hint, retry, save fold
+QA actual step: fraction_parts/showExample/Viertel zusammenlegen
+QA actual step: fraction_parts/guidedTask/Teile als Bruch schreiben
+QA actual step: fraction_parts/independentTask/Deine Viertelrechnung
+QA actual step: fraction_parts/independentTask/Andere Teile, gleicher Trick
+QA actual step: fraction_parts/recap/Die Teilgröße bleibt gleich
+19:16 +643 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/small-large-type: complete real taps and subject-specific saved restart
+19:16 +643 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: actual course, error, hint, retry, save landscape
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: fraction_parts/greeting/Teile müssen gleich groß sein
+QA actual step: fraction_parts/guidedTask/Eine Hälfte
+QA actual step: fraction_parts/showExample/Viertel zusammenlegen
+QA actual step: fraction_parts/guidedTask/Teile als Bruch schreiben
+QA actual step: fraction_parts/independentTask/Deine Viertelrechnung
+QA actual step: fraction_parts/independentTask/Andere Teile, gleicher Trick
+19:18 +644 ~48: test/tutoring/guided_lesson_runtime_test.dart: fraction_parts: actual course, error, hint, retry, save landscape
+QA actual step: fraction_parts/recap/Die Teilgröße bleibt gleich
+19:18 +645 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/fold-target: complete real taps and subject-specific saved restart
+19:18 +645 ~48: test/tutoring/guided_lesson_runtime_test.dart: easier practice cannot turn the same question into independent proof
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:20 +646 ~48: test/tutoring/language_nature_runtime_test.dart: Deutsch/fold-target: complete real taps and subject-specific saved restart
+19:20 +646 ~48: test/tutoring/guided_lesson_runtime_test.dart: first tip after easier practice keeps level one and actual assisted evidence
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:20 +647 ~48: test/tutoring/guided_lesson_runtime_test.dart: first tip after easier practice keeps level one and actual assisted evidence
+19:20 +648 ~48: test/tutoring/language_nature_runtime_test.dart: Sachunterricht/phone: complete real taps and subject-specific saved restart
+19:20 +648 ~48: test/tutoring/guided_lesson_runtime_test.dart: pending second wrong answer cannot consume offered help
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:22 +649 ~48: test/tutoring/guided_lesson_runtime_test.dart: pending second wrong answer cannot consume offered help
+19:22 +650 ~48: test/tutoring/language_nature_runtime_test.dart: Sachunterricht/small-large-type: complete real taps and subject-specific saved restart
+19:22 +650 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_ten: school counts only actual independent answers
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+19:24 +651 ~48: test/tutoring/guided_lesson_runtime_test.dart: bridge_ten: school counts only actual independent answers
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:24 +652 ~48: test/tutoring/language_nature_runtime_test.dart: Sachunterricht/fold-target: complete real taps and subject-specific saved restart
+19:24 +652 ~48: test/tutoring/guided_lesson_runtime_test.dart: subtract_ten: school counts only actual independent answers
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: subtract_ten/greeting/Mit Lumo zurückrechnen
+QA actual step: subtract_ten/guidedTask/Unsere Startmenge
+QA actual step: subtract_ten/showExample/Zwölf minus fünf
+QA actual step: subtract_ten/guidedTask/Gemeinsam zurück bis zehn
+QA actual step: subtract_ten/guidedTask/Noch ein Stück zurück
+QA actual step: subtract_ten/independentTask/Du rechnest selbst zurück
+QA actual step: subtract_ten/independentTask/Dein neuer Minusversuch
+19:25 +653 ~48: test/tutoring/guided_lesson_runtime_test.dart: subtract_ten: school counts only actual independent answers
+QA actual step: subtract_ten/recap/Du kannst in zwei Schritten rechnen
+19:25 +654 ~48: test/tutoring/guided_lesson_runtime_test.dart: actual adult choice and complete higher-stage discovery stay separate
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: equal_groups/greeting/Neue Dinge entdecken
+QA actual step: equal_groups/guidedTask/Zählen als Grundlage
+QA actual step: equal_groups/showExample/Drei gleiche Gruppen
+QA actual step: equal_groups/guidedTask/Wir zählen zusammen
+QA actual step: equal_groups/independentTask/Deine Gruppenaufgabe
+QA actual step: equal_groups/independentTask/Verstehst du die Gruppen?
+QA actual step: equal_groups/recap/Ein neues Prinzip entdeckt
+19:27 +655 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:27 +655 ~48: test/tutoring/guided_lesson_runtime_test.dart: first error does not reveal the solution and easier practice returns
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:28 +656 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:28 +656 ~48: test/tutoring/guided_lesson_runtime_test.dart: direct higher-stage school route fails closed without a grant
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:28 +657 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:28 +657 ~48: test/tutoring/guided_lesson_runtime_test.dart: profile change while the consent dialog is open cannot grant B
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:28 +658 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:28 +658 ~48: test/tutoring/guided_lesson_runtime_test.dart: nested lesson exits to Games without leaving its hub on top
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:28 +659 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:28 +659 ~48: test/tutoring/guided_lesson_runtime_test.dart: native failed grant stays off and an actual retry enables it
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:29 +660 ~48: test/tutoring/learning_profile_boundaries_test.dart: same-name classmates keep error owners and reject a late previous-child help reply
+19:29 +660 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: small phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+19:30 +661 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: small phone
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:30 +663 ~48: test/tutoring/learning_profile_boundaries_test.dart: revoking parent AI permission rejects an already requested reply
+19:30 +663 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+19:31 +664 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: phone
+QA actual step: bridge_ten/showExample/Acht und fünf
+19:31 +665 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: phone
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+19:31 +666 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: phone
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+19:32 +667 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: phone
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:32 +668 ~48: test/tutoring/learning_profile_boundaries_test.dart: late shape callbacks never act on the next child
+19:32 +668 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: fold target
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+19:32 +669 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: fold target
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:33 +670 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: tablet
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+19:34 +671 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: tablet
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:35 +673 ~48: test/tutoring/lumo_nachhilfe_3d_test.dart: Nachhilfe: „In 3D mit Lumo“ startet die Szene mit dem App-Payload, kehrt zur selben Aufgabe zurück und bucht keine Sterne/XP
+19:35 +673 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: short landscape
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:36 +674 ~48: test/tutoring/lumo_nachhilfe_3d_test.dart: Nachhilfe: „In 3D mit Lumo“ startet die Szene mit dem App-Payload, kehrt zur selben Aufgabe zurück und bucht keine Sterne/XP
+19:36 +674 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: large type phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+QA actual step: bridge_ten/greeting/Lumo erklärt es mir
+QA actual step: bridge_ten/guidedTask/Was kannst du schon?
+QA actual step: bridge_ten/showExample/Acht und fünf
+QA actual step: bridge_ten/guidedTask/Gemeinsam zum Zehner
+QA actual step: bridge_ten/guidedTask/Was bleibt übrig?
+QA actual step: bridge_ten/independentTask/Jetzt probierst du
+QA actual step: bridge_ten/independentTask/Ein neues Beispiel
+19:37 +675 ~48: test/tutoring/guided_lesson_runtime_test.dart: complete school course and reachable targets: large type phone
+QA actual step: bridge_ten/recap/Du hast selbst gerechnet
+19:38 +676 ~48: test/tutoring/lumo_nachhilfe_3d_test.dart: 3D-Start scheitert: die 2D-Nachhilfe bleibt offen
+19:38 +676 ~48: test/tutoring/guided_lesson_runtime_test.dart: assisted final check does not promise another question
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:38 +677 ~48: test/tutoring/guided_lesson_runtime_test.dart: assisted final check does not promise another question
+19:38 +678 ~48: test/tutoring/guided_lesson_runtime_test.dart: adult confirmation remains usable on a small large-type phone
+QA fixture: create real asynchronous storage scope
+QA fixture: selected the fictitious test profile
+QA fixture: existing wallet hydrated
+QA fixture: regular profile loaded; ready for actual taps
+19:38 +679 ~48: test/tutoring/guided_lesson_runtime_test.dart: (tearDownAll)
+19:39 +679 ~48: test/tutoring/native_english_activity_test.dart: actual generator, task ownership and malformed descriptor contracts
+Shell: PASS actual generator and unchanged checked adapter reach all fourteen words
+Shell: PASS both first school grades retain all ten real school objects
+Shell: PASS multiword objects require the exact prompt and actual answer
+Shell: PASS fallback prompt remains bound to its actual German answer
+Shell: PASS unknown words, text injection and wrong meanings fail closed
+Shell: PASS missing, duplicate or misleading visible answer choices fail closed
+Shell: PASS stable task chooses stable positions without always revealing the first slot
+Shell: PASS launch maps cannot mutate retained task descriptor
+Shell: PASS existing arithmetic descriptors retain the same operands
+Shell: PASS existing German syllable descriptor remains exact
+Shell: NATIVE_ENGLISH_DART_PASS cases=10 checks=2867
+19:42 +686 ~48: test/tutoring/native_learning_launch_test.dart: native voice preserves license, mute and selected identity
+19:43 +687 ~48: test/tutoring/native_english_activity_test.dart: all reviewed English descriptors use the existing learning bridge
+19:44 +691 ~48: test/tutoring/native_learning_launch_test.dart: pending native launch distinguishes help update from stop: true
+19:45 +693 ~48: test/tutoring/native_english_activity_test.dart: late English return cannot attach to another profile generation
+19:46 +694 ~48: test/tutoring/native_learning_launch_test.dart: native return from another profile is rejected
+19:47 +695 ~48: test/tutoring/native_learning_launch_test.dart: real guided task opens matching 3D and retains assisted evidence
+19:49 +697 ~48: test/tutoring/native_learning_launch_test.dart: a sum with zero offers no 3D picture and stays usable
+19:49 +698 ~48: test/tutoring/native_learning_launch_test.dart: actual adaptive LumoSessionKind.quickPractice preserves task and assessment boundary
+19:52 +705 ~48: test/tutoring/native_sharing_activity_test.dart: division picture never names the quotient for generated tasks
+19:53 +707 ~48: test/tutoring/native_sharing_activity_test.dart: fraction addition displays plus rather than false equality
+19:53 +708 ~48: test/tutoring/native_sharing_activity_test.dart: real fraction help returns to the task and stores assisted evidence
+19:57 +709 ~48: test/tutoring/tutor_live_learning_test.dart: real wrong answers invite without revealing; help stays assisted in journal
+19:59 +711 ~48: test/tutoring/tutor_request_bus_test.dart: late event cannot enter another profile trace or active tutor
+19:59 +712 ~48: test/tutoring/tutor_parent_reset_test.dart: targeted reset preserves every unrelated saved byte and rejects old actions
+20:00 +714 ~48: test/tutoring/tutor_parent_reset_test.dart: interrupted deletion recovers before reading stale evidence or pending receipt
+20:00 +715 ~48: test/tutoring/tutor_parent_reset_test.dart: real error patterns, assistance, transfer and delayed review survive restarts
+20:00 +716 ~48: test/tutoring/tutor_parent_reset_test.dart: parent reset requires confirmation; changed child=false
+20:02 +717 ~50: test/tutoring/tutoring_flow_connection_test.dart: a new profile is not assigned invented assessments or steps
+20:03 +718 ~50: test/tutoring/tutor_parent_reset_test.dart: parent reset requires confirmation; changed child=true
+20:08 +729 ~50: test/tutoring/tutoring_flow_connection_test.dart: profiles keep their own recommendation and stored evidence
+20:08 +730 ~50: test/tutoring/tutor_parent_reset_test.dart: confirmed reset immediately accepts and saves a new lesson on the same child
+20:12 +740 ~50: test/tutoring/verstaendnis_flow_test.dart: (setUpAll)
+20:12 +740 ~50: test/tutoring/verstaendnis_flow_test.dart: nach Hilfe: ähnliche Aufgabe allein richtig → Vergleichsaufgabe mit Bezug gespeichert, erstes Anzeichen
+20:15 +741 ~50: test/tutoring/verstaendnis_flow_test.dart: ähnliche Aufgabe mit Tipp gelöst: gespeichert, aber kein Indiz
+20:17 +742 ~50: test/tutoring/verstaendnis_flow_test.dart: „Hilf mir“ mehrmals: jedes Mal eine andere Erklärweise, nie zweimal derselbe Hinweis, kein Ergebnis
+20:18 +743 ~50: test/tutoring/verstaendnis_flow_test.dart: Methodenwechsel: bei der ähnlichen Aufgabe beginnt Lumo mit einer anderen Erklärweise
+20:19 +744 ~50: test/tutoring/verstaendnis_flow_test.dart: test: keine Hilfe, kein Methodenwechsel, keine Vergleichsaufgabe
+20:19 +745 ~50: test/tutoring/verstaendnis_flow_test.dart: schoolwork: keine Hilfe, kein Methodenwechsel, keine Vergleichsaufgabe
+20:19 +746 ~50: test/tutoring/verstaendnis_flow_test.dart: (tearDownAll)
+20:19 +746 ~50: All tests passed!
+exit 0

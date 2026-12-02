@@ -1,0 +1,123 @@
+{
+  "schema": "lumo.hub-world-review/v1",
+  "status": "implemented_targeted_tests_partial_full_release_gates_open",
+  "host": {
+    "base_commit": "da4b2b0606c118c1bdeac533ebaaa2d407370b28",
+    "base_tree": "be5714968cbc5fc5594311fc608b5c90a836a6df",
+    "source_mode": "isolated copy of parent working tree; changed originals individually SHA256-bound",
+    "files": {
+      "lib/features/games/games_content.dart": {
+        "before_sha256": "fd6da3a66ead7c64ad80c5662d1a369866319379bd8316d4b863095ce85289cb",
+        "after_sha256": "b8482cf8dd3bcda45f3f97dc0a0156e247c67a0826cb6534d84424bf61573743",
+        "bytes": 66855
+      },
+      "lib/features/lumo3d/lumo3d_launcher.dart": {
+        "before_sha256": "60bf16362904d75a17db2e03c3d250bdf5736eecae526aa7b1fbc36e63a9c7b6",
+        "after_sha256": "b35ae6efea476ef847aea2204344a1588eccbb9de6c2a6e060cd0c04984dfdf7",
+        "bytes": 20490
+      },
+      "tools/auto_install/MainActivity.kt": {
+        "before_sha256": "5871edb83849b01b7a2ec4f24f9eed2359a4f00ad0b49c9c6338a8ac387f48a2",
+        "after_sha256": "c1748e11edf1eec33ee55c051120e1313b60bdcbbd599e3ed73af93e635e1df7",
+        "bytes": 35930
+      },
+      "tools/auto_install/LumoGameActivity.kt": {
+        "before_sha256": "a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa",
+        "after_sha256": "44b314f7f2967a487e8026e290fd676ab516ba788a7768b4ba3366c9c0369f68",
+        "bytes": 18188
+      },
+      "scripts/tests/test_embedded_android.py": {
+        "before_sha256": "105137b5dc3295a895d00f3976bd1ef4779b590074a9534dccabb1bba87c7410",
+        "after_sha256": "f59d6df4dca71fd488037c85d7717e20997a3b9a2dbd44361c16d2e604e52f27",
+        "bytes": 42982
+      },
+      "scripts/tests/test_game_return_contract.py": {
+        "before_sha256": "37342e3ff2798aace701ce3bdac1752f3ac13c928804563241455226ef028455",
+        "after_sha256": "ee82388c4af71e9aec346e9c0b5be8c6aa865640860ae77d9ad0c4dc40d1e46a",
+        "bytes": 36785
+      },
+      "test/games/native_3d_hub_entry_test.dart": {
+        "before_sha256": "acb5236fdbce38cd312d8cd454a1e68a91709165118a30ff9bc4ccb1b18221e0",
+        "after_sha256": "af3cc1a59f891028b559cd9ff95d871f8e24ae09a2cff30f8b4a6090d501e5cf",
+        "bytes": 5911
+      },
+      "test/lumo_hub_world_launcher_contract_test.dart": {
+        "before_sha256": null,
+        "after_sha256": "578b341bbae19b02a1c5ff626b8076a0201700d6af837d910133a829e044f636",
+        "bytes": 6448
+      }
+    },
+    "patch": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-host.patch",
+      "sha256": "38a8dbb0e4a133ae223d46b91ec3761d0fc8d1ef4e165ae8d80df4bf3b10989c"
+    }
+  },
+  "native": {
+    "base_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+    "base_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+    "branch": "fix/hub-world-session-20261130",
+    "files": {
+      "scripts/games/game_hub.gd": {
+        "before_sha256": "7ae63d6453eacc72ee199bd6701a7cb3b2f674aaa56e4e0f799c0af84faa4795",
+        "after_sha256": "bbbca091ade3cbb9141c673bf8fdc32d46699a29957ca5d33c1d640f529bee3d",
+        "bytes": 16379
+      },
+      "scripts/systems/host_bridge.gd": {
+        "before_sha256": "b48850100f279c6de881f87793f91a566293f6af5de0d160c9ee6990779e6820",
+        "after_sha256": "f0284629cd40986a3afe54c17543025c25774d9771a10bf677ec17a93d529657",
+        "bytes": 8041
+      },
+      "scripts/tests/host_bridge_regression.gd": {
+        "before_sha256": "10d1460a5f0033f7c80622f78f9e2b78154771d52d623d5ed58de1b98bc08ba2",
+        "after_sha256": "45edf61315a28e5eaa35bfcea8dcf0a7fd3a5c86629f1950396b446f83b331c6",
+        "bytes": 12445
+      },
+      "scripts/tests/helpers/hub_world_handoff_checks.gd": {
+        "before_sha256": null,
+        "after_sha256": "a83f48707faf33a40b3ae14e75740e06db72670db3fb733eb605e5ad4ec4be97",
+        "bytes": 6133
+      }
+    },
+    "patch": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native.patch",
+      "sha256": "da082a0dab4d34c6f89dac0be1d497b406e5d352b90946ae5702e3eae70467c8"
+    }
+  },
+  "tests": {
+    "jvm_original_red": {
+      "cases": 15,
+      "failures": 7,
+      "skips": 0,
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-red-final.log"
+    },
+    "jvm_fixed_green": {
+      "cases": 37,
+      "failures": 0,
+      "skips": 0,
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-android-green.log",
+      "scope": "actual Activity and WorldMissionContract; actual extracted MainActivity.onActivityResult; observable Android/Godot adapters; existing full actual GameEventStore filesystem tests"
+    },
+    "native_method_red": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-red.json",
+      "expected_exit": 1
+    },
+    "native_method_green": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-native-green.json",
+      "expected_exit": 0,
+      "scope": "complete HostBridge + exact Hub._open_game production body and checked-in helper; host/router method adapters, no game assets"
+    },
+    "original_product_reproduction": {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/route-audit/hub-world-original-reproduction.json",
+      "scope": "original World successful; original games->World school rejected by unchanged host session guard"
+    }
+  },
+  "open": [
+    "Flutter six new launcher cases and two real GamesContent handoff cases not yet executed (shared compiler slot belongs to production_inventory)",
+    "Full native original-assets/49-check producer and source/PCK provenance at a NEW commit required before changing host pin",
+    "Full Android AAR/APK compile, packaging, actual device/session/World school tour not yet executed",
+    "No PCK/APK/AAB or store release is asserted by this patch"
+  ],
+  "invariants": {
+    "GameEventStore_and_WorldMissionContract_unchanged_sha256": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286"
+  }
+}

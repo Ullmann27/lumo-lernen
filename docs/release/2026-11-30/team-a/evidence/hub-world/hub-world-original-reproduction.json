@@ -1,0 +1,22 @@
+{
+  "scope": "Production Kotlin Activity/plugin and WorldMissionContract; existing JVM adapters only",
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "source_hashes": {
+    "tools/auto_install/LumoGameActivity.kt": "a245f81a8b12aac34dd73a72ae2fbc769184928a64054c5b81a3e027b30b92fa",
+    "tools/auto_install/GameEventStore.kt": "236451ec6d230fcdfa2b1b4505678764647fff7b538f4a6257efa4a52432a286"
+  },
+  "runs": [
+    {
+      "scenario": "world-return",
+      "exit": 0,
+      "stdout": "CARDS_WINDOW_CALLS_PASS world-return (JVM boundary adapters; no Android pixels or measured insets)\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "hub-world-return",
+      "exit": 1,
+      "stdout": "HUB_WORLD_OBSERVED host_game=games accepted=false stored_returns=0\n",
+      "stderr": "Exception in thread \"main\" java.lang.IllegalStateException: Hub-entered World cannot open its school lesson through this host session\n\tat dev.ullmann.lumo.CardsWindowRegression.main(CardsWindowRegression.kt:34)\n"
+    }
+  ]
+}

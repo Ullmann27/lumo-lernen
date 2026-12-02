@@ -1,0 +1,8 @@
+{
+  "original_patch_forward_import": "failed_missing_new_file_mode",
+  "existing_files_applied": 7,
+  "new_file_hash_verified_copy": "test/lumo_hub_world_launcher_contract_test.dart",
+  "all_result_hashes_match": true,
+  "file_count": 8,
+  "integrated_index_tree": "76a28e49b0679935bdd4fea66833cae1a4068a39"
+}

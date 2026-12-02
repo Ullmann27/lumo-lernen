@@ -1,0 +1,164 @@
+{
+  "schema": "lumo.android-agent.continuity-merge-review/v1",
+  "reviewed_at_utc": "2026-11-30T22:01:26.603989+00:00",
+  "reviewer": "/root/android_release_audit",
+  "repository": "Ullmann27/lumo-godot",
+  "verdict": "accepted_within_metadata_integration_scope",
+  "commit_in_supplied_api_receipt": "a21a8b3013bd5b114dc1bf81823d93bb8013fd1a",
+  "parents": [
+    "54b775611e300e3b07b62a0815da434aa6c0aff0",
+    "6025663aac908667c3d4c58d0caf6af54eb5130e"
+  ],
+  "independently_reconstructed_tree": "160d98d121087a8d193ca628890f404bc6d27fb4",
+  "input_git_trees_independently_hashed": 47,
+  "changed_trees_reconstructed": 16,
+  "overlay_paths": 45,
+  "new_text_blobs": 7,
+  "text_readbacks_independently_rehashed": 58,
+  "preserved_own_paths": [
+    {
+      "path": "docs/engineering/HUB_WORLD_HANDOFF_20261130.md",
+      "sha": "c602133a36af5bc148401cb25a5269107a1ae395",
+      "status": "added"
+    },
+    {
+      "path": "docs/engineering/KART_SEATED_ROOT_BINDING.md",
+      "sha": "8f31396a836bfb0cd0b58e2c592733531b5dcef0",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-jvm-green.log",
+      "sha": "f72b22b92bd3513d2becdca0bb160c7761489a21",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/android-original-reproduction.json",
+      "sha": "7951fa5191ea0171f91a20dad69ffab7ab7db19a",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-green.json",
+      "sha": "2537c8242e896a1b7c2bbc9502f3b81852c575ee",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/native-method-red.json",
+      "sha": "3659212e2f6266431a0c8b8f7a31ee7218958ad3",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/original-method-harness.py",
+      "sha": "64dd4db36cadabd41179659b6302631335bda5c9",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/parent-identity.json",
+      "sha": "46a89415ff957792453e12d9ecbd676cc23ac342",
+      "status": "added"
+    },
+    {
+      "path": "docs/evidence/hub-world-handoff-20261130/source-and-test-status.json",
+      "sha": "98993ad0c71753e61b59de49d8f16cc0368e28ad",
+      "status": "added"
+    },
+    {
+      "path": "scripts/characters/lumo/lumo_kart_animation_adapter.gd",
+      "sha": "c8c8a0a8596bfa5252a4300ef0dab3c9075dfb10",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/games/game_hub.gd",
+      "sha": "00d79411590fa2ebec1051912d409ea7af0821eb",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/systems/host_bridge.gd",
+      "sha": "3d51a1113ab86a728d55f695b4e63cbfc1b96119",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/fixtures/lumo_seated_root_reference.json",
+      "sha": "e1d3ebf31a2a8b8ee6b955b018f52cda7d5fd263",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/helpers/hub_world_handoff_checks.gd",
+      "sha": "cc966d88f4b2f5c66fdb1c502264dc6209911ef1",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/host_bridge_regression.gd",
+      "sha": "1e9d9f21f388d8ad944d4a2a486d33f023528c7c",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/kart_seated_root_regression.gd",
+      "sha": "61f725917ec5ed31064c9ad432ca78f7056ff1e8",
+      "status": "added"
+    }
+  ],
+  "protected_paths_unchanged": [
+    "assets",
+    "scenes",
+    "scripts",
+    "ci",
+    "project.godot",
+    "export_presets.cfg",
+    "tools/cloud",
+    "config/dual-platform.json",
+    "tools/verify_dual_platform_provenance.py",
+    "art",
+    "evidence",
+    "tools/build_android.sh",
+    "tools/build_web.sh",
+    "tools/build_web_bundle.sh"
+  ],
+  "old_CLAUDE_archived_identically": true,
+  "incoming_AGENTS_and_CLAUDE_retained_under_current_notice": true,
+  "workflow_review": "Additive helper tests/path filters; existing product/provider gates retained. Incoming native CLAUDE is a documented replacement with byte-identical old archive and explicit current quality/main/signing rules.",
+  "current_notice_review": "Render preferred; historical status and artifacts do not imply current acceptance; strict integration/main/release guards retained.",
+  "inspected_existing_helper_test_evidence": {
+    "executed_by": "/root/games_integration_audit",
+    "passed": 39,
+    "skipped": 0,
+    "raw_log_hashes_verified": true
+  },
+  "own_test_or_compiler_execution": false,
+  "own_network_or_ref_mutation": false,
+  "branch_ref_status": "Supplied prepublication receipt says branch_updated=false; this review does not certify the subsequent ref update.",
+  "compressed_historical_evidence": "Three inherited gzip blobs retained by exact tree identity; no fresh decompression/download or product acceptance claimed.",
+  "not_verified": [
+    "full native runtime and provider gates",
+    "new PCK/APK/AAB",
+    "Android device and store acceptance",
+    "post-update remote branch identity"
+  ],
+  "input_receipts": [
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/tree-inputs.json",
+      "bytes": 507006,
+      "sha256": "000813adac9e076a26a1c2750d7291894a42a107f581573f24dc7053a154acf6"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/prepared-merge.json",
+      "bytes": 45869,
+      "sha256": "a542efbf1648554ac7f7758517d7f8e88969a9d5f4ab18fb4b27544edea27ea4"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/expected-trees.json",
+      "bytes": 77703,
+      "sha256": "b7029abb4dc97810ba3ad5c0f95cba5d5cd09384127f2342a9b10247332bed2d"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/readback-text-files.json",
+      "bytes": 15396,
+      "sha256": "ea55733bd5d09988861268c4953425a4429997800fe645033a3e549ac23051c9"
+    },
+    {
+      "path": "/tmp/lumo-release-a-20261130/games-agent/native-continuity-merge/prepublication-readback-proof.json",
+      "bytes": 25083,
+      "sha256": "636f15e4f3e0417d5b96c77270e123d314c1ba281d34c009b22b76c6cf4380eb"
+    }
+  ],
+  "concrete_blocking_findings": []
+}

@@ -6,6 +6,37 @@ import 'package:lumo_lernen/features/learning/renderers/shape_trace_task_rendere
 import 'package:lumo_lernen/features/learning/widgets/lumo_shape_trace_canvas.dart';
 
 void main() {
+  testWidgets('shape demo and drawing controls fit 320dp at 150 percent text',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+        child: const Scaffold(
+            body: SingleChildScrollView(
+          child: Padding(
+              padding: EdgeInsets.all(18),
+              child: LumoShapeTraceCanvas(shape: 'rectangle')),
+        )),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Jetzt ich!'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Jetzt ich!'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    for (final label in ['Zurück', 'Neu', 'Fertig']) {
+      final tap = find
+          .ancestor(
+              of: find.text(label), matching: find.byType(GestureDetector))
+          .first;
+      expect(tester.getSize(tap).shortestSide, greaterThanOrEqualTo(48));
+    }
+  });
+
   for (final allowRetry in [true, false]) {
     testWidgets(
       'shape tracing honours allowRetry=$allowRetry after a mistake',

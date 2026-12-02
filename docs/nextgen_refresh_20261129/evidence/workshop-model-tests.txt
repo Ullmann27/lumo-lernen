@@ -1,0 +1,43 @@
+00:00 +0: loading /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart
+00:00 +0: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: six explicit model types bind eight existing guides without text parsing
+00:00 +1: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: clock has a moving hour hand and wraps forward and backward at twelve
+00:00 +2: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: invalid token orders and unreachable clock targets fail metadata validation
+00:00 +3: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +4: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +5: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +6: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +7: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +8: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +9: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +10: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +11: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +12: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:00 +13: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: bridge moves five real stones, preserves the total and resets
+00:01 +14: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: existing learning model remains reachable through the new hub
+00:01 +15: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: existing learning model remains reachable through the new hub
+00:01 +16: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/learning_workshop_models_capture_test.dart: real guide clock shows half past three on a phone
+00:02 +17: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/learning_workshop_models_capture_test.dart: real guide clock shows half past three on a phone
+00:02 +18: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: guide self-check does not award mastery and leads to the exact real unit
+00:02 +19: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: guide self-check does not award mastery and leads to the exact real unit
+00:02 +20: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/learning_workshop_models_capture_test.dart: real guide division shows twelve shared by three on a fold
+00:02 +21: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/learning_workshop_models_capture_test.dart: real guide division shows twelve shared by three on a fold
+00:03 +22: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/design/learning_workshop_models_capture_test.dart: real guide division shows twelve shared by three on a fold
+00:03 +23: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:03 +24: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:03 +25: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:03 +26: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: class four browsing opens voluntary extension without changing profile class
+00:03 +27: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three is usable at 320 dp and text scale 2
+00:03 +28: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:03 +29: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:03 +30: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: a project opens its selected existing activity and journal entrance
+00:03 +31: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: water-cycle is usable at 320 dp and text scale 2
+00:03 +32: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: empty searches recover without changing the selected class
+00:03 +33: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: empty searches recover without changing the selected class
+00:04 +34: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: twelve-shared-by-three uses the wide surface without clipping
+00:04 +35: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(320.0, 740.0) with text scale 2.0
+00:04 +36: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_navigation_test.dart: workshop layout at Size(320.0, 740.0) with text scale 2.0
+00:04 +37: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:04 +38: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:04 +39: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: real guide keeps model state when scrolling and writes no mastery
+00:04 +40: /workspace/scratch/8c16c99e76f6/lumo-lernen/test/learning/learning_workshop_models_test.dart: profile switch removes the active ungraded model
+00:04 +41: All tests passed!

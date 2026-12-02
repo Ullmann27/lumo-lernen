@@ -1,0 +1,51 @@
+{
+  "sourceParents": [
+    "da4b2b0606c118c1bdeac533ebaaa2d407370b28",
+    "6ca8a0182dd932994e0e6cdadb49e6eb3df894e3"
+  ],
+  "stagedSourceTree": "b5ee3aa6f7c8bd56b3bf6ca594de1f58ea1dffdf",
+  "sourceFilesChecked": 1845,
+  "sourceChanges": [],
+  "steps": [
+    {
+      "name": "pub-get-offline",
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "startedAt": "2026-11-30T21:01:02.092872+00:00",
+      "seconds": 1.006,
+      "exitCode": 0,
+      "initialAvailableBytes": 2070552576,
+      "minimumSharedMemAvailableBytes": 1971912704,
+      "terminationReason": null
+    },
+    {
+      "name": "flutter-workshop-tests",
+      "status": "not_started",
+      "availableBytes": 1991118848,
+      "requiredBytes": 2147483648,
+      "command": [
+        "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/flutter",
+        "--no-version-check",
+        "--suppress-analytics",
+        "test",
+        "--no-pub",
+        "--concurrency=1",
+        "--reporter=expanded",
+        "--timeout=45s",
+        "test/learning/learning_workshop_catalog_test.dart",
+        "test/learning/learning_workshop_math_coverage_test.dart",
+        "test/learning/learning_workshop_models_test.dart",
+        "test/learning/learning_workshop_place_value_continuity_test.dart",
+        "test/learning/learning_workshop_navigation_test.dart"
+      ]
+    }
+  ],
+  "status": "blocked_or_failed",
+  "blocker": "Insufficient memory before flutter-workshop-tests",
+  "scope": "Only actually executed steps count. Flutter tests, if completed, cover catalog/model/navigation/widgets with original assets; no Android or overall product acceptance."
+}

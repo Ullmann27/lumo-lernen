@@ -1,9 +1,11 @@
 // ════════════════════════════════════════════════════════════════════════
-// LUMO TEACHER SCREEN — ChatGPT-Lehrer-Modus
+// LUMO TEACHER SCREEN — lokaler und optionaler Online-Lernbegleiter
 // ════════════════════════════════════════════════════════════════════════
-// Lumo erklärt ein Thema. Kind kann Fragen stellen. ChatGPT antwortet
-// als kindgerechter Volksschul-Lehrer.
+// Lumo erklärt ein Thema mit vorhandenen lokalen Hilfen. Online-Anfragen
+// verwenden die bestehenden, bereichsgebundenen Elternfreigaben.
 // ════════════════════════════════════════════════════════════════════════
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,13 +14,17 @@ import '../../app/app_state.dart';
 import '../../app/lumo_companion_host.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_brain.dart';
-import '../../core/lumo_voice.dart';
+import '../../core/lumo_learning_narration.dart';
+import '../../core/lumo_sulafat_client.dart';
 import '../../core/lumo_image_generator.dart';
+import '../../core/lumo_voice.dart';
+import '../../domain/learning/local_teacher_math.dart';
 import '../../theme/lumo_design_tokens.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/premium/lumo_empty_error_state.dart';
 import 'lumo_akademie_screen.dart';
 import 'topic_curriculum.dart';
+import 'local_teacher_picture.dart';
 
 class LumoTeacherScreen extends StatefulWidget {
   const LumoTeacherScreen({
@@ -39,7 +45,7 @@ class LumoTeacherScreen extends StatefulWidget {
 }
 
 class _LumoTeacherScreenState extends State<LumoTeacherScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   final LumoAiProxyClient _ai = const LumoAiProxyClient();
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollCtrl = ScrollController();
@@ -47,7 +53,111 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
   final List<_ChatMessage> _messages = [];
   final List<LumoAiChatTurn> _history = [];
 
+  final _narration = LumoLearningNarration();
+  LumoSpeechCancellation? _cancellation;
+  late final int _profileGeneration;
+  late (bool, String, String) _lastAiPolicy;
+  int _requestRevision = 0;
+  bool _profileChanged = false;
+  bool _foreground = true;
+  bool _routeActive = true;
+  bool _systemReducedMotion = false;
   bool _loading = false;
+
+  (bool, String, String) get _aiPolicy {
+    final settings = widget.appState.state.settings;
+    return (
+      settings.aiProxyEnabled,
+      settings.aiLearningMode.name,
+      settings.aiProxyUrl.trim(),
+    );
+  }
+
+  bool get _active =>
+      mounted &&
+      !_profileChanged &&
+      _foreground &&
+      _routeActive &&
+      widget.appState.profileGeneration == _profileGeneration;
+
+  void _retireInteraction() {
+    ++_requestRevision;
+    _cancellation?.cancel();
+    _cancellation = null;
+    _loading = false;
+    unawaited(_narration.stop());
+  }
+
+  void _watchProfile() {
+    if (!mounted) return;
+    final changedAiPolicy = _lastAiPolicy != _aiPolicy;
+    _lastAiPolicy = _aiPolicy;
+    if (widget.appState.profileGeneration != _profileGeneration) {
+      _profileChanged = true;
+      _retireInteraction();
+      _messages.clear();
+      _history.clear();
+      _controller.clear();
+    } else {
+      if (changedAiPolicy) {
+        final wasWaiting = _loading;
+        _retireInteraction();
+        _history.clear();
+        if (wasWaiting) {
+          _messages.add(_ChatMessage(
+            text: 'Die Einstellungen für Lumo wurden geändert. '
+                'Stell deine Frage bitte noch einmal.',
+            isLumo: true,
+          ));
+        }
+      }
+      if (!widget.appState.state.settings.voiceEnabled) {
+        unawaited(_narration.stop());
+      }
+    }
+    _syncMotion();
+    setState(() {});
+  }
+
+  void _syncMotion() {
+    final settings = widget.appState.state.settings;
+    if (_active &&
+        !_systemReducedMotion &&
+        !settings.reduceAnimations &&
+        !settings.calmMode) {
+      if (!_lumoPulseCtrl.isAnimating) _lumoPulseCtrl.repeat(reverse: true);
+    } else {
+      _lumoPulseCtrl.stop();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final active = ModalRoute.isCurrentOf(context) ?? true;
+    if (_routeActive && !active) _retireInteraction();
+    _routeActive = active;
+    _systemReducedMotion = MediaQuery.disableAnimationsOf(context);
+    _syncMotion();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _foreground = state == AppLifecycleState.resumed;
+    if (!_foreground) _retireInteraction();
+    _syncMotion();
+    if (mounted) setState(() {});
+  }
+
+  void _speak(String text, {int? expectedVoiceRevision}) {
+    if (!_active || !widget.appState.state.settings.voiceEnabled) return;
+    if (expectedVoiceRevision != null &&
+        LumoVoice.instance.requestRevision != expectedVoiceRevision) {
+      return;
+    }
+    unawaited(_narration.feedback(text).catchError((Object _) {}));
+  }
+
   late final AnimationController _lumoPulseCtrl;
 
   // ── Themen-spezifische Schnellfragen ──
@@ -70,16 +180,26 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
   @override
   void initState() {
     super.initState();
+    _profileGeneration = widget.appState.profileGeneration;
+    _lastAiPolicy = _aiPolicy;
+    widget.appState.addListener(_watchProfile);
+    WidgetsBinding.instance.addObserver(this);
+    _foreground = WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     _lumoPulseCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1800),
-    )..repeat(reverse: true);
+    );
     // Lumo begrüßt automatisch
     WidgetsBinding.instance.addPostFrameCallback((_) => _greet());
   }
 
   @override
   void dispose() {
+    widget.appState.removeListener(_watchProfile);
+    WidgetsBinding.instance.removeObserver(this);
+    _cancellation?.cancel();
+    _narration.dispose();
     _questionFocus.dispose();
     _controller.dispose();
     _scrollCtrl.dispose();
@@ -88,14 +208,14 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
   }
 
   Future<void> _greet() async {
-    if (!mounted) return;
+    if (!_active) return;
     final greeting = _buildGreeting();
     setState(() {
       _messages.add(_ChatMessage(text: greeting, isLumo: true));
     });
     // Voice ist optional - silent fail
     try {
-      LumoVoice.instance.speak(greeting);
+      _speak(greeting);
     } catch (_) {}
   }
 
@@ -119,7 +239,11 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
 
   Future<void> _ask(String text) async {
     final trimmed = text.trim();
-    if (trimmed.isEmpty || _loading) return;
+    if (trimmed.isEmpty || _loading || !_active) return;
+    final revision = ++_requestRevision;
+    final voiceRevision = LumoVoice.instance.requestRevision;
+    final cancellation = LumoSpeechCancellation();
+    _cancellation = cancellation;
     HapticFeedback.lightImpact();
     setState(() {
       // UI zeigt nur die Original-Frage, nicht den eingebetteten Kontext
@@ -128,14 +252,24 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _controller.clear();
     });
     _scrollToBottom();
+    final safety = LumoChildSafetyFilter.inspect(trimmed);
+    if (!safety.allowed) {
+      setState(() {
+        _messages.add(_ChatMessage(text: safety.redirect, isLumo: true));
+        _loading = false;
+      });
+      _speak(safety.redirect, expectedVoiceRevision: voiceRevision);
+      return;
+    }
+    if (LumoImageGenerator.seemsImageRequest(trimmed)) {
+      _generateImage(trimmed);
+      setState(() => _loading = false);
+      return;
+    }
 
-    // ── HEINZ-WUNSCH: LumoBrain als FIRST-LINE-Responder ──────────────
-    // Bevor wir ChatGPT belaesten, fragen wir Lumo's lokales Gehirn:
-    // - Bei einfachen Fragen (Mathe, Tiere, Koerper, Wetter, Geografie)
-    //   antwortet LumoBrain SOFORT ohne Internet.
-    // - Bei komplexen Fragen sagt LumoBrain "ich weiss es nicht"
-    //   (confident=false) - dann erst ChatGPT.
-    // -> spart Render-Tokens, schneller fuer das Kind, funktioniert offline.
+    // Ohne konfigurierten Online-Proxy antwortet vorhandenes lokales Wissen
+    // unmittelbar. Der optionale Proxy prüft anschließend seine Bereichs-
+    // freigabe; bei fehlender Freigabe/Verbindung greift der lokale Fallback.
     final brainReply =
         LumoBrain.instance.ask(trimmed, topicId: widget.topic.id);
     if (!_ai.isConfigured(widget.appState.state.settings) &&
@@ -148,7 +282,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _history.add(LumoAiChatTurn(role: 'assistant', content: brainReply.text));
       _scrollToBottom();
       try {
-        LumoVoice.instance.speak(brainReply.text);
+        _speak(brainReply.text, expectedVoiceRevision: voiceRevision);
       } catch (_) {}
       // Bild dazu wenn Brain einen Allowlist-Hint mitliefert
       if (brainReply.imageTopicHint != null) {
@@ -185,6 +319,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
         message: messageForAi,
         history: _history,
         context: LumoAiContext.learningTutor,
+        cancellation: cancellation,
         extras: {
           'mode': 'teacher',
           'section': 'learn',
@@ -195,7 +330,9 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
         },
       );
 
-      if (!mounted) return;
+      if (!_active || revision != _requestRevision || cancellation.cancelled) {
+        return;
+      }
       final reply = response.reply.trim().isEmpty
           ? 'Hmm, lass uns das nochmal probieren. Frag mich konkreter!'
           : response.reply;
@@ -216,7 +353,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _scrollToBottom();
 
       try {
-        LumoVoice.instance.speak(finalReply);
+        _speak(finalReply, expectedVoiceRevision: voiceRevision);
       } catch (_) {}
 
       // Heinz' Bildgenerator (strikt kindersicher):
@@ -235,7 +372,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
         }
       }
     } catch (e) {
-      if (!mounted) return;
+      if (!_active || revision != _requestRevision) return;
       setState(() {
         _messages.add(_ChatMessage(
             text: 'Ups, ich konnte gerade nicht antworten. Probier es nochmal!',
@@ -271,7 +408,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
     final variants = <String>[
       'Komm wir machen das gemeinsam, ohne Cloud! ',
       'Ich erklaer dir das auch so, kein Problem: ',
-      'Lass uns das zusammen durchrechnen: ',
+      'Lass uns das gemeinsam anschauen: ',
       'Brauchen wir gar nicht das Internet - ich helf dir: ',
     ];
     final variant = variants[
@@ -285,146 +422,25 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
         'Probier eine der Fragen unten oder schreib mir noch genauer!';
   }
 
-  /// 2026-06-05 Iter 25: Lokaler Mathe-Solver fuer haeufige K1-K4 Fragen.
-  /// Erkennt: Umfang/Flaeche von Quadrat/Rechteck mit Seitenlaenge,
-  /// einfache +/-/x/: Aufgaben, Bruch-Vergleiche, Stundenrechnung.
-  /// Heinz hat Geometrie-Frage 'Umfang Quadrat Seite 5' gestellt - das
-  /// muss lokal beantwortbar sein, auch wenn die Cloud streikt.
-  String? _tryMathSolver(String q) {
-    final lower = q.toLowerCase();
-    final nums = RegExp(r'\d+')
-        .allMatches(q)
-        .map((m) => int.parse(m.group(0)!))
-        .toList();
-
-    // Umfang Quadrat (4 x Seite)
-    if (lower.contains('umfang') &&
-        lower.contains('quadrat') &&
-        nums.isNotEmpty) {
-      final s = nums.first;
-      final u = s * 4;
-      return 'Der Umfang von einem Quadrat = 4 × Seite. '
-          'Bei Seite $s gilt: 4 × $s = $u. Die Antwort ist also $u.';
-    }
-    // Umfang Rechteck (2*(a+b))
-    if (lower.contains('umfang') &&
-        lower.contains('rechteck') &&
-        nums.length >= 2) {
-      final a = nums[0];
-      final b = nums[1];
-      final u = 2 * (a + b);
-      return 'Der Umfang von einem Rechteck = 2 × (Laenge + Breite). '
-          'Bei $a und $b gilt: 2 × ($a + $b) = 2 × ${a + b} = $u.';
-    }
-    // Flaecheninhalt Quadrat (Seite x Seite)
-    if ((lower.contains('flaeche') ||
-            lower.contains('flächeninhalt') ||
-            lower.contains('inhalt')) &&
-        lower.contains('quadrat') &&
-        nums.isNotEmpty) {
-      final s = nums.first;
-      final a = s * s;
-      return 'Der Flaecheninhalt vom Quadrat = Seite × Seite. '
-          'Bei Seite $s gilt: $s × $s = $a. Antwort: $a Quadrat-Einheiten.';
-    }
-    // Flaecheninhalt Rechteck (a x b)
-    if ((lower.contains('flaeche') ||
-            lower.contains('flächeninhalt') ||
-            lower.contains('inhalt')) &&
-        lower.contains('rechteck') &&
-        nums.length >= 2) {
-      final a = nums[0];
-      final b = nums[1];
-      final f = a * b;
-      return 'Flaecheninhalt vom Rechteck = Laenge × Breite. '
-          '$a × $b = $f. Das ist die Antwort.';
-    }
-    // Diagonale Quadrat (a * sqrt(2) - K4 Niveau)
-    if (lower.contains('diagonale') &&
-        lower.contains('quadrat') &&
-        nums.isNotEmpty) {
-      final s = nums.first;
-      return 'Die Diagonale vom Quadrat ist ungefaehr 1,41 × Seite. '
-          'Bei Seite $s also etwa ${(s * 1.41).toStringAsFixed(1)}. '
-          '(Genau: Seite × Wurzel-aus-2, das lernst du spaeter genauer.)';
-    }
-    // Aufgabe mit Operator: 5 + 3, 8 - 2, 4 x 6, 12 : 3
-    final op = RegExp(r'(\d+)\s*([+\-×x*·:/])\s*(\d+)').firstMatch(q);
-    if (op != null) {
-      final a = int.parse(op.group(1)!);
-      final b = int.parse(op.group(3)!);
-      switch (op.group(2)) {
-        case '+':
-          return '$a + $b = ${a + b}. Du kannst auch tauschen: $b + $a = ${a + b}.';
-        case '-':
-          return '$a - $b = ${a - b}. Kontrolle: ${a - b} + $b = $a stimmt.';
-        case '×':
-        case 'x':
-        case '*':
-        case '·':
-          return '$a × $b = ${a * b}. Tipp: $a Reihen mit je $b Wuerfeln.';
-        case ':':
-        case '/':
-          if (b == 0) return null;
-          return '$a : $b = ${a ~/ b} (Rest ${a % b}). '
-              'Du verteilst $a Dinge gleichmaessig auf $b Schalen.';
-      }
-    }
-    // Halbieren / Doppeln
-    if ((lower.contains('haelfte') ||
-            lower.contains('hälfte') ||
-            lower.contains('halbier')) &&
-        nums.isNotEmpty) {
-      final n = nums.first;
-      return 'Die Haelfte von $n ist ${n / 2}. (${n ~/ 2}, wenn ganzzahlig.)';
-    }
-    if (lower.contains('doppel') && nums.isNotEmpty) {
-      final n = nums.first;
-      return 'Das Doppelte von $n ist ${n * 2}. (Also $n + $n.)';
-    }
-    return null;
+  String? _tryMathSolver(String question) {
+    if (widget.subject.name != 'Mathematik') return null;
+    return LocalTeacherMath.explain(question);
   }
 
-  /// Bildgenerator-Helfer (Heinz-Auftrag).
-  /// Positive Allowlist: nur Tiere, Pflanzen, Essen, Spielzeug, etc.
-  /// werden gemalt. Kein Negativ-Wortschatz im Code.
+  /// Keep an image request inside the shipped, reviewed picture catalogue.
   void _generateImage(String childPrompt, {bool requested = true}) {
-    final online = widget.appState.state.settings.aiProxyEnabled;
-    final url = LumoImageGenerator.instance
-        .buildSafeImageUrl(childPrompt, allowOnline: online);
-    if (!online) {
-      // Online-Bilder sind Online-KI und brauchen die Freigabe der Eltern. Nur wenn das Kind
-      // ausdrücklich nach einem Bild gefragt hat, sagt Lumo das; von sich aus bleibt er still.
-      if (requested) {
-        setState(() {
-          _messages.add(_ChatMessage(
-            text: 'Bilder aus dem Internet sind ausgeschaltet. Deine Eltern können '
-                'sie in den Einstellungen freigeben. Ich beschreibe dir gern, wie es aussieht!',
-            isLumo: true,
-          ));
-        });
-        _scrollToBottom();
-      }
-      return;
-    }
-    if (url == null) {
-      // Nicht in Allowlist -> positiver Hinweis (kein Schimpfen)
-      final result = LumoImageGenerator.check(childPrompt);
-      setState(() {
-        _messages.add(_ChatMessage(
-          text: result.hint ??
-              'Sag mir was Liebes - ein Tier, eine Blume, ein Spielzeug?',
-          isLumo: true,
-        ));
-      });
-      _scrollToBottom();
-      return;
-    }
+    if (!_active) return;
+    final picture = LocalTeacherPicture.forPrompt(childPrompt);
+    if (picture == null && !requested) return;
     setState(() {
       _messages.add(_ChatMessage(
-        text: 'Schau mal - hier ist ein Bild fuer dich!',
+        text: picture == null
+            ? 'Zu diesem Motiv habe ich noch kein Lernbild. '
+                'Du kannst zum Beispiel Hund, Katze, Baum oder Sonne auswählen.'
+            : 'Hier ist das Lernbild „${picture.label}“. '
+                'Welche Merkmale erkennst du?',
         isLumo: true,
-        imageUrl: url,
+        picture: picture,
       ));
     });
     _scrollToBottom();
@@ -432,7 +448,14 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollCtrl.hasClients) {
+      if (_active && _scrollCtrl.hasClients) {
+        final settings = widget.appState.state.settings;
+        if (_systemReducedMotion ||
+            settings.reduceAnimations ||
+            settings.calmMode) {
+          _scrollCtrl.jumpTo(_scrollCtrl.position.maxScrollExtent);
+          return;
+        }
         _scrollCtrl.animateTo(
           _scrollCtrl.position.maxScrollExtent,
           duration: const Duration(milliseconds: 320),
@@ -447,28 +470,54 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
     return Scaffold(
       backgroundColor: LumoVisualTokens.night,
       body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopBar(),
-            Expanded(child: _buildChat()),
-            _buildQuickActions(),
-            if (MediaQuery.viewInsetsOf(context).bottom == 0)
-              LumoCompanionHost(
-                appState: widget.appState,
-                section: 'learn',
-                subject: widget.subject.name,
-                unit: widget.topic.title,
-                compact: true,
-                onSection: (_) {},
-                onExplainTask: () => _ask(
-                    'Erkläre mir ${widget.topic.title} in einem kleinen Schritt.'),
-                onSuggestTask: () => _ask(
-                    'Schlage mir eine passende Aufgabe zu ${widget.topic.title} vor.'),
-                onAskLumo: () => _questionFocus.requestFocus(),
+        child: _profileChanged
+            ? Center(
+                child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Das Kinderprofil wurde gewechselt. '
+                      'Öffne Lumo für das neue Profil erneut.',
+                      style: TextStyle(color: Colors.white, fontSize: 18),
+                    ),
+                    if (Navigator.of(context).canPop()) ...[
+                      const SizedBox(height: 20),
+                      FilledButton.icon(
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        label: const Text('Zurück zur Themenwahl'),
+                      ),
+                    ],
+                  ],
+                ),
+              ))
+            : Column(
+                children: [
+                  _buildTopBar(),
+                  Expanded(child: _buildChat()),
+                  _buildQuickActions(),
+                  if (MediaQuery.viewInsetsOf(context).bottom == 0)
+                    LumoCompanionHost(
+                      appState: widget.appState,
+                      section: 'learn',
+                      subject: widget.subject.name,
+                      unit: widget.topic.title,
+                      compact: true,
+                      onSection: (_) {},
+                      onExplainTask: () => _ask(
+                          'Erkläre mir ${widget.topic.title} in einem kleinen Schritt.'),
+                      onSuggestTask: () => _ask(
+                          'Schlage mir eine passende Aufgabe zu ${widget.topic.title} vor.'),
+                      onAskLumo: () => _questionFocus.requestFocus(),
+                    ),
+                  _buildInput(),
+                ],
               ),
-            _buildInput(),
-          ],
-        ),
       ),
     );
   }
@@ -499,6 +548,10 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
           Row(
             children: [
               IconButton(
+                tooltip: 'Zurück zur Themenwahl',
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                ),
                 icon: const Icon(Icons.arrow_back_ios_new_rounded,
                     color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
@@ -683,7 +736,9 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
               decoration: BoxDecoration(
                 color: msg.isError
                     ? const Color(0xCC4A2233)
-                    : (isLumo ? const Color(0xE60B2A55) : widget.topic.gradient[0]),
+                    : (isLumo
+                        ? const Color(0xE60B2A55)
+                        : widget.topic.gradient[0]),
                 gradient: !isLumo && !msg.isError
                     ? LinearGradient(colors: widget.topic.gradient)
                     : null,
@@ -725,68 +780,26 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
                           : (isLumo ? LumoVisualTokens.white : Colors.white),
                     ),
                   ),
-                  // Bildgenerator-Bubble (Heinz' Feature)
-                  // Heinz Screenshot 2026-05-21: 'Schau mal - hier ist
-                  // ein Bild fuer dich!' zeigte oft eine LEERE weisse
-                  // Box (Pollinations langsam / 0-Byte). Jetzt mit
-                  // sofortigem 'Bild wird gemalt'-Hintergrund - Image
-                  // legt sich obendrauf wenn fertig.
-                  if (msg.imageUrl != null) ...[
+                  if (msg.picture != null) ...[
                     const SizedBox(height: 8),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(14),
-                      child: SizedBox(
+                      child: Container(
                         width: 240,
-                        height: 240,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            // Always-visible Hintergrund mit 'Bild wird
-                            // gemalt' - kein blanker weisser Bereich mehr.
-                            Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: widget.topic.gradient,
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                              ),
-                              alignment: Alignment.center,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.auto_awesome_rounded,
-                                      size: 48, color: Colors.white),
-                                  const SizedBox(height: 8),
-                                  const Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 12),
-                                    child: Text('Lumos Phantasie laeuft… 🎨',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                            fontFamily: 'Nunito',
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w800,
-                                            color: Colors.white)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Image.network(
-                              msg.imageUrl!,
-                              fit: BoxFit.cover,
-                              loadingBuilder: (ctx, child, progress) {
-                                if (progress == null) return child;
-                                return Center(
-                                  child: CircularProgressIndicator(
-                                      color: Colors.white, strokeWidth: 3),
-                                );
-                              },
-                              // errorBuilder leer -> Hintergrund bleibt.
-                              errorBuilder: (_, __, ___) =>
-                                  const SizedBox.shrink(),
-                            ),
-                          ],
+                        height: 220,
+                        color: const Color(0xFF123052),
+                        padding: const EdgeInsets.all(12),
+                        child: Image.asset(
+                          msg.picture!.asset,
+                          key: const ValueKey('teacher-local-picture'),
+                          fit: BoxFit.contain,
+                          semanticLabel: msg.picture!.semanticLabel,
+                          errorBuilder: (_, __, ___) => Center(
+                            child: Text(
+                                'Das Lernbild kann gerade nicht geladen werden: '
+                                '${msg.picture!.label}.',
+                                style: const TextStyle(color: Colors.white)),
+                          ),
                         ),
                       ),
                     ),
@@ -859,7 +872,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
 
   Widget _buildQuickActions() {
     return Container(
-      height: 48,
+      height: 56,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
@@ -867,25 +880,34 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
         itemCount: _quickQuestions.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (_, i) => Center(
-          child: GestureDetector(
-            onTap: () => _ask(_quickQuestions[i]),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xD90B2A55),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: widget.topic.gradient[0].withOpacity(0.4),
-                  width: 1.5,
+          child: Semantics(
+            button: true,
+            label: _quickQuestions[i],
+            child: InkWell(
+              onTap:
+                  _active && !_loading ? () => _ask(_quickQuestions[i]) : null,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                alignment: Alignment.center,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xD90B2A55),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: widget.topic.gradient[0].withOpacity(0.4),
+                    width: 1.5,
+                  ),
                 ),
-              ),
-              child: Text(
-                _quickQuestions[i],
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: LumoVisualTokens.white,
+                child: Text(
+                  _quickQuestions[i],
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: LumoVisualTokens.white,
+                  ),
                 ),
               ),
             ),
@@ -918,12 +940,13 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
                 decoration: BoxDecoration(
                   color: const Color(0xD90B2A55),
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.28)),
+                  border:
+                      Border.all(color: LumoVisualTokens.cyan.withOpacity(.28)),
                 ),
                 child: TextField(
                   controller: _controller,
                   focusNode: _questionFocus,
-                  enabled: !_loading,
+                  enabled: !_loading && _active,
                   textInputAction: TextInputAction.send,
                   onSubmitted: _ask,
                   decoration: const InputDecoration(
@@ -945,32 +968,39 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
               ),
             ),
             const SizedBox(width: 8),
-            GestureDetector(
-              onTap: _loading ? null : () => _ask(_controller.text),
-              child: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: _loading
-                        ? [Colors.grey.shade300, Colors.grey.shade400]
-                        : widget.topic.gradient,
+            Semantics(
+              button: true,
+              label: 'Frage senden',
+              enabled: !_loading && _active,
+              child: InkWell(
+                onTap:
+                    _loading || !_active ? null : () => _ask(_controller.text),
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: _loading
+                          ? [Colors.grey.shade300, Colors.grey.shade400]
+                          : widget.topic.gradient,
+                    ),
+                    shape: BoxShape.circle,
+                    boxShadow: _loading
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: widget.topic.gradient[0].withOpacity(0.4),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                   ),
-                  shape: BoxShape.circle,
-                  boxShadow: _loading
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: widget.topic.gradient[0].withOpacity(0.4),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                ),
-                child: Icon(
-                  _loading ? Icons.hourglass_top_rounded : Icons.send_rounded,
-                  color: Colors.white,
-                  size: 22,
+                  child: Icon(
+                    _loading ? Icons.hourglass_top_rounded : Icons.send_rounded,
+                    color: Colors.white,
+                    size: 22,
+                  ),
                 ),
               ),
             ),
@@ -987,7 +1017,7 @@ class _ChatMessage {
       required this.isLumo,
       this.isError = false,
       this.isCloudOffline = false,
-      this.imageUrl});
+      this.picture});
   final String text;
   final bool isLumo;
   final bool isError;
@@ -996,7 +1026,7 @@ class _ChatMessage {
   /// Wird gesetzt wenn _buildLocalFallback genutzt wurde.
   final bool isCloudOffline;
 
-  /// Wenn gesetzt: Image-Bubble wird im Chat angezeigt (Pollinations.ai URL).
+  /// Ein vorhandenes, lokal mitgeliefertes Lernbild.
   /// Heinz' Bildgenerator-Feature: nur kindersichere Inhalte.
-  final String? imageUrl;
+  final LocalTeacherPicture? picture;
 }

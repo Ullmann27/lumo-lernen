@@ -1,0 +1,49 @@
+{
+  "schema": "lumo.host-continuity-checkpoint/v1",
+  "observed_date": "2026-11-30",
+  "project_id": "host",
+  "github_repository": "Ullmann27/lumo-lernen",
+  "gitlab_project_id": 88341389,
+  "branch": "integration/lumo-portable-apk-20261130",
+  "host_commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+  "host_tree": "c2825b70a8151a597210f31257bacedbb9753edb",
+  "version": "0.15.23",
+  "build": 2110,
+  "native_commit": "9616e292c468cea6022351d0eae527248b30d3bf",
+  "native_tree": "52cad126b397c48ee0cba916d00aaa2f2acaf3e0",
+  "pck_bytes": 479107220,
+  "pck_sha256": "4437edc584debcc1b1093d968bdc79a561d632fe0840797ab054ad36aaa9b2db",
+  "native_import_notices_pub_get_passed": false,
+  "apk_2110_proven": false,
+  "defect_register": {
+    "repository": "Ullmann27/lumo-godot",
+    "commit": "7d14d6459d05d7c514405cef756b9ed63e67f896",
+    "path": "docs/quality/lumo-defects-20261130.json"
+  },
+  "helper_source": {
+    "repository": "Ullmann27/lumo-godot",
+    "commit": "7d14d6459d05d7c514405cef756b9ed63e67f896",
+    "byte_identical_paths": "tools/ci/git_transport.py, git_identity_guard.py, local_first_handoff.py, test_git_transport.py, test_local_first_handoff.py, local_first_bridge/*",
+    "actual_helper_tests": 39
+  },
+  "three_way_parity_proven": false,
+  "render_build_executed": false,
+  "claude_remote_control_connected": false,
+  "device_start_proven": false,
+  "release_accepted": false,
+  "nullstand": false,
+  "historical_pre_gradle_checkpoint": {
+    "host_commit": "e0a3c7eef5b9fbce1eb2f8f9be7495bb50708d13",
+    "proof_commit": "544e9c0b957bbffec191a971cd38d99eaa7d9ea1",
+    "native_import_notices_pub_get_passed": true,
+    "full_source_request_gate_passed": false
+  },
+  "build_request_fix": {
+    "commit": "2f8c667041303768eedf3cf308c98bc511a7101e",
+    "repair_commit": "8e126427eba231945fd5434fe63c06f49d12f4e7",
+    "scope": "two existing build request manifests; no game/PCK change",
+    "original_source_error": "Test-APK request version differs from pubspec.yaml",
+    "published_existing_regression_count": 18,
+    "new_original_builder_attempt": "not_started"
+  }
+}

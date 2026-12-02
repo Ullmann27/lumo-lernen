@@ -1,0 +1,85 @@
+{
+  "vertices": 8428,
+  "joints": 27,
+  "clips": {
+    "tutor_rest": {
+      "offset": 67424,
+      "frames": 61,
+      "seconds": 4.0,
+      "loop": true
+    },
+    "tutor_laugh": {
+      "offset": 146480,
+      "frames": 39,
+      "seconds": 2.5,
+      "loop": false
+    },
+    "tutor_joy": {
+      "offset": 197024,
+      "frames": 41,
+      "seconds": 2.66667,
+      "loop": false
+    },
+    "tutor_talk_gesture": {
+      "offset": 250160,
+      "frames": 56,
+      "seconds": 3.66667,
+      "loop": false
+    },
+    "tutor_bend_pickup": {
+      "offset": 322736,
+      "frames": 46,
+      "seconds": 3.0,
+      "loop": false
+    },
+    "tutor_point_left": {
+      "offset": 382352,
+      "frames": 36,
+      "seconds": 2.33333,
+      "loop": false
+    },
+    "tutor_point_right": {
+      "offset": 429008,
+      "frames": 36,
+      "seconds": 2.33333,
+      "loop": false
+    },
+    "tutor_point_down": {
+      "offset": 475664,
+      "frames": 36,
+      "seconds": 2.33333,
+      "loop": false
+    },
+    "tutor_receive": {
+      "offset": 522320,
+      "frames": 40,
+      "seconds": 2.58333,
+      "loop": false
+    },
+    "tutor_encourage": {
+      "offset": 574160,
+      "frames": 46,
+      "seconds": 3.0,
+      "loop": false
+    },
+    "tutor_walk_in_place": {
+      "offset": 633776,
+      "frames": 21,
+      "seconds": 1.33333,
+      "loop": true
+    },
+    "tutor_jog_in_place": {
+      "offset": 660992,
+      "frames": 16,
+      "seconds": 1.0,
+      "loop": true
+    },
+    "tutor_soft_stop": {
+      "offset": 681728,
+      "frames": 22,
+      "seconds": 1.41667,
+      "loop": false
+    }
+  },
+  "weightsOffset": 33712
+}

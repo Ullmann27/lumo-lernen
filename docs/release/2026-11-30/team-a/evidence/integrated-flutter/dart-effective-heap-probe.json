@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/dartaotruntime",
+    "--old_gen_heap_size=512",
+    "--print_flags",
+    "/workspace/scratch/2c007901863c/runtime/flutter-local/flutter/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot",
+    "--help"
+  ],
+  "exit_code": 1,
+  "heap_lines": [
+    "old_gen_heap_size: 512 (Max size of old gen heap size in MB, or 0 for unlimited,e.g: --old_gen_heap_size=1024 allows up to 1024MB old gen heap)"
+  ],
+  "scope": "Same AOT runtime and frontend snapshot started only for help with VM flag output; no application compiled",
+  "help_only_does_not_report_effective_override": true
+}

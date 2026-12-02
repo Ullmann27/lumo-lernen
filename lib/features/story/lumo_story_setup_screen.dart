@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_story_generator.dart';
+import '../../core/reading_story_memory_repository.dart';
 import '../../theme/lumo_design_tokens.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
@@ -26,10 +27,14 @@ class LumoStorySetupScreen extends StatefulWidget {
 }
 
 class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
+  final _storyMemory = ReadingStoryMemoryRepository();
   String? _hero;
   String? _location;
   String? _theme;
+  String _companion = 'Lumo';
+  String _magicItem = 'Sternenkompass';
   late int _gradeLevel;
+  bool _openingStory = false;
 
   @override
   void initState() {
@@ -39,22 +44,87 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
         .toInt();
   }
 
-  bool get _canStart => _hero != null && _location != null && _theme != null;
+  bool get _canStart =>
+      !_openingStory && _hero != null && _location != null && _theme != null;
+
+  bool _currentOwner(int generation, ModalRoute<dynamic>? route) =>
+      mounted &&
+      !widget.appState.resetting &&
+      !widget.appState.backupBusy &&
+      widget.appState.profileGeneration == generation &&
+      (route == null || route.isCurrent);
 
   Future<void> _startStory() async {
-    final story = LumoStoryGenerator.instance.generate(
-      hero: _hero!,
-      location: _location!,
-      theme: _theme!,
-      gradeLevel: _gradeLevel,
-    );
-    await _openReader(story);
+    if (!_canStart) return;
+    final app = widget.appState;
+    final generation = app.profileGeneration;
+    final route = ModalRoute.of(context);
+    if (!_currentOwner(generation, route)) return;
+    // Snapshot the whole creative selection before any asynchronous work.
+    final hero = _hero!;
+    final location = _location!;
+    final theme = _theme!;
+    final companion = _companion;
+    final magicItem = _magicItem;
+    final grade = _gradeLevel;
+    final childId = app.state.childName.trim().toLowerCase();
+    final signature = [hero, location, theme, companion, magicItem]
+        .map((part) => part.trim().toLowerCase())
+        .join('|');
+    setState(() => _openingStory = true);
+    try {
+      final recent =
+          await _storyMemory.loadRecent(childId: childId, grade: grade);
+      if (!_currentOwner(generation, route)) return;
+      final variants = recent.where((key) => key.startsWith('$signature|v'));
+      final lastVariant = variants.isEmpty
+          ? -1
+          : int.tryParse(variants.last.split('|v').last) ?? -1;
+      final variationSeed = (lastVariant + 1) % 12;
+      final story = LumoStoryGenerator.instance.generateReadingAdventure(
+        hero: hero,
+        location: location,
+        theme: theme,
+        gradeLevel: grade,
+        companion: companion,
+        magicItem: magicItem,
+        variationSeed: variationSeed,
+      );
+      await _storyMemory.remember(
+        childId: childId,
+        grade: grade,
+        signature: '$signature|v$variationSeed',
+      );
+      if (!_currentOwner(generation, route)) return;
+      await _openReader(story);
+    } catch (_) {
+      if (_currentOwner(generation, route)) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Abenteuer konnte nicht geöffnet werden. Versuch es noch einmal.'),
+        ));
+      }
+    } finally {
+      if (mounted) setState(() => _openingStory = false);
+    }
   }
 
   Future<void> _surprise() async {
-    final story =
-        LumoStoryGenerator.instance.generateRandom(gradeLevel: _gradeLevel);
-    await _openReader(story);
+    final generation = widget.appState.profileGeneration;
+    final route = ModalRoute.of(context);
+    if (_openingStory || !_currentOwner(generation, route)) return;
+    setState(() => _openingStory = true);
+    try {
+      final story = LumoStoryGenerator.instance.generateReadingAdventure(
+        hero: 'Fuchs', location: 'Zauberwald', theme: 'Geheimnis',
+        gradeLevel: _gradeLevel,
+        companion: _companion,
+        magicItem: _magicItem,
+        variationSeed: DateTime.now().millisecondsSinceEpoch % 12,
+      );
+      await _openReader(story);
+    } finally {
+      if (mounted) setState(() => _openingStory = false);
+    }
   }
 
   Future<void> _openReader(LumoStory story) async {
@@ -96,7 +166,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
                     onPressed: () => Navigator.pop(context),
                   ),
                   Expanded(
-                    child: Text('Lumo erfindet dir eine Geschichte!',
+                    child: Text('Lumos Bücher und Leseabenteuer',
                         style: const TextStyle(color: LumoVisualTokens.white,
                             fontSize: 22, fontWeight: FontWeight.w900)),
                   ),
@@ -120,7 +190,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
                             style: TextStyle(color: LumoVisualTokens.white,
                               fontSize: 18, fontWeight: FontWeight.w900)),
                           SizedBox(height: 5),
-                          Text('Wähle eine Idee oder lass Lumo entscheiden.',
+                          Text('Wähle Held, Ort und Abenteuer. Oder starte gleich ein Buch.',
                             style: TextStyle(color: LumoVisualTokens.muted,
                               fontSize: 12.5)),
                         ],
@@ -129,7 +199,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
                     const SizedBox(height: 10),
                     FilledButton.icon(
                       key: const ValueKey('lumo-story-surprise'),
-                      onPressed: _surprise,
+                      onPressed: _openingStory ? null : _surprise,
                       icon: const Icon(Icons.casino_rounded),
                       label: const Text('Überraschung!'),
                       style: FilledButton.styleFrom(
@@ -199,11 +269,47 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
                 (v) => setState(() => _theme = v),
                 LumoTokens.colors.gold,
               ),
+              const SizedBox(height: LumoTokens.space20),
+              _SectionLabel('4. Wer begleitet dich?'),
+              const SizedBox(height: 8),
+              _buildChips(
+                const ['Lumo', 'Sternenroboter', 'Eule', 'Delfin'],
+                _companion,
+                (v) => setState(() => _companion = v),
+                LumoTokens.colors.lumoLila,
+              ),
+              const SizedBox(height: LumoTokens.space20),
+              _SectionLabel('5. Welchen Zaubergegenstand?'),
+              const SizedBox(height: 8),
+              _buildChips(
+                const ['Sternenkompass', 'Zauberbuch', 'Leuchtkristall', 'Mondschlüssel'],
+                _magicItem,
+                (v) => setState(() => _magicItem = v),
+                LumoTokens.colors.gold,
+              ),
+              const SizedBox(height: LumoTokens.space20),
+              const SizedBox(height: 6),
+              LumoGlassCard(
+                padding: const EdgeInsets.all(14),
+                child: Row(children: const [
+                  Icon(Icons.menu_book_rounded,
+                    color: LumoVisualTokens.cyanBright),
+                  SizedBox(width: 10),
+                  Expanded(child: Text(
+                    'Du liest zwölf Buchseiten, löst zwei Rätsel und '
+                    'beantwortest am Schluss Fragen zur ganzen Geschichte. '
+                    'Lumo liest nur vor, wenn du auf den Lautsprecher tippst.',
+                    style: TextStyle(color: LumoVisualTokens.white,
+                      height: 1.4, fontSize: 14),
+                  )),
+                ]),
+              ),
               const SizedBox(height: LumoTokens.space32),
               SizedBox(
                 width: double.infinity,
                 height: 60,
                 child: ElevatedButton.icon(
+                  key: const ValueKey('lumo-story-generate'),
                   onPressed: _canStart ? _startStory : null,
                   icon: const Icon(Icons.auto_stories_rounded, size: 28),
                   label: const Text('Geschichte starten!'),
@@ -236,7 +342,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
             button: !pinned,
             selected: _gradeLevel == g,
             child: InkWell(
-              onTap: pinned ? null : () => setState(() => _gradeLevel = g),
+              onTap: pinned || _openingStory ? null : () => setState(() => _gradeLevel = g),
               borderRadius: BorderRadius.circular(14),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
@@ -276,10 +382,15 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
       runSpacing: 8,
       children: options.map((o) {
         final sel = o == selected;
-        return GestureDetector(
-          onTap: () => onTap(o),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
+        return Semantics(
+          button: true,
+          selected: sel,
+          child: InkWell(
+            onTap: _openingStory ? null : () => onTap(o),
+            borderRadius: LumoTokens.brPill,
+            child: AnimatedContainer(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: sel ? accent : LumoVisualTokens.navigation,
@@ -299,6 +410,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
             child: Text(o,
                 style: LumoTokens.typo.titleMedium.copyWith(
                     color: LumoVisualTokens.white)),
+            ),
           ),
         );
       }).toList(),

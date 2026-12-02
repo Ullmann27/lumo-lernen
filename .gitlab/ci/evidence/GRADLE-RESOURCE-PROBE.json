@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "scope": "Actual offline Gradle resource precedence; no Android build",
+  "template_url": "https://github.com/flutter/flutter/blob/3.44.9/packages/flutter_tools/templates/app/android.tmpl/gradle.properties.tmpl",
+  "template_sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b",
+  "cases": [
+    {
+      "name": "original_template_red",
+      "exit_code": 1,
+      "observed": {
+        "gradle_version": "9.1.0",
+        "java_version": "21.0.13.1",
+        "max_heap_bytes": 8589934592,
+        "input_arguments": [
+          "--add-opens=java.base/java.lang=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.prefs/java.util.prefs=ALL-UNNAMED",
+          "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+          "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.prefs/java.util.prefs=ALL-UNNAMED",
+          "--add-opens=java.base/java.nio.charset=ALL-UNNAMED",
+          "--add-opens=java.base/java.net=ALL-UNNAMED",
+          "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+          "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+          "--add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED",
+          "--add-opens=java.base/java.time=ALL-UNNAMED",
+          "-XX:MaxMetaspaceSize=4G",
+          "-XX:ReservedCodeCacheSize=512m",
+          "-XX:+HeapDumpOnOutOfMemoryError",
+          "-Xmx8G",
+          "-Dfile.encoding=UTF-8",
+          "-Duser.country",
+          "-Duser.language=en",
+          "-Duser.variant",
+          "-javaagent:/tmp/lumo-gradle-resource-tools/gradle-9.1.0/lib/agents/gradle-instrumentation-agent-9.1.0.jar"
+        ],
+        "workers_max": 9,
+        "gradle_user_home": "/tmp/lumo-gradle-resource-probe-mqbwha2p/baseline-user-home"
+      },
+      "project_template_unchanged": true
+    },
+    {
+      "name": "ci_user_properties_green",
+      "exit_code": 0,
+      "observed": {
+        "gradle_version": "9.1.0",
+        "java_version": "21.0.13.1",
+        "max_heap_bytes": 4294967296,
+        "input_arguments": [
+          "--add-opens=java.base/java.lang=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.prefs/java.util.prefs=ALL-UNNAMED",
+          "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+          "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.prefs/java.util.prefs=ALL-UNNAMED",
+          "--add-opens=java.base/java.nio.charset=ALL-UNNAMED",
+          "--add-opens=java.base/java.net=ALL-UNNAMED",
+          "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+          "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+          "--add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED",
+          "--add-opens=java.base/java.time=ALL-UNNAMED",
+          "-XX:MaxMetaspaceSize=1G",
+          "-XX:ReservedCodeCacheSize=256m",
+          "-XX:+HeapDumpOnOutOfMemoryError",
+          "-Xmx4G",
+          "-Dfile.encoding=UTF-8",
+          "-Duser.country",
+          "-Duser.language=en",
+          "-Duser.variant",
+          "-javaagent:/tmp/lumo-gradle-resource-tools/gradle-9.1.0/lib/agents/gradle-instrumentation-agent-9.1.0.jar"
+        ],
+        "workers_max": 2,
+        "gradle_user_home": "/tmp/lumo-gradle-resource-probe-mqbwha2p/.ci-tools/gradle-user-home"
+      },
+      "project_template_unchanged": true
+    }
+  ]
+}
