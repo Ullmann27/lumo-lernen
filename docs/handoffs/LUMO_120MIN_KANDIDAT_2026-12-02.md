@@ -9,8 +9,8 @@ Flutter 3.44.9 / Dart 3.12.2.
 
 | Repo | Arbeitszweig | Basis | Neu in diesem Lauf |
 |---|---|---|---|
-| lumo-godot | `claude/lumo-120min-candidate-8vwv09` | `c818194d` (`qa/lumo-kart-menu-and-prism-20261202`, Vorfahr 2120-Pin `55330e7`) + nur Doku-Commits aus `main` | `8b2014f4` Küstenboden-Wiederverwendung, `b9ffad64` Cards-Vorspanntest |
-| lumo-lernen | `claude/lumo-120min-candidate-8vwv09` | 2120-Pin `959144e` + `078dc42` (gedrehtes Punktefeld) + `3b51124` (Katalogaudit) + nur Doku aus `main` | `0e791b89` Punktefeld-Abnahmetests |
+| lumo-godot | `claude/lumo-120min-candidate-8vwv09` | `c818194d` (`qa/lumo-kart-menu-and-prism-20261202`, Vorfahr 2120-Pin `55330e7`) + nur Doku-Commits aus `main` | `8b2014f4` Küstenboden-Wiederverwendung, `b9ffad64` Cards-Vorspanntest, `616c671a` Rivalen-Vorladen, `ef8a1705` Bodenkontakt |
+| lumo-lernen | `claude/lumo-120min-candidate-8vwv09` | 2120-Pin `959144e` + `078dc42` (gedrehtes Punktefeld) + `3b51124` (Katalogaudit) + nur Doku aus `main` | `0e791b89` Punktefeld-Abnahmetests, `810b4ad2` fehlerartgerechte Punktefeld-Hilfe |
 
 Nicht gefunden auf GitHub: Flutter/Android `8b6573f` und Godot `f2c775b`
 (Quizshow-Opt-in-Entwürfe). GitLab (Projekte 88341389/88341388) war ohne
@@ -46,13 +46,47 @@ FPS, kein Fold7.** Unverändert grün: `kart_reference_coast_regression`,
 `kart_reference_headland_geometry`, `kart_reference_quality_regression` (3.994),
 `kart_reference_visibility_regression` (66), `kart_reference_course_contract` (1.087).
 
+### Kart: Rivalen-Kaltstart (`616c671a`)
+
+Die Rivalen-Karts werden beim Rennaufbau per `ResourceLoader.load_threaded_request`
+vorgeladen, solange die Strecke gebaut wird (`kart_production_vehicle.gd`
+`prefetch`, Aufruf in `kart_island.gd` außer Zeitfahren/Training). Gemessen im
+Container: Apex-Rivalenaufbau 640 → 83 ms, Gesamtaufbau −497 ms; Tiefenrausch
+neutral. Nachweis `kart_rival_prefetch_regression` (geladene Pfade = vorgeladene
+Pfade, keine offenen Anfragen). Keine Framezeit, kein Gerät.
+
+### Kart: scheinbar schwebendes Kart (`ef8a1705`)
+
+Ursache gemessen: `kart_island` setzt geerdete Karts 0,035 m über die Fahrbahn
+(Spielhöhe, in Physik und ~30 Tests verankert), die Produktionsreifen aller
+24 Flottenkarts enden bei Fahrzeug-y = 0. Ergebnis: 3,50 cm Spalt über dem
+gebauten Asphalt (Apex 1.055, Tiefenrausch 1.731 Messpunkte, Sonde
+`scripts/tests/kart_asphalt_contact_probe.gd`). Im gerenderten Bodenblick
+sichtbar (Himmelsstreifen zwischen Reifen und Fahrbahnlinie).
+
+Korrektur: Spielhöhe unverändert; Spieler, Rivalen und Geist senken nur ihr
+sichtbares Kart samt Fahrer, Lampen und Fernmodell um 0,035 m ab
+(`set_road_contact_drop`). Garage und Menü behalten 0 und stehen weiter sichtbar
+auf der Drehscheibe (Render geprüft). Nachweis `kart_road_contact_drop_regression`
+(24 Karts: Reifenunterkante −0,035, Fahrer bleibt im Sitz, Rebuild, 0-Fall) und
+Render vorher/nachher mit `kart_wheel_contact_capture.gd` (gl_compatibility unter
+Xvfb, kein Mobile-Renderer). Grenze: An wenigen Knickstellen (Apex 190, 820–830,
+1160–1170 m) taucht schon heute eine Reifenecke bis 3,2 cm ein; dort sind es
+jetzt bis 6,7 cm für Sekundenbruchteile.
+
+Betroffene Tests grün: `kart_vehicle_regression`, `kart_character_pose_regression`,
+`kart_seated_root_regression`, `kart_production_lumo_tail_regression`,
+`kart_reference_rival_regression`, `kart_physics_regression`.
+**Vorbestehend rot:** `kart_production_lumo_seat_regression` (225 Prüfungen,
+Sohlenkontakt comet/glider) schlägt auf dem unveränderten Stand identisch fehl;
+nicht durch diesen Fix, Ursache nicht untersucht.
+
 ### Kart: Prüfstand c818194d auf diesem Kandidaten reproduziert
 
 `kart_menu_preview_watchdog_regression` 40/40 · `kart_items_all_courses_regression`
 4.545 auf 20 Strecken · `kart_catalog_variety_regression` 6.000 Ziehungen,
 19 Items, 0 Dreierserien, 0 unzulässig · `kart_star_compass_regression` 166.
-Nicht geprüft: echte Fahrt mit zwei Runden, schwebendes Kart, Vorschaubilder auf
-Gerät, Rivalen-Kaltstart (~1,13 s), Framezeiten.
+Nicht geprüft: echte Fahrt mit zwei Runden, Vorschaubilder auf Gerät, Framezeiten.
 
 ### LUMO Cards (natives Godot 4.6.3, erstmals in dieser Engine-Version)
 
@@ -88,10 +122,26 @@ Neu `test/guided_product_array_access_test.dart` 5/5 PASS: 200 % Schrift auf
 ≥ 28 px dreht / 12 px nicht, reduzierte Bewegung ohne Animation, mit Bewegung
 animiert. `tools/audit_primary_learning_catalogs.py`: PASS 60 Aktivitäten,
 134 Sachfragen. `flutter analyze`: 0 Fehler, 4 vorbestehende Warnungen in
-anderen Dateien. Volle Flutter-Suite (4.656) **nicht** gelaufen.
+anderen Dateien. Volle Flutter-Suite auf `2a679f24`: 4.662 bestanden,
+194 übersprungen, 0 Fehler (12:26 min).
 
-Nicht geliefert (Zeit): Fehlerart-spezifische adaptive Hilfe, Garage-Teile-Modul,
-neue Streckensegmente.
+Neu `810b4ad2`: Nach einer falschen Antwort passt sich das Übungs-Punktefeld
+der Fehlerart an: Plus statt Mal (a + b), eine Reihe zu viel/zu wenig (± b,
+Reihenanfänge markiert), ein Apfel je Reihe zu viel/zu wenig (± a, erste Reihe
+markiert), knapp daneben (± 1–2). Hinweis als Live-Region, bleibt beim Drehen.
+Hilfe erscheint weiter nur auf Anforderung; Sterne, Fortschritt und
+Hilfe-Wertung unverändert. `test/guided_product_array_mistake_test.dart` 6/6,
+Punktefeld- und Rechenhilfe-Tests (61) grün. Widget-Ebene, kein Gerät.
+
+Nicht geliefert: modulare Garage nach Figma-Vorgabe (Teile-Slots, Vorher/Nachher,
+Lernstern-Sperre; die vorhandene Garage mit Teilen, Lack und Tuning ist
+unverändert), neue Streckensegmente (eigener Patch).
+
+### CI auf GitHub
+
+Alle Actions-Jobs beider PRs wurden **nicht gestartet**: „The job was not started
+because your account is locked due to a billing issue.“ Kein Produkt-Testergebnis;
+CI-Nachweis fehlt bis zur Aufhebung der Kontosperre.
 
 ## 3 · Build / Artefakt
 
