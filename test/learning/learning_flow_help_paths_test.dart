@@ -95,6 +95,15 @@ void main() {
           find.textContaining('An Stelle 2 ist es zum ersten Mal vertauscht'),
           findsOneWidget);
       expect(find.textContaining('Banane'), findsWidgets);
+      // „ne“ zurücklegen: An Stelle 2 liegt jetzt „na“ (richtig), die alte
+      // Markierung darf nicht stehen bleiben.
+      state.controller.remove(2);
+      await tester.pump();
+      expect(state.controller.placed, [0, 1]);
+      expect(find.byKey(const ValueKey('syllable-first-wrong-1')), findsNothing);
+      state.controller.place(2);
+      await tester.pump();
+      expect(state.controller.solved, isTrue);
       expect(tester.takeException(), isNull);
     });
 

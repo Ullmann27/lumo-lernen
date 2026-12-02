@@ -473,7 +473,12 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
     final hints = task.hints(example);
     final feedback = c.feedback;
     final solved = c.solved;
-    final firstWrong = feedback?.correct == false ? feedback!.firstWrong : null;
+    // Only while the checked row is unchanged: after a piece is taken back
+    // the old slot index may already hold the right piece.
+    final firstWrong =
+        c.phase == SyllablePhase.feedback && feedback?.correct == false
+            ? feedback!.firstWrong
+            : null;
     if (_clapWord != revealKey) {
       _clapWord = revealKey;
       _clapOpen = false;
