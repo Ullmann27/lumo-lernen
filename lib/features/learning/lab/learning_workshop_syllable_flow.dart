@@ -965,12 +965,16 @@ class _ClapPanel extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: i < claps ? _gold : _violet),
                   ),
-                  alignment: Alignment.center,
                   child: ExcludeSemantics(
-                    child: Text(i < claps ? syllables[i] : '·',
-                        style: _strong.copyWith(
-                            fontSize: 18,
-                            color: i < claps ? const Color(0xFF1A1033) : _ink)),
+                    child: Center(
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: Text(i < claps ? syllables[i] : '·',
+                          style: _strong.copyWith(
+                              fontSize: 18,
+                              color:
+                                  i < claps ? const Color(0xFF1A1033) : _ink)),
+                    ),
                   ),
                 ),
             ],

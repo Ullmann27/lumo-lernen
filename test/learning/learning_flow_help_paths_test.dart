@@ -125,6 +125,16 @@ void main() {
       ];
       expect(beats.map((f) => tester.widget<Text>(f).data), ['Ba', 'na', 'ne']);
       expect(find.textContaining('3 Klatscher'), findsOneWidget);
+      // Klatscher stehen als Takt nebeneinander, nicht als volle Zeilen.
+      final rects = [
+        for (var i = 0; i < 3; i++)
+          tester.getRect(find.byKey(ValueKey('syllable-clap-beat-$i')))
+      ];
+      for (final rect in rects) {
+        expect(rect.top, rects.first.top);
+        expect(rect.width, lessThan(120));
+        expect(rect.height, greaterThanOrEqualTo(48));
+      }
       final clap = tester.widget<FilledButton>(
           find.byKey(const ValueKey('syllable-clap-beat')));
       expect(clap.onPressed, isNull);
