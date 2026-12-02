@@ -1,3 +1,22 @@
+# Baby-Lumo und die nächste Spielrunde · 2. Dezember 2026
+
+Zuerst den hörbaren Echtzeitlehrer in der bestehenden Lernaufgabe abnehmen. Der Vergleichsstand 2116 bleibt unter 9d59d085 erhalten. Der Arbeitszweig heißt `feature/lumo-echtzeit-nachhilfe`. Die Entstehung der Figur, die eigenen Sprachaufnahmen und die Paketprüfung stehen in [der Werkstattdokumentation](tools/baby_tutor/README.md).
+
+Für die anschließende Spielrunde hat Heinz folgende konkrete Beobachtungen gemeldet. Diese Punkte warten auf eine Prüfung am normalen Spieleinstieg.
+
+| Spiel | Was ein Kind in der überarbeiteten Fassung tun oder sehen soll |
+| --- | --- |
+| LUMO Dorf | Mehr als drei Gebäude frei platzieren. Einen Zaun vom Startpunkt zum Endpunkt ziehen, Vorschau sehen und nach dem Loslassen weiterbauen. Nach erneutem Öffnen stehen Gebäude und Zaun weiterhin am gewählten Ort. Häuser, Werkstätten, Lager und Markt bedienen unterschiedliche Bedürfnisse. Verschiedene Dorfbewohner bieten dazu passende Aufgaben. Vorhandene Godot-Bausteine in `scripts/creative/build_world.gd` sowie `build_village_*` über die tatsächliche Touch-Eingabe prüfen. |
+| Dorfverteidigung | Als ersten Entwurf bei einem angekündigten Windwirbel Vorräte bergen, Tore schließen und bei einer Rätselaufgabe zusammenhelfen. Die vorhandenen Wachen und Nachbardorf-Ereignisse prüfen. PEGI beschreibt für sehr junge Kinder höchstens äußerst milde, komische oder kindlich inszenierte Gewalt. Die Einstufung der fertigen Spielinhalte bleibt offen. [PEGI-Kriterien](https://pegi.info/what-do-the-labels-mean) |
+| Jump and Run | Echte texturierte Objekte im laufenden Abschnitt nachweisen. Sternreihen durch erkennbare Entscheidungen, wechselnde Höhen, sichere Landungen und kleine Rätsel ergänzen. |
+| Schach | Das bestehende Spiel erhalten. Zugmöglichkeiten, Gründe und Rücknahme kindgerecht erklären und Figuren und Felder auch auf dem Außendisplay gut erkennbar gestalten. |
+| Lumo Cards | Vom Hauptmenü bis zum Ablegen auf dem Tisch filmen. Hände im Menü entspannt halten. Gegner greifen, führen und lösen die Karte nachvollziehbar. Finger, Griff und Ablageposition im Nahbild prüfen. |
+| Lumo Kart | Werkstatt, Bauteilauswahl und Einbauvorschau modernisieren. Eine Strecke mit einer neuen gut sichtbaren Entscheidung oder Geschicklichkeitsstelle ungefähr alle zehn Sekunden ausarbeiten. Tag- und Nachtstrecke, funktionierende Scheinwerfer, Straßenlampen und sichtbares Unterbodenlicht zusammen prüfen. |
+| Rätselräume | Mehrere eigene Rätselserien zu je zehn Räumen mit ansteigenden Schwierigkeitsgraden. Hinweise und Sterne in den vorhandenen Fortschritt und die bestehenden Einlöseregeln integrieren. |
+| Altes 2D-Abenteuer | Den unteren historischen Spieleinstieg und seine Verweise inventarisieren. Anschließend wie beauftragt entfernen und gemeinsam genutzte Inhalte sowie bestehende Spielstände auf Verträglichkeit prüfen. |
+
+---
+
 # LUMO 2115 · Fortsetzung für Zeig mir deinen Weg · 02.12.2026
 
 Am Zweig `feature/lumo-zeig-mir-deinen-weg-20261202` über dem 2114-Entwurf
