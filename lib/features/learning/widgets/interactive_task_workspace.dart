@@ -1834,6 +1834,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         key: ValueKey('inquiry-${widget.task.taskInstanceId}-$_waterReset'),
         task: widget.task,
         enabled: widget.enabled,
+        reduceMotion: _quiet,
         onWaterStep: (event) => _change(
             () => _water = event,
             event.isHelp ? 'explainLearningWay' : 'followWater',

@@ -7,10 +7,15 @@ import '../../../domain/learning/lumo_learning_domain.dart';
 /// of these controls marks an answer in the lesson.
 class InquiryWorkbench extends StatefulWidget {
   const InquiryWorkbench(
-      {super.key, required this.task, required this.enabled, this.onWaterStep});
+      {super.key,
+      required this.task,
+      required this.enabled,
+      this.onWaterStep,
+      this.reduceMotion = false});
   final TaskInstance task;
   final bool enabled;
   final ValueChanged<WaterWayStep>? onWaterStep;
+  final bool reduceMotion;
 
   static String? kindFor(TaskInstance task) {
     final unit = task.parameters['unit'];
@@ -165,7 +170,9 @@ class _InquiryWorkbenchState extends State<InquiryWorkbench> {
         ]);
       case 'water':
         content.add(_WaterWayTrail(
-            enabled: widget.enabled, onStep: widget.onWaterStep));
+            enabled: widget.enabled,
+            onStep: widget.onWaterStep,
+            reduceMotion: widget.reduceMotion));
       case 'week':
         content.addAll([
           const Text('Fahre auf dem Wochenband einen Tag vor oder zurück.'),
@@ -235,9 +242,13 @@ class WaterWayStep {
 }
 
 class _WaterWayTrail extends StatefulWidget {
-  const _WaterWayTrail({required this.enabled, required this.onStep});
+  const _WaterWayTrail(
+      {required this.enabled,
+      required this.onStep,
+      required this.reduceMotion});
   final bool enabled;
   final ValueChanged<WaterWayStep>? onStep;
+  final bool reduceMotion;
 
   @override
   State<_WaterWayTrail> createState() => _WaterWayTrailState();
@@ -276,6 +287,13 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
   int _current = 0;
   int? _attempt;
   bool _completed = false;
+  bool _showCondensation = false;
+  int _previewRevision = 0;
+  static const _clip = AssetImage('assets/videos/lumo-kaltes-glas.webp');
+  static const _still = AssetImage('assets/videos/lumo-kaltes-glas-still.webp');
+
+  bool get _quiet =>
+      widget.reduceMotion || MediaQuery.disableAnimationsOf(context);
   String _message = _stations.first.$3;
 
   void _emit({bool isHelp = false}) => widget.onStep?.call(WaterWayStep(
@@ -293,6 +311,8 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
         _message = _stations[_current].$3;
       } else if (station == (_current + 1) % _stations.length) {
         _current = station;
+        _showCondensation = false;
+        _previewRevision++;
         _attempt = null;
         _completed |= station == 0;
         _message = station == 0
@@ -309,6 +329,28 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
   void _explain() {
     if (!widget.enabled) return;
     setState(() => _message = _explanations[_current]);
+    _emit(isHelp: true);
+  }
+
+  Future<void> _toggleCondensation() async {
+    if (_current != 1) return;
+    final revision = ++_previewRevision;
+    if (_showCondensation) {
+      setState(() => _showCondensation = false);
+      return;
+    }
+    if (!widget.enabled) return;
+    if (!_quiet) {
+      await _clip.evict(configuration: createLocalImageConfiguration(context));
+    }
+    if (!mounted ||
+        revision != _previewRevision ||
+        _current != 1 ||
+        !widget.enabled) return;
+    setState(() {
+      _showCondensation = true;
+      _message = _explanations[1];
+    });
     _emit(isHelp: true);
   }
 
@@ -360,6 +402,47 @@ class _WaterWayTrailState extends State<_WaterWayTrail> {
                 icon: const Icon(Icons.lightbulb_outline),
                 label: const Text('Lumo erklärt es anders'),
               )),
+          if (_current == 1) ...[
+            Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('water-condensation-toggle'),
+                  style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      foregroundColor: const Color(0xff143d40)),
+                  onPressed: widget.enabled || _showCondensation
+                      ? _toggleCondensation
+                      : null,
+                  icon: Icon(_showCondensation
+                      ? Icons.close_rounded
+                      : (_quiet
+                          ? Icons.image_outlined
+                          : Icons.play_arrow_rounded)),
+                  label: Text(_showCondensation
+                      ? 'Beispiel schließen'
+                      : 'Beispiel am kalten Glas ansehen'),
+                )),
+            if (_showCondensation)
+              Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: AspectRatio(
+                        aspectRatio: 16 / 9,
+                        child: Image(
+                          key: const ValueKey('water-condensation-asset'),
+                          image: _quiet ? _still : _clip,
+                          fit: BoxFit.cover,
+                          semanticLabel:
+                              'Außen am kalten Glas bilden sich kleine Wassertropfen.',
+                          errorBuilder: (_, __, ___) => const Center(
+                              child: Text(
+                            'An der Außenseite des kalten Glases können sich kleine Tropfen bilden.',
+                            textAlign: TextAlign.center,
+                          )),
+                        )),
+                  )),
+          ],
         ],
       );
 }
