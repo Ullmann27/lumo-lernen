@@ -9,8 +9,8 @@ Flutter 3.44.9 / Dart 3.12.2.
 
 | Repo | Arbeitszweig | Basis | Neu in diesem Lauf |
 |---|---|---|---|
-| lumo-godot | `claude/lumo-120min-candidate-8vwv09` | `c818194d` (`qa/lumo-kart-menu-and-prism-20261202`, Vorfahr 2120-Pin `55330e7`) + nur Doku-Commits aus `main` | `8b2014f4` Küstenboden-Wiederverwendung, `b9ffad64` Cards-Vorspanntest, `616c671a` Rivalen-Vorladen, `ef8a1705` Bodenkontakt |
-| lumo-lernen | `claude/lumo-120min-candidate-8vwv09` | 2120-Pin `959144e` + `078dc42` (gedrehtes Punktefeld) + `3b51124` (Katalogaudit) + nur Doku aus `main` | `0e791b89` Punktefeld-Abnahmetests, `810b4ad2` fehlerartgerechte Punktefeld-Hilfe |
+| lumo-godot | `claude/lumo-120min-candidate-8vwv09` | `c818194d` (`qa/lumo-kart-menu-and-prism-20261202`, Vorfahr 2120-Pin `55330e7`) + nur Doku-Commits aus `main` | `8b2014f4` Küstenboden-Wiederverwendung, `b9ffad64` Cards-Vorspanntest, `616c671a` Rivalen-Vorladen, `ef8a1705` Bodenkontakt, `0273ea5f` Lade-/Schritt-Messung, `edda5114` Straßenrahmen einmal, `7007faf6`/`20389fdc`/`f35b2ef1`/`34a77021` Radkontakt an Knickstellen |
+| lumo-lernen | `claude/lumo-120min-candidate-8vwv09` | 2120-Pin `959144e` + `078dc42` (gedrehtes Punktefeld) + `3b51124` (Katalogaudit) + nur Doku aus `main` | `0e791b89` Punktefeld-Abnahmetests, `810b4ad2` fehlerartgerechte Punktefeld-Hilfe, `44024130`/`e64bd983`/`e4e4aaeb` Lernabläufe und Silben, `88559c4a` Baby-Lumo-Sprechbewegung, `c3f87e2b`/`0042cca4` Punktefeld-Fläche und Zählhinweis, `812a4d94` Pflanzen-Übung |
 
 Nicht gefunden auf GitHub: Flutter/Android `8b6573f` und Godot `f2c775b`
 (Quizshow-Opt-in-Entwürfe). GitLab (Projekte 88341389/88341388) war ohne
@@ -70,9 +70,48 @@ sichtbares Kart samt Fahrer, Lampen und Fernmodell um 0,035 m ab
 auf der Drehscheibe (Render geprüft). Nachweis `kart_road_contact_drop_regression`
 (24 Karts: Reifenunterkante −0,035, Fahrer bleibt im Sitz, Rebuild, 0-Fall) und
 Render vorher/nachher mit `kart_wheel_contact_capture.gd` (gl_compatibility unter
-Xvfb, kein Mobile-Renderer). Grenze: An wenigen Knickstellen (Apex 190, 820–830,
-1160–1170 m) taucht schon heute eine Reifenecke bis 3,2 cm ein; dort sind es
-jetzt bis 6,7 cm für Sekundenbruchteile.
+Xvfb, kein Mobile-Renderer). Grenze dieses ersten Fixes: An Knickstellen tauchten
+Reifen tiefer ein als vorher. Das ist ersetzt, siehe nächster Abschnitt.
+
+### Kart: Radkontakt an Streckenknicken (`7007faf6`, `20389fdc`, `f35b2ef1`, `34a77021`)
+
+Review auf PR 258: Schweben nicht gegen Einsinken tauschen. Ursache gemessen: Der
+Belag der Referenzstrecken war je 2 m ein einziges Viereck über 14–16 m Breite.
+Wo sich die Querneigung ändert, knickte es entlang der Diagonale und lag zwischen
+zwei Reihen bis 10,5 cm über der Fahrlinie (Apex 1167 m). Korrektur:
+
+- Belag in 8 Querstreifen, als Indexpuffer mit geteilten Eckpunkten. UV und
+  Ränder bleiben gleich.
+- Das sichtbare Kart setzt je Rennschritt auf dem tatsächlich gezeichneten Dreieck
+  auf (`LumoRaceKart.settle_on_deck`, `kart_world.deck_clearance`): höchstens
+  3,5 cm abgesenkt, höchstens 10 cm angehoben.
+
+Spielhöhe, Fahrphysik und Hauptmenü sind unverändert.
+
+| Tiefste Reifendurchdringung (`kart_drawn_contact_bounds_regression`) | Apex-Lagune | Tiefenrausch |
+|---|---|---|
+| vor `ef8a1705` (alter Belag, schwebend) | −8,0 cm (1167,5 m, Spur 0) | −4,3 cm (467,5 m, Spur −3,5) |
+| `ef8a1705` (feste Absenkung) | −11,5 cm | −7,8 cm |
+| jetzt | −0,26 cm | −0,17 cm |
+| ebener Belag jetzt, Luft | ≤ 0,13 cm | ≤ 0,10 cm |
+
+Der Test misst alle 2,5 m auf drei Spuren mit vier Flottenkarts und einem senkrechten
+Strahl je Reifen gegen die gebauten Meshes (74.382 Prüfungen). Fest verankert sind:
+höchstens 2 mm Luft auf ebenem Belag; nirgends tiefer als vorher und nirgends tiefer
+als 3 mm.
+
+Kosten (Container-CPU, headless, kein Gerätewert):
+- etwa 25 µs je Kart und Rennschritt
+- Straßen-Vertices: Apex 180.234 → 201.438, Tiefenrausch 295.290 → 330.030
+- Straßenbau: Apex etwa +25 ms, Tiefenrausch etwa +55 ms gegenüber dem
+  Ein-Viereck-Belag (149 bzw. 248 ms)
+
+Neuer Befund, nicht geändert (Fahrphysik): Bei Apex 920–930 m und 1035 m auf Spur
++3,5 schwankt die Querneigung der Fahrlinie um etwa ±3 cm je Meter. Das sichtbare
+Kart wird dort bis 7,8 cm angehoben.
+
+Vorbestehend rot und identisch auf `edda5114`: `kart_track_pieces_regression`
+und `mobile_safe_area_regression`.
 
 Betroffene Tests grün: `kart_vehicle_regression`, `kart_character_pose_regression`,
 `kart_seated_root_regression`, `kart_production_lumo_tail_regression`,
@@ -212,6 +251,7 @@ Lernfortschritt, Sterne und Fehlerprofil sind unverändert (nur Anzeige).
 | Tiefenrausch: dasselbe | PASS; Szene 3,35 s + Streckenbau 4,08 s, Neustart 1,44 s; 205,3 s Rennen, 16 Tore, 0 Rettungen; Schritt Median 3,83 ms, p99 11,99 ms, Max 33,5 ms, 25/12.317 > 16,7 ms | Render im Container |
 | Cards-Runde: Auswahl → Einführung übersprungen → Partie → Rundenwertung → Endstand, alle vier Spiele (`cards_table_capture --only=hoch`) | `CARDS_TABLE_RENDER_PASS`, 15 Bilder 720×1280 | Render im Container |
 | Ladezeit Apex/Tiefenrausch (`edda5114`): Straße und Apex-Küste berechnen den Straßenrahmen einmal je Stützstelle bzw. Querschnitt, beweisbar unnötige Straßennähe-Proben entfallen | Geometrie bitgenau gleich (`kart_reference_frame_cache_regression`, 11.267 Prüfungen inkl. 7.152 Küstenquerschnitten); Straße Apex 343 → 131 ms, Tiefenrausch 546 → 190 ms, Küstenquerschnitte 841 → 211 ms (headless CPU); 14 betroffene Kart-Abnahmetests PASS | headless |
+| Radkontakt an Knickstellen (`7007faf6`, `20389fdc`, `34a77021`) | tiefste Durchdringung Apex −11,5 → −0,26 cm, Tiefenrausch −7,8 → −0,17 cm; ebener Belag ≤ 0,13 cm Luft; 33 Workflow-Fälle + 5 Kontakt-/Garagentests PASS, 3 vorbestehend rot | headless + Render im Container |
 | Ladezeit gesamt, je Median aus 3 Wechselpaaren vorher/nachher, warmer Shader-Cache | Apex Kaltstart 3,68 → 3,28 s, Neustart 2,20 → 1,68 s; Tiefenrausch Kaltstart 3,17 → 2,87 s, Neustart 2,08 → 1,68 s | Render im Container |
 
 Die frühere Einzelmessung von 6,81 s Kaltstart (Apex) war der erste gerenderte
@@ -239,7 +279,9 @@ Verbindung braucht Android.
 `kart_tiefenrausch_fahrt.png`, `cards_runde_auswahl_partie_wertung.png`
 (Godot-Render im Container), `mathe_punktefeld_flaeche_und_hinweis.png`
 (App-Lauf: vorher 2 × 10 mit leerem Quadrat, nachher 5 × 8 in beiden
-Ausrichtungen mit passendem Zählhinweis). Vorher-Bilder gibt es nur für Mathe.
+Ausrichtungen mit passendem Zählhinweis), `kart_radkontakt_knickstellen_vorher_nachher.png`
+(Godot-Render: Apex 1167,5 m, Apex 925 m, Tiefenrausch 467,5 m; vorher `ef8a1705`,
+nachher aufgesetzt). Vorher-Bilder gibt es nur für Mathe und den Radkontakt.
 
 ### Build
 
