@@ -30,6 +30,7 @@ import '../learning/lumo_abc_tafel_screen.dart';
 import '../learning/lumo_rechentricks_poster_screen.dart';
 import '../learning/curriculum_activities_screen.dart';
 import '../learning/lab/learning_lab_hub.dart';
+import '../learning/baby_tutor_lesson.dart';
 import '../live/lumo_live_pro_screen.dart';
 import '../cosmos/lumo_cosmos_screen.dart';
 import '../lumo_welt/lumo_welt_screen.dart';
@@ -193,6 +194,7 @@ class HomeContent extends StatelessWidget {
                       name: name,
                       reduceMotion: reduceMotion,
                       onLearn: () => onSection(LumoSection.learn),
+                      onTutor: () => _open(context, BabyTutorLesson(appState: appState)),
                     ),
                   ),
                   SizedBox(height: compact ? 4 : 10),

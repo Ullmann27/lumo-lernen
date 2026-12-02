@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'lumo_task_entrance.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import '../../app/app_state.dart';
@@ -3990,27 +3992,12 @@ class _LearningContentState extends State<LearningContent>
                               ),
                             )
                           else
-                            AnimatedSwitcher(
+                            LumoTaskEntrance(
                               key: const ValueKey('learning-task-switcher'),
-                              duration: st.settings.reduceAnimations ||
-                                      st.settings.calmMode
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 280),
-                              switchInCurve: Curves.easeOutCubic,
-                              switchOutCurve: Curves.easeInCubic,
-                              transitionBuilder: (child, animation) {
-                                final slide = Tween<Offset>(
-                                  begin: const Offset(0.05, 0.04),
-                                  end: Offset.zero,
-                                ).animate(animation);
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: SlideTransition(
-                                    position: slide,
-                                    child: child,
-                                  ),
-                                );
-                              },
+                              instanceId: _taskInstance.taskInstanceId,
+                              reduceMotion: st.settings.reduceAnimations ||
+                                  st.settings.calmMode ||
+                                  !_foreground,
                               child: Semantics(
                                 key: ValueKey(_taskInstance.taskInstanceId),
                                 label: 'Aktuelle Lernaufgabe',
