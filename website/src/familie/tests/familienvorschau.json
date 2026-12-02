@@ -1,0 +1,76 @@
+{
+  "html_sha256": "9ee41a3791c8f1a7164a7740c1c7abdd869f7efc55dd5bc27a7f615a88a5dd82",
+  "viewports": {
+    "320x740": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "automatic_media_requests": 0,
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    },
+    "360x800": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "automatic_media_requests": 0,
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    },
+    "390x844": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "tutor_tasks": 15,
+      "interactions": [
+        "5 subject demos and creative route",
+        "tutor subject handoff",
+        "planner",
+        "10 guide topics",
+        "feedback draft and downloaded bytes",
+        "FAQ search",
+        "price terms",
+        "3 water phases",
+        "pattern response and reset",
+        "motion toggle",
+        "3 kart concepts"
+      ],
+      "automatic_media_requests": 0,
+      "video": "both played; 5 German cues loaded on primary",
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    },
+    "540x720": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "automatic_media_requests": 0,
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    },
+    "840x960": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "automatic_media_requests": 0,
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    },
+    "1360x900": {
+      "routes": 34,
+      "link_targets_checked": 1383,
+      "automatic_media_requests": 0,
+      "video": "both played; 5 German cues loaded on primary",
+      "js_errors": [],
+      "external_requests": [],
+      "keyboard": true,
+      "reduced_motion": true
+    }
+  },
+  "chromium": "156.0.8078.79"
+}
