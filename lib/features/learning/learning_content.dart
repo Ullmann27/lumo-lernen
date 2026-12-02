@@ -4017,6 +4017,8 @@ class _LearningContentState extends State<LearningContent>
                             ArithmeticTaskAid(
                               task: _taskInstance,
                               showExtended: _requestedHelpLevel > 0,
+                              lastWrongAnswer:
+                                  int.tryParse((_lastGivenAnswer ?? '').trim()),
                               reduceMotion: st.settings.reduceAnimations ||
                                   st.settings.calmMode,
                             ),

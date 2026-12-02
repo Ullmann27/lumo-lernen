@@ -6,6 +6,14 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_learning_module_frame.dart';
 import '../../widgets/design/lumo_quantity_art.dart';
 
+/// What the child's last wrong answer to rows × columns points to in the field.
+enum ProductArrayMistake {
+  plusInsteadOfTimes,
+  rowMiscount,
+  columnMiscount,
+  nearMiss
+}
+
 class GuidedProductArray extends StatefulWidget {
   const GuidedProductArray({
     super.key,
@@ -13,6 +21,7 @@ class GuidedProductArray extends StatefulWidget {
     required this.columns,
     this.example = false,
     this.practice = false,
+    this.lastWrongAnswer,
     required this.reduceMotion,
   });
 
@@ -20,7 +29,23 @@ class GuidedProductArray extends StatefulWidget {
   final int columns;
   final bool example;
   final bool practice;
+
+  /// The child's last wrong answer to this task, if any. The practice field
+  /// then marks the part of the field that the mistake points to.
+  final int? lastWrongAnswer;
   final bool reduceMotion;
+
+  /// Classifies a wrong answer; null for a correct, missing or unrelated one.
+  static ProductArrayMistake? mistakeFor(int rows, int columns, int? answer) {
+    final product = rows * columns;
+    if (answer == null || answer == product) return null;
+    final miss = (answer - product).abs();
+    if (answer == rows + columns) return ProductArrayMistake.plusInsteadOfTimes;
+    if (miss == columns) return ProductArrayMistake.rowMiscount;
+    if (miss == rows) return ProductArrayMistake.columnMiscount;
+    if (miss <= 2) return ProductArrayMistake.nearMiss;
+    return null;
+  }
 
   @override
   State<GuidedProductArray> createState() => _GuidedProductArrayState();
@@ -48,6 +73,23 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
                 : 1;
     final rows = _turned ? b : a;
     final columns = _turned ? a : b;
+    final mistake = widget.practice && !_fiveRows
+        ? GuidedProductArray.mistakeFor(a, b, widget.lastWrongAnswer)
+        : null;
+    final over = (widget.lastWrongAnswer ?? 0) > a * b;
+    final mistakeHint = switch (mistake) {
+      ProductArrayMistake.plusInsteadOfTimes =>
+        'Nicht zusammenzählen: $a + $b = ${a + b}. Mal heißt $a Reihen mit je $b Äpfeln.',
+      ProductArrayMistake.rowMiscount => over
+          ? 'Eine Reihe zu viel gezählt. Die markierten Äpfel zeigen: Es sind $a Reihen.'
+          : 'Eine Reihe fehlt. Die markierten Äpfel zeigen: Es sind $a Reihen.',
+      ProductArrayMistake.columnMiscount => over
+          ? 'In jeder Reihe einen Apfel zu viel gezählt. Die markierte Reihe zeigt: je $b Äpfel.'
+          : 'In jeder Reihe fehlt ein Apfel. Die markierte Reihe zeigt: je $b Äpfel.',
+      ProductArrayMistake.nearMiss =>
+        'Ganz knapp! Zähle noch einmal in Schritten von $b.',
+      null => null,
+    };
     final duration =
         widget.reduceMotion ? Duration.zero : const Duration(milliseconds: 560);
     const text = TextStyle(
@@ -58,6 +100,17 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
       child: Column(children: [
         Text('$rows Reihen mit je $columns Äpfeln',
             style: text, textAlign: TextAlign.center),
+        if (mistakeHint != null) ...[
+          const SizedBox(height: 6),
+          Semantics(
+            key: const ValueKey('guided-array-mistake-hint'),
+            liveRegion: true,
+            container: true,
+            child: Text(mistakeHint,
+                style: text.copyWith(color: const Color(0xFFFFCE3B)),
+                textAlign: TextAlign.center),
+          ),
+        ],
         const SizedBox(height: 8),
         LayoutBuilder(builder: (context, constraints) {
           final extent = math.max(a, b);
@@ -89,11 +142,29 @@ class _GuidedProductArrayState extends State<GuidedProductArray> {
                         width: cell,
                         height: cell,
                         child: DecoratedBox(
+                          key: (mistake == ProductArrayMistake.rowMiscount &&
+                                      col == 0) ||
+                                  (mistake ==
+                                          ProductArrayMistake.columnMiscount &&
+                                      row == 0)
+                              ? ValueKey('guided-marked-apple-$row-$col')
+                              : null,
                           decoration: BoxDecoration(
                             color:
                                 (_fiveRows || widget.practice) && row >= anchor
                                     ? const Color(0xFF815120)
                                     : const Color(0xFF164E70),
+                            border:
+                                (mistake == ProductArrayMistake.rowMiscount &&
+                                            col == 0) ||
+                                        (mistake ==
+                                                ProductArrayMistake
+                                                    .columnMiscount &&
+                                            row == 0)
+                                    ? Border.all(
+                                        color: const Color(0xFFFFCE3B),
+                                        width: 3)
+                                    : null,
                             borderRadius: BorderRadius.circular(cell / 4),
                           ),
                           child: ExcludeSemantics(
