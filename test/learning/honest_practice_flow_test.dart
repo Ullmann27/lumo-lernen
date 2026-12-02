@@ -20,6 +20,7 @@ import 'package:lumo_lernen/features/learning/widgets/lumo_mistake_help_card.dar
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_animated_fox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _quiet = AppSettings(
@@ -259,6 +260,36 @@ void main() {
   });
   tearDown(() => LumoVoice.instance.isEnabled = true);
 
+  for (final width in [360.0, 690.0]) {
+    testWidgets('Baby Lumo reacts to real answers at ${width.toInt()} dp',
+        (tester) async {
+      await _open(tester,
+          grade: 2,
+          unit: 'Alle',
+          taskSeed: _optionsSeed,
+          size: Size(width, 860));
+      const avatar = ValueKey('lesson-baby-lumo-original-rig');
+      LumoAnimatedFox fox() =>
+          tester.widget<LumoAnimatedFox>(find.byKey(avatar));
+      expect(fox().mouthOverride, 0);
+      expect(fox().reducedMotion, isTrue);
+      expect(find.text('Du schaffst das!'), findsOneWidget);
+
+      final task = _renderer(tester).task;
+      await _tap(tester, _wrongOptions(task).first);
+      expect(fox().expression, LumoFoxExpression.comfort);
+      expect(find.text('Versuch’s noch mal'), findsOneWidget);
+      await _tap(tester, _rightOption(task));
+      expect(fox().expression, LumoFoxExpression.celebrate);
+      expect(find.text('Gut gemacht!'), findsOneWidget);
+      expect(fox().mouthOverride, 0);
+
+      await _next(tester);
+      expect(fox().expression, LumoFoxExpression.idle);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets(
       'a real division lesson speaks the current method and offers transfer',
       (tester) async {
@@ -282,6 +313,7 @@ void main() {
     final explanation = find.byKey(const ValueKey('division-explain'));
     await _tapControl(tester, explanation);
     await _settle(tester);
+    expect(find.text('Schau mit mir'), findsOneWidget);
     expect(voice.spoken.any((text) => text.contains('Steine gehören')), isTrue);
     await _tap(tester, _rightOption(renderer.task));
     final transfer = find.byKey(const ValueKey('learning-way-transfer'));

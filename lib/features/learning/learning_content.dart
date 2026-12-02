@@ -75,6 +75,7 @@ import '../../domain/learning_intelligence/learning_scene_contract.dart';
 import '../lumo_welt/lumo_welt_screen.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
+import '../../widgets/fox/lumo_baby_lesson_avatar.dart';
 import '../../widgets/fox/lumo_character.dart';
 import '../../widgets/fox/stage/lumo_actor_stage.dart';
 
@@ -1412,8 +1413,10 @@ class _LearningContentState extends State<LearningContent>
         _activeSessionScope != _sessionScope) {
       return;
     }
+    final wasExplaining = _hasWorkspaceExplanation;
     _workspace = event;
     _activeObjectId = event.objectId;
+    if (wasExplaining != _hasWorkspaceExplanation) setState(() {});
     if (event.isHelp && _allowHelp) {
       _requestedHelpLevel = math.max(1, _requestedHelpLevel);
       LumoCompanionRequests.instance.recordLearningEvent(
@@ -1422,15 +1425,22 @@ class _LearningContentState extends State<LearningContent>
     }
     _publishTaskContext(afterPublish: () {
       final ids = _publishedTaskContext?.objectIds ?? const <String>[];
-      final objectId = ids.contains(event.objectId) ? event.objectId : 'learning-task';
+      final objectId =
+          ids.contains(event.objectId) ? event.objectId : 'learning-task';
       _coach.present(objectId: objectId);
       if (event.action == 'explainLearningWay' &&
-          event.isHelp && _allowHelp && !_answered && identical(_workspace, event)) {
+          event.isHelp &&
+          _allowHelp &&
+          !_answered &&
+          identical(_workspace, event)) {
         _stage.helpAt(_stageTargetFor(objectId), event.explanation);
         unawaited(_speakTutorHint(event.explanation));
       }
     });
   }
+
+  bool get _hasWorkspaceExplanation =>
+      _workspace?.isHelp == true && _workspace?.action == 'explainLearningWay';
 
   void _repeatCurrentStep({bool slower = false}) {
     if (!_coach.ownsCurrentTask || _sessionFinished) return;
@@ -1680,7 +1690,9 @@ class _LearningContentState extends State<LearningContent>
     if (!mounted ||
         !_allowHelp ||
         widget.appState.resetting ||
-        _nativeLearningOpen) return;
+        _nativeLearningOpen) {
+      return;
+    }
     final generation = widget.appState.profileGeneration;
     await Navigator.of(context).push<void>(MaterialPageRoute<void>(
       builder: (_) => LearningLabHub(appState: widget.appState),
@@ -3670,7 +3682,28 @@ class _LearningContentState extends State<LearningContent>
                                     'von ${SessionRounds.count(_plannedQuestions)}'
                                 : null,
                             subject: progressTitle,
-                            lumo: _lumo,
+                            avatar: LumoBabyLessonAvatar(
+                              key: const ValueKey('lesson-lumo'),
+                              taskId: _taskInstance.taskInstanceId,
+                              controller: _lumo,
+                              listening: _listening,
+                              explaining: !_answered &&
+                                  ((_showHelp && _tutorHint != null) ||
+                                      _hasWorkspaceExplanation),
+                              reduceMotion: st.settings.reduceAnimations ||
+                                  st.settings.calmMode,
+                              voice: st.settings.voiceEnabled &&
+                                      identical(_voice, LumoVoice.instance)
+                                  ? _voice
+                                  : null,
+                              ownsPlayback: () =>
+                                  _routeVisible &&
+                                  _foreground &&
+                                  !_nativeLearningOpen &&
+                                  _voiceRequest != null &&
+                                  _voice.playbackRequestRevision ==
+                                      _voiceRequest,
+                            ),
                             reduceMotion: st.settings.reduceAnimations ||
                                 st.settings.calmMode ||
                                 MediaQuery.disableAnimationsOf(context),
@@ -5724,7 +5757,7 @@ class _LessonProgressRow extends StatelessWidget {
     required this.currentStep,
     required this.totalSteps,
     required this.subject,
-    required this.lumo,
+    required this.avatar,
     required this.reduceMotion,
     this.roundLabel,
   });
@@ -5736,7 +5769,7 @@ class _LessonProgressRow extends StatelessWidget {
   /// task count itself keeps the form "Aufgabe N / M" over the whole session.
   final String? roundLabel;
   final String subject;
-  final LumoCharacterController lumo;
+  final Widget avatar;
   final bool reduceMotion;
 
   @override
@@ -5744,7 +5777,7 @@ class _LessonProgressRow extends StatelessWidget {
     final segments = math.min(totalSteps, 10);
     final filled = (currentStep / totalSteps * segments).ceil();
     return LumoGlassCard(
-      padding: const EdgeInsets.fromLTRB(14, 11, 4, 8),
+      padding: const EdgeInsets.fromLTRB(14, 11, 9, 8),
       radius: 24,
       child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Expanded(
@@ -5827,73 +5860,7 @@ class _LessonProgressRow extends StatelessWidget {
           ]),
         ),
         const SizedBox(width: 6),
-        SizedBox(
-          width: 118,
-          height: 118,
-          child: Stack(clipBehavior: Clip.none, children: [
-            Positioned(
-              left: 0,
-              right: 8,
-              top: 0,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                decoration: BoxDecoration(
-                  color: const Color(0xD90A3A75),
-                  borderRadius: BorderRadius.circular(12),
-                  border:
-                      Border.all(color: LumoVisualTokens.cyan.withOpacity(.65)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: LumoVisualTokens.cyan.withOpacity(.20),
-                      blurRadius: 10,
-                    ),
-                  ],
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.auto_awesome_rounded,
-                      key: ValueKey('lesson-encouragement-sparkle'),
-                      size: 10,
-                      color: Colors.white,
-                    ),
-                    SizedBox(width: 3),
-                    Flexible(
-                      child: Text(
-                        'Du schaffst das!',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Positioned(
-              right: -4,
-              bottom: -8,
-              child: LumoCharacter(
-                key: const ValueKey('lesson-lumo'),
-                pose: LumoDesignFoxPose.teacherStick,
-                ambientPoses: const <LumoDesignFoxPose>[
-                  LumoDesignFoxPose.pointSide,
-                  LumoDesignFoxPose.bookPoint,
-                  LumoDesignFoxPose.thumbWink,
-                ],
-                size: 112,
-                reduceMotion: reduceMotion,
-                controller: lumo,
-                onTap: lumo.wave,
-              ),
-            ),
-          ]),
-        ),
+        avatar,
       ]),
     );
   }

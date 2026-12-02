@@ -290,11 +290,12 @@ class _LumoAnimatedFoxState extends State<LumoAnimatedFox>
                       : 0.0)
                   : !_speaking
                       ? 0.0
-                      : clipMouth ?? (_nativeWords
-                          ? math.sin(_word.value * math.pi)
-                          :
-                          // Legacy non-conversation fox: approximate TTS motion.
-                          .25 + .65 * math.pow(math.sin(_elapsed * 9), 2));
+                      : clipMouth ??
+                          (_nativeWords
+                              ? math.sin(_word.value * math.pi)
+                              :
+                              // Legacy non-conversation fox: approximate TTS motion.
+                              .25 + .65 * math.pow(math.sin(_elapsed * 9), 2));
           final sample = LumoFoxMotionSample(
             elapsed: _quiet ? 0 : _elapsed,
             expressionSeconds: seconds,
@@ -343,11 +344,9 @@ class LumoFoxMotionSample {
       expression == LumoFoxExpression.celebrate &&
       expressionSeconds < 1.4 &&
       !reducedMotion;
-  double get breath =>
-      reducedMotion || moving
-          ? 1
-          : 1 + math.sin(elapsed * 1.9) *
-              (conversationPerformance ? .009 : .006);
+  double get breath => reducedMotion || moving
+      ? 1
+      : 1 + math.sin(elapsed * 1.9) * (conversationPerformance ? .009 : .006);
   double get headAngle => reducedMotion
       ? 0
       : expression == LumoFoxExpression.think
@@ -355,7 +354,8 @@ class LumoFoxMotionSample {
           : expression == LumoFoxExpression.comfort
               ? .016
               : math.sin(elapsed * 1.1) * .008 +
-                  (conversationPerformance && expression == LumoFoxExpression.explain
+                  (conversationPerformance &&
+                          expression == LumoFoxExpression.explain
                       ? math.sin(elapsed * 2.4) * .018 * mouth
                       : 0);
   double get tailAngle => reducedMotion
@@ -367,7 +367,8 @@ class LumoFoxMotionSample {
       : expression == LumoFoxExpression.greet && expressionSeconds < 2
           ? -.09 * math.sin(expressionSeconds * math.pi * 3)
           : expression == LumoFoxExpression.explain
-              ? -.05 * (.5 + .5 * math.sin(elapsed * 2)) *
+              ? -.05 *
+                  (.5 + .5 * math.sin(elapsed * 2)) *
                   (conversationPerformance ? .35 + 1.1 * mouth : 1)
               : 0;
 }
@@ -448,14 +449,20 @@ class LumoFoxPainter extends CustomPainter {
               width, height),
           Paint()..filterQuality = FilterQuality.medium);
     } else if (expression == LumoFoxExpression.celebrate &&
-        (expressionSeconds ?? sample.expressionSeconds) < 1.4 &&
-        !sample.reducedMotion) {
+        (sample.reducedMotion
+            ? sample.conversationPerformance
+            : (expressionSeconds ?? sample.expressionSeconds) < 1.4)) {
       // One short celebration, then return to breathing while the app is still
       // showing its success text. No endlessly jumping success pose.
-      final seconds = expressionSeconds ?? sample.expressionSeconds;
+      // The lesson portrait can hold a real cheerful pose without motion.
+      final seconds = sample.reducedMotion
+          ? .55
+          : expressionSeconds ?? sample.expressionSeconds;
       final frame = (seconds * 7).floor().clamp(0, 7);
       final settle = ((seconds - 1.1) / .3).clamp(0.0, 1.0);
-      final bounce = math.sin(seconds / 1.4 * math.pi) * size.height * .025;
+      final bounce = sample.reducedMotion
+          ? 0.0
+          : math.sin(seconds / 1.4 * math.pi) * size.height * .025;
       final height = size.height * .90;
       canvas.drawImageRect(
           _art.cheer[frame],
