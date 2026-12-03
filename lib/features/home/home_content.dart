@@ -617,15 +617,21 @@ class HomeContent extends StatelessWidget {
                     icon: const Icon(Icons.auto_stories_rounded),
                     label: const Text('Geschichten lesen und erfinden'),
                   ),
-                  _extra(
-                    'Leseverständnis üben',
-                    'Still oder laut lesen und Fragen zur Geschichte beantworten',
-                    Icons.menu_book_rounded,
-                    () {
-                      if (ModalRoute.of(context)?.isCurrent != true) return;
-                      _open(context, LumoReadingBuddyScreen(appState: appState));
-                    },
-                    key: const ValueKey('home-reading-comprehension'),
+                  const SizedBox(height: 8),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    color: LumoVisualTokens.navigation,
+                    clipBehavior: Clip.antiAlias,
+                    child: _extra(
+                      'Leseverständnis üben',
+                      'Still oder laut lesen und Fragen zur Geschichte beantworten',
+                      Icons.menu_book_rounded,
+                      () {
+                        if (ModalRoute.of(context)?.isCurrent != true) return;
+                        _open(context, LumoReadingBuddyScreen(appState: appState));
+                      },
+                      key: const ValueKey('home-reading-comprehension'),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   SizedBox(height: compact ? 6 : 12),
