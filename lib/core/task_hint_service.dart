@@ -818,7 +818,9 @@ class TaskHintService {
           '${wantsOnes ? "Welche einzelnen Stifte bleiben übrig?" : "Wie viele volle Päckchen sind das?"}';
     }
     // Dritter Versuch: ein neuer, gegenständlicher Zugang mit Transferaufgabe.
-    final check = tens * 10 + ((ones + 1) % 10);
+    final check = wantsOnes
+        ? number + (ones == 9 ? -1 : 1)
+        : number + (tens == 9 ? -10 : 10);
     // Die Zerlegung bleibt in Stufe 3 sichtbar (task_hint_structure_test S8).
     return wantsOnes
         ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
