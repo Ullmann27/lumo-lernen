@@ -287,3 +287,48 @@ nachher aufgesetzt). Vorher-Bilder gibt es nur für Mathe und den Radkontakt.
 
 Keine APK. Container ohne Android-SDK/Gerät; GitLab ohne Zugang. Version,
 Signatur, Prüfsumme und Download entfallen daher.
+
+## 7 · Baby-Lumo an der Tafel mit Meshy (3.12.2026)
+
+Auftrag von Heinz: Charakteranimation ab jetzt in Meshy; Lumo soll zur Tafel
+gehen, Nase und Mundbewegungen sahen komisch aus; das Ganze für jede Aufgabe
+und jede Altersklasse.
+
+| Commit | Inhalt |
+| --- | --- |
+| `2eaf819d` | Nase bleibt bei allen Mundformen ruhig (`steady_nose.py`, `mesh.json`) |
+| `ad54b9dd` | Meshy-Skelett (24 Knochen) und zwölf Bewegungen als `meshy_motion.bin/json`; Überblenden im Skinning; Paketprüfer |
+| `df0bc595` | Regie `TutorAct`: hereinlaufen, winken, erklären, zeigen, schreiben, richtig/falsch; Mund blendet auch beim Schließen |
+| `295d3455` | „Hilf mir“ trägt die Zeile „Lumo kommt an die Tafel“ |
+| `cf0f817d` | `tools/baby_tutor/README.md`: Meshy-Aufträge und Bauweg |
+
+Wo es wirkt: `TaskTutorBoard` (Tafel jeder Aufgabe über „Hilf mir“, alle Fächer
+und Klassen außer Schularbeit und Test, wie bisher) und `BabyTutorClassroom`
+(Zehnerbrücke 7 + 5). Die Kugelwerkstatt behält ihre bisherigen Gesten.
+Bewertung, Sterne und Hilfestufen sind unverändert; die Tafel öffnet weiterhin
+nur auf Wunsch des Kindes.
+
+Geprüft im Container (kein Gerät, kein Blender):
+
+- `test/learning/baby_tutor_stage_test.dart`: 8 Tests – Regie, jeder Clip im
+  Paket wird verwendet, Hereinlaufen bis zum Platz, ruhiger Bildschirm, Mund
+  gleitet zu, Nase unbewegt (auf dem alten Netz schlägt dieser Test fehl).
+- Bildfolgen aus dem echten Painter und Widget
+  (`LUMO_TUTOR_LOOK=ordner flutter test test/learning/baby_tutor_look_capture_test.dart`):
+  alle Clips, der Auftritt neben der Tafel über die Zeit und der
+  Lernbildschirm mit Tafel in vier Aufgaben (Klasse 1 Plus bis 10, Klasse 2
+  Silben, Klasse 4 Schriftliche Division, Klasse 4 Wasserkreislauf).
+- Meshy-Rohmodell mit Gang in Godot 4.6.3 gerendert (Sichtprüfung des Rigs).
+- Komplette Suite `flutter test` nach den fünf Commits: 4692 bestanden,
+  194 übersprungen, kein Fehlschlag. `flutter analyze`: keine Fehler.
+
+Meshy: 67 Credits in dieser Sitzung (Rigging 5, zehn Bibliotheksbewegungen 30,
+zwei Text-zu-Bewegung 20, deren Übertragung 6, zwei Ruhehaltungen 6). Das
+Konto wird mit einer anderen Sitzung geteilt und dort weiter verbraucht: Stand
+am 3.12. erst 664, beim nächsten Abruf 539 Credits. Auftragsnummern stehen in
+`tools/baby_tutor/README.md`.
+
+Offen: Sichtung auf dem Android-Gerät (Tempo, Ruckeln, Größe auf dem Fold),
+Blender-Sichtung der Gewichte, eigene Meshy-Gesten für die Kugelwerkstatt,
+Reaktion auf richtig/falsch auch an der Aufgaben-Tafel (sie schließt heute
+mit der Antwort).
