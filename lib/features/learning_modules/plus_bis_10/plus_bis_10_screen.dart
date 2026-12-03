@@ -36,6 +36,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_design_system.dart';
 import '../../../widgets/design/lumo_quantity_art.dart';
 import '../../../widgets/design/lumo_lesson_progress.dart';
+import '../../../widgets/design/lumo_lesson_success.dart';
 import '../../../widgets/design/lumo_learning_module_frame.dart';
 import '../../../widgets/fox/lumo_companion_requests.dart';
 import '../lumo_phrases.dart';
@@ -1353,12 +1354,17 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
                       fontWeight: FontWeight.w800,
                       color: LumoVisualTokens.white,
                       fontSize: 13)),
-              Text('$_correctCount beim ersten Versuch',
-                  style: const TextStyle(
-                      fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w800,
-                      color: LumoVisualTokens.gold,
-                      fontSize: 12)),
+              // Hops once for an answer in this task, not for a restored round.
+              LumoCountPop(
+                key: ValueKey(('plus10-count-pop', _taskIdx)),
+                value: _correctCount,
+                child: Text('$_correctCount beim ersten Versuch',
+                    style: const TextStyle(
+                        fontFamily: 'Nunito',
+                        fontWeight: FontWeight.w800,
+                        color: LumoVisualTokens.gold,
+                        fontSize: 12)),
+              ),
               // A correct answer actually awards five XP in _saveAnswer().
               // Keep this earned-reward indicator visible alongside the
               // premium progress bar, including in narrow/Fold layouts.

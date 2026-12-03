@@ -70,3 +70,24 @@ Future<void> captureLumoBoundary(
     image.dispose();
   });
 }
+
+/// Writes the boundary [key] exactly as currently rendered, without pumping
+/// further frames, so a moment in the middle of a movement can be kept.
+/// Images must already be decoded (e.g. by an earlier [captureLumoBoundary]
+/// or by enough pumped frames).
+Future<void> captureLumoBoundaryNow(
+  WidgetTester tester,
+  Key key,
+  String path, {
+  double pixelRatio = 2,
+}) async {
+  final render = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
+  await tester.runAsync(() async {
+    final image = await render.toImage(pixelRatio: pixelRatio);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    final file = File(path);
+    await file.parent.create(recursive: true);
+    await file.writeAsBytes(bytes!.buffer.asUint8List());
+    image.dispose();
+  });
+}
