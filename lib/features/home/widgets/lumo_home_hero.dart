@@ -6,10 +6,12 @@ import '../../../widgets/design/lumo_design_system.dart';
 import '../../../widgets/design/lumo_materials.dart';
 import '../../../widgets/design/lumo_scene_artwork.dart';
 import '../../../widgets/design/lumo_scene_atmosphere.dart';
+import '../../../widgets/fox/lumo_character.dart';
 import '../../../widgets/fox/lumo_companion_requests.dart';
+import 'lumo_home_life.dart';
 
 /// The greeting, original fox and two working entries share one landscape.
-class LumoHomeHero extends StatelessWidget {
+class LumoHomeHero extends StatefulWidget {
   const LumoHomeHero({
     super.key,
     required this.name,
@@ -24,23 +26,62 @@ class LumoHomeHero extends StatelessWidget {
   final VoidCallback onTutor;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
+  State<LumoHomeHero> createState() => _LumoHomeHeroState();
+}
+
+class _LumoHomeHeroState extends State<LumoHomeHero> {
+  final _lumo = LumoCharacterController();
+
+  String get name => widget.name;
+  bool get reduceMotion => widget.reduceMotion;
+  VoidCallback get onLearn => widget.onLearn;
+  VoidCallback get onTutor => widget.onTutor;
+
+  @override
+  void dispose() {
+    _lumo.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LumoStartGreeting(
+        reduceMotion: reduceMotion,
+        onWave: _lumo.wave,
+        builder: (context, greeting) => _hero(greeting),
+      );
+
+  Widget _hero(Animation<double> hello) => LayoutBuilder(
         builder: (context, bounds) {
           final width = bounds.maxWidth;
           final scale = MediaQuery.textScalerOf(context).scale(1);
           final largeType = scale > 1.45;
           final foxSize = (width * .34).clamp(74.0, 164.0);
-          final fox = LumoCharacterStage(
-            size: foxSize,
-            pose: LumoDesignFoxPose.bookWelcome,
-            reduceMotion: reduceMotion,
-            onTap: LumoCompanionRequests.instance.requestAppExplanation,
+          // Lumo hops in from the right and then waves.
+          final fox = LumoGreetingPart(
+            greeting: hello,
+            from: 0,
+            to: .42,
+            offset: Offset(foxSize * 1.15, -foxSize * .12),
+            fromScale: .9,
+            alignment: Alignment.bottomCenter,
+            child: LumoCharacterStage(
+              size: foxSize,
+              pose: LumoDesignFoxPose.bookWelcome,
+              reduceMotion: reduceMotion,
+              controller: _lumo,
+              onTap: LumoCompanionRequests.instance.requestAppExplanation,
+            ),
           );
           final greeting = Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Hallo, $name!',
+              LumoGreetingPart(
+                greeting: hello,
+                from: .18,
+                to: .62,
+                wipe: true,
+                child: Text('Hallo, $name!',
                   key: const ValueKey('home-greeting'),
                   style: TextStyle(
                     fontFamily: 'Nunito',
@@ -53,21 +94,31 @@ class LumoHomeHero extends StatelessWidget {
                     color: LumoVisualTokens.white,
                     fontWeight: FontWeight.w900,
                   )),
+              ),
               const SizedBox(height: 7),
-              const Text('Bereit für ein neues Abenteuer?',
+              LumoGreetingPart(
+                greeting: hello,
+                from: .55,
+                to: .9,
+                child: const Text('Bereit für ein neues Abenteuer?',
                   style: TextStyle(
                       fontFamily: 'Nunito',
                       color: LumoVisualTokens.white,
                       fontWeight: FontWeight.w700,
                       height: 1.3,
                       fontSize: 15)),
+              ),
             ],
           );
-          final tutor = LumoGoldAction(
-            key: const ValueKey('home-tutor-start'),
-            label: 'Mit Baby-Lumo üben',
-            icon: Icons.auto_stories_rounded,
-            onPressed: onTutor,
+          // The suggested first step breathes with a soft golden light.
+          final tutor = LumoPulseHalo(
+            reduceMotion: reduceMotion,
+            child: LumoGoldAction(
+              key: const ValueKey('home-tutor-start'),
+              label: 'Mit Baby-Lumo üben',
+              icon: Icons.auto_stories_rounded,
+              onPressed: onTutor,
+            ),
           );
           final learn = OutlinedButton.icon(
             key: const ValueKey('home-start-learning'),
@@ -114,7 +165,11 @@ class LumoHomeHero extends StatelessWidget {
                         stops: [0, .45, 1],
                       ),
                     ),
-                    child: Padding(
+                    child: Stack(children: [
+                      Positioned.fill(
+                        child: LumoTwinkleField(reduceMotion: reduceMotion),
+                      ),
+                      Padding(
                       padding: EdgeInsets.all(width < 330 ? 12 : 16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,6 +208,7 @@ class LumoHomeHero extends StatelessWidget {
                         ],
                       ),
                     ),
+                    ]),
                   ),
                 ),
               ),
