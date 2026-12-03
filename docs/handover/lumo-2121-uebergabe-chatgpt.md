@@ -76,6 +76,18 @@ Lernen (Host):
 
 ## Offene Punkte (nach Wirkung)
 
+0. Zuerst Bedienbarkeit (PR #607, Kommentar von Ullmann27 vom 03.12.2026):
+   Der Wisch-Fix `92457b18` (`lib/widgets/fox/stage/lumo_actor_stage.dart`,
+   Lumo zog die Seite alle 0,7 s zum Hilfeziel zurück) ist NICHT in APK 2121.
+   Nächsten Kandidaten zuerst dafür abnehmen: dieselbe Lernaufgabe auf ARM64
+   vor/nach der Änderung öffnen, während Lumo auf eine Hilfe zeigt mehrfach
+   hoch/runter wischen, kurz pausieren, erneut wischen. Die Seite darf nicht
+   zurückspringen, die Eingabe muss reagieren. Den getrennt gemeldeten Hänger
+   nicht mit dem Wisch-Fix gleichsetzen, sondern separat reproduzieren
+   (Aufgabe, Build, Zeitpunkt, sichtbare Dauer, Frame-/App-Log). Erst danach
+   weitere visuelle Effekte als Fortschritt werten. Kein pauschales Rebasen
+   oder Zusammenführen anderer PRs; #605/#606 sind bereits Vorfahren des
+   2121-Hoststands.
 1. Bordwerfer: getrenntes Waffensystem am Kart (eigener Slot, eigener Knopf,
    eigene Munition, nicht aus Item-Boxen), zuerst „Konfettikanone“ und
    „Seifenblasen-Werfer“, dann Magazine, dann drei Meisterkarts, die mit
@@ -117,8 +129,8 @@ Lernen (Host):
 Du arbeitest am Projekt LUMO (Lern-App für Volksschulkinder, Österreich).
 Host: github.com/Ullmann27/lumo-lernen (Flutter). Nativ: github.com/Ullmann27/lumo-godot (Godot 4.6.3).
 Arbeitszweig in beiden Repositories: claude/lumo-120min-candidate-8vwv09
-(Host-PR #607, Nativ-PR #258, beide Draft). Ausgang: Host 884e8919 oder der
-aktuelle Kopf des Zweigs, Nativ 6a9d198a. Lies zuerst CLAUDE.md und AGENTS.md
+(Host-PR #607, Nativ-PR #258, beide Draft). Ausgang: der aktuelle Kopf des
+Zweigs (mindestens 92457b18), Nativ 6a9d198a. Lies zuerst CLAUDE.md und AGENTS.md
 in beiden Repositories und docs/handover/lumo-2121-uebergabe-chatgpt.md im Host.
 
 Regeln (verbindlich):
@@ -141,6 +153,9 @@ Regeln (verbindlich):
   config/godot-source.json binden.
 
 Aufgaben in dieser Reihenfolge:
+0. Bedienbarkeit zuerst: Wisch-Fix 92457b18 (nicht in 2121) im nächsten
+   Kandidaten am ARM64-Gerät abnehmen; den gemeldeten Hänger getrennt
+   reproduzieren und mit Log belegen (Details in Punkt 0 der Übergabe).
 1. Tipp 3 „Zehner und Einer“: Transferfrage variiert bei Zehner-Fragen die
    Zehnerziffer, bei Einer-Fragen die Einerziffer; zweistellig auch bei 10
    und 99; S8-Test bleibt. Mit Tests.
