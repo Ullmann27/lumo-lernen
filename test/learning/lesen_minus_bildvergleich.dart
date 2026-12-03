@@ -104,6 +104,21 @@ void main() {
           tester, const ValueKey('capture'), '$dest/minus-$orientation.png',
           pixelRatio: 3);
       expect(find.byKey(const ValueKey('removed-counter-2')), findsOneWidget);
+      for (final foldSize in [const Size(690, 829), const Size(344, 882)]) {
+        tester.view.physicalSize = foldSize * 3;
+        await tester.binding.setSurfaceSize(foldSize);
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(
+            tester
+                .widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer))
+                .task
+                .taskInstanceId,
+            task.taskInstanceId);
+        for (var i = 0; i < 3; i++) {
+          expect(find.byKey(ValueKey('removed-counter-$i')), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      }
       expect(tester.takeException(), isNull);
     });
 

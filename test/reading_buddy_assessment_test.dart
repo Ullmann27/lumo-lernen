@@ -201,12 +201,19 @@ void main() {
       await _tap(tester, key('reading-answer-2'));
       expect(_record(app)!.wrong, 1);
       final bus = LumoCompanionRequests.instance;
-      final evidenceIdentity = bus.learningIdentity.value!;
       expect(bus.taskContext.value!.answerChoices, ReadingTextLibrary.forGrade(2).first.lines);
       expect(bus.taskContext.value!.prompt, contains('Welcher Satz'));
       expect(find.textContaining('Hier steht es:'), findsNothing);
       await _tap(tester, key('reading-line-0'));
       expect(find.textContaining('genau diese Auskunft'), findsOneWidget);
+      final evidenceIdentity = bus.learningIdentity.value!;
+      for (final size in [const Size(344, 882), const Size(690, 829)]) {
+        await tester.binding.setSurfaceSize(size);
+        await _frames(tester);
+        expect(evidenceIdentity.matches(bus.learningIdentity.value), isTrue);
+        expect(find.textContaining('genau diese Auskunft'), findsOneWidget);
+        expect(_record(app)!.wrong, 1);
+      }
       await _tap(tester, showLine ? find.text('Zeig mir den Satz') : key('reading-line-2'));
       expect(find.textContaining('Hier steht es: Sie geben ihm eine Karotte als Nase.'), findsOneWidget);
       await _tap(tester, key('reading-answer-1'));

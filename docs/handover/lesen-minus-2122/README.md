@@ -18,3 +18,5 @@ flutter test test/reading_buddy_assessment_test.dart test/learning/interactive_t
 ```
 
 Der Lesetest prüft sowohl die selbst gefundene als auch die ausdrücklich angeforderte Textstelle. Eine Korrektur im Übungsschritt löst keinen weiteren Eintrag im Lernprofil aus. Der Rechentest prüft Wegnehmen, Zurücklegen, die Hinweise vor und nach zehn, Neustart und Aufgabenwechsel.
+
+Nach dem Wechsel zwischen 344 und 690 dp bleibt die bereits versuchte Textstelle mit ihrem Hinweis erhalten. In Mathematik bleiben nach dem Wechsel dieselben drei Steine in der unteren Schale. Beide Nachweise stammen aus Flutter-Fenstergrößen.
