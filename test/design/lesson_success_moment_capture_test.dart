@@ -9,7 +9,7 @@ import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/features/learning_modules/minus_bis_10/minus_bis_10_screen.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
-import 'package:lumo_lernen/widgets/design/lumo_lesson_success.dart'; // NEU
+import 'package:lumo_lernen/widgets/design/lumo_lesson_success.dart';
 import 'package:lumo_lernen/widgets/design/lumo_motion.dart';
 import 'package:lumo_lernen/widgets/design/lumo_task_motion.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,16 +28,15 @@ Future<void> _frames(WidgetTester tester, int count) async {
   }
 }
 
-double _stars(WidgetTester tester) => ((tester // NEU
-            .widget<CustomPaint>(find // NEU
+double _stars(WidgetTester tester) => ((tester
+            .widget<CustomPaint>(find
                 .descendant(
-                    // NEU
-                    of: find.byType(LumoSuccessStars), // NEU
-                    matching: find.byType(CustomPaint)) // NEU
-                .first) // NEU
-            .foregroundPainter as dynamic) // NEU
-        .progress as Animation<double>) // NEU
-    .value; // NEU
+                    of: find.byType(LumoSuccessStars),
+                    matching: find.byType(CustomPaint))
+                .first)
+            .foregroundPainter as dynamic)
+        .progress as Animation<double>)
+    .value;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -92,7 +91,7 @@ void main() {
       final match = RegExp(r'^(\d+) − (\d+) = \?$').firstMatch(task.text)!;
       final correct = int.parse(match[1]!) - int.parse(match[2]!);
       expect(find.text('0 richtig'), findsOneWidget);
-      expect(_stars(tester), 1); // NEU
+      expect(_stars(tester), 1);
       await shot('0-vor-antwort');
 
       final target = find.descendant(
@@ -103,9 +102,9 @@ void main() {
       await _frames(tester, 22);
       expect(find.text('1 richtig'), findsOneWidget);
       if (quiet) {
-        expect(_stars(tester), 1); // NEU
+        expect(_stars(tester), 1);
       } else {
-        expect(_stars(tester), inExclusiveRange(0, 1)); // NEU
+        expect(_stars(tester), inExclusiveRange(0, 1));
       }
       await shot('1-nach-350ms');
       await _frames(tester, 22);
@@ -115,7 +114,7 @@ void main() {
       await _frames(tester, 44);
       await shot('3-nach-1400ms');
       await _frames(tester, 200);
-      expect(_stars(tester), 1); // NEU
+      expect(_stars(tester), 1);
       await tester.pumpWidget(const SizedBox());
       await _frames(tester, 10);
       app.dispose();
