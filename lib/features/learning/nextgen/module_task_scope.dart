@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../widgets/reveal_idle_learning_target.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -326,9 +328,9 @@ class _ModuleTaskScopeState extends State<ModuleTaskScope>
       if (mounted &&
           _foreground &&
           !_nativeLearningOpen &&
-          _candidateIdentity != null &&
+          _candidateIdentity?.matches(identity) == true &&
           anchor != null) {
-        unawaited(Scrollable.ensureVisible(anchor, duration: Duration.zero));
+        unawaited(revealIdleLearningTarget(anchor, duration: Duration.zero));
       }
     });
   }

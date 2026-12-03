@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'reveal_idle_learning_target.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -124,7 +126,7 @@ class _LumoMarbleTutorState extends State<LumoMarbleTutor>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final stage = _stageKey.currentContext;
         if (stage == null || !mounted || _step < 0) return;
-        Scrollable.ensureVisible(stage,
+        revealIdleLearningTarget(stage,
             alignment: .28,
             duration:
                 widget.reduceMotion || MediaQuery.disableAnimationsOf(context)

@@ -251,7 +251,7 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
       _loading = true;
       _controller.clear();
     });
-    _scrollToBottom();
+    _scrollToBottom(followSentMessage: true);
     final safety = LumoChildSafetyFilter.inspect(trimmed);
     if (!safety.allowed) {
       setState(() {
@@ -446,9 +446,12 @@ class _LumoTeacherScreenState extends State<LumoTeacherScreen>
     _scrollToBottom();
   }
 
-  void _scrollToBottom() {
+  void _scrollToBottom({bool followSentMessage = false}) {
+    // When a delayed response arrives, retain the passage the child is reading.
+    if (!_scrollCtrl.hasClients ||
+        (!followSentMessage && _scrollCtrl.position.extentAfter > 48)) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_active && _scrollCtrl.hasClients) {
+      if (_active && _scrollCtrl.hasClients && !_scrollCtrl.position.isScrollingNotifier.value) {
         final settings = widget.appState.state.settings;
         if (_systemReducedMotion ||
             settings.reduceAnimations ||

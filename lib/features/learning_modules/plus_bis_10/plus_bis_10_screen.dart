@@ -15,6 +15,8 @@ import '../../../widgets/design/lumo_answer_crystal.dart';
 
 import '../../../widgets/fox/lumo_character.dart';
 import 'dart:async';
+
+import '../../learning/widgets/reveal_idle_learning_target.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -513,7 +515,7 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
           !_nativeLearningOpen &&
           _candidateIdentity != null &&
           anchor != null) {
-        unawaited(Scrollable.ensureVisible(anchor, duration: Duration.zero));
+        unawaited(revealIdleLearningTarget(anchor, duration: Duration.zero));
       }
     });
   }

@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'widgets/reveal_idle_learning_target.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -168,7 +170,7 @@ class _LearningContentState extends State<LearningContent>
       if (!mounted || !_boardOpen || taskId != _taskInstance.taskInstanceId || anchor == null || !_routeVisible) return;
       final quiet = widget.appState.state.settings.reduceAnimations || widget.appState.state.settings.calmMode ||
           MediaQuery.disableAnimationsOf(anchor);
-      Scrollable.ensureVisible(anchor, alignment: .08,
+      revealIdleLearningTarget(anchor, alignment: .08,
           duration: quiet ? Duration.zero : const Duration(milliseconds: 220), curve: Curves.easeOutCubic);
     });
   }
@@ -1756,7 +1758,7 @@ class _LearningContentState extends State<LearningContent>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final card = _candidateCardKey.currentContext;
       if (mounted && card != null && _candidateIdentity?.matches(identity) == true) {
-        Scrollable.ensureVisible(card, alignment: .2);
+        revealIdleLearningTarget(card, alignment: .2);
       }
     });
   }
@@ -2791,7 +2793,7 @@ class _LearningContentState extends State<LearningContent>
       final still = st.reduceAnimations ||
           st.calmMode ||
           MediaQuery.disableAnimationsOf(context);
-      Scrollable.ensureVisible(
+      revealIdleLearningTarget(
         target,
         alignment: .1,
         alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
@@ -3016,7 +3018,7 @@ class _LearningContentState extends State<LearningContent>
       final stageText = _guided ? _guidedCallToAction : _mistakeMessage;
       if (stageText != null) {
         _stage.helpAt('task-feedback', stageText,
-            delay: const Duration(milliseconds: 650));
+            delay: const Duration(milliseconds: 650), reveal: false);
       }
     } else if (correct) {
       _stage.goHome();
