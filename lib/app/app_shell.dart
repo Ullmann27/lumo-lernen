@@ -26,6 +26,7 @@ import '../features/shared/widgets/lumo_section_transition.dart';
 import '../features/sections/section_content.dart';
 import '../features/settings/settings_content.dart';
 import '../widgets/scan_screen.dart';
+import '../widgets/parent_lock_dialog.dart';
 import '../widgets/profile_screen.dart';
 import '../core/achievements/achievement_tracker.dart';
 import '../core/achievements/achievement_events.dart';
@@ -34,6 +35,7 @@ import '../core/achievements/lumo_achievement.dart';
 import '../core/lumo_ai_proxy_client.dart';
 import '../core/lumo_companion_agent.dart';
 import '../core/lumo_voice.dart';
+import '../core/parent_lock.dart';
 import '../core/lumo_sound.dart';
 import '../core/lumo_music.dart';
 import '../core/lumo_interaction_feedback_policy.dart';
@@ -104,6 +106,7 @@ class _AppShellState extends State<AppShell>
   late final AchievementTracker _achievements = AchievementTracker(_appState);
   LumoLearningEvent? _lastAchievementEvent;
   int _navigationRequest = 0;
+  bool _parentAreaOpen = false;
   bool _criticalTileArtWarmupStarted = false;
 
   late final AnimationController _fadeCtrl = AnimationController(
@@ -168,6 +171,7 @@ class _AppShellState extends State<AppShell>
         .addListener(_recordQuestionAchievement);
     _browsingProfileGeneration = _appState.profileGeneration;
     _appState.addListener(_syncLearningProfile);
+    _appState.addListener(_closeParentArea);
   }
 
   @override
@@ -322,7 +326,14 @@ class _AppShellState extends State<AppShell>
     );
   }
 
+  void _closeParentArea() {
+    if (_appState.state.section != LumoSection.settings) {
+      _parentAreaOpen = false;
+    }
+  }
+
   Future<void> _loadSettings() async {
+    await ParentLock.instance.refresh();
     await _appState.ensureSettingsLoaded();
     if (!mounted) return;
     final settings = _appState.state.settings;
@@ -452,6 +463,7 @@ class _AppShellState extends State<AppShell>
     final music = _menuMusic;
     if (music != null) unawaited(music.setMenuActive(_menuMusicOwner, false));
     _appState.removeListener(_syncLearningProfile);
+    _appState.removeListener(_closeParentArea);
     _learningNavigation.dispose();
     _appState.dispose();
     _fadeCtrl.dispose();
@@ -531,6 +543,17 @@ class _AppShellState extends State<AppShell>
       }
     }
     if (!mounted) return;
+    if (section == LumoSection.settings) {
+      // Freiwillige Elternsperre: Ohne eingerichtete PIN öffnet der Bereich
+      // direkt. Die Freigabe gilt, bis der Elternbereich verlassen wird.
+      final open = await ParentLockDialog.open(context);
+      if (!mounted || request != _navigationRequest) return;
+      if (!open) {
+        _pendingMenuSection = _appState.state.section;
+        _syncMenuMusic();
+        return;
+      }
+    }
     if (section == LumoSection.exercises) {
       _learningNavigation.selectGrade(_appState.state.grade);
       _learningNavigation.selectSubject(_appState.state.subject);
@@ -539,6 +562,7 @@ class _AppShellState extends State<AppShell>
     if (!mounted || request != _navigationRequest) {
       return;
     }
+    _parentAreaOpen = section == LumoSection.settings;
     _appState.setSection(section);
     final settings = _appState.state.settings;
     if (LumoInteractionFeedbackPolicy.shouldPlayTap(
@@ -696,6 +720,21 @@ class _AppShellState extends State<AppShell>
           showWordmark: fullBleed,
         );
       case LumoSection.settings:
+        // Der Elternbereich ist auf einem anderen Weg als über die Navigation
+        // erreicht worden, die Sperre gilt trotzdem.
+        if (ParentLock.instance.enabled && !_parentAreaOpen) {
+          return _FeatureDisabledContent(
+            title: 'Elternbereich ist abgesperrt',
+            message: 'Dieser Bereich ist für Erwachsene und öffnet mit der PIN.',
+            icon: Icons.lock_rounded,
+            onBack: () => _navigateTo(LumoSection.home),
+            onParentSettings: () async {
+              if (await ParentLockDialog.open(context) && mounted) {
+                setState(() => _parentAreaOpen = true);
+              }
+            },
+          );
+        }
         return SettingsContent(appState: _appState);
       default:
         return SectionContent(
