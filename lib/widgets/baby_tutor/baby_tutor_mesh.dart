@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../fox/lumo_animated_fox.dart';
 import 'baby_tutor_audio.dart';
 import 'baby_tutor_motion.dart';
+import 'baby_tutor_stage.dart';
 
 class BabyTutorMesh {
   BabyTutorMesh._(this.xyz, this.faces, this.materials, this.morphs,
@@ -132,10 +133,17 @@ class BabyTutorModelView extends StatefulWidget {
       this.quiet = false,
       this.interactive = true,
       this.motionClip,
+      this.act,
       this.replay = 0,
       this.fallback,
-      this.closeUp = false});
+      this.closeUp = false})
+      : assert(motionClip == null || act == null);
+
+  /// One of the first lesson gestures, chosen by the caller.
   final String? motionClip;
+
+  /// Lumo at the board: the view chooses the Meshy movements itself.
+  final TutorAct? act;
   final int replay;
   final Widget? fallback;
   final double height;
@@ -151,8 +159,9 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   late final _motion =
       AnimationController(vsync: this, duration: const Duration(seconds: 6));
   late final _blend = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 75), value: 1);
+      vsync: this, duration: const Duration(milliseconds: 110), value: 1);
   String _previousMouth = 'rest';
+  Map<String, double> _mouthFrom = const {};
   late final _point = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 240));
   late final _success = AnimationController(
@@ -171,16 +180,13 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     if (!_requested) {
       _requested = true;
       BabyTutorMotion.load().then((data) {
-        if (mounted)
-          setState(() {
-            _skeleton = data;
-            _syncBody();
-          });
+        if (!mounted) return;
+        setState(() {
+          _skeleton = data;
+          _syncBody();
+        });
       }, onError: (Object error) {
-        if (mounted)
-          setState(() {
-            _unavailable = true;
-          });
+        if (mounted) setState(() => _unavailable = true);
       });
     }
     final clip = _skeleton?.clips[name];
@@ -204,10 +210,152 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     }
   }
 
+  // Lumo at the board. `_enter` runs from the edge of the stage (0) to his
+  // place (1); `_cross` hands one movement over to the next.
+  late final _enter = AnimationController(vsync: this, value: 1);
+  late final _cross = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 220), value: 1);
+  String? _clip, _fromClip;
+  double _fromPhase = 0, _walkShare = 1;
+  int _turn = 0;
+  Object? _scene;
+  bool _entered = false, _greeting = false;
+
+  bool get _gestureRunning {
+    final clip = _skeleton?.clips[_clip];
+    return clip != null && !clip.loop && _body.isAnimating;
+  }
+
+  void _play(String name) {
+    final clip = _skeleton?.clips[name];
+    if (clip == null) return;
+    if (_clip != null && _clip != name) {
+      _fromClip = _clip;
+      _fromPhase = _body.value;
+      _cross.forward(from: 0);
+    }
+    _clip = name;
+    _body.stop();
+    _body.duration = Duration(microseconds: (1000000 * clip.seconds).round());
+    _body.value = 0;
+    if (clip.loop) {
+      _body.repeat();
+    } else {
+      _body.forward();
+    }
+  }
+
+  void _syncAct({bool ended = false}) {
+    final act = widget.act!;
+    if (!_requested) {
+      _requested = true;
+      BabyTutorMotion.load(TutorAct.set).then((data) {
+        if (!mounted) return;
+        setState(() {
+          _skeleton = data;
+          _syncAct();
+        });
+      }, onError: (Object error) {
+        if (mounted) setState(() => _unavailable = true);
+      });
+    }
+    if (_quiet) {
+      final (clip, phase) = act.still;
+      _entered = true;
+      _greeting = false;
+      _scene = null;
+      _body.stop();
+      _clip = clip;
+      _fromClip = null;
+      _body.value = phase;
+      _cross.value = 1;
+      _enter.value = 1;
+      return;
+    }
+    // He waits beside the stage until his movements are loaded.
+    if (!_entered && act.entrance) _enter.value = 0;
+    if (_skeleton == null) return;
+    if (!_entered) {
+      _entered = true;
+      if (act.entrance) {
+        _beginEntrance();
+        return;
+      }
+    }
+    if (_enter.value < 1 || _greeting) return;
+    if (act.scene != _scene) {
+      _scene = act.scene;
+      _turn = 0;
+      final next = act.clip(0);
+      // A gesture under way ends by itself before Lumo stands still again.
+      if (next != TutorAct.idle || !_gestureRunning) _play(next);
+      return;
+    }
+    final next = act.clip(_turn);
+    if (ended || (!_gestureRunning && next != _clip)) _play(next);
+  }
+
+  void _beginEntrance() {
+    _play(TutorAct.walk);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _enter.value != 0 || _enter.isAnimating) return;
+      final size = context.size;
+      if (size == null || size.isEmpty) {
+        setState(() {
+          _enter.value = 1;
+          _syncAct();
+        });
+        return;
+      }
+      final walk =
+          BabyTutorMeshPainter.entranceDistance(size, widget.closeUp) /
+              TutorAct.walkSpeed;
+      const turn = .45;
+      setState(() => _walkShare = walk / (walk + turn));
+      _enter.duration = Duration(milliseconds: ((walk + turn) * 1000).round());
+      _enter.forward(from: 0);
+    });
+  }
+
+  /// Arrived: Lumo turns to the child and waves.
+  void _entranceStep() {
+    if (!_enter.isAnimating ||
+        _greeting ||
+        _clip != TutorAct.walk ||
+        _enter.value < _walkShare) {
+      return;
+    }
+    setState(() {
+      _greeting = true;
+      _play(TutorAct.wave);
+    });
+  }
+
+  void _gestureEnded(AnimationStatus status) {
+    if (status != AnimationStatus.completed ||
+        widget.act == null ||
+        !mounted ||
+        _quiet) {
+      return;
+    }
+    setState(() {
+      if (_greeting) {
+        _greeting = false;
+        _scene = null;
+        _syncAct();
+      } else {
+        _turn++;
+        _syncAct(ended: true);
+      }
+    });
+  }
+
   final _phase = ValueNotifier<double>(0);
   @override
   void initState() {
     super.initState();
+    _body.addStatusListener(_gestureEnded);
+    _enter.addListener(_entranceStep);
     _motion.addListener(() {
       _phase.value = (_motion.value * 144).floor() / 144;
     });
@@ -233,8 +381,19 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       _success.forward(from: 0);
     }
     if (oldWidget.mouth != widget.mouth) {
+      // The mouth glides on from wherever it is right now, also when it
+      // closes. It never jumps shut between two sounds.
+      final done = _blend.value;
+      final from = <String, double>{};
+      _mouthFrom.forEach((shape, weight) {
+        if (weight * (1 - done) > .02) from[shape] = weight * (1 - done);
+      });
+      if (oldWidget.mouth != 'rest') {
+        from[oldWidget.mouth] = (from[oldWidget.mouth] ?? 0) + done;
+      }
+      _mouthFrom = from;
       _previousMouth = oldWidget.mouth;
-      if (widget.mouth == 'rest' || _quiet) {
+      if (_quiet) {
         _blend.value = 1;
       } else {
         _blend.forward(from: 0);
@@ -244,7 +403,11 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   }
 
   void _sync() {
-    _syncBody();
+    if (widget.act != null) {
+      _syncAct();
+    } else {
+      _syncBody();
+    }
     final target = widget.marked &&
             (widget.line == TutorLine.bridge ||
                 widget.line == TutorLine.rest ||
@@ -256,7 +419,10 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     } else if (_point.value != target) {
       _point.animateTo(target, curve: Curves.easeOutCubic);
     }
-    if (_quiet || (!widget.interactive && widget.motionClip == null)) {
+    if (_quiet ||
+        (!widget.interactive &&
+            widget.motionClip == null &&
+            widget.act == null)) {
       _motion.stop();
       _motion.value = 0;
     } else if (!_motion.isAnimating) {
@@ -266,6 +432,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
 
   @override
   void dispose() {
+    _enter.dispose();
+    _cross.dispose();
     _body.dispose();
     _success.dispose();
     _point.dispose();
@@ -304,7 +472,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                                 mouthOverride: 0,
                                 conversationPerformance: true));
                   }
-                  return RepaintBoundary(
+                  final figure = RepaintBoundary(
                       child: CustomPaint(
                           painter: BabyTutorMeshPainter(
                               snapshot.requireData,
@@ -320,9 +488,26 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               _point,
                               celebration: _success,
                               skeleton: _skeleton,
-                              motionClip: widget.motionClip,
-                              body: _body),
+                              motionClip:
+                                  widget.act == null ? widget.motionClip : _clip,
+                              body: _body,
+                              mouthFrom: _mouthFrom,
+                              fromClip: _fromClip,
+                              fromPhase: _fromPhase,
+                              cross: _cross,
+                              entrance: _enter,
+                              walkShare: _walkShare),
                           child: const SizedBox.expand()));
+                  if (widget.act == null) return figure;
+                  // Lumo comes in from the edge of his own stage and never
+                  // walks across the neighbouring task.
+                  return AnimatedBuilder(
+                      animation: _enter,
+                      child: figure,
+                      builder: (context, child) => ClipRect(
+                          clipBehavior:
+                              _enter.value < 1 ? Clip.hardEdge : Clip.none,
+                          child: child));
                 }),
           ),
         ),
@@ -345,13 +530,42 @@ class BabyTutorMeshPainter extends CustomPainter {
       {this.skeleton,
       this.motionClip,
       this.body = const AlwaysStoppedAnimation(0),
-      this.celebration = const AlwaysStoppedAnimation(1)})
+      this.celebration = const AlwaysStoppedAnimation(1),
+      this.mouthFrom,
+      this.fromClip,
+      this.fromPhase = 0,
+      this.cross = const AlwaysStoppedAnimation(1),
+      this.entrance = const AlwaysStoppedAnimation(1),
+      this.walkShare = 1})
       : super(
-            repaint:
-                Listenable.merge([clock, blend, point, celebration, body]));
+            repaint: Listenable.merge(
+                [clock, blend, point, celebration, body, cross, entrance]));
   final BabyTutorMotion? skeleton;
   final String? motionClip;
   final Animation<double> body;
+
+  /// Mouth shapes that are still fading out, with their weights.
+  final Map<String, double>? mouthFrom;
+
+  /// The movement that hands over to [motionClip], frozen at [fromPhase].
+  final String? fromClip;
+  final double fromPhase;
+  final Animation<double> cross;
+
+  /// 0: Lumo is still beside the stage. Up to [walkShare] he walks to his
+  /// place, after that he turns to the child.
+  final Animation<double> entrance;
+  final double walkShare;
+
+  /// While walking, Lumo looks to the board on screen right.
+  static const walkYaw = 1.2;
+
+  static double stageScale(Size size, bool closeUp) =>
+      math.min(size.width * .62, size.height * (closeUp ? .43 : .42));
+
+  /// From just outside the left edge to Lumo's place, in model units.
+  static double entranceDistance(Size size, bool closeUp) =>
+      size.width * .40 / stageScale(size, closeUp) + .8;
   final BabyTutorMesh mesh;
   final ValueListenable<double> clock;
   final Animation<double> blend, point, celebration;
@@ -385,9 +599,20 @@ class BabyTutorMeshPainter extends CustomPainter {
 
     final phase = clock.value;
     final pointing = point.value;
+    final scale = stageScale(size, closeUp);
+    var view = yaw, shift = 0.0;
+    if (entrance.value < 1) {
+      final e = entrance.value;
+      final walked = walkShare <= 0 ? 1.0 : (e / walkShare).clamp(0.0, 1.0);
+      final turned = walkShare >= 1
+          ? 1.0
+          : ((e - walkShare) / (1 - walkShare)).clamp(0.0, 1.0);
+      shift = -entranceDistance(size, closeUp) * (1 - walked);
+      view += walkYaw * (1 - Curves.easeInOut.transform(turned));
+    }
     // The ten-frame is on screen right. Select the corresponding paw on
     // both front and rear camera views; free rotation never changes the task.
-    final c = math.cos(yaw), s = math.sin(yaw);
+    final c = math.cos(view), s = math.sin(view);
     if (pointing > 0) {
       final arm = c >= 0 ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
@@ -420,21 +645,22 @@ class BabyTutorMeshPainter extends CustomPainter {
       if (pointing == 0 && line != TutorLine.right) {
         morph('nod', .10 + .08 * math.sin(phase * math.pi * 2));
       }
-      if (mouth != 'rest') {
-        morph(previousMouth, 1 - blend.value);
-        morph(mouth, blend.value);
-      }
+      final arrived = blend.value;
+      (mouthFrom ?? {if (previousMouth != 'rest') previousMouth: 1.0})
+          .forEach((shape, weight) => morph(shape, weight * (1 - arrived)));
+      if (mouth != 'rest') morph(mouth, arrived);
     }
-    if (motionClip != null) skeleton?.deform(xyz, motionClip!, body.value);
+    if (motionClip != null) {
+      skeleton?.deform(xyz, motionClip!, body.value,
+          from: fromClip, fromPhase: fromPhase, mix: cross.value);
+    }
     const frontLight = .68;
-    final scale =
-        math.min(size.width * .62, size.height * (closeUp ? .43 : .42));
     for (var i = 0; i < n; i++) {
       final j = i * 3;
       final x = xyz[j], y = xyz[j + 1], z = xyz[j + 2];
       final xView = c * x + s * z, zView = -s * x + c * z;
       final perspective = 3.9 / (3.9 - zView);
-      sx[i] = size.width * .40 + xView * scale * perspective;
+      sx[i] = size.width * .40 + (xView + shift) * scale * perspective;
       sy[i] = size.height * .51 - (y - 1) * scale * perspective;
       sz[i] = zView;
       final nx = c * normals[j] + s * normals[j + 2],
@@ -443,7 +669,8 @@ class BabyTutorMeshPainter extends CustomPainter {
           math.max(0.0, -.38 * nx + .61 * normals[j + 1] + frontLight * nz);
       light[i] = .69 + .38 * diffuse;
     }
-    final ground = Offset(size.width * .40, sy.reduce(math.max));
+    final ground =
+        Offset(size.width * .40 + shift * scale, sy.reduce(math.max));
     canvas.drawOval(
         Rect.fromCenter(
             center: ground, width: scale * .72, height: scale * .065),
@@ -509,5 +736,9 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.marked != marked ||
       old.quiet != quiet ||
       old.closeUp != closeUp ||
-      old.previousMouth != previousMouth;
+      old.previousMouth != previousMouth ||
+      old.mouthFrom != mouthFrom ||
+      old.fromClip != fromClip ||
+      old.fromPhase != fromPhase ||
+      old.walkShare != walkShare;
 }

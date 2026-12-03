@@ -5,6 +5,7 @@ import '../../../core/lumo_voice_clips.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
 import '../../../widgets/baby_tutor/baby_tutor_mesh.dart';
+import '../../../widgets/baby_tutor/baby_tutor_stage.dart';
 import 'interactive_task_workspace.dart';
 
 /// Describes the material the child currently sees. The lesson keeps the only
@@ -308,19 +309,26 @@ class TaskTutorBoard extends StatelessWidget {
                                 voice!.identity == LumoVoiceIdentity.freeOffline
                             ? LumoVoiceClips.freeLookup(frame.instruction)
                             : null;
+                        // Lumo walks to the board, waves, explains with
+                        // his hands and shows the marked part. Each new
+                        // hint starts a fresh gesture.
                         return BabyTutorModelView(
                           height: size * 1.25,
                           closeUp: true,
                           interactive: false,
-                          motionClip:
-                              frame.items.length > 1 ||
-                                  frame.objectId != 'learning-task'
-                              ? 'tutor_point_left'
-                              : 'tutor_talk_gesture',
-                          replay: frame.focus,
+                          act: TutorAct(
+                            speaking: speaking,
+                            pointing:
+                                frame.items.length > 1 ||
+                                frame.objectId != 'learning-task',
+                            beat: Object.hash(frame.instruction, frame.focus),
+                          ),
                           line: TutorLine.bridge,
                           marked: true,
-                          mouth: clip?.visemeAt(voice!.mediaPosition) ?? 'rest',
+                          mouth: !speaking
+                              ? 'rest'
+                              : clip?.visemeAt(voice!.mediaPosition) ??
+                                    TutorAct.mouthFor(voice!.clipMouth.value),
                           quiet: quiet,
                         );
                       },
