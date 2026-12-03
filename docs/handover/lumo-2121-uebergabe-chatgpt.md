@@ -77,7 +77,7 @@ Lernen (Host):
 ## Offene Punkte (nach Wirkung)
 
 0. Zuerst Bedienbarkeit (PR #607, Kommentar von Ullmann27 vom 03.12.2026):
-   Der Wisch-Fix `92457b18` (`lib/widgets/fox/stage/lumo_actor_stage.dart`,
+   Der Wisch-Fix `92457b18` + `565609ad` (`lib/widgets/fox/stage/lumo_actor_stage.dart`,
    Lumo zog die Seite alle 0,7 s zum Hilfeziel zurück) ist NICHT in APK 2121.
    Nächsten Kandidaten zuerst dafür abnehmen: dieselbe Lernaufgabe auf ARM64
    vor/nach der Änderung öffnen, während Lumo auf eine Hilfe zeigt mehrfach
@@ -130,7 +130,7 @@ Du arbeitest am Projekt LUMO (Lern-App für Volksschulkinder, Österreich).
 Host: github.com/Ullmann27/lumo-lernen (Flutter). Nativ: github.com/Ullmann27/lumo-godot (Godot 4.6.3).
 Arbeitszweig in beiden Repositories: claude/lumo-120min-candidate-8vwv09
 (Host-PR #607, Nativ-PR #258, beide Draft). Ausgang: der aktuelle Kopf des
-Zweigs (mindestens 92457b18), Nativ 6a9d198a. Lies zuerst CLAUDE.md und AGENTS.md
+Zweigs (mindestens 565609ad), Nativ 6a9d198a. Lies zuerst CLAUDE.md und AGENTS.md
 in beiden Repositories und docs/handover/lumo-2121-uebergabe-chatgpt.md im Host.
 
 Regeln (verbindlich):
@@ -153,7 +153,8 @@ Regeln (verbindlich):
   config/godot-source.json binden.
 
 Aufgaben in dieser Reihenfolge:
-0. Bedienbarkeit zuerst: Wisch-Fix 92457b18 (nicht in 2121) im nächsten
+0. Bedienbarkeit zuerst: Wisch-Fix 92457b18 + 565609ad (nicht in 2121;
+   auch früher kurzer Wisch, Tests hoch und quer) im nächsten
    Kandidaten am ARM64-Gerät abnehmen; den gemeldeten Hänger getrennt
    reproduzieren und mit Log belegen (Details in Punkt 0 der Übergabe).
 1. Tipp 3 „Zehner und Einer“: Transferfrage variiert bei Zehner-Fragen die
