@@ -538,7 +538,7 @@ class _VerkehrScreenState extends State<VerkehrScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildFrageHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildFrageHeader()),
             if (_answered && _aktuelle.kontext != null) ...[
               const SizedBox(height: 12),
               _buildKontextBox(),

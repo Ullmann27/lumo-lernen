@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
+import 'package:lumo_lernen/features/learning/lumo_task_entrance.dart';
 import 'package:lumo_lernen/features/learning_modules/artikel_lernen/artikel_lernen_screen.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,6 +52,13 @@ void main() {
     final requests = LumoCompanionRequests.instance;
     final prompt = currentPrompt();
     final word = RegExp('„(.+)“').firstMatch(prompt)!.group(1)!;
+    final entrance = find.descendant(
+      of: find.byType(LumoTaskEntrance),
+      matching: find.byType(SlideTransition),
+    );
+    expect(entrance, findsOneWidget);
+    expect(
+        tester.widget<SlideTransition>(entrance).position.value, Offset.zero);
     final starsBefore = state.state.stars;
     final xpBefore = state.state.xp;
 
@@ -62,6 +70,9 @@ void main() {
           tester.widget<Text>(find.byKey(const ValueKey('module-help-text')));
       expect(help.data, contains(word), reason: 'Hinweis $level');
       expect(requests.taskContext.value!.helpLevel, level);
+      expect(
+          tester.widget<SlideTransition>(entrance).position.value, Offset.zero,
+          reason: 'Das aktive Wort bleibt beim Helfen stehen');
       expect(currentPrompt(), prompt,
           reason: 'Hilfe wechselt die Aufgabe nicht');
     }

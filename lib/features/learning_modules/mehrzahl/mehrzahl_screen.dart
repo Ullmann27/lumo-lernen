@@ -324,7 +324,7 @@ class _MehrzahlScreenState extends State<MehrzahlScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             _buildSingularBox(),
             const SizedBox(height: 12),

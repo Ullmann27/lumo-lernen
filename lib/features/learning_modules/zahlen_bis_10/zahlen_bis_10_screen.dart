@@ -334,7 +334,7 @@ class _ZahlenBis10ScreenState extends State<ZahlenBis10Screen>
           },
           child: LumoLessonTaskLayout(
             task: Column(children: [
-              _buildTaskHeader(),
+              enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
               const SizedBox(height: 12),
               _buildVisualization(),
             ]),

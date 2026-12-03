@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import '../widgets/reveal_idle_learning_target.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -14,6 +12,19 @@ import '../../lumo3d/lumo3d_launcher.dart';
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/fox/lumo_companion_requests.dart';
 import '../../learning_modules/learning_module_progress.dart';
+import '../lumo_task_entrance.dart';
+import '../widgets/reveal_idle_learning_target.dart';
+
+/// Moves only the visible question. Answer controls and tutor targets keep
+/// their coordinates while the child is already tapping or scrolling.
+Widget enterModuleQuestion(LumoAppState app, int index, Widget question) {
+  final settings = app.state.settings;
+  return LumoTaskEntrance(
+    instanceId: 'module-question-$index',
+    reduceMotion: settings.reduceAnimations || settings.calmMode,
+    child: question,
+  );
+}
 
 /// A presentation adapter for an existing, independently assessed module.
 ///
@@ -574,7 +585,8 @@ class _ModuleTaskScopeState extends State<ModuleTaskScope>
           style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
           icon: const Icon(Icons.view_in_ar_rounded),
           label: Text(_published != null &&
-                  NativeLearningActivity.fromCompanionContext(_published!) != null
+                  NativeLearningActivity.fromCompanionContext(_published!) !=
+                      null
               ? 'Mit Lumo in 3D ausprobieren'
               : 'Mit Lumo Schritt für Schritt'),
         ),

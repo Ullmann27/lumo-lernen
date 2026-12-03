@@ -311,7 +311,7 @@ class _BruchrechnenScreenState extends State<BruchrechnenScreen>
                     fontWeight: FontWeight.w900,
                     color: LumoVisualTokens.white)),
             const SizedBox(height: 8),
-            _buildPizzaVisualization(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildPizzaVisualization()),
             const SizedBox(height: 8),
             Text(
                 'Von $_nenner Stücken ${_gegessen == 1 ? 'wurde' : 'wurden'} $_gegessen gegessen.',

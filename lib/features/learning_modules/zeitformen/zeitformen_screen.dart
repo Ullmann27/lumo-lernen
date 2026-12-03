@@ -389,7 +389,7 @@ class _ZeitformenScreenState extends State<ZeitformenScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             if (_typ == _ZeitformFrageTyp.satzKategorisieren) ...[
               _buildSatzAnzeige(_korrektSatz.satz),
