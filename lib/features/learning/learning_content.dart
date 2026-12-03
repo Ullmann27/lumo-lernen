@@ -163,7 +163,35 @@ class _LearningContentState extends State<LearningContent>
   TaskWorkspaceInteraction? _workspaceMethod;
   final GlobalKey _boardPosition = GlobalKey();
   bool _boardOpen = false;
+  String? _windowTask;
+  TutorQuestion? _boardQuestion;
+  bool get _inBoardWindow => _boardOpen && _windowTask == _taskInstance.taskInstanceId;
+
+  void _openBoardWindow() {
+    _windowTask = _taskInstance.taskInstanceId;
+    _boardQuestion = null;
+    _coach.request(LumoLearningAction.hint);
+  }
+
+  Future<void> _chooseBoardQuestion(TutorQuestion choice) async {
+    if (!_inBoardWindow) return;
+    final taskId = _taskInstance.taskInstanceId;
+    final stopped = _cancelCoachMedia(rebuild: false, discardCandidate: false);
+    final revision = _speechSerial;
+    setState(() {
+      _boardQuestion = choice;
+      _boardAlternate = null;
+    });
+    await stopped;
+    if (mounted && _inBoardWindow && _taskInstance.taskInstanceId == taskId &&
+        _boardQuestion == choice && revision == _speechSerial &&
+        widget.appState.state.settings.voiceEnabled) {
+      await _speakTutorHint(_boardFrame.instruction);
+    }
+  }
+
   void _bringBoardIntoView() {
+    if (_inBoardWindow) return;
     final taskId = _taskInstance.taskInstanceId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final anchor = _boardPosition.currentContext;
@@ -179,7 +207,7 @@ class _LearningContentState extends State<LearningContent>
       _tutorHint != null && _tutorHint == _boardFrame.instruction;
   String? _ownedVoiceText;
   TaskTutorFrame get _boardFrame {
-    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '');
+    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', question: _inBoardWindow ? _boardQuestion : null);
     final alternate = _boardAlternate;
     return alternate == null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,objectId:frame.objectId);
   }
@@ -187,8 +215,10 @@ class _LearningContentState extends State<LearningContent>
     _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
     _ownedVoiceText == text;
   void _closeBoard() {
-    _stopLearningExplanation();
+    _stopLearningExplanation(discardCandidate: false);
     setState(() {
+      _windowTask = null;
+      _boardQuestion = null;
       _boardOpen = false;
       _boardAlternate = null;
       _showHelp = false;
@@ -872,6 +902,8 @@ class _LearningContentState extends State<LearningContent>
     _listenNotice = null;
     _stage.goHome();
     _workspace = null;
+    _windowTask = null;
+    _boardQuestion = null;
     _boardOpen = false;
     _boardAlternate = null;
     _workspaceMethod = null;
@@ -1346,8 +1378,12 @@ class _LearningContentState extends State<LearningContent>
         _sessionFinished) {
       return;
     }
+    final priorMaterial = _inBoardWindow && _boardOpen
+        ? TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '').instruction
+        : null;
     final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
     _boardOpen = true;
+    _boardQuestion = null;
     _boardAlternate = null;
     _autoReadTimer?.cancel();
     _showHelp = true;
@@ -1393,7 +1429,8 @@ class _LearningContentState extends State<LearningContent>
     setState(() {
       _tutorHint = hint;
       _hilfeTitel = variante.titel;
-      if (_boardFrame.instruction == priorInstruction && hint != priorInstruction) {
+      if (priorInstruction != null && hint != priorInstruction &&
+          (_boardFrame.instruction == priorInstruction || _boardFrame.instruction == priorMaterial)) {
         _boardAlternate = hint;
       }
     });
@@ -1412,7 +1449,7 @@ class _LearningContentState extends State<LearningContent>
       // Stufe 1 zeigt auf die Rechnung, Stufe 2 auf die Darstellung (Bild,
       // Zehnerfeld …), die erklärt, ohne die Lösung zu verraten. Ist dort
       // kein Platz, zeigt Lumo wieder auf die Rechnung.
-      _stage.helpAt(
+      if (!_inBoardWindow) _stage.helpAt(
           _activeObjectId == null && _requestedHelpLevel == 2
               ? 'task-workspace'
               : _stageTargetFor(_activeObjectId),
@@ -1573,7 +1610,7 @@ class _LearningContentState extends State<LearningContent>
     LumoCompanionRequests.instance.recordLearningEvent(
         LumoLearningEventKind.taskRepeated,
         context: _publishedTaskContext);
-    if (_allowHelp) _stage.helpAt(_stageTargetFor(_activeObjectId), text);
+    if (_allowHelp && !_inBoardWindow) _stage.helpAt(_stageTargetFor(_activeObjectId), text);
     unawaited(_speakTutorHint(text, slower: slower));
   }
 
@@ -1711,16 +1748,18 @@ class _LearningContentState extends State<LearningContent>
     }
   }
 
-  void _stopLearningExplanation() {
+  void _stopLearningExplanation({bool discardCandidate = true}) {
     _stopListening();
     _stage.goHome();
     _autoAdvanceTimer?.cancel();
     // After "Stopp" nothing starts speaking by itself.
     _autoReadTimer?.cancel();
-    _cancelCoachMedia();
+    _cancelCoachMedia(discardCandidate: discardCandidate);
     if (mounted) {
       setState(() {
         _activeObjectId = null;
+        _windowTask = null;
+        _boardQuestion = null;
         _boardOpen = false;
         _boardAlternate = null;
         _workspaceMethod = null;
@@ -1736,6 +1775,8 @@ class _LearningContentState extends State<LearningContent>
     _stage.goHome();
     setState(() {
       _showHelp = false;
+      _windowTask = null;
+      _boardQuestion = null;
       _boardOpen = false;
       _boardAlternate = null;
       _activeObjectId = null;
@@ -3347,7 +3388,7 @@ class _LearningContentState extends State<LearningContent>
           if (active)
             // The board with Baby-Lumo opens here for every task.
             action('Hilf mir', Icons.co_present_rounded,
-                () => _coach.request(LumoLearningAction.hint),
+                _openBoardWindow,
                 hint: 'Lumo kommt an die Tafel'),
           if (arithmetic case final nachhilfe?)
             _nachhilfeEinstieg(nachhilfe)
@@ -3788,9 +3829,32 @@ class _LearningContentState extends State<LearningContent>
             if (mounted) _stage.layoutChanged();
           });
         }
-        return Stack(
+        final window = _inBoardWindow && _allowHelp && !_answered;
+        final board = !_boardOpen ? const SizedBox.shrink() : TaskTutorBoard(
+          key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
+          task: _taskInstance,
+          frame: _boardFrame,
+          sharedHint: _boardIsHint || window,
+          hintMethod: _hilfeTitel,
+          quiet: st.settings.reduceAnimations || st.settings.calmMode ||
+              !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
+          voice: st.settings.voiceEnabled && identical(_voice, LumoVoice.instance) ? _voice : null,
+          ownsVoice: _ownsBoardVoice,
+          onRepeat: () => _repeatCurrentStep(slower: true),
+          onNext: _requestTaskHelp,
+          onClose: _closeBoard,
+          workspace: window ? _workspace : null,
+          onQuestion: window ? _chooseBoardQuestion : null,
+          question: _boardQuestion,
+        );
+        return PopScope(
+          canPop: !window,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && window) _closeBoard();
+          },
+          child: Stack(
           children: [
-            LumoStageScope(
+            ExcludeFocus(excluding: window, child: LumoStageScope(
               targets: _stage.targets,
               child: NotificationListener<ScrollNotification>(
                 onNotification: (_) {
@@ -3973,7 +4037,7 @@ class _LearningContentState extends State<LearningContent>
                                 child:
                                     const Text('Lernschritt erneut speichern')),
                           ],
-                          if (_showHelp && _tutorHint != null && !_boardIsHint) ...[
+                          if (_showHelp && _tutorHint != null && !_boardIsHint && !window) ...[
                             const SizedBox(height: 14),
                             LumoStageTarget(
                                 id: 'tutor-hint',
@@ -4141,18 +4205,9 @@ class _LearningContentState extends State<LearningContent>
                             const LumoTwinTaskBanner(),
                           ],
                           const SizedBox(height: 12),
-                          if (_boardOpen && _allowHelp && !_answered) ...[
+                          if (_boardOpen && _allowHelp && !_answered && !window) ...[
                             const SizedBox(height: 10),
-                            KeyedSubtree(key: _boardPosition,child: TaskTutorBoard(
-                              key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
-                              task: _taskInstance, frame: _boardFrame,
-                              sharedHint: _boardIsHint, hintMethod: _hilfeTitel,
-                              quiet: st.settings.reduceAnimations || st.settings.calmMode ||
-                                  !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
-                              voice: st.settings.voiceEnabled && identical(_voice,LumoVoice.instance) ? _voice : null, ownsVoice: _ownsBoardVoice,
-                              onRepeat: () => _repeatCurrentStep(slower:true), onNext: _requestTaskHelp,
-                              onClose: _closeBoard,
-                            )),
+                            KeyedSubtree(key: _boardPosition, child: board),
                           ],
                           // Keyed: cards above and below come and go with an
                           // answer. Without the key the task would be rebuilt
@@ -4280,8 +4335,8 @@ class _LearningContentState extends State<LearningContent>
                   ),
                 ),
               ),
-            ),
-            if (actors != null)
+            )),
+            if (actors != null && !window)
               Positioned.fill(
                 child: LumoActorStage(
                   key: const ValueKey('lumo-actor-stage'),
@@ -4302,6 +4357,19 @@ class _LearningContentState extends State<LearningContent>
                       LumoCompanionRequests.instance.requestCompanionMenu(),
                 ),
               ),
+            if (window) ...[
+              ModalBarrier(color: Colors.black54, dismissible: true,
+                  semanticsLabel: 'Tafel schließen', onDismiss: _closeBoard),
+              Dialog(
+                insetPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                backgroundColor: const Color(0xff183c3b),
+                clipBehavior: Clip.antiAlias,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: board,
+                ),
+              ),
+            ],
             // Konfetti-Layer: feuert bei jeder richtigen Antwort.
             if (_answered &&
                 !st.settings.reduceAnimations &&
@@ -4310,7 +4378,7 @@ class _LearningContentState extends State<LearningContent>
                 child: LumoConfettiBurst(trigger: _confettiTrigger),
               ),
           ],
-        );
+        ));
       },
     );
   }

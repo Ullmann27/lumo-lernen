@@ -33,6 +33,7 @@ class TaskWorkspaceInteraction {
     required this.visibleState,
     required this.explanation,
     this.isHelp = false,
+    this.toggleSubtractionStone,
   });
 
   final String taskId;
@@ -41,6 +42,8 @@ class TaskWorkspaceInteraction {
   final Map<String, Object?> visibleState;
   final String explanation;
   final bool isHelp;
+  /// The help window manipulates the same stones as the original workspace.
+  final ValueChanged<int>? toggleSubtractionStone;
 }
 
 enum _WorkspaceKind {
@@ -670,6 +673,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   }
 
   void _emit(String action, String objectId, {bool isHelp = false}) {
+    final taskId = widget.task.taskInstanceId;
     widget.onInteraction?.call(
       TaskWorkspaceInteraction(
         taskId: widget.task.taskInstanceId,
@@ -678,6 +682,15 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         visibleState: _visibleState,
         explanation: _explanation,
         isHelp: isHelp,
+        toggleSubtractionStone: _model.kind != _WorkspaceKind.subtraction ? null : (index) {
+          if (!mounted || widget.task.taskInstanceId != taskId ||
+              !widget.enabled || index < 0 || index >= _model.left!) return;
+          if (_removed.contains(index)) {
+            _change(() => _removed.remove(index), 'restoreCounter', 'counter-$index');
+          } else {
+            _removeCounter(index);
+          }
+        },
       ),
     );
   }

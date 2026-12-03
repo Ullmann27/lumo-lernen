@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_mesh.dart';
+import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_motion.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -112,6 +115,10 @@ void main() {
             .nextExact(grade: 2, subject: 'Mathematik', unit: 'Minus bis 20');
         return RegExp(r'13\s*[−–-]\s*5\b').hasMatch(t.prompt);
       });
+      await tester.runAsync(() async {
+        await BabyTutorMesh.load();
+        await BabyTutorMotion.load('meshy_motion');
+      });
       await _openMath(tester, size, seed);
       final task = tester
           .widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer))
@@ -135,6 +142,55 @@ void main() {
           tester, const ValueKey('capture'), '$dest/minus-$orientation.png',
           pixelRatio: 3);
       expect(find.byKey(const ValueKey('removed-counter-2')), findsOneWidget);
+      final help = find.widgetWithText(OutlinedButton, 'Hilf mir');
+      await point(help);
+      await tester.tap(help);
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.byType(Dialog), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 200));
+      final choose = find.byTooltip('Hilfe auswählen');
+      await point(choose);
+      await tester.tap(choose);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Was soll ich herausfinden?'), findsOneWidget);
+      await tester.tap(find.text('Wie geht mein Versuch weiter?'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.textContaining('3 von 5 Steinen'), findsWidgets);
+      final stone = find.byKey(const ValueKey('board-stone-3'));
+      await point(stone);
+      await tester.tap(stone);
+      await tester.pump();
+      expect(find.textContaining('4 von 5 Steinen'), findsWidgets);
+      await tester.tap(stone);
+      await tester.pump();
+      expect(find.textContaining('3 von 5 Steinen'), findsWidgets);
+      final replay = find.byKey(const ValueKey('tutor-board-replay'));
+      await point(replay);
+      await tester.tap(replay);
+      await tester.pump();
+      expect(find.textContaining('3 von 5 Steinen'), findsWidgets);
+      for (final fold in [const Size(690, 829), size]) {
+        tester.view.physicalSize = fold * 3;
+        await tester.binding.setSurfaceSize(fold);
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.byType(Dialog), findsOneWidget);
+        expect(find.byKey(const ValueKey('board-stone-2')), findsOneWidget);
+      }
+      await point(choose);
+      await captureLumoBoundary(tester, const ValueKey('capture'),
+          '$dest/tafel-$orientation.png', pixelRatio: 3);
+      await tester.tap(find.byTooltip('Tafel schließen'));
+      await tester.pump();
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.byKey(const ValueKey('removed-counter-2')), findsOneWidget);
+      await point(help);
+      await tester.tap(help);
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.byType(Dialog), findsNothing);
       for (final foldSize in [const Size(690, 829), const Size(344, 882)]) {
         tester.view.physicalSize = foldSize * 3;
         await tester.binding.setSurfaceSize(foldSize);
