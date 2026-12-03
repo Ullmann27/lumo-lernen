@@ -358,3 +358,17 @@ Vorbestehend rot, auf `34a77021` identisch und nicht behoben:
 Offen: Gerät. Kein Android-Lauf, kein gerendertes Bild der neuen
 Ausscher-Bewegung. Der Host-Pin auf das Godot-Projekt ist unverändert; diese
 Commits sind erst nach einem neuen Pin und Bau in der App.
+
+## 9 · Hilfe „Erste Schritte“ und freiwillige Elternsperre (3.12.2026)
+
+Auftrag und Regeln: `docs/ELTERNSPERRE_FREIWILLIG_2026-12-03.md`. Die Vorgabe
+vom 3.10. („ohne PIN“) gilt weiter als Standard; neu ist nur, dass Eltern
+selbst eine PIN setzen können.
+
+- App: Kachel „Hilfe“ auf der Startseite, Knopf „Hilfe: Erste Schritte“ im
+  Elternbereich, Schalter „Mit PIN absperren“ unter „Gerät und Sicherheit“.
+- Website (`website-familie`, `34ca677b`): `#anleitung` beginnt mit denselben
+  Schritten. Preise stehen seit `83e6e4f8` fest: Gratis-Einstieg, LUMO Lernen
+  9,99 € je Monat, LUMO Lernen + Spiele 14,99 € je Monat.
+- Offen: Adresse der Website. Ohne sie zeigt die App keinen Website-Knopf.
+- Offen: Gerät. Kein Android-Lauf der Sperre, der Tastatur oder des Browsers.
