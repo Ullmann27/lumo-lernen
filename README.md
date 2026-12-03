@@ -12,6 +12,10 @@ gemeinsame Historie mit dem App-Quellstand und wird nicht nach `main` gemergt.
 - `docs/media/` – Werbefilm (1280×720) und sein Standbild
 - `render.yaml` – Einstellungen für eine Render Static Site (Veröffentlichungsordner `docs`)
 
+Die Seite „Anleitung“ (`#anleitung`) beginnt mit den ersten Schritten in der App und den
+Einstellungen für Eltern. Dieselben Texte zeigt die App unter „Hilfe“; die App öffnet
+genau diese Seite. Wer einen Text ändert, ändert ihn an beiden Stellen.
+
 Die Seite lädt nichts von fremden Servern und setzt `noindex`: Suchmaschinen sollen
 sie nicht aufnehmen. Erreichbar ist sie nur für Personen, die die Adresse kennen.
 

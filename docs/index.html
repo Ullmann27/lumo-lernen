@@ -1446,8 +1446,27 @@ const guideRows = [
   ['Barrierefreiheit', 'Tastatur, Vorlesen und reduzierte Bewegung sind im Bereich Bedienung beschrieben.', 'barrierefreiheit'],
   ['Rückmeldung', 'Erzeuge einen Textentwurf und kopiere oder speichere ihn auf deinem Gerät.', 'feedback']
 ];
-const guide = () => wrap('anleitung', 'Der Weg durch LUMO', 'Wähle einen Bereich und öffne seine Anleitung.', 'lumo-tablet.webp',
-  `<div class="v6-guide">${guideRows.map(([name, text, route], index) =>
+/* Dieselben Schritte zeigt die App unter „Hilfe“ (lib/features/help/lumo_help_screen.dart). */
+const appSteps = [
+  ['Fach wählen', 'Tippe auf der Startseite auf „Lernen“ oder gleich auf ein Fach.'],
+  ['Thema wählen', 'Such dir ein Thema aus. Lumo gibt dir eine Aufgabe nach der anderen.'],
+  ['Hilfe holen', 'Weißt du nicht weiter? Tippe auf „Hilf mir“. Lumo kommt an die Tafel und zeigt dir den nächsten Schritt.'],
+  ['Sterne sammeln', 'Für richtige Aufgaben bekommst du Sterne. Damit schaltest du Belohnungen frei.'],
+  ['Spielen', 'Unter „Spielen“ warten Lumo Kart, Memory und mehr.']
+];
+const appParents = [
+  ['Klasse einstellen', 'Unter „Schule und Lernwege“ wählst du die Klassenstufe.'],
+  ['Stimme und Vorlesen', 'Unter „Ton und Stimme“: Lumo-Stimme, automatisches Vorlesen, Sprechtempo und Musik.'],
+  ['Mikrofon und Kamera', 'Beides ist am Anfang aus. Unter „Sicherheit und Funktionen“ erlaubst du es, wenn du möchtest.'],
+  ['Erst lernen, dann spielen', 'Unter „Lernen“ gibt es die „Tagesmission vor dem Spielen“.'],
+  ['Ruhiger und größer', 'Unter „Barrierefreiheit“: ruhiger Modus, große Schrift, weniger Bewegung.'],
+  ['Elternbereich absperren', 'Unter „Gerät und Sicherheit“ sperrst du den Elternbereich mit einer eigenen PIN ab. Ohne PIN bleibt er offen.'],
+  ['Daten sichern', 'Unter „Gerät und Sicherheit“ speicherst du Lernstände in einer Datei.']
+];
+const appGuide = () => rail8('In der App', 'Erste Schritte in der LUMO-App.', 'So fängt dein Kind an. In der App steht dasselbe auf der Startseite unter „Hilfe“.', gridCards8(appSteps, true))
+  + rail8('Für Eltern', 'Was du in der App einstellen kannst.', 'Alles steht im Elternbereich der App. Du findest ihn im Menü unter „Eltern“ oder „Mehr“.', facts8(appParents));
+const guide = () => wrap('anleitung', 'Der Weg durch LUMO', 'Erste Schritte in der App, danach die Bereiche dieser Website.', 'lumo-tablet.webp',
+  `${appGuide()}<div class="v6-guide">${guideRows.map(([name, text, route], index) =>
     `<details ${index === 0 ? 'open' : ''}><summary>${name}</summary><div class="v6-detail"><p>${text}</p>${link(titles[route] || name, route)}</div></details>`).join('')}</div>`);
 function tutor() {
   const subject = pendingTutorSubject || tutorState.subject;
