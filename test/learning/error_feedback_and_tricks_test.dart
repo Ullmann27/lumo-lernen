@@ -29,6 +29,11 @@ void main() {
       expect(minus.childFriendlyMessage, contains('Minus heißt'));
     });
 
+    test('13 minus 5 answered with 18 is plus instead of minus', () {
+      expect(math('13 − 5 = ?', 8, 18).pattern, ErrorPattern.plusMinusSwap);
+      expect(math('23 − 7 = ?', 16, 26).pattern, ErrorPattern.placeValueError);
+    });
+
     test('any other wrong plus or minus answer is not a sign mix-up', () {
       for (final given in [4, 7, 9, 12, 14, 20]) {
         final detection = math('8 + 3 = ?', 11, given);

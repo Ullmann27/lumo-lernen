@@ -136,6 +136,15 @@ class ErrorDetective {
       final delta = (correct - given).abs();
       final p = calculation.operation;
 
+      // The exact sum is stronger evidence than a possible missing borrow.
+      if (p == WholeOperation.subtraction && given == calculation.left + calculation.right) {
+        return ErrorDetection(
+          pattern: ErrorPattern.plusMinusSwap,
+          childFriendlyMessage: 'Ich glaube, du hast Plus und Minus verwechselt. Minus heißt: Es kommt etwas weg.',
+          confidence: 0.95,
+          delta: delta,
+        );
+      }
       if (calculation.matchesMissingCarry(given)) {
         return ErrorDetection(
           pattern: ErrorPattern.placeValueError,
@@ -177,14 +186,6 @@ class ErrorDetective {
         return ErrorDetection(
           pattern: ErrorPattern.plusMinusSwap,
           childFriendlyMessage: 'Ich glaube, du hast Plus und Minus verwechselt. Plus heißt: Es kommt etwas dazu.',
-          confidence: 0.95,
-          delta: delta,
-        );
-      }
-      if (p == WholeOperation.subtraction && given == a + b) {
-        return ErrorDetection(
-          pattern: ErrorPattern.plusMinusSwap,
-          childFriendlyMessage: 'Ich glaube, du hast Plus und Minus verwechselt. Minus heißt: Es kommt etwas weg.',
           confidence: 0.95,
           delta: delta,
         );
