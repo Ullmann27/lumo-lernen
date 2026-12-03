@@ -187,6 +187,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
   int _moved = 0;
   int _piecesPlaced = 0;
   final Set<int> _removed = {};
+  bool? _predictsSmaller;
   final Set<int> _marked = {};
   final Set<int> _fractionParts = {};
   List<int> _allocations = [];
@@ -238,6 +239,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     _moved = 0;
     _piecesPlaced = 0;
     _removed.clear();
+    _predictsSmaller = null;
     _marked.clear();
     _fractionParts.clear();
     if (_model.kind == _WorkspaceKind.fraction) {
@@ -536,6 +538,19 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
       case _WorkspaceKind.subtraction:
         final remaining = _model.left! - _removed.length;
         final missing = _model.right! - _removed.length;
+        if (_crossesTen) {
+          if (missing == 0) {
+            return 'Alle ${_model.right} Steine sind weggelegt. Wie viele sind geblieben?';
+          }
+          if (remaining > 10) {
+            final toTen = remaining - 10;
+            return 'Tippe ${_stoneCount(toTen)} an. Dann liegen noch genau zehn da.';
+          }
+          if (remaining == 10) {
+            return 'Jetzt liegen genau zehn da. Lege von diesen zehn noch ${_stoneCount(missing)} weg.';
+          }
+          return 'Du bist schon unter zehn. Lege noch ${_stoneCount(missing)} weg.';
+        }
         return _removed.isEmpty
             ? 'Hier liegen ${_model.left} Steine. '
                 'Lege ${_model.right} davon weg.'
@@ -764,7 +779,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                     isHelp: true)),
           if (!widget.marbleOpen && (_model.kind != _WorkspaceKind.evidence || _unfolded)) ...[
             const SizedBox(height: 10),
-            if (_model.kind != _WorkspaceKind.water)
+            if (_model.kind != _WorkspaceKind.water && !_crossesTen)
               Semantics(
                 liveRegion: true,
                 child: Text(
@@ -844,13 +859,52 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
         ],
       );
 
+  bool get _crossesTen =>
+      _model.kind == _WorkspaceKind.subtraction &&
+      _model.left! > 10 && _model.left! - _model.right! < 10;
+
+  String _stoneCount(int count) => count == 1 ? 'einen Stein' : '$count Steine';
+
   Widget _subtraction() => _surface(
         title: 'Wegnehmen und nachzählen',
         icon: Icons.remove_circle_outline_rounded,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Diese Steine liegen noch da', style: _labelStyle),
+            if (_crossesTen) ...[
+              const Text('Du nimmst Steine weg. Wird die Menge kleiner oder größer?',
+                  style: _labelStyle),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final smaller in [true, false])
+                  _action(
+                    key: 'subtraction-predict-$smaller',
+                    icon: smaller ? Icons.trending_down : Icons.trending_up,
+                    label: smaller ? 'Kleiner' : 'Größer',
+                    selected: _predictsSmaller == smaller,
+                    onPressed: () => _change(
+                      () => _predictsSmaller = smaller,
+                      'predictDirection',
+                      'remaining-tray',
+                    ),
+                  ),
+              ]),
+              if (_predictsSmaller != null)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(_predictsSmaller!
+                      ? 'Ja. Jeder weggelegte Stein macht die Menge kleiner.'
+                      : 'Größer würde sie beim Dazulegen. Schau, was beim Wegnehmen passiert.',
+                      style: _bodyStyle),
+                ),
+              const SizedBox(height: 12),
+              Semantics(
+                liveRegion: true,
+                child: Text(_explanation, key: const ValueKey('workspace-explanation'),
+                    style: _labelStyle),
+              ),
+            ] else
+              const Text('Diese Steine liegen noch da', style: _labelStyle),
             const SizedBox(height: 8),
             _counterTray(
               key: 'remaining-tray',
