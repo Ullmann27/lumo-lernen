@@ -234,22 +234,6 @@ void main() {
     });
   });
 
-  test('Zehner und Einer: Tipp 3 nennt weder Zehner- noch Einerzahl', () {
-    final zehner =
-        _task('Mathematik', 'Zehner und Einer', 'Wie viele Zehner hat 57?', '5');
-    final einer =
-        _task('Mathematik', 'Zehner und Einer', 'Wie viele Einer hat 57?', '7');
-    for (final task in [zehner, einer]) {
-      final tipp = _hints.explain(task, level: 3);
-      expect(tipp, contains('Zehnerschritten'));
-      expect(tipp, isNot(contains('5 Zehner')));
-      expect(tipp, isNot(contains('7 einzelne')));
-      expect(tipp, isNot(contains('einzelnen 7')));
-      expect(RegExp(r'(?<!\d)[57](?!\d)').hasMatch(tipp), isFalse, reason: tipp);
-      expect(_stufen(task).toSet(), hasLength(3));
-    }
-  });
-
   group('M15 Erklärtexte Deutsch', () {
     test('die Erklärung nennt das Wort der Aufgabe', () {
       String e(String prompt, String answer, String allgemein) =>

@@ -819,24 +819,14 @@ class TaskHintService {
     }
     // Dritter Versuch: ein neuer, gegenständlicher Zugang mit Transferaufgabe.
     final check = tens * 10 + ((ones + 1) % 10);
-    if (aufloesen) {
-      return wantsOnes
-          ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-              'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
-              'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
-          : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-              'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
-              'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
-    }
+    // Die Zerlegung bleibt in Stufe 3 sichtbar (task_hint_structure_test S8).
     return wantsOnes
-        ? 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
-            'kommen: 10, 20 … Jeder Schritt ist eine volle Zehnerstange. Was '
-            'danach bis $number noch fehlt, sind die einzelnen Würfel – die '
-            'Einer. Probiere danach $check: Welche Einer bleiben dort?'
-        : 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
-            'kommen: 10, 20 … Streck bei jedem Schritt einen Finger aus. '
-            'Jeder Finger ist eine volle Zehnerstange. Probiere danach '
-            '$check: Wie viele Zehnerstangen brauchst du?';
+        ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+            'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
+            'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
+        : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+            'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
+            'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
   }
 
   /// Stellenwert und Runden im Zahlenraum bis zur Million (Befund M7).
