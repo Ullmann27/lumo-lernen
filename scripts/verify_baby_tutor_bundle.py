@@ -8,7 +8,8 @@ from zipfile import ZipFile
 ASSETS = Path(__file__).resolve().parents[1] / 'assets' / 'baby_tutor'
 PREFIX = 'assets/flutter_assets/assets/baby_tutor/'
 LINES = ('intro', 'bridge', 'rest', 'wrong', 'right')
-FILES = ('mesh.json', 'albedo.webp', 'cues.json', 'motion.bin', 'motion.json', *(f'{line}.m4a' for line in LINES))
+FILES = ('mesh.json', 'albedo.webp', 'cues.json', 'motion.bin', 'motion.json',
+         'meshy_motion.bin', 'meshy_motion.json', *(f'{line}.m4a' for line in LINES))
 
 
 def verify(apk: Path, source: Path = ASSETS) -> dict:
