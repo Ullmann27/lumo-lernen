@@ -18,7 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/app_state.dart';
-import '../../app/app_theme.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_feature_permissions.dart';
 import '../../widgets/design/lumo_design_system.dart';
@@ -49,6 +48,7 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
   bool _finished = false;
   int? _answer;
   late int _profileGeneration;
+  late bool _microphoneEnabled;
   int _readingEpoch = 0;
   bool _foreground = true;
 
@@ -59,7 +59,9 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     _learningProgress = LearningModuleProgress(
         appState: widget.appState, subject: 'Lesen', unit: 'Leseverständnis');
     _profileGeneration = widget.appState.profileGeneration;
-    widget.appState.addListener(_onProfileChange);
+    _microphoneEnabled = widget.appState.state.settings.microphoneEnabled;
+    widget.appState.addListener(_onAppChange);
+    unawaited(widget.appState.ensureSettingsLoaded());
     _speech.addListener(_onSpeechUpdate);
     WidgetsBinding.instance.addObserver(this);
   }
@@ -67,7 +69,7 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
   @override
   void dispose() {
     _speech.removeListener(_onSpeechUpdate);
-    widget.appState.removeListener(_onProfileChange);
+    widget.appState.removeListener(_onAppChange);
     _learningProgress.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _speech.dispose();
@@ -96,12 +98,17 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     });
   }
 
-  void _onProfileChange() {
-    if (!mounted || _profileGeneration == widget.appState.profileGeneration) {
-      return;
+  void _onAppChange() {
+    if (!mounted) return;
+    final enabled = widget.appState.state.settings.microphoneEnabled;
+    if (_profileGeneration != widget.appState.profileGeneration) {
+      _profileGeneration = widget.appState.profileGeneration;
+      _microphoneEnabled = enabled;
+      _openText(null);
+    } else if (_microphoneEnabled != enabled) {
+      setState(() => _microphoneEnabled = enabled);
+      if (!enabled) unawaited(_stopListening());
     }
-    _profileGeneration = widget.appState.profileGeneration;
-    _openText(null);
   }
 
   void _finishReading() {
@@ -198,7 +205,7 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
 
   void _openText(ReadingText? text) {
     _readingEpoch++;
-    unawaited(_speech.cancel());
+    if (_selectedText != null) unawaited(_speech.cancel());
     if (text != null) {
       _learningProgress.beginPresentedTask('reading:${text.id}:comprehension:v1');
     }
@@ -224,6 +231,7 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
         child: _ReadingArena(
           text: _selectedText!,
           progress: _progress,
+          microphoneEnabled: _microphoneEnabled,
           isListening: _speech.listening,
           isInitialized: _speech.initialized,
           isAvailable: _speech.available,
@@ -422,8 +430,7 @@ class _Hero extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Lies einen Text laut vor — Lumo hört dir zu.\n'
-                  'Wort für Wort wird grün markiert.',
+                  'Wähle eine Geschichte. Lies sie in deinem Tempo und finde die Antwort im Text.',
                   style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 12.5,
@@ -516,6 +523,7 @@ class _ReadingArena extends StatelessWidget {
     required this.progress,
     required this.isListening,
     required this.isInitialized,
+    required this.microphoneEnabled,
     required this.isAvailable,
     required this.error,
     required this.finished,
@@ -533,6 +541,7 @@ class _ReadingArena extends StatelessWidget {
   final ReadingProgress? progress;
   final bool isListening;
   final bool isInitialized;
+  final bool microphoneEnabled;
   final bool isAvailable;
   final String? error;
   final bool finished;
@@ -577,7 +586,7 @@ class _ReadingArena extends StatelessWidget {
               if (finished)
                 _FinishCard(progress: progress)
               else
-                _ReadingHeader(progress: progress, isListening: isListening),
+                _ReadingHeader(progress: progress, isListening: isListening, microphoneEnabled: microphoneEnabled),
               const SizedBox(height: 14),
               decorateTask(Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -618,37 +627,41 @@ class _ReadingArena extends StatelessWidget {
                 ),
               if (!finished) ...[
                 const SizedBox(height: 18),
-                _MicButton(
-                  isListening: isListening,
-                  isAvailable: isAvailable || !isInitialized,
-                  onStart: onStart,
-                  onStop: onStop,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  isListening
-                      ? 'Ich höre dir zu … Lies langsam vor.'
-                      : 'Tipp das Mikro an und lies den Text vor.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: LumoColors.ink600,
+                if (microphoneEnabled) ...[
+                  _MicButton(
+                    isListening: isListening,
+                    isAvailable: isAvailable || !isInitialized,
+                    onStart: onStart,
+                    onStop: onStop,
                   ),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
+                  const SizedBox(height: 10),
+                  Text(
+                    isListening
+                        ? 'Ich höre dir zu … Lies langsam vor.'
+                        : 'Tipp das Mikro an und lies den Text vor.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF3B4D63),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                FilledButton.icon(
                   key: const ValueKey('reading-finish'),
-                  style: OutlinedButton.styleFrom(
+                  style: FilledButton.styleFrom(
                       minimumSize: const Size(160, 48)),
                   onPressed: onFinish,
                   icon: const Icon(Icons.menu_book_rounded),
                   label: const Text('Gelesen · zur Textfrage'),
                 ),
-                const Text(
-                    'Du kannst auch ohne Mikrofon lesen. Die Erkennung ist keine Note.',
-                    textAlign: TextAlign.center),
+                if (microphoneEnabled)
+                  const Text(
+                      'Du kannst auch ohne Mikrofon lesen. Die Erkennung ist keine Note.',
+                      style: TextStyle(color: Color(0xFF3B4D63)),
+                      textAlign: TextAlign.center),
               ],
             ],
           ),
@@ -659,7 +672,12 @@ class _ReadingArena extends StatelessWidget {
 }
 
 class _ReadingHeader extends StatelessWidget {
-  const _ReadingHeader({required this.progress, required this.isListening});
+  const _ReadingHeader({
+    required this.progress,
+    required this.isListening,
+    required this.microphoneEnabled,
+  });
+  final bool microphoneEnabled;
   final ReadingProgress? progress;
   final bool isListening;
 
@@ -718,27 +736,32 @@ class _ReadingHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 5),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: LinearProgressIndicator(
-                    value: pct,
-                    minHeight: 8,
-                    backgroundColor: const Color(0xFFEEF2FF),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFF22C55E),
+                if (!microphoneEnabled)
+                  const Text('Lies in deinem Tempo. Danach kommt eine Frage zum Text.',
+                      style: TextStyle(color: Color(0xFF3B4D63)))
+                else ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: pct,
+                      minHeight: 8,
+                      backgroundColor: const Color(0xFFEEF2FF),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        Color(0xFF22C55E),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${(pct * 100).round()}% vom Mikrofon zugeordnet',
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: LumoColors.ink500,
+                  const SizedBox(height: 4),
+                  Text(
+                    '${(pct * 100).round()}% vom Mikrofon zugeordnet',
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF3B4D63),
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

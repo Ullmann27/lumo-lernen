@@ -194,6 +194,9 @@ void main() {
       final speech = _Speech();
       final app = await _mount(tester, speech, microphone: false, title: 'Im Winter');
       Finder key(String value) => find.byKey(ValueKey(value));
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.textContaining('vom Mikrofon zugeordnet'), findsNothing);
+      expect(find.textContaining('Lies in deinem Tempo.'), findsOneWidget);
       await _tap(tester, key('reading-finish'));
       await _tap(tester, key('reading-answer-2'));
       expect(_record(app)!.wrong, 1);
