@@ -803,7 +803,10 @@ class ExerciseFactory {
       prompt: generated.prompt,
       choices: _shuffledChoices(generated.choices),
       answer: generated.answer,
-      explanation: generated.explanation,
+      explanation: konkreteDeutschErklaerung(
+          prompt: generated.prompt,
+          answer: generated.answer,
+          explanation: generated.explanation),
       visual: generated.visual,
       difficulty: generated.difficulty,
     );
