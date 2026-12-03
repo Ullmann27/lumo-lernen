@@ -209,6 +209,16 @@ void main() {
       expect(_record(app)!.wrong, 1);
       expect(_record(app)!.correct, 0);
       expect(app.state.stars, 0);
+      await _tap(tester, key('reading-next-story'));
+      expect(find.text('In der Bäckerei'), findsOneWidget);
+      expect(find.textContaining('Karotte als Nase.'), findsNothing);
+      expect(key('reading-answer-feedback'), findsNothing);
+      await _tap(tester, key('reading-finish'));
+      expect(find.text('Was backt die Bäckerin?'), findsOneWidget);
+      expect(key('reading-line-0'), findsNothing);
+      await _tap(tester, key('reading-answer-1'));
+      expect(_record(app)!.wrong, 1);
+      expect(_record(app)!.correct, 1);
       expect(speech.starts, 0);
       expect(tester.takeException(), isNull);
     });
