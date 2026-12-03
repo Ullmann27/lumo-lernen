@@ -1,0 +1,13 @@
+# LUMO Lernen – Familien-Website (V10 Familientest): statische Seite, kein Build-Schritt.
+# Render stellt Static Sites kostenlos bereit; ausgehender Datenverkehr und Pipeline-Minuten
+# zählen aber auf das Monatskontingent des Workspace (siehe render.com/pricing).
+previews:
+  generation: 'off'
+services:
+  - type: web
+    name: lumo-lernen-familie
+    runtime: static
+    repo: https://github.com/Ullmann27/lumo-lernen
+    branch: website-familie
+    buildCommand: "echo 'Statische Seite: kein Build-Schritt'"
+    staticPublishPath: docs
