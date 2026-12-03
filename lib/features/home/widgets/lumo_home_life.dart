@@ -16,16 +16,18 @@ class LumoStartGreeting extends StatefulWidget {
     required this.builder,
     this.reduceMotion = false,
     this.onWave,
+    this.enabled = true,
   });
 
   final Widget Function(BuildContext context, Animation<double> greeting)
       builder;
+  final bool enabled;
   final bool reduceMotion;
 
   /// Called once when Lumo has arrived, so he can wave.
   final VoidCallback? onWave;
 
-  static const Duration duration = Duration(milliseconds: 1700);
+  static const Duration duration = Duration(milliseconds: 2400);
 
   static bool _played = false;
 
@@ -67,7 +69,11 @@ class _LumoStartGreetingState extends State<LumoStartGreeting>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_quiet) {
+    _startIfReady();
+  }
+
+  void _startIfReady() {
+    if (!widget.enabled || _quiet) {
       // Reduced motion shows the finished greeting and uses up nothing.
       _greeting.value = 1;
       return;
@@ -83,7 +89,7 @@ class _LumoStartGreetingState extends State<LumoStartGreeting>
   @override
   void didUpdateWidget(covariant LumoStartGreeting oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_quiet) _greeting.value = 1;
+    _startIfReady();
   }
 
   @override
@@ -94,6 +100,53 @@ class _LumoStartGreetingState extends State<LumoStartGreeting>
 
   @override
   Widget build(BuildContext context) => widget.builder(context, _greeting);
+}
+
+/// The logo, navigation and kart use the same start clock.
+class LumoGreetingScope extends InheritedWidget {
+  const LumoGreetingScope({super.key, required this.progress, required super.child});
+  final Animation<double> progress;
+
+  static Animation<double>? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<LumoGreetingScope>()?.progress;
+
+  @override
+  bool updateShouldNotify(LumoGreetingScope oldWidget) => progress != oldWidget.progress;
+}
+
+class LumoGreetingChrome extends StatelessWidget {
+  const LumoGreetingChrome({super.key, required this.child, this.navigation = false});
+  final Widget child;
+  final bool navigation;
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = LumoGreetingScope.of(context);
+    if (progress == null) return child;
+    return AnimatedBuilder(
+      animation: progress,
+      child: child,
+      builder: (context, child) {
+        final t = progress.value;
+        if (t >= 1) return child!;
+        if (navigation) {
+          return Transform.translate(
+            offset: Offset(0, 30 * (1 - const Interval(.20, .76,
+                curve: Curves.easeOutCubic).transform(t))),
+            child: child,
+          );
+        }
+        final glow = math.sin(t * math.pi);
+        return DecoratedBox(
+          decoration: BoxDecoration(gradient: RadialGradient(
+            center: const Alignment(-.81, -.12), radius: .8,
+            colors: [Color.fromRGBO(55, 210, 253, glow * .54), Colors.transparent],
+          )),
+          child: child,
+        );
+      },
+    );
+  }
 }
 
 /// A part of the greeting: fades in and springs up to its place within

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
-import '../../../widgets/design/lumo_character_stage.dart';
 import '../../../widgets/design/lumo_design_system.dart';
 import '../../../widgets/design/lumo_materials.dart';
 import '../../../widgets/design/lumo_scene_artwork.dart';
@@ -44,29 +43,37 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
   }
 
   @override
-  Widget build(BuildContext context) => LumoStartGreeting(
+  Widget build(BuildContext context) {
+    final progress = LumoGreetingScope.of(context);
+    if (progress != null) return _hero(progress);
+    return LumoStartGreeting(
         reduceMotion: reduceMotion,
         onWave: _lumo.wave,
         builder: (context, greeting) => _hero(greeting),
       );
+  }
 
   Widget _hero(Animation<double> hello) => LayoutBuilder(
         builder: (context, bounds) {
           final width = bounds.maxWidth;
           final scale = MediaQuery.textScalerOf(context).scale(1);
           final largeType = scale > 1.45;
-          final foxSize = (width * .34).clamp(74.0, 164.0);
+          final foxSize = (width * .48).clamp(96.0, 226.0);
           // Lumo hops in from the right and then waves.
           final fox = LumoGreetingPart(
             greeting: hello,
             from: 0,
             to: .42,
-            offset: Offset(foxSize * 1.15, -foxSize * .12),
+            offset: Offset(foxSize * 1.25, 0),
             fromScale: .9,
             alignment: Alignment.bottomCenter,
-            child: LumoCharacterStage(
+            child: LumoCharacter(
               size: foxSize,
-              pose: LumoDesignFoxPose.bookWelcome,
+              pose: LumoDesignFoxPose.kartWave,
+              intro: false,
+              shadow: false,
+              idleHops: false,
+              child: LumoFoxPose(pose: LumoDesignFoxPose.kartWave, size: foxSize),
               reduceMotion: reduceMotion,
               controller: _lumo,
               onTap: LumoCompanionRequests.instance.requestAppExplanation,
@@ -140,7 +147,7 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
             decoration: BoxDecoration(
               color: LumoVisualTokens.glassDeep,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFF537F9A)),
+              border: Border.all(color: const Color(0xFF4AACDC)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(1),
@@ -149,8 +156,8 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
                 child: LumoSceneAtmosphere(
                   reduceMotion: reduceMotion,
                   scenery: const LumoSceneArtwork(
-                    asset: 'assets/lumo_design/bg/bg_glass_islands.png',
-                    alignment: Alignment(0, -.42),
+                    asset: 'assets/lumo_design/bg/bg_kart.png',
+                    alignment: Alignment(0, .78),
                   ),
                   child: DecoratedBox(
                     decoration: const BoxDecoration(
@@ -158,9 +165,9 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
                         colors: [
-                          Color(0xF40B203A),
-                          Color(0xCE10304C),
-                          Color(0x280C2541)
+                          Color(0xEC08234B),
+                          Color(0x9E072143),
+                          Color(0x080C2541)
                         ],
                         stops: [0, .45, 1],
                       ),

@@ -34,6 +34,7 @@ import '../core/achievements/achievement_repository.dart';
 import '../core/achievements/lumo_achievement.dart';
 import '../core/lumo_ai_proxy_client.dart';
 import '../core/lumo_companion_agent.dart';
+import '../features/home/widgets/lumo_home_life.dart';
 import '../core/lumo_voice.dart';
 import '../core/parent_lock.dart';
 import '../core/lumo_sound.dart';
@@ -756,7 +757,7 @@ class _AppShellState extends State<AppShell>
         }
         final settings = _appState.state.settings;
         LumoMotion.appReduced = settings.reduceAnimations || settings.calmMode;
-        return PopScope(
+        final page = PopScope(
             canPop: _appState.state.section == LumoSection.home,
             onPopInvokedWithResult: (didPop, _) {
               if (!didPop) _goBack();
@@ -817,9 +818,9 @@ class _AppShellState extends State<AppShell>
                             return Column(children: [
                               if (section != LumoSection.games &&
                                   section != LumoSection.profile)
-                                _MobileLumoHeader(
+                                LumoGreetingChrome(child: _MobileLumoHeader(
                                     appState: _appState,
-                                    onFoxTap: _openConversation),
+                                    onFoxTap: _openConversation)),
                               Expanded(
                                   child: fullBleed
                                       // Zielbild-Seiten: Lumo steht als kleiner
@@ -846,9 +847,9 @@ class _AppShellState extends State<AppShell>
                                     menuPresenter: coreMenuPresenter,
                                     stageAware: coreMenuPresenter != null,
                                     compact: constraints.maxHeight < 650),
-                              LumoBottomNavigation(
+                              LumoGreetingChrome(navigation: true, child: LumoBottomNavigation(
                                   active: _appState.state.section,
-                                  onSelect: _navigateFromMenu),
+                                  onSelect: _navigateFromMenu)),
                             ]);
                           }
 
@@ -934,6 +935,11 @@ class _AppShellState extends State<AppShell>
                 }),
               ),
             ));
+        return LumoStartGreeting(
+          enabled: _appState.state.section == LumoSection.home && widget.initialSection == null,
+          reduceMotion: settings.reduceAnimations || settings.calmMode,
+          builder: (_, progress) => LumoGreetingScope(progress: progress, child: page),
+        );
       },
     );
   }
