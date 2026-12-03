@@ -21,3 +21,7 @@ flutter test test/reading_buddy_assessment_test.dart test/learning/interactive_t
 Der Lesetest prüft sowohl die selbst gefundene als auch die ausdrücklich angeforderte Textstelle. Eine Korrektur im Übungsschritt löst keinen weiteren Eintrag im Lernprofil aus. Der Rechentest prüft Wegnehmen, Zurücklegen, die Hinweise vor und nach zehn, Neustart und Aufgabenwechsel.
 
 Nach dem Wechsel zwischen 344 und 690 dp bleibt die bereits versuchte Textstelle mit ihrem Hinweis erhalten. In Mathematik bleiben nach dem Wechsel dieselben drei Steine in der unteren Schale. Beide Nachweise stammen aus Flutter-Fenstergrößen.
+
+## Prüfergebnis vom 3. Dezember 2026
+
+Auf Commit `5e50a200` bestanden mit Flutter 3.44.9 im vollständigen Lauf 4.758 Tests. 194 Tests wurden übersprungen. Der Analyzer meldete 0 Fehler, 4 bestehende Warnungen und 329 Hinweise. Der Aufgabentest stellte für 238 Themen der vier Schulstufen je ein Beispiel bei 344 und 690 dp ohne Widget-Ausnahme dar. Der vollständige Weg von der Startseite zur Winterfrage wurde zusätzlich bei ausgeschaltetem Mikrofon geprüft.
