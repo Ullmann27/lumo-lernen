@@ -18,6 +18,7 @@ import 'lumo_marble_plan.dart';
 import 'lumo_marble_tutor.dart';
 import 'lumo_quantity_workbenches.dart';
 import 'math_explanation_film.dart';
+import 'number_material_board.dart';
 import 'story_math_workbench.dart';
 import 'symmetry_workbench.dart';
 
@@ -689,7 +690,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     final marblePlan = _model.kind == _WorkspaceKind.bridge && grade == 1
         ? LumoMarblePlan.forAddition(_model.left!, _model.right!)
         : null;
-    final content = switch (_model.kind) {
+    final content = NumberMaterialBoard.forTask(widget.task) ?? switch (_model.kind) {
       _WorkspaceKind.bridge => _bridge(),
       _WorkspaceKind.subtraction => _subtraction(),
       _WorkspaceKind.groups => _groups(),
