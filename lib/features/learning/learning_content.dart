@@ -2979,7 +2979,10 @@ class _LearningContentState extends State<LearningContent>
             ? _taskHints.explain(_task)
             : recognised
                 ? detection.childFriendlyMessage
-                : _multiplicationTurn('$answerGiven') ?? _neutralMistakeMessage;
+                : _multiplicationTurn('$answerGiven') ??
+                    // Nur der Satz: Erkennung, Statistik und Sterne bleiben.
+                    _taskHints.mistakeTurn(_task, '$answerGiven') ??
+                    _neutralMistakeMessage;
       }
     }
     if (correct) {
