@@ -169,6 +169,12 @@ class TaskHintService {
     if (unit.contains('endlaut')) {
       return 'Sprich das Wort bis ganz zum Ende und höre auf den letzten Laut. Laut und geschriebener Buchstabe können verschieden sein.';
     }
+    if (unit.contains('doppelmitlaut')) {
+      return 'Sprich das Wort langsam. Klingt der Selbstlaut kurz und schnell? Nach einem kurzen Selbstlaut schreibt man den Mitlaut oft doppelt.';
+    }
+    if (unit.contains('dass oder das')) {
+      return 'Mach die Ersatzprobe: Setz „dieses“ oder „welches“ in die Lücke. Klingt der Satz dann noch richtig, schreibst du es mit einem s. Passt keines davon, schreibst du es mit zwei s.';
+    }
     if (unit.contains('anfang') || unit.contains('laut')) {
       return 'Sprich das Wort langsam und höre auf den ersten Laut. Ein Laut kann mit mehreren Buchstaben geschrieben werden, etwa Sch.';
     }
@@ -312,7 +318,9 @@ class TaskHintService {
   /// Rechtschreibung: Lumo nennt die passende Regel oder Strategie
   /// (Mitsprechen, Verlängern, Ableiten, Merken), nie das richtige Wort.
   String? _rechtschreibHint(LumoTask task, int level) {
-    if (task.subject != 'Deutsch') return null;
+    if (task.subject != 'Deutsch' && task.subject != 'Rechtschreibung') {
+      return null;
+    }
     if (!task.prompt.contains('Schreibweise') &&
         !task.prompt.contains('richtig geschrieben')) {
       return null;
@@ -847,7 +855,12 @@ class TaskHintService {
         if (op == '+') {
           final nextTen = (left ~/ 10 + 1) * 10;
           final missing = nextTen - left;
-          if (level >= 3 && left % 10 != 0 && right > missing) {
+          // Nur wenn nach dem Zehner ein kleiner Rest bleibt. Sonst hieße der
+          // Tipp „geh die übrigen 137 Schritte weiter“ (406 + 141).
+          if (level >= 3 &&
+              left % 10 != 0 &&
+              right > missing &&
+              right - missing < 10) {
             return 'Von $left bis $nextTen fehlen $missing. '
                 'Teile $right in $missing und ${right - missing}. '
                 'Gehe zuerst bis $nextTen und dann die übrigen '
@@ -875,7 +888,11 @@ class TaskHintService {
         }
         if (op == '-' || op == '−') {
           final toTen = left % 10;
-          if (level >= 3 && toTen > 0 && right > toTen && right <= left) {
+          if (level >= 3 &&
+              toTen > 0 &&
+              right > toTen &&
+              right - toTen < 10 &&
+              right <= left) {
             return 'Gehe von $left zuerst $toTen Schritte bis ${left - toTen} zurück. '
                 'Von den $right Schritten bleiben noch ${right - toTen}. '
                 'Gehe auch diese zurück. Wo landest du? '
