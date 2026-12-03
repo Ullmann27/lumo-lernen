@@ -41,12 +41,14 @@ extension TaskHintTargeted on TaskHintService {
     final prompt = task.prompt.trim();
     if (task.subject == 'Mathematik') {
       final teil = _bruchteil.firstMatch(prompt);
-      if (teil != null) {
+      // Die Hälfte hat schon eigene drei Stufen (_fractionHint).
+      if (teil != null && _teile[teil[1]!] != 2) {
         return _bruchteilHint(
             teil[1]!, _teile[teil[1]!]!, int.parse(teil[2]!), stufe);
       }
       final schriftlich = _schriftlich.firstMatch(prompt);
-      if (schriftlich != null) {
+      // Stufe 1 bleibt der bisherige erste Tipp zur Rechenart.
+      if (schriftlich != null && stufe > 1) {
         final a = int.parse(schriftlich[1]!), b = int.parse(schriftlich[3]!);
         return schriftlich[2] == '+'
             ? _schriftlichPlus(a, b, stufe)
@@ -217,13 +219,9 @@ extension TaskHintTargeted on TaskHintService {
   String _schriftlichPlus(int a, int b, int stufe) {
     final ea = a % 10, eb = b % 10;
     final uebertrag = ea + eb >= 10;
-    if (stufe == 1) {
-      return 'Schreib die Zahlen untereinander: Einer unter Einer, Zehner '
-          'unter Zehner, Hunderter unter Hunderter. Beginne rechts bei den '
-          'Einern.';
-    }
     if (stufe == 2) {
-      return 'Einer: $ea + $eb. ${uebertrag ? 'Das sind zehn oder mehr. '
+      return 'Schreib die Zahlen untereinander und beginne rechts bei den '
+          'Einern: $ea + $eb. ${uebertrag ? 'Das sind zehn oder mehr. '
               'Schreib nur die Einerziffer an und merk dir 1 für die Zehner.' : 'Das passt in die Einerstelle, du musst dir nichts merken. Rechne dann die Zehner.'}';
     }
     final za = a ~/ 10 % 10, zb = b ~/ 10 % 10;
@@ -236,13 +234,9 @@ extension TaskHintTargeted on TaskHintService {
   String _schriftlichMinus(int a, int b, int stufe) {
     final ea = a % 10, eb = b % 10;
     final merken = eb > ea;
-    if (stufe == 1) {
-      return 'Schreib die Zahlen untereinander, Stelle unter Stelle. Beginne '
-          'rechts bei den Einern und ergänze von der unteren Ziffer zur '
-          'oberen.';
-    }
     if (stufe == 2) {
-      return 'Einer: von $eb bis $ea. ${merken ? 'Das geht nicht, weil $eb '
+      return 'Schreib die Zahlen untereinander und beginne rechts bei den '
+          'Einern. Ergänze von unten nach oben: von $eb bis $ea. ${merken ? 'Das geht nicht, weil $eb '
               'größer ist. Ergänze von $eb bis 1$ea und merk dir 1 für die Zehner.' : 'Wie viel fehlt? Schreib es an. Du musst dir nichts merken.'}';
     }
     final za = a ~/ 10 % 10, zb = b ~/ 10 % 10;
