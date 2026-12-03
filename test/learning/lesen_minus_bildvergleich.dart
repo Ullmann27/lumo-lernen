@@ -1,0 +1,160 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/app/app_theme.dart';
+import 'package:lumo_lernen/core/app_settings.dart';
+import 'package:lumo_lernen/core/lumo_voice.dart';
+import 'package:lumo_lernen/core/school_exercise_generator.dart';
+import 'package:lumo_lernen/features/learning/learning_content.dart';
+import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
+import 'package:lumo_lernen/features/reading/lumo_reading_buddy_screen.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
+
+import '../helpers/lumo_capture.dart';
+
+Future<void> _openMath(WidgetTester tester, Size size, int seed) async {
+  SharedPreferences.setMockInitialValues({});
+  LumoVoice.instance.isEnabled = false;
+  final bus = LumoCompanionRequests.instance;
+  bus.clearLearningScope();
+  await tester.binding.setSurfaceSize(size);
+  final app = LumoAppState();
+  await app.school.setActiveStudent('stage-child');
+  await app.loadLearningProfile();
+  await app.ensureSettingsLoaded();
+  app.updateSettings(AppSettings(
+      voiceEnabled: false,
+      autoReadEnabled: false,
+      microphoneEnabled: false,
+      reduceAnimations: true));
+  app.update(app.state.copyWith(
+      subject: 'Mathematik',
+      unit: 'Minus bis 20',
+      grade: 2,
+      sessionKind: LumoSessionKind.quickPractice));
+  await tester.pumpWidget(MaterialApp(
+    theme: LumoAppTheme.light(),
+    debugShowCheckedModeBanner: false,
+    home: RepaintBoundary(
+      key: const ValueKey('capture'),
+      child: Scaffold(
+        backgroundColor: const Color(0xFF071A3A),
+        body: AnimatedBuilder(
+          animation: app,
+          builder: (_, __) => LearningContent(appState: app, taskSeed: seed),
+        ),
+      ),
+    ),
+  ));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 30));
+  addTearDown(() async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    app.dispose();
+    bus.clearLearningScope();
+    await tester.binding.setSurfaceSize(null);
+  });
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadLumoCaptureFonts);
+  final dest = Platform.environment['LUMO_LESSON_CAPTURES'] ??
+      Directory.systemTemp.createTempSync('lumo-lesen-minus-').path;
+  for (final size in [const Size(360, 800), const Size(800, 360)]) {
+    final orientation = size.width == 360 ? 'hoch' : 'quer';
+    void phone(WidgetTester tester) {
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+    }
+
+    testWidgets('Unterricht Minus bis 20 $orientation', (tester) async {
+      phone(tester);
+      final seed = Iterable<int>.generate(2000).firstWhere((i) {
+        final t = ExerciseFactory(seed: i)
+            .nextExact(grade: 2, subject: 'Mathematik', unit: 'Minus bis 20');
+        return RegExp(r'13\s*[−–-]\s*5\b').hasMatch(t.prompt);
+      });
+      await _openMath(tester, size, seed);
+      final task = tester
+          .widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer))
+          .task;
+      expect(task.correctAnswer.toString(), '8', reason: task.prompt);
+      Future<void> point(Finder finder, {double alignment = .18}) async {
+        await Scrollable.ensureVisible(tester.element(finder),
+            alignment: alignment);
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      for (var i = 0; i < 3; i++) {
+        final chip = find.byKey(ValueKey('remaining-counter-$i'));
+        await point(chip);
+        await tester.tap(chip);
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final target = find.text('Wegnehmen und nachzählen');
+      await point(target, alignment: .07);
+      await captureLumoBoundary(
+          tester, const ValueKey('capture'), '$dest/minus-$orientation.png',
+          pixelRatio: 3);
+      expect(find.byKey(const ValueKey('removed-counter-2')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Leseansicht Im Winter $orientation', (tester) async {
+      phone(tester);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      SharedPreferences.setMockInitialValues({});
+      final app = LumoAppState();
+      await app.school.setActiveStudent('lesekind');
+      await app.loadLearningProfile();
+      await app.ensureSettingsLoaded();
+      app.updateSettings(AppSettings(
+          voiceEnabled: false,
+          autoReadEnabled: false,
+          reduceAnimations: true,
+          microphoneEnabled: false));
+      await tester.pumpWidget(MaterialApp(
+          theme: LumoAppTheme.light(),
+          debugShowCheckedModeBanner: false,
+          home: RepaintBoundary(
+              key: const ValueKey('capture'),
+              child: LumoReadingBuddyScreen(appState: app))));
+      Future<void> tap(Finder f) async {
+        await tester.ensureVisible(f);
+        await tester.pump();
+        await tester.tap(f);
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 32));
+          await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        }
+      }
+
+      await tap(find.text('Im Winter'));
+      final finish = find.byKey(const ValueKey('reading-finish'));
+      await tester.ensureVisible(finish);
+      await captureLumoBoundary(tester, const ValueKey('capture'),
+          '$dest/still-lesen-$orientation.png',
+          pixelRatio: 3);
+      await tap(finish);
+      await tap(find.byKey(const ValueKey('reading-answer-2')));
+      final msg = find.text('Was bekommt der Schneemann als Nase?');
+      await Scrollable.ensureVisible(tester.element(msg), alignment: .03);
+      await tester.pump(const Duration(milliseconds: 100));
+      await captureLumoBoundary(
+          tester, const ValueKey('capture'), '$dest/lesen-$orientation.png',
+          pixelRatio: 3);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      app.dispose();
+    });
+  }
+}

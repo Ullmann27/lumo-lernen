@@ -1,0 +1,20 @@
+# Lesen und Minusrechnen im Handyformat
+
+Jedes Bild zeigt links den Quellstand von APK 2120 (`241ce2f7`) und rechts den Lernstand `3424804e`. Beide Ansichten stammen aus denselben Flutter-Lernbildschirmen mit den gleichen Einstellungen und Eingaben. Die Aufnahmen zeigen das Rendering im lokalen Flutter-Test. Eine Android-Installation und der Fold7-Test stehen aus.
+
+| Bildschirm und Eingabe | Hochformat | Querformat |
+| --- | --- | --- |
+| Reading Buddy → Klasse 2 → Im Winter. Das Mikrofon ist in den Elterneinstellungen ausgeschaltet. | [Still lesen](still-lesen-hoch.webp) | [Still lesen](still-lesen-quer.webp) |
+| Bei der Frage nach der Nase des Schneemanns „Eine Kerze“ antippen. Im neuen Stand kann das Kind die Textstelle finden, die Antwort verbessern und „In der Bäckerei“ selbst lesen. | [Textstelle wählen](lesen-hoch.webp) | [Textstelle wählen](lesen-quer.webp) |
+| Mathematik → Klasse 2 → Minus bis 20. Bei 13 − 5 drei Steine antippen. Zehn bleiben liegen. Der nächste Hinweis bezieht sich genau auf diese zehn. | [Zehnerübergang](minus-hoch.webp) | [Zehnerübergang](minus-quer.webp) |
+
+## Reproduzieren
+
+Der [Bildtest](../../../test/learning/lesen_minus_bildvergleich.dart) öffnet `LumoReadingBuddyScreen` und `LearningContent` mit dem App-Theme, lädt die Schrift aus der App und bedient beide Ansichten. Die Maße jeder Einzelaufnahme betragen 1080 × 2400 bzw. 2400 × 1080 Pixel. Die Vergleichsbilder setzen die Ansichten nebeneinander. Für 2120 denselben Bildtest und den Capture-Helfer im damaligen Quellstand ausführen.
+
+```sh
+LUMO_LESSON_CAPTURES=/tmp/lumo-bilder flutter test test/learning/lesen_minus_bildvergleich.dart
+flutter test test/reading_buddy_assessment_test.dart test/learning/interactive_task_workspace_test.dart
+```
+
+Der Lesetest prüft sowohl die selbst gefundene als auch die ausdrücklich angeforderte Textstelle. Eine Korrektur im Übungsschritt löst keinen weiteren Eintrag im Lernprofil aus. Der Rechentest prüft Wegnehmen, Zurücklegen, die Hinweise vor und nach zehn, Neustart und Aufgabenwechsel.
