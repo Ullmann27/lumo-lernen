@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/widgets/design/lumo_bar_glint.dart';
 import 'package:lumo_lernen/widgets/design/lumo_design_system.dart';
-import 'package:lumo_lernen/widgets/design/lumo_lesson_success.dart';
 import 'package:lumo_lernen/widgets/design/lumo_motion.dart';
 
 Animation<double> _sweep(WidgetTester tester) => (tester
