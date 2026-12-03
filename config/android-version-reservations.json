@@ -205,6 +205,16 @@
       "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2121",
+      "status": "reserved_for_kart_menu_track_fx_and_learning_polish",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "969954a8507db894708636dbf27cf1e78b47b9b9",
+      "native_commit": "6a9d198a785714f7a3dc96a2b13d94867d28f16e",
+      "native_tree": "230ea57cf1b1679fec15bcd70240c6522e66c1d2",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
