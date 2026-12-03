@@ -3,11 +3,17 @@ import '../domain/tutoring/lumo_nachhilfe.dart';
 import 'holo_lesson_catalog.dart';
 import 'school_exercise_generator.dart';
 
+part 'task_hint_targeted.dart';
+
 /// Immediate offline explanations of the next step, never the stored answer.
 class TaskHintService {
   const TaskHintService();
 
-  String explain(LumoTask task, {int level = 1}) {
+  /// [stellenwertAufloesen] ist nur für die Mini-Lektion des lokalen Tutors
+  /// gedacht: Dort zeigt die dritte Stufe die Zerlegung mit Zehnerstangen.
+  /// Im Übungsablauf bleibt auch der dritte Tipp ohne Lösung.
+  String explain(LumoTask task,
+      {int level = 1, bool stellenwertAufloesen = false}) {
     if (task.dataChart case final exercise?) {
       if (exercise.tallyToTable) {
         return switch (level) {
@@ -24,6 +30,10 @@ class TaskHintService {
         _ => 'Füge für jedes gezählte Stück ein Kästchen hinzu. Wenn du 0 gelesen hast, trage ausdrücklich Null ein.',
       };
     }
+    // Aufgabenformen mit eigenem Weg: Tipps mit den Zahlen und Wörtern der
+    // Aufgabe, jede Stufe ein neuer Schritt.
+    final gezielt = gezielterHint(task, level);
+    if (gezielt != null) return gezielt;
     // Fractional values need their own unit before any integer counting or
     // ten-bridge strategy is considered. Hints use only the visible givens.
     final fraction = _fractionHint(task, level);
@@ -36,7 +46,8 @@ class TaskHintService {
     final unitHint = _unitHint(task, level);
     if (unitHint != null) return unitHint;
     // Offline-Stellenwerthilfe mit drei verschiedenen Erklärungsformen.
-    final placeValue = _placeValueHint(task, level);
+    final placeValue = _placeValueHint(task, level,
+        aufloesen: stellenwertAufloesen);
     if (placeValue != null) return placeValue;
     // Kleines Einmaleins: Punktefeld und Kernaufgaben statt allgemeiner Sätze.
     final mal = _kleinesEinmaleins(task, level);
@@ -773,7 +784,8 @@ class TaskHintService {
         : 'Prüfe einen Schritt nach dem anderen: zuerst die Größe eines Teils mit dem Nenner, dann die gemeinten Teile mit dem Zähler. Die Teile müssen gleich groß bleiben.';
   }
 
-  String? _placeValueHint(LumoTask task, int level) {
+  String? _placeValueHint(LumoTask task, int level,
+      {bool aufloesen = false}) {
     if (task.subject != 'Mathematik') return null;
     final prompt = task.prompt.toLowerCase();
     final unit = task.unit.toLowerCase();
@@ -807,13 +819,24 @@ class TaskHintService {
     }
     // Dritter Versuch: ein neuer, gegenständlicher Zugang mit Transferaufgabe.
     final check = tens * 10 + ((ones + 1) % 10);
+    if (aufloesen) {
+      return wantsOnes
+          ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+              'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
+              'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
+          : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+              'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
+              'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
+    }
     return wantsOnes
-        ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-            'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
-            'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
-        : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-            'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
-            'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
+        ? 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
+            'kommen: 10, 20 … Jeder Schritt ist eine volle Zehnerstange. Was '
+            'danach bis $number noch fehlt, sind die einzelnen Würfel – die '
+            'Einer. Probiere danach $check: Welche Einer bleiben dort?'
+        : 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
+            'kommen: 10, 20 … Streck bei jedem Schritt einen Finger aus. '
+            'Jeder Finger ist eine volle Zehnerstange. Probiere danach '
+            '$check: Wie viele Zehnerstangen brauchst du?';
   }
 
   /// Stellenwert und Runden im Zahlenraum bis zur Million (Befund M7).
