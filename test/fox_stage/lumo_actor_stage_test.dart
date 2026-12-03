@@ -14,6 +14,7 @@ class _Lesson extends StatelessWidget {
     required this.onAnswer,
     this.reduceMotion = false,
     this.character,
+    this.topSpace = 150,
   });
 
   final LumoStageController stage;
@@ -21,6 +22,7 @@ class _Lesson extends StatelessWidget {
   final ValueChanged<int> onAnswer;
   final bool reduceMotion;
   final LumoCharacterController? character;
+  final double topSpace;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -34,7 +36,7 @@ class _Lesson extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 150, child: Placeholder()),
+                    SizedBox(height: topSpace, child: const Placeholder()),
                     LumoStageTarget(
                       id: 'learning-task',
                       child: Container(
@@ -244,6 +246,35 @@ void main() {
       expect(find.byKey(const ValueKey('lumo-stage-bubble')), findsNothing);
     });
   }
+
+  testWidgets(
+      'Kind scrollt selbst zurück: Lumo zieht die Seite nicht wieder hin',
+      (tester) async {
+    // Kleines Querformat: die Antworten liegen unter dem Bildrand.
+    await tester.binding.setSurfaceSize(const Size(412, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final stage = LumoStageController();
+    addTearDown(stage.dispose);
+    await tester.pumpWidget(_Lesson(
+        stage: stage, actors: actors, onAnswer: (_) {}, topSpace: 900));
+    await tester.pump(const Duration(milliseconds: 50));
+    final position =
+        tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+    expect(position.pixels, 0);
+
+    stage.helpAt('learning-task', 'Schau auf die 7.');
+    await _pumpFor(tester, const Duration(seconds: 2));
+    expect(position.pixels, greaterThan(100),
+        reason: 'Lumo holt das Ziel einmal ins Bild');
+
+    // Lumo zeigt noch, das Kind wischt nach oben zur Aufgabe.
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 1400));
+    await _pumpFor(tester, const Duration(milliseconds: 600));
+    expect(position.pixels, 0);
+    await _pumpFor(tester, const Duration(seconds: 4));
+    expect(position.pixels, 0,
+        reason: 'die Seite bleibt, wo das Kind sie hingeschoben hat');
+  });
 
   testWidgets('Tipp auf eine Antwort bricht den Weg ab, die Antwort zählt',
       (tester) async {
