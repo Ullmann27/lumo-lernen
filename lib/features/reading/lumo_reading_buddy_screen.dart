@@ -47,6 +47,8 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
   String _liveText = '';
   bool _finished = false;
   int? _answer;
+  int? _line;
+  int? _practiceAnswer;
   late int _profileGeneration;
   late bool _microphoneEnabled;
   int _readingEpoch = 0;
@@ -215,6 +217,8 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
       _liveText = '';
       _finished = false;
       _answer = null;
+      _line = null;
+      _practiceAnswer = null;
     });
   }
 
@@ -226,6 +230,35 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
         onPick: _openText,
       );
     }
+    final text = _selectedText!;
+    final question = _finished ? ReadingComprehension.forText(text) : null;
+    final practice =
+        question != null && _answer != null && _answer != question.correctIndex;
+    final selectingLine =
+        practice && (_line == null || text.lines[_line!] != question.evidenceLine);
+    final choices =
+        selectingLine ? text.lines : question?.answers ?? const <String>[];
+    final lastChoice = selectingLine ? _line : _practiceAnswer ?? _answer;
+    final solved =
+        question != null && !selectingLine && lastChoice == question.correctIndex;
+    final step = switch ((question, selectingLine, practice)) {
+      (null, _, _) => 'passage',
+      (_, true, _) => 'evidence',
+      (_, _, true) => 'practice',
+      _ => 'comprehension:v1',
+    };
+
+    void choose(int index) {
+      if (_selectedText != text || question == null || solved) return;
+      if (selectingLine) {
+        setState(() => _line = index);
+      } else if (practice) {
+        setState(() => _practiceAnswer = index);
+      } else {
+        unawaited(_answerQuestion(index));
+      }
+    }
+
     return LearningModuleProgressScope(
         progress: _learningProgress,
         child: _ReadingArena(
@@ -240,34 +273,34 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
           onStart: _startListening,
           onStop: _stopListening,
           onBack: () => _openText(null),
-          onNextStory: () {
-            final current = _selectedText;
-            if (current == null || _answer == null || _learningProgress.hasPending) return;
-            final stories = ReadingTextLibrary.forGrade(current.grade);
-            final next = (stories.indexOf(current) + 1) % stories.length;
-            _openText(stories[next]);
-          },
           onFinish: _finishReading,
-          answer: _answer,
-          onAnswer: _answerQuestion,
+          comprehension: question == null ? null : _ComprehensionCard(
+            question: question,
+            lines: text.lines,
+            firstAnswer: _answer,
+            line: _line,
+            practiceAnswer: _practiceAnswer,
+            selectingLine: selectingLine,
+            solved: solved,
+            onChoose: choose,
+            onNextStory: () {
+              if (_selectedText != text || _learningProgress.hasPending) return;
+              final stories = ReadingTextLibrary.forGrade(text.grade);
+              _openText(stories[(stories.indexOf(text) + 1) % stories.length]);
+            },
+          ),
           decorateTask: (child) {
-            final text = _selectedText!;
-            final question =
-                _finished ? ReadingComprehension.forText(text) : null;
             return ReadingLessonCompanion(
               appState: widget.appState,
-              taskId:
-                  'reading:${text.id}:${question == null ? 'passage' : 'comprehension:v1'}',
+              taskId: 'reading:${text.id}:$step',
               unit: text.title,
-              prompt: question?.question ?? text.lines.join(' '),
-              choices: question?.answers ?? const [],
-              answering: question == null ? !_finished : _answer == null,
-              lastAnswer: question != null && _answer != null
-                  ? question.answers[_answer!]
-                  : null,
-              lastCorrect: question != null && _answer != null
-                  ? _answer == question.correctIndex
-                  : null,
+              prompt: selectingLine
+                  ? '${question.question} Welcher Satz gibt dir die Antwort?'
+                  : question?.question ?? text.lines.join(' '),
+              choices: choices,
+              answering: question == null ? !_finished : !solved,
+              lastAnswer: lastChoice == null ? null : choices[lastChoice],
+              lastCorrect: lastChoice == null ? null : solved,
               beforeInteraction: _stopListening,
               onHelpUsed: question == null
                   ? null
@@ -275,15 +308,18 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
               onAnswerConfirmed: question == null
                   ? null
                   : (answer) {
-                      final index = question.answers.indexOf(answer);
-                      if (index >= 0) unawaited(_answerQuestion(index));
+                      final index = choices.indexOf(answer);
+                      if (index >= 0) choose(index);
                     },
               helpSteps: question == null
                   ? const [
                       'Lies eine Zeile nach der anderen. Du kannst jederzeit anhalten und ohne Mikrofon weiterlesen.',
                       'Achte auf die Satzzeichen. Ein Punkt ist eine kurze Pause, danach beginnt ein neuer Gedanke.',
                     ]
-                  : [
+                  : selectingLine ? [
+                      'Suche den Satz, der deine Frage beantwortet. Lies jeden Satz bis zum Punkt.',
+                      'In der Geschichte steht: ${question.evidenceLine}',
+                    ] : [
                       'Lies die Frage genau. Welche Person oder Sache wird gesucht?',
                       'Suche die passende Stelle im Text. Vergleiche sie mit den drei Antworten.',
                       'Lies diesen Satz noch einmal: ${question.evidenceLine}',
@@ -531,9 +567,7 @@ class _ReadingArena extends StatelessWidget {
     required this.onStop,
     required this.onBack,
     required this.onFinish,
-    required this.onNextStory,
-    required this.answer,
-    required this.onAnswer,
+    required this.comprehension,
     required this.decorateTask,
   });
 
@@ -549,9 +583,7 @@ class _ReadingArena extends StatelessWidget {
   final VoidCallback onStop;
   final VoidCallback onBack;
   final VoidCallback onFinish;
-  final VoidCallback onNextStory;
-  final int? answer;
-  final ValueChanged<int> onAnswer;
+  final Widget? comprehension;
   final Widget Function(Widget) decorateTask;
 
   @override
@@ -593,16 +625,9 @@ class _ReadingArena extends StatelessWidget {
                 children: [
                   _TextDisplay(
                       text: text, progress: progress, finished: finished),
-                  if (finished &&
-                      ReadingComprehension.forText(text) != null) ...[
+                  if (comprehension != null) ...[
                     const SizedBox(height: 16),
-                    _ComprehensionCard(
-                        key: ValueKey(text.id),
-                        lines: text.lines,
-                        onNextStory: onNextStory,
-                        question: ReadingComprehension.forText(text)!,
-                        answer: answer,
-                        onAnswer: onAnswer),
+                    comprehension!,
                   ],
                 ],
               )),
@@ -1032,28 +1057,27 @@ class _FinishCard extends StatelessWidget {
   }
 }
 
-class _ComprehensionCard extends StatefulWidget {
+class _ComprehensionCard extends StatelessWidget {
   const _ComprehensionCard({
-    super.key,
     required this.question,
     required this.lines,
     required this.onNextStory,
-    required this.answer,
-    required this.onAnswer,
+    required this.firstAnswer,
+    required this.line,
+    required this.practiceAnswer,
+    required this.selectingLine,
+    required this.solved,
+    required this.onChoose,
   });
   final ReadingComprehension question;
   final List<String> lines;
   final VoidCallback onNextStory;
-  final int? answer;
-  final ValueChanged<int> onAnswer;
-
-  @override
-  State<_ComprehensionCard> createState() => _ComprehensionCardState();
-}
-
-class _ComprehensionCardState extends State<_ComprehensionCard> {
-  int? _line;
-  int? _practiceAnswer;
+  final int? firstAnswer;
+  final int? line;
+  final int? practiceAnswer;
+  final bool selectingLine;
+  final bool solved;
+  final ValueChanged<int> onChoose;
 
   Widget _choice(String key, String label, VoidCallback? onPressed) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -1077,13 +1101,6 @@ class _ComprehensionCardState extends State<_ComprehensionCard> {
 
   @override
   Widget build(BuildContext context) {
-    final question = widget.question;
-    final needsPractice =
-        widget.answer != null && widget.answer != question.correctIndex;
-    final found = _line != null && widget.lines[_line!] == question.evidenceLine;
-    final solved = widget.answer == question.correctIndex ||
-        _practiceAnswer == question.correctIndex;
-
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -1093,36 +1110,33 @@ class _ComprehensionCardState extends State<_ComprehensionCard> {
             Text(question.question,
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 12),
-            if (needsPractice && found && !solved) ...[
-              _feedback(_practiceAnswer == null
+            if (firstAnswer != null && !selectingLine && !solved) ...[
+              _feedback(practiceAnswer == null
                   ? 'Hier steht es: ${question.evidenceLine} Welche Antwort passt dazu?'
                   : 'Vergleiche deine Antwort mit diesem Satz: ${question.evidenceLine}'),
               const SizedBox(height: 8),
             ],
             for (var i = 0; i < question.answers.length; i++)
-              if (!needsPractice || found || i == widget.answer)
+              if (!selectingLine || i == firstAnswer)
                 _choice(
                   'reading-answer-$i',
-                  needsPractice && !found
+                  selectingLine
                       ? 'Deine erste Antwort: ${question.answers[i]}'
                       : question.answers[i],
-                  solved || (needsPractice && !found)
+                  solved || selectingLine
                       ? null
-                      : needsPractice
-                          ? () => setState(() => _practiceAnswer = i)
-                          : () => widget.onAnswer(i),
+                      : () => onChoose(i),
                 ),
-            if (needsPractice && !found) ...[
-              _feedback(_line == null
+            if (selectingLine) ...[
+              _feedback(line == null
                   ? 'Lies noch einmal nach. Mit welchem Satz kannst du die Frage beantworten?'
                   : 'Lies die Frage noch einmal. Welcher Satz gibt dir genau diese Auskunft?'),
               const SizedBox(height: 8),
-              for (var i = 0; i < widget.lines.length; i++)
-                _choice('reading-line-$i', widget.lines[i],
-                    () => setState(() => _line = i)),
+              for (var i = 0; i < lines.length; i++)
+                _choice('reading-line-$i', lines[i],
+                    () => onChoose(i)),
               TextButton(
-                onPressed: () => setState(() =>
-                    _line = widget.lines.indexOf(question.evidenceLine)),
+                onPressed: () => onChoose(lines.indexOf(question.evidenceLine)),
                 child: const Text('Zeig mir den Satz'),
               ),
             ],
@@ -1131,7 +1145,7 @@ class _ComprehensionCardState extends State<_ComprehensionCard> {
               const SizedBox(height: 8),
               FilledButton.icon(
                 key: const ValueKey('reading-next-story'),
-                onPressed: widget.onNextStory,
+                onPressed: onNextStory,
                 icon: const Icon(Icons.menu_book_rounded),
                 label: const Text('Nächsten Text selbst lesen'),
               ),
