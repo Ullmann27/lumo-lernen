@@ -8,7 +8,6 @@ import 'app/app_theme.dart';
 import 'core/deep_link_router.dart';
 import 'core/lumo_asset_paths.dart';
 import 'core/lumo_error_log.dart';
-import 'core/lumo_music.dart';
 import 'core/lumo_sound.dart';
 import 'core/lumo_voice.dart';
 import 'core/profile_repository.dart';
@@ -47,7 +46,6 @@ Future<void> main() async {
   // PR H3 2026-05-23: Background-Music-Manager init laedt den
   // persistierten Mute-Status. Spielt von sich aus noch nichts ab -
   // das macht der jeweilige Screen ueber play() im initState.
-  await LumoMusic.instance.init();
   // Lumos Bewegungsbilder für die Lernbühne. Fehlt der Satz, bleibt die Bühne
   // aus und der bisherige Lumo-Knopf bleibt sichtbar.
   LumoActorLibrary.preload().ignore();

@@ -16,7 +16,6 @@ import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
-import '../../core/lumo_music.dart';
 import '../../core/lumo_voice.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/settings_repository.dart';
@@ -68,7 +67,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       'KI-Health-Client v4 (root-slash + diagnostics + smoketest)';
 
   late AppSettings _settings = widget.appState.state.settings;
-  late final Future<void> _musicPreference = LumoMusic.instance.init();
   bool _saving = false;
   bool _changingSchoolGrade = false;
   String? _schoolGradeError;
@@ -723,18 +721,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 _SettingsCard(
                   title: 'Ton und Stimme',
                   children: [
-                    FutureBuilder<void>(
-                      future: _musicPreference,
-                      builder: (context, _) => _SwitchRow(
-                        title: 'Menümusik',
-                        subtitle: 'Leise Hintergrundmusik auf der Startseite. '
-                            'Bei ausgeschaltetem Ton oder im ruhigen Modus bleibt sie stumm.',
-                        value: !LumoMusic.instance.muted,
-                        onChanged: (enabled) {
-                          setState(() => LumoMusic.instance.muted = !enabled);
-                        },
-                      ),
-                    ),
                     _SwitchRow(
                       title: 'Lumo-Stimme',
                       subtitle: 'Lumo darf Antworten laut sprechen.',
