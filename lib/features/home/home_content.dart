@@ -617,6 +617,16 @@ class HomeContent extends StatelessWidget {
                     icon: const Icon(Icons.auto_stories_rounded),
                     label: const Text('Geschichten lesen und erfinden'),
                   ),
+                  _extra(
+                    'Leseverständnis üben',
+                    'Still oder laut lesen und Fragen zur Geschichte beantworten',
+                    Icons.menu_book_rounded,
+                    () {
+                      if (ModalRoute.of(context)?.isCurrent != true) return;
+                      _open(context, LumoReadingBuddyScreen(appState: appState));
+                    },
+                    key: const ValueKey('home-reading-comprehension'),
+                  ),
                   const SizedBox(height: 12),
                   SizedBox(height: compact ? 6 : 12),
                   const SizedBox(height: 10),
@@ -779,12 +789,6 @@ class HomeContent extends StatelessWidget {
                             () => _open(context,
                                 LumoTaskRecognitionScreen(appState: appState)),
                             key: const ValueKey('home-discover-recognition')),
-                        _extra(
-                            'Laut lesen',
-                            'Lumo hört dir auf Wunsch zu',
-                            Icons.record_voice_over_rounded,
-                            () => _open(context,
-                                LumoReadingBuddyScreen(appState: appState))),
                         _extra(
                             'Lumo Quest',
                             'Kleine Lernabenteuer',
