@@ -58,7 +58,9 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
           final width = bounds.maxWidth;
           final scale = MediaQuery.textScalerOf(context).scale(1);
           final largeType = scale > 1.45;
-          final foxSize = (width * .48).clamp(96.0, 226.0);
+          final compactLandscape = MediaQuery.sizeOf(context).height <= 480 &&
+              width >= 480 && !largeType;
+          final foxSize = compactLandscape ? 108.0 : (width * .48).clamp(96.0, 226.0);
           // Lumo hops in from the right and then waves.
           final fox = LumoGreetingPart(
             greeting: hello,
@@ -92,7 +94,7 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
                   key: const ValueKey('home-greeting'),
                   style: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: width < 330
+                    fontSize: compactLandscape ? 24 : width < 330
                         ? 24
                         : width < 560
                             ? 30
@@ -177,8 +179,26 @@ class _LumoHomeHeroState extends State<LumoHomeHero> {
                         child: LumoTwinkleField(reduceMotion: reduceMotion),
                       ),
                       Padding(
-                      padding: EdgeInsets.all(width < 330 ? 12 : 16),
-                      child: Column(
+                      padding: EdgeInsets.all(compactLandscape ? 8 : width < 330 ? 12 : 16),
+                      child: compactLandscape
+                          ? Row(children: [
+                              Expanded(child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  greeting,
+                                  const SizedBox(height: 4),
+                                  Row(children: [
+                                    Flexible(child: tutor),
+                                    const SizedBox(width: 8),
+                                    learn,
+                                  ]),
+                                ],
+                              )),
+                              const SizedBox(width: 8),
+                              fox,
+                            ])
+                          : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (largeType)
