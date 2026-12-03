@@ -690,7 +690,8 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
     final marblePlan = _model.kind == _WorkspaceKind.bridge && grade == 1
         ? LumoMarblePlan.forAddition(_model.left!, _model.right!)
         : null;
-    final content = NumberMaterialBoard.forTask(widget.task) ?? switch (_model.kind) {
+    final material = NumberMaterialBoard.forTask(widget.task);
+    final content = switch (_model.kind) {
       _WorkspaceKind.bridge => _bridge(),
       _WorkspaceKind.subtraction => _subtraction(),
       _WorkspaceKind.groups => _groups(),
@@ -730,6 +731,7 @@ class _InteractiveTaskWorkspaceState extends State<InteractiveTaskWorkspace> {
                       isHelp: true)
                   : null,
             ),
+          if (!widget.marbleOpen && material != null) material,
           if (!widget.marbleOpen) content,
           if (marblePlan != null)
             LumoMarbleTutor(
