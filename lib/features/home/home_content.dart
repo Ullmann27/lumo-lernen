@@ -8,6 +8,7 @@ import '../shared/widgets/lumo_mission_journey.dart';
 import 'widgets/lumo_subject_showcase_card.dart';
 import 'widgets/lumo_home_hero.dart';
 import 'widgets/lumo_subject_register.dart';
+import '../help/lumo_help_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import '../teacher_demo/demo_pin_dialog.dart';
 import '../teacher_demo/teacher_demo_screen.dart';
@@ -272,6 +273,22 @@ class HomeContent extends StatelessWidget {
                   LumoSubjectRegister(
                     onSubject: _browseSubject,
                     onGames: () => onSection(LumoSection.games),
+                    // Hilfe steht ganz vorn: Wer sich nicht auskennt, sieht
+                    // sie ohne Wischen.
+                    leading: [
+                      LumoRegisterAction(
+                        entry: const LumoRegisterEntry(
+                          id: 'help',
+                          title: 'Hilfe',
+                          hint: 'So fängst du an',
+                          icon: Icons.help_rounded,
+                          color: Color(0xFF0B7C74),
+                        ),
+                        onTap: () => LumoHelpScreen.show(context,
+                            onParentArea: () =>
+                                onSection(LumoSection.settings)),
+                      ),
+                    ],
                     extras: [
                       LumoRegisterAction(
                         entry: const LumoRegisterEntry(

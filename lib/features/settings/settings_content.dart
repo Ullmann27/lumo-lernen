@@ -1,3 +1,4 @@
+import '../help/lumo_help_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -518,6 +519,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   accent: LumoVisualTokens.white,
                 ),
                 const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const ValueKey('settings-help'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                  ),
+                  onPressed: () => LumoHelpScreen.show(context),
+                  icon: const Icon(Icons.help_rounded),
+                  label: const Text('Hilfe: Erste Schritte'),
+                ),
+                const SizedBox(height: 10),
                 OutlinedButton.icon(
                   key: const ValueKey('settings-intro-replay'),
                   style: OutlinedButton.styleFrom(
