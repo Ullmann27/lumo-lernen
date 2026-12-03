@@ -408,6 +408,8 @@ object GameEventStore {
         returns++
     }
     fun recordReward(context: Context, payload: String): Boolean { rewards++; return true }
+    var discarded = 0
+    fun discardCallerReturn(context: Context, session: String): Boolean { discarded++; return true }
     fun completeCallerReturn(context: Context, target: String, session: String): Boolean {
         if (failCommit) throw java.io.IOException("injected completion storage failure")
         completed++
@@ -629,6 +631,8 @@ import org.godotengine.godot.Calls
 class TestReply {
     val values = mutableListOf<Any?>()
     fun success(value: Any?) { values.add(value) }
+    val errors = ArrayList<String>()
+    fun error(code: String, message: String?, details: Any?) { errors.add(code) }
 }
 class ResultReceiver {
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = false

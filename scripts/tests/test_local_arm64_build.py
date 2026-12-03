@@ -73,6 +73,9 @@ elif name == 'python3':
         print(json.dumps({'sha256': hashlib.sha256(apk.read_bytes()).hexdigest(),
                           'bytes': apk.stat().st_size, 'abis': abis,
                           'versionName': '0.15.23', 'versionCode': 2108}))
+    elif args[:1] == ['scripts/verify_baby_tutor_bundle.py']:
+        assert len(args) == 2 and pathlib.Path(args[1]).is_file()
+        print(json.dumps({'fixture': 'baby tutor asset check, not a real APK scan'}))
     else:
         assert args[0] in ['scripts/prepare_android.py', 'scripts/prepare_embedded_games.py',
                            'scripts/prepare_offline_voice.py', 'scripts/export_embedded_game.py']

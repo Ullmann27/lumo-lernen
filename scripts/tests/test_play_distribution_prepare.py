@@ -140,7 +140,7 @@ class PlayDistributionPreparationTest(unittest.TestCase):
         before = self.snapshot()
         with self.assertRaisesRegex(ValueError, 'family preview package'):
             self.prepare(side_by_side=True)
-        with self.assertRaisesRegex(ValueError, 'family or play'):
+        with self.assertRaisesRegex(ValueError, 'family, play, samsung or direct'):
             self.prepare('typo')
         self.assertEqual(self.snapshot(), before)
 

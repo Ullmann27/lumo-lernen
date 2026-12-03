@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,6 +31,19 @@ Future<void> _type(WidgetTester tester, Key field, String text) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // Der Klick-Ton der App meldet sich je nach Testreihenfolge beim
+  // Audio-Kanal an; ohne Gegenstück gilt das als Fehler des Tests.
+  setUpAll(() {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final name in const [
+      'xyz.luan/audioplayers.global',
+      'xyz.luan/audioplayers.global/events',
+    ]) {
+      messenger.setMockMethodCallHandler(
+          MethodChannel(name), (_) async => null);
+    }
+  });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('Elternsperre: Regeln', () {
