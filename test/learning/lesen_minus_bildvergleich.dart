@@ -9,6 +9,7 @@ import 'package:lumo_lernen/app/app_theme.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/school_exercise_generator.dart';
+import 'package:lumo_lernen/features/home/home_content.dart';
 import 'package:lumo_lernen/features/learning/learning_content.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:lumo_lernen/features/reading/lumo_reading_buddy_screen.dart';
@@ -73,6 +74,36 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
     }
+
+    testWidgets('Startseite bei den Geschichten $orientation', (tester) async {
+      phone(tester);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      SharedPreferences.setMockInitialValues({});
+      final app = LumoAppState();
+      await app.ensureSettingsLoaded();
+      app.updateSettings(const AppSettings(
+          voiceEnabled: false, autoReadEnabled: false, reduceAnimations: true));
+      await tester.pumpWidget(MaterialApp(
+        theme: LumoAppTheme.light(),
+        debugShowCheckedModeBanner: false,
+        home: RepaintBoundary(
+          key: const ValueKey('capture'),
+          child: Scaffold(body: HomeContent(appState: app, onSection: (_) {})),
+        ),
+      ));
+      final stories = find.byKey(const ValueKey('home-stories'));
+      await tester.scrollUntilVisible(stories, 240,
+          scrollable: find.byType(Scrollable).first, maxScrolls: 60);
+      await Scrollable.ensureVisible(tester.element(stories), alignment: .18);
+      await captureLumoBoundary(
+          tester, const ValueKey('capture'), '$dest/start-$orientation.png',
+          pixelRatio: 3);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      app.dispose();
+    });
 
     testWidgets('Unterricht Minus bis 20 $orientation', (tester) async {
       phone(tester);
