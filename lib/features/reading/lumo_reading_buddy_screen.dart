@@ -579,6 +579,8 @@ class _ReadingArena extends StatelessWidget {
                       ReadingComprehension.forText(text) != null) ...[
                     const SizedBox(height: 16),
                     _ComprehensionCard(
+                        key: ValueKey(text.id),
+                        lines: text.lines,
                         question: ReadingComprehension.forText(text)!,
                         answer: answer,
                         onAnswer: onAnswer),
@@ -997,44 +999,100 @@ class _FinishCard extends StatelessWidget {
   }
 }
 
-class _ComprehensionCard extends StatelessWidget {
-  const _ComprehensionCard(
-      {required this.question, required this.answer, required this.onAnswer});
+class _ComprehensionCard extends StatefulWidget {
+  const _ComprehensionCard({
+    super.key,
+    required this.question,
+    required this.lines,
+    required this.answer,
+    required this.onAnswer,
+  });
   final ReadingComprehension question;
+  final List<String> lines;
   final int? answer;
   final ValueChanged<int> onAnswer;
 
   @override
-  Widget build(BuildContext context) => Card(
-        child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(question.question,
-                    style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 12),
-                for (var index = 0; index < question.answers.length; index++)
-                  Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: OutlinedButton(
-                        key: ValueKey('reading-answer-$index'),
-                        style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            padding: const EdgeInsets.all(12)),
-                        onPressed:
-                            answer == null ? () => onAnswer(index) : null,
-                        child: Text(question.answers[index],
-                            textAlign: TextAlign.center),
-                      )),
-                if (answer != null)
-                  Text(
-                      answer == question.correctIndex
-                          ? 'Genau! Im Text steht: ${question.evidenceLine}'
-                          : 'Schauen wir gemeinsam nach: ${question.evidenceLine}',
-                      key: const ValueKey('reading-answer-feedback'),
-                      style: const TextStyle(fontSize: 16, height: 1.4)),
-              ],
-            )),
+  State<_ComprehensionCard> createState() => _ComprehensionCardState();
+}
+
+class _ComprehensionCardState extends State<_ComprehensionCard> {
+  int? _line;
+  int? _practiceAnswer;
+
+  Widget _choice(String key, String label, VoidCallback? onPressed) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: OutlinedButton(
+          key: ValueKey(key),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(0, 48),
+            padding: const EdgeInsets.all(12),
+          ),
+          onPressed: onPressed,
+          child: Text(label, textAlign: TextAlign.center),
+        ),
       );
+
+  Widget _feedback(String message) => Semantics(
+        liveRegion: true,
+        child: Text(message,
+            key: const ValueKey('reading-answer-feedback'),
+            style: const TextStyle(fontSize: 16, height: 1.4)),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final question = widget.question;
+    final needsPractice =
+        widget.answer != null && widget.answer != question.correctIndex;
+    final found = _line != null && widget.lines[_line!] == question.evidenceLine;
+    final solved = widget.answer == question.correctIndex ||
+        _practiceAnswer == question.correctIndex;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(question.question, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+              for (var i = 0; i < question.answers.length; i++)
+                _choice(
+                  'reading-answer-$i',
+                  question.answers[i],
+                  solved || (needsPractice && !found)
+                      ? null
+                      : needsPractice
+                          ? () => setState(() => _practiceAnswer = i)
+                          : () => widget.onAnswer(i),
+                ),
+            if (needsPractice && !found) ...[
+              _feedback(_line == null
+                  ? 'Lies noch einmal nach. Mit welchem Satz kannst du die Frage beantworten?'
+                  : 'Lies die Frage noch einmal. Welcher Satz gibt dir genau diese Auskunft?'),
+              const SizedBox(height: 8),
+              for (var i = 0; i < widget.lines.length; i++)
+                _choice('reading-line-$i', widget.lines[i],
+                    () => setState(() => _line = i)),
+              TextButton(
+                onPressed: () => setState(() =>
+                    _line = widget.lines.indexOf(question.evidenceLine)),
+                child: const Text('Zeig mir den Satz'),
+              ),
+            ] else ...[
+              if (needsPractice && !solved) ...[
+                _feedback(_practiceAnswer == null
+                    ? 'Hier steht es: ${question.evidenceLine} Welche Antwort passt dazu?'
+                    : 'Vergleiche deine Antwort mit diesem Satz: ${question.evidenceLine}'),
+                const SizedBox(height: 8),
+              ],
+              if (solved)
+                _feedback('Genau! Im Text steht: ${question.evidenceLine}'),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }
