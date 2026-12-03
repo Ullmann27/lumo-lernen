@@ -3,11 +3,17 @@ import '../domain/tutoring/lumo_nachhilfe.dart';
 import 'holo_lesson_catalog.dart';
 import 'school_exercise_generator.dart';
 
+part 'task_hint_targeted.dart';
+
 /// Immediate offline explanations of the next step, never the stored answer.
 class TaskHintService {
   const TaskHintService();
 
-  String explain(LumoTask task, {int level = 1}) {
+  /// [stellenwertAufloesen] ist nur für die Mini-Lektion des lokalen Tutors
+  /// gedacht: Dort zeigt die dritte Stufe die Zerlegung mit Zehnerstangen.
+  /// Im Übungsablauf bleibt auch der dritte Tipp ohne Lösung.
+  String explain(LumoTask task,
+      {int level = 1, bool stellenwertAufloesen = false}) {
     if (task.dataChart case final exercise?) {
       if (exercise.tallyToTable) {
         return switch (level) {
@@ -24,6 +30,10 @@ class TaskHintService {
         _ => 'Füge für jedes gezählte Stück ein Kästchen hinzu. Wenn du 0 gelesen hast, trage ausdrücklich Null ein.',
       };
     }
+    // Aufgabenformen mit eigenem Weg: Tipps mit den Zahlen und Wörtern der
+    // Aufgabe, jede Stufe ein neuer Schritt.
+    final gezielt = gezielterHint(task, level);
+    if (gezielt != null) return gezielt;
     // Fractional values need their own unit before any integer counting or
     // ten-bridge strategy is considered. Hints use only the visible givens.
     final fraction = _fractionHint(task, level);
@@ -36,7 +46,8 @@ class TaskHintService {
     final unitHint = _unitHint(task, level);
     if (unitHint != null) return unitHint;
     // Offline-Stellenwerthilfe mit drei verschiedenen Erklärungsformen.
-    final placeValue = _placeValueHint(task, level);
+    final placeValue = _placeValueHint(task, level,
+        aufloesen: stellenwertAufloesen);
     if (placeValue != null) return placeValue;
     // Kleines Einmaleins: Punktefeld und Kernaufgaben statt allgemeiner Sätze.
     final mal = _kleinesEinmaleins(task, level);
@@ -168,6 +179,12 @@ class TaskHintService {
     }
     if (unit.contains('endlaut')) {
       return 'Sprich das Wort bis ganz zum Ende und höre auf den letzten Laut. Laut und geschriebener Buchstabe können verschieden sein.';
+    }
+    if (unit.contains('doppelmitlaut')) {
+      return 'Sprich das Wort langsam. Klingt der Selbstlaut kurz und schnell? Nach einem kurzen Selbstlaut schreibt man den Mitlaut oft doppelt.';
+    }
+    if (unit.contains('dass oder das')) {
+      return 'Mach die Ersatzprobe: Setz „dieses“ oder „welches“ in die Lücke. Klingt der Satz dann noch richtig, schreibst du es mit einem s. Passt keines davon, schreibst du es mit zwei s.';
     }
     if (unit.contains('anfang') || unit.contains('laut')) {
       return 'Sprich das Wort langsam und höre auf den ersten Laut. Ein Laut kann mit mehreren Buchstaben geschrieben werden, etwa Sch.';
@@ -312,7 +329,9 @@ class TaskHintService {
   /// Rechtschreibung: Lumo nennt die passende Regel oder Strategie
   /// (Mitsprechen, Verlängern, Ableiten, Merken), nie das richtige Wort.
   String? _rechtschreibHint(LumoTask task, int level) {
-    if (task.subject != 'Deutsch') return null;
+    if (task.subject != 'Deutsch' && task.subject != 'Rechtschreibung') {
+      return null;
+    }
     if (!task.prompt.contains('Schreibweise') &&
         !task.prompt.contains('richtig geschrieben')) {
       return null;
@@ -765,7 +784,8 @@ class TaskHintService {
         : 'Prüfe einen Schritt nach dem anderen: zuerst die Größe eines Teils mit dem Nenner, dann die gemeinten Teile mit dem Zähler. Die Teile müssen gleich groß bleiben.';
   }
 
-  String? _placeValueHint(LumoTask task, int level) {
+  String? _placeValueHint(LumoTask task, int level,
+      {bool aufloesen = false}) {
     if (task.subject != 'Mathematik') return null;
     final prompt = task.prompt.toLowerCase();
     final unit = task.unit.toLowerCase();
@@ -799,13 +819,24 @@ class TaskHintService {
     }
     // Dritter Versuch: ein neuer, gegenständlicher Zugang mit Transferaufgabe.
     final check = tens * 10 + ((ones + 1) % 10);
+    if (aufloesen) {
+      return wantsOnes
+          ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+              'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
+              'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
+          : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
+              'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
+              'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
+    }
     return wantsOnes
-        ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-            'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
-            'sind die Einer. Probiere danach $check: Welche Einer bleiben dort?'
-        : 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
-            'Jede Stange enthält genau zehn Würfel. Es sind $tens volle '
-            'Zehnerstangen. Probiere danach $check: Wie viele Zehnerstangen brauchst du?';
+        ? 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
+            'kommen: 10, 20 … Jeder Schritt ist eine volle Zehnerstange. Was '
+            'danach bis $number noch fehlt, sind die einzelnen Würfel – die '
+            'Einer. Probiere danach $check: Welche Einer bleiben dort?'
+        : 'Zähl in Zehnerschritten, so weit es geht, ohne über $number zu '
+            'kommen: 10, 20 … Streck bei jedem Schritt einen Finger aus. '
+            'Jeder Finger ist eine volle Zehnerstange. Probiere danach '
+            '$check: Wie viele Zehnerstangen brauchst du?';
   }
 
   /// Stellenwert und Runden im Zahlenraum bis zur Million (Befund M7).
@@ -847,7 +878,12 @@ class TaskHintService {
         if (op == '+') {
           final nextTen = (left ~/ 10 + 1) * 10;
           final missing = nextTen - left;
-          if (level >= 3 && left % 10 != 0 && right > missing) {
+          // Nur wenn nach dem Zehner ein kleiner Rest bleibt. Sonst hieße der
+          // Tipp „geh die übrigen 137 Schritte weiter“ (406 + 141).
+          if (level >= 3 &&
+              left % 10 != 0 &&
+              right > missing &&
+              right - missing < 10) {
             return 'Von $left bis $nextTen fehlen $missing. '
                 'Teile $right in $missing und ${right - missing}. '
                 'Gehe zuerst bis $nextTen und dann die übrigen '
@@ -875,7 +911,11 @@ class TaskHintService {
         }
         if (op == '-' || op == '−') {
           final toTen = left % 10;
-          if (level >= 3 && toTen > 0 && right > toTen && right <= left) {
+          if (level >= 3 &&
+              toTen > 0 &&
+              right > toTen &&
+              right - toTen < 10 &&
+              right <= left) {
             return 'Gehe von $left zuerst $toTen Schritte bis ${left - toTen} zurück. '
                 'Von den $right Schritten bleiben noch ${right - toTen}. '
                 'Gehe auch diese zurück. Wo landest du? '
