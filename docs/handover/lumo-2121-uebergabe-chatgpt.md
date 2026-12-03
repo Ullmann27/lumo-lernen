@@ -35,9 +35,12 @@ Repositories geprüft; vor Arbeitsbeginn die Remote-Köpfe erneut lesen.
 - Eingebettetes PCK `assets/lumo_game.pck`: 481.213.724 Bytes, SHA-256
   `af049f340d320ce666560c32bfd11c5a6da2e7d3963004174191eb70fb78c424`
   (aus der APK extrahiert und nachgerechnet), nativer Stand `6a9d198a`.
-- Der Emulator-Schritt „Install and tour the exact APK“ des Laufs war beim
-  Schreiben dieser Datei noch nicht abgeschlossen; sein Ergebnis im Lauf
-  nachlesen. Auf einem echten Gerät ist nichts geprüft.
+- Emulator-Schritt „Install and tour the exact APK“: erfolgreich (Lauf
+  abgeschlossen mit `success`, Artefakt `lumo-unified-android-tour`:
+  Installation, Onboarding, Startseite, Kart-Rennen Sonnenhafen, Pause,
+  Rückkehr nach Flutter; kein FATAL/ANR im Logcat). Software-Renderer im
+  Emulator, kein Nachweis für Bildrate. Auf einem echten Gerät ist nichts
+  geprüft.
 
 ## In 2121 enthalten (gegenüber 2120)
 
