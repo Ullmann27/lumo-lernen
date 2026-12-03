@@ -1625,6 +1625,15 @@ class ExerciseFactory {
         .trim();
     final x = core(a), y = core(b);
     if (x == y) return true;
+    // Mama und Mutter, Papa und Vater meinen dieselbe Person: Beide wären
+    // für „mum“ bzw. „mother“ richtig.
+    const samePerson = <Set<String>>[
+      {'mama', 'mutter'},
+      {'papa', 'vater'},
+    ];
+    if (samePerson.any((pair) => pair.contains(x) && pair.contains(y))) {
+      return true;
+    }
     final shorter = x.length <= y.length ? x : y;
     final longer = x.length <= y.length ? y : x;
     return shorter.length >= 4 &&
