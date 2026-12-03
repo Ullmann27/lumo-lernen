@@ -490,6 +490,9 @@ class LumoTopBar extends StatelessWidget {
   final VoidCallback? onTapStatus;
   final VoidCallback? onTapFox;
 
+  /// Smallest drawn fill of the XP bar once any point is earned.
+  static const double minXpFill = .09;
+
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
         animation: appState,
@@ -709,7 +712,19 @@ class LumoTopBar extends StatelessWidget {
                                             // A visible track: the bar reads as
                                             // a bar even with few points.
                                             minHeight: 8,
-                                            value: value,
+                                            // Few real points still show as
+                                            // a small fill; the number next
+                                            // to the bar and the announced
+                                            // value stay exact.
+                                            value: xpInLevel > 0 &&
+                                                    xpInLevel / 400 <
+                                                        LumoTopBar.minXpFill
+                                                ? LumoTopBar.minXpFill *
+                                                    (value / (xpInLevel / 400))
+                                                        .clamp(0.0, 1.0)
+                                                : value,
+                                            semanticsValue:
+                                                '${(xpInLevel / 4).round()}%',
                                             backgroundColor:
                                                 const Color(0xFF1D4C86),
                                             valueColor:
