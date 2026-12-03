@@ -84,6 +84,22 @@ class BabyTutorMesh {
             )
         ],
     };
+    // Rest sculpt in the authored fox's model space. Feather the change
+    // into the muzzle so the UV seam and all speech shapes stay continuous.
+    double falloff(double value) {
+      final t = value.clamp(0.0, 1.0);
+      return t * t * (3 - 2 * t);
+    }
+
+    for (var j = 0; j < xyz.length; j += 3) {
+      final x = xyz[j], y = xyz[j + 1], z = xyz[j + 2];
+      final tip = falloff((z - .52) / .064) *
+          falloff((.155 - (x + .005).abs()) / .066) *
+          falloff((.123 - (y - 1.328).abs()) / .055);
+      xyz[j] -= (x + .005) * .22 * tip;
+      xyz[j + 1] -= (y - 1.352) * .39 * tip;
+      xyz[j + 2] -= .034 * tip;
+    }
     final normals = Float32List(xyz.length);
     for (var f = 0; f < faces.length; f += 4) {
       final a = faces[f] * 3, b = faces[f + 1] * 3, c = faces[f + 2] * 3;
@@ -307,9 +323,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
         });
         return;
       }
-      final walk =
-          BabyTutorMeshPainter.entranceDistance(size, widget.closeUp) /
-              TutorAct.walkSpeed;
+      final walk = BabyTutorMeshPainter.entranceDistance(size, widget.closeUp) /
+          TutorAct.walkSpeed;
       const turn = .45;
       setState(() => _walkShare = walk / (walk + turn));
       _enter.duration = Duration(milliseconds: ((walk + turn) * 1000).round());
@@ -488,8 +503,9 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               _point,
                               celebration: _success,
                               skeleton: _skeleton,
-                              motionClip:
-                                  widget.act == null ? widget.motionClip : _clip,
+                              motionClip: widget.act == null
+                                  ? widget.motionClip
+                                  : _clip,
                               body: _body,
                               mouthFrom: _mouthFrom,
                               fromClip: _fromClip,
@@ -598,7 +614,22 @@ class BabyTutorMeshPainter extends CustomPainter {
     }
 
     final phase = clock.value;
-    final pointing = point.value;
+    // Use the progressive, bent-elbow poses authored on Baby-Lumo for
+    // board gestures. Keep the rig for breathing, walking and transitions.
+    bool boardGesture(String? clip) =>
+        clip == 'tafel_point' || clip == 'tafel_show';
+    double reach(String? clip, double phase) {
+      if (!boardGesture(clip)) return 0;
+      final lift = Curves.easeInOut.transform((phase / .25).clamp(0.0, 1.0));
+      final lower =
+          Curves.easeInOut.transform(((1 - phase) / .22).clamp(0.0, 1.0));
+      return lift * lower * (clip == 'tafel_show' ? .74 : 1);
+    }
+
+    final pointing = motionClip == null
+        ? point.value
+        : reach(motionClip, body.value) * cross.value +
+            reach(fromClip, fromPhase) * (1 - cross.value);
     final scale = stageScale(size, closeUp);
     var view = yaw, shift = 0.0;
     if (entrance.value < 1) {
@@ -616,16 +647,16 @@ class BabyTutorMeshPainter extends CustomPainter {
     if (pointing > 0) {
       final arm = c >= 0 ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
-      if (motionClip == null && mesh.morphs.containsKey(stops[1])) {
+      if (mesh.morphs.containsKey(stops[1])) {
         final t = pointing * 4;
         final lower = t.floor(), upper = t.ceil();
         if (lower > 0) morph(stops[lower], 1 - (t - lower));
         if (upper != lower) morph(stops[upper], t - lower);
-      } else if (motionClip == null) {
+      } else {
         morph(arm, pointing);
       }
       morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .92 * pointing);
-      morph(c >= 0 ? 'turnRight' : 'turnLeft', .65 * pointing);
+      morph(c >= 0 ? 'turnRight' : 'turnLeft', .28 * pointing);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -652,7 +683,11 @@ class BabyTutorMeshPainter extends CustomPainter {
     }
     if (motionClip != null) {
       skeleton?.deform(xyz, motionClip!, body.value,
-          from: fromClip, fromPhase: fromPhase, mix: cross.value);
+          bindPose: boardGesture(motionClip),
+          fromBindPose: boardGesture(fromClip),
+          from: fromClip,
+          fromPhase: fromPhase,
+          mix: cross.value);
     }
     const frontLight = .68;
     for (var i = 0; i < n; i++) {

@@ -67,17 +67,37 @@ class BabyTutorMotion {
     }
   }
 
+  void _bindPose(Float32List pose) {
+    pose.fillRange(0, pose.length, 0);
+    for (var i = 0; i < pose.length; i += 12) {
+      pose[i] = pose[i + 5] = pose[i + 10] = 1;
+    }
+  }
+
   /// Moves [xyz] into the pose of [clip] at [phase]. While one movement
   /// hands over to the next, [from] at [fromPhase] is still mixed in:
   /// [mix] runs from 0 (only the previous pose) to 1 (only [clip]).
   void deform(Float32List xyz, String clip, double phase,
-      {String? from, double fromPhase = 0, double mix = 1}) {
+      {String? from,
+      double fromPhase = 0,
+      double mix = 1,
+      bool bindPose = false,
+      bool fromBindPose = false}) {
     final track = clips[clip];
     if (track == null || xyz.length != vertices * 3) return;
-    _sample(_pose, track, phase);
+    if (bindPose && (mix >= 1 || from == null || fromBindPose)) return;
+    if (bindPose) {
+      _bindPose(_pose);
+    } else {
+      _sample(_pose, track, phase);
+    }
     final before = from == null || mix >= 1 ? null : clips[from];
     if (before != null) {
-      _sample(_previous, before, fromPhase);
+      if (fromBindPose) {
+        _bindPose(_previous);
+      } else {
+        _sample(_previous, before, fromPhase);
+      }
       final keep = 1 - mix.clamp(0.0, 1.0);
       for (var k = 0; k < _pose.length; k++) {
         _pose[k] += (_previous[k] - _pose[k]) * keep;
