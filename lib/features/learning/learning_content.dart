@@ -3297,7 +3297,7 @@ class _LearningContentState extends State<LearningContent>
 
   Widget _coachControls() {
     Widget action(String label, IconData icon, VoidCallback onPressed,
-            {Key? key}) =>
+            {Key? key, String? hint}) =>
         OutlinedButton.icon(
           key: key,
           onPressed: onPressed,
@@ -3309,7 +3309,21 @@ class _LearningContentState extends State<LearningContent>
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           ),
           icon: Icon(icon, size: 22),
-          label: Text(label),
+          label: hint == null
+              ? Text(label)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label),
+                    Text(hint,
+                        key: const ValueKey('help-board-hint'),
+                        style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFFBFE9F6))),
+                  ],
+                ),
         );
     final active = !_answered && !_tutoringExplaining;
     Widget row(List<Widget> controls) => Wrap(
@@ -3326,8 +3340,10 @@ class _LearningContentState extends State<LearningContent>
         key: ValueKey('help-choices-${_taskInstance.taskInstanceId}-$active'),
         pages: [
           if (active)
-            action('Hilf mir', Icons.help_outline_rounded,
-                () => _coach.request(LumoLearningAction.hint)),
+            // The board with Baby-Lumo opens here for every task.
+            action('Hilf mir', Icons.co_present_rounded,
+                () => _coach.request(LumoLearningAction.hint),
+                hint: 'Lumo kommt an die Tafel'),
           if (arithmetic case final nachhilfe?)
             _nachhilfeEinstieg(nachhilfe)
           else if (subject case final fach?)
