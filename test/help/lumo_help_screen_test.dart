@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +27,19 @@ Future<void> _reach(WidgetTester tester, Finder target) async {
 }
 
 void main() {
+  test('Website-Adresse: nur https ergibt die Anleitungsseite', () {
+    expect(LumoHelpScreen.guideFor(''), isNull);
+    expect(LumoHelpScreen.guideFor('http://lumo.example'), isNull);
+    expect(LumoHelpScreen.guideFor('lumo.example'), isNull);
+    expect(LumoHelpScreen.guideFor(' https://lumo.example/ ').toString(),
+        'https://lumo.example/#anleitung');
+    // Ohne Bauwert bleibt der Knopf weg; kein fester Standard im Code.
+    expect(LumoHelpScreen.website, const String.fromEnvironment('LUMO_WEBSITE_URL'));
+    final script = File('scripts/build_unified_apk.sh').readAsStringSync();
+    expect(script, contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
+    expect(script, isNot(contains('onrender.com')));
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 

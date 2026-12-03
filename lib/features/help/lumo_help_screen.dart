@@ -22,8 +22,12 @@ class LumoHelpScreen extends StatelessWidget {
   static const website = String.fromEnvironment('LUMO_WEBSITE_URL');
 
   /// Die Seite „Anleitung“ der Familien-Website, falls eine Adresse steht.
-  static Uri? get websiteGuide {
-    final base = Uri.tryParse(website.trim());
+  static Uri? get websiteGuide => guideFor(website);
+
+  /// Aus der gesetzten Adresse wird die Anleitungsseite; alles außer einer
+  /// https-Adresse ergibt null (kein Knopf).
+  static Uri? guideFor(String address) {
+    final base = Uri.tryParse(address.trim());
     if (base == null || base.scheme != 'https' || base.host.isEmpty) {
       return null;
     }

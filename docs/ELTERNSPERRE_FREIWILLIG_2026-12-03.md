@@ -48,10 +48,13 @@ Wechsel in eine andere App nicht neu ab, damit das Speichern einer Sicherung
   `LUMO_WEBSITE_URL`). Er öffnet `#anleitung` im Browser. Bei eingeschalteter
   Sperre fragt er vorher die PIN ab. Die Seite `#anleitung` (Zweig
   `website-familie`) zeigt dieselben Schritte.
-- Offen: Die Adresse der Website steht noch nicht fest. `scripts/build_unified_apk.sh`
-  reicht `LUMO_WEBSITE_URL` nicht durch. Sobald die Adresse feststeht, wird sie
-  in `lib/features/help/lumo_help_screen.dart` als Standardwert eingetragen
-  (eine Zeile); das Bauskript bleibt unverändert.
+- Bauwert: `scripts/build_unified_apk.sh` reicht die Umgebungsvariable
+  `LUMO_WEBSITE_URL` an den Bau weiter. Leer bedeutet: kein Website-Knopf.
+  Ein Wert, der nicht mit `https://` beginnt, bricht den Bau ab. Im Skript und
+  im Code steht kein Standardwert, damit keine Vorschauadresse versehentlich
+  ausgeliefert wird (`test/help/lumo_help_screen_test.dart`).
+- Offen: Heinz gibt die Adresse für den jeweiligen Bau frei. Bis dahin fehlt
+  der Website-Knopf in der App.
 
 Dateien: `lib/features/help/lumo_help_screen.dart`, Anschluss in
 `lib/features/home/home_content.dart` und
@@ -70,4 +73,4 @@ Geprüft im Linux-Arbeitscontainer mit Widget-Tests (`test/parent_lock_test.dart
 `test/help/lumo_help_screen_test.dart`) und Bildern aus dem echten Widget-Baum
 (`test/design/hilfe_elternsperre_capture_test.dart`). Nicht geprüft: Android-Gerät,
 Bildschirmtastatur, das Öffnen des Browsers auf dem Gerät. Die Website-Adresse
-ist noch nicht gesetzt; bis dahin fehlt der Website-Knopf in der App.
+ist noch nicht freigegeben; bis dahin fehlt der Website-Knopf in der App.
