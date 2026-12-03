@@ -38,6 +38,9 @@ void main() {
     final script = File('scripts/build_unified_apk.sh').readAsStringSync();
     expect(script, contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
     expect(script, isNot(contains('onrender.com')));
+    final bundle = File('scripts/build_play_bundle.sh').readAsStringSync();
+    expect(bundle, contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
+    expect(bundle, isNot(contains('onrender.com')));
   });
 
   TestWidgetsFlutterBinding.ensureInitialized();
