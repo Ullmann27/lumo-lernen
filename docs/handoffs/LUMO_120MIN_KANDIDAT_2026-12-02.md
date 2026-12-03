@@ -332,3 +332,29 @@ Offen: Sichtung auf dem Android-Gerät (Tempo, Ruckeln, Größe auf dem Fold),
 Blender-Sichtung der Gewichte, eigene Meshy-Gesten für die Kugelwerkstatt,
 Reaktion auf richtig/falsch auch an der Aufgaben-Tafel (sie schließt heute
 mit der Antwort).
+
+## 8 · Kart: Profi-Lenkung und ruhige Bewegung bei Treffern (3.12.2026)
+
+Anlass: Abnahmehinweis in `Ullmann27/lumo-godot` PR #258 zu `e26a4014`.
+Zweig `claude/lumo-120min-candidate-8vwv09`, Kopf `94968192`.
+
+| Commit | Inhalt |
+| --- | --- |
+| `b292765a` | Profi lenkt ohne Lenkträgheit (Tasten, Gamepad, Daumen im selben Rennbild). Gemütlich und Flott unverändert. |
+| `81f297c4` | Ruhige Bewegung: getroffenes Kart schert höchstens 30° aus und kommt stetig zurück (vorher 90° und Sprung zurück). |
+| `b24dd7de` | `kart_knockout_capture.gd` als Aufnahme ohne Prüfung ausgewiesen. |
+| `94968192` | Raketen-Prüfung unabhängig von gespeicherten Renneinstellungen. |
+
+Gemessen headless im echten Rennweg (Tabellen in der Beschreibung von PR #258):
+Flott 12 Rennbilder bis zum Vollausschlag, 19 beim Gegenlenken, 7 beim
+Loslassen; Gemütlich 15 / 23 / 8; Profi überall 1. `kart_steer_feel_regression`
+und `kart_rocket_presentation_regression` (87 Prüfpunkte) bestehen, ebenso
+`kart_rocket_fairness_regression` (394) und `kart_fahrgefuehl_regression` (104).
+
+Vorbestehend rot, auf `34a77021` identisch und nicht behoben:
+`kart_gameplay_items_regression` (Nordlicht-Quoten), `kart_item_ext_regression`
+(Gewitterwolke über dem Ziel), `kart_camera_damping_regression` (Looping-Kamera).
+
+Offen: Gerät. Kein Android-Lauf, kein gerendertes Bild der neuen
+Ausscher-Bewegung. Der Host-Pin auf das Godot-Projekt ist unverändert; diese
+Commits sind erst nach einem neuen Pin und Bau in der App.
