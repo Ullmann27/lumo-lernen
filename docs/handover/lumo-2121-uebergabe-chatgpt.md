@@ -41,6 +41,11 @@ Repositories geprüft; vor Arbeitsbeginn die Remote-Köpfe erneut lesen.
   Rückkehr nach Flutter; kein FATAL/ANR im Logcat). Software-Renderer im
   Emulator, kein Nachweis für Bildrate. Auf einem echten Gerät ist nichts
   geprüft.
+  Korrektur (Hinweis PR #607): Installiert wurde laut `install.txt` die
+  **x86_64**-APK `candidate/dist/x86_64/Lumo-Lernen-Neu.apk` (748.062.267
+  Bytes, SHA-256 `e6c3e263…80124491`) in einem x86_64-Emulator – nicht die
+  ausgelieferte arm64-APK (`15579189…3e07cb`). Der Lauf ist ein UI-Prüfweg,
+  kein ARM64-, Update- oder Fold7-Nachweis.
 
 ## In 2121 enthalten (gegenüber 2120)
 
