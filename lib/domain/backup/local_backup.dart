@@ -70,7 +70,7 @@ class LocalBackupPolicy {
     }
     return RegExp(r'^(kart|run|skypost|jump)_[A-Za-z0-9_-]{1,180}\.cfg$')
             .hasMatch(path) ||
-        RegExp(r'^lumo_(build|settlement|puzzle|rhythm|treasure|cards|chess|first_run|world)_[A-Za-z0-9_-]{1,160}\.(json|cfg)$')
+        RegExp(r'^lumo_(build|settlement|puzzle|rhythm|treasure|cards|chess|first_run|world|escape)_[A-Za-z0-9_-]{1,160}\.(json|cfg)$')
             .hasMatch(path);
   }
 

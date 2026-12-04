@@ -8,6 +8,7 @@ import '../shared/widgets/lumo_mission_journey.dart';
 import 'widgets/lumo_subject_showcase_card.dart';
 import 'widgets/lumo_home_hero.dart';
 import 'widgets/lumo_subject_register.dart';
+import '../help/lumo_help_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import '../teacher_demo/demo_pin_dialog.dart';
 import '../teacher_demo/teacher_demo_screen.dart';
@@ -272,6 +273,22 @@ class HomeContent extends StatelessWidget {
                   LumoSubjectRegister(
                     onSubject: _browseSubject,
                     onGames: () => onSection(LumoSection.games),
+                    // Hilfe steht ganz vorn: Wer sich nicht auskennt, sieht
+                    // sie ohne Wischen.
+                    leading: [
+                      LumoRegisterAction(
+                        entry: const LumoRegisterEntry(
+                          id: 'help',
+                          title: 'Hilfe',
+                          hint: 'So fängst du an',
+                          icon: Icons.help_rounded,
+                          color: Color(0xFF0B7C74),
+                        ),
+                        onTap: () => LumoHelpScreen.show(context,
+                            onParentArea: () =>
+                                onSection(LumoSection.settings)),
+                      ),
+                    ],
                     extras: [
                       LumoRegisterAction(
                         entry: const LumoRegisterEntry(
@@ -600,6 +617,22 @@ class HomeContent extends StatelessWidget {
                     icon: const Icon(Icons.auto_stories_rounded),
                     label: const Text('Geschichten lesen und erfinden'),
                   ),
+                  const SizedBox(height: 8),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    color: LumoVisualTokens.navigation,
+                    clipBehavior: Clip.antiAlias,
+                    child: _extra(
+                      'Leseverständnis üben',
+                      'Still oder laut lesen und Fragen zur Geschichte beantworten',
+                      Icons.menu_book_rounded,
+                      () {
+                        if (ModalRoute.of(context)?.isCurrent != true) return;
+                        _open(context, LumoReadingBuddyScreen(appState: appState));
+                      },
+                      key: const ValueKey('home-reading-comprehension'),
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   SizedBox(height: compact ? 6 : 12),
                   const SizedBox(height: 10),
@@ -762,12 +795,6 @@ class HomeContent extends StatelessWidget {
                             () => _open(context,
                                 LumoTaskRecognitionScreen(appState: appState)),
                             key: const ValueKey('home-discover-recognition')),
-                        _extra(
-                            'Laut lesen',
-                            'Lumo hört dir auf Wunsch zu',
-                            Icons.record_voice_over_rounded,
-                            () => _open(context,
-                                LumoReadingBuddyScreen(appState: appState))),
                         _extra(
                             'Lumo Quest',
                             'Kleine Lernabenteuer',

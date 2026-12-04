@@ -30,6 +30,21 @@ void main() {
   const minusTip = 'nimm die zweite Menge weg';
   const plusTip = 'lege die zweite dazu';
 
+  test('Transfer in Stufe 3 ändert nur den erfragten Stellenwert', () {
+    for (var number = 10; number <= 99; number++) {
+      for (final unit in ['Zehner', 'Einer']) {
+        final hint = hints.explain(
+          task('Wie viele $unit hat $number?', unit: 'Zehner und Einer'),
+          level: 3,
+        );
+        final check = int.parse(RegExp(r'Probiere danach (\d+):').firstMatch(hint)![1]!);
+        expect(check, inInclusiveRange(10, 99));
+        expect(check ~/ 10 == number ~/ 10, unit == 'Einer');
+        expect(check % 10 == number % 10, unit == 'Zehner');
+      }
+    }
+  });
+
   group('S7: kein Minus-Tipp wegen eines Bindestrichs', () {
     test('Plus-Geschichte mit „Kart-Rennen“ bekommt einen Plus-Tipp', () {
       final all = stages(task(

@@ -277,7 +277,7 @@ class _ArtikelLernenScreenState extends State<ArtikelLernenScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildWordCard(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildWordCard()),
             const SizedBox(height: 12),
             const Text('Welcher Artikel?',
                 style: TextStyle(

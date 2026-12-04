@@ -17,10 +17,13 @@ import 'package:lumo_lernen/features/learning/learning_content.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:lumo_lernen/features/learning/widgets/data_chart_workbench.dart';
 import 'package:lumo_lernen/features/learning/widgets/lumo_mistake_help_card.dart';
+import 'package:lumo_lernen/features/learning/widgets/lumo_tutor_hint_card.dart';
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_animated_fox.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_baby_lesson_avatar.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_character.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _quiet = AppSettings(
@@ -33,6 +36,10 @@ const _quiet = AppSettings(
 
 /// Records what would be spoken. Proves when audio starts, not how it sounds.
 class _Voice extends Fake implements LumoVoice {
+  @override
+  final mediaAudibility = ValueNotifier<bool>(false);
+  @override
+  bool get mediaAudible => mediaAudibility.value;
   final spoken = <String>[];
   int revision = 0;
   int stops = 0;
@@ -321,6 +328,11 @@ void main() {
       final close = find.byTooltip('Tafel schließen');
       await _tapControl(tester,close);
       expect(_renderer(tester).task.taskInstanceId,current.taskInstanceId);
+      // Closing the board puts the board away, not the help it started:
+      // the tip stays readable and the task keeps its help markings.
+      expect(close,findsNothing);
+      expect(find.byType(LumoTutorHintCard),findsOneWidget);
+      expect(_renderer(tester).requestedHelpLevel,greaterThan(0));
     });
   }
 
@@ -794,6 +806,10 @@ void main() {
       expect(find.byKey(const ValueKey('round-break')), findsOneWidget);
       expect(find.text('Runde 1 von 3 geschafft!'), findsOneWidget);
       expect(find.byType(AdaptiveTaskRenderer), findsNothing);
+      // A small surprise for the break: a true fact or a riddle.
+      await _tapControl(
+          tester, find.byKey(const ValueKey('round-surprise-open')));
+      expect(find.byKey(const ValueKey('round-surprise-text')), findsOneWidget);
       final stop = find.byKey(const ValueKey('round-stop'));
       expect(tester.getSize(stop).height, greaterThanOrEqualTo(48));
       await tester.tap(stop);
@@ -914,6 +930,33 @@ void main() {
       expect(voice.spoken, [prompt]);
     });
 
+    testWidgets('Lumo moves as if speaking only while speech is audible',
+        (tester) async {
+      final voice = _Voice()..hold = true;
+      await _open(tester,
+          settings: speaking.copyWith(autoReadEnabled: false), voice: voice);
+      final lumo = tester
+          .widget<LumoBabyLessonAvatar>(
+              find.byKey(const ValueKey('lesson-lumo')))
+          .controller;
+      final before = lumo.serial;
+      await tester.tap(find.byTooltip('Aufgabe vorlesen'));
+      await _settle(tester);
+      expect(voice.spoken, hasLength(1));
+      expect(lumo.serial, before, reason: 'a tap alone is no audible speech');
+      voice.mediaAudibility.value = true;
+      await tester.pump();
+      expect(lumo.pending, LumoCharacterAction.talk);
+      expect(lumo.serial, before + 1);
+      await tester.pump(const Duration(milliseconds: 1600));
+      expect(lumo.serial, before + 2, reason: 'rhythm continues while audible');
+      voice.mediaAudibility.value = false;
+      await tester.pump(const Duration(milliseconds: 3200));
+      expect(lumo.serial, before + 2, reason: 'silence ends the motion');
+      voice.finish();
+      await _settle(tester);
+    });
+
     testWidgets('from grade 3 on tasks are not read automatically',
         (tester) async {
       final voice = _Voice();
@@ -963,5 +1006,28 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _settle(tester, 4);
     });
+  });
+
+  testWidgets('Turbo-Serie: three right first tries light the turbo, a mistake '
+      'quietly starts again', (tester) async {
+    final app = await _open(tester);
+    String tagline() => tester
+        .widget<Text>(find.byKey(const ValueKey('lesson-ride-tagline')))
+        .data!;
+    expect(tagline(), 'Gemeinsam Schritt für Schritt.');
+    await _solve(tester);
+    await _solve(tester);
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    await _tap(tester, _rightOption(_renderer(tester).task));
+    expect(find.text('Turbo! 3 Aufgaben hintereinander gleich richtig!'),
+        findsOneWidget);
+    await _next(tester);
+    // The cheer goes away by itself; the ride keeps the turbo.
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    expect(tagline(), 'Turbo: 3 hintereinander gleich richtig!');
+    await _tap(tester, _wrongOptions(_renderer(tester).task).first);
+    expect(tagline(), 'Gemeinsam Schritt für Schritt.');
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    await _drain(tester, app);
   });
 }

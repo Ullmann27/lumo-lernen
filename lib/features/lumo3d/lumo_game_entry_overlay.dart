@@ -23,6 +23,7 @@ class LumoGameEntryArt {
         'chess' => 'Lumo Schach',
         'skypost' => 'Lumos Sternenpost',
         'stars' => 'Lumo Sternenjagd',
+        'escape' => 'Lumos Escape Room',
         _ => 'Lumo Spielewelt',
       };
 
@@ -34,6 +35,7 @@ class LumoGameEntryArt {
         'chess' => 'assets/lumo_design/spielwelt/cover_chess.jpg',
         'skypost' => 'assets/lumo_design/spielwelt/cover_skypost.jpg',
         'stars' => 'assets/lumo_design/icons/star_gold.png',
+        'escape' => 'assets/lumo_design/spielwelt/cover_escape.jpg',
         'puzzle' => 'assets/lumo_design/gameplay/puzzle.png',
         'rhythm' => 'assets/lumo_design/gameplay/rhythm.png',
         'treasure' => 'assets/lumo_design/gameplay/treasure.png',
@@ -56,6 +58,7 @@ class LumoGameEntryArt {
         'chess' => 'SCHACH LERNEN UND SPIELEN',
         'skypost' => '3D-FLUGABENTEUER',
         'stars' => '3D-STERNENJAGD',
+        'escape' => '3D-RÄTSELABENTEUER',
         'jump' => 'WOLKENINSELN',
         _ => 'SPIELWELT',
       };

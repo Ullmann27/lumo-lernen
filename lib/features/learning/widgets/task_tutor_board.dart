@@ -5,7 +5,19 @@ import '../../../core/lumo_voice_clips.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
 import '../../../widgets/baby_tutor/baby_tutor_mesh.dart';
+import '../../../widgets/baby_tutor/baby_tutor_stage.dart';
 import 'interactive_task_workspace.dart';
+
+enum TutorQuestion {
+  goal('Was soll ich herausfinden?'),
+  meaning('Was bedeutet das?'),
+  start('Wie fange ich an?'),
+  next('Wie geht mein Versuch weiter?'),
+  check('Wie prüfe ich meine Idee?');
+
+  const TutorQuestion(this.label);
+  final String label;
+}
 
 /// Describes the material the child currently sees. The lesson keeps the only
 /// copy of the input, hint history and assessment.
@@ -22,14 +34,62 @@ class TaskTutorFrame {
   final int focus;
   final String objectId;
 
-  factory TaskTutorFrame.forTask(
-    TaskInstance task,
-    TaskWorkspaceInteraction? event,
-    int level,
-    String hint,
-  ) {
+  factory TaskTutorFrame.forTask(TaskInstance task,
+      TaskWorkspaceInteraction? event, int level, String hint,
+      {TutorQuestion? question}) {
     final current = event?.taskId == task.taskInstanceId ? event : null;
     final state = current?.visibleState ?? const <String, Object?>{};
+    if (state['kind'] == 'subtraction' &&
+        state['left'] is int &&
+        state['right'] is int &&
+        state['remaining'] is int &&
+        state['removed'] is List) {
+      final left = state['left'] as int, right = state['right'] as int;
+      final removed = (state['removed'] as List).length;
+      final remaining = state['remaining'] as int;
+      final rest = right - removed;
+      final step = rest == 0
+          ? 'Du hast alle $right Steine weggelegt. Zähle die übrigen Steine.'
+          : left > 10 && left - right < 10 && remaining > 10
+              ? 'Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?'
+              : removed > 0
+                  ? '$removed von $right Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?'
+                  : 'Lege einen Stein zur Seite. Behalte im Blick, wie viele du insgesamt wegnehmen sollst.';
+      final words = switch (question) {
+        TutorQuestion.goal =>
+          'Am Anfang liegen $left Steine da. $right sollen weg. Wie viele bleiben übrig?',
+        TutorQuestion.start
+            when left > 10 && left - right < 10 && removed == 0 =>
+          'Finde die zehn Steine in den ersten beiden Reihen. Tippe danach auf einen Stein in der nächsten Reihe.',
+        TutorQuestion.meaning =>
+          'Minus heißt wegnehmen. Schau auf die Steine, die du zur Seite legst.',
+        TutorQuestion.check =>
+          'Zähle beide Gruppen. Sind zusammen wieder $left Steine da? Schau auch, ob genau $right auf der Seite liegen.',
+        _ => step,
+      };
+      final aside = question == TutorQuestion.meaning ||
+          question == TutorQuestion.check ||
+          (removed > 0 && rest > 0);
+      return TaskTutorFrame(
+          words, ['Am Anfang · $left', 'Weggelegt · $removed'], aside ? 1 : 0,
+          objectId: aside ? 'removed-tray' : 'remaining-tray');
+    }
+    if (question != null) {
+      final base = TaskTutorFrame.forTask(task, event, level, hint);
+      final item = base.items[base.focus];
+      final words = switch (question) {
+        TutorQuestion.goal => InteractiveTaskWorkspace.goalFor(task),
+        TutorQuestion.meaning => 'Schau auf „$item“. ${base.instruction}',
+        TutorQuestion.start => base.instruction,
+        TutorQuestion.next => current?.explanation.trim().isNotEmpty == true
+            ? current!.explanation
+            : base.instruction,
+        TutorQuestion.check =>
+          'Vergleiche deine Idee mit der Aufgabe: ${task.prompt} Schau dabei auf „$item“. Passt deine Antwort dazu?',
+      };
+      return TaskTutorFrame(words, base.items, base.focus,
+          objectId: base.objectId);
+    }
     if (state['kind'] == 'groups' && state['operation'] == 'division') {
       final counts = (state['allocations'] as List?)?.whereType<int>().toList();
       final supply = state['supply'];
@@ -40,23 +100,23 @@ class TaskTutorFrame {
           if (counts[i] > counts[most]) most = i;
         }
         final first = counts[most] == 0 && level <= 1 && supply > 0;
-        final compare =
-            state['divisionCompareGroups'] is List ||
+        final compare = state['divisionCompareGroups'] is List ||
             (supply == 0 && counts[least] != counts[most]);
         final ids = <int>{
           0,
           least,
           if (compare) most,
           if (counts.length <= 6) ...List.generate(counts.length, (i) => i),
-        }.toList()..sort();
+        }.toList()
+          ..sort();
         return TaskTutorFrame(
           first
               ? 'Nimm einen Stein aus dem Vorrat. Verteile die Steine reihum auf die Gruppen.'
               : compare
-              ? 'Vergleiche die Gruppen. Gib einen Stein aus der volleren Gruppe in die leerere.'
-              : supply == 0
-              ? 'Jede Gruppe hat gleich viele Steine. Zähle die Steine in einer einzigen Gruppe.'
-              : 'Zeig auf eine Gruppe mit den wenigsten Steinen. Sie ist als Nächstes dran.',
+                  ? 'Vergleiche die Gruppen. Gib einen Stein aus der volleren Gruppe in die leerere.'
+                  : supply == 0
+                      ? 'Jede Gruppe hat gleich viele Steine. Zähle die Steine in einer einzigen Gruppe.'
+                      : 'Zeig auf eine Gruppe mit den wenigsten Steinen. Sie ist als Nächstes dran.',
           [
             'Vorrat · $supply',
             for (final i in ids) 'Gruppe ${i + 1} · ${counts[i]}',
@@ -72,7 +132,7 @@ class TaskTutorFrame {
           (state['syllables'] as List?)?.whereType<String>().toList() ?? [];
       final arranged =
           (state['objectIds'] as List?)?.contains('syllable-workbench') ??
-          false;
+              false;
       if (arranged) {
         return TaskTutorFrame(
           'Lies die gelegten Teile von links nach rechts. Klingen sie wie das ganze Wort?',
@@ -85,11 +145,10 @@ class TaskTutorFrame {
         final selected = RegExp(
           r'^syllable-(\d+)$',
         ).firstMatch(current?.objectId ?? '');
-        final index =
-            ((selected == null ? null : int.tryParse(selected[1]!)) ??
-                    (state['activeSyllable'] as int?) ??
-                    0)
-                .clamp(0, parts.length - 1);
+        final index = ((selected == null ? null : int.tryParse(selected[1]!)) ??
+                (state['activeSyllable'] as int?) ??
+                0)
+            .clamp(0, parts.length - 1);
         return TaskTutorFrame(
           'Sprich den markierten Wortteil. Hör genau hin, welcher Teil danach kommt.',
           parts,
@@ -131,9 +190,8 @@ class TaskTutorFrame {
         state['inSupply'] is int) {
       final full = state['freePlaces'] == 0;
       final overflow = state['overflow'] as int? ?? 0;
-      final target = full
-          ? (overflow > 0 ? 'overflow' : 'supply')
-          : 'ten-frame';
+      final target =
+          full ? (overflow > 0 ? 'overflow' : 'supply') : 'ten-frame';
       return TaskTutorFrame(
         full
             ? 'Der Zehner ist voll. Zähle vom Zehner aus weiter.'
@@ -146,8 +204,8 @@ class TaskTutorFrame {
         !full
             ? 0
             : overflow > 0
-            ? 2
-            : 1,
+                ? 2
+                : 1,
         objectId: target,
       );
     }
@@ -203,8 +261,8 @@ class TaskTutorFrame {
       hint.isNotEmpty
           ? hint
           : detail.isNotEmpty
-          ? detail
-          : InteractiveTaskWorkspace.goalFor(task),
+              ? detail
+              : InteractiveTaskWorkspace.goalFor(task),
       [
         if (detail.isNotEmpty && detail != hint)
           detail
@@ -224,6 +282,9 @@ class TaskTutorBoard extends StatelessWidget {
     required this.frame,
     this.hintMethod,
     this.sharedHint = false,
+    this.onQuestion,
+    this.question,
+    this.workspace,
     required this.quiet,
     required this.voice,
     required this.ownsVoice,
@@ -234,190 +295,328 @@ class TaskTutorBoard extends StatelessWidget {
   final TaskInstance task;
   final String? hintMethod;
   final bool sharedHint;
+  final ValueChanged<TutorQuestion>? onQuestion;
+  final TutorQuestion? question;
+  final TaskWorkspaceInteraction? workspace;
   final TaskTutorFrame frame;
   final bool quiet;
   final LumoVoice? voice;
   final bool Function(String text) ownsVoice;
   final VoidCallback onRepeat, onNext, onClose;
 
-  @override
-  Widget build(BuildContext context) => Material(
-    color: const Color(0xff183c3b),
-    borderRadius: BorderRadius.circular(20),
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _actor(double size) => SizedBox(
+        width: size,
+        child: AnimatedBuilder(
+          animation: Listenable.merge([
+            if (voice != null) ...[
+              voice!.playbackPosition,
+              voice!.clipMouth,
+              voice!.status,
+              voice!.mediaAudibility,
+            ],
+          ]),
+          builder: (context, _) {
+            final speaking = voice != null &&
+                voice!.status.value == VoiceStatus.speaking &&
+                voice!.mediaAudible &&
+                ownsVoice(frame.instruction);
+            final clip =
+                speaking && voice!.identity == LumoVoiceIdentity.freeOffline
+                    ? LumoVoiceClips.freeLookup(frame.instruction)
+                    : null;
+            // Lumo walks to the board, waves, explains with
+            // his hands and shows the marked part. Each new
+            // hint starts a fresh gesture.
+            return BabyTutorModelView(
+              height: size * 1.25,
+              closeUp: true,
+              interactive: false,
+              act: TutorAct(
+                speaking: speaking,
+                entrance: onQuestion == null,
+                pointing:
+                    frame.items.length > 1 || frame.objectId != 'learning-task',
+                beat: Object.hash(frame.instruction, frame.focus),
+              ),
+              line: TutorLine.bridge,
+              marked: true,
+              mouth: !speaking
+                  ? 'rest'
+                  : clip?.visemes != null
+                      ? clip!.visemeAt(voice!.mediaPosition)
+                      : TutorAct.mouthFor(voice!.clipMouth.value),
+              quiet: quiet,
+            );
+          },
+        ),
+      );
+
+  Widget _targets() => Wrap(
+        spacing: 5,
+        runSpacing: 5,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    sharedHint ? 'Lumo erklärt' : 'Mit Baby-Lumo an der Tafel',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                    ),
+          for (var i = 0; i < frame.items.length; i++)
+            Semantics(
+              selected: i == frame.focus,
+              child: AnimatedContainer(
+                key: i == frame.focus
+                    ? ValueKey('tutor-target-${frame.objectId}')
+                    : null,
+                duration:
+                    quiet ? Duration.zero : const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: i == frame.focus
+                        ? const Color(0xffffcc69)
+                        : Colors.white30,
+                    width: 2,
+                  ),
+                ),
+                child: Text(
+                  frame.items[i],
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-              IconButton(
-                onPressed: onClose,
-                tooltip: 'Tafel schließen',
-                color: Colors.white,
-                icon: const Icon(Icons.close),
-              ),
-            ],
+            ),
+        ],
+      );
+
+  Widget _questionPicker() => MenuAnchor(
+        menuChildren: [
+          for (final item in TutorQuestion.values)
+            MenuItemButton(
+                onPressed: () => onQuestion!(item), child: Text(item.label)),
+        ],
+        builder: (context, controller, _) => TextButton(
+          onPressed: () =>
+              controller.isOpen ? controller.close() : controller.open(),
+          style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+              minimumSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 6)),
+          child: Tooltip(
+              message: 'Hilfe auswählen',
+              child: Row(children: [
+                const Icon(Icons.help_outline, color: Color(0xffffd783)),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(question?.label ?? 'Wo hängst du gerade?')),
+                const Icon(Icons.expand_more),
+              ])),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final window = onQuestion != null;
+    final phone = MediaQuery.sizeOf(context);
+    final landscape =
+        window && phone.height < 500 && phone.width > phone.height;
+    final prompt = TweenAnimationBuilder<double>(
+      key: ValueKey(task.taskInstanceId),
+      tween: Tween(begin: quiet ? 1 : 0, end: 1),
+      duration: quiet ? Duration.zero : const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      builder: (_, progress, child) => Transform.translate(
+          offset: Offset((1 - progress) * 20, 0), child: child),
+      child: Text(task.prompt,
+          key: const ValueKey('tutor-board-prompt'),
+          style: const TextStyle(
+              color: Colors.white, fontSize: 21, fontWeight: FontWeight.w700)),
+    );
+    final details = <Widget>[
+      if (sharedHint && hintMethod != null)
+        Text(
+          hintMethod!,
+          key: const ValueKey('lumo-hint-method'),
+          style: const TextStyle(
+            color: Color(0xffffd675),
+            fontWeight: FontWeight.w800,
           ),
-          Text(
-            task.prompt,
-            key: const ValueKey('tutor-board-prompt'),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
+        ),
+      Semantics(
+        key: const ValueKey('tutor-board-instruction-region'),
+        liveRegion: true,
+        child: Text(
+          frame.instruction,
+          key: sharedHint
+              ? const ValueKey('lumo-hint-readable-text')
+              : const ValueKey('tutor-board-instruction'),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 16,
+            height: 1.35,
+          ),
+        ),
+      ),
+      if (workspace case final event?
+          when event.toggleSubtractionStone != null &&
+              event.taskId == task.taskInstanceId)
+        _BoardStones(event: event, quiet: quiet),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          TextButton.icon(
+            key: const ValueKey('tutor-board-replay'),
+            onPressed: onRepeat,
+            icon: const Icon(Icons.replay),
+            label: const Text('Langsam wiederholen'),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+              minimumSize: const Size(48, 48),
             ),
           ),
-          LayoutBuilder(
-            builder: (context, bounds) {
-              final size = (bounds.maxWidth * .38).clamp(94.0, 198.0);
-              return Row(
-                children: [
-                  SizedBox(
-                    width: size,
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([
-                        if (voice != null) ...[
-                          voice!.playbackPosition,
-                          voice!.clipMouth,
-                          voice!.status,
-                          voice!.mediaAudibility,
-                        ],
-                      ]),
-                      builder: (context, _) {
-                        final speaking =
-                            voice != null &&
-                            voice!.status.value == VoiceStatus.speaking &&
-                            voice!.mediaAudible &&
-                            ownsVoice(frame.instruction);
-                        final clip =
-                            speaking &&
-                                voice!.identity == LumoVoiceIdentity.freeOffline
-                            ? LumoVoiceClips.freeLookup(frame.instruction)
-                            : null;
-                        return BabyTutorModelView(
-                          height: size * 1.25,
-                          closeUp: true,
-                          interactive: false,
-                          motionClip:
-                              frame.items.length > 1 ||
-                                  frame.objectId != 'learning-task'
-                              ? 'tutor_point_left'
-                              : 'tutor_talk_gesture',
-                          replay: frame.focus,
-                          line: TutorLine.bridge,
-                          marked: true,
-                          mouth: clip?.visemeAt(voice!.mediaPosition) ?? 'rest',
-                          quiet: quiet,
-                        );
-                      },
-                    ),
-                  ),
-                  Expanded(
-                    child: Wrap(
-                      spacing: 5,
-                      runSpacing: 5,
-                      children: [
-                        for (var i = 0; i < frame.items.length; i++)
-                          Semantics(
-                            selected: i == frame.focus,
-                            child: AnimatedContainer(
-                              key: i == frame.focus
-                                  ? ValueKey('tutor-target-${frame.objectId}')
-                                  : null,
-                              duration: quiet
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 5,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: i == frame.focus
-                                      ? const Color(0xffffcc69)
-                                      : Colors.white30,
-                                  width: 2,
-                                ),
-                              ),
-                              child: Text(
-                                frame.items[i],
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-          if (sharedHint && hintMethod != null)
-            Text(
-              hintMethod!,
-              key: const ValueKey('lumo-hint-method'),
-              style: const TextStyle(
-                color: Color(0xffffd675),
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          Semantics(
-            key: const ValueKey('tutor-board-instruction-region'),
-            liveRegion: true,
-            child: Text(
-              frame.instruction,
-              key: sharedHint
-                  ? const ValueKey('lumo-hint-readable-text')
-                  : const ValueKey('tutor-board-instruction'),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                height: 1.35,
-              ),
-            ),
-          ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              TextButton.icon(
-                key: const ValueKey('tutor-board-replay'),
-                onPressed: onRepeat,
-                icon: const Icon(Icons.replay),
-                label: const Text('Langsam wiederholen'),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(48, 48),
-                ),
-              ),
-              FilledButton(
-                key: const ValueKey('tutor-board-next'),
-                onPressed: onNext,
-                child: const Text('Nächster Hinweis'),
-              ),
-            ],
+          FilledButton(
+            key: const ValueKey('tutor-board-next'),
+            onPressed: onNext,
+            child: const Text('Nächster Hinweis'),
           ),
         ],
       ),
-    ),
-  );
+    ];
+
+    Widget scroll(Widget child) => window
+        ? SingleChildScrollView(
+            primary: false, padding: const EdgeInsets.all(14), child: child)
+        : child;
+    Widget column(List<Widget> children) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children);
+    final material = LayoutBuilder(builder: (context, bounds) {
+      if (landscape) {
+        final size = (bounds.maxWidth * .31).clamp(96.0, 164.0);
+        return Row(children: [
+          _actor(size),
+          Expanded(
+              child: scroll(column([
+            prompt,
+            _questionPicker(),
+            _targets(),
+            const SizedBox(height: 8),
+            ...details
+          ]))),
+        ]);
+      }
+      final size = window
+          ? (bounds.maxWidth * .47).clamp(100.0, 238.0)
+          : (bounds.maxWidth * .38).clamp(94.0, 198.0);
+      return scroll(column([
+        prompt,
+        if (window) _questionPicker(),
+        Row(children: [_actor(size), Expanded(child: _targets())]),
+        ...details,
+      ]));
+    });
+    final header = Padding(
+        padding: const EdgeInsets.only(left: 14),
+        child: Row(children: [
+          Expanded(
+              child: Semantics(
+                  header: true,
+                  child: Text(
+                      sharedHint
+                          ? 'Lumo erklärt'
+                          : 'Mit Baby-Lumo an der Tafel',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800)))),
+          IconButton(
+              autofocus: window,
+              tooltip: 'Tafel schließen',
+              color: Colors.white,
+              icon: const Icon(Icons.close),
+              onPressed: onClose),
+        ]));
+    return Material(
+      color: const Color(0xff183c3b),
+      borderRadius: BorderRadius.circular(20),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        header,
+        if (window)
+          Flexible(child: material)
+        else
+          Padding(padding: const EdgeInsets.all(14), child: material),
+      ]),
+    );
+  }
+}
+
+/// Two rows of five form a ten. Removing a stone leaves its place visible.
+class _BoardStones extends StatelessWidget {
+  const _BoardStones({required this.event, required this.quiet});
+  final TaskWorkspaceInteraction event;
+  final bool quiet;
+
+  @override
+  Widget build(BuildContext context) {
+    final count = event.visibleState['left'] as int;
+    final removed =
+        (event.visibleState['removed'] as List).whereType<int>().toSet();
+    final canRemove = (event.visibleState['stillToRemove'] as int) > 0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Tippe auf einen Stein zum Weglegen oder Zurückholen.',
+            style: TextStyle(color: Colors.white)),
+        for (var start = 0; start < count; start += 5)
+          Padding(
+            padding: EdgeInsets.only(top: start % 10 == 0 ? 8 : 0),
+            child: Row(children: [
+              for (var i = start; i < start + 5 && i < count; i++)
+                Flexible(
+                    child: Semantics(
+                  label:
+                      'Stein ${i + 1} ${removed.contains(i) ? "zurückholen" : "weglegen"}',
+                  button: true,
+                  selected: removed.contains(i),
+                  child: InkWell(
+                    key: ValueKey('board-stone-$i'),
+                    onTap: removed.contains(i) || canRemove
+                        ? () => event.toggleSubtractionStone!(i)
+                        : null,
+                    child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: Center(
+                          child: AnimatedContainer(
+                            duration: quiet
+                                ? Duration.zero
+                                : const Duration(milliseconds: 180),
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    width: 2,
+                                    color: removed.contains(i)
+                                        ? Colors.white60
+                                        : const Color(0xffffdd92)),
+                                color: removed.contains(i)
+                                    ? Colors.transparent
+                                    : const Color(0xffefb956)),
+                            child: removed.contains(i)
+                                ? const Icon(Icons.remove,
+                                    color: Colors.white70, size: 18)
+                                : null,
+                          ),
+                        )),
+                  ),
+                )),
+            ]),
+          ),
+      ]),
+    );
+  }
 }

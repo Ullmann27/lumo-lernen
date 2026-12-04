@@ -324,7 +324,7 @@ class _UhrLernenScreenState extends State<UhrLernenScreen>
                       fontWeight: FontWeight.w900,
                       color: LumoVisualTokens.white)),
               const SizedBox(height: 8),
-              _buildClockFace(),
+              enterModuleQuestion(widget.appState, _taskIdx, _buildClockFace()),
             ]),
             answers: _buildAnswerGrid(),
           ),

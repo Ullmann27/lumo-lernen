@@ -366,7 +366,7 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             LumoMathStage(
               visualization: _buildVisualization(),

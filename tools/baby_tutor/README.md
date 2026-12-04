@@ -12,6 +12,31 @@ Das Basismodell entstand aus einer Projektansicht mit **Higgsfield / Tripo H3.1 
 
 In Godot 4.6.3-stable (7d41c59c4) wurde das eigene GLB separat importiert. Das Abspielen des Clips „Zur Tafel zeigen“ änderte die rechte Zeigeform nach 1,5 s von 0 auf 0,991. Der Blender-Import bestätigte in Blender 4.3.2 das Skelett, die PBR-Texturen und die sichtbaren Mundformen.
 
+## Meshy-Skelett und Bewegungen an der Tafel
+
+Seit dem 3.12.2026 bewegt sich Baby-Lumo an der Tafel mit einem Skelett und Bewegungen aus **Meshy** (Premium-Konto des Projekts, Auto-Rigging und Animation). Die Figur selbst ist unverändert: dasselbe Netz, dieselbe Textur, violetter Hoodie und gelber Stern. Meshy lieferte ein Zweibeiner-Skelett mit 24 Knochen samt Hautgewichten und darauf die Bewegungen. `bake_meshy_motion.py` bringt beides in das Format der App:
+
+- `pack ROHORDNER` kürzt die Rohdateien von Meshy (je rund 5 MB mit Textur) auf Skelett, Hautgewichte und Bewegungsspuren. Das Ergebnis liegt in `media/meshy/` und lässt sich in Blender und Godot öffnen. Die Rohdateien und die Abruflinks kommen nicht ins Projekt.
+- `bake` schreibt `assets/baby_tutor/meshy_motion.bin` und `meshy_motion.json` im Aufbau von `motion.bin`: Gelenke und Gewichte je Punkt, dann 15 Bilder pro Sekunde mit einer 3×4-Matrix je Gelenk.
+
+Der Schweif hat im Meshy-Skelett keinen Knochen. Er behält seine zwei Gelenke aus dem bisherigen Skelett, folgt der Hüfte mit kurzer Verzögerung und wedelt leicht. Jede einmalige Geste beginnt und endet in der Ruhehaltung `tafel_idle`, damit Übergänge ohne Sprung bleiben.
+
+| Clip in der App | Quelle bei Meshy | Auftrag |
+| --- | --- | --- |
+| Skelett und Gewichte, `tafel_walk` | Auto-Rigging, mitgelieferter Gang | `01a23b19-920b-72dc-9fa9-3e51246480b6` |
+| `tafel_wave`, `tafel_talk`, `tafel_talk_open`, `tafel_show`, `tafel_yes`, `tafel_think`, `tafel_hop`, `tafel_sway` | Bibliothek: Big Wave Hello, Talk with Right Hand Open, Talk with Hands Open, Talk with Left Hand Raised, Agree Gesture, Confused Scratch, Hop with Arms Raised, Happy Sway Standing | `01a23b1c-7fd1-7786-bf27-082605b8e9d1` |
+| `tafel_point` | Text zu Bewegung, auf das Skelett übertragen | `01a23b1c-8141-7446-a790-55dec9a4ed02`, `01a23b1f-cbfa-72c1-9de3-f17c60e2e5f4` |
+| `tafel_write` | Text zu Bewegung, auf das Skelett übertragen | `01a23b1c-8498-75d9-b647-7167887eca8a`, `01a23b1f-ce83-71dc-b707-80c8f414075d` |
+| `tafel_idle` | Bibliothek: Idle 3 | `01a23b27-3c83-72a6-9ab2-5d99c0cc9dc4` |
+
+Der Bibliotheksauftrag enthält auch Motivational Cheer und Victory Cheer. Beide sind nicht eingebaut: Der Kopf kippt dabei weit nach hinten oder die Figur dreht sich vom Kind weg. Aus demselben Grund enden `tafel_show` und `tafel_think` vor dem letzten Teil der Meshy-Bewegung. Die erste Ruhehaltung „Idle“ (Auftrag `01a23b24-40b7-776f-9791-5414992bc056`) schaut sich um und zeigt dabei den Rücken; sie ist durch „Idle 3“ ersetzt und liegt nicht im Projekt.
+
+`lib/widgets/baby_tutor/baby_tutor_stage.dart` wählt die Bewegung: Lumo läuft von links zur Tafel, dreht sich zum Kind und winkt. Er erklärt mit den Händen, solange seine Stimme hörbar ist, zeigt auf den markierten Teil, schreibt, solange die Kreide läuft, und reagiert auf richtige und falsche Antworten. Das gilt für die Tafel jeder Aufgabe (`TaskTutorBoard`, „Hilf mir“) und für das Klassenzimmer der Zehnerbrücke. Bei „Bewegungen reduzieren“ oder im ruhigen Modus läuft er nicht herein und nimmt eine einzige klare Haltung ein.
+
+`steady_nose.py` hält die Nase ruhig: Die Mundformen A, E, O, M, F und smile verschoben vorher auch die Nasenpunkte. Der Mund blendet jetzt zwischen allen Formen über, auch beim Schließen.
+
+Geprüft ist das im Painter und im Widget der App (`test/learning/baby_tutor_stage_test.dart`, Bildfolgen mit `baby_tutor_look_capture_test.dart`). Eine Blender-Sichtung und ein Lauf auf einem Android-Gerät stehen aus.
+
 ## Sprachaufnahmen
 
 Die zehn Sätze stehen in `media/sprachzeilen.json`. Produktionsweg war `scripts/voice/produce_lumo_supertonic_voice.py` mit dem bereits im Projekt festgelegten offiziellen Preset F2, Supertonic 3, 8 Schritten und Tempo 0,98. Je zwei lokal erzeugte Aufnahmen wurden mit 240 ms Pause verbunden, auf −18 LUFS normalisiert und als mono AAC ausgeliefert. Die Markierung des zweiten Satzes steht als `markMs` im Katalog. Rhubarb Lip Sync 1.14.0 im phonetischen Modus lieferte auf dem dekodierten AAC die Zeitmarken für Lippenverschluss, Vokale und Ruhe. Die Formen sind phonetische Schätzungen. Der tatsächlich gemeldete Audiowiedergabestand steuert die Darstellung. [Rhubarb](https://github.com/DanielSWolf/rhubarb-lip-sync/releases/tag/v1.14.0) · [Modelllizenz](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)
@@ -20,4 +45,4 @@ Die zehn Sätze stehen in `media/sprachzeilen.json`. Produktionsweg war `scripts
 
 PR 557 ist als Entwurf offen. Der Blob von `lib/widgets/fox/lumo_baby_conversation_avatar.dart`, die bisherigen Motion-/Lebenszyklustests und die Dokumentation entsprechen dem bestehenden Integrationsstand. Der Gesprächscontroller, der Fuchs-Painter und die Agent-Ansicht wurden seitdem weiterentwickelt. Der Gesprächsavatar nutzt eine Audiohüllkurve und bleibt am bisherigen Ort angeschlossen. Der Tafelunterricht verwendet eigene lokale Sprachpositionen und mehrere Mundformen. Der Quellvergleich erfolgte mit PR-Kopf `ebffaf2efad0c31fa169c7d9a1d784d94dceb131`. Flutter 606 und Godot 257 liefern die integrierte Ausgangsbasis. [PR 557](https://github.com/Ullmann27/lumo-lernen/pull/557) · [PR 606](https://github.com/Ullmann27/lumo-lernen/pull/606) · [Godot 257](https://github.com/Ullmann27/lumo-godot/pull/257)
 
-Der Paketbau liest aus jeder erzeugten APK die acht Dateien für Mesh, Textur, Untertitel mit Mund-Cues und fünf Aufnahmen zurück. Er vergleicht ihre Bytes mit den Dateien des festgelegten Quellstands und schreibt die SHA-256-Werte in `dist/BABY-TUTOR-ASSETS.json`.
+Der Paketbau liest aus jeder erzeugten APK die Dateien für Mesh, Textur, Untertitel mit Mund-Cues, beide Bewegungssätze und fünf Aufnahmen zurück. Er vergleicht ihre Bytes mit den Dateien des festgelegten Quellstands und schreibt die SHA-256-Werte in `dist/BABY-TUTOR-ASSETS.json`.

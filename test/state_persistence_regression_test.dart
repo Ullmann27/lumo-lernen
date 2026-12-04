@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lumo_lernen/app/app_shell.dart';
 import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
+import 'package:lumo_lernen/core/parent_lock.dart';
 import 'package:lumo_lernen/core/reward_shop_repository.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/domain/rewards/reward_shop.dart';
@@ -169,7 +170,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(SettingsContent), findsOneWidget);
     expect(find.byType(Dialog), findsNothing);
-    expect(find.textContaining('PIN'), findsNothing);
+    // Seit 3.12.2026 bietet der Elternbereich eine freiwillige PIN-Sperre an.
+    // Er öffnet weiter ohne Abfrage: Alte Zugangswerte richten keine Sperre
+    // ein und der Schalter steht auf „aus“.
+    expect(find.byKey(const ValueKey('parent-lock-field')), findsNothing);
+    expect(ParentLock.instance.enabled, isFalse);
+    expect(find.text('Aus: Der Elternbereich ist offen.'), findsOneWidget);
     final settings =
         tester.widget<SettingsContent>(find.byType(SettingsContent));
     expect(settings.appState.settingsLoaded, isTrue);

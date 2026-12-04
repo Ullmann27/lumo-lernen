@@ -29,6 +29,10 @@ class _Playback {
 /// Native completion and stop gates are controlled independently. This proves
 /// widget ownership, not real speaker output or microphone operation.
 class _Voice extends Fake implements LumoVoice {
+  @override
+  final mediaAudibility = ValueNotifier<bool>(false);
+  @override
+  bool get mediaAudible => mediaAudibility.value;
   int revision = 0, stops = 0, completed = 0, configurations = 0;
   int availabilityCalls = 0;
   Completer<void>? nextStop;

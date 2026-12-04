@@ -1,0 +1,80 @@
+{
+  "vertices": 8428,
+  "joints": 26,
+  "clips": {
+    "tafel_idle": {
+      "offset": 67424,
+      "frames": 151,
+      "seconds": 9.96667,
+      "loop": true
+    },
+    "tafel_walk": {
+      "offset": 255872,
+      "frames": 16,
+      "seconds": 1.03333,
+      "loop": true
+    },
+    "tafel_point": {
+      "offset": 275840,
+      "frames": 68,
+      "seconds": 4.46667,
+      "loop": false
+    },
+    "tafel_write": {
+      "offset": 360704,
+      "frames": 76,
+      "seconds": 4.96667,
+      "loop": false
+    },
+    "tafel_sway": {
+      "offset": 455552,
+      "frames": 151,
+      "seconds": 10.0,
+      "loop": true
+    },
+    "tafel_wave": {
+      "offset": 644000,
+      "frames": 34,
+      "seconds": 2.2,
+      "loop": false
+    },
+    "tafel_talk": {
+      "offset": 686432,
+      "frames": 57,
+      "seconds": 3.73333,
+      "loop": false
+    },
+    "tafel_talk_open": {
+      "offset": 757568,
+      "frames": 61,
+      "seconds": 3.96667,
+      "loop": false
+    },
+    "tafel_show": {
+      "offset": 833696,
+      "frames": 46,
+      "seconds": 3.0,
+      "loop": false
+    },
+    "tafel_yes": {
+      "offset": 891104,
+      "frames": 51,
+      "seconds": 3.3,
+      "loop": false
+    },
+    "tafel_think": {
+      "offset": 954752,
+      "frames": 40,
+      "seconds": 2.6,
+      "loop": false
+    },
+    "tafel_hop": {
+      "offset": 1004672,
+      "frames": 36,
+      "seconds": 2.33333,
+      "loop": false
+    }
+  },
+  "weightsOffset": 33712,
+  "source": "Meshy: Rigging, Animationsbibliothek und Text zu Bewegung"
+}

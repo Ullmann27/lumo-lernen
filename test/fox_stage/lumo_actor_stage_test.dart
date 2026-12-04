@@ -14,6 +14,7 @@ class _Lesson extends StatelessWidget {
     required this.onAnswer,
     this.reduceMotion = false,
     this.character,
+    this.topSpace = 150,
   });
 
   final LumoStageController stage;
@@ -21,6 +22,7 @@ class _Lesson extends StatelessWidget {
   final ValueChanged<int> onAnswer;
   final bool reduceMotion;
   final LumoCharacterController? character;
+  final double topSpace;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -34,7 +36,7 @@ class _Lesson extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(height: 150, child: Placeholder()),
+                    SizedBox(height: topSpace, child: const Placeholder()),
                     LumoStageTarget(
                       id: 'learning-task',
                       child: Container(
@@ -242,6 +244,77 @@ void main() {
       expect(state.phase, LumoStagePhase.home);
       expect((state.foot! - home).distance, lessThan(1));
       expect(find.byKey(const ValueKey('lumo-stage-bubble')), findsNothing);
+    });
+  }
+
+  testWidgets(
+      'Kind scrollt selbst zurück: Lumo zieht die Seite nicht wieder hin',
+      (tester) async {
+    // Kleines Querformat: die Antworten liegen unter dem Bildrand.
+    await tester.binding.setSurfaceSize(const Size(412, 600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final stage = LumoStageController();
+    addTearDown(stage.dispose);
+    await tester.pumpWidget(_Lesson(
+        stage: stage, actors: actors, onAnswer: (_) {}, topSpace: 900));
+    await tester.pump(const Duration(milliseconds: 50));
+    final position =
+        tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+    expect(position.pixels, 0);
+
+    stage.helpAt('learning-task', 'Schau auf die 7.');
+    await _pumpFor(tester, const Duration(seconds: 2));
+    expect(position.pixels, greaterThan(100),
+        reason: 'Lumo holt das Ziel einmal ins Bild');
+
+    // Lumo zeigt noch, das Kind wischt nach oben zur Aufgabe.
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 1400));
+    await _pumpFor(tester, const Duration(milliseconds: 600));
+    expect(position.pixels, 0);
+    await _pumpFor(tester, const Duration(seconds: 4));
+    expect(position.pixels, 0,
+        reason: 'die Seite bleibt, wo das Kind sie hingeschoben hat');
+  });
+
+  for (final size in const [Size(412, 600), Size(915, 412)]) {
+    testWidgets(
+        'früher Wisch noch während des Hinführens: kein Rücksprung, '
+        'Antwort zählt genau einmal (${size.width.toInt()}×${size.height.toInt()})',
+        (tester) async {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final stage = LumoStageController();
+      addTearDown(stage.dispose);
+      final answers = <int>[];
+      await tester.pumpWidget(_Lesson(
+          stage: stage, actors: actors, onAnswer: answers.add, topSpace: 900));
+      await tester.pump(const Duration(milliseconds: 50));
+      final position =
+          tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+
+      stage.helpAt('learning-task', 'Schau auf die 7.');
+      // Lumo holt die Aufgabe gerade ins Bild (320 ms) – das Kind wischt
+      // schon nach 200 ms ein Stück zurück nach oben und lässt los.
+      await _pumpFor(tester, const Duration(milliseconds: 200));
+      expect(position.pixels, greaterThan(0), reason: 'Hinführen läuft');
+      await tester.drag(
+          find.byType(SingleChildScrollView), const Offset(0, 250));
+      await _pumpFor(tester, const Duration(milliseconds: 300));
+      final left = position.pixels;
+      // Über den nächsten 700-ms-Takt und das 1,5-s-Fenster hinaus.
+      await _pumpFor(tester, const Duration(milliseconds: 2500));
+      expect(position.pixels, closeTo(left, 1),
+          reason: 'die Seite bleibt, wo das Kind sie losgelassen hat');
+
+      // Das Kind wischt selbst zu den Antworten und tippt genau eine an.
+      await tester.drag(
+          find.byType(SingleChildScrollView), const Offset(0, -2000));
+      await _pumpFor(tester, const Duration(milliseconds: 600));
+      final bottom = position.pixels;
+      await tester.tap(find.byKey(const ValueKey('answer-12')));
+      await _pumpFor(tester, const Duration(seconds: 2));
+      expect(answers, [12], reason: 'genau eine Wertung');
+      expect(position.pixels, closeTo(bottom, 1));
     });
   }
 

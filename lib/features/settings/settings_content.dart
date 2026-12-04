@@ -1,3 +1,4 @@
+import '../help/lumo_help_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,7 +16,6 @@ import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
-import '../../core/lumo_music.dart';
 import '../../core/lumo_voice.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/settings_repository.dart';
@@ -34,6 +34,7 @@ import 'lumo_privacy_screen.dart';
 import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
+import 'parent_lock_card.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -66,7 +67,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       'KI-Health-Client v4 (root-slash + diagnostics + smoketest)';
 
   late AppSettings _settings = widget.appState.state.settings;
-  late final Future<void> _musicPreference = LumoMusic.instance.init();
   bool _saving = false;
   bool _changingSchoolGrade = false;
   String? _schoolGradeError;
@@ -517,6 +517,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   accent: LumoVisualTokens.white,
                 ),
                 const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const ValueKey('settings-help'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                  ),
+                  onPressed: () => LumoHelpScreen.show(context),
+                  icon: const Icon(Icons.help_rounded),
+                  label: const Text('Hilfe: Erste Schritte'),
+                ),
+                const SizedBox(height: 10),
                 OutlinedButton.icon(
                   key: const ValueKey('settings-intro-replay'),
                   style: OutlinedButton.styleFrom(
@@ -536,6 +546,8 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   accent: LumoVisualTokens.cyanBright,
                 ),
                 const SizedBox(height: 12),
+                const ParentLockCard(),
+                const SizedBox(height: 18),
                 _AppUpdateCard(
                   info: _updateInfo,
                   checking: _checkingUpdate,
@@ -709,18 +721,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 _SettingsCard(
                   title: 'Ton und Stimme',
                   children: [
-                    FutureBuilder<void>(
-                      future: _musicPreference,
-                      builder: (context, _) => _SwitchRow(
-                        title: 'Menümusik',
-                        subtitle: 'Leise Hintergrundmusik auf der Startseite. '
-                            'Bei ausgeschaltetem Ton oder im ruhigen Modus bleibt sie stumm.',
-                        value: !LumoMusic.instance.muted,
-                        onChanged: (enabled) {
-                          setState(() => LumoMusic.instance.muted = !enabled);
-                        },
-                      ),
-                    ),
                     _SwitchRow(
                       title: 'Lumo-Stimme',
                       subtitle: 'Lumo darf Antworten laut sprechen.',

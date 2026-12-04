@@ -12,6 +12,7 @@ import '../fox/lumo_character.dart';
 import 'lumo_design_system.dart';
 import 'lumo_motion.dart';
 import 'lumo_lesson_progress.dart';
+import 'lumo_lesson_success.dart';
 
 /// Presentation only. Task generation, answer evaluation, storage leases and
 /// rewards remain owned by the existing learning module and its progress scope.
@@ -87,6 +88,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
   Object? _presentedTask;
   int _methodHelpLevel = 0;
   bool _quiet = false;
+  int _starMoments = 0;
   bool _helpOpen = false;
   bool get _reduced =>
       _quiet || LumoLessonStyle.reducedMotion(context, widget.appState);
@@ -121,6 +123,13 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _taskScroll.hasClients) _taskScroll.jumpTo(0);
       });
+    }
+    // A star moment belongs to an answer in the task on screen. A restored
+    // round moves the task and the count together and stays quiet.
+    if (widget.correctAnswers > oldWidget.correctAnswers &&
+        widget.taskIndex == oldWidget.taskIndex &&
+        widget.moduleTitle == oldWidget.moduleTitle) {
+      _starMoments++;
     }
     // Plus already emits its genuine answer reactions through this controller.
     // Do not create a second success/error stream for that established module.
@@ -452,12 +461,17 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
                         color: LumoVisualTokens.white)),
-                Text('${widget.correctAnswers} ${widget.correctCaption}',
-                    key: const ValueKey('learning-module-correct-count'),
-                    style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: LumoVisualTokens.gold)),
+                LumoCountPop(
+                  key: ValueKey(('count-pop', widget.taskIndex)),
+                  value: widget.correctAnswers,
+                  child: Text(
+                      '${widget.correctAnswers} ${widget.correctCaption}',
+                      key: const ValueKey('learning-module-correct-count'),
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: LumoVisualTokens.gold)),
+                ),
               ]),
           const SizedBox(height: 4),
           SizedBox(
@@ -520,39 +534,43 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                     color: LumoVisualTokens.white,
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF163650),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: LumoVisualTokens.gold.withValues(alpha: .4),
+                LumoCountPop(
+                  key: ValueKey(('count-pop', widget.taskIndex)),
+                  value: widget.correctAnswers,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        size: 14,
-                        color: LumoVisualTokens.gold,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF163650),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: LumoVisualTokens.gold.withValues(alpha: .4),
                       ),
-                      const SizedBox(width: 5),
-                      Flexible(
-                          child: Text(
-                        '${widget.correctAnswers} ${widget.correctCaption}',
-                        key: const ValueKey('learning-module-correct-count'),
-                        style: const TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          size: 14,
                           color: LumoVisualTokens.gold,
                         ),
-                      )),
-                    ],
+                        const SizedBox(width: 5),
+                        Flexible(
+                            child: Text(
+                          '${widget.correctAnswers} ${widget.correctCaption}',
+                          key: const ValueKey('learning-module-correct-count'),
+                          style: const TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: LumoVisualTokens.gold,
+                          ),
+                        )),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -749,7 +767,12 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       onPointerSignal: (_) => LumoCompanionRequests.instance.noteActivity(),
       child: MediaQuery(
         data: MediaQuery.of(context).copyWith(disableAnimations: quiet),
-        child: Scaffold(
+        // Stars for a count the module already saved rise over the whole
+        // lesson; they are painted only and never receive a touch.
+        child: LumoSuccessStars(
+          count: _starMoments,
+          reduceMotion: quiet,
+          child: Scaffold(
           backgroundColor: LumoVisualTokens.night,
           body: LumoSceneBackground(
             scene: LumoScene.library,
@@ -882,6 +905,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                           ],
                         ),
             ),
+          ),
           ),
         ),
       ),

@@ -103,6 +103,10 @@ class PlanTests(unittest.TestCase):
         stars = next(entry for entry in diag.PLAN if entry[0] == 'stars')
         self.assertIn(f"semanticTitle: '{stars[3]}'", hub)
         self.assertIn(f"'stars' => '{stars[4]}'", portal)
+        escape = next(entry for entry in diag.PLAN if entry[0] == 'escape')
+        self.assertEqual(escape[1:3], ('escape', 'ui'))
+        self.assertIn(f"semanticTitle: '{escape[3]}'", hub)
+        self.assertIn(f"'escape' => '{escape[4]}'", portal)
         self.assertEqual(diag.portal_label(world[3], world[4]),
                          'Lumo World. Dein Dorf, deine Freunde und neue Abenteuer Spielen')
 

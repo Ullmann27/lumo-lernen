@@ -74,7 +74,7 @@ Future<void> _frames(WidgetTester tester) async {
 }
 
 Future<_ReadingState> _mount(WidgetTester tester, _Speech speech,
-    {bool microphone = true}) async {
+    {bool microphone = true, String title = 'Mama und Tom'}) async {
   await tester.binding.setSurfaceSize(const Size(800, 1100));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   late final _ReadingState app;
@@ -92,7 +92,8 @@ Future<_ReadingState> _mount(WidgetTester tester, _Speech speech,
   addTearDown(app.dispose);
   await tester.pumpWidget(MaterialApp(
       home: LumoReadingBuddyScreen(appState: app, speechListener: speech)));
-  await tester.tap(find.text('Mama und Tom'));
+  await tester.ensureVisible(find.text(title));
+  await tester.tap(find.text(title));
   await _frames(tester);
   return app;
 }
@@ -183,6 +184,68 @@ void main() {
         expect(_record(reopened)!.wrong, correct ? 0 : 1);
         reopened.dispose();
       });
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final showLine in [false, true]) {
+    testWidgets('grade two reader can repair an answer without regrading (showLine=$showLine)',
+        (tester) async {
+      final speech = _Speech();
+      final app = await _mount(tester, speech, microphone: false, title: 'Im Winter');
+      Finder key(String value) => find.byKey(ValueKey(value));
+      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.textContaining('vom Mikrofon zugeordnet'), findsNothing);
+      expect(find.textContaining('Lies in deinem Tempo.'), findsOneWidget);
+      await _tap(tester, key('reading-finish'));
+      await _tap(tester, key('reading-answer-2'));
+      expect(_record(app)!.wrong, 1);
+      final bus = LumoCompanionRequests.instance;
+      expect(bus.taskContext.value!.answerChoices, ReadingTextLibrary.forGrade(2).first.lines);
+      expect(bus.taskContext.value!.prompt, contains('Welcher Satz'));
+      expect(find.textContaining('Hier steht es:'), findsNothing);
+      await _tap(tester, key('reading-line-0'));
+      expect(find.textContaining('genau diese Auskunft'), findsOneWidget);
+      final evidenceIdentity = bus.learningIdentity.value!;
+      for (final size in [const Size(344, 882), const Size(690, 829)]) {
+        await tester.binding.setSurfaceSize(size);
+        await _frames(tester);
+        expect(evidenceIdentity.matches(bus.learningIdentity.value), isTrue);
+        expect(find.textContaining('genau diese Auskunft'), findsOneWidget);
+        expect(_record(app)!.wrong, 1);
+      }
+      await _tap(tester, showLine ? find.text('Zeig mir den Satz') : key('reading-line-2'));
+      expect(find.textContaining('Hier steht es: Sie geben ihm eine Karotte als Nase.'), findsOneWidget);
+      await _tap(tester, key('reading-answer-1'));
+      expect(find.textContaining('Vergleiche deine Antwort'), findsOneWidget);
+      expect(bus.requestLearningAction(LumoLearningAction.proposeAnswer,
+          identity: evidenceIdentity, candidate: 'Eine Karotte'), isFalse);
+      if (showLine) {
+        expect(bus.requestLearningAction(LumoLearningAction.proposeAnswer,
+            identity: bus.learningIdentity.value!, candidate: 'Eine Karotte'), isTrue);
+        await _frames(tester);
+        await _tap(tester, key('reading-lumo-confirm'));
+      } else {
+        await _tap(tester, key('reading-answer-0'));
+      }
+      expect(bus.taskContext.value!.lastCorrect, isTrue);
+      expect(bus.taskContext.value!.lastAnswer, 'Eine Karotte');
+
+      expect(find.text('Genau! Im Text steht: Sie geben ihm eine Karotte als Nase.'), findsOneWidget);
+      expect(_record(app)!.wrong, 1);
+      expect(_record(app)!.correct, 0);
+      expect(app.state.stars, 0);
+      await _tap(tester, key('reading-next-story'));
+      expect(find.text('In der Bäckerei'), findsOneWidget);
+      expect(find.textContaining('Karotte als Nase.'), findsNothing);
+      expect(key('reading-answer-feedback'), findsNothing);
+      await _tap(tester, key('reading-finish'));
+      expect(find.text('Was backt die Bäckerin?'), findsOneWidget);
+      expect(key('reading-line-0'), findsNothing);
+      await _tap(tester, key('reading-answer-1'));
+      expect(_record(app)!.wrong, 1);
+      expect(_record(app)!.correct, 1);
+      expect(speech.starts, 0);
       expect(tester.takeException(), isNull);
     });
   }

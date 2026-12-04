@@ -159,6 +159,12 @@ require_absent lib/core/app_settings.dart "parentPin"
 require_absent lib/core/settings_repository.dart "setParentPin"
 require_text lib/features/rewards/reward_shop_content.dart "ParentApprovalDialog.show("
 require_no_obsolete_gate lib
+# Freiwillige Elternsperre seit 3.12.2026: Ohne eingerichtete PIN öffnet der
+# Elternbereich weiterhin direkt; die alte Pflichtsperre bleibt verboten.
+require_file lib/core/parent_lock.dart
+require_text lib/widgets/parent_lock_dialog.dart "if (!await target.refresh()) return true;"
+require_text lib/app/app_shell.dart "ParentLockDialog.open(context)"
+require_file test/parent_lock_test.dart
 require_text lib/app/app_shell.dart "ScanScreen("
 
 require_text lib/app/app_state.dart "loadLearningProfile"

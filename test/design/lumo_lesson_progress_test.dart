@@ -35,6 +35,13 @@ double _visibleValue(WidgetTester tester) {
   return (paint.painter as dynamic).value as double;
 }
 
+Animation<double>? _glint(WidgetTester tester) => (tester
+        .widget<CustomPaint>(find.descendant(
+            of: find.byType(LumoLessonProgress),
+            matching: find.byType(CustomPaint)))
+        .painter as dynamic)
+    .glint as Animation<double>?;
+
 void main() {
   setUp(() => LumoMotion.appReduced = false);
   tearDown(() => LumoMotion.appReduced = false);
@@ -99,5 +106,33 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(tester.binding.transientCallbackCount, 0);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('progress rail glints once after a real increase',
+      (tester) async {
+    Widget rail(double value, {bool quiet = false}) =>
+        _host(value, quiet: quiet);
+    await tester.pumpWidget(rail(.3));
+    expect(_glint(tester)!.value, 1);
+    expect(tester.binding.transientCallbackCount, 0);
+
+    await tester.pumpWidget(rail(.4));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(_glint(tester)!.value, inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(_glint(tester)!.value, 1);
+    expect(tester.binding.transientCallbackCount, 0);
+
+    // Going back (new round) fills quietly, without a highlight.
+    await tester.pumpWidget(rail(.1));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(_glint(tester)!.value, 1);
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(rail(.1, quiet: true));
+    await tester.pumpWidget(rail(.6, quiet: true));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(_glint(tester), isNull);
+    expect(tester.binding.transientCallbackCount, 0);
   });
 }

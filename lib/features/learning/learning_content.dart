@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'widgets/reveal_idle_learning_target.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -37,6 +39,7 @@ import '../../core/lumo_learning_dialogue_intent.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../domain/learning/adaptive_learning_engine.dart';
 import '../../domain/learning/error_detective.dart';
+import '../../domain/learning/learning_streak.dart';
 import '../../domain/school/competency.dart';
 import '../../domain/school/attempt.dart';
 import '../../domain/tutoring/fach_nachhilfe.dart';
@@ -48,6 +51,7 @@ import '../../domain/tutoring/native_learning_activity.dart';
 import '../tutoring/fach_nachhilfe_screen.dart';
 import '../tutoring/lumo_nachhilfe_screen.dart';
 import '../tutoring/arithmetic_task_aid.dart';
+import '../tutoring/guided_product_array.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import 'lab/learning_lab_hub.dart';
 import 'widgets/learning_help_choices.dart';
@@ -60,6 +64,8 @@ import 'renderers/adaptive_task_renderer.dart';
 import 'renderers/shape_trace_task_renderer.dart';
 import 'renderers/writing_task_renderer.dart';
 import 'widgets/rechentricks_mentor_card.dart';
+import 'widgets/lumo_learning_ride.dart';
+import 'widgets/lumo_round_surprise.dart';
 import 'widgets/lumo_learning_tree_card.dart';
 import 'widgets/lumo_tutor_hint_card.dart';
 import 'widgets/lumo_mistake_help_card.dart';
@@ -160,14 +166,42 @@ class _LearningContentState extends State<LearningContent>
   TaskWorkspaceInteraction? _workspaceMethod;
   final GlobalKey _boardPosition = GlobalKey();
   bool _boardOpen = false;
+  String? _windowTask;
+  TutorQuestion? _boardQuestion;
+  bool get _inBoardWindow => _boardOpen && _windowTask == _taskInstance.taskInstanceId;
+
+  void _openBoardWindow() {
+    _windowTask = _taskInstance.taskInstanceId;
+    _boardQuestion = null;
+    _coach.request(LumoLearningAction.hint);
+  }
+
+  Future<void> _chooseBoardQuestion(TutorQuestion choice) async {
+    if (!_inBoardWindow) return;
+    final taskId = _taskInstance.taskInstanceId;
+    final stopped = _cancelCoachMedia(rebuild: false, discardCandidate: false);
+    final revision = _speechSerial;
+    setState(() {
+      _boardQuestion = choice;
+      _boardAlternate = null;
+    });
+    await stopped;
+    if (mounted && _inBoardWindow && _taskInstance.taskInstanceId == taskId &&
+        _boardQuestion == choice && revision == _speechSerial &&
+        widget.appState.state.settings.voiceEnabled) {
+      await _speakTutorHint(_boardFrame.instruction);
+    }
+  }
+
   void _bringBoardIntoView() {
+    if (_inBoardWindow) return;
     final taskId = _taskInstance.taskInstanceId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final anchor = _boardPosition.currentContext;
       if (!mounted || !_boardOpen || taskId != _taskInstance.taskInstanceId || anchor == null || !_routeVisible) return;
       final quiet = widget.appState.state.settings.reduceAnimations || widget.appState.state.settings.calmMode ||
           MediaQuery.disableAnimationsOf(anchor);
-      Scrollable.ensureVisible(anchor, alignment: .08,
+      revealIdleLearningTarget(anchor, alignment: .08,
           duration: quiet ? Duration.zero : const Duration(milliseconds: 220), curve: Curves.easeOutCubic);
     });
   }
@@ -176,19 +210,23 @@ class _LearningContentState extends State<LearningContent>
       _tutorHint != null && _tutorHint == _boardFrame.instruction;
   String? _ownedVoiceText;
   TaskTutorFrame get _boardFrame {
-    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '');
+    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', question: _inBoardWindow ? _boardQuestion : null);
     final alternate = _boardAlternate;
     return alternate == null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,objectId:frame.objectId);
   }
   bool _ownsBoardVoice(String text) => _foreground && _routeVisible && !_nativeLearningOpen &&
     _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
     _ownedVoiceText == text;
+  /// Closes only the board. The help it started (tip, Rechentrick, picture
+  /// help, markings in the task) stays, so the child can work with it;
+  /// "Ich probiere es selbst" is the way to put the help away.
   void _closeBoard() {
-    _stopLearningExplanation();
+    _stopLearningExplanation(discardCandidate: false);
     setState(() {
+      _windowTask = null;
+      _boardQuestion = null;
       _boardOpen = false;
       _boardAlternate = null;
-      _showHelp = false;
     });
     _publishTaskContext();
   }
@@ -264,6 +302,33 @@ class _LearningContentState extends State<LearningContent>
   /// Lumo neben dem Fortschritt jubelt oder tröstet nach jeder Antwort.
   final _lumo = LumoCharacterController();
 
+  /// Lumo moves as if speaking only while speech is actually audible, and
+  /// keeps the rhythm going for as long as it lasts.
+  Timer? _talkBeat;
+  bool get _speakingHere =>
+      _foreground &&
+      _routeVisible &&
+      !_nativeLearningOpen &&
+      _voice.mediaAudible;
+  void _audibilityChanged() {
+    final audible = mounted && _speakingHere;
+    if (!audible) {
+      _talkBeat?.cancel();
+      _talkBeat = null;
+      return;
+    }
+    if (_talkBeat != null) return;
+    _lumo.talk();
+    _talkBeat = Timer.periodic(const Duration(milliseconds: 1500), (_) {
+      if (mounted && _speakingHere) {
+        _lumo.talk();
+      } else {
+        _talkBeat?.cancel();
+        _talkBeat = null;
+      }
+    });
+  }
+
   /// Lumo als ganze Figur über der Aufgabe: läuft hin, zeigt, spricht.
   final _stage = LumoStageController();
 
@@ -332,6 +397,15 @@ class _LearningContentState extends State<LearningContent>
   // Konfetti-Trigger: jedes Hochzaehlen loest einen neuen Burst aus.
   // Wird bei richtigen Antworten erhoeht.
   int _confettiTrigger = 0;
+
+  // Turbo-Serie: Aufgaben hintereinander gleich beim ersten Versuch richtig.
+  // Nur Freude: keine Sterne, keine Änderung am Lernstand.
+  final _streak = LearningStreak();
+  int? _streakBurst;
+  Timer? _streakBurstTimer;
+  // Welche Überraschung die Rundenpause zeigt: jede Stunde beginnt woanders.
+  final int _surpriseOffset =
+      math.Random().nextInt(LumoRoundSurprise.all.length);
 
   // Phase 2 - Lumo Fehlerdetektiv: zaehlt Fehlerarten in dieser Session.
   // Wird in den ErrorBreakdownRepository persistiert und vom DNA-Engine
@@ -455,6 +529,7 @@ class _LearningContentState extends State<LearningContent>
         ?._bind(this, _openConversation, _presentCompanionMenu);
     LumoCompanionRequests.instance.helpRequested.addListener(_requestTaskHelp);
     LumoActorLibrary.shared.addListener(_actorsChanged);
+    _voice.mediaAudibility.addListener(_audibilityChanged);
     _loadNextTask(resetCounter: false);
     unawaited(_restoreRound());
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -841,6 +916,8 @@ class _LearningContentState extends State<LearningContent>
     _listenNotice = null;
     _stage.goHome();
     _workspace = null;
+    _windowTask = null;
+    _boardQuestion = null;
     _boardOpen = false;
     _boardAlternate = null;
     _workspaceMethod = null;
@@ -851,6 +928,7 @@ class _LearningContentState extends State<LearningContent>
     _autoAdvanceTimer?.cancel();
     if (resetCounter) {
       _sessionFinished = false;
+      _streak.reset();
       _tutoringExplained = false;
       _testFirstTryCorrect = 0;
       _questionNum = 1;
@@ -1315,8 +1393,12 @@ class _LearningContentState extends State<LearningContent>
         _sessionFinished) {
       return;
     }
+    final priorMaterial = _inBoardWindow && _boardOpen
+        ? TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '').instruction
+        : null;
     final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
     _boardOpen = true;
+    _boardQuestion = null;
     _boardAlternate = null;
     _autoReadTimer?.cancel();
     _showHelp = true;
@@ -1362,7 +1444,8 @@ class _LearningContentState extends State<LearningContent>
     setState(() {
       _tutorHint = hint;
       _hilfeTitel = variante.titel;
-      if (_boardFrame.instruction == priorInstruction && hint != priorInstruction) {
+      if (priorInstruction != null && hint != priorInstruction &&
+          (_boardFrame.instruction == priorInstruction || _boardFrame.instruction == priorMaterial)) {
         _boardAlternate = hint;
       }
     });
@@ -1381,7 +1464,7 @@ class _LearningContentState extends State<LearningContent>
       // Stufe 1 zeigt auf die Rechnung, Stufe 2 auf die Darstellung (Bild,
       // Zehnerfeld …), die erklärt, ohne die Lösung zu verraten. Ist dort
       // kein Platz, zeigt Lumo wieder auf die Rechnung.
-      _stage.helpAt(
+      if (!_inBoardWindow) _stage.helpAt(
           _activeObjectId == null && _requestedHelpLevel == 2
               ? 'task-workspace'
               : _stageTargetFor(_activeObjectId),
@@ -1542,7 +1625,7 @@ class _LearningContentState extends State<LearningContent>
     LumoCompanionRequests.instance.recordLearningEvent(
         LumoLearningEventKind.taskRepeated,
         context: _publishedTaskContext);
-    if (_allowHelp) _stage.helpAt(_stageTargetFor(_activeObjectId), text);
+    if (_allowHelp && !_inBoardWindow) _stage.helpAt(_stageTargetFor(_activeObjectId), text);
     unawaited(_speakTutorHint(text, slower: slower));
   }
 
@@ -1680,16 +1763,18 @@ class _LearningContentState extends State<LearningContent>
     }
   }
 
-  void _stopLearningExplanation() {
+  void _stopLearningExplanation({bool discardCandidate = true}) {
     _stopListening();
     _stage.goHome();
     _autoAdvanceTimer?.cancel();
     // After "Stopp" nothing starts speaking by itself.
     _autoReadTimer?.cancel();
-    _cancelCoachMedia();
+    _cancelCoachMedia(discardCandidate: discardCandidate);
     if (mounted) {
       setState(() {
         _activeObjectId = null;
+        _windowTask = null;
+        _boardQuestion = null;
         _boardOpen = false;
         _boardAlternate = null;
         _workspaceMethod = null;
@@ -1705,6 +1790,8 @@ class _LearningContentState extends State<LearningContent>
     _stage.goHome();
     setState(() {
       _showHelp = false;
+      _windowTask = null;
+      _boardQuestion = null;
       _boardOpen = false;
       _boardAlternate = null;
       _activeObjectId = null;
@@ -1727,7 +1814,7 @@ class _LearningContentState extends State<LearningContent>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final card = _candidateCardKey.currentContext;
       if (mounted && card != null && _candidateIdentity?.matches(identity) == true) {
-        Scrollable.ensureVisible(card, alignment: .2);
+        revealIdleLearningTarget(card, alignment: .2);
       }
     });
   }
@@ -2669,6 +2756,23 @@ class _LearningContentState extends State<LearningContent>
   int get _effectiveHelpLevel =>
       math.max(_requestedHelpLevel, _guided ? 3 : (_mistakeHintShown ? 1 : 0));
 
+  /// Where a wrong answer to a × b (up to 10 × 10) went off track, in the
+  /// words of the Punktefeld. Display only: the learning profile still uses
+  /// the Fehlerdetektiv result, stars and progress are untouched.
+  String? _multiplicationTurn(String answer) {
+    final data = _taskInstance.visualPayload.data;
+    final a = data['left'], b = data['right'];
+    if (data['operation'] != 'multiplication' || a is! int || b is! int) {
+      return null;
+    }
+    if (a < 1 || b < 1 || a > 10 || b > 10) return null;
+    if (int.tryParse('${_taskInstance.correctAnswer}'.trim()) != a * b) {
+      return null;
+    }
+    return GuidedProductArray.explainMistake(a, b, int.tryParse(answer.trim()),
+        marked: _allowHelp && _showHelp);
+  }
+
   static const String _neutralMistakeMessage =
       'Das passt noch nicht. Lies die Aufgabe noch einmal in Ruhe und '
       'schau genau, was gefragt ist.';
@@ -2745,7 +2849,7 @@ class _LearningContentState extends State<LearningContent>
       final still = st.reduceAnimations ||
           st.calmMode ||
           MediaQuery.disableAnimationsOf(context);
-      Scrollable.ensureVisible(
+      revealIdleLearningTarget(
         target,
         alignment: .1,
         alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
@@ -2774,6 +2878,14 @@ class _LearningContentState extends State<LearningContent>
       if (widget.appState.state.settings.voiceEnabled) {
         unawaited(_speakTutorHint(_taskHints.explain(_task, level: 1)));
       }
+    });
+  }
+
+  void _showStreakBurst(int count) {
+    _streakBurstTimer?.cancel();
+    setState(() => _streakBurst = count);
+    _streakBurstTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _streakBurst = null);
     });
   }
 
@@ -2843,8 +2955,11 @@ class _LearningContentState extends State<LearningContent>
       if (correct && !_questionHadWrong) _testFirstTryCorrect++;
       if (!correct) _questionHadWrong = true;
     }
+    final streakMilestone =
+        _streak.answer(correct: correct, firstTry: firstTry && !_guided);
     if (correct) {
       _attemptCount = 0;
+      if (streakMilestone != null) _showStreakBurst(streakMilestone);
       // Heinz' Wunsch: Konfetti bei Erfolgen. Wird ueber Trigger-Int
       // ausgeloest, damit der CustomPainter neu animiert.
       _confettiTrigger++;
@@ -2933,7 +3048,10 @@ class _LearningContentState extends State<LearningContent>
             ? _taskHints.explain(_task)
             : recognised
                 ? detection.childFriendlyMessage
-                : _neutralMistakeMessage;
+                : _multiplicationTurn('$answerGiven') ??
+                    // Nur der Satz: Erkennung, Statistik und Sterne bleiben.
+                    _taskHints.mistakeTurn(_task, '$answerGiven') ??
+                    _neutralMistakeMessage;
       }
     }
     if (correct) {
@@ -2967,7 +3085,7 @@ class _LearningContentState extends State<LearningContent>
       final stageText = _guided ? _guidedCallToAction : _mistakeMessage;
       if (stageText != null) {
         _stage.helpAt('task-feedback', stageText,
-            delay: const Duration(milliseconds: 650));
+            delay: const Duration(milliseconds: 650), reveal: false);
       }
     } else if (correct) {
       _stage.goHome();
@@ -3192,6 +3310,8 @@ class _LearningContentState extends State<LearningContent>
     LumoCompanionRequests.instance.helpRequested
         .removeListener(_requestTaskHelp);
     LumoActorLibrary.shared.removeListener(_actorsChanged);
+    _voice.mediaAudibility.removeListener(_audibilityChanged);
+    _talkBeat?.cancel();
     // A renderer callback can have queued a newer context which never reached
     // the bus before disposal. Clear the binding's last actual publication,
     // not that pending snapshot. Its owner check preserves a successor page.
@@ -3200,6 +3320,7 @@ class _LearningContentState extends State<LearningContent>
     });
     _autoAdvanceTimer?.cancel();
     _autoReadTimer?.cancel();
+    _streakBurstTimer?.cancel();
     _lumo.dispose();
     _stage.dispose();
     _stopListening(rebuild: false);
@@ -3249,7 +3370,7 @@ class _LearningContentState extends State<LearningContent>
 
   Widget _coachControls() {
     Widget action(String label, IconData icon, VoidCallback onPressed,
-            {Key? key}) =>
+            {Key? key, String? hint}) =>
         OutlinedButton.icon(
           key: key,
           onPressed: onPressed,
@@ -3261,7 +3382,21 @@ class _LearningContentState extends State<LearningContent>
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           ),
           icon: Icon(icon, size: 22),
-          label: Text(label),
+          label: hint == null
+              ? Text(label)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label),
+                    Text(hint,
+                        key: const ValueKey('help-board-hint'),
+                        style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFFBFE9F6))),
+                  ],
+                ),
         );
     final active = !_answered && !_tutoringExplaining;
     Widget row(List<Widget> controls) => Wrap(
@@ -3278,8 +3413,10 @@ class _LearningContentState extends State<LearningContent>
         key: ValueKey('help-choices-${_taskInstance.taskInstanceId}-$active'),
         pages: [
           if (active)
-            action('Hilf mir', Icons.help_outline_rounded,
-                () => _coach.request(LumoLearningAction.hint)),
+            // The board with Baby-Lumo opens here for every task.
+            action('Hilf mir', Icons.co_present_rounded,
+                _openBoardWindow,
+                hint: 'Lumo kommt an die Tafel'),
           if (arithmetic case final nachhilfe?)
             _nachhilfeEinstieg(nachhilfe)
           else if (subject case final fach?)
@@ -3646,6 +3783,10 @@ class _LearningContentState extends State<LearningContent>
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         height: 1.35)),
+                const SizedBox(height: 14),
+                LumoRoundSurprise(
+                    key: ValueKey('round-surprise-$round'),
+                    index: _surpriseOffset + round),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
@@ -3719,9 +3860,32 @@ class _LearningContentState extends State<LearningContent>
             if (mounted) _stage.layoutChanged();
           });
         }
-        return Stack(
+        final window = _inBoardWindow && _allowHelp && !_answered;
+        final board = !_boardOpen ? const SizedBox.shrink() : TaskTutorBoard(
+          key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
+          task: _taskInstance,
+          frame: _boardFrame,
+          sharedHint: _boardIsHint || window,
+          hintMethod: _hilfeTitel,
+          quiet: st.settings.reduceAnimations || st.settings.calmMode ||
+              !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
+          voice: st.settings.voiceEnabled && identical(_voice, LumoVoice.instance) ? _voice : null,
+          ownsVoice: _ownsBoardVoice,
+          onRepeat: () => _repeatCurrentStep(slower: true),
+          onNext: _requestTaskHelp,
+          onClose: _closeBoard,
+          workspace: window ? _workspace : null,
+          onQuestion: window ? _chooseBoardQuestion : null,
+          question: _boardQuestion,
+        );
+        return PopScope(
+          canPop: !window,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && window) _closeBoard();
+          },
+          child: Stack(
           children: [
-            LumoStageScope(
+            ExcludeFocus(excluding: window, child: LumoStageScope(
               targets: _stage.targets,
               child: NotificationListener<ScrollNotification>(
                 onNotification: (_) {
@@ -3812,7 +3976,6 @@ class _LearningContentState extends State<LearningContent>
                                   icon: const Icon(Icons.volume_up_rounded,
                                       color: Colors.white, size: 24),
                                   onPressed: () {
-                                    _lumo.talk();
                                     unawaited(_speakTutorHint(
                                       _task.prompt,
                                       explainAvailability: true,
@@ -3830,6 +3993,7 @@ class _LearningContentState extends State<LearningContent>
                           _LessonProgressRow(
                             currentStep: _questionNum,
                             totalSteps: _totalQuestions,
+                            streak: _streak.count,
                             roundLabel: SessionRounds.applies(_plannedQuestions)
                                 ? 'Runde ${SessionRounds.roundOf(_questionNum, _plannedQuestions)} '
                                     'von ${SessionRounds.count(_plannedQuestions)}'
@@ -3905,7 +4069,7 @@ class _LearningContentState extends State<LearningContent>
                                 child:
                                     const Text('Lernschritt erneut speichern')),
                           ],
-                          if (_showHelp && _tutorHint != null && !_boardIsHint) ...[
+                          if (_showHelp && _tutorHint != null && !_boardIsHint && !window) ...[
                             const SizedBox(height: 14),
                             LumoStageTarget(
                                 id: 'tutor-hint',
@@ -4017,6 +4181,8 @@ class _LearningContentState extends State<LearningContent>
                             ArithmeticTaskAid(
                               task: _taskInstance,
                               showExtended: _requestedHelpLevel > 0,
+                              lastWrongAnswer:
+                                  int.tryParse((_lastGivenAnswer ?? '').trim()),
                               reduceMotion: st.settings.reduceAnimations ||
                                   st.settings.calmMode,
                             ),
@@ -4038,7 +4204,6 @@ class _LearningContentState extends State<LearningContent>
                             _AiHelpBubble(
                               text: _aiHelpReply!,
                               onSpeak: () {
-                                _lumo.talk();
                                 unawaited(
                                   _playOwnedVoice(
                                     _aiHelpReply!,
@@ -4072,18 +4237,9 @@ class _LearningContentState extends State<LearningContent>
                             const LumoTwinTaskBanner(),
                           ],
                           const SizedBox(height: 12),
-                          if (_boardOpen && _allowHelp && !_answered) ...[
+                          if (_boardOpen && _allowHelp && !_answered && !window) ...[
                             const SizedBox(height: 10),
-                            KeyedSubtree(key: _boardPosition,child: TaskTutorBoard(
-                              key: ValueKey('task-tutor-board-${_taskInstance.taskInstanceId}'),
-                              task: _taskInstance, frame: _boardFrame,
-                              sharedHint: _boardIsHint, hintMethod: _hilfeTitel,
-                              quiet: st.settings.reduceAnimations || st.settings.calmMode ||
-                                  !_foreground || !_routeVisible || MediaQuery.disableAnimationsOf(context),
-                              voice: st.settings.voiceEnabled && identical(_voice,LumoVoice.instance) ? _voice : null, ownsVoice: _ownsBoardVoice,
-                              onRepeat: () => _repeatCurrentStep(slower:true), onNext: _requestTaskHelp,
-                              onClose: _closeBoard,
-                            )),
+                            KeyedSubtree(key: _boardPosition, child: board),
                           ],
                           // Keyed: cards above and below come and go with an
                           // answer. Without the key the task would be rebuilt
@@ -4211,8 +4367,8 @@ class _LearningContentState extends State<LearningContent>
                   ),
                 ),
               ),
-            ),
-            if (actors != null)
+            )),
+            if (actors != null && !window)
               Positioned.fill(
                 child: LumoActorStage(
                   key: const ValueKey('lumo-actor-stage'),
@@ -4233,6 +4389,19 @@ class _LearningContentState extends State<LearningContent>
                       LumoCompanionRequests.instance.requestCompanionMenu(),
                 ),
               ),
+            if (window) ...[
+              ModalBarrier(color: Colors.black54, dismissible: true,
+                  semanticsLabel: 'Tafel schließen', onDismiss: _closeBoard),
+              Dialog(
+                insetPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                backgroundColor: const Color(0xff183c3b),
+                clipBehavior: Clip.antiAlias,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: board,
+                ),
+              ),
+            ],
             // Konfetti-Layer: feuert bei jeder richtigen Antwort.
             if (_answered &&
                 !st.settings.reduceAnimations &&
@@ -4240,8 +4409,25 @@ class _LearningContentState extends State<LearningContent>
               Positioned.fill(
                 child: LumoConfettiBurst(trigger: _confettiTrigger),
               ),
+            // Turbo-Serie: kurz oben, verdeckt keine Antwort und tippt nichts.
+            if (_streakBurst != null && !window)
+              Positioned(
+                top: 10,
+                left: 12,
+                right: 12,
+                child: IgnorePointer(
+                  child: Center(
+                    child: LumoStreakBurst(
+                      count: _streakBurst!,
+                      reduceMotion: st.settings.reduceAnimations ||
+                          st.settings.calmMode ||
+                          MediaQuery.disableAnimationsOf(context),
+                    ),
+                  ),
+                ),
+              ),
           ],
-        );
+        ));
       },
     );
   }
@@ -5878,6 +6064,7 @@ class _LessonProgressRow extends StatelessWidget {
   const _LessonProgressRow({
     required this.currentStep,
     required this.totalSteps,
+    required this.streak,
     required this.subject,
     required this.avatar,
     required this.reduceMotion,
@@ -5886,6 +6073,9 @@ class _LessonProgressRow extends StatelessWidget {
 
   final int currentStep;
   final int totalSteps;
+
+  /// Tasks in a row that were right at the first try (Turbo-Serie).
+  final int streak;
 
   /// "Runde 2 von 3" in sessions that are split into rounds of ten. The
   /// task count itself keeps the form "Aufgabe N / M" over the whole session.
@@ -5896,8 +6086,6 @@ class _LessonProgressRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final segments = math.min(totalSteps, 10);
-    final filled = (currentStep / totalSteps * segments).ceil();
     return LumoGlassCard(
       padding: const EdgeInsets.fromLTRB(14, 11, 9, 8),
       radius: 24,
@@ -5940,43 +6128,26 @@ class _LessonProgressRow extends StatelessWidget {
                 color: LumoVisualTokens.white,
               ),
             ),
-            const SizedBox(height: 8),
-            Row(children: [
-              for (var i = 0; i < segments; i++)
-                Expanded(
-                  child: AnimatedContainer(
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : const Duration(milliseconds: 450),
-                    curve: Curves.easeOutCubic,
-                    height: 10,
-                    margin: const EdgeInsets.symmetric(horizontal: 1.2),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: i < filled
-                          ? LumoVisualTokens.cyanBright
-                          : const Color(0xFF16365F),
-                      boxShadow: i < filled
-                          ? [
-                              BoxShadow(
-                                color: LumoVisualTokens.cyan
-                                    .withValues(alpha: .68),
-                                blurRadius: 8,
-                              ),
-                            ]
-                          : null,
-                    ),
-                  ),
-                ),
-            ]),
-            const SizedBox(height: 10),
-            const Text(
-              'Gemeinsam Schritt für Schritt.',
+            const SizedBox(height: 4),
+            LumoLearningRide(
+              currentStep: currentStep,
+              totalSteps: totalSteps,
+              streak: streak,
+              reduceMotion: reduceMotion,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              streak >= LumoLearningRide.turboFrom
+                  ? 'Turbo: $streak hintereinander gleich richtig!'
+                  : 'Gemeinsam Schritt für Schritt.',
+              key: const ValueKey('lesson-ride-tagline'),
               style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: LumoVisualTokens.muted,
+                color: streak >= LumoLearningRide.turboFrom
+                    ? LumoVisualTokens.gold
+                    : LumoVisualTokens.muted,
               ),
             ),
           ]),

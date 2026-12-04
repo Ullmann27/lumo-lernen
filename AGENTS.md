@@ -156,3 +156,11 @@ Bei jeder Funktionsrunde die relevanten offenen PRs und Quellzweige beider LUMO-
 Eine Funktion gilt als in der App angeschlossen, wenn sie von der regulären Startseite oder vom vorgesehenen echten Lernweg aus mit normalen Eingaben erreichbar ist und Daten, Darstellung und Rückweg zusammen funktionieren. Für den Abschluss den Kinderweg tatsächlich durchlaufen: Einstieg, Aufgabe, Hilfe, Eingabe, Rückmeldung, nächste Aufgabe und Rückkehr. Bei neuen Aufgaben den sichtbaren Einflug sowie seine ruhige Alternative kontrollieren. Für den Tutor zusätzlich Schließen/Wiederöffnen, unveränderte Eingabe und das sofortige Stoppen seiner Medien prüfen.
 
 Bei der Übergabe die geprüfte Revision, den tatsächlich durchlaufenen Pfad, neu angeschlossene Bestandteile, verbleibende Lücken und die konkrete Auswirkung für das Kind benennen. Widgetprüfung, gestartete Android-App, Update, Gerätetest und Freigabe mit ihren jeweiligen Belegen ausweisen.
+
+## APK-Produktion und Auslieferung: verbindlicher Zusatz vom 30.11.2026
+
+Vor jedem APK-, Build-, Download- oder Sicherungsauftrag den [gemeinsamen Produktions- und Auslieferungsstandard](docs/APK_PRODUCTION_AND_DELIVERY.md) und das [Projektprofil](PROJECT_APK_PROFILE.md) lesen. Den vorhandenen funktionierenden Bauweg, geprüfte Original-APKs und bestehende Signierer übernehmen. Bauanbieter und Downloadanbieter getrennt nachweisen; vor einem Downloadlink die vollständigen APK-Bytes zurücklesen und ihre SHA-256 prüfen.
+
+Historische Branch-, Versions- und Testangaben in älteren Abschnitten sind kein aktueller Produktnachweis. Aktiven Quellstand und vorhandene Kandidaten zuerst anhand des Projektprofils und der tatsächlichen Repository-Köpfe prüfen. Bestehende Qualitäts-, Zugriffs- und Branchschutzregeln bleiben erhalten. Diese Dokumentation startet keinen Build und ersetzt weder Geräteabnahme noch offene Entwicklungsaufträge.
+
+Bei einem neuen Projekt diesen Standard, ein eigenes Projektprofil und einen Verweis aus der dortigen `AGENTS.md` übernehmen. Keine Zugangstokens oder privaten Download-URLs in diese öffentlichen Projektdateien schreiben.

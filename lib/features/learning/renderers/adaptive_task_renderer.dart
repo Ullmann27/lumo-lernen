@@ -100,6 +100,11 @@ class AdaptiveTaskRenderer extends StatefulWidget {
 
 class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   final _entranceKey = GlobalKey(debugLabel: 'learning-task-switcher');
+  // Turning the phone or folding the Fold switches between row and column.
+  // These keys move both halves instead of rebuilding them, so counters the
+  // child already moved stay where they are.
+  final _questionKey = GlobalKey(debugLabel: 'task-question');
+  final _answerKey = GlobalKey(debugLabel: 'task-answers');
   Object? _picked;
   final Set<String> _wrongAnswers = <String>{};
   bool _showGentleHint = false;
@@ -544,8 +549,11 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: questionCard),
-              if (!_marbleOpen) ...[const SizedBox(width: 16), Expanded(child: answerPanel)],
+              Expanded(child: KeyedSubtree(key: _questionKey, child: questionCard)),
+              if (!_marbleOpen) ...[
+                const SizedBox(width: 16),
+                Expanded(child: KeyedSubtree(key: _answerKey, child: answerPanel)),
+              ],
             ],
           );
         }
@@ -556,8 +564,11 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            questionCard,
-            if (!_marbleOpen) ...[SizedBox(height: verticalGap), answerPanel],
+            KeyedSubtree(key: _questionKey, child: questionCard),
+            if (!_marbleOpen) ...[
+              SizedBox(height: verticalGap),
+              KeyedSubtree(key: _answerKey, child: answerPanel),
+            ],
           ],
         );
       },
