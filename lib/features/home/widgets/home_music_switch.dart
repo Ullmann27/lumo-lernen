@@ -6,22 +6,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/lumo_music.dart';
 
 class HomeMusicSwitch extends StatefulWidget {
-  const HomeMusicSwitch({super.key});
+  const HomeMusicSwitch({super.key, required this.builder});
+
+  final Widget Function(Widget control) builder;
 
   @override
   State<HomeMusicSwitch> createState() => _HomeMusicSwitchState();
 }
 
 class _HomeMusicSwitchState extends State<HomeMusicSwitch>
-    with WidgetsBindingObserver, AutomaticKeepAliveClientMixin {
+    with WidgetsBindingObserver {
   static const _key = 'home_quiet_music_v1';
   bool _enabled = false;
   bool _changed = false;
   bool _current = false;
   bool _foreground = true;
-
-  @override
-  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -85,13 +84,12 @@ class _HomeMusicSwitchState extends State<HomeMusicSwitch>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
-    return SwitchListTile(
+    return widget.builder(SwitchListTile(
       key: const ValueKey('home-quiet-music'),
       secondary: const Icon(Icons.music_note_rounded),
       title: const Text('Leise Musik auf der Startseite'),
       value: _enabled,
       onChanged: _change,
-    );
+    ));
   }
 }

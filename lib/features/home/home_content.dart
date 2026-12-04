@@ -233,6 +233,7 @@ class HomeContent extends StatelessWidget {
                   onTap: () => onSection(LumoSection.games),
                 ),
               ];
+              return HomeMusicSwitch(builder: (musicControl) {
               final list = ListView(
                 key: const PageStorageKey('lumo-home-scroll'),
                 padding: EdgeInsets.fromLTRB(16, compact ? 4 : 12, 16, 24),
@@ -637,7 +638,7 @@ class HomeContent extends StatelessWidget {
                   const SizedBox(height: 12),
                   SizedBox(height: compact ? 6 : 12),
                   const SizedBox(height: 10),
-                  const HomeMusicSwitch(),
+                  musicControl,
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton.icon(
@@ -843,6 +844,7 @@ class HomeContent extends StatelessWidget {
                       child: list,
                     )
                   : list;
+              });
             },
           );
         },

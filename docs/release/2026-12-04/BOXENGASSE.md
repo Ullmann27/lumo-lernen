@@ -1,0 +1,20 @@
+# LUMO 2125 · Prüfstand vom 4. Dezember
+
+**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf 223b08f28bf1b6e52345be0434370a0939ef6de8 festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
+
+## Was sich ausprobieren lässt
+
+1. Mit einem neuen Testprofil die Begrüßung öffnen, drei verschiedene Sterne antippen und vor- und zurückblättern. Wiederholte Berührungen zählen einmal. Überspringen muss auch ohne Sterne gehen. Das verändert den Lernstand nicht.
+2. Auf der Startseite bei der App-Erklärung die leise Musik einschalten. Vorlesen, Wechsel in eine Aufgabe, Rückkehr, Hintergrund und Neustart prüfen. Die vorhandene Musik und globale Stummschaltung bleiben erhalten.
+3. Hilfe öffnen. Ohne konfigurierte Adresse bleiben die Webknöpfe verborgen. Für den nächsten Build die endgültige HTTPS-Adresse als LUMO_WEBSITE_URL setzen. Startseite und #anleitung mit und ohne aktive Elternsperre ausprobieren.
+4. Spiele → Lumo Kart → Garage. Das gewählte Auto erneut antippen oder Licht und Kamera öffnen. Sonnenpass, Polarlicht und Vulkaninsel vergleichen. Teile wechseln, Vorschau abbrechen, speichern und zurückkehren. Sterne, Kart und Fahrer prüfen.
+5. In der Streckenwahl der Karte mit dem Finger folgen. Im Training Bergwelt auf der erhöhten linken Spur den Wolkenturbo entdecken. Die andere Spur bleibt frei. Rennen und Zeitfahren erhalten diesen Bonus nicht. Die Lichtbögen auf hohen Einstellungen markieren reguläre Turbofelder.
+6. Auf Apex-Lagune und Tiefenrausch Startposition, Vorschaubild, Bildzeiten, Looping, Items und Rückkehr testen. Helle und reduzierte Darstellung prüfen.
+
+## Offene Freigabeprüfungen
+
+- APK und Signatur dem exakten Quellstand zuordnen. Neuinstallation und Update mit erhaltenen Profilen, Sternen, Schreibtrainer und Journal auf Fold7 und Tablet testen.
+- Mathe, Deutsch, Lesen, Englisch, Sachunterricht, Logik und Kreativ nach Klasse stichprobenartig mit richtiger und falscher Antwort, Erklärung, Transfer und gespeichertem Fortschritt prüfen. Für eine Vollabnahme auch die Katalogprüfung und die Zuordnung aller Lernführungen dokumentieren.
+- Jump & Run bis in die Strecke, Quizshow bis zur Auswertung, Cards und Escape Room bis zum Abschluss spielen. Alle weiteren sichtbaren Portale auf Start und Rückkehr prüfen.
+- Dauerlast und Wärme messen. 60 Bilder pro Sekunde entsprechen rund 16,7 ms pro Bild. Ohne Messung keine Leistungszusage.
+- Vor Veröffentlichung Zielpaket, Store-Bundle, Kinderdatenschutz, externe Links, Medienrechte und tatsächlich angebotene Preise prüfen. Diese Änderung veröffentlicht nichts.

@@ -135,9 +135,22 @@ class _LumoIntroTourState extends State<LumoIntroTour>
   void _speakCurrent() {
     if (!widget.speak) return;
     final step = LumoIntroTour.steps[_index];
+    final invitation = _index == 0 && _stars.length < 3
+        ? ' Wenn du magst, tipp die drei Sterne an!'
+        : '';
     unawaited(LumoVoice.instance
-        .speak('${step.title} ${step.text}')
+        .speak('${step.title} ${step.text}$invitation')
         .catchError((Object _) {}));
+  }
+
+  void _lightStar(int index) {
+    if (_stars.contains(index)) return;
+    setState(() => _stars.add(index));
+    if (_stars.length == 3 && widget.speak) {
+      unawaited(LumoVoice.instance
+          .speak('Alle drei leuchten! Jetzt können wir losziehen.')
+          .catchError((Object _) {}));
+    }
   }
 
   void _next() {
@@ -237,7 +250,7 @@ class _LumoIntroTourState extends State<LumoIntroTour>
                       key: ValueKey('intro-star-$n'),
                       tooltip: 'Stern ${n + 1}',
                       constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-                      onPressed: () => setState(() => _stars.add(n)),
+                      onPressed: () => _lightStar(n),
                       iconSize: 38,
                       color: _stars.contains(n) ? Colors.amber : Colors.white,
                       icon: Icon(_stars.contains(n)

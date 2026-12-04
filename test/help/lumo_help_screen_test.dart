@@ -179,6 +179,11 @@ void main() {
     await _settle(tester);
     expect(opened, [guide, guide]);
     await tester.runAsync(ParentLock.instance.disable);
+    final home = find.byKey(const ValueKey('help-family-home'));
+    await _reach(tester, home);
+    await tester.tap(home);
+    await _settle(tester);
+    expect(opened.last, Uri.parse('https://beispiel.invalid/'));
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }
