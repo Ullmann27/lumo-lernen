@@ -251,8 +251,8 @@
       "status": "reserved_for_boxengasse",
       "github_branch": "integration/lumo-boxengasse-2125-20261204",
       "host_parent_commit": "1e33ce2e951e1babfe182e2bb79aebc4baa30bb4",
-      "native_commit": "be5fca116a98ce5d80bb2eded22212f155c6a4fc",
-      "native_tree": "1eead8845edbaab767f712167bd9b86f4cf30e1c",
+      "native_commit": "622b73891f5249a1dbc7a84d3d768c0cac9d77e4",
+      "native_tree": "6117559d9ad9a3108061da873b909f3ab51baa9e",
       "binary_exists": false,
       "release_accepted": false
     }

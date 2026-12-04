@@ -1,6 +1,6 @@
 # LUMO 2125 · Prüfstand vom 4. Dezember
 
-**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf be5fca116a98ce5d80bb2eded22212f155c6a4fc festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
+**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf 622b73891f5249a1dbc7a84d3d768c0cac9d77e4 festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
 
 ## Was sich ausprobieren lässt
 
@@ -26,3 +26,11 @@
 - 60 Katalogaktivitäten und 134 Sachunterrichtsfragen strukturell geprüft. 40 Tests der Android-Startdiagnose bestanden.
 - Godot 4.6.3 ohne Bildausgabe. Nach Anpassung der Kameraposition 108 Garagenprüfungen und 88 Querformatprüfungen bestanden. Weitere Läufe prüften 330 sichtbare Bedienelemente und 383 Bedingungen der Streckenauswahl. Das sind keine Messungen auf einem Android-Gerät.
 - Eine ältere Quellenprüfung erwartet ausdrücklich den archivierten Stand 2af31706 und dessen R02-Dateipfade. Diese Prüfung ist auf diesem Zweig nicht erfüllt. Die aktuelle Fahrzeugdarstellung muss anhand der tatsächlich geladenen Modelle beurteilt werden.
+
+## Fahrten und Dschungelfinale
+
+Die automatisierten Godot-Fahrten durch Apex-Lagune und Tiefenrausch endeten nach je zwei Runden ohne Rücksetzung. Tiefenrausch durchlief beide Loopings und benutzte ein Item. Der Gameplay-Test zu Items und Fahrmechanik bestand 221 Prüfungen. Die Läufe verwendeten keine Android-Grafikausgabe.
+
+Die Logik- und Szenenprüfungen aller drei Escape-Räume bestanden. Beim Beenden meldete Godot noch belegte Ressourcen. Die Speichernutzung nach wiederholtem Öffnen ist auf einem Gerät zu prüfen. Cards-Durchspiel, Cards-Vorspann, Quizstudio-Rückkehr und die Flow- und Loop-Tests von Lumo Run bestanden.
+
+Im Dschungelfinale kam die Ansage bei schneller Fahrt erst 2,8 Sekunden vor dem Ziel. Sie erfolgt jetzt auf der sicheren Ausfahrt der Mine. Der isolierte Nachtest ergab 3,3 Sekunden und bestätigte das Speichern und erneute Laden des Bestzeitgeists. Streckenlänge und Ziel bleiben unverändert.
