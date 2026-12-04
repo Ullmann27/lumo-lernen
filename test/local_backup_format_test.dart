@@ -307,6 +307,9 @@ void main() {
       'lumo_treasure_p_abc.json',
       'lumo_first_run_abc.cfg',
       'lumo_world_0123456789abcdef0123456789abcdef.json',
+      'lumo_escape_abc.json',
+      'lumo_escape_lab_abc.json',
+      'lumo_escape_tower_abc.json',
       'kart_geister/Lumo-Geist_Zoey.lumogeist'
     ]) {
       expect(LocalBackupPolicy.allowsNativePath(path), true, reason: path);
