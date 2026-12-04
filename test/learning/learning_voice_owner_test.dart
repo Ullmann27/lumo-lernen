@@ -204,6 +204,18 @@ void main() {
         'Banane');
   }
 
+  testWidgets('The regular practice entry opens the correct example and returns to the same task',
+      (tester) async {
+    await open(tester, 'adaptive');
+    final before = bus.learningIdentity.value!.taskId;
+    await tap(tester, 'principle-preview');
+    expect(find.textContaining('Mein Beispiel ·'), findsOneWidget);
+    await tester.tap(find.byTooltip('Tafel schließen'));
+    await _frames(tester);
+    expect(find.textContaining('Mein Beispiel ·'), findsNothing);
+    expect(bus.learningIdentity.value!.taskId, before);
+  });
+
   for (final page in ['adaptive', 'guided']) {
     for (final action in ['stop', 'pause', 'dispose']) {
       testWidgets('$page $action cannot stop a newer voice owner',

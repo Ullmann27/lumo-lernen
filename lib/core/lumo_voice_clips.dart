@@ -62,6 +62,19 @@ class LumoVoiceClips {
         throw const FormatException('Unverified free voice catalog');
       }
       _freeClips = parseCatalog(raw);
+      // Independently generated lessons use the same verified F2 profile.
+      // An unavailable supplement must never disable the base recordings.
+      try {
+        final extra = await bundle.loadString('assets/audio/voice/lumo_free/principles.json');
+        final meta = jsonDecode(extra) as Map<String, dynamic>;
+        if (meta['variant'] == catalog['variant'] && meta['preset'] == 'F2' &&
+            meta['speaker_id'] == 1 && meta['machine_generated'] == true &&
+            meta['asset_directory'] == catalog['asset_directory']) {
+          _freeClips = {...parseCatalog(extra), ...?_freeClips};
+        }
+      } on Exception {
+        if (kDebugMode) debugPrint('[LumoVoiceClips] Keine zusätzlichen Tafelaufnahmen');
+      }
     } catch (e) {
       _freeClips = const {};
       if (kDebugMode) debugPrint('[LumoVoiceClips] kein freier Katalog: $e');
@@ -95,6 +108,7 @@ class LumoVoiceClips {
               .toList(growable: false),
           fps: fps,
           visemes: e.value['visemes'] as String?,
+          wordStarts: (e.value['wordStarts'] as List?)?.cast<int>() ?? const [],
           assetDirectory: directory,
         ),
     };
@@ -133,6 +147,7 @@ class LumoVoiceClip {
     required this.fps,
     this.assetDirectory = 'audio/voice/lumo',
     this.visemes,
+    this.wordStarts = const [],
   });
 
   final String id;
@@ -144,6 +159,11 @@ class LumoVoiceClip {
   final int fps;
   final String assetDirectory;
   final String? visemes;
+  final List<int> wordStarts;
+  int wordAt(Duration at) {
+    if (at >= duration || mouthAt(at) == 0) return -1;
+    return wordStarts.lastIndexWhere((start) => start <= at.inMilliseconds);
+  }
 
   String visemeAt(Duration position) {
     final frames = visemes;

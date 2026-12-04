@@ -1,8 +1,20 @@
 import '../learning/whole_arithmetic.dart';
+import 'principle_lesson.dart';
 
 /// One moving ten-frame. Full tens outside the frame stay visible as a label.
 /// No grades or persistent profile here. The original exercise owns assessment.
-class BridgeRehearsal {
+class BridgeRehearsal implements PrincipleLesson {
+  @override
+  String get topic => 'Über den Zehner';
+  @override
+  int target(int step) => step == 0 ? first : rest;
+  @override
+  List<int> choices(int step) => List.generate(amount, (i) => i + 1);
+  @override
+  String label(int step, int choice) => '$choice';
+  @override
+  String get handoff =>
+      'Das passt! Du hast $amount in $first und $rest zerlegt. Rechne jetzt $ten ${minus ? "minus" : "plus"} $rest. Trag dein Ergebnis bei deiner Aufgabe ein.';
   const BridgeRehearsal._(this.start, this.amount, this.minus);
   final int start, amount;
   final bool minus;
@@ -30,10 +42,12 @@ class BridgeRehearsal {
   int get ten => minus ? base : base + 10;
   int get result => minus ? start - amount : start + amount;
   String get sign => minus ? '−' : '+';
+  @override
   String get expression => '$start $sign $amount';
 
   // Prefer a different gap as well as a different result. Keep the same
   // operation and decade, including at the edges of the hundred chart.
+  @override
   BridgeRehearsal get example {
     for (final delta in [-1, 1, -2, 2]) {
       final candidate = read(
@@ -46,6 +60,7 @@ class BridgeRehearsal {
     return BridgeRehearsal._(start, amount + 1, minus);
   }
 
+  @override
   String line(int phase) => switch (phase) {
         0 =>
           'Ich zeige dir eine ähnliche Aufgabe. Wir starten bei $start und rechnen ${minus ? "minus" : "plus"} $amount. Unser Zwischenstopp ist $ten.',
@@ -56,10 +71,12 @@ class BridgeRehearsal {
           'Von $amount habe ich schon $first benutzt. Es bleiben $rest. $ten ${minus ? "minus" : "plus"} $rest ist $result.',
       };
 
+  @override
   String ask(int phase) => phase == 0
       ? 'Jetzt du! Wie viele musst du ${minus ? "wegnehmen" : "dazulegen"}, um von $start auf $ten zu kommen?'
       : 'Du bist bei $ten. Von $amount hast du schon $first benutzt. Wie viele bleiben für den zweiten Schritt?';
 
+  @override
   String repair(int phase, int n, int attempts) {
     final target = phase == 0 ? first : rest;
     final clue = phase == 0

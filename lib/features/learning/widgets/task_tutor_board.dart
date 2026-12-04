@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/lumo_voice.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../widgets/baby_tutor/lesson_presenter.dart';
-import '../../../domain/tutoring/bridge_rehearsal.dart';
+import 'principle_material.dart';
 import 'bridge_coach.dart';
 import 'interactive_task_workspace.dart';
 
@@ -280,6 +280,8 @@ class TaskTutorBoard extends StatelessWidget {
     required this.task,
     required this.frame,
     this.hintMethod,
+    this.startLesson = false,
+    this.lastWrong,
     this.onModelSpeech,
     this.onStopModel,
     this.sharedHint = false,
@@ -296,6 +298,8 @@ class TaskTutorBoard extends StatelessWidget {
   final TaskInstance task;
   final Future<void> Function(String, bool)? onModelSpeech;
   final VoidCallback? onStopModel;
+  final bool startLesson;
+  final int? lastWrong;
   final String? hintMethod;
   final bool sharedHint;
   final ValueChanged<TutorQuestion>? onQuestion;
@@ -310,11 +314,16 @@ class TaskTutorBoard extends StatelessWidget {
   Widget _actor(double size, [String? cue, bool success = false]) {
     final text = cue ?? frame.instruction;
     return LessonPresenter(
-      size: size, height: size * 1.25, voice: voice,
+      size: size,
+      height: size * 1.25,
+      voice: voice,
       ownedText: () => ownsVoice(text) ? text : null,
-      beat: Object.hash(text, frame.focus), quiet: quiet,
+      beat: Object.hash(text, frame.focus),
+      quiet: quiet,
       entrance: onQuestion == null,
-      pointing: cue != null || frame.items.length > 1 || frame.objectId != 'learning-task',
+      pointing: cue != null ||
+          frame.items.length > 1 ||
+          frame.objectId != 'learning-task',
       outcome: success ? true : null,
     );
   }
@@ -386,8 +395,8 @@ class TaskTutorBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final window = onQuestion != null;
-    final rehearsal = window && task.subject == LearningSubject.mathematik && onModelSpeech != null && onStopModel != null
-        ? BridgeRehearsal.read(task.prompt, '${task.correctAnswer}')
+    final rehearsal = window && onModelSpeech != null && onStopModel != null
+        ? lessonFor(task, previous: lastWrong)
         : null;
     final phone = MediaQuery.sizeOf(context);
     final landscape =
@@ -517,16 +526,20 @@ class TaskTutorBoard extends StatelessWidget {
         header,
         if (window)
           Flexible(
-            child: rehearsal == null ? material : BridgeCoach(
-              key: ValueKey(task.taskInstanceId),
-              task: rehearsal,
-              normal: material,
-              actor: (size, text, success) => _actor(size, text, success),
-              say: onModelSpeech!,
-              stop: onStopModel!,
-              close: onClose,
-              quiet: quiet,
-            ),
+            child: rehearsal == null
+                ? material
+                : BridgeCoach(
+                    key: ValueKey(task.taskInstanceId),
+                    task: rehearsal,
+                    startNow: startLesson,
+                    normal: material,
+                    actor: (size, text, success) => _actor(size, text, success),
+                    voice:voice,ownsVoice:ownsVoice,
+                    say: onModelSpeech!,
+                    stop: onStopModel!,
+                    close: onClose,
+                    quiet: quiet,
+                  ),
           )
         else
           Padding(padding: const EdgeInsets.all(14), child: material),

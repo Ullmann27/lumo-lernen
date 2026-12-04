@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../fox/lumo_animated_fox.dart';
 import 'baby_tutor_audio.dart';
+import 'board_rig.dart';
 import 'baby_tutor_motion.dart';
 import 'baby_tutor_stage.dart';
 
@@ -21,6 +22,7 @@ class BabyTutorMesh {
   int get vertexCount => xyz.length ~/ 3;
   final Float32List uvs;
   final String? texturePath;
+  BoardRig? rig;
   ui.Image? texture;
   ui.ImageShader? shader;
 
@@ -46,6 +48,14 @@ class BabyTutorMesh {
           } on Exception {
             /* The mesh's original per-face colors remain available. */
           }
+        }
+        try {
+          final skin=await BabyTutorMotion.load('motion');
+          if(skin.vertices==mesh.vertexCount&&skin.joints==27){
+            mesh.rig=BoardRig(skin,mesh.xyz,mesh.faces);
+          }
+        } on Exception {
+          // The authored poses remain available without the optional skin.
         }
         return mesh;
       });
@@ -411,6 +421,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       if (_quiet) {
         _blend.value = 1;
       } else {
+        // Close gently between sentences, but reach short consonants in time.
+        _blend.duration=Duration(milliseconds:widget.mouth=='rest'?110:widget.mouth=='M'?48:72);
         _blend.forward(from: 0);
       }
     }
@@ -653,7 +665,9 @@ class BabyTutorMeshPainter extends CustomPainter {
     if (pointing > 0) {
       final arm = c >= 0 ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
-      if (mesh.morphs.containsKey(stops[1])) {
+      if(mesh.rig!=null){
+        mesh.rig!.pose(xyz,pointing,attention,c>=0);
+      }else if (mesh.morphs.containsKey(stops[1])) {
         // A quartic Bézier through the authored paw poses keeps velocity
         // continuous at quarter turns. The rest pose contributes no delta.
         final t = pointing, u = 1 - t;
@@ -665,7 +679,7 @@ class BabyTutorMeshPainter extends CustomPainter {
         morph(arm, pointing);
       }
       morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .94 * attention);
-      morph(c >= 0 ? 'turnRight' : 'turnLeft', .38 * attention);
+      if(mesh.rig==null)morph(c >= 0 ? 'turnRight' : 'turnLeft', .38 * attention);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -723,6 +737,7 @@ class BabyTutorMeshPainter extends CustomPainter {
     final indices = <int>[];
     final depth = Float32List(faces.length ~/ 4);
     for (var t = 0; t < faces.length; t += 4) {
+      if(pointing>.08 && (mesh.rig?.seams.contains(t)??false))continue;
       final a = faces[t], b = faces[t + 1], d = faces[t + 2];
       if ((sx[b] - sx[a]) * (sy[d] - sy[a]) -
               (sy[b] - sy[a]) * (sx[d] - sx[a]) >=

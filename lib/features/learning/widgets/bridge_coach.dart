@@ -1,4 +1,8 @@
 import 'dart:async';
+import '../../../core/lumo_voice.dart';
+import '../../../core/lumo_voice_clips.dart';
+import '../../../domain/tutoring/principle_lesson.dart';
+import 'principle_material.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/tutoring/bridge_rehearsal.dart';
 
@@ -8,6 +12,9 @@ class BridgeCoach extends StatefulWidget {
   const BridgeCoach({
     super.key,
     required this.task,
+    this.startNow = false,
+    this.voice,
+    this.ownsVoice,
     required this.normal,
     required this.actor,
     required this.say,
@@ -15,7 +22,10 @@ class BridgeCoach extends StatefulWidget {
     required this.close,
     required this.quiet,
   });
-  final BridgeRehearsal task;
+  final PrincipleLesson task;
+  final bool startNow;
+  final LumoVoice? voice;
+  final bool Function(String)? ownsVoice;
   final Widget normal;
   final Widget Function(double, String, bool) actor;
   final Future<void> Function(String, bool) say;
@@ -32,6 +42,11 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    if (widget.startNow) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && phase < 0) play(0);
+      });
+    }
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -104,17 +119,45 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
     widget.say(text, false);
   }
 
+  Widget caption() {
+    final voice = widget.voice;
+    if (voice == null || widget.quiet) return Text(words);
+    final tokens = words.split(' ');
+    return AnimatedBuilder(
+        animation: Listenable.merge(
+            [voice.playbackPosition, voice.mediaAudibility, voice.status]),
+        builder: (_, child) {
+          final clip = LumoVoiceClips.freeLookup(words);
+          if (clip == null ||
+              clip.wordStarts.length != tokens.length ||
+              !voice.mediaAudible ||
+              voice.identity != LumoVoiceIdentity.freeOffline ||
+              widget.ownsVoice?.call(words) != true) {
+            return Text(words);
+          }
+          final active = clip.wordAt(voice.mediaPosition);
+          return Text.rich(TextSpan(children: [
+            for (int i = 0; i < tokens.length; i++)
+              TextSpan(
+                  text: tokens[i] + (i + 1 == tokens.length ? '' : ' '),
+                  style: i == active
+                      ? const TextStyle(
+                          color: Color(0xffffde83),
+                          decoration: TextDecoration.underline,
+                          decorationColor: Color(0xffffde83))
+                      : null)
+          ]));
+        });
+  }
+
   void choose(int n) {
     final t = widget.task;
-    if (n != (phase == 3 ? t.first : t.rest)) {
+    if (n != t.target(phase - 3)) {
       show(phase, t.repair(phase - 3, n, tries + 1), errors: tries + 1);
     } else if (phase == 3) {
       show(4, 'Genau! ${t.ask(1)}');
     } else {
-      show(
-        5,
-        'Das passt! Du hast ${t.amount} in ${t.first} und ${t.rest} zerlegt. Rechne jetzt ${t.ten} ${t.minus ? "minus" : "plus"} ${t.rest}. Trag dein Ergebnis bei deiner Aufgabe ein.',
-      );
+      show(5, t.handoff);
     }
   }
 
@@ -135,13 +178,15 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
     }
     final demo = phase < 3, t = demo ? task.example : task;
     final step = demo ? phase : phase - 3;
-    final current = step == 0
-        ? t.expression
-        : step == 1
-            ? '${t.ten} ${t.sign} ${t.rest}'
-            : demo
-                ? '${t.expression} = ${t.result}'
-                : '${t.ten} ${t.sign} ${t.rest} = ?';
+    final current = t is! BridgeRehearsal
+        ? ""
+        : step == 0
+            ? t.expression
+            : step == 1
+                ? '${t.ten} ${t.sign} ${t.rest}'
+                : demo
+                    ? '${t.expression} = ${t.result}'
+                    : '${t.ten} ${t.sign} ${t.rest} = ?';
     return SingleChildScrollView(
       controller: scroll,
       primary: false,
@@ -177,20 +222,32 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                   Expanded(
                     child: Column(
                       children: [
-                        Text(
-                          !demo && step == 1 ? '${t.ten} ${t.sign} ?' : current,
-                          style: const TextStyle(
-                            fontSize: 23,
-                            fontWeight: FontWeight.bold,
+                        if (t is BridgeRehearsal)
+                          Text(
+                            !demo && step == 1
+                                ? '${t.ten} ${t.sign} ?'
+                                : current,
+                            style: const TextStyle(
+                              fontSize: 23,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
-                        _Balls(
-                          key: ValueKey(demo),
-                          t: t,
-                          step: step,
-                          help: tries,
-                          quiet: widget.quiet,
-                        ),
+                        if (t is! BridgeRehearsal)
+                          PrincipleMaterial(
+                              key: ValueKey(demo),
+                              lesson: t,
+                              demo: demo,
+                              step: step,
+                              help: tries,
+                              quiet: widget.quiet)
+                        else
+                          _Balls(
+                            key: ValueKey(demo),
+                            t: t,
+                            step: step,
+                            help: tries,
+                            quiet: widget.quiet,
+                          ),
                       ],
                     ),
                   ),
@@ -203,7 +260,11 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                 decoration: BoxDecoration(
                     color: const Color(0xff24504e),
                     borderRadius: BorderRadius.circular(14)),
-                child: Semantics(liveRegion: true, child: Text(words))),
+                child: Semantics(
+                    liveRegion: true,
+                    label: words,
+                    excludeSemantics: true,
+                    child: caption())),
             const SizedBox(height: 10),
             if (demo)
               FilledButton(
@@ -218,7 +279,7 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                 spacing: 5,
                 runSpacing: 5,
                 children: [
-                  for (int n = 1; n <= t.amount; n++)
+                  for (final n in t.choices(step))
                     FilledButton(
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(48, 48),
@@ -231,7 +292,7 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                         padding: EdgeInsets.zero,
                       ),
                       onPressed: () => choose(n),
-                      child: Text('$n'),
+                      child: Text(t.label(step, n)),
                     ),
                 ],
               )

@@ -75,7 +75,7 @@ class LessonPresenter extends StatelessWidget {
                   ? 'rest'
                   : clip?.visemes != null
                       ? clip!.visemeAt(voice!.mediaPosition)
-                      : TutorAct.mouthFor(voice!.clipMouth.value),
+                      : voice!.estimatedMouth ?? TutorAct.mouthFor(voice!.clipMouth.value),
               quiet: quiet || MediaQuery.disableAnimationsOf(context),
             );
           },
