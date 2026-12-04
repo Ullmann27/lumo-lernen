@@ -214,7 +214,9 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
 
     if (awaitingNumber) {
       final n = parseNumber(input);
-      if (n != null) return LumoCallIntent(LumoCallIntentKind.answer, number: n);
+      if (n != null) {
+        return LumoCallIntent(LumoCallIntentKind.answer, number: n);
+      }
       return const LumoCallIntent(LumoCallIntentKind.unclear,
           reply: 'Ich habe keine Zahl gehört. Tippe eine Antwortkarte an.');
     }

@@ -93,7 +93,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       widget.repository ?? LumoCallPolicyRepository();
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
   late final int _generation = widget.appState.profileGeneration;
-  late final String _student = widget.appState.studentId;
+  String _student = '';
 
   _Stage _stage = _Stage.gate;
   LumoCallParentPolicy _policy = const LumoCallParentPolicy();
@@ -137,6 +137,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Future<void> _loadPolicy() async {
+    if (_student.isEmpty) {
+      final owner = await widget.appState.captureLearningProfile();
+      _student = owner.studentId;
+    }
     final policy = await _repo.load(_student);
     final used = await _repo.usedToday(_student);
     if (!mounted || _session.ended) return;

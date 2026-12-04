@@ -555,8 +555,13 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   key: const ValueKey('lumo-call-parent-settings'),
                   style:
                       FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-                  onPressed: () => showLumoCallParentSheet(context,
-                      widget.appState.studentId, LumoCallPolicyRepository()),
+                  onPressed: () async {
+                    final owner =
+                        await widget.appState.captureLearningProfile();
+                    if (!context.mounted) return;
+                    await showLumoCallParentSheet(
+                        context, owner.studentId, LumoCallPolicyRepository());
+                  },
                   icon: const Icon(Icons.support_agent_rounded),
                   label: const Text('LUMO anrufen: Freigabe und Zeitlimit'),
                 ),
