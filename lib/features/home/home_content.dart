@@ -10,6 +10,7 @@ import 'widgets/lumo_subject_showcase_card.dart';
 import 'widgets/lumo_home_hero.dart';
 import 'widgets/lumo_subject_register.dart';
 import '../help/lumo_help_screen.dart';
+import '../tutoring/lumo_call_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import '../teacher_demo/demo_pin_dialog.dart';
 import '../teacher_demo/teacher_demo_screen.dart';
@@ -307,6 +308,27 @@ class HomeContent extends StatelessWidget {
                             child: actions[i],
                           ),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButtonTheme(
+                        data: FilledButtonThemeData(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF142B4A),
+                            foregroundColor: const Color(0xFFD8FFF7),
+                            minimumSize: const Size.fromHeight(48),
+                            side: const BorderSide(color: Color(0xFF5DCAC0)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                        ),
+                        child: LumoCallButton(
+                          appState: appState,
+                          compact: false,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 8),
                     // Schul-Demo 24.11.2026: Fächer als klare Register direkt unter Lernen/Spielen.
