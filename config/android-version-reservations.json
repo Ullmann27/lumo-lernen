@@ -215,6 +215,16 @@
       "native_tree": "230ea57cf1b1679fec15bcd70240c6522e66c1d2",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2122",
+      "status": "reserved_for_scroll_rotation_fixes_and_kart_race_flow",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "bd2ea3bb0f1ad8235320c9c8d83e39fa3d249a05",
+      "native_commit": "4bdc2b17faec435106006ed1a1c914d7ec27119a",
+      "native_tree": "052168343c73f4f94484414865d4bddb16121948",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
