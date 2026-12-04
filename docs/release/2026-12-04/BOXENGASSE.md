@@ -1,6 +1,6 @@
 # LUMO 2125 · Prüfstand vom 4. Dezember
 
-**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf 622b73891f5249a1dbc7a84d3d768c0cac9d77e4 festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
+**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf 8b761dc97869df0d405e3347852c96528c6a7509 festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
 
 ## Was sich ausprobieren lässt
 
@@ -34,3 +34,7 @@ Die automatisierten Godot-Fahrten durch Apex-Lagune und Tiefenrausch endeten nac
 Die Logik- und Szenenprüfungen aller drei Escape-Räume bestanden. Beim Beenden meldete Godot noch belegte Ressourcen. Die Speichernutzung nach wiederholtem Öffnen ist auf einem Gerät zu prüfen. Cards-Durchspiel, Cards-Vorspann, Quizstudio-Rückkehr und die Flow- und Loop-Tests von Lumo Run bestanden.
 
 Im Dschungelfinale kam die Ansage bei schneller Fahrt erst 2,8 Sekunden vor dem Ziel. Sie erfolgt jetzt auf der sicheren Ausfahrt der Mine. Der isolierte Nachtest ergab 3,3 Sekunden und bestätigte das Speichern und erneute Laden des Bestzeitgeists. Streckenlänge und Ziel bleiben unverändert.
+
+## Nachprüfung der Strecken
+
+Godot 4.6.3 ohne Grafik. Alle 137 Finale-Prüfungen nach Korrektur der Sprungplanung und eindeutiger Benennung der Landemarken bestanden. Die Lichttore in Zauberwald und Bergwelt wurden auf Treffer, Verfehlen und Rundenwechsel geprüft. Im simulierten Rennen bestanden 42 Prüfungen auf beiden Strecken. Längste gemessene Pause zwischen Ereignissen 3,9 bzw. 5,5 Sekunden. Gerätetest und Grafikabnahme stehen aus.
