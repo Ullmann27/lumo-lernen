@@ -45,7 +45,7 @@ ISSUE_PATTERNS = {
 # tatsächlich beobachtete Labels enthalten Titel und Untertitel mit Zeilenumbruch.
 # Szenen laut Whitelist in tools/auto_install/MainActivity.kt (launch3D):
 # kart jump run puzzle build settlement rhythm treasure learning cards
-# connect_four games memory quiz chess skypost world stars.
+# connect_four games memory quiz chess skypost world stars escape.
 PLAN = (
     ('run', 'run', 'ui', 'Lumo Lauf', 'Spring. Laufe. Sei mutig!'),
     ('quiz', 'quiz', 'ui', 'Wer wird Lumo-Meister?', '20 Fragen · 3 Joker · bis 5.000 Sterne'),
@@ -55,6 +55,8 @@ PLAN = (
     ('kart', 'kart', 'ui', 'Lumo Kart', 'Fahre mit Lumo um die Wette!'),
     ('stars', 'stars', 'ui', 'Lumo Sternenjagd',
      'Drei Wellen, Sterne fangen und Bestzeit verbessern'),
+    ('escape', 'escape', 'ui', 'Lumos Escape Room',
+     'Drei Zauberräume, Rätsel lösen, Baby-Lumo befreien'),
     ('cards', 'cards', 'ui', 'Lumo Karten', 'Sammeln. Spielen. Staunen!'),
     ('world', 'world', 'ui', 'Lumo World', 'Dein Dorf, deine Freunde und neue Abenteuer'),
     ('puzzle', 'puzzle', 'ui', 'Puzzle', 'Stück für Stück die Welt entdecken!'),
