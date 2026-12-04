@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/lumo_voice.dart';
-import '../../../core/lumo_voice_clips.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
-import '../../../widgets/baby_tutor/baby_tutor_audio.dart';
-import '../../../widgets/baby_tutor/baby_tutor_mesh.dart';
-import '../../../widgets/baby_tutor/baby_tutor_stage.dart';
+import '../../../widgets/baby_tutor/lesson_presenter.dart';
+import 'principle_material.dart';
+import 'bridge_coach.dart';
 import 'interactive_task_workspace.dart';
 
 enum TutorQuestion {
@@ -281,6 +280,10 @@ class TaskTutorBoard extends StatelessWidget {
     required this.task,
     required this.frame,
     this.hintMethod,
+    this.startLesson = false,
+    this.lastWrong,
+    this.onModelSpeech,
+    this.onStopModel,
     this.sharedHint = false,
     this.onQuestion,
     this.question,
@@ -293,6 +296,10 @@ class TaskTutorBoard extends StatelessWidget {
     required this.onClose,
   });
   final TaskInstance task;
+  final Future<void> Function(String, bool)? onModelSpeech;
+  final VoidCallback? onStopModel;
+  final bool startLesson;
+  final int? lastWrong;
   final String? hintMethod;
   final bool sharedHint;
   final ValueChanged<TutorQuestion>? onQuestion;
@@ -304,52 +311,22 @@ class TaskTutorBoard extends StatelessWidget {
   final bool Function(String text) ownsVoice;
   final VoidCallback onRepeat, onNext, onClose;
 
-  Widget _actor(double size) => SizedBox(
-        width: size,
-        child: AnimatedBuilder(
-          animation: Listenable.merge([
-            if (voice != null) ...[
-              voice!.playbackPosition,
-              voice!.clipMouth,
-              voice!.status,
-              voice!.mediaAudibility,
-            ],
-          ]),
-          builder: (context, _) {
-            final speaking = voice != null &&
-                voice!.status.value == VoiceStatus.speaking &&
-                voice!.mediaAudible &&
-                ownsVoice(frame.instruction);
-            final clip =
-                speaking && voice!.identity == LumoVoiceIdentity.freeOffline
-                    ? LumoVoiceClips.freeLookup(frame.instruction)
-                    : null;
-            // Lumo walks to the board, waves, explains with
-            // his hands and shows the marked part. Each new
-            // hint starts a fresh gesture.
-            return BabyTutorModelView(
-              height: size * 1.25,
-              closeUp: true,
-              interactive: false,
-              act: TutorAct(
-                speaking: speaking,
-                entrance: onQuestion == null,
-                pointing:
-                    frame.items.length > 1 || frame.objectId != 'learning-task',
-                beat: Object.hash(frame.instruction, frame.focus),
-              ),
-              line: TutorLine.bridge,
-              marked: true,
-              mouth: !speaking
-                  ? 'rest'
-                  : clip?.visemes != null
-                      ? clip!.visemeAt(voice!.mediaPosition)
-                      : TutorAct.mouthFor(voice!.clipMouth.value),
-              quiet: quiet,
-            );
-          },
-        ),
-      );
+  Widget _actor(double size, [String? cue, bool success = false]) {
+    final text = cue ?? frame.instruction;
+    return LessonPresenter(
+      size: size,
+      height: size * 1.25,
+      voice: voice,
+      ownedText: () => ownsVoice(text) ? text : null,
+      beat: Object.hash(text, frame.focus),
+      quiet: quiet,
+      entrance: onQuestion == null,
+      pointing: cue != null ||
+          frame.items.length > 1 ||
+          frame.objectId != 'learning-task',
+      outcome: success ? true : null,
+    );
+  }
 
   Widget _targets() => Wrap(
         spacing: 5,
@@ -418,6 +395,9 @@ class TaskTutorBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final window = onQuestion != null;
+    final rehearsal = window && onModelSpeech != null && onStopModel != null
+        ? lessonFor(task, previous: lastWrong)
+        : null;
     final phone = MediaQuery.sizeOf(context);
     final landscape =
         window && phone.height < 500 && phone.width > phone.height;
@@ -545,7 +525,22 @@ class TaskTutorBoard extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         header,
         if (window)
-          Flexible(child: material)
+          Flexible(
+            child: rehearsal == null
+                ? material
+                : BridgeCoach(
+                    key: ValueKey(task.taskInstanceId),
+                    task: rehearsal,
+                    startNow: startLesson,
+                    normal: material,
+                    actor: (size, text, success) => _actor(size, text, success),
+                    voice:voice,ownsVoice:ownsVoice,
+                    say: onModelSpeech!,
+                    stop: onStopModel!,
+                    close: onClose,
+                    quiet: quiet,
+                  ),
+          )
         else
           Padding(padding: const EdgeInsets.all(14), child: material),
       ]),

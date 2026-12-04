@@ -1,0 +1,26 @@
+{
+  "model": "eleven_v4",
+  "voiceId": "AVYJxaX5Uon5HKPfdVo9",
+  "languageCode": "de",
+  "websiteTask": "87fb28ec-0513-434b-bb58-51b0c7681454",
+  "recordings": [
+    "c4b8dcc5-8d75-4273-9b74-76992e77a2d7",
+    "3be6bd1a-9927-46fc-991d-fd27dd29b4ae",
+    "2d664095-5780-45ac-87bd-058876d18de9",
+    "c29011c0-9284-415b-b4ab-e9d976852e98",
+    "c3856adc-794a-4e17-a035-347648cf7cb9",
+    "4182d94f-d411-4907-8f0f-9486e801497c",
+    "78385b7b-8ee1-4c71-afb6-9c4374f45d2e",
+    "87dbbb3b-29d6-4e87-9bcc-aac56e8f38d6"
+  ],
+  "counts": [
+    22,
+    22,
+    17,
+    36,
+    45,
+    49,
+    42,
+    15
+  ]
+}

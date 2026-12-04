@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/lumo_speech_readiness.dart';
 import '../../core/lumo_voice.dart';
+import '../../core/lumo_voice_clips.dart';
 
 class LumoVoiceDiagnosticsCard extends StatefulWidget {
   const LumoVoiceDiagnosticsCard({super.key, required this.serverUrl});
@@ -33,7 +34,10 @@ class _DiagnosticsState extends State<LumoVoiceDiagnosticsCard> {
     }
     final voice = LumoVoice.instance;
     final String readiness;
-    if (voice.identity == LumoVoiceIdentity.freeOffline) {
+    if (LumoVoiceClips.website) {
+      await LumoVoiceClips.ensureFreeLoaded();
+      readiness = 'LUMO Website · ${LumoVoiceClips.freeCount} lokale Aufnahmen. Keine automatische Ersatzstimme.';
+    } else if (voice.identity == LumoVoiceIdentity.freeOffline) {
       final available = await voice.localSpeechAvailable();
       readiness = available
           ? 'Das lokale Lumo-Sprachmodell ist in dieser Android-Version enthalten. '

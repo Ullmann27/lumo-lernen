@@ -77,6 +77,7 @@ import 'widgets/lumo_place_value_workshop.dart';
 import 'widgets/lumo_learning_scene_card.dart';
 import 'widgets/interactive_task_workspace.dart';
 import 'widgets/task_tutor_board.dart';
+import 'widgets/principle_material.dart';
 import 'nextgen/learning_coach_binding.dart';
 import '../../domain/learning_intelligence/lesson_scene_engine.dart';
 import '../../domain/learning_intelligence/lumo_intelligence_engine.dart';
@@ -170,7 +171,9 @@ class _LearningContentState extends State<LearningContent>
   TutorQuestion? _boardQuestion;
   bool get _inBoardWindow => _boardOpen && _windowTask == _taskInstance.taskInstanceId;
 
-  void _openBoardWindow() {
+  bool _startLesson = false;
+  void _openBoardWindow({bool lesson = false}) {
+    _startLesson = lesson;
     _windowTask = _taskInstance.taskInstanceId;
     _boardQuestion = null;
     _coach.request(LumoLearningAction.hint);
@@ -1451,7 +1454,7 @@ class _LearningContentState extends State<LearningContent>
     });
     if (priorInstruction == null) _bringBoardIntoView();
     final instruction = _boardFrame.instruction;
-    if (widget.appState.state.settings.voiceEnabled) {
+    if (widget.appState.state.settings.voiceEnabled && !(_inBoardWindow && _startLesson)) {
       unawaited(_speakTutorHint(instruction));
     }
     LumoCompanionRequests.instance
@@ -1464,11 +1467,13 @@ class _LearningContentState extends State<LearningContent>
       // Stufe 1 zeigt auf die Rechnung, Stufe 2 auf die Darstellung (Bild,
       // Zehnerfeld …), die erklärt, ohne die Lösung zu verraten. Ist dort
       // kein Platz, zeigt Lumo wieder auf die Rechnung.
-      if (!_inBoardWindow) _stage.helpAt(
+      if (!_inBoardWindow) {
+        _stage.helpAt(
           _activeObjectId == null && _requestedHelpLevel == 2
               ? 'task-workspace'
               : _stageTargetFor(_activeObjectId),
           hint);
+      }
       if (_cloudHelpAllowed) unawaited(_askAiTutor());
     });
     LumoCompanionRequests.instance.recordLearningEvent(
@@ -2225,6 +2230,12 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     final recorded = LumoVoiceClips.freeLookup(text) != null;
+    if (!recorded && LumoVoiceClips.website) {
+      if (!automatic && explainAvailability) {
+        _showTutorSpeechNotice('Für diesen Text gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst ihn mitlesen.');
+      }
+      return;
+    }
     if (!recorded && !settings.localVoiceLicenseAccepted) {
       // Automatic reading of a task stays silent instead of announcing a
       // tip that nobody asked for; the read-aloud button explains why.
@@ -3875,6 +3886,16 @@ class _LearningContentState extends State<LearningContent>
           onNext: _requestTaskHelp,
           onClose: _closeBoard,
           workspace: window ? _workspace : null,
+          startLesson: _startLesson,
+          lastWrong: int.tryParse((_lastGivenAnswer ?? '').trim()),
+          onModelSpeech: window ? (text, slow) async {
+            if (!_inBoardWindow || !_allowHelp || _answered) return;
+            await _speakTutorHint(text, slower: slow, explainAvailability: slow);
+          } : null,
+          onStopModel: () {
+            _startLesson = false;
+            unawaited(_cancelCoachMedia(rebuild: false, discardCandidate: false));
+          },
           onQuestion: window ? _chooseBoardQuestion : null,
           question: _boardQuestion,
         );
@@ -4232,6 +4253,19 @@ class _LearningContentState extends State<LearningContent>
                               ),
                             ),
                           ],
+                          if (_allowHelp && !_answered && !window && !_sessionFinished)
+                            if (lessonFor(_taskInstance) case final lesson?)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 6),
+                                child: FilledButton.icon(
+                                  key: const ValueKey('principle-preview'),
+                                  onPressed: () => _openBoardWindow(lesson: true),
+                                  icon: const Icon(Icons.play_circle_outline),
+                                  label: Text(_wrongCount > 0
+                                      ? 'Mit LUMO an der Tafel üben'
+                                      : 'LUMO erklärt · ${lesson.topic}'),
+                                ),
+                              ),
                           if (_isTwin && !_answered) ...[
                             const SizedBox(height: 12),
                             const LumoTwinTaskBanner(),

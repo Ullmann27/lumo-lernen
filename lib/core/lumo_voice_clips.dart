@@ -16,6 +16,42 @@ class LumoVoiceClips {
   static const String freeCatalogAsset =
       'assets/audio/voice/lumo_free/catalog.json';
 
+  static bool _website = false;
+  static bool get website => _website;
+
+  // Select before startup. A missing clip must never change LUMO's voice.
+  static void useWebsiteVoice() {
+    if (_website) return;
+    _website = true;
+    _freeClips = null;
+    _freeLoading = null;
+  }
+
+  static Future<void> _loadWebsite(AssetBundle bundle) async {
+    final result = <String, LumoVoiceClip>{};
+    for (final name in ['website', 'website_lessons']) {
+      try {
+        final raw =
+            await bundle.loadString('assets/audio/voice/lumo_free/$name.json');
+        final data = jsonDecode(raw) as Map<String, dynamic>;
+        if (data['variant'] != 'lumo-website-de-v1' ||
+            data['model'] != 'eleven_v4' ||
+            data['voice_id'] != 'AVYJxaX5Uon5HKPfdVo9' ||
+            data['language'] != 'de' ||
+            data['asset_directory'] != 'audio/voice/lumo_free') {
+          continue;
+        }
+        final parsed = parseCatalog(raw);
+        if (parsed.values.every((c) => c.id.startsWith('web_'))) {
+          result.addAll(parsed);
+        }
+      } catch (e) {
+        if (kDebugMode) debugPrint('LUMO Website $name: $e');
+      }
+    }
+    _freeClips = result;
+  }
+
   static Map<String, LumoVoiceClip>? _clips;
   static Map<String, String> _aliases = const {};
   static Future<void>? _loading;
@@ -48,7 +84,9 @@ class LumoVoiceClips {
   }
 
   static Future<void> ensureFreeLoaded([AssetBundle? bundle]) =>
-      _freeLoading ??= _loadFree(bundle ?? rootBundle);
+      _freeLoading ??= website
+          ? _loadWebsite(bundle ?? rootBundle)
+          : _loadFree(bundle ?? rootBundle);
 
   static Future<void> _loadFree(AssetBundle bundle) async {
     try {
@@ -62,6 +100,24 @@ class LumoVoiceClips {
         throw const FormatException('Unverified free voice catalog');
       }
       _freeClips = parseCatalog(raw);
+      // Independently generated lessons use the same verified F2 profile.
+      // An unavailable supplement must never disable the base recordings.
+      try {
+        final extra = await bundle
+            .loadString('assets/audio/voice/lumo_free/principles.json');
+        final meta = jsonDecode(extra) as Map<String, dynamic>;
+        if (meta['variant'] == catalog['variant'] &&
+            meta['preset'] == 'F2' &&
+            meta['speaker_id'] == 1 &&
+            meta['machine_generated'] == true &&
+            meta['asset_directory'] == catalog['asset_directory']) {
+          _freeClips = {...parseCatalog(extra), ...?_freeClips};
+        }
+      } on Exception {
+        if (kDebugMode) {
+          debugPrint('[LumoVoiceClips] Keine zusätzlichen Tafelaufnahmen');
+        }
+      }
     } catch (e) {
       _freeClips = const {};
       if (kDebugMode) debugPrint('[LumoVoiceClips] kein freier Katalog: $e');
@@ -95,6 +151,7 @@ class LumoVoiceClips {
               .toList(growable: false),
           fps: fps,
           visemes: e.value['visemes'] as String?,
+          wordStarts: (e.value['wordStarts'] as List?)?.cast<int>() ?? const [],
           assetDirectory: directory,
         ),
     };
@@ -133,6 +190,7 @@ class LumoVoiceClip {
     required this.fps,
     this.assetDirectory = 'audio/voice/lumo',
     this.visemes,
+    this.wordStarts = const [],
   });
 
   final String id;
@@ -144,11 +202,18 @@ class LumoVoiceClip {
   final int fps;
   final String assetDirectory;
   final String? visemes;
+  final List<int> wordStarts;
+  int wordAt(Duration at) {
+    if (at >= duration || mouthAt(at) == 0) return -1;
+    return wordStarts.lastIndexWhere((start) => start <= at.inMilliseconds);
+  }
 
   String visemeAt(Duration position) {
     final frames = visemes;
     final i = position.inMilliseconds * fps ~/ 1000;
-    if (frames == null || i < 0 || i >= frames.length || mouthAt(position) == 0) return 'rest';
+    if (frames == null || i < 0 || i >= frames.length || mouthAt(position) == 0) {
+      return 'rest';
+    }
     return frames[i] == 'X' ? 'rest' : frames[i];
   }
 

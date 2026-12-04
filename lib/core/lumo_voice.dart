@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
@@ -11,8 +10,9 @@ import 'lumo_offline_voice_client.dart';
 import 'lumo_voice_clips.dart';
 import 'lumo_voice_policy.dart';
 import 'lumo_wav_audio.dart';
+import 'tutor_mouth_track.dart';
 
-/// Default: Lumo Frei, German F2, local clips and local Android synthesis.
+/// The app selects the recorded website voice before startup.
 /// The earlier Sulafat recordings and their explicitly selected legacy path
 /// are preserved, but never mixed into the free voice or called as a fallback.
 /// Keine Android-TTS-Stimme, kein heimlicher Ersatz bei Netzfehlern.
@@ -55,6 +55,8 @@ class LumoVoice {
   Timer? _mouthTicker;
   Stopwatch? _playbackWatch;
   Duration _playbackMax = Duration.zero;
+  TutorMouthTrack? _track;
+  String? get estimatedMouth => _track?.at(_mediaPosition);
   double Function(Duration)? _mouthEnvelope;
 
   final ValueNotifier<VoiceStatus> status =
@@ -97,7 +99,7 @@ class LumoVoice {
   int? get playbackRequestRevision => _playbackRequestRevision;
 
   String get selectedVoiceName =>
-      _identity == LumoVoiceIdentity.freeOffline ? 'Lumo Frei' : 'Sulafat';
+      _identity == LumoVoiceIdentity.freeOffline ? (LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei') : 'Sulafat';
   bool get localVoiceLicenseAccepted => _localVoiceLicenseAccepted;
   LumoVoiceIdentity get identity => _identity;
   Future<bool> localSpeechAvailable() => _offline.available();
@@ -247,12 +249,16 @@ class LumoVoice {
       } else {
         await LumoVoiceClips.ensureLoaded();
       }
-      final original = clipsEnabled && !freshLocalAudio
+      final original = clipsEnabled && (!freshLocalAudio || LumoVoiceClips.website)
           ? (profile == LumoVoiceIdentity.freeOffline
               ? LumoVoiceClips.freeLookup(text)
               : LumoVoiceClips.lookup(text))
           : null;
       if (!_enabled || revision != _requestRevision) return false;
+      if (LumoVoiceClips.website && original == null) {
+        _reportUnavailable('Für diesen Satz gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst den Text mitlesen.');
+        return false;
+      }
       if (profile == LumoVoiceIdentity.freeOffline &&
           original == null &&
           !_localVoiceLicenseAccepted) {
@@ -333,7 +339,7 @@ class LumoVoice {
           mouth: original.mouthAt,
           onFinished: end,
           identity: profile == LumoVoiceIdentity.freeOffline
-              ? 'Lumo Frei / F2 / lokale Aufnahme ${original.id}.m4a'
+              ? '${LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei / F2'} / lokale Aufnahme ${original.id}.m4a'
               : null,
         );
         if (!waitForCompletion) return false;
@@ -406,6 +412,7 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
+            track: TutorMouthTrack.audio(fragment,pcm),
             onFinished: end,
             identity: 'Lumo Frei / F2 / lokale Synthese');
         if (!await end.future || lastError.value != null) return false;
@@ -464,6 +471,7 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
+            track: TutorMouthTrack.audio(fragment,pcm),
             onFinished: end);
         // The playback watchdog measures active time, not time spent paused.
         // A wall-clock timeout would silently end a deliberately paused lesson.
@@ -505,6 +513,7 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
+    TutorMouthTrack? track,
     Completer<bool>? onFinished,
     String? identity,
   }) async {
@@ -514,6 +523,7 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: duration,
             mouth: mouth,
+            track: track,
             onFinished: onFinished,
             identity: identity);
       } catch (_) {
@@ -546,6 +556,7 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
+    TutorMouthTrack? track,
     Completer<bool>? onFinished,
     String? identity,
   }) async {
@@ -606,6 +617,7 @@ class LumoVoice {
     status.value = VoiceStatus.speaking;
     clipMouth.value = 0;
     _playbackWatch = Stopwatch()..start();
+    _track=track;
     _mouthEnvelope = mouth;
     _playbackMax = Duration(
       // Slowest supported rate also covers a tempo change during playback.
@@ -740,6 +752,7 @@ class LumoVoice {
     _mouthTicker = null;
     _playbackWatch?.stop();
     _playbackWatch = null;
+    _track=null;
     _mouthEnvelope = null;
     mediaAudibility.value = false;
     clipMouth.value = null;
