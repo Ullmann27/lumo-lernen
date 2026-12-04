@@ -225,6 +225,16 @@
       "native_tree": "052168343c73f4f94484414865d4bddb16121948",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2123",
+      "status": "reserved_for_board_help_fix_and_learning_ride",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "2355b4b17a50af19e1ff896277053e304dd1a0cf",
+      "native_commit": "4bdc2b17faec435106006ed1a1c914d7ec27119a",
+      "native_tree": "052168343c73f4f94484414865d4bddb16121948",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
