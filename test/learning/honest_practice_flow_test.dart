@@ -806,6 +806,10 @@ void main() {
       expect(find.byKey(const ValueKey('round-break')), findsOneWidget);
       expect(find.text('Runde 1 von 3 geschafft!'), findsOneWidget);
       expect(find.byType(AdaptiveTaskRenderer), findsNothing);
+      // A small surprise for the break: a true fact or a riddle.
+      await _tapControl(
+          tester, find.byKey(const ValueKey('round-surprise-open')));
+      expect(find.byKey(const ValueKey('round-surprise-text')), findsOneWidget);
       final stop = find.byKey(const ValueKey('round-stop'));
       expect(tester.getSize(stop).height, greaterThanOrEqualTo(48));
       await tester.tap(stop);
@@ -1002,5 +1006,28 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _settle(tester, 4);
     });
+  });
+
+  testWidgets('Turbo-Serie: three right first tries light the turbo, a mistake '
+      'quietly starts again', (tester) async {
+    final app = await _open(tester);
+    String tagline() => tester
+        .widget<Text>(find.byKey(const ValueKey('lesson-ride-tagline')))
+        .data!;
+    expect(tagline(), 'Gemeinsam Schritt für Schritt.');
+    await _solve(tester);
+    await _solve(tester);
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    await _tap(tester, _rightOption(_renderer(tester).task));
+    expect(find.text('Turbo! 3 Aufgaben hintereinander gleich richtig!'),
+        findsOneWidget);
+    await _next(tester);
+    // The cheer goes away by itself; the ride keeps the turbo.
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    expect(tagline(), 'Turbo: 3 hintereinander gleich richtig!');
+    await _tap(tester, _wrongOptions(_renderer(tester).task).first);
+    expect(tagline(), 'Gemeinsam Schritt für Schritt.');
+    expect(find.byKey(const ValueKey('learning-streak-burst')), findsNothing);
+    await _drain(tester, app);
   });
 }

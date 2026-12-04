@@ -39,6 +39,7 @@ import '../../core/lumo_learning_dialogue_intent.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../domain/learning/adaptive_learning_engine.dart';
 import '../../domain/learning/error_detective.dart';
+import '../../domain/learning/learning_streak.dart';
 import '../../domain/school/competency.dart';
 import '../../domain/school/attempt.dart';
 import '../../domain/tutoring/fach_nachhilfe.dart';
@@ -63,6 +64,8 @@ import 'renderers/adaptive_task_renderer.dart';
 import 'renderers/shape_trace_task_renderer.dart';
 import 'renderers/writing_task_renderer.dart';
 import 'widgets/rechentricks_mentor_card.dart';
+import 'widgets/lumo_learning_ride.dart';
+import 'widgets/lumo_round_surprise.dart';
 import 'widgets/lumo_learning_tree_card.dart';
 import 'widgets/lumo_tutor_hint_card.dart';
 import 'widgets/lumo_mistake_help_card.dart';
@@ -394,6 +397,15 @@ class _LearningContentState extends State<LearningContent>
   // Konfetti-Trigger: jedes Hochzaehlen loest einen neuen Burst aus.
   // Wird bei richtigen Antworten erhoeht.
   int _confettiTrigger = 0;
+
+  // Turbo-Serie: Aufgaben hintereinander gleich beim ersten Versuch richtig.
+  // Nur Freude: keine Sterne, keine Änderung am Lernstand.
+  final _streak = LearningStreak();
+  int? _streakBurst;
+  Timer? _streakBurstTimer;
+  // Welche Überraschung die Rundenpause zeigt: jede Stunde beginnt woanders.
+  final int _surpriseOffset =
+      math.Random().nextInt(LumoRoundSurprise.all.length);
 
   // Phase 2 - Lumo Fehlerdetektiv: zaehlt Fehlerarten in dieser Session.
   // Wird in den ErrorBreakdownRepository persistiert und vom DNA-Engine
@@ -916,6 +928,7 @@ class _LearningContentState extends State<LearningContent>
     _autoAdvanceTimer?.cancel();
     if (resetCounter) {
       _sessionFinished = false;
+      _streak.reset();
       _tutoringExplained = false;
       _testFirstTryCorrect = 0;
       _questionNum = 1;
@@ -2868,6 +2881,14 @@ class _LearningContentState extends State<LearningContent>
     });
   }
 
+  void _showStreakBurst(int count) {
+    _streakBurstTimer?.cancel();
+    setState(() => _streakBurst = count);
+    _streakBurstTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _streakBurst = null);
+    });
+  }
+
   void _completeAnswer({
     required bool correct,
     required bool hintUsed,
@@ -2934,8 +2955,11 @@ class _LearningContentState extends State<LearningContent>
       if (correct && !_questionHadWrong) _testFirstTryCorrect++;
       if (!correct) _questionHadWrong = true;
     }
+    final streakMilestone =
+        _streak.answer(correct: correct, firstTry: firstTry && !_guided);
     if (correct) {
       _attemptCount = 0;
+      if (streakMilestone != null) _showStreakBurst(streakMilestone);
       // Heinz' Wunsch: Konfetti bei Erfolgen. Wird ueber Trigger-Int
       // ausgeloest, damit der CustomPainter neu animiert.
       _confettiTrigger++;
@@ -3296,6 +3320,7 @@ class _LearningContentState extends State<LearningContent>
     });
     _autoAdvanceTimer?.cancel();
     _autoReadTimer?.cancel();
+    _streakBurstTimer?.cancel();
     _lumo.dispose();
     _stage.dispose();
     _stopListening(rebuild: false);
@@ -3758,6 +3783,10 @@ class _LearningContentState extends State<LearningContent>
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         height: 1.35)),
+                const SizedBox(height: 14),
+                LumoRoundSurprise(
+                    key: ValueKey('round-surprise-$round'),
+                    index: _surpriseOffset + round),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
@@ -3964,6 +3993,7 @@ class _LearningContentState extends State<LearningContent>
                           _LessonProgressRow(
                             currentStep: _questionNum,
                             totalSteps: _totalQuestions,
+                            streak: _streak.count,
                             roundLabel: SessionRounds.applies(_plannedQuestions)
                                 ? 'Runde ${SessionRounds.roundOf(_questionNum, _plannedQuestions)} '
                                     'von ${SessionRounds.count(_plannedQuestions)}'
@@ -4378,6 +4408,23 @@ class _LearningContentState extends State<LearningContent>
                 !st.settings.calmMode)
               Positioned.fill(
                 child: LumoConfettiBurst(trigger: _confettiTrigger),
+              ),
+            // Turbo-Serie: kurz oben, verdeckt keine Antwort und tippt nichts.
+            if (_streakBurst != null && !window)
+              Positioned(
+                top: 10,
+                left: 12,
+                right: 12,
+                child: IgnorePointer(
+                  child: Center(
+                    child: LumoStreakBurst(
+                      count: _streakBurst!,
+                      reduceMotion: st.settings.reduceAnimations ||
+                          st.settings.calmMode ||
+                          MediaQuery.disableAnimationsOf(context),
+                    ),
+                  ),
+                ),
               ),
           ],
         ));
@@ -6017,6 +6064,7 @@ class _LessonProgressRow extends StatelessWidget {
   const _LessonProgressRow({
     required this.currentStep,
     required this.totalSteps,
+    required this.streak,
     required this.subject,
     required this.avatar,
     required this.reduceMotion,
@@ -6025,6 +6073,9 @@ class _LessonProgressRow extends StatelessWidget {
 
   final int currentStep;
   final int totalSteps;
+
+  /// Tasks in a row that were right at the first try (Turbo-Serie).
+  final int streak;
 
   /// "Runde 2 von 3" in sessions that are split into rounds of ten. The
   /// task count itself keeps the form "Aufgabe N / M" over the whole session.
@@ -6035,8 +6086,6 @@ class _LessonProgressRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final segments = math.min(totalSteps, 10);
-    final filled = (currentStep / totalSteps * segments).ceil();
     return LumoGlassCard(
       padding: const EdgeInsets.fromLTRB(14, 11, 9, 8),
       radius: 24,
@@ -6079,43 +6128,26 @@ class _LessonProgressRow extends StatelessWidget {
                 color: LumoVisualTokens.white,
               ),
             ),
-            const SizedBox(height: 8),
-            Row(children: [
-              for (var i = 0; i < segments; i++)
-                Expanded(
-                  child: AnimatedContainer(
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : const Duration(milliseconds: 450),
-                    curve: Curves.easeOutCubic,
-                    height: 10,
-                    margin: const EdgeInsets.symmetric(horizontal: 1.2),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: i < filled
-                          ? LumoVisualTokens.cyanBright
-                          : const Color(0xFF16365F),
-                      boxShadow: i < filled
-                          ? [
-                              BoxShadow(
-                                color: LumoVisualTokens.cyan
-                                    .withValues(alpha: .68),
-                                blurRadius: 8,
-                              ),
-                            ]
-                          : null,
-                    ),
-                  ),
-                ),
-            ]),
-            const SizedBox(height: 10),
-            const Text(
-              'Gemeinsam Schritt für Schritt.',
+            const SizedBox(height: 4),
+            LumoLearningRide(
+              currentStep: currentStep,
+              totalSteps: totalSteps,
+              streak: streak,
+              reduceMotion: reduceMotion,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              streak >= LumoLearningRide.turboFrom
+                  ? 'Turbo: $streak hintereinander gleich richtig!'
+                  : 'Gemeinsam Schritt für Schritt.',
+              key: const ValueKey('lesson-ride-tagline'),
               style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: LumoVisualTokens.muted,
+                color: streak >= LumoLearningRide.turboFrom
+                    ? LumoVisualTokens.gold
+                    : LumoVisualTokens.muted,
               ),
             ),
           ]),
