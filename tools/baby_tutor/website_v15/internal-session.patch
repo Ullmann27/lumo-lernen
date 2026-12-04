@@ -1,0 +1,1205 @@
+diff --git a/lib/app/app_shell.dart b/lib/app/app_shell.dart
+index 61ca19d..05b6288 100644
+--- a/lib/app/app_shell.dart
++++ b/lib/app/app_shell.dart
+@@ -839,13 +839,9 @@ class _AppShellState extends State<AppShell>
+                                   child: ClipRRect(
+                                     borderRadius:
+                                         BorderRadius.circular(LumoRadius.xl),
+-                                    child: Container(
+-                                      decoration: BoxDecoration(
+-                                        color: LumoVisualTokens.night,
+-                                        borderRadius: BorderRadius.circular(
+-                                          LumoRadius.xl,
+-                                        ),
+-                                      ),
++                                    child: Material(
++                                      color: LumoVisualTokens.night,
++                                      borderRadius: BorderRadius.circular(LumoRadius.xl),
+                                       child: Column(children: [
+                                         if (section != LumoSection.games)
+                                           Padding(
+diff --git a/lib/domain/tutoring/lumo_call/lumo_call_dialogue.dart b/lib/domain/tutoring/lumo_call/lumo_call_dialogue.dart
+index fa03de8..bae6962 100644
+--- a/lib/domain/tutoring/lumo_call/lumo_call_dialogue.dart
++++ b/lib/domain/tutoring/lumo_call/lumo_call_dialogue.dart
+@@ -59,11 +59,15 @@ LumoCallDialogue chooseLumoCallDialogue({
+ /// Aussage über die tatsächliche Abdeckung für Eltern und Tests.
+ class LumoCallCoverage {
+   static const covered = <String, List<String>>{
+-    'Mathe': ['Zehnerübergang (z. B. 7 + 5)', 'Einmaleins (3 × 4, Tauschaufgabe)'],
++    'Mathe': [
++      'Zehnerübergang (z. B. 7 + 5)',
++      '13 − 5',
++      'Einmaleins (2 × 4, 3 × 4, Tauschaufgabe)'
++    ],
+     'Deutsch': ['Silben klatschen für geprüfte Wörter'],
+   };
+   static const notYet = [
+-    'Subtraktion mit Tafel',
++    'Weitere Minusaufgaben',
+     'Division',
+     'Sachaufgaben',
+     'Englisch, Sachunterricht',
+@@ -113,6 +117,7 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
+   static String normalize(String input) {
+     var s = input.toLowerCase().trim();
+     s = s
++        .replaceAll('−', ' minus ')
+         .replaceAll('×', ' mal ')
+         .replaceAll('·', ' mal ')
+         .replaceAll('*', ' mal ')
+@@ -143,6 +148,10 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
+     if (has('auflegen') || text.contains('tschüs')) {
+       return const LumoCallIntent(LumoCallIntentKind.hangUp);
+     }
++    if (has('malrechnen') || has('einmaleins')) {
++      return LumoCallIntent(LumoCallIntentKind.startLesson,
++          lesson: LumoCallLesson.callExample(times: true));
++    }
+     if (has('stopp') || has('stop') || has('warte') || has('halt')) {
+       return const LumoCallIntent(LumoCallIntentKind.interrupt);
+     }
+@@ -213,12 +222,15 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
+     }
+ 
+     if (awaitingNumber) {
+-      final n = parseNumber(input);
++      final n = RegExp(r'^(?:(?:ich glaube|es sind|das ist|ich denke) )?\d+$')
++              .hasMatch(text)
++          ? int.tryParse(text.split(' ').last)
++          : null;
+       if (n != null) {
+         return LumoCallIntent(LumoCallIntentKind.answer, number: n);
+       }
+       return const LumoCallIntent(LumoCallIntentKind.unclear,
+-          reply: 'Ich habe keine Zahl gehört. Tippe eine Antwortkarte an.');
++          reply: 'Welche Zahl meinst du? Tippe eine Antwortkarte an.');
+     }
+     if (RegExp(r'\d').hasMatch(text)) {
+       return const LumoCallIntent(LumoCallIntentKind.unclear,
+@@ -230,6 +242,12 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
+   }
+ 
+   static LumoCallLesson? _lessonFor(String sym, int a, int b, String task) {
++    if (sym == 'minus' && a == 13 && b == 5) {
++      return LumoCallLesson.callExample(times: false);
++    }
++    if (sym == 'mal' && a == 2 && b == 4) {
++      return LumoCallLesson.callExample(times: true);
++    }
+     if (sym == 'plus') {
+       if (LumoCallLesson.isBridgeTen(a, b)) {
+         return LumoCallLesson.bridgeTen(a, b, task: task);
+diff --git a/lib/domain/tutoring/lumo_call/lumo_call_lesson.dart b/lib/domain/tutoring/lumo_call/lumo_call_lesson.dart
+index 98e746c..ee60152 100644
+--- a/lib/domain/tutoring/lumo_call/lumo_call_lesson.dart
++++ b/lib/domain/tutoring/lumo_call/lumo_call_lesson.dart
+@@ -4,7 +4,7 @@ enum LumoCallGesture { explain, point, ask, cheer, think, listen }
+ /// Fokus auf einem Tafelobjekt; Blick und Pfoten folgen ihm.
+ enum LumoCallFocus { none, a, b, moved, rest, total, group, syllable }
+ 
+-enum LumoCallBoardKind { none, bridgeTen, groups, array, syllables }
++enum LumoCallBoardKind { subtract, none, bridgeTen, groups, array, syllables }
+ 
+ /// Unveränderlicher Tafelzustand. Er enthält nur Daten; die Darstellung
+ /// übernimmt das Widget.
+@@ -21,6 +21,17 @@ class LumoCallBoard {
+         activePart = -1,
+         focus = LumoCallFocus.none;
+ 
++  const LumoCallBoard.subtract(this.moved)
++      : kind = LumoCallBoardKind.subtract,
++        a = 13,
++        b = 5,
++        rows = 0,
++        cols = 0,
++        rotated = false,
++        parts = const [],
++        activePart = -1,
++        focus = LumoCallFocus.rest;
++
+   const LumoCallBoard.bridgeTen(
+       {required this.a,
+       required this.b,
+@@ -136,6 +147,56 @@ class LumoCallLesson {
+   int _wrong = 0;
+   bool _altUsed = false;
+ 
++  factory LumoCallLesson.callExample({required bool times}) {
++    const array = LumoCallBoard.array(rows: 2, cols: 4);
++    _Step ask(
++            String question, LumoCallBoard board, int expected, String hint) =>
++        _Step(
++            lines: [question],
++            board: board,
++            gesture: LumoCallGesture.ask,
++            expected: expected,
++            choices: _cards(expected),
++            hints: [hint]);
++    return LumoCallLesson._(
++        times
++            ? LumoCallLessonKind.multiplication
++            : LumoCallLessonKind.bridgeTen,
++        times ? '2 × 4' : '13 − 5',
++        [
++          if (times)
++            ask('Wie viele Kugeln habe ich jetzt zusammen?', array, 8,
++                'Zähle alle Kugeln bei mir. Jede Kugel zählt genau einmal.')
++          else ...[
++            ask(
++                'Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?',
++                const LumoCallBoard.subtract(0),
++                3,
++                'Zähle die Punkte außerhalb des vollen Zehnerfelds.'),
++            ask(
++                '3 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?',
++                const LumoCallBoard.subtract(3),
++                2,
++                'Zähle von drei bis fünf weiter.'),
++            ask(
++                '10 minus 2. Wie viele bleiben?',
++                const LumoCallBoard.subtract(5),
++                8,
++                'Du hast alle 5 Steine weggelegt. Zähle die übrigen Steine.'),
++          ],
++          _Step(
++              lines: [
++                times
++                    ? 'Noch eine gleiche Reihe. 4 plus 4 ist 8. Das ist zweimal 4.'
++                    : 'Super! Das hast du toll gemacht!'
++              ],
++              board: times ? array : const LumoCallBoard.subtract(5),
++              gesture: LumoCallGesture.cheer,
++              finish: true)
++        ],
++        times ? '2 × 4' : '13 − 5');
++  }
++
+   static const _words = {
+     'Banane': ['Ba', 'na', 'ne'],
+     'Sonne': ['Son', 'ne'],
+@@ -477,6 +538,7 @@ class LumoCallLesson {
+       ]);
+     }
+     _wrong++;
++    if (s.reveal.isEmpty && s.hints.isNotEmpty) _wrong = 1;
+     if (_wrong <= s.hints.length) {
+       final i = _wrong - 1;
+       return LumoCallTurn(
+diff --git a/lib/features/home/home_content.dart b/lib/features/home/home_content.dart
+index c028357..6e2a9f3 100644
+--- a/lib/features/home/home_content.dart
++++ b/lib/features/home/home_content.dart
+@@ -10,6 +10,7 @@ import 'widgets/lumo_subject_showcase_card.dart';
+ import 'widgets/lumo_home_hero.dart';
+ import 'widgets/lumo_subject_register.dart';
+ import '../help/lumo_help_screen.dart';
++import '../tutoring/lumo_call_screen.dart';
+ import '../onboarding/lumo_intro_tour.dart';
+ import '../teacher_demo/demo_pin_dialog.dart';
+ import '../teacher_demo/teacher_demo_screen.dart';
+@@ -309,6 +310,27 @@ class HomeContent extends StatelessWidget {
+                       ],
+                     ),
+                     const SizedBox(height: 8),
++                    SizedBox(
++                      width: double.infinity,
++                      child: FilledButtonTheme(
++                        data: FilledButtonThemeData(
++                          style: FilledButton.styleFrom(
++                            backgroundColor: const Color(0xFF142B4A),
++                            foregroundColor: const Color(0xFFD8FFF7),
++                            minimumSize: const Size.fromHeight(48),
++                            side: const BorderSide(color: Color(0xFF5DCAC0)),
++                            shape: RoundedRectangleBorder(
++                              borderRadius: BorderRadius.circular(16),
++                            ),
++                          ),
++                        ),
++                        child: LumoCallButton(
++                          appState: appState,
++                          compact: false,
++                        ),
++                      ),
++                    ),
++                    const SizedBox(height: 8),
+                     // Schul-Demo 24.11.2026: Fächer als klare Register direkt unter Lernen/Spielen.
+                     LumoSubjectRegister(
+                       onSubject: _browseSubject,
+diff --git a/lib/features/tutoring/lumo_call_board_view.dart b/lib/features/tutoring/lumo_call_board_view.dart
+index 3be06e2..a3adf47 100644
+--- a/lib/features/tutoring/lumo_call_board_view.dart
++++ b/lib/features/tutoring/lumo_call_board_view.dart
+@@ -42,6 +42,7 @@ class LumoCallBoardView extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final child = switch (board.kind) {
++      LumoCallBoardKind.subtract => _subtract(),
+       LumoCallBoardKind.none => const SizedBox(height: 40),
+       LumoCallBoardKind.bridgeTen => _bridge(),
+       LumoCallBoardKind.groups || LumoCallBoardKind.array => _array(),
+@@ -64,6 +65,7 @@ class LumoCallBoardView extends StatelessWidget {
+   }
+ 
+   String _label() => switch (board.kind) {
++        LumoCallBoardKind.subtract => '13 minus 5. ${board.moved} weggenommen.',
+         LumoCallBoardKind.none => 'Tafel leer',
+         LumoCallBoardKind.bridgeTen =>
+           'Tafel: ${board.a} Plättchen im Zehnerfeld und ${board.b} daneben, '
+@@ -74,6 +76,26 @@ class LumoCallBoardView extends StatelessWidget {
+         LumoCallBoardKind.syllables => 'Tafel: Wort in Silben ${board.parts.join(', ')}',
+       };
+ 
++  Widget _subtract() => FittedBox(
++      fit: BoxFit.scaleDown,
++      child: Column(children: [
++        Text(
++            ['13 − 5', '13 − 3 = 10', '10 − 2'][board.moved == 0
++                ? 0
++                : board.moved == 3
++                    ? 1
++                    : 2],
++            style: const TextStyle(color: Colors.white, fontSize: 24)),
++        for (int start = 0; start < 13; start += 5)
++          Row(mainAxisSize: MainAxisSize.min, children: [
++            for (int i = start; i < start + 5 && i < 13; i++)
++              i >= 13 - board.moved
++                  ? const SizedBox.square(
++                      dimension: 36, child: Icon(Icons.close, color: _orange))
++                  : _tile(i >= 10 ? _orange : _blue)
++          ])
++      ]));
++
+   Widget _bridge() {
+     final focus = board.focus;
+     final inFrame = board.a + board.moved;
+diff --git a/lib/features/tutoring/lumo_call_screen.dart b/lib/features/tutoring/lumo_call_screen.dart
+index 908bb6b..57f2357 100644
+--- a/lib/features/tutoring/lumo_call_screen.dart
++++ b/lib/features/tutoring/lumo_call_screen.dart
+@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
+ 
+ import '../../app/app_state.dart';
+ import '../../core/lumo_voice.dart';
++import '../../core/parent_lock.dart';
++import '../../core/lumo_speech_listener.dart';
+ import '../../core/lumo_voice_clips.dart';
+ import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
+ import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
+@@ -71,14 +73,12 @@ class LumoCallScreen extends StatefulWidget {
+     this.task,
+     this.voice,
+     this.repository,
+-    this.dialogue = const GuidedOfflineDialogue(),
+   });
+ 
+   final LumoAppState appState;
+   final String? task;
+   final LumoVoice? voice;
+   final LumoCallPolicyRepository? repository;
+-  final LumoCallDialogue dialogue;
+ 
+   @override
+   State<LumoCallScreen> createState() => _LumoCallScreenState();
+@@ -86,13 +86,14 @@ class LumoCallScreen extends StatefulWidget {
+ 
+ class _LumoCallScreenState extends State<LumoCallScreen>
+     with WidgetsBindingObserver {
++  final _mic = LumoSpeechListener();
+   final _session = LumoCallSession();
+   final _text = TextEditingController();
+   final _report = LumoCallProductionReport();
+   late final LumoCallPolicyRepository _repo =
+       widget.repository ?? LumoCallPolicyRepository();
+   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
+-  late final int _generation = widget.appState.profileGeneration;
++  late final int _generation;
+   String _student = '';
+ 
+   _Stage _stage = _Stage.gate;
+@@ -120,12 +121,21 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+   @override
+   void initState() {
+     super.initState();
++    _generation = widget.appState.profileGeneration;
+     WidgetsBinding.instance.addObserver(this);
+     widget.appState.addListener(_appChanged);
++    _mic.addListener(_micChanged);
+     _session.addListener(_rebuild);
+     unawaited(_loadPolicy());
+   }
+ 
++  void _micChanged() {
++    if (_mic.error != null && _session.phase == LumoCallPhase.listening) {
++      _session.interrupt();
++    }
++    _rebuild();
++  }
++
+   void _rebuild() {
+     if (mounted) setState(() {});
+   }
+@@ -141,14 +151,20 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+       final owner = await widget.appState.captureLearningProfile();
+       _student = owner.studentId;
+     }
+-    final policy = await _repo.load(_student);
++    if (LumoVoiceClips.freeCount == 0) {
++      unawaited(LumoVoiceClips.ensureFreeLoaded());
++    }
++    final stored = await _repo.load(_student);
++    final policy = stored.approved && !await ParentLock.instance.refresh()
++        ? stored.copyWith(approved: false, micApproved: false)
++        : stored;
+     final used = await _repo.usedToday(_student);
+     if (!mounted || _session.ended) return;
+     setState(() {
+       _policy = policy;
+       _usedBefore = used;
+       _loaded = true;
+-      if (_stage == _Stage.gate && policy.canStart(used)) _stage = _Stage.menu;
++      _stage = policy.canStart(used) ? _Stage.menu : _Stage.gate;
+     });
+     final task = widget.task;
+     if (task != null && _stage == _Stage.menu) {
+@@ -165,7 +181,43 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+     _session.onBackground();
+   }
+ 
++  Future<void> _listen() async {
++    if (!_policy.micApproved ||
++        _session.ended ||
++        _session.phase == LumoCallPhase.paused) {
++      return;
++    }
++    _interrupt();
++    final ticket = _session.begin();
++    _session.moveTo(LumoCallPhase.listening);
++    void finish(String words) {
++      if (!mounted || !_session.accepts(ticket)) return;
++      _session.interrupt();
++      final transcript = words.trim();
++      if (transcript.isNotEmpty) {
++        final draft = [_text.text.trim(), transcript]
++            .where((v) => v.isNotEmpty)
++            .join(' ');
++        _text.value = TextEditingValue(
++            text: draft,
++            selection: TextSelection.collapsed(offset: draft.length));
++      }
++    }
++
++    try {
++      await _mic.startListening(
++          onFinalResult: finish, onNoMatch: () => finish(''));
++      if (_mic.error != null) finish('');
++    } catch (_) {
++      if (mounted && _session.accepts(ticket)) {
++        finish('');
++        await _mic.cancel();
++      }
++    }
++  }
++
+   void _stopVoice() {
++    unawaited(_mic.cancel());
+     _speaking = null;
+     unawaited(_voice.stop());
+   }
+@@ -177,7 +229,24 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+       if (_session.ended || _session.phase == LumoCallPhase.paused) return;
+       _elapsed += const Duration(seconds: 1);
+       if (_elapsed.inSeconds % 5 == 0) {
+-        final fresh = await _repo.load(_student);
++        LumoCallParentPolicy fresh;
++        try {
++          fresh = await _repo.load(_student);
++          if (!await ParentLock.instance.refresh()) {
++            fresh = fresh.copyWith(approved: false);
++          }
++        } catch (_) {
++          if (mounted && !_session.ended) {
++            _end(
++                'Die Freigabe konnte nicht geprüft werden. Bitte erneut starten.');
++          }
++          return;
++        }
++        if (!mounted || _session.ended) return;
++        if (_policy.micApproved && !fresh.micApproved) {
++          _policy = fresh;
++          if (_session.phase != LumoCallPhase.paused) _interrupt();
++        }
+         if (!fresh.approved) {
+           _end('Die Eltern haben LUMO anrufen beendet.');
+           return;
+@@ -208,6 +277,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+   void _end(String reason) {
+     if (_session.ended) return;
+     _timer?.cancel();
++    _text.clear();
+     _stopVoice();
+     _session.hangUp();
+     if (!_spent && _elapsed > Duration.zero) {
+@@ -262,11 +332,20 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+           !_session.muted &&
+           widget.appState.state.settings.voiceEnabled;
+       if (canSpeak) {
+-        _report.recordSpoken();
+         setState(() => _speaking = line);
+-        await _voice.speakAndWaitCompleted(line,
+-            style: VoiceStyle.explain,
+-            speedFactor: _session.slow ? .8 : 1);
++        final played = await _voice
++            .speakAndWaitCompleted(line,
++                style: VoiceStyle.explain, speedFactor: _session.slow ? .8 : 1)
++            .catchError((Object _) => false);
++        if (!mounted || !_session.accepts(ticket)) return;
++        if (played) {
++          _report.recordSpoken();
++        } else {
++          _report.recordMissing(line);
++          setState(() => _speaking = null);
++          await Future<void>.delayed(
++              Duration(milliseconds: 900 + 45 * line.length));
++        }
+         if (!mounted || !_session.accepts(ticket)) return;
+         setState(() => _speaking = null);
+       } else {
+@@ -324,7 +403,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+ 
+   void _mute() {
+     _session.setMuted(!_session.muted);
+-    if (_session.muted) _stopVoice();
++    if (_session.muted) _interrupt();
+   }
+ 
+   void _interrupt() {
+@@ -339,10 +418,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+   Future<void> _submitText() async {
+     final raw = _text.text.trim();
+     if (raw.isEmpty) return;
+-    if (widget.dialogue.isFreeAi) {
+-      final ok = await showLumoCallTextReview(context, raw);
+-      if (!ok || !mounted) return;
+-    }
++    if (_session.ended || _session.phase == LumoCallPhase.paused) return;
+     _text.clear();
+     _handleText(raw);
+   }
+@@ -350,7 +426,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+   void _handleText(String raw) {
+     if (_session.ended) return;
+     final waiting = _turn?.waiting == true && _turn!.choices.isNotEmpty;
+-    final intent = widget.dialogue.interpret(raw, awaitingNumber: waiting);
++    final intent =
++        const GuidedOfflineDialogue().interpret(raw, awaitingNumber: waiting);
+     switch (intent.kind) {
+       case LumoCallIntentKind.hangUp:
+         _hangUp();
+@@ -381,6 +458,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+         }
+       case LumoCallIntentKind.unclear:
+       case LumoCallIntentKind.unknown:
++        if (waiting && _lesson != null) {
++          final t = _lesson!.repeat();
++          _present(LumoCallTurn(
++              lines: [intent.reply ?? 'Welche Antwort meinst du?', ...t.lines],
++              board: t.board,
++              choices: t.choices,
++              waiting: true,
++              gesture: LumoCallGesture.ask));
++          return;
++        }
+         _say([
+           intent.reply ?? 'Das habe ich nicht verstanden. Sag es noch einmal.'
+         ], gesture: LumoCallGesture.ask);
+@@ -390,6 +477,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+   @override
+   void dispose() {
+     WidgetsBinding.instance.removeObserver(this);
++    _session.removeListener(_rebuild);
+     widget.appState.removeListener(_appChanged);
+     _timer?.cancel();
+     if (!_session.ended) {
+@@ -400,7 +488,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+       }
+     }
+     unawaited(_voice.stop());
+-    _session.removeListener(_rebuild);
++    _mic.removeListener(_micChanged);
++    _mic.dispose();
++    _text.clear();
+     _session.dispose();
+     _text.dispose();
+     super.dispose();
+@@ -425,6 +515,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+           backgroundColor: const Color(0xFF14213D),
+           foregroundColor: Colors.white,
+           title: const Text('LUMO anrufen'),
++          actions: [
++            if (_stage == _Stage.call)
++              IconButton(
++                  tooltip: 'Gespräch beenden',
++                  onPressed: _hangUp,
++                  icon: const Icon(Icons.call_end, color: Colors.redAccent))
++          ],
+         ),
+         body: SafeArea(child: body),
+       ),
+@@ -454,6 +551,29 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+         style: _white,
+       );
+ 
++  bool _editingPolicy = false;
++  Future<void> _parentSettings() async {
++    if (_editingPolicy) return;
++    setState(() => _editingPolicy = true);
++    try {
++      final locked = await ParentLock.instance.refresh();
++      if (!mounted || _session.ended) return;
++      final allowed = locked
++          ? await ParentLockDialog.open(context)
++          : await ParentLockSetupDialog.show(context);
++      if (!allowed ||
++          !mounted ||
++          _session.ended ||
++          !ParentLock.instance.enabled) {
++        return;
++      }
++      await showLumoCallParentSheet(context, _student, _repo);
++      if (mounted && !_session.ended) await _loadPolicy();
++    } finally {
++      if (mounted) setState(() => _editingPolicy = false);
++    }
++  }
++
+   Widget _gate() {
+     if (!_loaded) return const Center(child: CircularProgressIndicator());
+     final left = _policy.remainingToday(_usedBefore);
+@@ -468,17 +588,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+           key: const ValueKey('lumo-call-gate'),
+           style: _white),
+       const SizedBox(height: 16),
+-      if (!_policy.approved)
+-        FilledButton.icon(
+-          style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+-          onPressed: () async {
+-            if (!await ParentLockDialog.open(context) || !mounted) return;
+-            await showLumoCallParentSheet(context, _student, _repo);
+-            await _loadPolicy();
+-          },
+-          icon: const Icon(Icons.lock_open_rounded),
+-          label: const Text('Eltern: Einstellungen'),
+-        ),
++      FilledButton.icon(
++        style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
++        onPressed: _parentSettings,
++        icon: const Icon(Icons.lock_open_rounded),
++        label: const Text('Eltern: Einstellungen'),
++      ),
+       const SizedBox(height: 8),
+       OutlinedButton(
+         style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
+@@ -494,7 +609,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+     return _card([
+       _intro(),
+       const SizedBox(height: 12),
+-      Text('Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
++      OutlinedButton(
++          onPressed: _parentSettings,
++          child: const Text('Eltern: Einstellungen', style: _white)),
++      Text(
++          'Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
+           'dieses Gespräch bis ${_mmss(left)}',
+           key: const ValueKey('lumo-call-remaining'), style: _white),
+       const SizedBox(height: 16),
+@@ -503,7 +622,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+         style: FilledButton.styleFrom(
+             minimumSize: const Size(48, 64),
+             backgroundColor: const Color(0xFF2E7D32)),
+-        onPressed: _begin,
++        onPressed: _editingPolicy ? null : _begin,
+         icon: const Icon(Icons.call_rounded),
+         label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
+       ),
+@@ -564,6 +683,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+       final work = Column(
+         crossAxisAlignment: CrossAxisAlignment.stretch,
+         children: [
++          if (_lesson != null)
++            Text(_lesson!.title,
++                textAlign: TextAlign.center,
++                style: _white.copyWith(fontSize: 24)),
+           LumoCallBoardView(board: _board, quiet: _quiet),
+           const SizedBox(height: 10),
+           _subtitleCard(),
+@@ -596,10 +719,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+             if (_lesson == null) _starters(),
+             if (turn?.finished == true) _starters(),
+             const SizedBox(height: 10),
++            if (_policy.micApproved) ...[
++              FilledButton(
++                  onPressed: _mic.starting ||
++                          _mic.listening ||
++                          _mic.awaitingFinalResult
++                      ? _interrupt
++                      : _listen,
++                  child: Text(_mic.listening
++                      ? 'Aufnahme läuft · Abbrechen'
++                      : _mic.starting || _mic.awaitingFinalResult
++                          ? 'Abbrechen'
++                          : 'Sprechen')),
++              Text(
++                  _mic.error ??
++                      'Du kannst mit Pausen weiterdiktieren. Prüfe den Text und tippe auf Senden.',
++                  style: const TextStyle(color: Colors.white)),
++            ],
+             _textRow(),
+           ],
+           const SizedBox(height: 10),
+-          _controls(),
++          if (phase != LumoCallPhase.paused) _controls(),
+         ],
+       );
+       if (wide) {
+@@ -673,6 +813,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+         spacing: 8,
+         runSpacing: 8,
+         children: [
++          _starter('13 − 5',
++              () => _startLesson(LumoCallLesson.callExample(times: false))),
++          _starter('2 × 4',
++              () => _startLesson(LumoCallLesson.callExample(times: true))),
+           _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
+           _starter('3 × 4',
+               () => _startLesson(LumoCallLesson.multiplication(3, 4))),
+@@ -730,6 +874,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
+       spacing: 8,
+       runSpacing: 8,
+       children: [
++        b('Pause', Icons.pause, () {
++          _stopVoice();
++          _session.onBackground();
++        }),
+         b('Noch einmal', Icons.replay_rounded, _repeat),
+         b(_session.slow ? 'Normal' : 'Langsamer', Icons.slow_motion_video_rounded,
+             _slower),
+diff --git a/server/lumo-ai-proxy/internal/minutes.mjs b/server/lumo-ai-proxy/internal/minutes.mjs
+new file mode 100644
+index 0000000..f4a61e4
+--- /dev/null
++++ b/server/lumo-ai-proxy/internal/minutes.mjs
+@@ -0,0 +1,79 @@
++// Offline accounting simulation only, Node 22.13+. No payment or app endpoint.
++// Inputs represent trusted synthetic server events, never client-supplied time.
++import {DatabaseSync} from 'node:sqlite';
++
++export class TrialLedger {
++  #db;
++  constructor(path) {
++    this.#db = new DatabaseSync(path);
++    this.#db.exec(`
++      PRAGMA busy_timeout=3000;
++      CREATE TABLE IF NOT EXISTS family(id TEXT PRIMARY KEY, plan TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS entry(
++        event TEXT PRIMARY KEY, family TEXT NOT NULL, kind TEXT NOT NULL,
++        trial INTEGER NOT NULL, paid INTEGER NOT NULL, duration INTEGER NOT NULL
++      );
++    `);
++  }
++  close() { this.#db.close(); }
++  #atomic(fn) {
++    this.#db.exec('BEGIN IMMEDIATE');
++    try {
++      const result = fn();
++      this.#db.exec('COMMIT');
++      return result;
++    } catch (error) {
++      this.#db.exec('ROLLBACK');
++      throw error;
++    }
++  }
++  #id(value) {
++    if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(value))
++      throw Error('Ungültige Testkennung');
++    return value;
++  }
++  balance(id) {
++    const plan = this.#db.prepare('SELECT plan FROM family WHERE id=?').get(this.#id(id))?.plan;
++    if (!plan) throw Error('Familienkonto fehlt');
++    const totals = this.#db.prepare(`SELECT coalesce(sum(trial),0) trial,
++      coalesce(sum(paid),0) paid FROM entry WHERE family=?`).get(id);
++    const eligible = plan === 'learn' || plan === 'games';
++    return {plan, eligible, ...totals, available: eligible ?
++      totals.paid + (plan === 'games' ? totals.trial : 0) : 0};
++  }
++  setPlan(id, plan) {
++    this.#id(id);
++    if (!['learn','games','inactive'].includes(plan)) throw Error('Tarif fehlt');
++    return this.#atomic(() => {
++      this.#db.prepare('INSERT INTO family VALUES(?,?) ON CONFLICT(id) DO UPDATE SET plan=excluded.plan').run(id,plan);
++      if (plan === 'games') this.#db.prepare(
++        "INSERT OR IGNORE INTO entry VALUES(?,?,'trial',600,0,0)").run('trial:'+id,id);
++      return this.balance(id);
++    });
++  }
++  simulatePack(id, receipt) { return this.#post(id, 'pack', receipt, 3600); }
++  record(id, event, state, seconds) {
++    if (!['active','pause','background','fault','setup'].includes(state) ||
++        !Number.isSafeInteger(seconds) || seconds<0) throw Error('Ungültiges Zeitintervall');
++    return this.#post(id,state,event,seconds);
++  }
++  #post(id,kind,key,duration) {
++    const event=(kind==='pack'?'receipt:':'interval:')+this.#id(key);
++    return this.#atomic(() => {
++      const b=this.balance(id);
++      const old=this.#db.prepare('SELECT * FROM entry WHERE event=?').get(event);
++      if (old) {
++        if (old.family!==id || old.kind!==kind || old.duration!==duration)
++          throw Error('Widersprüchliche Doppelbuchung');
++        return b;
++      }
++      if (!b.eligible) throw Error('Aktives Abo erforderlich');
++      const used=kind==='active'?duration:0;
++      if (used>b.available) throw Error('Guthaben reicht nicht');
++      const trial=b.plan==='games'?Math.min(used,b.trial):0;
++      this.#db.prepare('INSERT INTO entry VALUES(?,?,?,?,?,?)')
++        .run(event,id,kind,-trial,kind==='pack'?3600:trial-used,duration);
++      return this.balance(id);
++    });
++  }
++}
+diff --git a/server/lumo-ai-proxy/internal/minutes.test.mjs b/server/lumo-ai-proxy/internal/minutes.test.mjs
+new file mode 100644
+index 0000000..00e44ae
+--- /dev/null
++++ b/server/lumo-ai-proxy/internal/minutes.test.mjs
+@@ -0,0 +1,50 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {mkdtempSync,rmSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {TrialLedger} from './minutes.mjs';
++function setup(t) {
++  const dir=mkdtempSync(join(tmpdir(),'lumo-test-'));
++  const path=join(dir,'synthetic.sqlite');
++  t.after(()=>rmSync(dir,{recursive:true,force:true}));
++  const open=()=>{const db=new TrialLedger(path);t.after(()=>db.close());return db;};
++  return [open(),open];
++}
++test('9,99 ohne Bonus, beide Abos können 60 Minuten simulieren',t=>{
++  const [db]=setup(t);
++  assert.equal(db.setPlan('A','learn').available,0);
++  assert.equal(db.simulatePack('A','r1').available,3600);
++  assert.equal(db.setPlan('B','games').available,600);
++  assert.equal(db.simulatePack('B','r2').available,4200);
++});
++test('Nur aktive Sekunden, Testzeit zuerst, Rest nach erneutem Öffnen',t=>{
++  const [db,open]=setup(t);
++  db.setPlan('A','games');db.simulatePack('A','r1');
++  for(const state of ['pause','fault','setup','background'])
++    assert.equal(db.record('A',state,state,90).available,4200);
++  assert.equal(db.record('A','a','active',225).trial,375);
++  assert.equal(open().record('A','b','active',390).paid,3585);
++});
++test('Kein zweiter Bonus bei Verlängerung, Tarifwechsel oder Reaktivierung',t=>{
++  const [db]=setup(t);
++  db.setPlan('A','games');db.record('A','a','active',100);
++  assert.equal(db.setPlan('A','games').available,500);
++  assert.equal(db.setPlan('A','learn').available,0);
++  db.setPlan('A','inactive');
++  assert.throws(()=>db.simulatePack('A','r'));
++  assert.equal(db.setPlan('A','games').available,500);
++});
++test('Doppelte Ereignisse, fremder Beleg und Überziehung',t=>{
++  const [db,open]=setup(t);const other=open();
++  db.setPlan('A','learn');db.setPlan('B','games');
++  db.simulatePack('A','r');
++  assert.equal(other.simulatePack('A','r').available,3600);
++  assert.throws(()=>other.simulatePack('B','r'));
++  db.record('A','a','active',3600);
++  assert.equal(other.record('A','a','active',3600).available,0);
++  assert.throws(()=>other.record('A','a','active',1));
++  assert.throws(()=>other.record('A','b','active',1));
++  assert.throws(()=>db.record('A','c','active',-1));
++  assert.equal(db.balance('A').available,0);
++});
+diff --git a/server/lumo-ai-proxy/src/callSandbox.js b/server/lumo-ai-proxy/src/callSandbox.js
+new file mode 100644
+index 0000000..6ac3444
+--- /dev/null
++++ b/server/lumo-ai-proxy/src/callSandbox.js
+@@ -0,0 +1,42 @@
++// Separate loopback-only contract test. No provider, free text or child data.
++import {createServer} from 'node:http';
++import {timingSafeEqual} from 'node:crypto';
++import {pathToFileURL} from 'node:url';
++
++const lessons = new Set(['bridge13', 'array24']);
++export function createCallSandbox({token, respond = async id => id, timeoutMs = 1500}) {
++  if (!/^[a-zA-Z0-9_-]{32,128}$/.test(token ?? '')) throw Error('Testzugang fehlt');
++  const expected = Buffer.from('Bearer ' + token);
++  return createServer({maxHeaderSize:4096,requestTimeout:3000}, async (req,res)=>{
++    function send(status, body) {
++      if (res.destroyed || res.writableEnded) return;
++      res.writeHead(status, {'content-type':'application/json; charset=utf-8','cache-control':'no-store','connection':'close'});
++      res.end(JSON.stringify(body));
++    }
++    const auth=Buffer.from(req.headers.authorization ?? '');
++    if(auth.length!==expected.length || !timingSafeEqual(auth,expected))return send(401,{error:'Testzugang verweigert'});
++    if(req.method!=='POST'||req.url!=='/internal/call')return send(404,{error:'Unbekannter Testpfad'});
++    const controller=new AbortController();
++    const {signal}=controller;
++    res.once('close',()=>controller.abort());
++    const timer=setTimeout(()=>{send(504,{error:'Zeit abgelaufen'});controller.abort();},timeoutMs);
++    try {
++      let body='';
++      for await(const chunk of req){
++        if(chunk.length+Buffer.byteLength(body)>64)return send(413,{error:'Eingabe zu groß'});
++        body+=chunk.toString('utf8');
++      }
++      if(!lessons.has(body))return send(400,{error:'Nur synthetische Aufgaben erlaubt'});
++      if(signal.aborted)return;
++      const id=await respond(body,signal);
++      if(signal.aborted)return;
++      if(id!==body)return send(502,{error:'Ungültige Antwort'});
++      send(200,{lesson:id,synthetic:true});
++    }catch{
++      if(!signal.aborted)send(503,{error:'Testdienst nicht verfügbar'});
++    }finally{clearTimeout(timer);}
++  });
++}
++if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
++  createCallSandbox({token:process.env.LUMO_SYNTHETIC_TOKEN}).listen(8791,'127.0.0.1');
++}
+diff --git a/server/lumo-ai-proxy/test/callSandbox.test.js b/server/lumo-ai-proxy/test/callSandbox.test.js
+new file mode 100644
+index 0000000..6933db5
+--- /dev/null
++++ b/server/lumo-ai-proxy/test/callSandbox.test.js
+@@ -0,0 +1,42 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomBytes} from 'node:crypto';
++import {once} from 'node:events';
++import {createCallSandbox} from '../src/callSandbox.js';
++async function setup(t,options={}){
++ const token=randomBytes(32).toString('hex');
++ const server=createCallSandbox({token,...options}).listen(0,'127.0.0.1');
++ await once(server,'listening');
++ t.after(()=>{server.closeAllConnections();server.close();});
++ return (body,signal,auth=token)=>fetch('http://127.0.0.1:'+server.address().port+'/internal/call',{method:'POST',headers:{authorization:'Bearer '+auth},body,signal});
++}
++test('Nur autorisierte synthetische Aufgaben',async t=>{
++ assert.throws(()=>createCallSandbox({}));
++ const post=await setup(t);
++ assert.equal((await post('bridge13',undefined,'wrong')).status,401);
++ assert.equal((await post('Freitext')).status,400);
++ assert.equal((await post('x'.repeat(65))).status,413);
++ for(const lesson of ['bridge13','array24'])assert.deepEqual(await (await post(lesson)).json(),{lesson,synthetic:true});
++});
++test('Keine beliebigen Ausgaben',async t=>{
++ const post=await setup(t,{respond:async()=> 'x'.repeat(5000)});
++ assert.equal((await post('array24')).status,502);
++});
++test('Zeitlimit beendet Verarbeitung',async t=>{
++ let stopped=false;
++ const post=await setup(t,{timeoutMs:60,respond:async (_,signal)=>{await once(signal,'abort');stopped=true;}});
++ assert.equal((await post('array24')).status,504);
++ assert.ok(stopped);
++});
++test('Abbruch des Clients erreicht die Verarbeitung',{timeout:2500},async t=>{
++ function deferred(){
++   let resolve;
++   const promise=new Promise(done=>{resolve=done;});
++   return {promise,resolve};
++ }
++ const started=deferred(), stopped=deferred();
++ const post=await setup(t,{respond:async (_,signal)=>{started.resolve();await once(signal,'abort');stopped.resolve();}});
++ const c=new AbortController();
++ const pending=post('bridge13',c.signal);
++ await started.promise;c.abort();await assert.rejects(pending);await stopped.promise;
++});
+diff --git a/test/lumo_call/call_screen_flow_test.dart b/test/lumo_call/call_screen_flow_test.dart
+new file mode 100644
+index 0000000..4e3c7f6
+--- /dev/null
++++ b/test/lumo_call/call_screen_flow_test.dart
+@@ -0,0 +1,147 @@
++import 'package:lumo_lernen/core/lumo_voice_clips.dart';
++import 'dart:io';
++import 'package:lumo_lernen/core/lumo_voice.dart';
++import 'package:lumo_lernen/core/parent_lock.dart';
++import 'dart:ui' as ui;
++import 'package:flutter/material.dart';
++import 'package:flutter/rendering.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++import 'package:lumo_lernen/app/app_state.dart';
++import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
++import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
++import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
++
++// The host test has no Android audio plugin. Verify requested original clips
++// and exercise the real text fallback when playback fails.
++class _UnavailableAudio implements LumoVoice {
++  final requested = <String>[];
++  @override
++  Future<void> stop() async {}
++  @override
++  Future<bool> speakAndWaitCompleted(String text,
++      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) async {
++    requested.add(text);
++    return false;
++  }
++
++  @override
++  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
++}
++
++void main() {
++  testWidgets('Ein Anruf über vier Breiten, Pause, Rechenwechsel und Ende',
++      (t) async {
++    LumoVoiceClips.useWebsiteVoice();
++    await t.runAsync(() => LumoVoiceClips.ensureFreeLoaded());
++    expect(LumoVoiceClips.freeCount, greaterThan(0));
++    SharedPreferences.setMockInitialValues({});
++    final app = LumoAppState();
++    final repo = LumoCallPolicyRepository();
++    await ParentLock.instance.enable('4826');
++    final audio = _UnavailableAudio();
++    final key = GlobalKey();
++    const output = String.fromEnvironment('LUMO_CAPTURE');
++    if (output.isNotEmpty) {
++      await (FontLoader('MaterialIcons')
++            ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf')))
++          .load();
++      await (FontLoader('Nunito')
++            ..addFont(rootBundle.load('assets/fonts/Nunito-Regular.ttf')))
++          .load();
++    }
++    Future<void> size(double w) async {
++      await t.binding.setSurfaceSize(Size(w, 900));
++      await t.pump();
++    }
++
++    addTearDown(() => t.binding.setSurfaceSize(null));
++    await size(320);
++    await t.pumpWidget(RepaintBoundary(
++        key: key,
++        child: MaterialApp(
++            debugShowCheckedModeBanner: false,
++            theme: ThemeData(fontFamily: 'Nunito'),
++            home: LumoCallScreen(
++                appState: app, repository: repo, voice: audio))));
++    await t.pump();
++    Finder by(String k) => find.byKey(ValueKey('lumo-call-$k'));
++    Future<void> tap(Finder f) async {
++      await t.ensureVisible(f);
++      await t.pump();
++      await t.tap(f);
++      await t.pump();
++    }
++
++    Future<void> send(String s) async {
++      await t.ensureVisible(by('input'));
++      await t.enterText(by('input'), s);
++      await tap(find.byTooltip('Senden'));
++      t.testTextInput.hide();
++      await t.pump();
++    }
++
++    Future<void> capture(String name) async {
++      if (output.isEmpty) return;
++      for (int i = 0; i < 12; i++) {
++        await t.runAsync(
++            () => Future<void>.delayed(const Duration(milliseconds: 100)));
++        await t.pump(const Duration(milliseconds: 40));
++      }
++      final boundary =
++          key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
++      await t.runAsync(() async {
++        final image = await boundary.toImage(pixelRatio: 1.5);
++        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
++        await File('$output/$name.png')
++            .writeAsBytes(bytes!.buffer.asUint8List());
++        image.dispose();
++      });
++    }
++
++    await tap(find.text('Eltern: Einstellungen'));
++    await t.pump(const Duration(milliseconds: 500));
++    await t.enterText(find.byType(TextField), '4826');
++    await tap(find.text('Öffnen'));
++    await t.pump(const Duration(milliseconds: 500));
++    await t.pump(const Duration(milliseconds: 500));
++    await tap(find.text('LUMO anrufen erlauben'));
++    await tap(find.text('Fertig'));
++    await t.pump(const Duration(milliseconds: 500));
++    await tap(by('start'));
++    await send('13 − 5');
++    await tap(by('answer-3'));
++    await size(412);
++    await send('zwei oder drei');
++    expect(by('answer-2'), findsOneWidget);
++    await tap(find.text('Noch einmal'));
++    await tap(by('answer-2'));
++    await size(720);
++    await tap(find.text('Pause'));
++    await tap(by('resume'));
++    await tap(find.text('Noch einmal'));
++    await size(1024);
++    await t.ensureVisible(by('board'));
++    await t.pump();
++    await capture('Zehnerbruecke');
++    await tap(by('answer-8'));
++    await send('Stopp, beim Malrechnen brauche ich auch Hilfe');
++    final board =
++        t.widget<LumoCallBoardView>(find.byType(LumoCallBoardView)).board;
++    expect([board.rows, board.cols], [2, 4]);
++    await t.ensureVisible(by('board'));
++    await t.pump();
++    await capture('Malrechnen');
++    await tap(by('answer-8'));
++    expect(
++        audio.requested, contains('Wie viele Kugeln habe ich jetzt zusammen?'));
++    await tap(by('hangup'));
++    await t.pump(const Duration(seconds: 12));
++    expect(by('ended'), findsOneWidget);
++    expect(t.takeException(), isNull);
++    await t.pumpWidget(const SizedBox());
++    await t.pump(const Duration(minutes: 1));
++    app.dispose();
++  });
++}
+diff --git a/test/lumo_call/conversation_switch_test.dart b/test/lumo_call/conversation_switch_test.dart
+new file mode 100644
+index 0000000..836c3f6
+--- /dev/null
++++ b/test/lumo_call/conversation_switch_test.dart
+@@ -0,0 +1,57 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_dialogue.dart';
++import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_session.dart';
++import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
++
++void main() {
++  const dialogue = GuidedOfflineDialogue();
++  test('Zehnerbrücke, Rückfrage und Fachwechsel ohne Auflegen', () {
++    final session = LumoCallSession();
++    final first = session.begin();
++    final minus = dialogue.interpret('Ich hänge bei 13 − 5').lesson!;
++    expect(minus.current().board.moved, 0);
++    for (var i = 0; i < 5; i++) {
++      expect(minus.answer(4).correct, false);
++    }
++    expect(minus.repeat().board.moved, 0);
++    expect(minus.answer(3).board.moved, 3);
++    expect(dialogue.interpret('zwei oder drei', awaitingNumber: true).kind,
++        LumoCallIntentKind.unclear);
++    expect(minus.answer(2).board.moved, 5);
++    expect(minus.answer(8).finished, true);
++    final times = dialogue
++        .interpret('Stopp, beim Malrechnen brauche ich auch Hilfe')
++        .lesson!;
++    session.begin();
++    expect(session.accepts(first), false);
++    expect(session.ended, false);
++    expect(times.current().board.rows, 2);
++    expect(times.current().board.cols, 4);
++    expect(times.answer(7).finished, false);
++    expect(times.answer(8).correct, true);
++    final pending = session.begin();
++    session.onBackground();
++    expect(session.accepts(pending), false);
++    expect(session.resume(), true);
++    final last = session.begin();
++    session.hangUp();
++    expect(session.accepts(last), false);
++    session.dispose();
++  });
++  for (final width in [320.0, 412.0, 720.0, 1024.0]) {
++    testWidgets('Tafeln bei $width dp', (tester) async {
++      await tester.binding.setSurfaceSize(Size(width, 640));
++      addTearDown(() => tester.binding.setSurfaceSize(null));
++      for (final task in ['13 − 5', '2 × 4']) {
++        final board = dialogue.interpret(task).lesson!.current().board;
++        await tester.pumpWidget(MaterialApp(
++            home: Scaffold(
++                body: Padding(
++                    padding: const EdgeInsets.all(16),
++                    child: LumoCallBoardView(board: board, quiet: true)))));
++        expect(tester.takeException(), isNull);
++      }
++    });
++  }
++}
+diff --git a/test/lumo_call/home_lumo_call_entry_test.dart b/test/lumo_call/home_lumo_call_entry_test.dart
+new file mode 100644
+index 0000000..a5aba97
+--- /dev/null
++++ b/test/lumo_call/home_lumo_call_entry_test.dart
+@@ -0,0 +1,59 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++
++import 'package:lumo_lernen/app/app_state.dart';
++import 'package:lumo_lernen/features/home/home_content.dart';
++import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++
++  setUp(() => SharedPreferences.setMockInitialValues({}));
++
++  for (final (width, scale) in [(320.0, 2.0), (412.0, 1.0), (720.0, 1.0)]) {
++    testWidgets('main menu opens the existing call at width $width, scale $scale',
++        (tester) async {
++      await tester.binding.setSurfaceSize(Size(width, 915));
++      addTearDown(() => tester.binding.setSurfaceSize(null));
++      final app = LumoAppState();
++      addTearDown(app.dispose);
++      await tester.pumpWidget(MaterialApp(
++        home: MediaQuery(
++          data: MediaQueryData(
++            size: Size(width, 915),
++            textScaler: TextScaler.linear(scale),
++            disableAnimations: true,
++          ),
++          child: Scaffold(
++            body: HomeContent(
++              appState: app,
++              onSection: (_) {},
++              drawBackground: false,
++            ),
++          ),
++        ),
++      ));
++      await tester.pump(const Duration(milliseconds: 300));
++      expect(find.byKey(const ValueKey('home-learn')), findsOneWidget);
++      expect(find.byKey(const ValueKey('home-games')), findsOneWidget);
++
++      final call = find.byKey(const ValueKey('lumo-call-open'));
++      if (call.evaluate().isEmpty) {
++        await tester.scrollUntilVisible(call, 160,
++            scrollable: find.byType(Scrollable).first);
++      }
++      await tester.ensureVisible(call);
++      await tester.pump(const Duration(milliseconds: 100));
++      expect(call.hitTestable(), findsOneWidget);
++      expect(tester.getSize(call).shortestSide, greaterThanOrEqualTo(48));
++
++      await tester.tap(call);
++      await tester.pump();
++      await tester.pump(const Duration(milliseconds: 500));
++      expect(find.byType(LumoCallScreen), findsOneWidget);
++      expect(tester.takeException(), isNull);
++      await tester.pumpWidget(const SizedBox.shrink());
++    });
++  }
++}
