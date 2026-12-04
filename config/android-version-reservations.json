@@ -235,6 +235,16 @@
       "native_tree": "052168343c73f4f94484414865d4bddb16121948",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2124",
+      "status": "reserved_for_escape_room",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "c9062f8376e739cdcea69a46c493afac9bb2d869",
+      "native_commit": "047be3b1446371065878a0b1a48a05a14841d884",
+      "native_tree": "62a54e0f1a961332a039f4cc0968fed5452a3898",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
