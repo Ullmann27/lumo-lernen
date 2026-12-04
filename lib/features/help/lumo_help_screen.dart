@@ -28,7 +28,7 @@ class LumoHelpScreen extends StatelessWidget {
   /// https-Adresse ergibt null (kein Knopf).
   static Uri? guideFor(String address) {
     final base = Uri.tryParse(address.trim());
-    if (base == null || base.scheme != 'https' || base.host.isEmpty) {
+    if (base == null || base.scheme != 'https' || base.host.isEmpty || base.userInfo.isNotEmpty) {
       return null;
     }
     return base.replace(fragment: 'anleitung');
@@ -198,6 +198,14 @@ class LumoHelpScreen extends StatelessWidget {
                           },
                           icon: const Icon(Icons.settings_rounded),
                           label: const Text('Zum Elternbereich'),
+                        ),
+                      if (address != null)
+                        OutlinedButton.icon(
+                          key: const ValueKey('help-family-home'),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
+                          onPressed: () => _website(context, address.removeFragment()),
+                          icon: const Icon(Icons.home_outlined),
+                          label: const Text('LUMO für Familien'),
                         ),
                       if (address != null)
                         OutlinedButton.icon(

@@ -1,3 +1,4 @@
+import 'widgets/home_music_switch.dart';
 import '../../widgets/design/lumo_adventure_card.dart';
 import 'dart:async';
 
@@ -636,6 +637,7 @@ class HomeContent extends StatelessWidget {
                   const SizedBox(height: 12),
                   SizedBox(height: compact ? 6 : 12),
                   const SizedBox(height: 10),
+                  const HomeMusicSwitch(),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: TextButton.icon(
