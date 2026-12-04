@@ -1,6 +1,6 @@
 # LUMO 2125 · Prüfstand vom 4. Dezember
 
-**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf 223b08f28bf1b6e52345be0434370a0939ef6de8 festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
+**Interner Kandidat. Keine öffentliche Freigabe.** Basis ist der korrigierte Escape-Room-Startplan aus 1e33ce2e951e1babfe182e2bb79aebc4baa30bb4. Godot ist auf be5fca116a98ce5d80bb2eded22212f155c6a4fc festgelegt. Der ältere Kart-Zweig #259 ist bereits Vorfahr der nativen Basis. Die Versionsreservierung ist kein Buildnachweis.
 
 ## Was sich ausprobieren lässt
 
@@ -18,3 +18,11 @@
 - Jump & Run bis in die Strecke, Quizshow bis zur Auswertung, Cards und Escape Room bis zum Abschluss spielen. Alle weiteren sichtbaren Portale auf Start und Rückkehr prüfen.
 - Dauerlast und Wärme messen. 60 Bilder pro Sekunde entsprechen rund 16,7 ms pro Bild. Ohne Messung keine Leistungszusage.
 - Vor Veröffentlichung Zielpaket, Store-Bundle, Kinderdatenschutz, externe Links, Medienrechte und tatsächlich angebotene Preise prüfen. Diese Änderung veröffentlicht nichts.
+
+## Lokale Befunde vor dem Android-Bau
+
+- Flutter 3.44.9. 74 gezielte Tests zu Lernwahl, Lernwerkstätten, Nachhilfe, Quiz, Portalzielen, Hilfe, Musik und Einführung bestanden. Nach der letzten optischen Anpassung wurde die Einführung nochmals geprüft und als echtes Widget gerendert.
+- 238 Aufgabenfamilien, 7.616 Stichproben ohne gemeldete Vertragsverletzung. Separater Inhaltslauf mit 43.691 Aufgaben und 31 geführten Antwortschritten bestanden. Die Mengen können sich überschneiden. Keine vollständige pädagogische Einzelabnahme.
+- 60 Katalogaktivitäten und 134 Sachunterrichtsfragen strukturell geprüft. 40 Tests der Android-Startdiagnose bestanden.
+- Godot 4.6.3 ohne Bildausgabe. Nach Anpassung der Kameraposition 108 Garagenprüfungen und 88 Querformatprüfungen bestanden. Weitere Läufe prüften 330 sichtbare Bedienelemente und 383 Bedingungen der Streckenauswahl. Das sind keine Messungen auf einem Android-Gerät.
+- Eine ältere Quellenprüfung erwartet ausdrücklich den archivierten Stand 2af31706 und dessen R02-Dateipfade. Diese Prüfung ist auf diesem Zweig nicht erfüllt. Die aktuelle Fahrzeugdarstellung muss anhand der tatsächlich geladenen Modelle beurteilt werden.

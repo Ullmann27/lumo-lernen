@@ -56,15 +56,16 @@ class _HomeMusicSwitchState extends State<HomeMusicSwitch>
 
   void _sync() {
     if (LumoMusic.nativeMenuEnabled) {
-      unawaited(LumoMusic.instance.setMenuActive(
-          this, _enabled && _current && _foreground));
+      unawaited(LumoMusic.instance
+          .setMenuActive(this, _enabled && _current && _foreground));
     }
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _current = (ModalRoute.isCurrentOf(context) ?? true) && TickerMode.of(context);
+    _current =
+        (ModalRoute.isCurrentOf(context) ?? true) && TickerMode.of(context);
     _sync();
   }
 

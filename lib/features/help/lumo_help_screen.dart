@@ -28,7 +28,10 @@ class LumoHelpScreen extends StatelessWidget {
   /// https-Adresse ergibt null (kein Knopf).
   static Uri? guideFor(String address) {
     final base = Uri.tryParse(address.trim());
-    if (base == null || base.scheme != 'https' || base.host.isEmpty || base.userInfo.isNotEmpty) {
+    if (base == null ||
+        base.scheme != 'https' ||
+        base.host.isEmpty ||
+        base.userInfo.isNotEmpty) {
       return null;
     }
     return base.replace(fragment: 'anleitung');
@@ -113,11 +116,10 @@ class LumoHelpScreen extends StatelessWidget {
     // fragt die Hilfe davor nach der PIN.
     if (!await ParentLockDialog.open(context)) return;
     final opened = await (openGuide ??
-            (uri) => launchUrl(uri, mode: LaunchMode.externalApplication))(
-        address);
+        (uri) => launchUrl(uri, mode: LaunchMode.externalApplication))(address);
     if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Die Website ließ sich nicht öffnen.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Die Website ließ sich nicht öffnen.')));
     }
   }
 
@@ -202,8 +204,10 @@ class LumoHelpScreen extends StatelessWidget {
                       if (address != null)
                         OutlinedButton.icon(
                           key: const ValueKey('help-family-home'),
-                          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
-                          onPressed: () => _website(context, address.removeFragment()),
+                          style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(48, 52)),
+                          onPressed: () =>
+                              _website(context, address.removeFragment()),
                           icon: const Icon(Icons.home_outlined),
                           label: const Text('LUMO für Familien'),
                         ),

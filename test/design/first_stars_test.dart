@@ -7,9 +7,10 @@ import 'package:lumo_lernen/features/onboarding/lumo_intro_tour.dart';
 void main() {
   testWidgets('Home music is optional and remembered', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    Widget home() => MaterialApp(home: Scaffold(
-      body: HomeMusicSwitch(builder: (control) => control),
-    ));
+    Widget home() => MaterialApp(
+            home: Scaffold(
+          body: HomeMusicSwitch(builder: (control) => control),
+        ));
     await tester.pumpWidget(home());
     await tester.pumpAndSettle();
     final tile = find.byKey(const ValueKey('home-quiet-music'));
@@ -23,12 +24,14 @@ void main() {
   });
 
   for (final size in [const Size(320, 640), const Size(740, 360)]) {
-    testWidgets('Optional welcome stars and navigation at $size', (tester) async {
+    testWidgets('Optional welcome stars and navigation at $size',
+        (tester) async {
       await tester.binding.setSurfaceSize(size);
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(MaterialApp(
-        home: MediaQuery(data: MediaQueryData(size: size, disableAnimations: true),
-          child: const LumoIntroTour(speak: false)),
+        home: MediaQuery(
+            data: MediaQueryData(size: size, disableAnimations: true),
+            child: const LumoIntroTour(speak: false)),
       ));
       for (final i in [2, 0, 0, 1]) {
         final star = find.byKey(ValueKey('intro-star-$i'));
