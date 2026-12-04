@@ -34,6 +34,12 @@ void main() {
       expect(math('23 − 7 = ?', 16, 26).pattern, ErrorPattern.placeValueError);
     });
 
+    test('5 plus 5 answered with 0 is minus instead of plus', () {
+      expect(math('5 + 5 = ?', 10, 0).pattern, ErrorPattern.plusMinusSwap);
+      expect(math('7 + 5 = ?', 12, 2).pattern, ErrorPattern.plusMinusSwap);
+      expect(math('37 + 25 = ?', 62, 52).pattern, ErrorPattern.placeValueError);
+    });
+
     test('any other wrong plus or minus answer is not a sign mix-up', () {
       for (final given in [4, 7, 9, 12, 14, 20]) {
         final detection = math('8 + 3 = ?', 11, given);
