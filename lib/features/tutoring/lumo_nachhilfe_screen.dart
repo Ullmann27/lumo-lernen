@@ -3,10 +3,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../app/app_state.dart';
 import '../../domain/tutoring/lumo_nachhilfe.dart';
 import '../../domain/tutoring/native_learning_activity.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
+import 'lumo_call_screen.dart';
 import 'nachhilfe_material.dart';
 import 'rechnen_visuell/lumo_rechenweg_visuell_seite.dart';
 
@@ -62,8 +64,11 @@ class LumoNachhilfeScreen extends StatefulWidget {
     this.onWegGesehen,
     this.antwort,
     this.rechenwegVisuell = false,
+    this.appState,
   });
 
+  /// Für den Einstieg „LUMO anrufen“; ohne Zustand entfällt der Einstieg.
+  final LumoAppState? appState;
   final NachhilfeAufgabe aufgabe;
   final NachhilfeFehlermuster fehler;
   final NachhilfeStufe startStufe;
@@ -589,6 +594,12 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         backgroundColor: const Color(0xFF0B1D3A),
         foregroundColor: Colors.white,
         title: Text('Nachhilfe mit Lumo · ${widget.aufgabe.text} = ?'),
+        actions: [
+          if (widget.appState != null)
+            LumoCallButton(
+                appState: widget.appState!,
+                task: widget.aufgabe.text),
+        ],
         leading: IconButton(
           key: const ValueKey('nachhilfe-zurueck'),
           tooltip: 'Zurück zur Aufgabe',

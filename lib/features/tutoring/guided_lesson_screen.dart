@@ -22,6 +22,7 @@ import '../learning/nextgen/learning_coach_binding.dart';
 import '../learning_modules/learning_module_progress.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import 'guided_math_illustration.dart';
+import 'lumo_call_screen.dart';
 
 /// Real five-part instruction using existing tutoring types, central voice,
 /// companion bus and the captured-owner learning writer.
@@ -1125,10 +1126,15 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(step.title,
-                key: const ValueKey('guided-step-title'),
-                style:
-                    _body.copyWith(fontSize: 24, fontWeight: FontWeight.w900)),
+            Row(children: [
+              Expanded(
+                child: Text(step.title,
+                    key: const ValueKey('guided-step-title'),
+                    style: _body.copyWith(
+                        fontSize: 24, fontWeight: FontWeight.w900)),
+              ),
+              LumoCallButton(appState: widget.appState),
+            ]),
             const SizedBox(height: 10),
             Text(
                 step.type == TutoringStepType.showExample

@@ -36,6 +36,8 @@ import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
 import 'parent_lock_card.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../tutoring/lumo_call_parent_sheet.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -548,6 +550,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 ),
                 const SizedBox(height: 12),
                 const ParentLockCard(),
+                const SizedBox(height: 18),
+                FilledButton.icon(
+                  key: const ValueKey('lumo-call-parent-settings'),
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                  onPressed: () => showLumoCallParentSheet(context,
+                      widget.appState.studentId, LumoCallPolicyRepository()),
+                  icon: const Icon(Icons.support_agent_rounded),
+                  label: const Text('LUMO anrufen: Freigabe und Zeitlimit'),
+                ),
                 const SizedBox(height: 18),
                 _AppUpdateCard(
                   info: _updateInfo,

@@ -1239,6 +1239,7 @@ class _LearningContentState extends State<LearningContent>
             tutor.startStufe(versuche: _attemptCount);
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => FachNachhilfeScreen(
+        appState: widget.appState,
         aufgabe: aufgabe,
         beispiel: beispiel,
         pruefung: pruefung,
@@ -1957,6 +1958,7 @@ class _LearningContentState extends State<LearningContent>
         tutor.startStufe(versuche: _attemptCount);
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => LumoNachhilfeScreen(
+        appState: widget.appState,
         aufgabe: aufgabe,
         rechenwegVisuell: true,
         fehler: fehler,
