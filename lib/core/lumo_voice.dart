@@ -12,7 +12,7 @@ import 'lumo_voice_policy.dart';
 import 'lumo_wav_audio.dart';
 import 'tutor_mouth_track.dart';
 
-/// Default: Lumo Frei, German F2, local clips and local Android synthesis.
+/// The app selects the recorded website voice before startup.
 /// The earlier Sulafat recordings and their explicitly selected legacy path
 /// are preserved, but never mixed into the free voice or called as a fallback.
 /// Keine Android-TTS-Stimme, kein heimlicher Ersatz bei Netzfehlern.
@@ -99,7 +99,7 @@ class LumoVoice {
   int? get playbackRequestRevision => _playbackRequestRevision;
 
   String get selectedVoiceName =>
-      _identity == LumoVoiceIdentity.freeOffline ? 'Lumo Frei' : 'Sulafat';
+      _identity == LumoVoiceIdentity.freeOffline ? (LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei') : 'Sulafat';
   bool get localVoiceLicenseAccepted => _localVoiceLicenseAccepted;
   LumoVoiceIdentity get identity => _identity;
   Future<bool> localSpeechAvailable() => _offline.available();
@@ -249,12 +249,16 @@ class LumoVoice {
       } else {
         await LumoVoiceClips.ensureLoaded();
       }
-      final original = clipsEnabled && !freshLocalAudio
+      final original = clipsEnabled && (!freshLocalAudio || LumoVoiceClips.website)
           ? (profile == LumoVoiceIdentity.freeOffline
               ? LumoVoiceClips.freeLookup(text)
               : LumoVoiceClips.lookup(text))
           : null;
       if (!_enabled || revision != _requestRevision) return false;
+      if (LumoVoiceClips.website && original == null) {
+        _reportUnavailable('Für diesen Satz gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst den Text mitlesen.');
+        return false;
+      }
       if (profile == LumoVoiceIdentity.freeOffline &&
           original == null &&
           !_localVoiceLicenseAccepted) {
@@ -335,7 +339,7 @@ class LumoVoice {
           mouth: original.mouthAt,
           onFinished: end,
           identity: profile == LumoVoiceIdentity.freeOffline
-              ? 'Lumo Frei / F2 / lokale Aufnahme ${original.id}.m4a'
+              ? '${LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei / F2'} / lokale Aufnahme ${original.id}.m4a'
               : null,
         );
         if (!waitForCompletion) return false;

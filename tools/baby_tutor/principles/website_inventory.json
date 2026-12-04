@@ -1,0 +1,994 @@
+[
+  {
+    "text": "Eine Reihe mit 4 Kugeln. Einmal 4 ist 4.",
+    "spoken_text": "Eine Reihe mit vier Kugeln. Einmal vier ist vier."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 4 plus 4 ist 8. Das ist zweimal 4.",
+    "spoken_text": "Noch eine gleiche Reihe. vier plus vier ist acht. Das ist zweimal vier."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 4 waren 8. Noch 4 dazu ergibt 12. Das ist dreimal 4.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal vier waren acht. Noch vier dazu ergibt zwölf. Das ist dreimal vier."
+  },
+  {
+    "text": "Jetzt du! Wie viele Reihen brauchst du für 4 mal 4?",
+    "spoken_text": "Jetzt du! Wie viele Reihen brauchst du für vier mal vier?"
+  },
+  {
+    "text": "Genau! Wir nehmen die ersten 3 Reihen als Hilfe. Wie viele Kugeln sind das zusammen?",
+    "spoken_text": "Genau! Wir nehmen die ersten drei Reihen als Hilfe. Wie viele Kugeln sind das zusammen?"
+  },
+  {
+    "text": "Richtig! Die ersten 3 Reihen sind 12. Eine Reihe kommt noch dazu. Rechne von dort weiter und trag das Ergebnis ein.",
+    "spoken_text": "Richtig! Die ersten drei Reihen sind zwölf. Eine Reihe kommt noch dazu. Rechne von dort weiter und trag das Ergebnis ein."
+  },
+  {
+    "text": "Zähle jede markierte Reihe genau einmal, von oben nach unten.",
+    "spoken_text": "Zähle jede markierte Reihe genau einmal, von oben nach unten."
+  },
+  {
+    "text": "Das ist eine Reihe. Wir brauchen die ersten 3 Reihen zusammen.",
+    "spoken_text": "Das ist eine Reihe. Wir brauchen die ersten drei Reihen zusammen."
+  },
+  {
+    "text": "Zähle in Sprüngen mit mir. 4, 8, 12. Wo landest du?",
+    "spoken_text": "Zähle in Sprüngen mit mir. vier, acht, zwölf. Wo landest du?"
+  },
+  {
+    "text": "Jetzt du! Wie viele Reihen brauchst du für 5 mal 4?",
+    "spoken_text": "Jetzt du! Wie viele Reihen brauchst du für fünf mal vier?"
+  },
+  {
+    "text": "Genau! Wir nehmen die ersten 4 Reihen als Hilfe. Wie viele Kugeln sind das zusammen?",
+    "spoken_text": "Genau! Wir nehmen die ersten vier Reihen als Hilfe. Wie viele Kugeln sind das zusammen?"
+  },
+  {
+    "text": "Richtig! Die ersten 4 Reihen sind 16. Eine Reihe kommt noch dazu. Rechne von dort weiter und trag das Ergebnis ein.",
+    "spoken_text": "Richtig! Die ersten vier Reihen sind sechzehn. Eine Reihe kommt noch dazu. Rechne von dort weiter und trag das Ergebnis ein."
+  },
+  {
+    "text": "Das ist eine Reihe. Wir brauchen die ersten 4 Reihen zusammen.",
+    "spoken_text": "Das ist eine Reihe. Wir brauchen die ersten vier Reihen zusammen."
+  },
+  {
+    "text": "Zähle in Sprüngen mit mir. 4, 8, 12, 16. Wo landest du?",
+    "spoken_text": "Zähle in Sprüngen mit mir. vier, acht, zwölf, sechzehn. Wo landest du?"
+  },
+  {
+    "text": "Ich zeige dir eine ähnliche Aufgabe. Wir starten bei 7 und rechnen plus 5. Unser Zwischenstopp ist 10.",
+    "spoken_text": "Ich zeige dir eine ähnliche Aufgabe. Wir starten bei sieben und rechnen plus fünf. Unser Zwischenstopp ist zehn."
+  },
+  {
+    "text": "Ich lege zuerst 3 dazu. Jetzt ist der Zehner voll. Das sind 10.",
+    "spoken_text": "Ich lege zuerst drei dazu. Jetzt ist der Zehner voll. Das sind zehn."
+  },
+  {
+    "text": "Von 5 habe ich schon 3 benutzt. Es bleiben 2. 10 plus 2 ist 12.",
+    "spoken_text": "Von fünf habe ich schon drei benutzt. Es bleiben zwei. zehn plus zwei ist zwölf."
+  },
+  {
+    "text": "Jetzt du! Wie viele musst du dazulegen, um von 8 auf 10 zu kommen?",
+    "spoken_text": "Jetzt du! Wie viele musst du dazulegen, um von acht auf zehn zu kommen?"
+  },
+  {
+    "text": "Genau! Du bist bei 10. Von 5 hast du schon 2 benutzt. Wie viele bleiben für den zweiten Schritt?",
+    "spoken_text": "Genau! Du bist bei zehn. Von fünf hast du schon zwei benutzt. Wie viele bleiben für den zweiten Schritt?"
+  },
+  {
+    "text": "Das passt! Du hast 5 in 2 und 3 zerlegt. Rechne jetzt 10 plus 3. Trag dein Ergebnis bei deiner Aufgabe ein.",
+    "spoken_text": "Das passt! Du hast fünf in zwei und drei zerlegt. Rechne jetzt zehn plus drei. Trag dein Ergebnis bei deiner Aufgabe ein."
+  },
+  {
+    "text": "Mit 2 wärst du bei 10. Unser Zwischenstopp ist 10. Zähle die markierten freien Plätze bis 10.",
+    "spoken_text": "Mit zwei wärst du bei zehn. Unser Zwischenstopp ist zehn. Zähle die markierten freien Plätze bis zehn."
+  },
+  {
+    "text": "Zähle die markierten freien Plätze bis 10. Zähl mit mir. 1, 2. Probiere es noch einmal.",
+    "spoken_text": "Zähle die markierten freien Plätze bis zehn. Zähl mit mir. eins, zwei. Probiere es noch einmal."
+  },
+  {
+    "text": "Prüfe beide Teile. 2 und 4 zusammen sind 6. Wir brauchen 5. Zähle die übrigen markierten Kugeln im Vorrat.",
+    "spoken_text": "Prüfe beide Teile. zwei und vier zusammen sind sechs. Wir brauchen fünf. Zähle die übrigen markierten Kugeln im Vorrat."
+  },
+  {
+    "text": "Zähle die übrigen markierten Kugeln im Vorrat. Zähl mit mir. 1, 2, 3. Probiere es noch einmal.",
+    "spoken_text": "Zähle die übrigen markierten Kugeln im Vorrat. Zähl mit mir. eins, zwei, drei. Probiere es noch einmal."
+  },
+  {
+    "text": "Eine Reihe mit 1 Kugel. Einmal 1 ist 1.",
+    "spoken_text": "Eine Reihe mit eine Kugel. Einmal eins ist eins."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 1 plus 1 ist 2. Das ist zweimal 1.",
+    "spoken_text": "Noch eine gleiche Reihe. eins plus eins ist zwei. Das ist zweimal eins."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 1 ist dasselbe wie 1 plus 1. Zusammen sind es 2.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal eins ist dasselbe wie eins plus eins. Zusammen sind es zwei."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 1 waren 2. Noch 1 dazu ergibt 3. Das ist dreimal 1.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal eins waren zwei. Noch eins dazu ergibt drei. Das ist dreimal eins."
+  },
+  {
+    "text": "Eine Reihe mit 2 Kugeln. Einmal 2 ist 2.",
+    "spoken_text": "Eine Reihe mit zwei Kugeln. Einmal zwei ist zwei."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 2 plus 2 ist 4. Das ist zweimal 2.",
+    "spoken_text": "Noch eine gleiche Reihe. zwei plus zwei ist vier. Das ist zweimal zwei."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 2 ist dasselbe wie 2 plus 2. Zusammen sind es 4.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal zwei ist dasselbe wie zwei plus zwei. Zusammen sind es vier."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 2 waren 4. Noch 2 dazu ergibt 6. Das ist dreimal 2.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal zwei waren vier. Noch zwei dazu ergibt sechs. Das ist dreimal zwei."
+  },
+  {
+    "text": "Eine Reihe mit 3 Kugeln. Einmal 3 ist 3.",
+    "spoken_text": "Eine Reihe mit drei Kugeln. Einmal drei ist drei."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 3 plus 3 ist 6. Das ist zweimal 3.",
+    "spoken_text": "Noch eine gleiche Reihe. drei plus drei ist sechs. Das ist zweimal drei."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 3 ist dasselbe wie 3 plus 3. Zusammen sind es 6.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal drei ist dasselbe wie drei plus drei. Zusammen sind es sechs."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 3 waren 6. Noch 3 dazu ergibt 9. Das ist dreimal 3.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal drei waren sechs. Noch drei dazu ergibt neun. Das ist dreimal drei."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 4 ist dasselbe wie 4 plus 4. Zusammen sind es 8.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal vier ist dasselbe wie vier plus vier. Zusammen sind es acht."
+  },
+  {
+    "text": "Eine Reihe mit 5 Kugeln. Einmal 5 ist 5.",
+    "spoken_text": "Eine Reihe mit fünf Kugeln. Einmal fünf ist fünf."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 5 plus 5 ist 10. Das ist zweimal 5.",
+    "spoken_text": "Noch eine gleiche Reihe. fünf plus fünf ist zehn. Das ist zweimal fünf."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 5 ist dasselbe wie 5 plus 5. Zusammen sind es 10.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal fünf ist dasselbe wie fünf plus fünf. Zusammen sind es zehn."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 5 waren 10. Noch 5 dazu ergibt 15. Das ist dreimal 5.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal fünf waren zehn. Noch fünf dazu ergibt fünfzehn. Das ist dreimal fünf."
+  },
+  {
+    "text": "Eine Reihe mit 6 Kugeln. Einmal 6 ist 6.",
+    "spoken_text": "Eine Reihe mit sechs Kugeln. Einmal sechs ist sechs."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 6 plus 6 ist 12. Das ist zweimal 6.",
+    "spoken_text": "Noch eine gleiche Reihe. sechs plus sechs ist zwölf. Das ist zweimal sechs."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 6 ist dasselbe wie 6 plus 6. Zusammen sind es 12.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal sechs ist dasselbe wie sechs plus sechs. Zusammen sind es zwölf."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 6 waren 12. Noch 6 dazu ergibt 18. Das ist dreimal 6.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal sechs waren zwölf. Noch sechs dazu ergibt achtzehn. Das ist dreimal sechs."
+  },
+  {
+    "text": "Eine Reihe mit 7 Kugeln. Einmal 7 ist 7.",
+    "spoken_text": "Eine Reihe mit sieben Kugeln. Einmal sieben ist sieben."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 7 plus 7 ist 14. Das ist zweimal 7.",
+    "spoken_text": "Noch eine gleiche Reihe. sieben plus sieben ist vierzehn. Das ist zweimal sieben."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 7 ist dasselbe wie 7 plus 7. Zusammen sind es 14.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal sieben ist dasselbe wie sieben plus sieben. Zusammen sind es vierzehn."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 7 waren 14. Noch 7 dazu ergibt 21. Das ist dreimal 7.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal sieben waren vierzehn. Noch sieben dazu ergibt einundzwanzig. Das ist dreimal sieben."
+  },
+  {
+    "text": "Eine Reihe mit 8 Kugeln. Einmal 8 ist 8.",
+    "spoken_text": "Eine Reihe mit acht Kugeln. Einmal acht ist acht."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 8 plus 8 ist 16. Das ist zweimal 8.",
+    "spoken_text": "Noch eine gleiche Reihe. acht plus acht ist sechzehn. Das ist zweimal acht."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 8 ist dasselbe wie 8 plus 8. Zusammen sind es 16.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal acht ist dasselbe wie acht plus acht. Zusammen sind es sechzehn."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 8 waren 16. Noch 8 dazu ergibt 24. Das ist dreimal 8.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal acht waren sechzehn. Noch acht dazu ergibt vierundzwanzig. Das ist dreimal acht."
+  },
+  {
+    "text": "Eine Reihe mit 9 Kugeln. Einmal 9 ist 9.",
+    "spoken_text": "Eine Reihe mit neun Kugeln. Einmal neun ist neun."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 9 plus 9 ist 18. Das ist zweimal 9.",
+    "spoken_text": "Noch eine gleiche Reihe. neun plus neun ist achtzehn. Das ist zweimal neun."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 9 ist dasselbe wie 9 plus 9. Zusammen sind es 18.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal neun ist dasselbe wie neun plus neun. Zusammen sind es achtzehn."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 9 waren 18. Noch 9 dazu ergibt 27. Das ist dreimal 9.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal neun waren achtzehn. Noch neun dazu ergibt siebenundzwanzig. Das ist dreimal neun."
+  },
+  {
+    "text": "Eine Reihe mit 10 Kugeln. Einmal 10 ist 10.",
+    "spoken_text": "Eine Reihe mit zehn Kugeln. Einmal zehn ist zehn."
+  },
+  {
+    "text": "Noch eine gleiche Reihe. 10 plus 10 ist 20. Das ist zweimal 10.",
+    "spoken_text": "Noch eine gleiche Reihe. zehn plus zehn ist zwanzig. Das ist zweimal zehn."
+  },
+  {
+    "text": "Siehst du die beiden Reihen? Zweimal 10 ist dasselbe wie 10 plus 10. Zusammen sind es 20.",
+    "spoken_text": "Siehst du die beiden Reihen? Zweimal zehn ist dasselbe wie zehn plus zehn. Zusammen sind es zwanzig."
+  },
+  {
+    "text": "Jetzt kommt noch eine Reihe dazu. Zweimal 10 waren 20. Noch 10 dazu ergibt 30. Das ist dreimal 10.",
+    "spoken_text": "Jetzt kommt noch eine Reihe dazu. Zweimal zehn waren zwanzig. Noch zehn dazu ergibt dreißig. Das ist dreimal zehn."
+  },
+  {
+    "text": "Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?",
+    "spoken_text": "Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?"
+  },
+  {
+    "text": "Finde die zehn Steine in den ersten beiden Reihen. Tippe danach auf einen Stein in der nächsten Reihe.",
+    "spoken_text": "Finde die zehn Steine in den ersten beiden Reihen. Tippe danach auf einen Stein in der nächsten Reihe."
+  },
+  {
+    "text": "Am Anfang liegen 13 Steine da. 5 sollen weg. Wie viele bleiben übrig?",
+    "spoken_text": "Am Anfang liegen dreizehn Steine da. fünf sollen weg. Wie viele bleiben übrig?"
+  },
+  {
+    "text": "Minus heißt wegnehmen. Schau auf die Steine, die du zur Seite legst.",
+    "spoken_text": "Minus heißt wegnehmen. Schau auf die Steine, die du zur Seite legst."
+  },
+  {
+    "text": "Zähle beide Gruppen. Sind zusammen wieder 13 Steine da? Schau auch, ob genau 5 auf der Seite liegen.",
+    "spoken_text": "Zähle beide Gruppen. Sind zusammen wieder dreizehn Steine da? Schau auch, ob genau fünf auf der Seite liegen."
+  },
+  {
+    "text": "3 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?",
+    "spoken_text": "drei von fünf Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?"
+  },
+  {
+    "text": "4 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?",
+    "spoken_text": "vier von fünf Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?"
+  },
+  {
+    "text": "Du hast alle 5 Steine weggelegt. Zähle die übrigen Steine.",
+    "spoken_text": "Du hast alle fünf Steine weggelegt. Zähle die übrigen Steine."
+  },
+  {
+    "text": "Lege einen Stein zur Seite. Behalte im Blick, wie viele du insgesamt wegnehmen sollst.",
+    "spoken_text": "Lege einen Stein zur Seite. Behalte im Blick, wie viele du insgesamt wegnehmen sollst."
+  },
+  {
+    "text": "1 plus 1 - wie viel ist das?",
+    "spoken_text": "eins plus eins - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 2 - wie viel ist das?",
+    "spoken_text": "eins plus zwei - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 3 - wie viel ist das?",
+    "spoken_text": "eins plus drei - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 4 - wie viel ist das?",
+    "spoken_text": "eins plus vier - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 5 - wie viel ist das?",
+    "spoken_text": "eins plus fünf - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 6 - wie viel ist das?",
+    "spoken_text": "eins plus sechs - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 7 - wie viel ist das?",
+    "spoken_text": "eins plus sieben - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 8 - wie viel ist das?",
+    "spoken_text": "eins plus acht - wie viel ist das?"
+  },
+  {
+    "text": "1 plus 9 - wie viel ist das?",
+    "spoken_text": "eins plus neun - wie viel ist das?"
+  },
+  {
+    "text": "10 minus 1. Wie viele bleiben?",
+    "spoken_text": "zehn minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 2. Wie viele bleiben?",
+    "spoken_text": "zehn minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 3. Wie viele bleiben?",
+    "spoken_text": "zehn minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 4. Wie viele bleiben?",
+    "spoken_text": "zehn minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 5. Wie viele bleiben?",
+    "spoken_text": "zehn minus fünf. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 6. Wie viele bleiben?",
+    "spoken_text": "zehn minus sechs. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 7. Wie viele bleiben?",
+    "spoken_text": "zehn minus sieben. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 8. Wie viele bleiben?",
+    "spoken_text": "zehn minus acht. Wie viele bleiben?"
+  },
+  {
+    "text": "10 minus 9. Wie viele bleiben?",
+    "spoken_text": "zehn minus neun. Wie viele bleiben?"
+  },
+  {
+    "text": "2 plus 1 - wie viel ist das?",
+    "spoken_text": "zwei plus eins - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 2 - wie viel ist das?",
+    "spoken_text": "zwei plus zwei - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 3 - wie viel ist das?",
+    "spoken_text": "zwei plus drei - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 4 - wie viel ist das?",
+    "spoken_text": "zwei plus vier - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 5 - wie viel ist das?",
+    "spoken_text": "zwei plus fünf - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 6 - wie viel ist das?",
+    "spoken_text": "zwei plus sechs - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 7 - wie viel ist das?",
+    "spoken_text": "zwei plus sieben - wie viel ist das?"
+  },
+  {
+    "text": "2 plus 8 - wie viel ist das?",
+    "spoken_text": "zwei plus acht - wie viel ist das?"
+  },
+  {
+    "text": "3 mal 2. Wie viel ist das?",
+    "spoken_text": "drei mal zwei. Wie viel ist das?"
+  },
+  {
+    "text": "3 minus 1. Wie viele bleiben?",
+    "spoken_text": "drei minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "3 minus 2. Wie viele bleiben?",
+    "spoken_text": "drei minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "3 plus 1 - wie viel ist das?",
+    "spoken_text": "drei plus eins - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 2 - wie viel ist das?",
+    "spoken_text": "drei plus zwei - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 3 - wie viel ist das?",
+    "spoken_text": "drei plus drei - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 4 - wie viel ist das?",
+    "spoken_text": "drei plus vier - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 5 - wie viel ist das?",
+    "spoken_text": "drei plus fünf - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 6 - wie viel ist das?",
+    "spoken_text": "drei plus sechs - wie viel ist das?"
+  },
+  {
+    "text": "3 plus 7 - wie viel ist das?",
+    "spoken_text": "drei plus sieben - wie viel ist das?"
+  },
+  {
+    "text": "4 minus 1. Wie viele bleiben?",
+    "spoken_text": "vier minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "4 minus 2. Wie viele bleiben?",
+    "spoken_text": "vier minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "4 minus 3. Wie viele bleiben?",
+    "spoken_text": "vier minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "4 plus 1 - wie viel ist das?",
+    "spoken_text": "vier plus eins - wie viel ist das?"
+  },
+  {
+    "text": "4 plus 2 - wie viel ist das?",
+    "spoken_text": "vier plus zwei - wie viel ist das?"
+  },
+  {
+    "text": "4 plus 3 - wie viel ist das?",
+    "spoken_text": "vier plus drei - wie viel ist das?"
+  },
+  {
+    "text": "4 plus 4 - wie viel ist das?",
+    "spoken_text": "vier plus vier - wie viel ist das?"
+  },
+  {
+    "text": "4 plus 5 - wie viel ist das?",
+    "spoken_text": "vier plus fünf - wie viel ist das?"
+  },
+  {
+    "text": "4 plus 6 - wie viel ist das?",
+    "spoken_text": "vier plus sechs - wie viel ist das?"
+  },
+  {
+    "text": "5 minus 1. Wie viele bleiben?",
+    "spoken_text": "fünf minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "5 minus 2. Wie viele bleiben?",
+    "spoken_text": "fünf minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "5 minus 3. Wie viele bleiben?",
+    "spoken_text": "fünf minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "5 minus 4. Wie viele bleiben?",
+    "spoken_text": "fünf minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "5 plus 1 - wie viel ist das?",
+    "spoken_text": "fünf plus eins - wie viel ist das?"
+  },
+  {
+    "text": "5 plus 2 - wie viel ist das?",
+    "spoken_text": "fünf plus zwei - wie viel ist das?"
+  },
+  {
+    "text": "5 plus 3 - wie viel ist das?",
+    "spoken_text": "fünf plus drei - wie viel ist das?"
+  },
+  {
+    "text": "5 plus 4 - wie viel ist das?",
+    "spoken_text": "fünf plus vier - wie viel ist das?"
+  },
+  {
+    "text": "5 plus 5 - wie viel ist das?",
+    "spoken_text": "fünf plus fünf - wie viel ist das?"
+  },
+  {
+    "text": "6 minus 1. Wie viele bleiben?",
+    "spoken_text": "sechs minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "6 minus 2. Wie viele bleiben?",
+    "spoken_text": "sechs minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "6 minus 3. Wie viele bleiben?",
+    "spoken_text": "sechs minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "6 minus 4. Wie viele bleiben?",
+    "spoken_text": "sechs minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "6 minus 5. Wie viele bleiben?",
+    "spoken_text": "sechs minus fünf. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 1. Wie viele bleiben?",
+    "spoken_text": "sieben minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 2. Wie viele bleiben?",
+    "spoken_text": "sieben minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 3. Wie viele bleiben?",
+    "spoken_text": "sieben minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 4. Wie viele bleiben?",
+    "spoken_text": "sieben minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 5. Wie viele bleiben?",
+    "spoken_text": "sieben minus fünf. Wie viele bleiben?"
+  },
+  {
+    "text": "7 minus 6. Wie viele bleiben?",
+    "spoken_text": "sieben minus sechs. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 1. Wie viele bleiben?",
+    "spoken_text": "acht minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 2. Wie viele bleiben?",
+    "spoken_text": "acht minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 3. Wie viele bleiben?",
+    "spoken_text": "acht minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 4. Wie viele bleiben?",
+    "spoken_text": "acht minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 5. Wie viele bleiben?",
+    "spoken_text": "acht minus fünf. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 6. Wie viele bleiben?",
+    "spoken_text": "acht minus sechs. Wie viele bleiben?"
+  },
+  {
+    "text": "8 minus 7. Wie viele bleiben?",
+    "spoken_text": "acht minus sieben. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 1. Wie viele bleiben?",
+    "spoken_text": "neun minus eins. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 2. Wie viele bleiben?",
+    "spoken_text": "neun minus zwei. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 3. Wie viele bleiben?",
+    "spoken_text": "neun minus drei. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 4. Wie viele bleiben?",
+    "spoken_text": "neun minus vier. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 5. Wie viele bleiben?",
+    "spoken_text": "neun minus fünf. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 6. Wie viele bleiben?",
+    "spoken_text": "neun minus sechs. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 7. Wie viele bleiben?",
+    "spoken_text": "neun minus sieben. Wie viele bleiben?"
+  },
+  {
+    "text": "9 minus 8. Wie viele bleiben?",
+    "spoken_text": "neun minus acht. Wie viele bleiben?"
+  },
+  {
+    "text": "Auf gehts! Du schaffst das.",
+    "spoken_text": "Auf gehts! Du schaffst das."
+  },
+  {
+    "text": "Bravo!",
+    "spoken_text": "Bravo!"
+  },
+  {
+    "text": "Das war fast richtig. Probier nochmal!",
+    "spoken_text": "Das war fast richtig. Probier nochmal!"
+  },
+  {
+    "text": "Das war schwierig. Versuchen wir es einfacher.",
+    "spoken_text": "Das war schwierig. Versuchen wir es einfacher."
+  },
+  {
+    "text": "Der kurze Zeiger zeigt die Stunden. Der lange Zeiger zeigt die Minuten.",
+    "spoken_text": "Der kurze Zeiger zeigt die Stunden. Der lange Zeiger zeigt die Minuten."
+  },
+  {
+    "text": "Du bist ein Lern-Profi!",
+    "spoken_text": "Du bist ein Lern-Profi!"
+  },
+  {
+    "text": "Du schaffst das! Wir probieren es gemeinsam. Zuerst schauen wir genau hin.",
+    "spoken_text": "Du schaffst das! Wir probieren es gemeinsam. Zuerst schauen wir genau hin."
+  },
+  {
+    "text": "Du wirst das bald können!",
+    "spoken_text": "Du wirst das bald können!"
+  },
+  {
+    "text": "Ein Dreieck hat drei Ecken.",
+    "spoken_text": "Ein Dreieck hat drei Ecken."
+  },
+  {
+    "text": "Ein Kreis ist rund. Er hat keine Ecken.",
+    "spoken_text": "Ein Kreis ist rund. Er hat keine Ecken."
+  },
+  {
+    "text": "Ein Quadrat hat vier gleich lange Seiten.",
+    "spoken_text": "Ein Quadrat hat vier gleich lange Seiten."
+  },
+  {
+    "text": "Fast! Schau nochmal.",
+    "spoken_text": "Fast! Schau nochmal."
+  },
+  {
+    "text": "Genau richtig!",
+    "spoken_text": "Genau richtig!"
+  },
+  {
+    "text": "Genial!",
+    "spoken_text": "Genial!"
+  },
+  {
+    "text": "Hallo! Heute lernen wir etwas Tolles.",
+    "spoken_text": "Hallo! Heute lernen wir etwas Tolles."
+  },
+  {
+    "text": "Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!",
+    "spoken_text": "Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!"
+  },
+  {
+    "text": "Hammer! Geht doch!",
+    "spoken_text": "Hammer! Geht doch!"
+  },
+  {
+    "text": "Hi! Lass uns gemeinsam üben!",
+    "spoken_text": "Hi! Lass uns gemeinsam üben!"
+  },
+  {
+    "text": "Hier ist ein kleiner Tipp:",
+    "spoken_text": "Hier ist ein kleiner Tipp:"
+  },
+  {
+    "text": "Hier sind drei Gruppen. In jeder Gruppe liegen zwei Äpfel. Wie viele Äpfel sind es zusammen?",
+    "spoken_text": "Hier sind drei Gruppen. In jeder Gruppe liegen zwei Äpfel. Wie viele Äpfel sind es zusammen?"
+  },
+  {
+    "text": "Hmm, nochmal probieren?",
+    "spoken_text": "Hmm, nochmal probieren?"
+  },
+  {
+    "text": "Ich bin stolz auf dich!",
+    "spoken_text": "Ich bin stolz auf dich!"
+  },
+  {
+    "text": "In welcher Zeit steht der Satz?",
+    "spoken_text": "In welcher Zeit steht der Satz?"
+  },
+  {
+    "text": "Ist \"Haus\" ein Nomen, Verb oder Adjektiv?",
+    "spoken_text": "Ist das Wort Haus ein Nomen, ein Verb oder ein Adjektiv?"
+  },
+  {
+    "text": "Kein Problem - jeder fängt mal an.",
+    "spoken_text": "Kein Problem - jeder fängt mal an."
+  },
+  {
+    "text": "Kein Problem, wir schaffen das zusammen.",
+    "spoken_text": "Kein Problem, wir schaffen das zusammen."
+  },
+  {
+    "text": "Klasse!",
+    "spoken_text": "Klasse!"
+  },
+  {
+    "text": "Knapp daneben, versuchen wir es nochmal!",
+    "spoken_text": "Knapp daneben, versuchen wir es nochmal!"
+  },
+  {
+    "text": "Komm, wir machen das zusammen!",
+    "spoken_text": "Komm, wir machen das zusammen!"
+  },
+  {
+    "text": "Lass mich dir helfen:",
+    "spoken_text": "Lass mich dir helfen:"
+  },
+  {
+    "text": "Mega! Du hast es geschafft!",
+    "spoken_text": "Mega! Du hast es geschafft!"
+  },
+  {
+    "text": "Nicht ganz - aber du bist nah dran!",
+    "spoken_text": "Nicht ganz - aber du bist nah dran!"
+  },
+  {
+    "text": "Perfekt!",
+    "spoken_text": "Perfekt!"
+  },
+  {
+    "text": "Probier es so:",
+    "spoken_text": "Probiere es so."
+  },
+  {
+    "text": "Ruhig - wir machen einen kleinen Schritt.",
+    "spoken_text": "Ruhig - wir machen einen kleinen Schritt."
+  },
+  {
+    "text": "Schau mal so:",
+    "spoken_text": "Schau mal so:"
+  },
+  {
+    "text": "Schau noch einmal genau hin.",
+    "spoken_text": "Schau noch einmal genau hin."
+  },
+  {
+    "text": "Schreib ein A!",
+    "spoken_text": "Schreib ein A!"
+  },
+  {
+    "text": "Schön dich zu sehen! Bereit?",
+    "spoken_text": "Schön dich zu sehen! Bereit?"
+  },
+  {
+    "text": "Spitze, weiter so!",
+    "spoken_text": "Spitze, weiter so!"
+  },
+  {
+    "text": "Stark!",
+    "spoken_text": "Stark!"
+  },
+  {
+    "text": "Super!",
+    "spoken_text": "Super!"
+  },
+  {
+    "text": "Super! Das hast du toll gemacht!",
+    "spoken_text": "Super! Das hast du toll gemacht!"
+  },
+  {
+    "text": "Tipp:",
+    "spoken_text": "Tipp:"
+  },
+  {
+    "text": "Toll gemacht!",
+    "spoken_text": "Toll gemacht!"
+  },
+  {
+    "text": "Voll richtig!",
+    "spoken_text": "Voll richtig!"
+  },
+  {
+    "text": "Von acht bis zehn fehlen zwei. Wie viele bleiben von sechs übrig?",
+    "spoken_text": "Von acht bis zehn fehlen zwei. Wie viele bleiben von sechs übrig?"
+  },
+  {
+    "text": "Von sieben bis zehn fehlen drei. Von den fünf bleiben dann zwei übrig. Zehn plus zwei ist zwölf.",
+    "spoken_text": "Von sieben bis zehn fehlen drei. Von den fünf bleiben dann zwei übrig. Zehn plus zwei ist zwölf."
+  },
+  {
+    "text": "Wahnsinn, weiter so!",
+    "spoken_text": "Wahnsinn, weiter so!"
+  },
+  {
+    "text": "Welche Farbe ist das?",
+    "spoken_text": "Welche Farbe ist das?"
+  },
+  {
+    "text": "Welche Form ist das?",
+    "spoken_text": "Welche Form ist das?"
+  },
+  {
+    "text": "Welche Jahreszeit zeigt das Bild?",
+    "spoken_text": "Welche Jahreszeit zeigt das Bild?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 10?",
+    "spoken_text": "Welche Zahl kommt nach zehn?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 1?",
+    "spoken_text": "Welche Zahl kommt nach eins?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 2?",
+    "spoken_text": "Welche Zahl kommt nach zwei?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 3?",
+    "spoken_text": "Welche Zahl kommt nach drei?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 4?",
+    "spoken_text": "Welche Zahl kommt nach vier?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 5?",
+    "spoken_text": "Welche Zahl kommt nach fünf?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 6?",
+    "spoken_text": "Welche Zahl kommt nach sechs?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 7?",
+    "spoken_text": "Welche Zahl kommt nach sieben?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 8?",
+    "spoken_text": "Welche Zahl kommt nach acht?"
+  },
+  {
+    "text": "Welche Zahl kommt nach 9?",
+    "spoken_text": "Welche Zahl kommt nach neun?"
+  },
+  {
+    "text": "Welcher Artikel passt zu Sonne?",
+    "spoken_text": "Welcher Artikel passt zu Sonne?"
+  },
+  {
+    "text": "Welcher Bruch wurde gegessen?",
+    "spoken_text": "Welcher Bruch wurde gegessen?"
+  },
+  {
+    "text": "Welches Tier ist das?",
+    "spoken_text": "Welches Tier ist das?"
+  },
+  {
+    "text": "Welches Verkehrszeichen ist das?",
+    "spoken_text": "Welches Verkehrszeichen ist das?"
+  },
+  {
+    "text": "Welches Wetter siehst du?",
+    "spoken_text": "Welches Wetter siehst du?"
+  },
+  {
+    "text": "Wie heißt die Mehrzahl von Haus?",
+    "spoken_text": "Wie heißt die Mehrzahl von Haus?"
+  },
+  {
+    "text": "Wie spät ist es?",
+    "spoken_text": "Wie spät ist es?"
+  },
+  {
+    "text": "Wie viel Geld siehst du?",
+    "spoken_text": "Wie viel Geld siehst du?"
+  },
+  {
+    "text": "Wie viele Punkte siehst du?",
+    "spoken_text": "Wie viele Punkte siehst du?"
+  },
+  {
+    "text": "Wir können zuerst bis zehn rechnen. Dann wird der zweite Schritt leichter.",
+    "spoken_text": "Wir können zuerst bis zehn rechnen. Dann wird der zweite Schritt leichter."
+  },
+  {
+    "text": "Wir lernen zusammen. Kein Stress.",
+    "spoken_text": "Wir lernen zusammen. Kein Stress."
+  },
+  {
+    "text": "Wow, du bist gut!",
+    "spoken_text": "Wow, du bist gut!"
+  },
+  {
+    "text": "Wow, was für eine Leistung!",
+    "spoken_text": "Wow, was für eine Leistung!"
+  },
+  {
+    "text": "Nimm einen Stein aus dem Vorrat. Verteile die Steine reihum auf die Gruppen.",
+    "spoken_text": "Nimm einen Stein aus dem Vorrat. Verteile die Steine reihum auf die Gruppen."
+  },
+  {
+    "text": "Zeig auf eine Gruppe mit den wenigsten Steinen. Sie ist als Nächstes dran.",
+    "spoken_text": "Zeig auf eine Gruppe mit den wenigsten Steinen. Sie ist als Nächstes dran."
+  },
+  {
+    "text": "Vergleiche die Gruppen. Gib einen Stein aus der volleren Gruppe in die leerere.",
+    "spoken_text": "Vergleiche die Gruppen. Gib einen Stein aus der volleren Gruppe in die leerere."
+  },
+  {
+    "text": "Jede Gruppe hat gleich viele Steine. Zähle die Steine in einer einzigen Gruppe.",
+    "spoken_text": "Jede Gruppe hat gleich viele Steine. Zähle die Steine in einer einzigen Gruppe."
+  },
+  {
+    "text": "Sprich das Wort auf der Tafel langsam. Klatsche einmal für jede Silbe.",
+    "spoken_text": "Sprich das Wort auf der Tafel langsam. Klatsche einmal für jede Silbe."
+  },
+  {
+    "text": "Sprich den markierten Wortteil. Hör genau hin, welcher Teil danach kommt.",
+    "spoken_text": "Sprich den markierten Wortteil. Hör genau hin, welcher Teil danach kommt."
+  },
+  {
+    "text": "Lies die gelegten Teile von links nach rechts. Klingen sie wie das ganze Wort?",
+    "spoken_text": "Lies die gelegten Teile von links nach rechts. Klingen sie wie das ganze Wort?"
+  },
+  {
+    "text": "Schau auf den See. Wenn Wasser verdunstet, gelangt es als unsichtbarer Wasserdampf in die Luft.",
+    "spoken_text": "Schau auf den See. Wenn Wasser verdunstet, gelangt es als unsichtbarer Wasserdampf in die Luft."
+  },
+  {
+    "text": "Hier ist Wasserdampf in der Luft. Kühlt die Luft ab, können winzige Wassertröpfchen entstehen.",
+    "spoken_text": "Hier ist Wasserdampf in der Luft. Kühlt die Luft ab, können winzige Wassertröpfchen entstehen."
+  },
+  {
+    "text": "Schau auf die Wolke. Kleine Tröpfchen können zusammenstoßen und zu größeren Tropfen werden.",
+    "spoken_text": "Schau auf die Wolke. Kleine Tröpfchen können zusammenstoßen und zu größeren Tropfen werden."
+  },
+  {
+    "text": "Hier fällt Niederschlag. Ein Teil des Wassers fließt über Bäche und Flüsse zurück in einen See.",
+    "spoken_text": "Hier fällt Niederschlag. Ein Teil des Wassers fließt über Bäche und Flüsse zurück in einen See."
+  },
+  {
+    "text": "Schau auf das Zehnerfeld. Wie viele Plätze fehlen noch bis zehn?",
+    "spoken_text": "Schau auf das Zehnerfeld. Wie viele Plätze fehlen noch bis zehn?"
+  },
+  {
+    "text": "Der Zehner ist voll. Zähle vom Zehner aus weiter.",
+    "spoken_text": "Der Zehner ist voll. Zähle vom Zehner aus weiter."
+  },
+  {
+    "text": "Schau auf die markierte Reihe. Zähle in gleich großen Schritten weiter.",
+    "spoken_text": "Schau auf die markierte Reihe. Zähle in gleich großen Schritten weiter."
+  },
+  {
+    "text": "Schau! Ich habe zwei Kugeln.",
+    "spoken_text": "Schau! Ich habe zwei Kugeln."
+  },
+  {
+    "text": "Tim bringt zwei Kugeln mit. Hilfst du ihm, sie zu mir zu rollen?",
+    "spoken_text": "Tim bringt zwei Kugeln mit. Hilfst du ihm, sie zu mir zu rollen?"
+  },
+  {
+    "text": "Tippe auf Tims Kugeln. Gib sie mir eine nach der anderen.",
+    "spoken_text": "Tippe auf Tims Kugeln. Gib sie mir eine nach der anderen."
+  },
+  {
+    "text": "Wie viele Kugeln habe ich jetzt zusammen?",
+    "spoken_text": "Wie viele Kugeln habe ich jetzt zusammen?"
+  },
+  {
+    "text": "Zähle alle Kugeln bei mir. Jede Kugel zählt genau einmal.",
+    "spoken_text": "Zähle alle Kugeln bei mir. Jede Kugel zählt genau einmal."
+  },
+  {
+    "text": "Genau, vier! Zwei Kugeln waren schon da. Zwei kamen dazu. Zwei plus zwei ist vier.",
+    "spoken_text": "Genau, vier! Zwei Kugeln waren schon da. Zwei kamen dazu. Zwei plus zwei ist vier."
+  },
+  {
+    "text": "Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler.",
+    "spoken_text": "Beginne links. Nimm gerade so viele Ziffern, dass die Zahl mindestens so groß ist wie der Teiler."
+  },
+  {
+    "text": "Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf.",
+    "spoken_text": "Wie oft passt der Teiler in diesen ersten Teil? Schreibe die erste Ziffer des Ergebnisses auf."
+  },
+  {
+    "text": "Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter.",
+    "spoken_text": "Ziehe das passende Vielfache ab. Hole die nächste Ziffer herunter und teile weiter."
+  }
+]

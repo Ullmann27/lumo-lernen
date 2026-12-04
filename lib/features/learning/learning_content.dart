@@ -2230,6 +2230,12 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     final recorded = LumoVoiceClips.freeLookup(text) != null;
+    if (!recorded && LumoVoiceClips.website) {
+      if (!automatic && explainAvailability) {
+        _showTutorSpeechNotice('Für diesen Text gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst ihn mitlesen.');
+      }
+      return;
+    }
     if (!recorded && !settings.localVoiceLicenseAccepted) {
       // Automatic reading of a task stays silent instead of announcing a
       // tip that nobody asked for; the read-aloud button explains why.

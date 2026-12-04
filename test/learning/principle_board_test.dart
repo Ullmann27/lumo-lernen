@@ -67,7 +67,7 @@ void main() {
       await BabyTutorMotion.load(TutorAct.set);
       if (dest != null) await loadLumoCaptureFonts();
       LumoVoiceClips.debugSetFreeCatalog(LumoVoiceClips.parseCatalog(
-          await File('assets/audio/voice/lumo_free/principles.json')
+          await File('assets/audio/voice/lumo_free/website_lessons.json')
               .readAsString()));
     });
     const key = ValueKey('product-capture');

@@ -2,7 +2,21 @@
 
 Die Auswahl in lib/features/learning/widgets/principle_material.dart (lessonFor) ordnet passende Übungsaufgaben einer Erklärung zu. Die Tafel nutzt ein Beispiel, führt durch Teilschritte und gibt die ursprüngliche Aufgabe zurück. Bestehende Fortschrittsverwaltung und Prüfungssperren bleiben maßgeblich. Die Auswahl deckt Teilbereiche der Grundrechenarten und passende Silbenaufgaben ab. Für weitere Themen jeweils Material, Hinweise und Transfer testen.
 
-## Deutsche Offline-Stimme erneuern
+## Hauptstimme der Website
+
+Beim Start wählt die App ausschließlich die deutschen Aufnahmen aus website.json und website_lessons.json. Für nicht aufgenommene Texte bleibt die visuelle Erklärung verfügbar. Die frühere Freigabe für lokale Synthese löst keinen Stimmenwechsel aus. Keine Eingaben von Kindern an den Sprachdienst senden.
+
+Die Produktionsdaten stehen in website_sources.json. Die Reihenfolge entspricht website_inventory.json. Für neue feste Texte dasselbe Profil verwenden. Die Aufnahmeblöcke beginnen mit [warmly], zwischen Sätzen steht eine eigene Zeile mit [pause]. Jede neue Ausgabe auf Zahlendreher, Aussprache, Schnitt und Gleichlauf prüfen.
+
+Zur Nachbereitung die acht Originaldateien als n0.mp3 bis n7.mp3 in einen Arbeitsordner legen. Dort auch model.onnx und tokenizer.json (Hashes unten) ablegen, website_inventory.json als inventory.json kopieren und die spoken_text-Werte gemäß counts als Liste von Listen in all.json schreiben. Für jeden Index i im Arbeitsordner ausführen
+
+    ffmpeg -i n$i.mp3 -ar 16000 -ac 1 -f f32le a$i.raw
+    python "$TOOLS/website_logits.py" "$i"
+    python "$TOOLS/website_split.py" "$PWD" clips "$i"
+
+TOOLS bezeichnet den absoluten Pfad dieses Verzeichnisses. Die erkannten Texte mit den Solltexten vergleichen. Die Einträge aus clips0 bis clips2 bilden clips in website_lessons.json, clips3 bis clips7 in website.json. Audiodateien und beide Kataloge gemeinsam aktualisieren. Danach test/learning/website_voice_test.dart ausführen. Sprachzeiten sind Schätzungen. Die Vorschau unten verwendet die Website-Stimme.
+
+## Historisches F2-Profil für Kompatibilitätstests
 
 Vom Projektverzeichnis aus mit Supertonic 1.3.1, ONNX Runtime 1.32 und FFmpeg arbeiten. MODEL ist das Supertonic-Verzeichnis, STYLE die offizielle F2.json. ALIGN enthält das deutsche wav2vec2-CTC-Modell und den Tokenizer. Ein frisches Ausgabeverzeichnis verwenden.
 
