@@ -630,6 +630,9 @@ class BabyTutorMeshPainter extends CustomPainter {
         ? point.value
         : reach(motionClip, body.value) * cross.value +
             reach(fromClip, fromPhase) * (1 - cross.value);
+    // Look ahead of the paw and let the head follow. Both measures are
+    // continuous through the return gesture and respect the quiet pose.
+    final attention = pointing * (2 - pointing);
     final scale = stageScale(size, closeUp);
     var view = yaw, shift = 0.0;
     if (entrance.value < 1) {
@@ -643,20 +646,26 @@ class BabyTutorMeshPainter extends CustomPainter {
     }
     // The ten-frame is on screen right. Select the corresponding paw on
     // both front and rear camera views; free rotation never changes the task.
+    if (!quiet && closeUp && entrance.value >= 1) {
+      view += .09 * pointing * math.cos(view);
+    }
     final c = math.cos(view), s = math.sin(view);
     if (pointing > 0) {
       final arm = c >= 0 ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
       if (mesh.morphs.containsKey(stops[1])) {
-        final t = pointing * 4;
-        final lower = t.floor(), upper = t.ceil();
-        if (lower > 0) morph(stops[lower], 1 - (t - lower));
-        if (upper != lower) morph(stops[upper], t - lower);
+        // A quartic Bézier through the authored paw poses keeps velocity
+        // continuous at quarter turns. The rest pose contributes no delta.
+        final t = pointing, u = 1 - t;
+        morph(stops[1], 4 * u * u * u * t);
+        morph(stops[2], 6 * u * u * t * t);
+        morph(stops[3], 4 * u * t * t * t);
+        morph(stops[4], t * t * t * t);
       } else {
         morph(arm, pointing);
       }
-      morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .92 * pointing);
-      morph(c >= 0 ? 'turnRight' : 'turnLeft', .28 * pointing);
+      morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .94 * attention);
+      morph(c >= 0 ? 'turnRight' : 'turnLeft', .38 * attention);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -673,8 +682,8 @@ class BabyTutorMeshPainter extends CustomPainter {
       morph('weightShift', breathing * .32);
       morph(sway >= 0 ? 'tailSwayRight' : 'tailSwayLeft', sway.abs() * .48);
       morph('blink', math.max(0, 1 - (phase - .67).abs() / .03));
-      if (pointing == 0 && line != TutorLine.right) {
-        morph('nod', .10 + .08 * math.sin(phase * math.pi * 2));
+      if (line != TutorLine.right) {
+        morph('nod', (1 - attention) * (.10 + .08 * math.sin(phase * math.pi * 2)));
       }
       final arrived = blend.value;
       (mouthFrom ?? {if (previousMouth != 'rest') previousMouth: 1.0})

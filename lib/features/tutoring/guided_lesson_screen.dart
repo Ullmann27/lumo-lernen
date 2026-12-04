@@ -15,6 +15,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/design/lumo_learning_module_frame.dart';
 import '../../widgets/fox/lumo_character.dart';
+import '../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../widgets/fox/lumo_companion_requests.dart';
 import '../learning/lab/learning_manipulatives.dart';
 import '../learning/nextgen/learning_coach_binding.dart';
@@ -74,6 +75,7 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
   bool _stale = false;
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
   int? _voiceRequest;
+  String? _playingSentence;
   bool get _ownsVoice =>
       _voiceRequest != null && _voice.requestRevision == _voiceRequest;
   bool _completed = false;
@@ -722,6 +724,7 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
   Future<void> _playOwnedVoice(String text,
       {VoiceStyle style = VoiceStyle.explain}) {
     final before = _voice.requestRevision;
+    _playingSentence = text;
     final playing = _voice.speakAndWait(text,
         style: style, speedFactor: _slowNarration ? .7 : 1);
     _voiceRequest =
@@ -1097,6 +1100,17 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
         progressComplete: _completed,
         hasMistake: _lastCorrect == false,
         characterController: _lumo,
+        presenter: (size) => LessonPresenter(
+          size: size,
+          height: size,
+          voice: settings.voiceEnabled && identical(_voice, LumoVoice.instance) ? _voice : null,
+          ownedText: () => _foreground && _ownsVoice &&
+                  _voice.playbackRequestRevision == _voiceRequest
+              ? _playingSentence : null,
+          beat: Object.hash(_serial, _helpLevel, _replay, _activeSyllable),
+          quiet: _quiet || !_foreground || _presentationStopped,
+          outcome: _lastCorrect,
+        ),
         guidance: 'Du gibst das Tempo vor.',
         mistakeGuidance: 'Wir probieren es gemeinsam.',
         canLeave: _canLeave,

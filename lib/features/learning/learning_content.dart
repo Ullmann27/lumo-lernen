@@ -1464,11 +1464,13 @@ class _LearningContentState extends State<LearningContent>
       // Stufe 1 zeigt auf die Rechnung, Stufe 2 auf die Darstellung (Bild,
       // Zehnerfeld …), die erklärt, ohne die Lösung zu verraten. Ist dort
       // kein Platz, zeigt Lumo wieder auf die Rechnung.
-      if (!_inBoardWindow) _stage.helpAt(
+      if (!_inBoardWindow) {
+        _stage.helpAt(
           _activeObjectId == null && _requestedHelpLevel == 2
               ? 'task-workspace'
               : _stageTargetFor(_activeObjectId),
           hint);
+      }
       if (_cloudHelpAllowed) unawaited(_askAiTutor());
     });
     LumoCompanionRequests.instance.recordLearningEvent(
@@ -3875,6 +3877,12 @@ class _LearningContentState extends State<LearningContent>
           onNext: _requestTaskHelp,
           onClose: _closeBoard,
           workspace: window ? _workspace : null,
+          onModelSpeech: window ? (text, slow) async {
+            if (!_inBoardWindow || !_allowHelp || _answered) return;
+            await _speakTutorHint(text, slower: slow, explainAvailability: slow);
+          } : null,
+          onStopModel: () => unawaited(_cancelCoachMedia(
+              rebuild: false, discardCandidate: false)),
           onQuestion: window ? _chooseBoardQuestion : null,
           question: _boardQuestion,
         );

@@ -32,6 +32,7 @@ class LumoLearningModuleFrame extends StatefulWidget {
     this.hasMistake = false,
     this.scrollable = true,
     this.characterController,
+    this.presenter,
     this.correctCaption = 'richtig',
     this.progressComplete = false,
     this.onNavigate,
@@ -56,6 +57,7 @@ class LumoLearningModuleFrame extends StatefulWidget {
   final bool hasMistake;
   final bool scrollable;
   final LumoCharacterController? characterController;
+  final Widget Function(double size)? presenter;
   final String correctCaption;
   final bool progressComplete;
   final Future<void> Function(LumoSection section)? onNavigate;
@@ -172,21 +174,12 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
   }
 
   Widget _hero({required bool wide, double availableHeight = double.infinity}) {
-    final quiet = _reduced;
     return LayoutBuilder(builder: (context, constraints) {
       if (wide) {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LumoCharacter(
-              key: const ValueKey('learning-module-lumo'),
-              pose: LumoDesignFoxPose.bookPoint,
-              controller: _lumo,
-              size: (constraints.maxWidth * .84).clamp(150.0, 300.0),
-              reduceMotion: quiet,
-              idleHops: false,
-              onTap: _requestHelp,
-            ),
+            _presenter((constraints.maxWidth * .84).clamp(150.0, 300.0), help: true),
             const SizedBox(height: 12),
             LumoGlassCard(
               surfaceOpacity: LumoLessonStyle.glassOpacity,
@@ -212,14 +205,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: [
-              LumoCharacter(
-                key: const ValueKey('learning-module-lumo'),
-                pose: LumoDesignFoxPose.bookPoint,
-                controller: _lumo,
-                size: 108,
-                reduceMotion: quiet,
-                idleHops: false,
-              ),
+              _presenter(108),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -247,15 +233,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
             Positioned(
               left: (constraints.maxWidth - foxSize) / 2,
               bottom: 0,
-              child: LumoCharacter(
-                key: const ValueKey('learning-module-lumo'),
-                pose: LumoDesignFoxPose.bookPoint,
-                controller: _lumo,
-                size: foxSize,
-                reduceMotion: quiet,
-                idleHops: false,
-                onTap: _requestHelp,
-              ),
+              child: _presenter(foxSize, help: true),
             ),
             Positioned(
               left: 12,
@@ -279,6 +257,22 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
         ),
       );
     });
+  }
+
+  Widget _presenter(double size, {bool help = false}) {
+    const key = ValueKey('learning-module-lumo');
+    final build = widget.presenter;
+    if (build == null) {
+      return LumoCharacter(key: key, pose: LumoDesignFoxPose.bookPoint,
+          controller: _lumo, size: size, reduceMotion: _reduced,
+          idleHops: false, onTap: help ? _requestHelp : null);
+    }
+    return SizedBox.square(key: key, dimension: size,
+      child: help ? TextButton(
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        onPressed: _requestHelp,
+        child: Semantics(label: 'Lumo um Hilfe bitten', child: build(size)),
+      ) : build(size));
   }
 
   void _requestHelp() {
@@ -709,14 +703,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                                 fontSize: 16,
                                 fontWeight: FontWeight.w900,
                                 color: LumoVisualTokens.white)),
-                        LumoCharacter(
-                          key: const ValueKey('learning-module-lumo'),
-                          pose: LumoDesignFoxPose.bookPoint,
-                          controller: _lumo,
-                          size: 92,
-                          reduceMotion: _reduced,
-                          idleHops: false,
-                        ),
+                        _presenter(92),
                         _progress(),
                         _learningMenu(),
                       ],
