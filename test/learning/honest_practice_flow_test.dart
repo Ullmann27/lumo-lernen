@@ -17,6 +17,7 @@ import 'package:lumo_lernen/features/learning/learning_content.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:lumo_lernen/features/learning/widgets/data_chart_workbench.dart';
 import 'package:lumo_lernen/features/learning/widgets/lumo_mistake_help_card.dart';
+import 'package:lumo_lernen/features/learning/widgets/lumo_tutor_hint_card.dart';
 import 'package:lumo_lernen/domain/learning/lumo_learning_domain.dart';
 import 'package:lumo_lernen/widgets/design/lumo_answer_crystal.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
@@ -327,6 +328,11 @@ void main() {
       final close = find.byTooltip('Tafel schließen');
       await _tapControl(tester,close);
       expect(_renderer(tester).task.taskInstanceId,current.taskInstanceId);
+      // Closing the board puts the board away, not the help it started:
+      // the tip stays readable and the task keeps its help markings.
+      expect(close,findsNothing);
+      expect(find.byType(LumoTutorHintCard),findsOneWidget);
+      expect(_renderer(tester).requestedHelpLevel,greaterThan(0));
     });
   }
 

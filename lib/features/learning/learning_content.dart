@@ -214,6 +214,9 @@ class _LearningContentState extends State<LearningContent>
   bool _ownsBoardVoice(String text) => _foreground && _routeVisible && !_nativeLearningOpen &&
     _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
     _ownedVoiceText == text;
+  /// Closes only the board. The help it started (tip, Rechentrick, picture
+  /// help, markings in the task) stays, so the child can work with it;
+  /// "Ich probiere es selbst" is the way to put the help away.
   void _closeBoard() {
     _stopLearningExplanation(discardCandidate: false);
     setState(() {
@@ -221,7 +224,6 @@ class _LearningContentState extends State<LearningContent>
       _boardQuestion = null;
       _boardOpen = false;
       _boardAlternate = null;
-      _showHelp = false;
     });
     _publishTaskContext();
   }
