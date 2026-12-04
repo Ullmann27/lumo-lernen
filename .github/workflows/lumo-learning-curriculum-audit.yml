@@ -2,6 +2,7 @@ name: LUMO grades 1-4 learning source audit
 on:
   push:
     branches:
+      - qa/boxengasse-2125-learning-20261204
       - chatgpt/lumo-learning-curriculum-audit-20261114
       - integration/lumo-c4-connections-20261114
       - work/lumo-play-quality-20261114
@@ -31,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: fc72f6ed7888d8d23b52a0c70c95ed852f96c2e3
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.9'
@@ -39,19 +40,31 @@ jobs:
           cache: true
       - name: Resolve existing locked Flutter dependencies
         run: flutter pub get --enforce-lockfile
+      - name: Check catalog IDs and answers
+        run: python3 tools/audit_primary_learning_catalogs.py
+      - name: Exercise first launch, music and gated family links
+        if: success() || failure()
+        run: flutter test --no-pub test/design/first_stars_test.dart test/help/lumo_help_screen_test.dart --reporter=expanded
       - name: Test shape tracing, retry and single-pointer ink handling
+        if: success() || failure()
         run: |
           set -euo pipefail
           mkdir -p audit/learning-all-grades
           flutter test --no-pub --no-test-assets test/shape_trace_input_test.dart test/shape_trace_retry_test.dart test/lumo_ink_surface_regression_test.dart --reporter=expanded 2>&1 | tee audit/learning-all-grades/shape-input-tests.log
       - name: Test production topic selection, repeated reading and level changes
+        if: success() || failure()
         run: |
           set -euo pipefail
           flutter test --no-pub test/learning_selection_integration_test.dart --reporter=expanded 2>&1 | tee audit/learning-all-grades/production-selection-tests.log
       - name: Test exact selection without changing legacy callers
+        if: success() || failure()
         run: flutter test --no-pub test/learning/learning_exact_selection_test.dart --reporter=expanded
       - name: Sample every registered current-grade core lesson family
+        if: success() || failure()
         run: dart run tools/audit_learning_tasks_all_grades.dart audit/learning-all-grades
+      - name: Check generated examples and independent story solutions
+        if: success() || failure()
+        run: dart run scripts/audit_content.dart
       - name: Preserve task-family rows and all observed failures
         if: always()
         uses: actions/upload-artifact@v4
