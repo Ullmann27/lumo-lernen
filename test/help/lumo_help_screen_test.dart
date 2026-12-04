@@ -34,19 +34,23 @@ void main() {
     expect(LumoHelpScreen.guideFor(' https://lumo.example/ ').toString(),
         'https://lumo.example/#anleitung');
     // Ohne Bauwert bleibt der Knopf weg; kein fester Standard im Code.
-    expect(LumoHelpScreen.website, const String.fromEnvironment('LUMO_WEBSITE_URL'));
+    expect(LumoHelpScreen.website,
+        const String.fromEnvironment('LUMO_WEBSITE_URL'));
     final script = File('scripts/build_unified_apk.sh').readAsStringSync();
-    expect(script, contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
+    expect(script,
+        contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
     expect(script, isNot(contains('onrender.com')));
     final bundle = File('scripts/build_play_bundle.sh').readAsStringSync();
-    expect(bundle, contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
+    expect(bundle,
+        contains('--dart-define=LUMO_WEBSITE_URL="\$lumo_website_url"'));
     expect(bundle, isNot(contains('onrender.com')));
   });
 
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('Erste Schritte und Elternhinweise, auch klein und mit '
+  testWidgets(
+      'Erste Schritte und Elternhinweise, auch klein und mit '
       'großer Schrift', (tester) async {
     for (final (size, scale) in const [
       (Size(412, 915), 1.0),
@@ -111,7 +115,8 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Startseite: Hilfe steht vorn, ist ohne Wischen sichtbar und '
+  testWidgets(
+      'Startseite: Hilfe steht vorn, ist ohne Wischen sichtbar und '
       'führt in den Elternbereich', (tester) async {
     await tester.binding.setSurfaceSize(const Size(344, 882));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -128,8 +133,11 @@ void main() {
     final help = find.byKey(const ValueKey('home-register-help'));
     expect(help, findsOneWidget);
     final box = tester.getRect(help);
-    expect(box.left,
-        lessThan(tester.getRect(find.byKey(const ValueKey('home-register-Mathematik'))).left));
+    expect(
+        box.left,
+        lessThan(tester
+            .getRect(find.byKey(const ValueKey('home-register-Mathematik')))
+            .left));
     expect(box.left, greaterThanOrEqualTo(0));
     expect(box.right, lessThanOrEqualTo(344));
     expect(box.bottom, lessThanOrEqualTo(882));
@@ -179,6 +187,11 @@ void main() {
     await _settle(tester);
     expect(opened, [guide, guide]);
     await tester.runAsync(ParentLock.instance.disable);
+    final home = find.byKey(const ValueKey('help-family-home'));
+    await _reach(tester, home);
+    await tester.tap(home);
+    await _settle(tester);
+    expect(opened.last, Uri.parse('https://beispiel.invalid/'));
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

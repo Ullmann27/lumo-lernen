@@ -245,6 +245,16 @@
       "native_tree": "62a54e0f1a961332a039f4cc0968fed5452a3898",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2125",
+      "status": "reserved_for_boxengasse",
+      "github_branch": "integration/lumo-boxengasse-2125-20261204",
+      "host_parent_commit": "1e33ce2e951e1babfe182e2bb79aebc4baa30bb4",
+      "native_commit": "8b761dc97869df0d405e3347852c96528c6a7509",
+      "native_tree": "9f68944cbd10264760916b85ac3c7862dfe3d237",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

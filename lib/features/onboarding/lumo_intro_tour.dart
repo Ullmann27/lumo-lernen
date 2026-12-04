@@ -65,12 +65,18 @@ class LumoIntroTour extends StatefulWidget {
   /// Erster Start: Intro zeigen, wenn es noch nie gesehen wurde.
   /// In Widget-Tests (FLUTTER_TEST) bleibt es aus, damit bestehende
   /// Prüfungen ihre Startseite unverändert vorfinden.
-  static Future<void> maybeShowFirstRun(BuildContext context) async {
-    if (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')) return;
+  static Future<bool> maybeShowFirstRun(BuildContext context,
+      {bool speak = true}) async {
+    if (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')) {
+      return false;
+    }
     final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(seenKey) ?? false) return;
-    if (!context.mounted) return;
-    await show(context);
+    if (prefs.getBool(seenKey) ?? false) return false;
+    if (!context.mounted || ModalRoute.isCurrentOf(context) == false) {
+      return false;
+    }
+    await show(context, speak: speak);
+    return true;
   }
 
   /// Intro öffnen (auch erneut aus Startseite/Elternbereich).
@@ -108,6 +114,7 @@ class LumoIntroStep {
 class _LumoIntroTourState extends State<LumoIntroTour>
     with SingleTickerProviderStateMixin {
   int _index = 0;
+  final _stars = <int>{};
   late final AnimationController _bounce = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
@@ -134,9 +141,22 @@ class _LumoIntroTourState extends State<LumoIntroTour>
   void _speakCurrent() {
     if (!widget.speak) return;
     final step = LumoIntroTour.steps[_index];
+    final invitation = _index == 0 && _stars.length < 3
+        ? ' Wenn du magst, tipp die drei Sterne an!'
+        : '';
     unawaited(LumoVoice.instance
-        .speak('${step.title} ${step.text}')
+        .speak('${step.title} ${step.text}$invitation')
         .catchError((Object _) {}));
+  }
+
+  void _lightStar(int index) {
+    if (_stars.contains(index)) return;
+    setState(() => _stars.add(index));
+    if (_stars.length == 3 && widget.speak) {
+      unawaited(LumoVoice.instance
+          .speak('Alle drei leuchten! Jetzt können wir losziehen.')
+          .catchError((Object _) {}));
+    }
   }
 
   void _next() {
@@ -158,7 +178,11 @@ class _LumoIntroTourState extends State<LumoIntroTour>
 
   @override
   Widget build(BuildContext context) {
+    final quiet = MediaQuery.disableAnimationsOf(context);
     final step = LumoIntroTour.steps[_index];
+    final portrait = _index == 0 && _stars.length == 3
+        ? 'assets/lumo_design/fox/fox_cheer.png'
+        : step.image;
     final last = _index == LumoIntroTour.steps.length - 1;
     final size = MediaQuery.sizeOf(context);
     final landscape = size.width > size.height;
@@ -172,14 +196,14 @@ class _LumoIntroTourState extends State<LumoIntroTour>
         child: child,
       ),
       child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 450),
+        duration: quiet ? Duration.zero : const Duration(milliseconds: 450),
         transitionBuilder: (child, animation) => ScaleTransition(
           scale: CurvedAnimation(parent: animation, curve: Curves.elasticOut),
           child: FadeTransition(opacity: animation, child: child),
         ),
         child: Image.asset(
-          step.image,
-          key: ValueKey(step.image),
+          portrait,
+          key: ValueKey(portrait),
           height: foxHeight,
           fit: BoxFit.contain,
           errorBuilder: (_, __, ___) =>
@@ -189,7 +213,7 @@ class _LumoIntroTourState extends State<LumoIntroTour>
     );
 
     final card = AnimatedSwitcher(
-      duration: const Duration(milliseconds: 350),
+      duration: quiet ? Duration.zero : const Duration(milliseconds: 350),
       transitionBuilder: (child, animation) => SlideTransition(
         position: Tween(begin: const Offset(.15, 0), end: Offset.zero)
             .animate(animation),
@@ -216,6 +240,44 @@ class _LumoIntroTourState extends State<LumoIntroTour>
             Text(step.text,
                 style: const TextStyle(
                     color: Color(0xFFE6F4FF), fontSize: 18, height: 1.35)),
+            if (_index == 0) ...[
+              const SizedBox(height: 14),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _stars.length == 3
+                      ? 'Alle drei leuchten! Jetzt können wir losziehen.'
+                      : 'Tipp die Sterne an und mach den Himmel hell!',
+                  style:
+                      const TextStyle(color: Color(0xFFFFDF82), fontSize: 17),
+                ),
+              ),
+              Wrap(spacing: 8, children: [
+                for (var n = 0; n < 3; n++)
+                  Semantics(
+                    selected: _stars.contains(n),
+                    child: IconButton(
+                      key: ValueKey('intro-star-$n'),
+                      tooltip: 'Stern ${n + 1}',
+                      constraints:
+                          const BoxConstraints(minWidth: 56, minHeight: 56),
+                      onPressed: () => _lightStar(n),
+                      iconSize: 38,
+                      color: _stars.contains(n) ? Colors.amber : Colors.white,
+                      icon: AnimatedScale(
+                        scale: _stars.contains(n) ? 1.18 : 1,
+                        duration: quiet
+                            ? Duration.zero
+                            : const Duration(milliseconds: 250),
+                        curve: Curves.easeOutBack,
+                        child: Icon(_stars.contains(n)
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded),
+                      ),
+                    ),
+                  ),
+              ]),
+            ],
           ],
         ),
       ),
@@ -225,9 +287,11 @@ class _LumoIntroTourState extends State<LumoIntroTour>
       key: const ValueKey('lumo-intro-tour'),
       body: Stack(fit: StackFit.expand, children: [
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 600),
+          duration: quiet ? Duration.zero : const Duration(milliseconds: 600),
           child: Image.asset(step.background,
               key: ValueKey(step.background),
+              width: double.infinity,
+              height: double.infinity,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) =>
                   const ColoredBox(color: Color(0xFF0A2852))),
@@ -244,7 +308,9 @@ class _LumoIntroTourState extends State<LumoIntroTour>
                   child: Row(children: [
                     for (var i = 0; i < LumoIntroTour.steps.length; i++)
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
+                        duration: quiet
+                            ? Duration.zero
+                            : const Duration(milliseconds: 250),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _index ? 26 : 10,
                         height: 10,
@@ -257,59 +323,74 @@ class _LumoIntroTourState extends State<LumoIntroTour>
                       ),
                   ]),
                 ),
-                const Spacer(),
-                TextButton(
-                  key: const ValueKey('intro-skip'),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(96, 48),
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: _close,
-                  child: const Text('Überspringen',
-                      style: TextStyle(fontSize: 17)),
-                ),
+                Expanded(
+                    child: Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          key: const ValueKey('intro-skip'),
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(96, 48),
+                            foregroundColor: Colors.white,
+                          ),
+                          onPressed: _close,
+                          child: const Text('Überspringen',
+                              style: TextStyle(fontSize: 17)),
+                        ))),
               ]),
               Expanded(
                 child: landscape
                     ? Row(children: [
                         Expanded(flex: 2, child: Center(child: fox)),
                         const SizedBox(width: 16),
-                        Expanded(flex: 3, child: Center(child: card)),
+                        Expanded(
+                            flex: 3,
+                            child: Center(
+                                child: SingleChildScrollView(
+                                    key: ValueKey(_index), child: card))),
                       ])
-                    : Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [fox, const SizedBox(height: 16), card],
-                      ),
+                    : Center(
+                        child: SingleChildScrollView(
+                        key: ValueKey(_index),
+                        child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [fox, const SizedBox(height: 16), card]),
+                      )),
               ),
-              Row(children: [
-                if (_index > 0)
-                  OutlinedButton.icon(
-                    key: const ValueKey('intro-back'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(120, 56),
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white70),
+              OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  children: [
+                    if (_index > 0)
+                      OutlinedButton.icon(
+                        key: const ValueKey('intro-back'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(120, 56),
+                          foregroundColor: Colors.white,
+                          side: const BorderSide(color: Colors.white70),
+                        ),
+                        onPressed: _back,
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        label: const Text('Zurück'),
+                      ),
+                    if (_index == 0) const SizedBox.shrink(),
+                    FilledButton.icon(
+                      key: const ValueKey('intro-next'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(160, 56),
+                        backgroundColor: const Color(0xFFFFB300),
+                        foregroundColor: const Color(0xFF1A1A1A),
+                        textStyle: const TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800),
+                      ),
+                      onPressed: _next,
+                      icon: Icon(last
+                          ? Icons.check_rounded
+                          : Icons.arrow_forward_rounded),
+                      label: Text(last ? 'Los geht’s' : 'Weiter'),
                     ),
-                    onPressed: _back,
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    label: const Text('Zurück'),
-                  ),
-                const Spacer(),
-                FilledButton.icon(
-                  key: const ValueKey('intro-next'),
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(160, 56),
-                    backgroundColor: const Color(0xFFFFB300),
-                    foregroundColor: const Color(0xFF1A1A1A),
-                    textStyle: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w800),
-                  ),
-                  onPressed: _next,
-                  icon: Icon(
-                      last ? Icons.check_rounded : Icons.arrow_forward_rounded),
-                  label: Text(last ? 'Los geht’s' : 'Weiter'),
-                ),
-              ]),
+                  ]),
             ]),
           ),
         ),
