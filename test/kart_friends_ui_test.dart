@@ -38,7 +38,7 @@ void main() {
     expect(AppSettings.fromJson(on.toJson()).lanPlayEnabled, isFalse);
   });
 
-  test('Die Einladung kennt alle 21 Kart-Strecken beim Namen', () {
+  test('Die Einladung kennt alle 22 Kart-Strecken beim Namen', () {
     expect(KartFriendGhost.trackNames.keys.toSet(), {
       'sonnenhafen',
       'zauberwald',
@@ -59,6 +59,7 @@ void main() {
       'wolkensturm_3300',
       'kristallflut_2800',
       'sternwarte_2700',
+      'dino_schlucht',
       'apex_lagune',
       'tiefenrausch',
     });
