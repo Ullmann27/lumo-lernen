@@ -4,7 +4,7 @@ enum LumoCallGesture { explain, point, ask, cheer, think, listen }
 /// Fokus auf einem Tafelobjekt; Blick und Pfoten folgen ihm.
 enum LumoCallFocus { none, a, b, moved, rest, total, group, syllable }
 
-enum LumoCallBoardKind { none, bridgeTen, groups, array, syllables }
+enum LumoCallBoardKind { subtract, none, bridgeTen, groups, array, syllables }
 
 /// Unveränderlicher Tafelzustand. Er enthält nur Daten; die Darstellung
 /// übernimmt das Widget.
@@ -20,6 +20,17 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         focus = LumoCallFocus.none;
+
+  const LumoCallBoard.subtract(this.moved)
+      : kind = LumoCallBoardKind.subtract,
+        a = 13,
+        b = 5,
+        rows = 0,
+        cols = 0,
+        rotated = false,
+        parts = const [],
+        activePart = -1,
+        focus = LumoCallFocus.rest;
 
   const LumoCallBoard.bridgeTen(
       {required this.a,
@@ -135,6 +146,56 @@ class LumoCallLesson {
   int _index = 0;
   int _wrong = 0;
   bool _altUsed = false;
+
+  factory LumoCallLesson.callExample({required bool times}) {
+    const array = LumoCallBoard.array(rows: 2, cols: 4);
+    _Step ask(
+            String question, LumoCallBoard board, int expected, String hint) =>
+        _Step(
+            lines: [question],
+            board: board,
+            gesture: LumoCallGesture.ask,
+            expected: expected,
+            choices: _cards(expected),
+            hints: [hint]);
+    return LumoCallLesson._(
+        times
+            ? LumoCallLessonKind.multiplication
+            : LumoCallLessonKind.bridgeTen,
+        times ? '2 × 4' : '13 − 5',
+        [
+          if (times)
+            ask('Wie viele Kugeln habe ich jetzt zusammen?', array, 8,
+                'Zähle alle Kugeln bei mir. Jede Kugel zählt genau einmal.')
+          else ...[
+            ask(
+                'Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?',
+                const LumoCallBoard.subtract(0),
+                3,
+                'Zähle die Punkte außerhalb des vollen Zehnerfelds.'),
+            ask(
+                '3 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?',
+                const LumoCallBoard.subtract(3),
+                2,
+                'Zähle von drei bis fünf weiter.'),
+            ask(
+                '10 minus 2. Wie viele bleiben?',
+                const LumoCallBoard.subtract(5),
+                8,
+                'Du hast alle 5 Steine weggelegt. Zähle die übrigen Steine.'),
+          ],
+          _Step(
+              lines: [
+                times
+                    ? 'Noch eine gleiche Reihe. 4 plus 4 ist 8. Das ist zweimal 4.'
+                    : 'Super! Das hast du toll gemacht!'
+              ],
+              board: times ? array : const LumoCallBoard.subtract(5),
+              gesture: LumoCallGesture.cheer,
+              finish: true)
+        ],
+        times ? '2 × 4' : '13 − 5');
+  }
 
   static const _words = {
     'Banane': ['Ba', 'na', 'ne'],
@@ -477,6 +538,7 @@ class LumoCallLesson {
       ]);
     }
     _wrong++;
+    if (s.reveal.isEmpty && s.hints.isNotEmpty) _wrong = 1;
     if (_wrong <= s.hints.length) {
       final i = _wrong - 1;
       return LumoCallTurn(

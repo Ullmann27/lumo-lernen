@@ -42,6 +42,7 @@ class LumoCallBoardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = switch (board.kind) {
+      LumoCallBoardKind.subtract => _subtract(),
       LumoCallBoardKind.none => const SizedBox(height: 40),
       LumoCallBoardKind.bridgeTen => _bridge(),
       LumoCallBoardKind.groups || LumoCallBoardKind.array => _array(),
@@ -64,6 +65,7 @@ class LumoCallBoardView extends StatelessWidget {
   }
 
   String _label() => switch (board.kind) {
+        LumoCallBoardKind.subtract => '13 minus 5. ${board.moved} weggenommen.',
         LumoCallBoardKind.none => 'Tafel leer',
         LumoCallBoardKind.bridgeTen =>
           'Tafel: ${board.a} Plättchen im Zehnerfeld und ${board.b} daneben, '
@@ -73,6 +75,26 @@ class LumoCallBoardView extends StatelessWidget {
           'Tafel: ${board.rows} Reihen mit je ${board.cols} Plättchen',
         LumoCallBoardKind.syllables => 'Tafel: Wort in Silben ${board.parts.join(', ')}',
       };
+
+  Widget _subtract() => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(children: [
+        Text(
+            ['13 − 5', '13 − 3 = 10', '10 − 2'][board.moved == 0
+                ? 0
+                : board.moved == 3
+                    ? 1
+                    : 2],
+            style: const TextStyle(color: Colors.white, fontSize: 24)),
+        for (int start = 0; start < 13; start += 5)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            for (int i = start; i < start + 5 && i < 13; i++)
+              i >= 13 - board.moved
+                  ? const SizedBox.square(
+                      dimension: 36, child: Icon(Icons.close, color: _orange))
+                  : _tile(i >= 10 ? _orange : _blue)
+          ])
+      ]));
 
   Widget _bridge() {
     final focus = board.focus;

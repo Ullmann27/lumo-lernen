@@ -839,13 +839,9 @@ class _AppShellState extends State<AppShell>
                                   child: ClipRRect(
                                     borderRadius:
                                         BorderRadius.circular(LumoRadius.xl),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: LumoVisualTokens.night,
-                                        borderRadius: BorderRadius.circular(
-                                          LumoRadius.xl,
-                                        ),
-                                      ),
+                                    child: Material(
+                                      color: LumoVisualTokens.night,
+                                      borderRadius: BorderRadius.circular(LumoRadius.xl),
                                       child: Column(children: [
                                         if (section != LumoSection.games)
                                           Padding(
