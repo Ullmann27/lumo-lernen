@@ -38,11 +38,21 @@ void main() {
       expect(find.byKey(const ValueKey('home-learn')), findsOneWidget);
       expect(find.byKey(const ValueKey('home-games')), findsOneWidget);
 
-      final call = find.byKey(const ValueKey('lumo-call-open'));
+      // The call is the second register tile, right after the help tile, so
+      // it needs no sideways swipe and adds no height to the main menu.
+      final call = find.byKey(const ValueKey('home-register-call'));
       if (call.evaluate().isEmpty) {
         await tester.scrollUntilVisible(call, 160,
             scrollable: find.byType(Scrollable).first);
       }
+      final before = tester.getRect(call);
+      expect(before.left, greaterThanOrEqualTo(0));
+      expect(before.right, lessThanOrEqualTo(width));
+      expect(
+          tester
+              .getRect(find.byKey(const ValueKey('home-register-help')))
+              .right,
+          lessThan(before.left));
       await tester.ensureVisible(call);
       await tester.pump(const Duration(milliseconds: 100));
       expect(call.hitTestable(), findsOneWidget);
