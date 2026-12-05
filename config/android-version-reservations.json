@@ -255,6 +255,18 @@
       "native_tree": "9f68944cbd10264760916b85ac3c7862dfe3d237",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2126",
+      "status": "reserved_for_gitlab_ready_integration",
+      "github_branch": "integration/lumo-gitlab-ready-20261205",
+      "host_parent_commit": "b49a322c7731049343b2eed2c80b68014f356e1f",
+      "native_commit": "5f30231cabbf449e2f48a138c1d72dc2e94de715",
+      "native_tree": "632e7f3aad429be506898e5b09f75a89ac6a7abc",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_reservations_checked": false,
+      "note": "GitHub: keine Zweige, Tags oder Releases mit 2126 am 2026-12-05. GitLab war aus der Arbeitsumgebung nicht erreichbar (kein DNS für gitlab.com); vor dem Bau dort erneut prüfen."
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

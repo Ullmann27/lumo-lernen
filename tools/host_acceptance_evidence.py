@@ -125,7 +125,7 @@ def review_runtime(native: dict, run_id: str, roots: dict[str, Path]) -> dict:
         gate.require(bool(inventory), 'Native checksum inventory is empty: ' + group)
         reviewed.append({'group': group, 'inventory': inventory})
     racing = roots['native-qa-racing']
-    markers = {'GODOT-kart-catalog-20.txt': '[KartCatalogManifest] PASS tracks=20',
+    markers = {'GODOT-kart-catalog-20.txt': '[KartCatalogManifest] PASS tracks=22',
                'GODOT-production-menu.txt': '[KartProductionMenu] PASS',
                'GODOT-native-render.txt': '[NativeCandidateRender] PASS'}
     markers.update({'GODOT-reference-race-' + part + '.txt': '[ReferenceRuntime] PASS'
@@ -151,7 +151,7 @@ def review_android(roots: dict[str, Path]) -> dict:
                  'Actual offline update or backup roundtrip did not finish')
     gate.require(set(reports['native_starts'].get('required_scenes', {})) == NATIVE_SCENES,
                  'Mandatory native game starts are incomplete')
-    markers = {'kart-catalog-20-apk-pck.txt': '[KartCatalogManifest] PASS tracks=20',
+    markers = {'kart-catalog-20-apk-pck.txt': '[KartCatalogManifest] PASS tracks=22',
                'kart_track_selection_regression-apk-pck.txt': '[KartTrackSelection] PASS',
                'kart_start_hero_regression-apk-pck.txt': '[StartHero] PASS',
                'kart-production-vehicle-apk-pck.txt': '[ProductionKart] PASS:',
