@@ -10,7 +10,7 @@ const MESHY_FLEET := [
 	"iva_aurora", "noa_tide", "terra", "blitz", "phantom", "stella", "koloss",
 ]
 const GARAGE_OPTIONS := {
-	"engine": 8, "tires": 12, "wing": 10, "exhaust": 8, "suspension": 7, "paint": 24, "neon": 12,
+	"engine": 8, "tires": 12, "wing": 11, "exhaust": 8, "suspension": 7, "paint": 24, "neon": 12,
 }
 const WORKSHOP_NODES := [
 	"Engine_Torque", "Tire_Touring", "Tire_Sand", "Tire_Gravel", "Tire_Winter", "Wing_Tail",
