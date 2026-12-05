@@ -108,7 +108,8 @@ void main() {
       expect(status('Noch nichts weggelegt'), findsOneWidget);
 
       // Fünf Steine weglegen; Wiederholen ändert den Stand nicht.
-      for (final i in [10, 11, 12, 4, 3]) {
+      const taken = [10, 11, 12, 4, 3];
+      for (final i in taken) {
         final stone = find.byKey(ValueKey('board-stone-$i'));
         await Scrollable.ensureVisible(tester.element(stone), alignment: .5);
         await tester.tap(stone);
@@ -127,8 +128,14 @@ void main() {
       expect(find.byType(Dialog), findsNothing);
       await tester.pump(const Duration(seconds: 2));
       expect(page.position.pixels, offset);
-      for (var i = 0; i < 5; i++) {
-        expect(find.byKey(ValueKey('removed-counter-$i')), findsOneWidget);
+      // Die Tafel schaltet denselben Stein der Aufgabe um: genau die an der
+      // Tafel weggelegten Steine liegen in der Aufgabe im Weggelegt-Fach.
+      for (var i = 0; i < 13; i++) {
+        final gone = taken.contains(i);
+        expect(find.byKey(ValueKey('removed-counter-$i')),
+            gone ? findsOneWidget : findsNothing, reason: 'Stein $i');
+        expect(find.byKey(ValueKey('remaining-counter-$i')),
+            gone ? findsNothing : findsOneWidget, reason: 'Stein $i');
       }
       expect(
           tester

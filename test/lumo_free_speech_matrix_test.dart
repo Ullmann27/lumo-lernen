@@ -121,7 +121,8 @@ void main() {
       () {
     expect(scenarios, hasLength(50));
     expect(scenarios.map((row) => row.$3).toSet(), hasLength(50));
-    expect(LumoVoiceClips.freeCount, 187);
+    // 187 base recordings plus the 61 board sentences from principles.json.
+    expect(LumoVoiceClips.freeCount, 187 + 61);
   });
   test('Tafel-Erklärungen sind als echte F2-Aufnahmen mit Mundformen verfügbar', () {
     for (final text in [
