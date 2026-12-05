@@ -59,11 +59,15 @@ LumoCallDialogue chooseLumoCallDialogue({
 /// Aussage über die tatsächliche Abdeckung für Eltern und Tests.
 class LumoCallCoverage {
   static const covered = <String, List<String>>{
-    'Mathe': ['Zehnerübergang (z. B. 7 + 5)', 'Einmaleins (3 × 4, Tauschaufgabe)'],
+    'Mathe': [
+      'Zehnerübergang (z. B. 7 + 5)',
+      '13 − 5',
+      'Einmaleins (2 × 4, 3 × 4, Tauschaufgabe)'
+    ],
     'Deutsch': ['Silben klatschen für geprüfte Wörter'],
   };
   static const notYet = [
-    'Subtraktion mit Tafel',
+    'Weitere Minusaufgaben',
     'Division',
     'Sachaufgaben',
     'Englisch, Sachunterricht',
@@ -113,6 +117,7 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
   static String normalize(String input) {
     var s = input.toLowerCase().trim();
     s = s
+        .replaceAll('−', ' minus ')
         .replaceAll('×', ' mal ')
         .replaceAll('·', ' mal ')
         .replaceAll('*', ' mal ')
@@ -142,6 +147,10 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
 
     if (has('auflegen') || text.contains('tschüs')) {
       return const LumoCallIntent(LumoCallIntentKind.hangUp);
+    }
+    if (has('malrechnen') || has('einmaleins')) {
+      return LumoCallIntent(LumoCallIntentKind.startLesson,
+          lesson: LumoCallLesson.callExample(times: true));
     }
     if (has('stopp') || has('stop') || has('warte') || has('halt')) {
       return const LumoCallIntent(LumoCallIntentKind.interrupt);
@@ -213,12 +222,15 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
     }
 
     if (awaitingNumber) {
-      final n = parseNumber(input);
+      final n = RegExp(r'^(?:(?:ich glaube|es sind|das ist|ich denke) )?\d+$')
+              .hasMatch(text)
+          ? int.tryParse(text.split(' ').last)
+          : null;
       if (n != null) {
         return LumoCallIntent(LumoCallIntentKind.answer, number: n);
       }
       return const LumoCallIntent(LumoCallIntentKind.unclear,
-          reply: 'Ich habe keine Zahl gehört. Tippe eine Antwortkarte an.');
+          reply: 'Welche Zahl meinst du? Tippe eine Antwortkarte an.');
     }
     if (RegExp(r'\d').hasMatch(text)) {
       return const LumoCallIntent(LumoCallIntentKind.unclear,
@@ -230,6 +242,12 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
   }
 
   static LumoCallLesson? _lessonFor(String sym, int a, int b, String task) {
+    if (sym == 'minus' && a == 13 && b == 5) {
+      return LumoCallLesson.callExample(times: false);
+    }
+    if (sym == 'mal' && a == 2 && b == 4) {
+      return LumoCallLesson.callExample(times: true);
+    }
     if (sym == 'plus') {
       if (LumoCallLesson.isBridgeTen(a, b)) {
         return LumoCallLesson.bridgeTen(a, b, task: task);

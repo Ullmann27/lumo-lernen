@@ -91,6 +91,7 @@ void main() {
       'wolkensturm_3300': 'Wolkensturm',
       'kristallflut_2800': 'Kristallflut',
       'sternwarte_2700': 'Sternwarten-Gipfel',
+      'dino_schlucht': 'Dino-Schlucht',
       'apex_lagune': 'Apex-Lagune',
       'tiefenrausch': 'Tiefenrausch',
     };

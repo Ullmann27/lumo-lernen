@@ -310,27 +310,6 @@ class HomeContent extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButtonTheme(
-                        data: FilledButtonThemeData(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF142B4A),
-                            foregroundColor: const Color(0xFFD8FFF7),
-                            minimumSize: const Size.fromHeight(48),
-                            side: const BorderSide(color: Color(0xFF5DCAC0)),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                        ),
-                        child: LumoCallButton(
-                          appState: appState,
-                          compact: false,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
                     // Schul-Demo 24.11.2026: Fächer als klare Register direkt unter Lernen/Spielen.
                     LumoSubjectRegister(
                       onSubject: _browseSubject,
@@ -349,6 +328,19 @@ class HomeContent extends StatelessWidget {
                           onTap: () => LumoHelpScreen.show(context,
                               onParentArea: () =>
                                   onSection(LumoSection.settings)),
+                        ),
+                        // The call sits in the register so the menu keeps its
+                        // height and every entry below stays where it was.
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'call',
+                            title: 'LUMO anrufen',
+                            hint: 'Lumo erklärt es dir',
+                            icon: Icons.support_agent_rounded,
+                            color: Color(0xFF142B4A),
+                          ),
+                          onTap: () => _open(
+                              context, LumoCallScreen(appState: appState)),
                         ),
                       ],
                       extras: [

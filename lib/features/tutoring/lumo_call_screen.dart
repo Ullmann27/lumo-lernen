@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
+import '../../core/parent_lock.dart';
+import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice_clips.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
@@ -71,14 +73,12 @@ class LumoCallScreen extends StatefulWidget {
     this.task,
     this.voice,
     this.repository,
-    this.dialogue = const GuidedOfflineDialogue(),
   });
 
   final LumoAppState appState;
   final String? task;
   final LumoVoice? voice;
   final LumoCallPolicyRepository? repository;
-  final LumoCallDialogue dialogue;
 
   @override
   State<LumoCallScreen> createState() => _LumoCallScreenState();
@@ -86,13 +86,14 @@ class LumoCallScreen extends StatefulWidget {
 
 class _LumoCallScreenState extends State<LumoCallScreen>
     with WidgetsBindingObserver {
+  final _mic = LumoSpeechListener();
   final _session = LumoCallSession();
   final _text = TextEditingController();
   final _report = LumoCallProductionReport();
   late final LumoCallPolicyRepository _repo =
       widget.repository ?? LumoCallPolicyRepository();
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
-  late final int _generation = widget.appState.profileGeneration;
+  late final int _generation;
   String _student = '';
 
   _Stage _stage = _Stage.gate;
@@ -120,10 +121,19 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   @override
   void initState() {
     super.initState();
+    _generation = widget.appState.profileGeneration;
     WidgetsBinding.instance.addObserver(this);
     widget.appState.addListener(_appChanged);
+    _mic.addListener(_micChanged);
     _session.addListener(_rebuild);
     unawaited(_loadPolicy());
+  }
+
+  void _micChanged() {
+    if (_mic.error != null && _session.phase == LumoCallPhase.listening) {
+      _session.interrupt();
+    }
+    _rebuild();
   }
 
   void _rebuild() {
@@ -141,14 +151,20 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       final owner = await widget.appState.captureLearningProfile();
       _student = owner.studentId;
     }
-    final policy = await _repo.load(_student);
+    if (LumoVoiceClips.freeCount == 0) {
+      unawaited(LumoVoiceClips.ensureFreeLoaded());
+    }
+    final stored = await _repo.load(_student);
+    final policy = stored.approved && !await ParentLock.instance.refresh()
+        ? stored.copyWith(approved: false, micApproved: false)
+        : stored;
     final used = await _repo.usedToday(_student);
     if (!mounted || _session.ended) return;
     setState(() {
       _policy = policy;
       _usedBefore = used;
       _loaded = true;
-      if (_stage == _Stage.gate && policy.canStart(used)) _stage = _Stage.menu;
+      _stage = policy.canStart(used) ? _Stage.menu : _Stage.gate;
     });
     final task = widget.task;
     if (task != null && _stage == _Stage.menu) {
@@ -165,7 +181,43 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _session.onBackground();
   }
 
+  Future<void> _listen() async {
+    if (!_policy.micApproved ||
+        _session.ended ||
+        _session.phase == LumoCallPhase.paused) {
+      return;
+    }
+    _interrupt();
+    final ticket = _session.begin();
+    _session.moveTo(LumoCallPhase.listening);
+    void finish(String words) {
+      if (!mounted || !_session.accepts(ticket)) return;
+      _session.interrupt();
+      final transcript = words.trim();
+      if (transcript.isNotEmpty) {
+        final draft = [_text.text.trim(), transcript]
+            .where((v) => v.isNotEmpty)
+            .join(' ');
+        _text.value = TextEditingValue(
+            text: draft,
+            selection: TextSelection.collapsed(offset: draft.length));
+      }
+    }
+
+    try {
+      await _mic.startListening(
+          onFinalResult: finish, onNoMatch: () => finish(''));
+      if (_mic.error != null) finish('');
+    } catch (_) {
+      if (mounted && _session.accepts(ticket)) {
+        finish('');
+        await _mic.cancel();
+      }
+    }
+  }
+
   void _stopVoice() {
+    unawaited(_mic.cancel());
     _speaking = null;
     unawaited(_voice.stop());
   }
@@ -177,7 +229,24 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       if (_session.ended || _session.phase == LumoCallPhase.paused) return;
       _elapsed += const Duration(seconds: 1);
       if (_elapsed.inSeconds % 5 == 0) {
-        final fresh = await _repo.load(_student);
+        LumoCallParentPolicy fresh;
+        try {
+          fresh = await _repo.load(_student);
+          if (!await ParentLock.instance.refresh()) {
+            fresh = fresh.copyWith(approved: false);
+          }
+        } catch (_) {
+          if (mounted && !_session.ended) {
+            _end(
+                'Die Freigabe konnte nicht geprüft werden. Bitte erneut starten.');
+          }
+          return;
+        }
+        if (!mounted || _session.ended) return;
+        if (_policy.micApproved && !fresh.micApproved) {
+          _policy = fresh;
+          if (_session.phase != LumoCallPhase.paused) _interrupt();
+        }
         if (!fresh.approved) {
           _end('Die Eltern haben LUMO anrufen beendet.');
           return;
@@ -208,6 +277,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _end(String reason) {
     if (_session.ended) return;
     _timer?.cancel();
+    _text.clear();
     _stopVoice();
     _session.hangUp();
     if (!_spent && _elapsed > Duration.zero) {
@@ -262,11 +332,20 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           !_session.muted &&
           widget.appState.state.settings.voiceEnabled;
       if (canSpeak) {
-        _report.recordSpoken();
         setState(() => _speaking = line);
-        await _voice.speakAndWaitCompleted(line,
-            style: VoiceStyle.explain,
-            speedFactor: _session.slow ? .8 : 1);
+        final played = await _voice
+            .speakAndWaitCompleted(line,
+                style: VoiceStyle.explain, speedFactor: _session.slow ? .8 : 1)
+            .catchError((Object _) => false);
+        if (!mounted || !_session.accepts(ticket)) return;
+        if (played) {
+          _report.recordSpoken();
+        } else {
+          _report.recordMissing(line);
+          setState(() => _speaking = null);
+          await Future<void>.delayed(
+              Duration(milliseconds: 900 + 45 * line.length));
+        }
         if (!mounted || !_session.accepts(ticket)) return;
         setState(() => _speaking = null);
       } else {
@@ -324,7 +403,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   void _mute() {
     _session.setMuted(!_session.muted);
-    if (_session.muted) _stopVoice();
+    if (_session.muted) _interrupt();
   }
 
   void _interrupt() {
@@ -339,10 +418,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   Future<void> _submitText() async {
     final raw = _text.text.trim();
     if (raw.isEmpty) return;
-    if (widget.dialogue.isFreeAi) {
-      final ok = await showLumoCallTextReview(context, raw);
-      if (!ok || !mounted) return;
-    }
+    if (_session.ended || _session.phase == LumoCallPhase.paused) return;
     _text.clear();
     _handleText(raw);
   }
@@ -350,7 +426,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _handleText(String raw) {
     if (_session.ended) return;
     final waiting = _turn?.waiting == true && _turn!.choices.isNotEmpty;
-    final intent = widget.dialogue.interpret(raw, awaitingNumber: waiting);
+    final intent =
+        const GuidedOfflineDialogue().interpret(raw, awaitingNumber: waiting);
     switch (intent.kind) {
       case LumoCallIntentKind.hangUp:
         _hangUp();
@@ -381,6 +458,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         }
       case LumoCallIntentKind.unclear:
       case LumoCallIntentKind.unknown:
+        if (waiting && _lesson != null) {
+          final t = _lesson!.repeat();
+          _present(LumoCallTurn(
+              lines: [intent.reply ?? 'Welche Antwort meinst du?', ...t.lines],
+              board: t.board,
+              choices: t.choices,
+              waiting: true,
+              gesture: LumoCallGesture.ask));
+          return;
+        }
         _say([
           intent.reply ?? 'Das habe ich nicht verstanden. Sag es noch einmal.'
         ], gesture: LumoCallGesture.ask);
@@ -390,6 +477,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _session.removeListener(_rebuild);
     widget.appState.removeListener(_appChanged);
     _timer?.cancel();
     if (!_session.ended) {
@@ -400,7 +488,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       }
     }
     unawaited(_voice.stop());
-    _session.removeListener(_rebuild);
+    _mic.removeListener(_micChanged);
+    _mic.dispose();
+    _text.clear();
     _session.dispose();
     _text.dispose();
     super.dispose();
@@ -425,6 +515,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           backgroundColor: const Color(0xFF14213D),
           foregroundColor: Colors.white,
           title: const Text('LUMO anrufen'),
+          actions: [
+            if (_stage == _Stage.call)
+              IconButton(
+                  tooltip: 'Gespräch beenden',
+                  onPressed: _hangUp,
+                  icon: const Icon(Icons.call_end, color: Colors.redAccent))
+          ],
         ),
         body: SafeArea(child: body),
       ),
@@ -454,6 +551,29 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         style: _white,
       );
 
+  bool _editingPolicy = false;
+  Future<void> _parentSettings() async {
+    if (_editingPolicy) return;
+    setState(() => _editingPolicy = true);
+    try {
+      final locked = await ParentLock.instance.refresh();
+      if (!mounted || _session.ended) return;
+      final allowed = locked
+          ? await ParentLockDialog.open(context)
+          : await ParentLockSetupDialog.show(context);
+      if (!allowed ||
+          !mounted ||
+          _session.ended ||
+          !ParentLock.instance.enabled) {
+        return;
+      }
+      await showLumoCallParentSheet(context, _student, _repo);
+      if (mounted && !_session.ended) await _loadPolicy();
+    } finally {
+      if (mounted) setState(() => _editingPolicy = false);
+    }
+  }
+
   Widget _gate() {
     if (!_loaded) return const Center(child: CircularProgressIndicator());
     final left = _policy.remainingToday(_usedBefore);
@@ -468,17 +588,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           key: const ValueKey('lumo-call-gate'),
           style: _white),
       const SizedBox(height: 16),
-      if (!_policy.approved)
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
-          onPressed: () async {
-            if (!await ParentLockDialog.open(context) || !mounted) return;
-            await showLumoCallParentSheet(context, _student, _repo);
-            await _loadPolicy();
-          },
-          icon: const Icon(Icons.lock_open_rounded),
-          label: const Text('Eltern: Einstellungen'),
-        ),
+      FilledButton.icon(
+        style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+        onPressed: _parentSettings,
+        icon: const Icon(Icons.lock_open_rounded),
+        label: const Text('Eltern: Einstellungen'),
+      ),
       const SizedBox(height: 8),
       OutlinedButton(
         style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
@@ -494,7 +609,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     return _card([
       _intro(),
       const SizedBox(height: 12),
-      Text('Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
+      OutlinedButton(
+          onPressed: _parentSettings,
+          child: const Text('Eltern: Einstellungen', style: _white)),
+      Text(
+          'Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
           'dieses Gespräch bis ${_mmss(left)}',
           key: const ValueKey('lumo-call-remaining'), style: _white),
       const SizedBox(height: 16),
@@ -503,7 +622,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         style: FilledButton.styleFrom(
             minimumSize: const Size(48, 64),
             backgroundColor: const Color(0xFF2E7D32)),
-        onPressed: _begin,
+        onPressed: _editingPolicy ? null : _begin,
         icon: const Icon(Icons.call_rounded),
         label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
       ),
@@ -564,6 +683,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       final work = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (_lesson != null)
+            Text(_lesson!.title,
+                textAlign: TextAlign.center,
+                style: _white.copyWith(fontSize: 24)),
           LumoCallBoardView(board: _board, quiet: _quiet),
           const SizedBox(height: 10),
           _subtitleCard(),
@@ -596,10 +719,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             if (_lesson == null) _starters(),
             if (turn?.finished == true) _starters(),
             const SizedBox(height: 10),
+            if (_policy.micApproved) ...[
+              FilledButton(
+                  onPressed: _mic.starting ||
+                          _mic.listening ||
+                          _mic.awaitingFinalResult
+                      ? _interrupt
+                      : _listen,
+                  child: Text(_mic.listening
+                      ? 'Aufnahme läuft · Abbrechen'
+                      : _mic.starting || _mic.awaitingFinalResult
+                          ? 'Abbrechen'
+                          : 'Sprechen')),
+              Text(
+                  _mic.error ??
+                      'Du kannst mit Pausen weiterdiktieren. Prüfe den Text und tippe auf Senden.',
+                  style: const TextStyle(color: Colors.white)),
+            ],
             _textRow(),
           ],
           const SizedBox(height: 10),
-          _controls(),
+          if (phase != LumoCallPhase.paused) _controls(),
         ],
       );
       if (wide) {
@@ -673,6 +813,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         spacing: 8,
         runSpacing: 8,
         children: [
+          _starter('13 − 5',
+              () => _startLesson(LumoCallLesson.callExample(times: false))),
+          _starter('2 × 4',
+              () => _startLesson(LumoCallLesson.callExample(times: true))),
           _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
           _starter('3 × 4',
               () => _startLesson(LumoCallLesson.multiplication(3, 4))),
@@ -730,6 +874,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       spacing: 8,
       runSpacing: 8,
       children: [
+        b('Pause', Icons.pause, () {
+          _stopVoice();
+          _session.onBackground();
+        }),
         b('Noch einmal', Icons.replay_rounded, _repeat),
         b(_session.slow ? 'Normal' : 'Langsamer', Icons.slow_motion_video_rounded,
             _slower),

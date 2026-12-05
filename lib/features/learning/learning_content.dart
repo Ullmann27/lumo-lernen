@@ -172,8 +172,13 @@ class _LearningContentState extends State<LearningContent>
   bool get _inBoardWindow => _boardOpen && _windowTask == _taskInstance.taskInstanceId;
 
   bool _startLesson = false;
+
+  /// The stage is unmounted while the board window is open. A request that is
+  /// still pending would be replayed on return and pull the page away from the
+  /// child's scroll position, so Lumo goes home before and after the window.
   void _openBoardWindow({bool lesson = false}) {
     _startLesson = lesson;
+    _stage.goHome();
     _windowTask = _taskInstance.taskInstanceId;
     _boardQuestion = null;
     _coach.request(LumoLearningAction.hint);
@@ -225,6 +230,7 @@ class _LearningContentState extends State<LearningContent>
   /// "Ich probiere es selbst" is the way to put the help away.
   void _closeBoard() {
     _stopLearningExplanation(discardCandidate: false);
+    _stage.goHome();
     setState(() {
       _windowTask = null;
       _boardQuestion = null;

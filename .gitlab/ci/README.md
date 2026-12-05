@@ -1,3 +1,20 @@
+# GitLab host port: binding for Lumo 0.15.23+2126 (2026-12-05)
+
+`source-contract.json` is bound to the reviewed GitHub product commit
+`8f4687ee61ed331950f8dbaf95452e681dc1b861` (tree `7adcc6146f87977efe9565646a8d1f3f3a251dec`) on
+`integration/lumo-gitlab-ready-20261205` and to the native commit
+`7d6be253764838e4309953ece238afff88d5a5b5` (tree `045b80a6029283c71132fd92e91949fb366e3d2d`), version
+`0.15.23+2126`, requests 44/95, workflow blob `55d87a2768fadf45c23db59e61a956742c994281`.
+The commit carrying this binding differs from that product commit only in
+`.gitlab/ci/**`. Native transport stays `github_public_bootstrap`.
+
+No GitLab job was started for this binding: gitlab.com was unreachable from the
+preparing environment. The sections below describe the earlier 2107/2113
+preparation and remain as history. Current state, evidence and open items:
+`docs/handoffs/LUMO_2126_GITLAB_UEBERGABE_2026-12-05.md`.
+
+---
+
 # GitLab host port: preparation for Lumo 0.15.23+2107
 
 This CI-only preparation keeps the existing published 2106 branch and APK
