@@ -368,29 +368,39 @@ class TaskTutorBoard extends StatelessWidget {
       );
 
   Widget _questionPicker() => MenuAnchor(
-        menuChildren: [
-          for (final item in TutorQuestion.values)
-            MenuItemButton(
-                onPressed: () => onQuestion!(item), child: Text(item.label)),
-        ],
-        builder: (context, controller, _) => TextButton(
-          onPressed: () =>
-              controller.isOpen ? controller.close() : controller.open(),
-          style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-              minimumSize: const Size(48, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 6)),
-          child: Tooltip(
-              message: 'Hilfe auswählen',
-              child: Row(children: [
-                const Icon(Icons.help_outline, color: Color(0xffffd783)),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: Text(question?.label ?? 'Wo hängst du gerade?')),
-                const Icon(Icons.expand_more),
-              ])),
+    menuChildren: [
+      for (final item in TutorQuestion.values)
+        MenuItemButton(
+          onPressed: () => onQuestion!(item),
+          child: Text(item.label),
         ),
-      );
+    ],
+    builder: (context, controller, _) => TextButton(
+      onPressed: () =>
+          controller.isOpen ? controller.close() : controller.open(),
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.white,
+        minimumSize: const Size(48, 48),
+        backgroundColor: const Color(0x22FFFFFF),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Colors.white30),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+      ),
+      child: Tooltip(
+        message: 'Hilfe auswählen',
+        child: Row(
+          children: [
+            const Icon(Icons.help_outline, color: Color(0xffffd783)),
+            const SizedBox(width: 8),
+            Expanded(child: Text(question?.label ?? 'Wo hängst du gerade?')),
+            const Icon(Icons.expand_more),
+          ],
+        ),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -407,11 +417,41 @@ class TaskTutorBoard extends StatelessWidget {
       duration: quiet ? Duration.zero : const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
       builder: (_, progress, child) => Transform.translate(
-          offset: Offset((1 - progress) * 20, 0), child: child),
-      child: Text(task.prompt,
-          key: const ValueKey('tutor-board-prompt'),
-          style: const TextStyle(
-              color: Colors.white, fontSize: 21, fontWeight: FontWeight.w700)),
+        offset: Offset((1 - progress) * 20, 0),
+        child: child,
+      ),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0x33000000),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Aufgabe',
+              style: TextStyle(
+                color: Color(0xffffd675),
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: .4,
+              ),
+            ),
+            Text(
+              task.prompt,
+              key: const ValueKey('tutor-board-prompt'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                height: 1.15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
     final details = <Widget>[
       if (sharedHint && hintMethod != null)
@@ -426,15 +466,41 @@ class TaskTutorBoard extends StatelessWidget {
       Semantics(
         key: const ValueKey('tutor-board-instruction-region'),
         liveRegion: true,
-        child: Text(
-          frame.instruction,
-          key: sharedHint
-              ? const ValueKey('lumo-hint-readable-text')
-              : const ValueKey('tutor-board-instruction'),
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            height: 1.35,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          decoration: BoxDecoration(
+            color: const Color(0x22FFFFFF),
+            borderRadius: BorderRadius.circular(14),
+            border: const Border(
+              left: BorderSide(color: Color(0xffffcc69), width: 4),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Dein nächster Schritt',
+                style: TextStyle(
+                  color: Color(0xffffd675),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: .4,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                frame.instruction,
+                key: sharedHint
+                    ? const ValueKey('lumo-hint-readable-text')
+                    : const ValueKey('tutor-board-instruction'),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  height: 1.35,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -445,6 +511,7 @@ class TaskTutorBoard extends StatelessWidget {
       Wrap(
         spacing: 8,
         runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           TextButton.icon(
             key: const ValueKey('tutor-board-replay'),
@@ -459,6 +526,7 @@ class TaskTutorBoard extends StatelessWidget {
           FilledButton(
             key: const ValueKey('tutor-board-next'),
             onPressed: onNext,
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
             child: const Text('Nächster Hinweis'),
           ),
         ],
@@ -467,37 +535,84 @@ class TaskTutorBoard extends StatelessWidget {
 
     Widget scroll(Widget child) => window
         ? SingleChildScrollView(
-            primary: false, padding: const EdgeInsets.all(14), child: child)
+            primary: false,
+            padding: const EdgeInsets.all(14),
+            child: child,
+          )
         : child;
     Widget column(List<Widget> children) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children);
-    final material = LayoutBuilder(builder: (context, bounds) {
-      if (landscape) {
-        final size = (bounds.maxWidth * .31).clamp(96.0, 164.0);
-        return Row(children: [
-          _actor(size),
-          Expanded(
-              child: scroll(column([
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) const SizedBox(height: 10),
+          children[i],
+        ],
+      ],
+    );
+    final material = LayoutBuilder(
+      builder: (context, bounds) {
+        if (landscape) {
+          final size = (bounds.maxWidth * .31).clamp(96.0, 164.0);
+          return Row(
+            children: [
+              _actor(size),
+              Expanded(
+                child: scroll(
+                  column([
+                    prompt,
+                    _questionPicker(),
+                    _targets(),
+                    const SizedBox(height: 8),
+                    ...details,
+                  ]),
+                ),
+              ),
+            ],
+          );
+        }
+        // Auf kleinen Höhen darf Lumo die Schritte nicht aus dem Bild drängen.
+        final byHeight = phone.height * .2;
+        final wide = window && bounds.maxWidth >= 520;
+        final size = wide
+            ? (bounds.maxWidth * .3).clamp(140.0, 210.0)
+            : window
+            ? (bounds.maxWidth * .4).clamp(84.0, 190.0).clamp(0.0, byHeight)
+            : (bounds.maxWidth * .38).clamp(94.0, 198.0);
+        if (wide) {
+          return scroll(
+            column([
+              prompt,
+              _questionPicker(),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: size,
+                    child: Column(children: [_actor(size), _targets()]),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(child: column(details)),
+                ],
+              ),
+            ]),
+          );
+        }
+        return scroll(
+          column([
             prompt,
-            _questionPicker(),
-            _targets(),
-            const SizedBox(height: 8),
-            ...details
-          ]))),
-        ]);
-      }
-      final size = window
-          ? (bounds.maxWidth * .47).clamp(100.0, 238.0)
-          : (bounds.maxWidth * .38).clamp(94.0, 198.0);
-      return scroll(column([
-        prompt,
-        if (window) _questionPicker(),
-        Row(children: [_actor(size), Expanded(child: _targets())]),
-        ...details,
-      ]));
-    });
+            if (window) _questionPicker(),
+            Row(
+              children: [
+                _actor(size),
+                Expanded(child: _targets()),
+              ],
+            ),
+            ...details,
+          ]),
+        );
+      },
+    );
     final header = Padding(
         padding: const EdgeInsets.only(left: 14),
         child: Row(children: [
@@ -549,6 +664,7 @@ class TaskTutorBoard extends StatelessWidget {
 }
 
 /// Two rows of five form a ten. Removing a stone leaves its place visible.
+/// The stones that matter for the current step carry a soft gold ring.
 class _BoardStones extends StatelessWidget {
   const _BoardStones({required this.event, required this.quiet});
   final TaskWorkspaceInteraction event;
@@ -556,62 +672,162 @@ class _BoardStones extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = event.visibleState['left'] as int;
-    final removed =
-        (event.visibleState['removed'] as List).whereType<int>().toSet();
-    final canRemove = (event.visibleState['stillToRemove'] as int) > 0;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Tippe auf einen Stein zum Weglegen oder Zurückholen.',
-            style: TextStyle(color: Colors.white)),
-        for (var start = 0; start < count; start += 5)
-          Padding(
-            padding: EdgeInsets.only(top: start % 10 == 0 ? 8 : 0),
-            child: Row(children: [
-              for (var i = start; i < start + 5 && i < count; i++)
-                Flexible(
-                    child: Semantics(
-                  label:
-                      'Stein ${i + 1} ${removed.contains(i) ? "zurückholen" : "weglegen"}',
-                  button: true,
-                  selected: removed.contains(i),
-                  child: InkWell(
-                    key: ValueKey('board-stone-$i'),
-                    onTap: removed.contains(i) || canRemove
-                        ? () => event.toggleSubtractionStone!(i)
-                        : null,
-                    child: SizedBox(
-                        width: 48,
+    final state = event.visibleState;
+    final count = state['left'] as int;
+    final total = state['right'] as int? ?? 0;
+    final removed = (state['removed'] as List).whereType<int>().toSet();
+    final rest = state['stillToRemove'] as int;
+    final canRemove = rest > 0;
+    // Über dem Zehner liegende Steine sind der Anfang des Zehnerübergangs.
+    final overTen = count > 10 && count - total < 10 && rest > 0;
+    bool focus(int i) => !removed.contains(i) && overTen && i >= 10;
+    final status = rest == 0
+        ? 'Alle $total weggelegt. Zähle jetzt die übrigen Steine.'
+        : removed.isEmpty
+        ? 'Noch nichts weggelegt. Du sollst $total Steine wegnehmen.'
+        : '${removed.length} von $total weggelegt. Noch $rest.';
+    Widget row(int start) => Row(
+      children: [
+        for (var i = start; i < start + 5; i++)
+          Expanded(
+            child: i >= count
+                ? const SizedBox(height: 48)
+                : Semantics(
+                    label:
+                        'Stein ${i + 1} ${removed.contains(i) ? "zurückholen" : "weglegen"}',
+                    button: true,
+                    selected: removed.contains(i),
+                    child: InkWell(
+                      key: ValueKey('board-stone-$i'),
+                      onTap: removed.contains(i) || canRemove
+                          ? () => event.toggleSubtractionStone!(i)
+                          : null,
+                      child: SizedBox(
                         height: 48,
                         child: Center(
                           child: AnimatedContainer(
                             duration: quiet
                                 ? Duration.zero
                                 : const Duration(milliseconds: 180),
-                            width: 30,
-                            height: 30,
+                            width: 32,
+                            height: 32,
                             decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                    width: 2,
-                                    color: removed.contains(i)
-                                        ? Colors.white60
-                                        : const Color(0xffffdd92)),
+                              shape: BoxShape.circle,
+                              boxShadow: focus(i)
+                                  ? const [
+                                      BoxShadow(
+                                        color: Color(0xccffcc69),
+                                        blurRadius: 8,
+                                        spreadRadius: 2,
+                                      ),
+                                    ]
+                                  : null,
+                              border: Border.all(
+                                width: 2,
                                 color: removed.contains(i)
-                                    ? Colors.transparent
-                                    : const Color(0xffefb956)),
+                                    ? Colors.white60
+                                    : focus(i)
+                                    ? Colors.white
+                                    : const Color(0xffffdd92),
+                              ),
+                              color: removed.contains(i)
+                                  ? Colors.transparent
+                                  : const Color(0xffefb956),
+                            ),
                             child: removed.contains(i)
-                                ? const Icon(Icons.remove,
-                                    color: Colors.white70, size: 18)
+                                ? const Icon(
+                                    Icons.remove,
+                                    color: Colors.white70,
+                                    size: 18,
+                                  )
                                 : null,
                           ),
-                        )),
+                        ),
+                      ),
+                    ),
                   ),
-                )),
-            ]),
           ),
-      ]),
+      ],
+    );
+    Widget group(String? label, List<Widget> rows, {bool framed = false}) =>
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          decoration: BoxDecoration(
+            color: framed ? const Color(0x22FFFFFF) : null,
+            borderRadius: BorderRadius.circular(12),
+            border: framed ? Border.all(color: Colors.white24) : null,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (label != null)
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ...rows,
+            ],
+          ),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Tippe auf einen Stein zum Weglegen oder Zurückholen.',
+          style: TextStyle(color: Colors.white70, fontSize: 14),
+        ),
+        const SizedBox(height: 6),
+        group(count > 10 ? 'Zehner' : null, [
+          for (var start = 0; start < count && start < 10; start += 5)
+            row(start),
+        ], framed: true),
+        if (count > 10)
+          group('Darüber', [
+            for (var start = 10; start < count; start += 5) row(start),
+          ]),
+        const SizedBox(height: 6),
+        Semantics(
+          liveRegion: true,
+          child: Container(
+            key: const ValueKey('board-stone-status'),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: rest == 0
+                  ? const Color(0x3358C98A)
+                  : const Color(0x22FFFFFF),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  rest == 0 ? Icons.check_circle : Icons.touch_app,
+                  size: 20,
+                  color: rest == 0
+                      ? const Color(0xff8be0b0)
+                      : const Color(0xffffd675),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    status,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
