@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -197,6 +198,60 @@ void main() {
     await tester.pump(const Duration(milliseconds: 120));
     expect(_painter(tester).blend.value, 1);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  test('erhobene Arme verformen das Gesicht nicht', () async {
+    // Meshys Armknochen zogen Wangen und Augen mit: Wangenbreite bis −24,8 %,
+    // Augenabstand bis −13 % (tafel_hop). Siehe tools/baby_tutor/steady_face.py.
+    final motion = await BabyTutorMotion.load(TutorAct.set);
+    final mesh = jsonDecode(
+            File('assets/baby_tutor/mesh.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final groups = (mesh['groups'] as List).cast<String>();
+    final rest = Float32List.fromList([
+      for (final point in mesh['positions'] as List)
+        for (final value in point as List) (value as num).toDouble()
+    ]);
+    var left = -1, right = -1;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i] != 'head') continue;
+      if (left < 0 || rest[i * 3] < rest[left * 3]) left = i;
+      if (right < 0 || rest[i * 3] > rest[right * 3]) right = i;
+    }
+    List<double> centre(Float32List xyz, String group) {
+      final sum = [0.0, 0.0, 0.0];
+      var count = 0;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i] != group) continue;
+        count++;
+        for (var axis = 0; axis < 3; axis++) {
+          sum[axis] += xyz[i * 3 + axis];
+        }
+      }
+      return [for (final value in sum) value / count];
+    }
+
+    double distance(List<double> a, List<double> b) => math.sqrt(
+        math.pow(a[0] - b[0], 2) +
+            math.pow(a[1] - b[1], 2) +
+            math.pow(a[2] - b[2], 2));
+    double eyes(Float32List xyz) =>
+        distance(centre(xyz, 'eyeL'), centre(xyz, 'eyeR'));
+    double cheeks(Float32List xyz) => distance(
+        xyz.sublist(left * 3, left * 3 + 3),
+        xyz.sublist(right * 3, right * 3 + 3));
+    final restEyes = eyes(rest), restCheeks = cheeks(rest);
+    expect(restEyes, greaterThan(.1));
+    expect(restCheeks, greaterThan(.8));
+    for (final clip in motion.clips.entries) {
+      for (var frame = 0; frame < clip.value.frames; frame++) {
+        final xyz = Float32List.fromList(rest);
+        motion.deform(xyz, clip.key, frame / (clip.value.frames - 1));
+        final reason = '${clip.key}, Bild $frame';
+        expect(eyes(xyz) / restEyes, closeTo(1, .01), reason: reason);
+        expect(cheeks(xyz) / restCheeks, closeTo(1, .01), reason: reason);
+      }
+    }
   });
 
   test('die Nase bleibt bei allen Mundformen an ihrem Platz', () {

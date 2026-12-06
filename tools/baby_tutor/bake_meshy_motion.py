@@ -16,8 +16,9 @@ Werkzeug hat zwei Schritte.
 
 Der Schweif hat im Meshy-Skelett keinen Knochen. Er behält seine zwei eigenen
 Gelenke aus dem bisherigen Skelett: Sie hängen an der Hüfte, folgen ihr mit
-kurzer Verzögerung und wedeln leicht. Alle anderen Punkte verwenden die
-Gewichte und Bewegungen genau so, wie Meshy sie geliefert hat.
+kurzer Verzögerung und wedeln leicht. Kopfpunkte werden von der Armkette
+gelöst (steady_face.py). Alle anderen Punkte verwenden die Gewichte und
+Bewegungen genau so, wie Meshy sie geliefert hat.
 
 Aufruf:
   python bake_meshy_motion.py pack ROHORDNER
@@ -31,6 +32,8 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+from steady_face import steady_face
 
 ROOT = Path(__file__).resolve().parents[2]
 MEDIA = ROOT / "tools/baby_tutor/media/meshy"
@@ -371,6 +374,8 @@ def bake():
     joints, weights = skin_tables(rig, mesh)
     count = len(rig["names"]) + 2
     data = bytearray(joints.tobytes() + weights.tobytes())
+    # Meshys Armknochen reichen bis ins Gesicht; siehe steady_face.py.
+    steady_face(data, mesh, rig["names"])
     info = dict(
         vertices=len(joints),
         joints=count,
