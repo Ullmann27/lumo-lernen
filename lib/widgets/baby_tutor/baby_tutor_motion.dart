@@ -50,10 +50,75 @@ void blendTutorJoint(Float32List a, int i, Float32List b, int j, double t,
   out[k + 11] = tz;
 }
 
+/// Mix two whole poses of [out].length ~/ 12 joints. Each rotation is mixed
+/// by [blendTutorJoint]. With [pivots] (rest position of every joint) and
+/// [parents] (index of its parent bone, -1 for the root, parents first) every
+/// joint is then hung back onto its parent: mixing translations linearly
+/// moved the pivot and lifted the shoulder off the trunk during a hand-over.
+/// [out] may alias either input. [anchors] is scratch space of 3 per joint.
+void blendTutorPose(
+    Float32List a, int i, Float32List b, int j, double t, Float32List out,
+    {Float32List? pivots, Int32List? parents, Float32List? anchors}) {
+  final count = out.length ~/ 12;
+  if (pivots == null || parents == null) {
+    for (var k = 0; k < count * 12; k += 12) {
+      blendTutorJoint(a, i + k, b, j + k, t, out, k);
+    }
+    return;
+  }
+  final anchor = anchors ?? Float32List(count * 3);
+  // Where each pivot sits relative to its parent in both poses. The root
+  // keeps the mixed position of its own pivot.
+  for (var n = 0; n < count; n++) {
+    final x = pivots[n * 3], y = pivots[n * 3 + 1], z = pivots[n * 3 + 2];
+    final k = n * 12, p = parents[n] * 12;
+    for (var row = 0; row < 12; row += 4) {
+      var from = a[i + k + row] * x +
+          a[i + k + row + 1] * y +
+          a[i + k + row + 2] * z +
+          a[i + k + row + 3];
+      var to = b[j + k + row] * x +
+          b[j + k + row + 1] * y +
+          b[j + k + row + 2] * z +
+          b[j + k + row + 3];
+      if (p >= 0) {
+        from -= a[i + p + row] * x +
+            a[i + p + row + 1] * y +
+            a[i + p + row + 2] * z +
+            a[i + p + row + 3];
+        to -= b[j + p + row] * x +
+            b[j + p + row + 1] * y +
+            b[j + p + row + 2] * z +
+            b[j + p + row + 3];
+      }
+      anchor[n * 3 + row ~/ 4] = from + (to - from) * t;
+    }
+  }
+  for (var k = 0; k < count * 12; k += 12) {
+    blendTutorJoint(a, i + k, b, j + k, t, out, k);
+  }
+  for (var n = 0; n < count; n++) {
+    final x = pivots[n * 3], y = pivots[n * 3 + 1], z = pivots[n * 3 + 2];
+    final k = n * 12, p = parents[n] * 12;
+    for (var row = 0; row < 12; row += 4) {
+      var target = anchor[n * 3 + row ~/ 4];
+      if (p >= 0) {
+        target += out[p + row] * x +
+            out[p + row + 1] * y +
+            out[p + row + 2] * z +
+            out[p + row + 3];
+      }
+      out[k + row + 3] = target -
+          (out[k + row] * x + out[k + row + 1] * y + out[k + row + 2] * z);
+    }
+  }
+}
+
 /// The GLB and this mobile cache are sampled from the same retargeted poses.
 class BabyTutorMotion {
   BabyTutorMotion._(
-      this.vertices, this.joints, this.weightsOffset, this.bytes, this.clips);
+      this.vertices, this.joints, this.weightsOffset, this.bytes, this.clips,
+      this.pivots, this.parents);
 
   final int vertices, joints, weightsOffset;
   final Uint8List bytes;
@@ -62,6 +127,11 @@ class BabyTutorMotion {
   late final Float32List _floats = Float32List.sublistView(bytes);
   late final Float32List _pose = Float32List(joints * 12);
   late final Float32List _previous = Float32List(joints * 12);
+  late final Float32List _anchors = Float32List(joints * 3);
+
+  /// Rest position and parent of every joint, when the set provides them.
+  final Float32List? pivots;
+  final Int32List? parents;
   static final _cached = <String, Future<BabyTutorMotion>>{};
 
   /// `motion` holds the first lesson gestures. `meshy_motion` holds the
@@ -97,7 +167,22 @@ class BabyTutorMotion {
         loop: raw['loop'] as bool
       );
     }
-    return BabyTutorMotion._(vertices, joints, weights, bytes, clips);
+    Float32List? pivots;
+    Int32List? parents;
+    if (meta['pivots'] != null && meta['parents'] != null) {
+      pivots = Float32List.fromList([
+        for (final pivot in meta['pivots'] as List)
+          for (final value in pivot as List) (value as num).toDouble()
+      ]);
+      parents = Int32List.fromList((meta['parents'] as List).cast<int>());
+      var ordered = pivots.length == joints * 3 && parents.length == joints;
+      for (var k = 0; ordered && k < joints; k++) {
+        ordered = parents[k] >= -1 && parents[k] < k;
+      }
+      if (!ordered) throw const FormatException('Ungültige Gelenkpunkte');
+    }
+    return BabyTutorMotion._(
+        vertices, joints, weights, bytes, clips, pivots, parents);
   }
 
   void _sample(
@@ -112,9 +197,8 @@ class BabyTutorMotion {
       pose.setRange(0, pose.length, _floats, lo);
       return;
     }
-    for (var k = 0; k < pose.length; k += 12) {
-      blendTutorJoint(_floats, lo + k, _floats, hi + k, fraction, pose, k);
-    }
+    blendTutorPose(_floats, lo, _floats, hi, fraction, pose,
+        pivots: pivots, parents: parents, anchors: _anchors);
   }
 
   void _bindPose(Float32List pose) {
@@ -149,9 +233,8 @@ class BabyTutorMotion {
         _sample(_previous, before, fromPhase);
       }
       final keep = 1 - mix.clamp(0.0, 1.0);
-      for (var k = 0; k < _pose.length; k += 12) {
-        blendTutorJoint(_pose, k, _previous, k, keep, _pose, k);
-      }
+      blendTutorPose(_pose, 0, _previous, 0, keep, _pose,
+          pivots: pivots, parents: parents, anchors: _anchors);
     }
     for (var i = 0; i < vertices; i++) {
       final v = i * 3;
