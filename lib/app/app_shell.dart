@@ -35,7 +35,9 @@ import '../core/achievements/lumo_achievement.dart';
 import '../core/lumo_ai_proxy_client.dart';
 import '../core/lumo_companion_agent.dart';
 import '../features/home/widgets/lumo_home_life.dart';
+import '../features/home/widgets/home_music_switch.dart';
 import '../core/lumo_voice.dart';
+import '../core/lumo_music.dart';
 import '../core/parent_lock.dart';
 import '../core/lumo_sound.dart';
 import '../core/lumo_interaction_feedback_policy.dart';
@@ -130,12 +132,8 @@ class _AppShellState extends State<AppShell>
     }
     // Ein per „Öffnen mit Lumo“ angekommener Freundes-Geist (Lumo Kart).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted)
+      if (mounted) {
         unawaited(KartFriendsInbox.checkIncoming(context, _appState));
-      // Schul-Demo 24.11.2026: Lumo-Intro einmal beim ersten Start
-      // (überspringbar, nicht bei Deep-Links aus dem Godot-Hub).
-      if (mounted && widget.initialSection == null) {
-        unawaited(LumoIntroTour.maybeShowFirstRun(context));
       }
     });
     // Deep-Link vom Godot-Hub: direkt in die angefragte Section springen.
@@ -314,6 +312,28 @@ class _AppShellState extends State<AppShell>
     }
   }
 
+  Future<void> _welcome(bool read) async {
+    if (_appState.state.section != LumoSection.home) return;
+    final toured = await LumoIntroTour.maybeShowFirstRun(context, speak: read);
+    if (toured ||
+        !mounted ||
+        ModalRoute.isCurrentOf(context) == false ||
+        _appState.state.section != LumoSection.home) {
+      return;
+    }
+    if (LumoInteractionFeedbackPolicy.shouldGreet(
+      hasProfile: widget.profile != null,
+      isDeepLink: widget.initialSection != null,
+      enabled: read,
+      autoRead: read,
+    )) {
+      await LumoVoice.instance.speak(
+        LumoInteractionFeedbackPolicy.recordedGreeting,
+        style: VoiceStyle.greeting,
+      );
+    }
+  }
+
   Future<void> _loadSettings() async {
     await ParentLock.instance.refresh();
     await _appState.ensureSettingsLoaded();
@@ -328,6 +348,15 @@ class _AppShellState extends State<AppShell>
       localVoiceLicenseAccepted: settings.localVoiceLicenseAccepted,
       identity: LumoVoiceIdentity.freeOffline,
     );
+    // Decide once after the voice preferences are loaded. A late home
+    // greeting must never interrupt the first tour or a learning activity.
+    if (mounted && widget.initialSection == null) {
+      final read = settings.voiceEnabled && settings.autoReadEnabled;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_welcome(read));
+      });
+      WidgetsBinding.instance.ensureVisualUpdate();
+    }
     try {
       await _appState.loadLearningProfile();
       await _appState.loadDailyMission();
@@ -338,23 +367,6 @@ class _AppShellState extends State<AppShell>
     } catch (_) {}
     // Existing real audio files; audio initialization does not block UI.
     unawaited(LumoSound.instance.init());
-    // Exact pre-recorded Lumo Frei clip. Respect preferences and do not
-    // greet again when Godot deep-links back into the Flutter shell.
-    if (mounted &&
-        LumoInteractionFeedbackPolicy.shouldGreet(
-          hasProfile: widget.profile != null,
-          isDeepLink: widget.initialSection != null,
-          enabled: settings.voiceEnabled,
-          autoRead: settings.autoReadEnabled,
-        )) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || _appState.state.section != LumoSection.home) return;
-        unawaited(LumoVoice.instance.speak(
-          LumoInteractionFeedbackPolicy.recordedGreeting,
-          style: VoiceStyle.greeting,
-        ));
-      });
-    }
     // Sofortiger Warmup beim App-Start. Render Free-Tier schlaeft
     // nach 15min ein und braucht 30-45s zum Aufwachen - wenn das
     // Kind direkt in einen Lernmodus geht, wartet es sonst.
@@ -681,7 +693,8 @@ class _AppShellState extends State<AppShell>
         if (ParentLock.instance.enabled && !_parentAreaOpen) {
           return _FeatureDisabledContent(
             title: 'Elternbereich ist abgesperrt',
-            message: 'Dieser Bereich ist für Erwachsene und öffnet mit der PIN.',
+            message:
+                'Dieser Bereich ist für Erwachsene und öffnet mit der PIN.',
             icon: Icons.lock_rounded,
             onBack: () => _navigateTo(LumoSection.home),
             onParentSettings: () async {
@@ -773,9 +786,10 @@ class _AppShellState extends State<AppShell>
                             return Column(children: [
                               if (section != LumoSection.games &&
                                   section != LumoSection.profile)
-                                LumoGreetingChrome(child: _MobileLumoHeader(
-                                    appState: _appState,
-                                    onFoxTap: _openConversation)),
+                                LumoGreetingChrome(
+                                    child: _MobileLumoHeader(
+                                        appState: _appState,
+                                        onFoxTap: _openConversation)),
                               Expanded(
                                   child: fullBleed
                                       // Zielbild-Seiten: Lumo steht als kleiner
@@ -802,9 +816,11 @@ class _AppShellState extends State<AppShell>
                                     menuPresenter: coreMenuPresenter,
                                     stageAware: coreMenuPresenter != null,
                                     compact: constraints.maxHeight < 650),
-                              LumoGreetingChrome(navigation: true, child: LumoBottomNavigation(
-                                  active: _appState.state.section,
-                                  onSelect: _navigateFromMenu)),
+                              LumoGreetingChrome(
+                                  navigation: true,
+                                  child: LumoBottomNavigation(
+                                      active: _appState.state.section,
+                                      onSelect: _navigateFromMenu)),
                             ]);
                           }
 
@@ -825,13 +841,9 @@ class _AppShellState extends State<AppShell>
                                   child: ClipRRect(
                                     borderRadius:
                                         BorderRadius.circular(LumoRadius.xl),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: LumoVisualTokens.night,
-                                        borderRadius: BorderRadius.circular(
-                                          LumoRadius.xl,
-                                        ),
-                                      ),
+                                    child: Material(
+                                      color: LumoVisualTokens.night,
+                                      borderRadius: BorderRadius.circular(LumoRadius.xl),
                                       child: Column(children: [
                                         if (section != LumoSection.games)
                                           Padding(
@@ -890,10 +902,20 @@ class _AppShellState extends State<AppShell>
                 }),
               ),
             ));
-        return LumoStartGreeting(
-          enabled: _appState.state.section == LumoSection.home && widget.initialSection == null,
-          reduceMotion: settings.reduceAnimations || settings.calmMode,
-          builder: (_, progress) => LumoGreetingScope(progress: progress, child: page),
+        final section = _appState.state.section;
+        final studyMusic = const {
+          LumoSection.learn, LumoSection.exercises, LumoSection.reading,
+        }.contains(section);
+        return LumoHostMusicScope(
+          enabled: LumoMusic.nativeMenuEnabled && settings.soundEnabled && !settings.calmMode &&
+              (section == LumoSection.home || studyMusic),
+          learning: studyMusic,
+          child: LumoStartGreeting(
+            enabled: section == LumoSection.home && widget.initialSection == null,
+            reduceMotion: settings.reduceAnimations || settings.calmMode,
+            builder: (_, progress) =>
+                LumoGreetingScope(progress: progress, child: page),
+          ),
         );
       },
     );

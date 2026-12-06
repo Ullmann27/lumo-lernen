@@ -245,6 +245,40 @@
       "native_tree": "62a54e0f1a961332a039f4cc0968fed5452a3898",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2125",
+      "status": "reserved_for_boxengasse",
+      "github_branch": "integration/lumo-boxengasse-2125-20261204",
+      "host_parent_commit": "1e33ce2e951e1babfe182e2bb79aebc4baa30bb4",
+      "native_commit": "8b761dc97869df0d405e3347852c96528c6a7509",
+      "native_tree": "9f68944cbd10264760916b85ac3c7862dfe3d237",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2126",
+      "status": "reserved_for_gitlab_ready_integration",
+      "github_branch": "integration/lumo-gitlab-ready-20261205",
+      "host_parent_commit": "b49a322c7731049343b2eed2c80b68014f356e1f",
+      "native_commit": "7d6be253764838e4309953ece238afff88d5a5b5",
+      "native_tree": "045b80a6029283c71132fd92e91949fb366e3d2d",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_reservations_checked": false,
+      "note": "GitHub: keine Zweige, Tags oder Releases mit 2126 am 2026-12-05. GitLab war aus der Arbeitsumgebung nicht erreichbar (kein DNS für gitlab.com); vor dem Bau dort erneut prüfen."
+    },
+    {
+      "version": "0.15.23+2127",
+      "status": "reserved_for_unified_tutor_and_audio",
+      "github_branch": "fix/lumo-music-learning-magic-20261206",
+      "host_parent_commit": "aa3c4e68940bdf25e4e5d4dfa1e7cc2b480bb26e",
+      "native_commit": "4bab2b5841c0b1c8dfbeb2746af1aae1c8cf7ac9",
+      "native_tree": "e26c8ac459c4d7c100321b0b569d2cf31311aafc",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_reservations_checked": true,
+      "note": "Am 2026-12-06 in den ausgewerteten GitHub-Zweigen/Tags, GitLab-Zweigen, jüngsten Pipelines und Releases keine 2127-Kollision gefunden. Privat. Geräteabnahme bleibt offen."
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
