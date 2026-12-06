@@ -2,7 +2,7 @@ include:
   - local: .gitlab/ci/dual-platform-provenance.yml
 
 variables:
-  GIT_DEPTH: '2'
+  GIT_DEPTH: '6'
 
 workflow:
   auto_cancel:
