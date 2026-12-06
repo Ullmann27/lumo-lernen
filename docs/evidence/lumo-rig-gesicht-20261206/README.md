@@ -49,6 +49,8 @@ Die Bilder stammen aus einem Software-Nachbau des App-Painters in reinem Python 
 
 ## Weitere Befunde, nicht korrigiert
 
+Punkt 1 und 2 sind im Folgeschritt bearbeitet: siehe `ARME_UND_UEBERBLENDUNG.md`.
+
 1. **Arm hängt an Rumpf und Hüfte.** 513 von 1.331 Arm- und Pfotenpunkten tragen mindestens 10 % Gewicht von Hüfte, Wirbelsäule oder Bein (höchstens 98 %). 399 Rumpfpunkte unter y 0,9 tragen mindestens 10 % Unterarm- oder Handgewicht (höchstens 84 %) und werden bei `tafel_hop` bis 0,56 Einheiten mitgezogen (Figur: 2,0 hoch). Im Bild sind das die hochgezogenen Hoodie-Flanken.
 2. **Gelenke lösen sich beim Überblenden.** `blendTutorJoint` normiert die Drehung, mischt die Verschiebung aber linear. Der Drehpunkt wandert: Schulter bis 0,69 Einheiten versetzt bei `tafel_wave` Mitte → `tafel_idle`, 0,65 bei `tafel_think` → `tafel_hop`, 0,41 bei `tafel_hop` Mitte → `tafel_yes`. Auch zwischen zwei gespeicherten Bildern: 0,13 bei `tafel_wave`, 0,08 bei `tafel_hop`. In den gespeicherten Bildern selbst liegt die Lücke bei 0,008.
 3. **Übergang in den Stand.** Einmalige Gesten beginnen 0,006 Einheiten neben `tafel_idle` Bild 0 und enden 0,013 bis 0,074 daneben; `tafel_show` endet 0,12 daneben. `tafel_talk` und `tafel_talk_open` beginnen und enden 0,16 bis 0,31 daneben und hängen ganz an der Überblendung aus Punkt 2.

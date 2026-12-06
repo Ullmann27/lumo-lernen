@@ -57,6 +57,103 @@ void main() {
       expect(a[3], 1);
       expect(a[7], 3);
     });
+    test('beim Mischen bleibt jedes Gelenk an seinem Elternknochen', () async {
+      // Linear gemischte Verschiebungen lösten die Schulter beim Übergang um
+      // bis zu 0,69 Einheiten vom Rumpf. Siehe tools/baby_tutor/joint_pivots.py.
+      final motion = await BabyTutorMotion.load(TutorAct.set);
+      final pivots = motion.pivots!, parents = motion.parents!;
+      final floats = Float32List.sublistView(motion.bytes);
+      final size = motion.joints * 12;
+      Float32List frame(String clip, int index) {
+        final start = motion.clips[clip]!.offset + index * size;
+        return Float32List.sublistView(floats, start, start + size);
+      }
+
+      Float32List middle(String clip) =>
+          frame(clip, motion.clips[clip]!.frames ~/ 2);
+      List<double> place(Float32List pose, int joint, int pivot) => [
+            for (var row = joint * 12; row < joint * 12 + 12; row += 4)
+              pose[row] * pivots[pivot * 3] +
+                  pose[row + 1] * pivots[pivot * 3 + 1] +
+                  pose[row + 2] * pivots[pivot * 3 + 2] +
+                  pose[row + 3]
+          ];
+      double gap(Float32List pose) {
+        var worst = 0.0;
+        for (var k = 0; k < motion.joints; k++) {
+          if (parents[k] < 0) continue;
+          final own = place(pose, k, k), held = place(pose, parents[k], k);
+          var square = 0.0;
+          for (var axis = 0; axis < 3; axis++) {
+            square += (own[axis] - held[axis]) * (own[axis] - held[axis]);
+          }
+          if (square > worst) worst = square;
+        }
+        return math.sqrt(worst);
+      }
+
+      final wave = motion.clips['tafel_wave']!;
+      final cases = [
+        for (var index = 0; index < wave.frames - 1; index++)
+          (frame('tafel_wave', index), frame('tafel_wave', index + 1), .5),
+        for (final mix in [.25, .5, .75]) ...[
+          (frame('tafel_idle', 0), middle('tafel_wave'), mix),
+          (frame('tafel_yes', 0), middle('tafel_hop'), mix),
+          (frame('tafel_hop', 0), middle('tafel_think'), mix),
+        ],
+      ];
+      var loose = 0.0;
+      for (final (a, b, t) in cases) {
+        expect(gap(a), lessThan(.012));
+        expect(gap(b), lessThan(.012));
+        final out = Float32List(size);
+        blendTutorPose(a, 0, b, 0, t, out);
+        loose = math.max(loose, gap(out));
+        blendTutorPose(a, 0, b, 0, t, out, pivots: pivots, parents: parents);
+        expect(gap(out), lessThan(.012));
+        for (var k = 0; k < size; k += 12) {
+          final x = out[k], y = out[k + 1], z = out[k + 2];
+          expect(x * x + y * y + z * z, closeTo(1, .0001));
+        }
+      }
+      expect(loose, greaterThan(.3), reason: 'ohne Gelenkpunkte löst es sich');
+      // An den Enden bleibt die gespeicherte Haltung; das Ziel darf Quelle sein.
+      final a = Float32List.fromList(frame('tafel_hop', 17));
+      final b = frame('tafel_hop', 18);
+      final kept = Float32List.fromList(a);
+      blendTutorPose(a, 0, b, 0, 0, a, pivots: pivots, parents: parents);
+      for (var k = 0; k < size; k++) {
+        expect(a[k], closeTo(kept[k], .0001));
+      }
+      blendTutorPose(a, 0, b, 0, 1, a, pivots: pivots, parents: parents);
+      for (var k = 0; k < size; k++) {
+        expect(a[k], closeTo(b[k], .0001));
+      }
+    });
+
+    test('erhobene Arme ziehen Flanke und Hüfte nicht mit', () async {
+      // Unterarm und Hand waren bis 84 % in die Hoodie-Flanke gewichtet,
+      // Hüfte und Beine bis 55 % in Ärmel und Pfoten (free_arms.py).
+      final motion = await BabyTutorMotion.load(TutorAct.set);
+      final groups = ((jsonDecode(
+                  File('assets/baby_tutor/mesh.json').readAsStringSync())
+              as Map<String, dynamic>)['groups'] as List)
+          .cast<String>();
+      const lowerArm = {10, 11, 14, 15};
+      const hipsAndLegs = {0, 16, 17, 18, 19, 20, 21, 22, 23};
+      for (var i = 0; i < motion.vertices; i++) {
+        final sleeve = groups[i].startsWith('arm') || groups[i].startsWith('paw');
+        if (!sleeve && groups[i] != 'body') continue;
+        for (var k = i * 4; k < i * 4 + 4; k++) {
+          if (motion.bytes[motion.weightsOffset + k] == 0) continue;
+          expect((sleeve ? hipsAndLegs : lowerArm).contains(motion.bytes[k]),
+              isFalse,
+              reason: 'Punkt $i (${groups[i]}) hängt an Gelenk '
+                  '${motion.bytes[k]}');
+        }
+      }
+    });
+
     test('jede gewählte Bewegung liegt im Meshy-Satz', () async {
       final motion = await BabyTutorMotion.load(TutorAct.set);
       final acts = [
