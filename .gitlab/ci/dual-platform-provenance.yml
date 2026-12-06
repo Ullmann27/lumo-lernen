@@ -18,6 +18,7 @@ dual-platform-source-provenance:
     - >-
       python3 tools/ci/source_parity.py
       --expected-sha "$(git --no-replace-objects rev-parse HEAD)"
+      --expected-tree "$LUMO_PRIVATE_CONTROLLER_TREE"
       --metadata-only --provider gitlab
       --run-id "$CI_PIPELINE_ID"
       --run-url "$CI_PIPELINE_URL"
