@@ -615,6 +615,8 @@ class HostPortContracts(unittest.TestCase):
     def test_credential_helper_only_serves_exact_native_path(self):
         helper = str(CI / 'git_credential.py')
         env = {**os.environ, 'CI_PROJECT_ID': '88341389', 'CI_JOB_TOKEN': 'fixture-only'}
+        # Exercise the legacy mirror regardless of the controller's ambient mode.
+        env.pop('LUMO_PRIVATE_NATIVE_CANDIDATE', None)
         positive = 'protocol=https\nhost=gitlab.com\npath=continuum-devicce-ai-group1/lumo-godot-import-20261130.git\n\n'
         result = subprocess.run([sys.executable, helper, 'get'], input=positive, env=env,
                                 text=True, capture_output=True, check=True)
