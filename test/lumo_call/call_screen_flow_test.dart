@@ -21,7 +21,8 @@ class _UnavailableAudio implements LumoVoice {
   Future<void> stop() async {}
   @override
   Future<bool> speakAndWaitCompleted(String text,
-      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) async {
+      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1,
+      bool allowLocalLessonSpeech = false}) async {
     requested.add(text);
     return false;
   }

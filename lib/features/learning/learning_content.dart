@@ -23,7 +23,6 @@ import '../../core/lumo_learning_session_contract.dart';
 import '../../core/lumo_tutor_engine.dart';
 import '../../core/tutor_coordination_engine.dart';
 import '../../core/math/lumo_rechentricks.dart';
-import '../../core/lumo_visual_aid_service.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/task_quality_guard.dart';
 import '../../core/writing_target_parser.dart';
@@ -77,6 +76,7 @@ import 'widgets/lumo_place_value_workshop.dart';
 import 'widgets/lumo_learning_scene_card.dart';
 import 'widgets/interactive_task_workspace.dart';
 import 'widgets/task_tutor_board.dart';
+import 'widgets/halving_board_material.dart';
 import 'widgets/principle_material.dart';
 import 'nextgen/learning_coach_binding.dart';
 import '../../domain/learning_intelligence/lesson_scene_engine.dart';
@@ -220,7 +220,8 @@ class _LearningContentState extends State<LearningContent>
   TaskTutorFrame get _boardFrame {
     final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', question: _inBoardWindow ? _boardQuestion : null);
     final alternate = _boardAlternate;
-    return alternate == null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,objectId:frame.objectId);
+    return alternate == null || frame.halfTotal != null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,
+        objectId:frame.objectId, syllableExample: frame.syllableExample);
   }
   bool _ownsBoardVoice(String text) => _foreground && _routeVisible && !_nativeLearningOpen &&
     _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
@@ -270,7 +271,6 @@ class _LearningContentState extends State<LearningContent>
   // Visuelle Hilfe als 4. Eskalations-Stufe (nach 5+ Fehlversuchen).
   // Nutzt nur den lokalen Pfad (kein Cloud-Aufruf, keine Credit-Kosten),
   // weil das fuer Heinz' Toechter im taeglichen Lernen ausreicht.
-  static const LumoVisualAidService _visualAidService = LumoVisualAidService();
   // Vermeidet sichtbare Wiederholungen ueber den exakten Aufgaben-Key
   // hinaus: gleiche Antwort, gleiches Prompt-Muster, gleiche Schluesselwoerter.
   // So sehen Heinz' Toechter nicht 5x in Folge "1+2", "2+1", "1+3" usw.
@@ -396,9 +396,6 @@ class _LearningContentState extends State<LearningContent>
   }
 
   int _requestedHelpLevel = 0;
-  // Bildhilfe-Karte als 4. Hilfsstufe nach 5+ Fehlversuchen.
-  // Nur lokal generiert, kein Cloud-Aufruf.
-  LumoVisualAid? _visualAid;
   // 2026-06-05 Iter 21: Rechentricks-Mentor-Erklärung.
   // Wird bei attempt 2 fuer Math-Aufgaben angezeigt - Mildenberger-Stil.
   RechentricksExplanation? _rechentricks;
@@ -987,7 +984,6 @@ class _LearningContentState extends State<LearningContent>
     _sceneCompletionError = null;
     _sceneMethod = ExplanationMethod.verbal;
     _requestedHelpLevel = 0;
-    _visualAid = null;
     _aiHelpReply = null;
     _aiHelpLoading = false;
     _rechentricks = null;
@@ -1045,17 +1041,12 @@ class _LearningContentState extends State<LearningContent>
     _beginTutoringStep();
   }
 
-  /// Rechentrick als Bild zur Erklärung – der Weg, nicht das Ergebnis.
   Widget? get _tutoringIllustration {
-    if (_task.subject != 'Mathematik') return null;
-    final explanation = const LumoRechentricks().explain(
-        prompt: _task.prompt,
-        correctAnswer: '${_taskInstance.correctAnswer}',
-        grade: widget.appState.state.grade,
-        revealResult: false);
-    return explanation == null
-        ? null
-        : RechentricksMentorCard(explanation: explanation);
+    final settings = widget.appState.state.settings;
+    final total = _boardFrame.halfTotal;
+    return total == null ? null : HalvingBoardMaterial(
+        key: ValueKey(_taskInstance.taskInstanceId), total: total,
+        quiet: settings.reduceAnimations || settings.calmMode);
   }
 
   List<String> get _tutoringExplainSteps => [
@@ -1446,9 +1437,6 @@ class _LearningContentState extends State<LearningContent>
             grade: widget.appState.state.grade,
             revealResult: false);
       }
-      if (LumoPlaceValueWorkshop.numberForPrompt(_task.prompt) == null) {
-        unawaited(_loadVisualAid());
-      }
     }
     _lumo.think();
     setState(() {
@@ -1671,12 +1659,15 @@ class _LearningContentState extends State<LearningContent>
   }
 
   Future<void> _playOwnedVoice(String text,
-      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) async {
+      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1,
+      bool allowLocalLessonSpeech = false}) async {
     // Never start audio while the family has switched Lumo's voice off.
     if (!widget.appState.state.settings.voiceEnabled) return;
     final before = _voice.requestRevision;
-    final playing =
-        _voice.speakAndWait(text, style: style, speedFactor: speedFactor);
+    final playing = allowLocalLessonSpeech
+        ? _voice.speakAndWaitCompleted(text, style: style, speedFactor: speedFactor,
+              allowLocalLessonSpeech: true).then<void>((_) {})
+        : _voice.speakAndWait(text, style: style, speedFactor: speedFactor);
     final request =
         _voice.requestRevision == before ? null : _voice.requestRevision;
     _voiceRequest = request;
@@ -2237,21 +2228,17 @@ class _LearningContentState extends State<LearningContent>
     if (!isCurrent() || _voice.requestRevision != transportBeforePreparation) {
       return;
     }
-    final recorded = LumoVoiceClips.freeLookup(text) != null;
-    if (!recorded && LumoVoiceClips.website) {
-      if (!automatic && explainAvailability) {
-        _showTutorSpeechNotice('Für diesen Text gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst ihn mitlesen.');
-      }
-      return;
-    }
+    final recorded = LumoVoiceClips.freeLessonSequence(text).isNotEmpty;
     if (!recorded && !settings.localVoiceLicenseAccepted) {
       // Automatic reading of a task stays silent instead of announcing a
       // tip that nobody asked for; the read-aloud button explains why.
       if (automatic) return;
       // This complete German phrase is in the signed local catalog. The
       // explanation stays readable instead of disappearing or using TTS.
-      await _playOwnedVoice('Hier ist ein kleiner Tipp:',
-          style: VoiceStyle.explain);
+      const intro = 'Hier ist ein kleiner Tipp:';
+      if (LumoVoiceClips.freeLookup(intro) != null) {
+        await _playOwnedVoice(intro, style: VoiceStyle.explain);
+      }
       if (isCurrent() && explainAvailability) {
         _showTutorSpeechNotice(
           'Lumo kann die Einleitung sprechen. Für ganze neue Erklärungen '
@@ -2274,7 +2261,8 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     await _playOwnedVoice(text,
-        style: VoiceStyle.explain, speedFactor: slower ? .7 : 1);
+        style: VoiceStyle.explain, speedFactor: slower ? .7 : 1,
+        allowLocalLessonSpeech: !automatic && !recorded && LumoVoiceClips.website);
   }
 
   void _showTutorSpeechNotice(String message) {
@@ -2735,39 +2723,6 @@ class _LearningContentState extends State<LearningContent>
     );
     final response = _localTutorEngine.buildLocalFallback(request);
     return response.shortHint ?? response.explanation ?? response.speech;
-  }
-
-  /// Laedt die lokale Bildhilfe asynchron und setzt sie via setState.
-  /// Wird ausgeloest wenn das Kind nach 5+ Versuchen immer noch falsch
-  /// liegt - dann zeigt Lumo eine bildliche Erklaerung mit Schritten.
-  /// Kein Cloud-Aufruf, keine Credit-Kosten.
-  Future<void> _loadVisualAid() async {
-    final taskId = _taskInstance.taskInstanceId;
-    final generation = widget.appState.profileGeneration;
-    try {
-      final aid = await _visualAidService.buildAid(
-        task: _task,
-        grade: widget.appState.state.grade,
-        attemptCount: _attemptCount,
-        // settings sind nur fuer den Cloud-Pfad relevant. Wir uebergeben
-        // bewusst die aktuellen Settings - shouldUsePaidImage prueft
-        // intern ob der Cloud-Pfad freigegeben ist. Default: nein.
-        settings:
-            widget.appState.state.settings.copyWith(aiProxyEnabled: false),
-        childId: _childId,
-        childName: _childFirstName,
-        childRequestedImage: false,
-      );
-      if (!mounted || _taskInstance.taskInstanceId != taskId) return;
-      if (generation != widget.appState.profileGeneration ||
-          !_allowHelp ||
-          _requestedHelpLevel < 3) {
-        return;
-      }
-      setState(() => _visualAid = aid);
-    } catch (_) {
-      // Bildhilfe ist optional. Wenn sie nicht laedt, gehts ohne weiter.
-    }
   }
 
   /// Help the child has had on this task, as the tutor sees it: an opened
@@ -4215,10 +4170,6 @@ class _LearningContentState extends State<LearningContent>
                               reduceMotion: st.settings.reduceAnimations ||
                                   st.settings.calmMode,
                             ),
-                          if (_showHelp && _visualAid != null) ...[
-                            const SizedBox(height: 14),
-                            _VisualAidCard(aid: _visualAid!),
-                          ],
                           // KI-Hilfe-Button: nur sichtbar wenn aiProxyEnabled.
                           // Heinz wollte KI in alle Bereiche integrieren - wenn aktiviert.
                           if (_allowHelp &&
@@ -4294,9 +4245,14 @@ class _LearningContentState extends State<LearningContent>
                                 unit: Curriculum.prettifyUnit(_task.unit),
                                 steps: _tutoringExplainSteps,
                                 illustration: _tutoringIllustration,
+                                quiet: st.settings.reduceAnimations || st.settings.calmMode,
+                                voice: st.settings.voiceEnabled ? _voice : null,
+                                ownsVoice: _ownsBoardVoice,
+                                onEnter: st.settings.voiceEnabled && !st.settings.calmMode
+                                    ? (step) => unawaited(_speakTutorHint(step)) : null,
                                 onSpeak: st.settings.voiceEnabled
-                                    ? () => unawaited(_speakTutorHint(
-                                        _tutoringExplainSteps.join(' '),
+                                    ? (step) => unawaited(_speakTutorHint(
+                                        step,
                                         explainAvailability: true))
                                     : null,
                                 onOpenPictureCourse: switch (
@@ -4471,384 +4427,6 @@ class _LearningContentState extends State<LearningContent>
           ],
         ));
       },
-    );
-  }
-}
-
-/// Bildhilfe-Karte als 4. Hilfsstufe nach 5+ Fehlversuchen.
-/// Zeigt Lumo's Erklaerung mit visuellen Schritten (Emoji-basiert),
-/// damit Heinz' Toechter die Aufgabe wirklich verstehen koennen.
-/// Kein Cloud-Image, alles lokal generiert.
-class _VisualAidCard extends StatefulWidget {
-  const _VisualAidCard({required this.aid});
-
-  final LumoVisualAid aid;
-
-  @override
-  State<_VisualAidCard> createState() => _VisualAidCardState();
-}
-
-class _VisualAidCardState extends State<_VisualAidCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 720),
-  )..forward();
-
-  late final Animation<double> _headerFade = CurvedAnimation(
-    parent: _controller,
-    curve: const Interval(0.0, .4, curve: Curves.easeOutQuart),
-  );
-
-  late final Animation<double> _bodyFade = CurvedAnimation(
-    parent: _controller,
-    curve: const Interval(.2, .7, curve: Curves.easeOutQuart),
-  );
-
-  Animation<double> _stepFade(int index) {
-    final start = (.35 + index * .12).clamp(0.0, .92);
-    final end = (start + .25).clamp(start + .05, 1.0);
-    return CurvedAnimation(
-      parent: _controller,
-      curve: Interval(start, end, curve: Curves.easeOutBack),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final steps = widget.aid.steps;
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: LumoGradients.visualCool,
-        borderRadius: BorderRadius.circular(LumoRadius.lg),
-        border: Border.all(
-          color: const Color(0xFF6366F1).withOpacity(.32),
-          width: 1.4,
-        ),
-        boxShadow: LumoShadow.help(const Color(0xFF6366F1)),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(LumoRadius.lg),
-        child: Stack(
-          children: [
-            // Dekorativer Hintergrund-Glow oben rechts
-            Positioned(
-              top: -40,
-              right: -40,
-              child: IgnorePointer(
-                ignoring: true,
-                child: Container(
-                  width: 160,
-                  height: 160,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        const Color(0xFFA5B4FC).withOpacity(.45),
-                        const Color(0xFFA5B4FC).withOpacity(0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            // Akzent-Linie links
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 0,
-              child: Container(
-                width: 5,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                  ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 18, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // HEADER mit großem Avatar
-                  FadeTransition(
-                    opacity: _headerFade,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            gradient: const RadialGradient(
-                              colors: [Color(0xFF163E72), Color(0xFF081F49)],
-                              radius: .9,
-                            ),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: const Color(0xFF6366F1).withOpacity(.40),
-                              width: 1.6,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF6366F1).withOpacity(.32),
-                                blurRadius: 14,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          child: const Text(
-                            '🎨',
-                            style: TextStyle(fontSize: 26),
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Text(
-                                    'Lumo zeigt es dir',
-                                    style: TextStyle(
-                                      fontFamily: 'Nunito',
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w900,
-                                      color: LumoVisualTokens.cyanBright,
-                                      letterSpacing: .8,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 7,
-                                      vertical: 2,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: const Color(
-                                        0xFF6366F1,
-                                      ).withOpacity(.20),
-                                      borderRadius: BorderRadius.circular(
-                                        LumoRadius.pill,
-                                      ),
-                                    ),
-                                    child: const Text(
-                                      'BILD-HILFE',
-                                      style: TextStyle(
-                                        fontFamily: 'Nunito',
-                                        fontSize: 8,
-                                        fontWeight: FontWeight.w900,
-                                        color: LumoVisualTokens.white,
-                                        letterSpacing: .8,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 3),
-                              Text(
-                                widget.aid.title,
-                                style: const TextStyle(
-                                  fontFamily: 'Nunito',
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w900,
-                                  color: LumoVisualTokens.white,
-                                  height: 1.15,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  // ERKLAERUNG
-                  FadeTransition(
-                    opacity: _bodyFade,
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xCC0A2A55),
-                        borderRadius: BorderRadius.circular(LumoRadius.md),
-                        border: Border.all(
-                          color: LumoVisualTokens.cyan.withOpacity(.38),
-                          width: 1.0,
-                        ),
-                      ),
-                      child: Text(
-                        widget.aid.explanation,
-                        style: const TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: LumoVisualTokens.white,
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (steps.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    ...steps.asMap().entries.map((entry) {
-                      final index = entry.key;
-                      final step = entry.value;
-                      final isLast = index == steps.length - 1;
-                      return ScaleTransition(
-                        scale: _stepFade(index),
-                        alignment: Alignment.centerLeft,
-                        child: FadeTransition(
-                          opacity: _stepFade(index),
-                          child: Padding(
-                            padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
-                            child: IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  // Step-Nummer + Verbindungslinie
-                                  Column(
-                                    children: [
-                                      Container(
-                                        width: 32,
-                                        height: 32,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          gradient: const LinearGradient(
-                                            begin: Alignment.topLeft,
-                                            end: Alignment.bottomRight,
-                                            colors: [
-                                              Color(0xFF6366F1),
-                                              Color(0xFF8B5CF6),
-                                            ],
-                                          ),
-                                          shape: BoxShape.circle,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: const Color(
-                                                0xFF6366F1,
-                                              ).withOpacity(.36),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: Text(
-                                          '${index + 1}',
-                                          style: const TextStyle(
-                                            fontFamily: 'Nunito',
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w900,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                      if (!isLast)
-                                        Expanded(
-                                          child: Container(
-                                            width: 2,
-                                            margin: const EdgeInsets.symmetric(
-                                              vertical: 2,
-                                            ),
-                                            color: const Color(
-                                              0xFF6366F1,
-                                            ).withOpacity(.30),
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                  const SizedBox(width: 12),
-                                  // Step-Inhalt als kleine Karte
-                                  Expanded(
-                                    child: Container(
-                                      padding: const EdgeInsets.fromLTRB(
-                                        14,
-                                        10,
-                                        14,
-                                        12,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xD10B2D5B),
-                                        borderRadius: BorderRadius.circular(
-                                          LumoRadius.md,
-                                        ),
-                                        border: Border.all(
-                                          color: LumoVisualTokens.cyan
-                                              .withOpacity(.28),
-                                          width: 1.0,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: const Color(
-                                              0xFF6366F1,
-                                            ).withOpacity(.08),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          // Visual gross und mittig, das ist der Kernpunkt
-                                          Center(
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                vertical: 4,
-                                              ),
-                                              child: Text(
-                                                step.visual,
-                                                style: const TextStyle(
-                                                  fontSize: 28,
-                                                  height: 1.2,
-                                                  letterSpacing: 2,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            step.caption,
-                                            style: const TextStyle(
-                                              fontFamily: 'Nunito',
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w800,
-                                              color: LumoVisualTokens.white,
-                                              height: 1.3,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

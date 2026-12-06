@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/lumo_voice.dart';
+import '../../../core/primary_school_word_data.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../widgets/baby_tutor/lesson_presenter.dart';
+import '../../../widgets/baby_tutor/lumo_board_pointing.dart';
+import '../../../widgets/baby_tutor/lumo_teaching_board_surface.dart';
 import 'principle_material.dart';
 import 'bridge_coach.dart';
 import 'interactive_task_workspace.dart';
+import 'halving_board_material.dart';
+import '../lab/lumo_syllable_magic_demo.dart';
 
 enum TutorQuestion {
   goal('Was soll ich herausfinden?'),
@@ -26,18 +31,44 @@ class TaskTutorFrame {
     this.items,
     this.focus, {
     this.objectId = 'learning-task',
+    this.halfTotal,
+    this.syllableExample,
   });
 
   final String instruction;
   final List<String> items;
   final int focus;
   final String objectId;
+  final int? halfTotal;
+  final String? syllableExample;
+
+  static final _halfPrompt = RegExp(
+    r'^\s*(?:was ist die hälfte von|halbiere)\s+(\d{1,4})\s*[?.!]?\s*$',
+    caseSensitive: false,
+  );
 
   factory TaskTutorFrame.forTask(TaskInstance task,
       TaskWorkspaceInteraction? event, int level, String hint,
       {TutorQuestion? question}) {
     final current = event?.taskId == task.taskInstanceId ? event : null;
     final state = current?.visibleState ?? const <String, Object?>{};
+    final half = _halfPrompt.firstMatch(task.prompt);
+    final whole = half == null ? null : int.tryParse(half[1]!);
+    if (whole != null && whole > 0) {
+      final concrete = whole.isEven && whole <= 24;
+      const groups = ['Vorrat', 'Linke Gruppe', 'Rechte Gruppe'];
+      final instructions = switch (question) {
+        TutorQuestion.goal => 'Finde heraus, wie viel in einer von zwei gleich großen Gruppen liegt.',
+        TutorQuestion.meaning => 'Halbieren heißt, etwas in zwei gleich große Teile aufzuteilen.',
+        TutorQuestion.check => 'Haben beide Gruppen gleich viele? Zusammen müssen sie wieder $whole ergeben.',
+        _ when concrete => 'Lege abwechselnd einen Stein links und einen rechts ab. Was fällt dir an den beiden Gruppen auf?',
+        _ => 'Teile $whole in zwei gleich große Gruppen. Prüfe danach, ob beide Gruppen zusammen wieder $whole ergeben.',
+      };
+      return TaskTutorFrame(instructions, groups,
+          question == TutorQuestion.check ? 2 : 0,
+          halfTotal: concrete ? whole : null,
+          objectId: 'halving-shared-trays');
+    }
     if (state['kind'] == 'subtraction' &&
         state['left'] is int &&
         state['right'] is int &&
@@ -87,7 +118,8 @@ class TaskTutorFrame {
           'Vergleiche deine Idee mit der Aufgabe: ${task.prompt} Schau dabei auf „$item“. Passt deine Antwort dazu?',
       };
       return TaskTutorFrame(words, base.items, base.focus,
-          objectId: base.objectId);
+          objectId: base.objectId, halfTotal: base.halfTotal,
+          syllableExample: base.syllableExample);
     }
     if (state['kind'] == 'groups' && state['operation'] == 'division') {
       final counts = (state['allocations'] as List?)?.whereType<int>().toList();
@@ -127,6 +159,7 @@ class TaskTutorFrame {
     }
     if (state['kind'] == 'syllables' && state['word'] is String) {
       final word = state['word']! as String;
+      final example = word.toLowerCase() == 'banane' ? 'Sonne' : 'Banane';
       final parts =
           (state['syllables'] as List?)?.whereType<String>().toList() ?? [];
       final arranged =
@@ -138,6 +171,7 @@ class TaskTutorFrame {
           [word, 'Deine Silbenreihe'],
           1,
           objectId: 'syllable-workbench',
+          syllableExample: example,
         );
       }
       if (state['syllablesVisible'] == true && parts.isNotEmpty) {
@@ -153,6 +187,7 @@ class TaskTutorFrame {
           parts,
           index,
           objectId: 'syllable-$index',
+          syllableExample: example,
         );
       }
       return TaskTutorFrame(
@@ -160,6 +195,7 @@ class TaskTutorFrame {
         [word],
         0,
         objectId: 'word',
+        syllableExample: example,
       );
     }
     if (state['kind'] == 'water') {
@@ -313,19 +349,31 @@ class TaskTutorBoard extends StatelessWidget {
 
   Widget _actor(double size, [String? cue, bool success = false]) {
     final text = cue ?? frame.instruction;
-    return LessonPresenter(
+    return LumoBoardPointerOrigin(builder: (aim) => LessonPresenter(
       size: size,
       height: size * 1.25,
       voice: voice,
       ownedText: () => ownsVoice(text) ? text : null,
       beat: Object.hash(text, frame.focus),
       quiet: quiet,
+      aim: aim,
       entrance: onQuestion == null,
       pointing: cue != null ||
           frame.items.length > 1 ||
           frame.objectId != 'learning-task',
       outcome: success ? true : null,
-    );
+    ));
+  }
+
+  Widget _targetText(int index) {
+    final label = frame.items[index];
+    final text = Text(label, style: const TextStyle(
+      color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700));
+    if (index != frame.focus) return text;
+    final separator = label.lastIndexOf('·');
+    final actual = RegExp(r'\d+(?:[,.]\d+)?').allMatches(label, separator + 1).firstOrNull;
+    return LumoBoardPointerTarget(
+      characters: actual == null ? null : (actual.start, actual.end), child: text);
   }
 
   Widget _targets() => Wrap(
@@ -354,14 +402,7 @@ class TaskTutorBoard extends StatelessWidget {
                     width: 2,
                   ),
                 ),
-                child: Text(
-                  frame.items[i],
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                child: _targetText(i),
               ),
             ),
         ],
@@ -508,6 +549,14 @@ class TaskTutorBoard extends StatelessWidget {
           when event.toggleSubtractionStone != null &&
               event.taskId == task.taskInstanceId)
         _BoardStones(event: event, quiet: quiet),
+      if (frame.halfTotal case final total?)
+        HalvingBoardMaterial(key: ValueKey(('halving', task.taskInstanceId)),
+          total: total, quiet: quiet),
+      if (frame.syllableExample case final word?)
+        if (PrimarySchoolWordData.dictionary[word] case final example?)
+          LumoSyllableMagicDemo(key: ValueKey(('syllables', task.taskInstanceId)),
+            word: word, parts: example.syllables, reduced: quiet,
+            showActor: false),
       Wrap(
         spacing: 8,
         runSpacing: 4,
@@ -634,10 +683,8 @@ class TaskTutorBoard extends StatelessWidget {
               icon: const Icon(Icons.close),
               onPressed: onClose),
         ]));
-    return Material(
-      color: const Color(0xff183c3b),
-      borderRadius: BorderRadius.circular(20),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
+    return LumoTeachingBoardSurface(
+      child: LumoBoardPointing(quiet: quiet, child: Column(mainAxisSize: MainAxisSize.min, children: [
         header,
         if (window)
           Flexible(
@@ -658,7 +705,7 @@ class TaskTutorBoard extends StatelessWidget {
           )
         else
           Padding(padding: const EdgeInsets.all(14), child: material),
-      ]),
+      ])),
     );
   }
 }

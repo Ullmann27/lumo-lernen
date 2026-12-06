@@ -35,7 +35,9 @@ import '../core/achievements/lumo_achievement.dart';
 import '../core/lumo_ai_proxy_client.dart';
 import '../core/lumo_companion_agent.dart';
 import '../features/home/widgets/lumo_home_life.dart';
+import '../features/home/widgets/home_music_switch.dart';
 import '../core/lumo_voice.dart';
+import '../core/lumo_music.dart';
 import '../core/parent_lock.dart';
 import '../core/lumo_sound.dart';
 import '../core/lumo_interaction_feedback_policy.dart';
@@ -900,12 +902,20 @@ class _AppShellState extends State<AppShell>
                 }),
               ),
             ));
-        return LumoStartGreeting(
-          enabled: _appState.state.section == LumoSection.home &&
-              widget.initialSection == null,
-          reduceMotion: settings.reduceAnimations || settings.calmMode,
-          builder: (_, progress) =>
-              LumoGreetingScope(progress: progress, child: page),
+        final section = _appState.state.section;
+        final studyMusic = const {
+          LumoSection.learn, LumoSection.exercises, LumoSection.reading,
+        }.contains(section);
+        return LumoHostMusicScope(
+          enabled: LumoMusic.nativeMenuEnabled && settings.soundEnabled && !settings.calmMode &&
+              (section == LumoSection.home || studyMusic),
+          learning: studyMusic,
+          child: LumoStartGreeting(
+            enabled: section == LumoSection.home && widget.initialSection == null,
+            reduceMotion: settings.reduceAnimations || settings.calmMode,
+            builder: (_, progress) =>
+                LumoGreetingScope(progress: progress, child: page),
+          ),
         );
       },
     );

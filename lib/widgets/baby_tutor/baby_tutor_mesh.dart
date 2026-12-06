@@ -11,6 +11,7 @@ import 'baby_tutor_audio.dart';
 import 'board_rig.dart';
 import 'baby_tutor_motion.dart';
 import 'baby_tutor_stage.dart';
+import 'lumo_board_pointing.dart';
 
 class BabyTutorMesh {
   BabyTutorMesh._(this.xyz, this.faces, this.materials, this.morphs,
@@ -162,6 +163,7 @@ class BabyTutorModelView extends StatefulWidget {
       this.act,
       this.replay = 0,
       this.fallback,
+      this.aim,
       this.closeUp = false})
       : assert(motionClip == null || act == null);
 
@@ -172,6 +174,7 @@ class BabyTutorModelView extends StatefulWidget {
   final TutorAct? act;
   final int replay;
   final Widget? fallback;
+  final LumoBoardAim? aim;
   final double height;
   final TutorLine line;
   final String mouth;
@@ -524,6 +527,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               fromPhase: _fromPhase,
                               cross: _cross,
                               entrance: _enter,
+                              aim: widget.aim,
                               walkShare: _walkShare),
                           child: const SizedBox.expand()));
                   if (widget.act == null) return figure;
@@ -564,6 +568,7 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.fromPhase = 0,
       this.cross = const AlwaysStoppedAnimation(1),
       this.entrance = const AlwaysStoppedAnimation(1),
+      this.aim,
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
@@ -584,6 +589,7 @@ class BabyTutorMeshPainter extends CustomPainter {
   /// place, after that he turns to the child.
   final Animation<double> entrance;
   final double walkShare;
+  final LumoBoardAim? aim;
 
   /// While walking, Lumo looks to the board on screen right.
   static const walkYaw = 1.2;
@@ -663,10 +669,11 @@ class BabyTutorMeshPainter extends CustomPainter {
     }
     final c = math.cos(view), s = math.sin(view);
     if (pointing > 0) {
-      final arm = c >= 0 ? 'pointRight' : 'pointLeft';
+      final right = (c >= 0) == (aim?.pointsRight ?? true);
+      final arm = right ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
       if(mesh.rig!=null){
-        mesh.rig!.pose(xyz,pointing,attention,c>=0);
+        mesh.rig!.pose(xyz, pointing, attention, right, pitch: aim?.pitch ?? 0);
       }else if (mesh.morphs.containsKey(stops[1])) {
         // A quartic Bézier through the authored paw poses keeps velocity
         // continuous at quarter turns. The rest pose contributes no delta.
@@ -678,8 +685,8 @@ class BabyTutorMeshPainter extends CustomPainter {
       } else {
         morph(arm, pointing);
       }
-      morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .94 * attention);
-      if(mesh.rig==null)morph(c >= 0 ? 'turnRight' : 'turnLeft', .38 * attention);
+      morph(right ? 'gazeRight' : 'gazeLeft', .94 * attention);
+      if(mesh.rig==null)morph(right ? 'turnRight' : 'turnLeft', .38 * attention);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -799,5 +806,6 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.mouthFrom != mouthFrom ||
       old.fromClip != fromClip ||
       old.fromPhase != fromPhase ||
+      old.aim != aim ||
       old.walkShare != walkShare;
 }

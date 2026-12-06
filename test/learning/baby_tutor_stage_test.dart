@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +47,15 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Regie an der Tafel', () {
+    test('diagonal hand-off preserves the size of the animated rig', () {
+      final a = Float32List.fromList([1, 0, 0, 0, 0, 1, 0, 2, 0, 0, 1, 0]);
+      final b = Float32List.fromList([0, -1, 0, 2, 1, 0, 0, 4, 0, 0, 1, 0]);
+      blendTutorJoint(a, 0, b, 0, .5, a, 0);
+      expect(a[0] * a[0] + a[1] * a[1] + a[2] * a[2], closeTo(1, .00001));
+      expect(a[0] * a[4] + a[1] * a[5] + a[2] * a[6], closeTo(0, .00001));
+      expect(a[3], 1);
+      expect(a[7], 3);
+    });
     test('jede gewählte Bewegung liegt im Meshy-Satz', () async {
       final motion = await BabyTutorMotion.load(TutorAct.set);
       final acts = [
@@ -81,6 +91,10 @@ void main() {
           'tafel_show');
       expect(const TutorAct(speaking: true, pointing: true).clip(1),
           'tafel_point');
+      expect(const TutorAct(speaking: true, pointing: true).clip(2),
+          'tafel_talk');
+      expect(const TutorAct(speaking: true, pointing: true).clip(3),
+          'tafel_talk_open');
       expect(const TutorAct(speaking: true, writing: true).clip(3),
           'tafel_write');
       // Ohne Stimme zeigt Lumo einmal zur Tafel und steht dann ruhig.

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
@@ -44,5 +45,50 @@ void main() {
     await voice.speak('Dieser Prüfsatz hat keine Aufnahme.');
     expect(voice.lastError.value, contains('keine Aufnahme'));
     expect(voice.lastStartedAudioIdentity, isNull);
+  });
+
+  test(
+      'missing guided speech tries local synthesis only with parental approval',
+      () async {
+    final voice = LumoVoice.instance;
+    final requests = <String>[];
+    const channel = MethodChannel('lumo_lernen/offline_speech');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'synthesize')
+        requests.add(call.arguments['text'] as String);
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    const text = 'Ein unbelegter Prüfsatz für die geführte Erklärung.';
+    await voice.configure(enabled: true, localVoiceLicenseAccepted: false);
+    expect(
+        await voice.speakAndWaitCompleted(text, allowLocalLessonSpeech: true),
+        isFalse);
+    expect(requests, isEmpty);
+    await voice.configure(enabled: true, localVoiceLicenseAccepted: true);
+    expect(await voice.speakAndWaitCompleted(text), isFalse);
+    expect(requests, isEmpty);
+    expect(
+        await voice.speakAndWaitCompleted(text, allowLocalLessonSpeech: true),
+        isFalse);
+    expect(requests, [text]);
+    await voice.stop();
+  });
+
+  test('a multi-sentence explanation can only use complete original takes',
+      () async {
+    LumoVoiceClips.useWebsiteVoice();
+    await LumoVoiceClips.ensureFreeLoaded();
+    const first = 'Super! Das hast du toll gemacht!';
+    const second = 'Wie viele Kugeln habe ich jetzt zusammen?';
+    expect(
+        LumoVoiceClips.freeLessonSequence('$first $second').map((c) => c.text),
+        [first, second]);
+    expect(
+        LumoVoiceClips.freeLessonSequence(
+            '$first Das besitzt keinen Clip. $second'),
+        isEmpty);
   });
 }

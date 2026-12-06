@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
+import '../../widgets/baby_tutor/lumo_teaching_board_surface.dart';
+import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 
 /// Tafel für „LUMO anrufen“. Reine Darstellung des [LumoCallBoard]; der
 /// Fokus ([LumoCallFocus]) wird als Ring um das Objekt gezeigt, auf das LUMO
@@ -25,7 +27,8 @@ class LumoCallBoardView extends StatelessWidget {
 
   Duration get _d => quiet ? Duration.zero : const Duration(milliseconds: 350);
 
-  Widget _tile(Color c, {bool ring = false, bool empty = false, double s = 30}) =>
+  Widget _tile(Color c,
+          {bool ring = false, bool empty = false, double s = 30}) =>
       AnimatedContainer(
         duration: _d,
         width: s,
@@ -51,14 +54,9 @@ class LumoCallBoardView extends StatelessWidget {
     return Semantics(
       container: true,
       label: _label(),
-      child: Container(
+      child: LumoTeachingBoardSurface(
         key: const ValueKey('lumo-call-board'),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1F3B2D),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFF8D6E63), width: 6),
-        ),
         child: Center(child: ExcludeSemantics(child: child)),
       ),
     );
@@ -73,19 +71,26 @@ class LumoCallBoardView extends StatelessWidget {
         LumoCallBoardKind.groups ||
         LumoCallBoardKind.array =>
           'Tafel: ${board.rows} Reihen mit je ${board.cols} Plättchen',
-        LumoCallBoardKind.syllables => 'Tafel: Wort in Silben ${board.parts.join(', ')}',
+        LumoCallBoardKind.syllables =>
+          'Tafel: Wort in Silben ${board.parts.join(', ')}',
       };
 
   Widget _subtract() => FittedBox(
       fit: BoxFit.scaleDown,
       child: Column(children: [
-        Text(
-            ['13 − 5', '13 − 3 = 10', '10 − 2'][board.moved == 0
-                ? 0
-                : board.moved == 3
-                    ? 1
-                    : 2],
-            style: const TextStyle(color: Colors.white, fontSize: 24)),
+        LumoBoardPointerTarget(
+            characters: switch (board.moved) {
+              0 => (0, 2),
+              3 => (5, 6),
+              _ => (5, 6)
+            },
+            child: Text(
+                ['13 − 5', '13 − 3 = 10', '10 − 2'][board.moved == 0
+                    ? 0
+                    : board.moved == 3
+                        ? 1
+                        : 2],
+                style: const TextStyle(color: Colors.white, fontSize: 24))),
         for (int start = 0; start < 13; start += 5)
           Row(mainAxisSize: MainAxisSize.min, children: [
             for (int i = start; i < start + 5 && i < 13; i++)
@@ -100,23 +105,36 @@ class LumoCallBoardView extends StatelessWidget {
     final focus = board.focus;
     final inFrame = board.a + board.moved;
     final tiles = <Widget>[];
+    var marked = false;
+    Widget target(Widget tile, bool focused) {
+      if (!focused || marked) return tile;
+      marked = true;
+      return LumoBoardPointerTarget(child: tile);
+    }
+
     for (var i = 0; i < 10; i++) {
       if (i < board.a) {
-        tiles.add(_tile(_blue, ring: focus == LumoCallFocus.a));
+        tiles.add(target(_tile(_blue, ring: focus == LumoCallFocus.a),
+            focus == LumoCallFocus.a));
       } else if (i < inFrame) {
-        tiles.add(_tile(focus == LumoCallFocus.total ? _green : _orange,
-            ring: focus == LumoCallFocus.moved));
+        tiles.add(target(
+            _tile(focus == LumoCallFocus.total ? _green : _orange,
+                ring: focus == LumoCallFocus.moved),
+            focus == LumoCallFocus.moved || focus == LumoCallFocus.total));
       } else {
-        tiles.add(_tile(_blue,
-            empty: true, ring: focus == LumoCallFocus.moved && board.moved == 0));
+        tiles.add(target(
+            _tile(_blue,
+                empty: true,
+                ring: focus == LumoCallFocus.moved && board.moved == 0),
+            focus == LumoCallFocus.moved && board.moved == 0));
       }
     }
     final rest = board.b - board.moved;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       SizedBox(
         width: 5 * 36.0,
-        child: Wrap(
-            key: const ValueKey('lumo-call-ten-frame'), children: tiles),
+        child:
+            Wrap(key: const ValueKey('lumo-call-ten-frame'), children: tiles),
       ),
       const SizedBox(height: 10),
       Wrap(
@@ -124,8 +142,11 @@ class LumoCallBoardView extends StatelessWidget {
         key: const ValueKey('lumo-call-rest'),
         children: [
           for (var i = 0; i < rest; i++)
-            _tile(_orange,
-                ring: focus == LumoCallFocus.rest || focus == LumoCallFocus.b),
+            target(
+                _tile(_orange,
+                    ring: focus == LumoCallFocus.rest ||
+                        focus == LumoCallFocus.b),
+                focus == LumoCallFocus.rest || focus == LumoCallFocus.b),
         ],
       ),
     ]);
@@ -133,13 +154,21 @@ class LumoCallBoardView extends StatelessWidget {
 
   Widget _array() {
     final total = board.focus == LumoCallFocus.total;
+    Widget dot(int row, int column) {
+      final grouped =
+          board.focus == LumoCallFocus.group && column == 0 && row == 0;
+      final tile = _tile(total ? _green : _palette[row % _palette.length],
+          ring: grouped, s: 26);
+      return grouped ||
+              (total && row == board.rows - 1 && column == board.cols - 1)
+          ? LumoBoardPointerTarget(child: tile)
+          : tile;
+    }
+
     return Column(mainAxisSize: MainAxisSize.min, children: [
       for (var r = 0; r < board.rows; r++)
         Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var c = 0; c < board.cols; c++)
-            _tile(total ? _green : _palette[r % _palette.length],
-                ring: board.focus == LumoCallFocus.group && c == 0 && r == 0,
-                s: 26),
+          for (var c = 0; c < board.cols; c++) dot(r, c),
         ]),
     ]);
   }
@@ -161,12 +190,17 @@ class LumoCallBoardView extends StatelessWidget {
                     color: i == board.activePart ? _ring : Colors.white24,
                     width: i == board.activePart ? 4 : 1.5),
               ),
-              child: Text(board.parts[i],
-                  style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.black87)),
+              child: _syllableText(i),
             ),
         ],
       );
+
+  Widget _syllableText(int index) {
+    final text = Text(board.parts[index],
+        style: const TextStyle(
+            fontSize: 28, fontWeight: FontWeight.w900, color: Colors.black87));
+    return index == board.activePart
+        ? LumoBoardPointerTarget(child: text)
+        : text;
+  }
 }

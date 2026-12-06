@@ -172,6 +172,29 @@ class LumoVoiceClips {
 
   static int get count => _clips?.length ?? 0;
   static LumoVoiceClip? freeLookup(String text) => _freeClips?[keyFor(text)];
+
+  /// Complete, in-order recordings of the same words. Never replaces a word,
+  /// skips an unrecorded sentence, or borrows a different voice.
+  static List<LumoVoiceClip> freeLessonSequence(String text) {
+    final exact = freeLookup(text);
+    if (exact != null) return [exact];
+    if (!website) return const [];
+    final parts = text.trim().split(RegExp(r'(?<=[.!?])\s+'));
+    if (parts.length < 2 || parts.length > 8) return const [];
+    final suffixes = <int, List<LumoVoiceClip>>{parts.length: []};
+    for (var start = parts.length - 1; start >= 0; start--) {
+      for (var end = parts.length; end > start; end--) {
+        final rest = suffixes[end];
+        if (rest == null) continue;
+        final clip = freeLookup(parts.sublist(start, end).join(' '));
+        if (clip != null) {
+          suffixes[start] = [clip, ...rest];
+          break;
+        }
+      }
+    }
+    return suffixes[0] ?? const [];
+  }
   static int get freeCount => _freeClips?.length ?? 0;
 
   @visibleForTesting

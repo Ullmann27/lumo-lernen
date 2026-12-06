@@ -1,7 +1,54 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
+
+/// Mix two row-major, rigid skinning poses without shrinking the forearm
+/// or shearing the chest. Interpolating raw 3×3 matrices shortens their axes
+/// in the middle of a gesture. Translation still follows the original blend.
+/// [out] may alias either input (the 12 source values are read before writing).
+void blendTutorJoint(Float32List a, int i, Float32List b, int j, double t,
+    Float32List out, int k) {
+  double at(int q) => a[i + q] + (b[j + q] - a[i + q]) * t;
+  final tx = at(3), ty = at(7), tz = at(11);
+  var x = at(0), y = at(1), z = at(2);
+  var u = at(4), v = at(5), w = at(6);
+  var len = math.sqrt(x * x + y * y + z * z);
+  if (len > 1e-5) {
+    x /= len;
+    y /= len;
+    z /= len;
+    final dot = u * x + v * y + w * z;
+    u -= dot * x;
+    v -= dot * y;
+    w -= dot * z;
+    len = math.sqrt(u * u + v * v + w * w);
+  }
+  if (len <= 1e-5) {
+    // At an antipodal turn the policy is to keep a real authored rotation.
+    // This leaves a stable silhouette instead of a zero-length matrix axis.
+    final nearest = t < .5 ? a : b;
+    final start = t < .5 ? i : j;
+    out.setRange(k, k + 12, nearest, start);
+  } else {
+    u /= len;
+    v /= len;
+    w /= len;
+    out[k] = x;
+    out[k + 1] = y;
+    out[k + 2] = z;
+    out[k + 4] = u;
+    out[k + 5] = v;
+    out[k + 6] = w;
+    out[k + 8] = y * w - z * v;
+    out[k + 9] = z * u - x * w;
+    out[k + 10] = x * v - y * u;
+  }
+  out[k + 3] = tx;
+  out[k + 7] = ty;
+  out[k + 11] = tz;
+}
 
 /// The GLB and this mobile cache are sampled from the same retargeted poses.
 class BabyTutorMotion {
@@ -57,13 +104,16 @@ class BabyTutorMotion {
       Float32List pose,
       ({int offset, int frames, double seconds, bool loop}) track,
       double phase) {
-    final t = phase.clamp(0, 1) * (track.frames - 1);
+    final t = phase.clamp(0.0, 1.0) * (track.frames - 1);
     final lo = track.offset + t.floor() * pose.length;
     final hi = track.offset + t.ceil() * pose.length;
     final fraction = t - t.floor();
-    for (var k = 0; k < pose.length; k++) {
-      pose[k] =
-          _floats[lo + k] + (_floats[hi + k] - _floats[lo + k]) * fraction;
+    if (lo == hi) {
+      pose.setRange(0, pose.length, _floats, lo);
+      return;
+    }
+    for (var k = 0; k < pose.length; k += 12) {
+      blendTutorJoint(_floats, lo + k, _floats, hi + k, fraction, pose, k);
     }
   }
 
@@ -99,8 +149,8 @@ class BabyTutorMotion {
         _sample(_previous, before, fromPhase);
       }
       final keep = 1 - mix.clamp(0.0, 1.0);
-      for (var k = 0; k < _pose.length; k++) {
-        _pose[k] += (_previous[k] - _pose[k]) * keep;
+      for (var k = 0; k < _pose.length; k += 12) {
+        blendTutorJoint(_pose, k, _previous, k, keep, _pose, k);
       }
     }
     for (var i = 0; i < vertices; i++) {

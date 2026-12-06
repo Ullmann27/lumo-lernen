@@ -764,15 +764,15 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     ),
                     const SizedBox(height: 6),
                     if (LumoVoiceClips.website)
-                      const Text('LUMO spricht mit der deutschen KI-Stimme der Website. Die Aufnahmen sind offline verfügbar. Texte ohne Aufnahme bleiben zum Mitlesen sichtbar.')
+                      const Text('Die deutsche Website-Stimme ist als Offline-Aufnahme verfügbar. Für neue Tafel- und Anrufsätze kannst du zusätzlich die lokale Ersatzstimme erlauben.')
                     else const Text(
                         'Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
                         style: TextStyle(fontSize: 12)),
                     const SizedBox(height: 10),
-                    if (!LumoVoiceClips.website) _SwitchRow(
+                    _SwitchRow(
                       title: 'Neue Sätze offline vorlesen',
                       subtitle:
-                          'Neue Erklärungen direkt auf diesem Gerät vertonen. Kostenloser Sprachdienst ohne Internet, Mikrofon oder Übertragung an einen Sprachserver. Für das lokale Modell gelten die angezeigten Nutzungsbedingungen. Ohne Freigabe bleiben die mitgelieferten Lernaufnahmen verfügbar.',
+                          'Fehlt eine Aufnahme, darf die lokale Lumo-Frei-Stimme neue Tafel- oder Anrufsätze vorlesen. Dafür sind weder Internet noch Mikrofon nötig. Ohne Freigabe bleiben die Website-Aufnahmen unverändert verfügbar.',
                       value: _settings.localVoiceLicenseAccepted,
                       onChanged: _setLocalVoiceLicense,
                     ),

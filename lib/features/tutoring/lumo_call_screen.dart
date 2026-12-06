@@ -12,6 +12,7 @@ import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_session.dart';
 import '../../widgets/baby_tutor/lesson_presenter.dart';
+import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../widgets/parent_lock_dialog.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_parent_sheet.dart';
@@ -151,9 +152,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       final owner = await widget.appState.captureLearningProfile();
       _student = owner.studentId;
     }
-    if (LumoVoiceClips.freeCount == 0) {
-      unawaited(LumoVoiceClips.ensureFreeLoaded());
-    }
+    unawaited(LumoVoiceClips.ensureFreeLoaded());
     final stored = await _repo.load(_student);
     final policy = stored.approved && !await ParentLock.instance.refresh()
         ? stored.copyWith(approved: false, micApproved: false)
@@ -322,20 +321,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Future<void> _speakAll(LumoCallTurn turn, int ticket) async {
+    // Let navigation render immediately, but never start a turn against an
+    // unloaded catalog or revive a turn abandoned during the asset load.
+    if (LumoVoiceClips.freeCount == 0) {
+      await LumoVoiceClips.ensureFreeLoaded();
+    }
     for (final line in turn.lines) {
       if (!mounted || !_session.accepts(ticket)) return;
       setState(() {
         _subtitle = line;
       });
-      final hasClip = LumoVoiceClips.freeLookup(line) != null;
-      final canSpeak = hasClip &&
-          !_session.muted &&
-          widget.appState.state.settings.voiceEnabled;
+      final settings = widget.appState.state.settings;
+      final hasClip = LumoVoiceClips.freeLessonSequence(line).isNotEmpty;
+      final allowLocal = settings.localVoiceLicenseAccepted;
+      final canSpeak = !_session.muted && settings.voiceEnabled &&
+          (hasClip || allowLocal);
       if (canSpeak) {
         setState(() => _speaking = line);
         final played = await _voice
             .speakAndWaitCompleted(line,
-                style: VoiceStyle.explain, speedFactor: _session.slow ? .8 : 1)
+                style: VoiceStyle.explain, speedFactor: _session.slow ? .8 : 1,
+                allowLocalLessonSpeech: allowLocal)
             .catchError((Object _) => false);
         if (!mounted || !_session.accepts(ticket)) return;
         if (played) {
@@ -649,7 +655,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ),
       ]);
 
-  Widget _presenter(double size) => LessonPresenter(
+  Widget _presenter(double size) => LumoBoardPointerOrigin(builder: (aim) => LessonPresenter(
         size: size,
         height: size,
         voice: !_session.muted &&
@@ -660,10 +666,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ownedText: () =>
             _session.phase == LumoCallPhase.explaining ? _speaking : null,
         beat: _beat,
+        aim: aim,
         quiet: _quiet || _session.phase == LumoCallPhase.paused,
-        pointing: _gesture == LumoCallGesture.point,
+        pointing: _gesture == LumoCallGesture.point ||
+            (_session.phase == LumoCallPhase.explaining && aim != null),
+        listening: _session.phase == LumoCallPhase.listening ||
+            _session.phase == LumoCallPhase.awaitingAnswer,
+        thinking: _session.phase == LumoCallPhase.processing ||
+            _gesture == LumoCallGesture.think,
         outcome: _gesture == LumoCallGesture.cheer ? true : null,
-      );
+      ));
 
   Widget _call() {
     final phase = _session.phase;
@@ -742,18 +754,19 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           if (phase != LumoCallPhase.paused) _controls(),
         ],
       );
-      if (wide) {
-        return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      final content = wide
+        ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(flex: 4, child: SingleChildScrollView(
               padding: const EdgeInsets.all(12), child: stage)),
           Expanded(flex: 5, child: SingleChildScrollView(
               padding: const EdgeInsets.all(12), child: work)),
-        ]);
-      }
-      return SingleChildScrollView(
+        ])
+        : SingleChildScrollView(
         padding: const EdgeInsets.all(12),
         child: Column(children: [stage, const SizedBox(height: 8), work]),
       );
+      return LumoBoardPointing(quiet: _quiet || phase != LumoCallPhase.explaining,
+        child: content);
     });
   }
 

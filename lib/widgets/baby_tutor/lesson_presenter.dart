@@ -4,6 +4,7 @@ import '../../core/lumo_voice_clips.dart';
 import 'baby_tutor_audio.dart';
 import 'baby_tutor_mesh.dart';
 import 'baby_tutor_stage.dart';
+import 'lumo_board_pointing.dart';
 
 /// The owner supplies only its own currently playing sentence. Unrelated
 /// narration must never move this fox's mouth.
@@ -18,13 +19,17 @@ class LessonPresenter extends StatelessWidget {
       required this.quiet,
       this.entrance = false,
       this.pointing = true,
+      this.listening = false,
+      this.thinking = false,
+      this.aim,
       this.outcome});
   final double size, height;
   final LumoVoice? voice;
   final String? Function() ownedText;
   final int beat;
-  final bool quiet, entrance, pointing;
+  final bool quiet, entrance, pointing, listening, thinking;
   final bool? outcome;
+  final LumoBoardAim? aim;
   @override
   Widget build(BuildContext context) => SizedBox(
         width: size,
@@ -45,7 +50,8 @@ class LessonPresenter extends StatelessWidget {
                 audibleText != null;
             final clip =
                 speaking && voice!.identity == LumoVoiceIdentity.freeOffline
-                    ? LumoVoiceClips.freeLookup(audibleText)
+                    ? voice!.currentRecordedClip ??
+                        LumoVoiceClips.freeLookup(audibleText)
                     : null;
             // Lumo walks to the board, waves, explains with
             // his hands and shows the marked part. Each new
@@ -54,6 +60,7 @@ class LessonPresenter extends StatelessWidget {
               height: height,
               closeUp: true,
               interactive: false,
+              aim: aim,
               act: TutorAct(
                 speaking: speaking,
                 mood: outcome == true
@@ -63,6 +70,8 @@ class LessonPresenter extends StatelessWidget {
                         : TutorMood.neutral,
                 entrance: entrance,
                 pointing: pointing,
+                listening: listening,
+                thinking: thinking,
                 beat: beat,
               ),
               line: outcome == true
@@ -75,7 +84,8 @@ class LessonPresenter extends StatelessWidget {
                   ? 'rest'
                   : clip?.visemes != null
                       ? clip!.visemeAt(voice!.mediaPosition)
-                      : voice!.estimatedMouth ?? TutorAct.mouthFor(voice!.clipMouth.value),
+                      : voice!.estimatedMouth ??
+                          TutorAct.mouthFor(voice!.clipMouth.value),
               quiet: quiet || MediaQuery.disableAnimationsOf(context),
             );
           },

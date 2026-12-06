@@ -5,6 +5,7 @@ import '../../../domain/tutoring/principle_lesson.dart';
 import 'principle_material.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/tutoring/bridge_rehearsal.dart';
+import '../../../widgets/baby_tutor/lumo_board_pointing.dart';
 
 /// Child-paced demonstration, then guided work on the real prompt.
 /// Leave the final answer to the existing input and assessment.
@@ -187,6 +188,11 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                 : demo
                     ? '${t.expression} = ${t.result}'
                     : '${t.ten} ${t.sign} ${t.rest} = ?';
+    final visibleEquation = t is BridgeRehearsal && !demo && step == 1
+        ? '${t.ten} ${t.sign} ?' : current;
+    final positions = RegExp(r'\d+|\?').allMatches(visibleEquation).toList();
+    final mark = positions.isEmpty ? null :
+        (step > 0 && positions.length > 1 ? positions[1] : positions.first);
     return SingleChildScrollView(
       controller: scroll,
       primary: false,
@@ -223,15 +229,14 @@ class _BridgeCoachState extends State<BridgeCoach> with WidgetsBindingObserver {
                     child: Column(
                       children: [
                         if (t is BridgeRehearsal)
-                          Text(
-                            !demo && step == 1
-                                ? '${t.ten} ${t.sign} ?'
-                                : current,
+                          LumoBoardPointerTarget(
+                            characters: mark == null ? null : (mark.start, mark.end),
+                            child: Text(visibleEquation,
                             style: const TextStyle(
                               fontSize: 23,
                               fontWeight: FontWeight.bold,
                             ),
-                          ),
+                          )),
                         if (t is! BridgeRehearsal)
                           PrincipleMaterial(
                               key: ValueKey(demo),

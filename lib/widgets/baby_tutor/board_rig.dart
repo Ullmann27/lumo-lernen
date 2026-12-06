@@ -41,13 +41,16 @@ class BoardRig {
       }
     }
   }
-  void pose(Float32List p, double reach, double attention, bool right) {
+  void pose(Float32List p, double reach, double attention, bool right,
+      {double pitch = 0}) {
     final side = right ? 1.0 : -1.0, arm = right ? 0 : 2;
+    final tilt = (pitch * 180 / math.pi).clamp(-33.0, 40.0);
     _rotate(p, arm + 1, .325 * side, .755, right ? .29 : .24, -12 * reach, 0,
         19 * side * reach);
-    _rotate(p, arm, .23 * side, .93, .25, -13 * reach, 0, 69 * side * reach);
-    _rotate(p, 4, 0, 1.15, .25, 1.5 * attention, 15 * side * attention,
-        -2 * side * attention);
+    _rotate(p, arm, .23 * side, .93, .25, -13 * reach, 0,
+        (69 - tilt) * side * reach);
+    _rotate(p, 4, 0, 1.15, .25, (1.5 + tilt * .23) * attention,
+        15 * side * attention, -2 * side * attention);
   }
 
   void _rotate(Float32List p, int part, double px, double py, double pz,
