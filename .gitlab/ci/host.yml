@@ -23,7 +23,7 @@ default:
     paths: [ci-evidence/]
 
 variables:
-  GIT_DEPTH: '1'
+  GIT_DEPTH: '2'
   GIT_STRATEGY: clone
   GIT_SUBMODULE_STRATEGY: none
   CI: 'true'
@@ -74,6 +74,12 @@ apk:
   needs:
     - job: intelligence-tests
       artifacts: false
+    - job: flutter-full
+      artifacts: false
+    - job: native-contracts
+      artifacts: false
+    - job: native-qa
+      artifacts: false
   timeout: 150 minutes
   variables:
     LUMO_SPLIT_PER_ABI: '1'
@@ -84,6 +90,7 @@ apk:
     when: always
     name: 'LUMO-TEST-APK-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
     expire_in: 30 days
+    access: developer
     paths:
       - release/
       - ci-evidence/
