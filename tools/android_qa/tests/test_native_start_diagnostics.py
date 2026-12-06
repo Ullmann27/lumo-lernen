@@ -73,6 +73,16 @@ class PlanTests(unittest.TestCase):
         star = next(entry for entry in diag.PLAN if entry[0] == 'stars')
         self.assertEqual(star[1:3], ('stars', 'ui'))
 
+        expedition = next(entry for entry in diag.PLAN if entry[0] == 'expedition')
+        self.assertEqual(expedition[1:3], ('expedition', 'ui-home'))
+        self.assertNotIn('expedition', diag.NOT_COVERED)
+        home = (ROOT / 'lib/features/home/home_content.dart').read_text()
+        home_entry = home.split("id: 'space-expedition'", 1)[1].split('extras:', 1)[0]
+        title = re.search(r"title: '([^']+)'", home_entry).group(1)
+        hint = re.search(r"hint: '([^']+)'", home_entry).group(1)
+        self.assertEqual(diag.portal_label(expedition[3], expedition[4]), f'{title}. {hint}')
+        self.assertIn("scene: 'expedition'", home_entry)
+
     def test_intent_extras_match_launch3d_fields(self):
         options = diag.launch_options('settlement')
         source = MAIN_ACTIVITY.read_text()
@@ -428,6 +438,32 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(device.cleared)
         self.assertTrue(all(c['complete'] and c['adb_exit_ok'] and c['shell_exit_code'] == 0
                             for c in written['adb_checks']))
+
+    def test_expedition_taps_the_real_home_label_without_switching_to_games(self):
+        class Device(FakeDevice):
+            def live_nodes(self, *args):
+                if self.state == 'native':
+                    return [{'package': PACKAGE, 'text': 'Schwarzes Loch'}]
+                return super().live_nodes(*args)
+
+            def execute(self, *args, **kwargs):
+                if args[:2] == ('logcat', '-d'):
+                    return line('godot',
+                                '[Router] loaded:expedition (res://scenes/learning/space_expedition.tscn)')
+                return super().execute(*args, **kwargs)
+
+        plan = tuple(entry for entry in diag.PLAN if entry[0] == 'expedition')
+        _, report, _, taps, device = self.run_plan(plan, device=Device())
+        self.assertEqual(taps, ['Weltall. 3D-Entdeckungsreise und Filme'])
+        self.assertEqual(device.launches, 1)
+        scene = report['scenes'][0]
+        self.assertEqual(scene['path'], 'ui-home')
+        self.assertEqual(scene['navigated'], 'Startseite')
+        self.assertTrue(scene['tapped'])
+        self.assertTrue(scene['router_loaded'])
+        self.assertEqual(scene['router_loaded_pid'], scene['native_pid_at_end'])
+        self.assertTrue(scene['game_process_alive_at_end'])
+        self.assertIn('Schwarzes Loch', scene['screen_texts']['app'])
 
     def test_normal_required_ui_starts_pass_the_unchanged_verifier(self):
         gate_spec = importlib.util.spec_from_file_location(

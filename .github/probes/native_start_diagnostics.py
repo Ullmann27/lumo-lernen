@@ -2,8 +2,8 @@
 """Diagnose-Abschnitt „native-starts“ des Android-Rundgangs.
 
 Startet nach dem eigentlichen Rundgang jede native Spielszene, die die App
-öffnen kann, so wie ein Kind es tut (Spielewelt-Kachel in der echten
-Flutter-Oberfläche). Nur wo das nicht geht, wird LumoGameActivity direkt mit
+öffnen kann, so wie ein Kind es tut (Spielewelt oder Startseiten-Register
+in der echten Flutter-Oberfläche). Nur wo das nicht geht, wird LumoGameActivity direkt mit
 denselben Extras gestartet, die MainActivity.launch3D erzeugt; das steht dann
 als ``path: "intent"`` im Bericht.
 
@@ -45,7 +45,7 @@ ISSUE_PATTERNS = {
 # tatsächlich beobachtete Labels enthalten Titel und Untertitel mit Zeilenumbruch.
 # Szenen laut Whitelist in tools/auto_install/MainActivity.kt (launch3D):
 # kart jump run puzzle build settlement rhythm treasure learning cards
-# connect_four games memory quiz chess skypost world stars escape.
+# connect_four games memory quiz chess skypost world stars escape expedition.
 PLAN = (
     ('run', 'run', 'ui', 'Lumo Lauf', 'Spring. Laufe. Sei mutig!'),
     ('quiz', 'quiz', 'ui', 'Wer wird Lumo-Meister?', '20 Fragen · 3 Joker · bis 5.000 Sterne'),
@@ -59,6 +59,7 @@ PLAN = (
      'Drei Zauberräume, Rätsel lösen, Baby-Lumo befreien'),
     ('cards', 'cards', 'ui', 'Lumo Karten', 'Sammeln. Spielen. Staunen!'),
     ('world', 'world', 'ui', 'Lumo World', 'Dein Dorf, deine Freunde und neue Abenteuer'),
+    ('expedition', 'expedition', 'ui-home', 'Weltall. 3D-Entdeckungsreise und Filme', None),
     ('puzzle', 'puzzle', 'ui', 'Puzzle', 'Stück für Stück die Welt entdecken!'),
     ('rhythm', 'rhythm', 'ui', 'Rhythm Party', 'Fühl den Beat!'),
     ('treasure', 'treasure', 'ui-button',
@@ -367,8 +368,8 @@ class Runner:
         match = re.search(re.escape(self.package) + r'/([\w.]*LumoGameActivity)\b', text)
         return self.package + '/' + match.group(1) if match else None
 
-    def fresh_app(self, tag: str) -> dict:
-        """App neu starten und zur Spielewelt gehen, wie ein Kind."""
+    def fresh_app(self, tag: str, *, enter_spielwelt: bool = True) -> dict:
+        """Frischen Flutter-Start bestätigen und bei Bedarf die Spielewelt öffnen."""
         self.stop_app(settle=True)
         work = self.root / 'work'
         self.base.launch(work, tag + '-launch')
@@ -389,6 +390,8 @@ class Runner:
             if labels:
                 break
             time.sleep(1)
+        if labels and not enter_spielwelt:
+            return {'navigated': 'Startseite', 'flutter_host': self.require_flutter_host()}
         for label in labels:
             try:
                 self.probe.flutter_tap(work, label, f'{tag}-nav', scroll_attempts=2,
@@ -407,7 +410,7 @@ class Runner:
         work.mkdir(parents=True, exist_ok=True)
         try:
             if path.startswith('ui'):
-                entry.update(self.fresh_app(ident))
+                entry.update(self.fresh_app(ident, enter_spielwelt=path != 'ui-home'))
                 self.adb('logcat', '-c')
                 label = portal_label(title, tagline)
                 entry['label'] = label
