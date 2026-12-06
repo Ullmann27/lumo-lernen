@@ -91,6 +91,10 @@ void main() {
       final action = find.byKey(ValueKey('$entry-stories'));
       expect(action, findsOneWidget);
       await tester.ensureVisible(action);
+      // Scroll repaint is asynchronous; test the visible tile, not a stale
+      // center point from before LUMO News was added above it.
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(action.hitTestable(), findsOneWidget);
       await tester.runAsync(() => tester.tap(action));
       await frames(tester);
       expect(find.byType(LumoStoryLibraryScreen), findsOneWidget);

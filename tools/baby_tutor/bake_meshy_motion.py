@@ -16,8 +16,10 @@ Werkzeug hat zwei Schritte.
 
 Der Schweif hat im Meshy-Skelett keinen Knochen. Er behält seine zwei eigenen
 Gelenke aus dem bisherigen Skelett: Sie hängen an der Hüfte, folgen ihr mit
-kurzer Verzögerung und wedeln leicht. Alle anderen Punkte verwenden die
-Gewichte und Bewegungen genau so, wie Meshy sie geliefert hat.
+kurzer Verzögerung und wedeln leicht. Kopfpunkte werden von der Armkette
+gelöst (steady_face.py), Rumpf und Ärmel voneinander (free_arms.py). Alle
+anderen Punkte verwenden die Gewichte und
+Bewegungen genau so, wie Meshy sie geliefert hat.
 
 Aufruf:
   python bake_meshy_motion.py pack ROHORDNER
@@ -32,13 +34,17 @@ from pathlib import Path
 
 import numpy as np
 
+from free_arms import free_arms
+from joint_pivots import TAIL_PIVOTS as TAIL_PIVOT_LIST, joint_pivots
+from steady_face import steady_face
+
 ROOT = Path(__file__).resolve().parents[2]
 MEDIA = ROOT / "tools/baby_tutor/media/meshy"
 ASSETS = ROOT / "assets/baby_tutor"
 FPS = 15
 SCALE = 2.0  # Meshy liefert die Figur 1 m hoch, das App-Netz ist 2 Einheiten hoch.
 TAIL = ("Schwanz", "Schwanzspitze")
-TAIL_PIVOTS = np.array([[0.0, 0.47, -0.02], [0.16, 0.37, -0.35]])
+TAIL_PIVOTS = np.array(TAIL_PIVOT_LIST)
 TAIL_LAG = (0.10, 0.22)  # Sekunden hinter der Hüfte
 TAIL_WAG = (5.0, 9.0)  # Grad
 
@@ -371,6 +377,10 @@ def bake():
     joints, weights = skin_tables(rig, mesh)
     count = len(rig["names"]) + 2
     data = bytearray(joints.tobytes() + weights.tobytes())
+    # Meshys Armknochen reichen bis ins Gesicht; siehe steady_face.py.
+    steady_face(data, mesh, rig["names"])
+    # Arme und Flanke/Hüfte hängen bei Meshy aneinander; siehe free_arms.py.
+    free_arms(data, mesh, rig["names"])
     info = dict(
         vertices=len(joints),
         joints=count,
@@ -452,6 +462,8 @@ def bake():
         )
         print(f"{clip['name']}: {frames} Bilder, {seconds:.2f} s")
     (ASSETS / "meshy_motion.bin").write_bytes(data)
+    # Gelenkpunkte für das Mischen zweier Haltungen; siehe joint_pivots.py.
+    info.update(joint_pivots())
     (ASSETS / "meshy_motion.json").write_text(json.dumps(info, indent=2) + "\n")
     print(f"{len(joints)} Punkte, {count} Gelenke, {len(info['clips'])} Clips, {len(data)} Bytes")
 

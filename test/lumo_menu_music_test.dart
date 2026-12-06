@@ -170,6 +170,23 @@ void main() {
     expect(native('stop'), isNotEmpty);
   });
 
+  testWidgets('music carries from home into learning and ducks further there',
+      (tester) async {
+    final owner = Object();
+    await tester.runAsync(() => music.setMenuActive(owner, true));
+    final homeVolume = volumes().last;
+    await tester.runAsync(() => music.setMenuActive(owner, true, learning: true));
+    final studyVolume = volumes().last;
+    expect(studyVolume, greaterThan(0));
+    expect(studyVolume, lessThan(homeVolume));
+    expect(native('resume'), hasLength(1));
+    voice.value = VoiceStatus.speaking;
+    await _frames(tester);
+    expect(volumes().last, lessThan(studyVolume));
+    await tester.runAsync(() => music.setMenuActive(owner, false));
+    expect(native('stop'), hasLength(1));
+  });
+
   testWidgets(
       'home, navigation, settings changes and resume never start menu playback',
       (tester) async {
