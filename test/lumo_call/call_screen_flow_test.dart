@@ -1,6 +1,7 @@
 import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'dart:io';
 import 'package:lumo_lernen/core/lumo_voice.dart';
+import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -21,7 +22,8 @@ class _UnavailableAudio implements LumoVoice {
   Future<void> stop() async {}
   @override
   Future<bool> speakAndWaitCompleted(String text,
-      {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1,
+      {VoiceStyle style = VoiceStyle.warm,
+      double speedFactor = 1,
       bool allowLocalLessonSpeech = false}) async {
     requested.add(text);
     return false;
@@ -31,7 +33,86 @@ class _UnavailableAudio implements LumoVoice {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _OneTurnMic extends LumoSpeechListener {
+  ValueChanged<String>? finalResult;
+  int starts = 0;
+
+  @override
+  Future<void> startListening({
+    ValueChanged<String>? onResult,
+    ValueChanged<String>? onFinalResult,
+    VoidCallback? onNoMatch,
+  }) async {
+    starts++;
+    finalResult = onFinalResult;
+  }
+
+  @override
+  Future<void> cancel() async {}
+}
+
 void main() {
+  testWidgets('one authorized microphone turn opens and voices the right board',
+      (t) async {
+    LumoVoiceClips.useWebsiteVoice();
+    await t.runAsync(() => LumoVoiceClips.ensureFreeLoaded());
+    SharedPreferences.setMockInitialValues({});
+    final app = LumoAppState();
+    final repo = LumoCallPolicyRepository();
+    final audio = _UnavailableAudio();
+    final mic = _OneTurnMic();
+    await ParentLock.instance.enable('4826');
+    final owner = await app.captureLearningProfile();
+    await repo.save(owner.studentId,
+        const LumoCallParentPolicy(approved: true, micApproved: true));
+    await t.binding.setSurfaceSize(const Size(320, 900));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+            appState: app,
+            repository: repo,
+            voice: audio,
+            speechListener: mic)));
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('lumo-call-start')));
+    await t.pump();
+    final boardView = find.byType(LumoCallBoardView);
+    expect(boardView, findsNothing);
+    expect(mic.starts, 0);
+
+    final speech = find.text('Sprechen');
+    await t.ensureVisible(speech);
+    await t.tap(speech);
+    await t.pump();
+    expect(mic.starts, 1);
+    final captured = mic.finalResult!;
+    captured('Ich kenne mich bei der Fünferreihe nicht aus.');
+    await t.pump();
+    expect(boardView, findsOneWidget);
+    final board = t.widget<LumoCallBoardView>(boardView).board;
+    expect([board.rows, board.cols], [1, 5]);
+    expect(
+        audio.requested, contains('Eine Reihe mit 5 Kugeln. Einmal 5 ist 5.'));
+    captured('Die Neunerreihe bitte');
+    await t.pump();
+    expect(t.widget<LumoCallBoardView>(boardView).board.cols, 5);
+    expect(mic.starts, 1);
+
+    await t.ensureVisible(speech);
+    await t.tap(speech);
+    await t.pump();
+    expect(mic.starts, 2);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    mic.finalResult!('Die Zehnerreihe bitte');
+    await t.pump();
+    expect(t.widget<LumoCallBoardView>(boardView).board.cols, 5);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump(const Duration(minutes: 1));
+    app.dispose();
+  });
+
   testWidgets('Ein Anruf über vier Breiten, Pause, Rechenwechsel und Ende',
       (t) async {
     LumoVoiceClips.useWebsiteVoice();

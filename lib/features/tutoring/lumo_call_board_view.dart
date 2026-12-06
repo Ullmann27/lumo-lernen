@@ -50,6 +50,7 @@ class LumoCallBoardView extends StatelessWidget {
       LumoCallBoardKind.bridgeTen => _bridge(),
       LumoCallBoardKind.groups || LumoCallBoardKind.array => _array(),
       LumoCallBoardKind.syllables => _syllables(),
+      LumoCallBoardKind.waterCycle => _waterCycle(),
     };
     return Semantics(
       container: true,
@@ -73,7 +74,52 @@ class LumoCallBoardView extends StatelessWidget {
           'Tafel: ${board.rows} Reihen mit je ${board.cols} Plättchen',
         LumoCallBoardKind.syllables =>
           'Tafel: Wort in Silben ${board.parts.join(', ')}',
+        LumoCallBoardKind.waterCycle =>
+          'Wasserkreislauf. Schritt ${board.activePart + 1} von 4: '
+              '${LumoWaterStage.values[board.activePart].label}',
       };
+
+  Widget _waterCycle() {
+    Widget stage(LumoWaterStage item, IconData icon) {
+      final active = board.activePart == item.index;
+      final color = active ? _ring : _blue;
+      final symbol = Icon(icon, size: 29, color: color);
+      return AnimatedContainer(
+        duration: _d,
+        width: 106,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+        decoration: BoxDecoration(
+          color: active ? Colors.white12 : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: active ? _ring : Colors.white24),
+        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          active ? LumoBoardPointerTarget(child: symbol) : symbol,
+          const SizedBox(height: 4),
+          Text(item.label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white)),
+        ]),
+      );
+    }
+
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      const Text('Der Wasserkreislauf',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 10),
+      Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 8,
+          children: [
+            stage(LumoWaterStage.lake, Icons.water),
+            stage(LumoWaterStage.vapor, Icons.air),
+            stage(LumoWaterStage.cloud, Icons.cloud_outlined),
+            stage(LumoWaterStage.rain, Icons.water_drop_outlined),
+          ]),
+    ]);
+  }
 
   Widget _subtract() => FittedBox(
       fit: BoxFit.scaleDown,
@@ -153,24 +199,89 @@ class LumoCallBoardView extends StatelessWidget {
   }
 
   Widget _array() {
+    if (board.rows <= 0 || board.cols <= 0) return const SizedBox(height: 40);
+    final isGuided = board.arrayMode != LumoCallArrayMode.usual;
+    final addOne = board.arrayMode == LumoCallArrayMode.buildFromKnown;
+    final skips = board.arrayMode == LumoCallArrayMode.skipCount;
     final total = board.focus == LumoCallFocus.total;
-    Widget dot(int row, int column) {
-      final grouped =
-          board.focus == LumoCallFocus.group && column == 0 && row == 0;
-      final tile = _tile(total ? _green : _palette[row % _palette.length],
-          ring: grouped, s: 26);
-      return grouped ||
-              (total && row == board.rows - 1 && column == board.cols - 1)
-          ? LumoBoardPointerTarget(child: tile)
-          : tile;
-    }
+    final pointerRow = addOne || total || skips ? board.rows - 1 : 0;
+    Color colorFor(int row) => addOne
+        ? (row == board.rows - 1 ? _orange : _blue)
+        : total
+            ? _green
+            : _palette[row % _palette.length];
+    final title = switch (board.arrayMode) {
+      LumoCallArrayMode.usual => null,
+      LumoCallArrayMode.separateRows => 'Gleich große Reihen',
+      LumoCallArrayMode.skipCount => 'In ${board.cols}er-Schritten zählen',
+      LumoCallArrayMode.buildFromKnown => 'Bekannte Reihen + eine neue Reihe',
+    };
+    return LayoutBuilder(builder: (context, constraints) {
+      final track =
+          (constraints.maxWidth - (isGuided ? 65 : 10)).clamp(0.0, 620.0);
+      final size = (track / board.cols - 6).clamp(4.0, 24.0);
+      Widget dot(int row, int column) {
+        final highlighted = row == pointerRow &&
+            column == (total ? board.cols - 1 : 0) &&
+            board.focus != LumoCallFocus.none;
+        final tile = _tile(colorFor(row), ring: highlighted, s: size);
+        return highlighted ? LumoBoardPointerTarget(child: tile) : tile;
+      }
 
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      for (var r = 0; r < board.rows; r++)
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var c = 0; c < board.cols; c++) dot(r, c),
-        ]),
-    ]);
+      return Column(
+        key: ValueKey('lumo-call-array-${board.arrayMode.name}'),
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (title != null) ...[
+            Text(title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontWeight: FontWeight.w900, color: _ring, fontSize: 16)),
+            const SizedBox(height: 6),
+          ],
+          if (isGuided)
+            Text('${board.rows} × ${board.cols}',
+                key: const ValueKey('lumo-call-array-expression'),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800)),
+          for (var row = 0; row < board.rows; row++)
+            FittedBox(
+                fit: BoxFit.scaleDown,
+                child: AnimatedContainer(
+                  duration: _d,
+                  decoration: BoxDecoration(
+                    color: isGuided
+                        ? colorFor(row).withValues(alpha: .13)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  margin: EdgeInsets.only(top: isGuided ? 4 : 0),
+                  padding: EdgeInsets.symmetric(horizontal: isGuided ? 4 : 0),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    for (var column = 0; column < board.cols; column++)
+                      dot(row, column),
+                    if (skips || addOne)
+                      SizedBox(
+                          width: 46,
+                          child: Text(
+                              row == board.rows - 1
+                                  ? (addOne ? '+${board.cols}' : '?')
+                                  : (skips || row == board.rows - 2
+                                      ? '${(row + 1) * board.cols}'
+                                      : ''),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 17))),
+                  ]),
+                )),
+        ],
+      );
+    });
   }
 
   Widget _syllables() => Wrap(

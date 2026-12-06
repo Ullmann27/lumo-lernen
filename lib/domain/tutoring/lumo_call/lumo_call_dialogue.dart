@@ -1,9 +1,12 @@
 import 'lumo_call_lesson.dart';
+import 'lumo_call_safety.dart';
 
 enum LumoCallIntentKind {
   repeat,
   slower,
   different,
+  next,
+  safetyRedirect,
   interrupt,
   hangUp,
   mute,
@@ -17,7 +20,11 @@ enum LumoCallIntentKind {
 
 class LumoCallIntent {
   const LumoCallIntent(this.kind,
-      {this.number, this.lesson, this.claimCorrect, this.reply});
+      {this.number,
+      this.lesson,
+      this.claimCorrect,
+      this.reply,
+      this.arrayMode});
   final LumoCallIntentKind kind;
   final int? number;
   final LumoCallLesson? lesson;
@@ -25,6 +32,7 @@ class LumoCallIntent {
   /// Bei [LumoCallIntentKind.checkClaim]: lokal nachgerechnet.
   final bool? claimCorrect;
   final String? reply;
+  final LumoCallArrayMode? arrayMode;
 }
 
 /// Austauschbare Dialogkomponente. Die Standardimplementierung arbeitet
@@ -62,15 +70,16 @@ class LumoCallCoverage {
     'Mathe': [
       'Zehnerübergang (z. B. 7 + 5)',
       '13 − 5',
-      'Einmaleins (2 × 4, 3 × 4, Tauschaufgabe)'
+      'Einmaleins und Reihen von 1 bis 10 mit verschiedenen Erklärwegen'
     ],
     'Deutsch': ['Silben klatschen für geprüfte Wörter'],
+    'Sachunterricht': ['Wasserkreislauf vom See über die Wolke zum Regen'],
   };
   static const notYet = [
     'Weitere Minusaufgaben',
     'Division',
     'Sachaufgaben',
-    'Englisch, Sachunterricht',
+    'Englisch und weitere Themen im Sachunterricht',
   ];
 }
 
@@ -125,12 +134,10 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
         .replaceAll('=', ' ist ');
     s = s.replaceAllMapped(RegExp(r'\s-\s|(?<=\d)-(?=\d)'), (_) => ' minus ');
     final words = s.split(RegExp(r'[\s,;?!]+')).where((w) => w.isNotEmpty);
-    return words
-        .map((w) {
-          final clean = w.replaceAll(RegExp(r'[.]+$'), '');
-          return _numberWords[clean]?.toString() ?? clean;
-        })
-        .join(' ');
+    return words.map((w) {
+      final clean = w.replaceAll(RegExp(r'[.]+$'), '');
+      return _numberWords[clean]?.toString() ?? clean;
+    }).join(' ');
   }
 
   static int? parseNumber(String input) {
@@ -139,14 +146,51 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
     return int.tryParse(m[0]!);
   }
 
+  static const _rowNames = {
+    'einser': 1,
+    'zweier': 2,
+    'dreier': 3,
+    'vierer': 4,
+    'fuenfer': 5,
+    'sechser': 6,
+    'siebener': 7,
+    'achter': 8,
+    'neuner': 9,
+    'zehner': 10,
+  };
+  static final _numericRow = RegExp(
+      r'\b(10|[1-9])\s*er\s*[-–]?\s*reihe\b|\breihe\s+mit\s+(10|[1-9])\b');
+  static final _namedRow =
+      RegExp(r'\b(' + _rowNames.keys.join('|') + r')\s*[-–]?\s*reihe\b');
+
+  static int? _row(String text) {
+    final numeric = _numericRow.firstMatch(text);
+    if (numeric != null) return int.tryParse((numeric[1] ?? numeric[2])!);
+    // „Zehnerreihe“ means ten in this explicitly multiplicative context.
+    return _rowNames[_namedRow.firstMatch(text)?[1]];
+  }
+
   @override
   LumoCallIntent interpret(String input, {bool awaitingNumber = false}) {
+    final safety = LumoCallSafety.redirect(input);
+    if (safety != null) {
+      return LumoCallIntent(LumoCallIntentKind.safetyRedirect, reply: safety);
+    }
     final text = normalize(input);
+    final folded = LumoCallSafety.folded(text);
     if (text.isEmpty) return const LumoCallIntent(LumoCallIntentKind.unclear);
     bool has(String w) => RegExp('\\b$w\\b').hasMatch(text);
 
     if (has('auflegen') || text.contains('tschüs')) {
       return const LumoCallIntent(LumoCallIntentKind.hangUp);
+    }
+    if (const {'stopp', 'stop', 'warte', 'halt'}.contains(text)) {
+      return const LumoCallIntent(LumoCallIntentKind.interrupt);
+    }
+    final row = _row(folded);
+    if (row != null) {
+      return LumoCallIntent(LumoCallIntentKind.startLesson,
+          lesson: LumoCallLesson.timesTable(row));
     }
     if (has('malrechnen') || has('einmaleins')) {
       return LumoCallIntent(LumoCallIntentKind.startLesson,
@@ -154,6 +198,29 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
     }
     if (has('stopp') || has('stop') || has('warte') || has('halt')) {
       return const LumoCallIntent(LumoCallIntentKind.interrupt);
+    }
+    if (folded == 'weiter' ||
+        folded == 'naechster schritt' ||
+        folded == 'zeig weiter') {
+      return const LumoCallIntent(LumoCallIntentKind.next);
+    }
+    if (RegExp(
+            r'\b(?:wasserkreislauf|wie entsteht(?: der)? regen|woher kommt(?: der)? regen)\b')
+        .hasMatch(folded)) {
+      return LumoCallIntent(LumoCallIntentKind.startLesson,
+          lesson: LumoCallLesson.waterCycle());
+    }
+    if (awaitingNumber) {
+      if (RegExp(r'\b(?:einzeln|punkt fuer punkt|kugel fuer kugel)\b')
+          .hasMatch(folded)) {
+        return const LumoCallIntent(LumoCallIntentKind.different,
+            arrayMode: LumoCallArrayMode.skipCount);
+      }
+      if (RegExp(r'\breihe(?:n)?\b.*\b(?:vergessen|ausgelassen|uebersehen)\b')
+          .hasMatch(folded)) {
+        return const LumoCallIntent(LumoCallIntentKind.different,
+            arrayMode: LumoCallArrayMode.buildFromKnown);
+      }
     }
     if (text.contains('langsamer')) {
       return const LumoCallIntent(LumoCallIntentKind.slower);
@@ -174,7 +241,7 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
     }
 
     final op = RegExp(
-        r'(\d+)\s*(plus|minus|mal|geteilt durch|geteilt)\s*(\d+)(?:\s*(?:ist|gleich)\s*(\d+))?');
+        r'\b(\d{1,4})\s*(plus|minus|mal|geteilt durch|geteilt)\s*(\d{1,4})\b(?:\s*(?:ist|gleich)\s*(\d{1,8})\b)?');
     final m = op.firstMatch(text);
     if (m != null) {
       final a = int.parse(m[1]!), b = int.parse(m[3]!);
@@ -201,9 +268,9 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
               'das Einmaleins und Silben zeigen.');
     }
 
-    final syl = RegExp(r'silben?\s+(?:von|bei|in|vom)?\s*(\p{L}+)',
-            unicode: true)
-        .firstMatch(text);
+    final syl =
+        RegExp(r'silben?\s+(?:von|bei|in|vom)?\s*(\p{L}+)', unicode: true)
+            .firstMatch(text);
     if (syl != null) {
       final word = syl[1]!;
       if (LumoCallLesson.syllablesOf(word) != null) {
@@ -230,11 +297,13 @@ class GuidedOfflineDialogue extends LumoCallDialogue {
         return LumoCallIntent(LumoCallIntentKind.answer, number: n);
       }
       return const LumoCallIntent(LumoCallIntentKind.unclear,
-          reply: 'Welche Zahl meinst du? Tippe eine Antwortkarte an.');
+          reply:
+              'Welche Zahl meinst du? Du kannst sie sagen, tippen oder eine Karte wählen.');
     }
     if (RegExp(r'\d').hasMatch(text)) {
       return const LumoCallIntent(LumoCallIntentKind.unclear,
-          reply: 'Meinst du eine Rechenaufgabe? Sag zum Beispiel sieben plus fünf.');
+          reply:
+              'Meinst du eine Rechenaufgabe? Sag zum Beispiel sieben plus fünf.');
     }
     return const LumoCallIntent(LumoCallIntentKind.unknown,
         reply: 'Das kann ich noch nicht erklären. '

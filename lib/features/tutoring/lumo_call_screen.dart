@@ -32,8 +32,8 @@ class LumoCallButton extends StatelessWidget {
   final String? task;
   final bool compact;
 
-  void _open(BuildContext context) => Navigator.of(context).push<void>(
-      MaterialPageRoute(
+  void _open(BuildContext context) =>
+      Navigator.of(context).push<void>(MaterialPageRoute(
           builder: (_) => LumoCallScreen(appState: appState, task: task)));
 
   @override
@@ -73,12 +73,14 @@ class LumoCallScreen extends StatefulWidget {
     required this.appState,
     this.task,
     this.voice,
+    this.speechListener,
     this.repository,
   });
 
   final LumoAppState appState;
   final String? task;
   final LumoVoice? voice;
+  final LumoSpeechListener? speechListener;
   final LumoCallPolicyRepository? repository;
 
   @override
@@ -87,7 +89,7 @@ class LumoCallScreen extends StatefulWidget {
 
 class _LumoCallScreenState extends State<LumoCallScreen>
     with WidgetsBindingObserver {
-  final _mic = LumoSpeechListener();
+  late final _mic = widget.speechListener ?? LumoSpeechListener();
   final _session = LumoCallSession();
   final _text = TextEditingController();
   final _report = LumoCallProductionReport();
@@ -182,25 +184,35 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   Future<void> _listen() async {
     if (!_policy.micApproved ||
+        _stage != _Stage.call ||
         _session.ended ||
         _session.phase == LumoCallPhase.paused) {
       return;
     }
     _interrupt();
     final ticket = _session.begin();
+    var authorized = false;
+    try {
+      final renewed = await _repo.load(_student);
+      authorized = renewed.approved &&
+          renewed.micApproved &&
+          await ParentLock.instance.refresh();
+    } catch (_) {
+      // An unavailable permission check never opens the microphone.
+    }
+    if (!mounted || !_session.accepts(ticket)) return;
+    if (!authorized) {
+      setState(() => _policy = _policy.copyWith(micApproved: false));
+      return;
+    }
     _session.moveTo(LumoCallPhase.listening);
     void finish(String words) {
       if (!mounted || !_session.accepts(ticket)) return;
       _session.interrupt();
       final transcript = words.trim();
-      if (transcript.isNotEmpty) {
-        final draft = [_text.text.trim(), transcript]
-            .where((v) => v.isNotEmpty)
-            .join(' ');
-        _text.value = TextEditingValue(
-            text: draft,
-            selection: TextSelection.collapsed(offset: draft.length));
-      }
+      // A deliberately started, finalized local microphone turn goes down
+      // the same guarded route as typing, without another tap or draft echo.
+      if (transcript.isNotEmpty) _handleText(transcript);
     }
 
     try {
@@ -302,8 +314,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _say(List<String> lines,
       {LumoCallGesture gesture = LumoCallGesture.explain,
       LumoCallBoard? board}) {
-    _present(LumoCallTurn(
-        lines: lines, gesture: gesture, board: board ?? _board));
+    _present(
+        LumoCallTurn(lines: lines, gesture: gesture, board: board ?? _board));
   }
 
   void _present(LumoCallTurn turn) {
@@ -334,13 +346,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       final settings = widget.appState.state.settings;
       final hasClip = LumoVoiceClips.freeLessonSequence(line).isNotEmpty;
       final allowLocal = settings.localVoiceLicenseAccepted;
-      final canSpeak = !_session.muted && settings.voiceEnabled &&
-          (hasClip || allowLocal);
+      final canSpeak =
+          !_session.muted && settings.voiceEnabled && (hasClip || allowLocal);
       if (canSpeak) {
         setState(() => _speaking = line);
         final played = await _voice
             .speakAndWaitCompleted(line,
-                style: VoiceStyle.explain, speedFactor: _session.slow ? .8 : 1,
+                style: VoiceStyle.explain,
+                speedFactor: _session.slow ? .8 : 1,
                 allowLocalLessonSpeech: allowLocal)
             .catchError((Object _) => false);
         if (!mounted || !_session.accepts(ticket)) return;
@@ -366,9 +379,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     if (turn.finished) {
       _session.moveTo(LumoCallPhase.ready);
     } else {
-      _session.moveTo(turn.waiting
-          ? LumoCallPhase.awaitingAnswer
-          : LumoCallPhase.ready);
+      _session.moveTo(
+          turn.waiting ? LumoCallPhase.awaitingAnswer : LumoCallPhase.ready);
     }
     if (mounted) setState(() {});
   }
@@ -382,7 +394,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   void _next() {
     final lesson = _lesson;
-    if (lesson == null || _session.ended) return;
+    if (lesson == null || _session.ended || _turn?.waiting == true) return;
     _present(lesson.advance());
   }
 
@@ -396,10 +408,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _present(lesson.repeat());
   }
 
-  void _different() {
+  void _different([LumoCallArrayMode? mode]) {
     final lesson = _lesson;
     if (lesson == null) return _repeat();
-    _present(lesson.explainDifferently());
+    _present(
+        mode == null ? lesson.explainDifferently() : lesson.explainWith(mode));
   }
 
   void _slower() {
@@ -444,7 +457,19 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       case LumoCallIntentKind.slower:
         _slower();
       case LumoCallIntentKind.different:
-        _different();
+        _different(intent.arrayMode);
+      case LumoCallIntentKind.next:
+        _next();
+      case LumoCallIntentKind.safetyRedirect:
+        // Keep the active exercise recoverable, without reading any of the
+        // rejected input or framing it as a valid learning answer.
+        final last = _lesson?.repeat();
+        _present(LumoCallTurn(
+            lines: [intent.reply!],
+            board: _board,
+            gesture: LumoCallGesture.listen,
+            waiting: last?.waiting ?? false,
+            choices: last?.choices ?? const []));
       case LumoCallIntentKind.mute:
         if (!_session.muted) _mute();
       case LumoCallIntentKind.unmute:
@@ -495,7 +520,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     }
     unawaited(_voice.stop());
     _mic.removeListener(_micChanged);
-    _mic.dispose();
+    if (widget.speechListener == null) {
+      _mic.dispose();
+    } else {
+      unawaited(_mic.cancel());
+    }
     _text.clear();
     _session.dispose();
     _text.dispose();
@@ -547,7 +576,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       );
 
   static const _white = TextStyle(
-      color: Colors.white, fontSize: 18, height: 1.4, fontWeight: FontWeight.w700);
+      color: Colors.white,
+      fontSize: 18,
+      height: 1.4,
+      fontWeight: FontWeight.w700);
 
   Widget _intro() => const Text(
         'LUMO ist eine digitale Lernfigur in der App. Das ist kein echter '
@@ -621,7 +653,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       Text(
           'Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
           'dieses Gespräch bis ${_mmss(left)}',
-          key: const ValueKey('lumo-call-remaining'), style: _white),
+          key: const ValueKey('lumo-call-remaining'),
+          style: _white),
       const SizedBox(height: 16),
       FilledButton.icon(
         key: const ValueKey('lumo-call-start'),
@@ -633,7 +666,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
       ),
       const SizedBox(height: 12),
-      const Text('Danach kannst du eine Aufgabe wählen oder eine Rechenaufgabe tippen.',
+      const Text(
+          'Danach kannst du eine Aufgabe wählen oder eine Rechenaufgabe tippen.',
           style: _white),
       const SizedBox(height: 12),
       OutlinedButton(
@@ -655,27 +689,28 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ),
       ]);
 
-  Widget _presenter(double size) => LumoBoardPointerOrigin(builder: (aim) => LessonPresenter(
-        size: size,
-        height: size,
-        voice: !_session.muted &&
-                widget.appState.state.settings.voiceEnabled &&
-                identical(_voice, LumoVoice.instance)
-            ? _voice
-            : null,
-        ownedText: () =>
-            _session.phase == LumoCallPhase.explaining ? _speaking : null,
-        beat: _beat,
-        aim: aim,
-        quiet: _quiet || _session.phase == LumoCallPhase.paused,
-        pointing: _gesture == LumoCallGesture.point ||
-            (_session.phase == LumoCallPhase.explaining && aim != null),
-        listening: _session.phase == LumoCallPhase.listening ||
-            _session.phase == LumoCallPhase.awaitingAnswer,
-        thinking: _session.phase == LumoCallPhase.processing ||
-            _gesture == LumoCallGesture.think,
-        outcome: _gesture == LumoCallGesture.cheer ? true : null,
-      ));
+  Widget _presenter(double size) => LumoBoardPointerOrigin(
+      builder: (aim) => LessonPresenter(
+            size: size,
+            height: size,
+            voice: !_session.muted &&
+                    widget.appState.state.settings.voiceEnabled &&
+                    identical(_voice, LumoVoice.instance)
+                ? _voice
+                : null,
+            ownedText: () =>
+                _session.phase == LumoCallPhase.explaining ? _speaking : null,
+            beat: _beat,
+            aim: aim,
+            quiet: _quiet || _session.phase == LumoCallPhase.paused,
+            pointing: _gesture == LumoCallGesture.point ||
+                (_session.phase == LumoCallPhase.explaining && aim != null),
+            listening: _session.phase == LumoCallPhase.listening ||
+                _session.phase == LumoCallPhase.awaitingAnswer,
+            thinking: _session.phase == LumoCallPhase.processing ||
+                _gesture == LumoCallGesture.think,
+            outcome: _gesture == LumoCallGesture.cheer ? true : null,
+          ));
 
   Widget _call() {
     final phase = _session.phase;
@@ -683,8 +718,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     final remaining = _allowance - _elapsed;
     return LayoutBuilder(builder: (context, c) {
       final wide = c.maxWidth >= 720;
-      final figure = (wide ? c.maxHeight * .6 : c.maxHeight * .32)
-          .clamp(140.0, 360.0);
+      final figure =
+          (wide ? c.maxHeight * .6 : c.maxHeight * .32).clamp(140.0, 360.0);
       final stage = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -699,7 +734,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             Text(_lesson!.title,
                 textAlign: TextAlign.center,
                 style: _white.copyWith(fontSize: 24)),
-          LumoCallBoardView(board: _board, quiet: _quiet),
+          if (_board.kind != LumoCallBoardKind.none)
+            LumoCallBoardView(board: _board, quiet: _quiet),
           const SizedBox(height: 10),
           _subtitleCard(),
           const SizedBox(height: 10),
@@ -745,7 +781,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                           : 'Sprechen')),
               Text(
                   _mic.error ??
-                      'Du kannst mit Pausen weiterdiktieren. Prüfe den Text und tippe auf Senden.',
+                      'Tippe auf Sprechen. Sobald du fertig bist, antwortet Lumo. Das Mikrofon bleibt danach aus.',
                   style: const TextStyle(color: Colors.white)),
             ],
             _textRow(),
@@ -755,18 +791,22 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ],
       );
       final content = wide
-        ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(flex: 4, child: SingleChildScrollView(
-              padding: const EdgeInsets.all(12), child: stage)),
-          Expanded(flex: 5, child: SingleChildScrollView(
-              padding: const EdgeInsets.all(12), child: work)),
-        ])
-        : SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
-        child: Column(children: [stage, const SizedBox(height: 8), work]),
-      );
-      return LumoBoardPointing(quiet: _quiet || phase != LumoCallPhase.explaining,
-        child: content);
+          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                  flex: 4,
+                  child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(12), child: stage)),
+              Expanded(
+                  flex: 5,
+                  child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(12), child: work)),
+            ])
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(12),
+              child: Column(children: [stage, const SizedBox(height: 8), work]),
+            );
+      return LumoBoardPointing(
+          quiet: _quiet || phase != LumoCallPhase.explaining, child: content);
     });
   }
 
@@ -831,8 +871,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           _starter('2 × 4',
               () => _startLesson(LumoCallLesson.callExample(times: true))),
           _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
-          _starter('3 × 4',
-              () => _startLesson(LumoCallLesson.multiplication(3, 4))),
+          _starter(
+              '3 × 4', () => _startLesson(LumoCallLesson.multiplication(3, 4))),
+          _starter(
+              'Fünferreihe', () => _startLesson(LumoCallLesson.timesTable(5))),
           _starter('Silben: Banane',
               () => _startLesson(LumoCallLesson.syllables('Banane'))),
         ],
@@ -892,11 +934,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           _session.onBackground();
         }),
         b('Noch einmal', Icons.replay_rounded, _repeat),
-        b(_session.slow ? 'Normal' : 'Langsamer', Icons.slow_motion_video_rounded,
-            _slower),
+        b(_session.slow ? 'Normal' : 'Langsamer',
+            Icons.slow_motion_video_rounded, _slower),
         b('Anders erklären', Icons.lightbulb_outline_rounded, _different),
         b('Unterbrechen', Icons.pan_tool_rounded, _interrupt),
-        b(_session.muted ? 'Ton an' : 'Stumm',
+        b(
+            _session.muted ? 'Ton an' : 'Stumm',
             _session.muted ? Icons.volume_up_rounded : Icons.volume_off_rounded,
             _mute),
         FilledButton.icon(

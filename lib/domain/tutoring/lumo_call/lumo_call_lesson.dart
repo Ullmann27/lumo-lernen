@@ -4,7 +4,27 @@ enum LumoCallGesture { explain, point, ask, cheer, think, listen }
 /// Fokus auf einem Tafelobjekt; Blick und Pfoten folgen ihm.
 enum LumoCallFocus { none, a, b, moved, rest, total, group, syllable }
 
-enum LumoCallBoardKind { subtract, none, bridgeTen, groups, array, syllables }
+enum LumoCallBoardKind {
+  subtract,
+  none,
+  bridgeTen,
+  groups,
+  array,
+  syllables,
+  waterCycle
+}
+
+enum LumoCallArrayMode { usual, separateRows, skipCount, buildFromKnown }
+
+enum LumoWaterStage {
+  lake('See'),
+  vapor('Wasserdampf'),
+  cloud('Wolke'),
+  rain('Niederschlag');
+
+  const LumoWaterStage(this.label);
+  final String label;
+}
 
 /// Unveränderlicher Tafelzustand. Er enthält nur Daten; die Darstellung
 /// übernimmt das Widget.
@@ -19,7 +39,8 @@ class LumoCallBoard {
         rotated = false,
         parts = const [],
         activePart = -1,
-        focus = LumoCallFocus.none;
+        focus = LumoCallFocus.none,
+        _arrayMode = LumoCallArrayMode.usual;
 
   const LumoCallBoard.subtract(this.moved)
       : kind = LumoCallBoardKind.subtract,
@@ -30,7 +51,8 @@ class LumoCallBoard {
         rotated = false,
         parts = const [],
         activePart = -1,
-        focus = LumoCallFocus.rest;
+        focus = LumoCallFocus.rest,
+        _arrayMode = LumoCallArrayMode.usual;
 
   const LumoCallBoard.bridgeTen(
       {required this.a,
@@ -42,23 +64,25 @@ class LumoCallBoard {
         cols = 0,
         rotated = false,
         parts = const [],
-        activePart = -1;
+        activePart = -1,
+        _arrayMode = LumoCallArrayMode.usual;
 
   /// [rows] Gruppen mit je [cols] Plättchen; [rotated] zeigt das gedrehte Feld.
   const LumoCallBoard.array(
       {required this.rows,
       required this.cols,
       this.rotated = false,
-      this.focus = LumoCallFocus.none})
+      this.focus = LumoCallFocus.none,
+      LumoCallArrayMode mode = LumoCallArrayMode.usual})
       : kind = LumoCallBoardKind.array,
         a = 0,
         b = 0,
         moved = 0,
         parts = const [],
-        activePart = -1;
+        activePart = -1,
+        _arrayMode = mode;
 
-  const LumoCallBoard.syllables(
-      {required this.parts, this.activePart = -1})
+  const LumoCallBoard.syllables({required this.parts, this.activePart = -1})
       : kind = LumoCallBoardKind.syllables,
         a = 0,
         b = 0,
@@ -66,7 +90,21 @@ class LumoCallBoard {
         rows = 0,
         cols = 0,
         rotated = false,
-        focus = LumoCallFocus.syllable;
+        focus = LumoCallFocus.syllable,
+        _arrayMode = LumoCallArrayMode.usual;
+
+  LumoCallBoard.waterCycle(LumoWaterStage stage)
+      : kind = LumoCallBoardKind.waterCycle,
+        a = 0,
+        b = 0,
+        moved = 0,
+        rows = 0,
+        cols = 0,
+        rotated = false,
+        parts = const [],
+        activePart = stage.index,
+        focus = LumoCallFocus.none,
+        _arrayMode = LumoCallArrayMode.usual;
 
   final LumoCallBoardKind kind;
   final int a, b, moved, rows, cols;
@@ -74,6 +112,8 @@ class LumoCallBoard {
   final List<String> parts;
   final int activePart;
   final LumoCallFocus focus;
+  final LumoCallArrayMode _arrayMode;
+  LumoCallArrayMode get arrayMode => _arrayMode;
 }
 
 /// Eine Wortmeldung von LUMO. [lines] werden Satz für Satz gesprochen.
@@ -107,7 +147,13 @@ class LumoCallTurn {
   final String? asksQuestion;
 }
 
-enum LumoCallLessonKind { bridgeTen, multiplication, syllables }
+enum LumoCallLessonKind {
+  bridgeTen,
+  multiplication,
+  timesTable,
+  syllables,
+  waterCycle
+}
 
 class _Step {
   const _Step({
@@ -146,6 +192,72 @@ class LumoCallLesson {
   int _index = 0;
   int _wrong = 0;
   bool _altUsed = false;
+  LumoCallArrayMode? _lastTableMode;
+
+  static const tableQuestion = 'Wie viele Kugeln habe ich jetzt zusammen?';
+
+  factory LumoCallLesson.waterCycle() {
+    const lines = {
+      LumoWaterStage.lake:
+          'Schau auf den See. Wenn Wasser verdunstet, gelangt es als unsichtbarer Wasserdampf in die Luft.',
+      LumoWaterStage.vapor:
+          'Hier ist Wasserdampf in der Luft. Kühlt die Luft ab, können winzige Wassertröpfchen entstehen.',
+      LumoWaterStage.cloud:
+          'Schau auf die Wolke. Kleine Tröpfchen können zusammenstoßen und zu größeren Tropfen werden.',
+      LumoWaterStage.rain:
+          'Hier fällt Niederschlag. Ein Teil des Wassers fließt über Bäche und Flüsse zurück in einen See.',
+    };
+    return LumoCallLesson._(
+        LumoCallLessonKind.waterCycle,
+        'Wasserkreislauf',
+        [
+          for (final stage in LumoWaterStage.values)
+            _Step(
+                lines: [lines[stage]!],
+                board: LumoCallBoard.waterCycle(stage),
+                gesture: LumoCallGesture.point,
+                finish: stage == LumoWaterStage.rain),
+        ],
+        'Wasserkreislauf');
+  }
+
+  /// Same authored recordings as the main practice UI. A worked one- and
+  /// two-row example comes before the two independent questions.
+  factory LumoCallLesson.timesTable(int factor) {
+    RangeError.checkValueInInterval(factor, 1, 10, 'factor');
+    LumoCallBoard board(int rows) => LumoCallBoard.array(
+        rows: rows,
+        cols: factor,
+        focus: LumoCallFocus.group,
+        mode: LumoCallArrayMode.separateRows);
+    _Step practice(int rows) => _Step(
+        lines: [tableQuestion],
+        board: board(rows),
+        gesture: LumoCallGesture.ask,
+        expected: rows * factor,
+        choices: _cards(rows * factor));
+    final unit = factor == 1 ? 'Kugel' : 'Kugeln';
+    return LumoCallLesson._(
+        LumoCallLessonKind.timesTable,
+        '${factor}er-Reihe',
+        [
+          _Step(lines: [
+            'Eine Reihe mit $factor $unit. Einmal $factor ist $factor.'
+          ], board: board(1), gesture: LumoCallGesture.point),
+          _Step(lines: [
+            'Siehst du die beiden Reihen? Zweimal $factor ist dasselbe wie '
+                '$factor plus $factor. Zusammen sind es ${2 * factor}.'
+          ], board: board(2), gesture: LumoCallGesture.point),
+          practice(3),
+          practice(4),
+          _Step(
+              lines: ['Super! Das hast du toll gemacht!'],
+              board: board(4),
+              gesture: LumoCallGesture.cheer,
+              finish: true),
+        ],
+        '${factor}er-Reihe');
+  }
 
   factory LumoCallLesson.callExample({required bool times}) {
     const array = LumoCallBoard.array(rows: 2, cols: 4);
@@ -348,8 +460,8 @@ class LumoCallLesson {
           lines: [
             'Hier sind $a Gruppen. In jeder Gruppe liegen $b Plättchen. Wie viele Plättchen sind es zusammen?',
           ],
-          board: LumoCallBoard.array(
-              rows: a, cols: b, focus: LumoCallFocus.group),
+          board:
+              LumoCallBoard.array(rows: a, cols: b, focus: LumoCallFocus.group),
           gesture: LumoCallGesture.ask,
           expected: product,
           choices: _cards(product),
@@ -412,9 +524,9 @@ class LumoCallLesson {
   /// Silbenlektion für ein geprüftes Wort aus [knownWords].
   factory LumoCallLesson.syllables(String word, {String? task}) {
     final parts = syllablesOf(word)!;
-    final other = _words.entries
-        .firstWhere((e) => e.key.toLowerCase() != word.toLowerCase() &&
-            e.value.length != parts.length);
+    final other = _words.entries.firstWhere((e) =>
+        e.key.toLowerCase() != word.toLowerCase() &&
+        e.value.length != parts.length);
     LumoCallBoard b(List<String> p, int active) =>
         LumoCallBoard.syllables(parts: p, activePart: active);
     return LumoCallLesson._(
@@ -423,7 +535,11 @@ class LumoCallLesson {
       [
         for (var i = 0; i < parts.length; i++)
           _Step(
-            lines: [i == 0 ? 'Wir sprechen $word in Silben. ${parts[i]}.' : '${parts[i]}.'],
+            lines: [
+              i == 0
+                  ? 'Wir sprechen $word in Silben. ${parts[i]}.'
+                  : '${parts[i]}.'
+            ],
             board: b(parts, i),
             gesture: LumoCallGesture.point,
           ),
@@ -511,6 +627,10 @@ class LumoCallLesson {
   LumoCallTurn explainDifferently() {
     final s = _step;
     if (s.expected == null) return current();
+    if (kind == LumoCallLessonKind.timesTable) {
+      return explainWith(
+          _nextTableMode(_lastTableMode ?? LumoCallArrayMode.separateRows));
+    }
     final board = s.hintBoards.isEmpty
         ? s.board
         : s.hintBoards[_altUsed ? s.hintBoards.length - 1 : 0];
@@ -529,6 +649,8 @@ class LumoCallLesson {
     if (s.expected == null) return advance();
     if (value == s.expected) {
       _wrong = 0;
+      _altUsed = false;
+      _lastTableMode = null;
       final next = _steps[_cap(_index + 1, _steps.length - 1)];
       _index = _cap(_index + 1, _steps.length - 1);
       if (next.finish) _done = true;
@@ -536,6 +658,17 @@ class LumoCallLesson {
         'Genau richtig!',
         ...next.lines,
       ]);
+    }
+    if (kind == LumoCallLessonKind.timesTable) {
+      final factor = s.board.cols;
+      final suggested = value == factor || value == s.board.rows
+          ? LumoCallArrayMode.separateRows
+          : (value - s.expected!).abs() == factor
+              ? LumoCallArrayMode.buildFromKnown
+              : LumoCallArrayMode.skipCount;
+      final mode =
+          suggested == _lastTableMode ? _nextTableMode(suggested) : suggested;
+      return explainWith(mode, incorrect: true);
     }
     _wrong++;
     if (s.reveal.isEmpty && s.hints.isNotEmpty) _wrong = 1;
@@ -567,8 +700,51 @@ class LumoCallLesson {
       _done = true;
       return _turn(s);
     }
+    _wrong = 0;
+    _altUsed = false;
+    _lastTableMode = null;
     _index = _cap(_index + 1, _steps.length - 1);
     return current();
+  }
+
+  static LumoCallArrayMode _nextTableMode(LumoCallArrayMode previous) =>
+      switch (previous) {
+        LumoCallArrayMode.usual ||
+        LumoCallArrayMode.separateRows =>
+          LumoCallArrayMode.skipCount,
+        LumoCallArrayMode.skipCount => LumoCallArrayMode.buildFromKnown,
+        LumoCallArrayMode.buildFromKnown => LumoCallArrayMode.separateRows,
+      };
+
+  /// Every strategy leaves the same question open. A learner can switch
+  /// representations as often as needed without revealing the answer.
+  LumoCallTurn explainWith(LumoCallArrayMode mode, {bool incorrect = false}) {
+    final s = _step;
+    if (kind != LumoCallLessonKind.timesTable || s.expected == null) {
+      return explainDifferently();
+    }
+    final picked =
+        mode == LumoCallArrayMode.usual ? LumoCallArrayMode.separateRows : mode;
+    _lastTableMode = picked;
+    final line = switch (picked) {
+      LumoCallArrayMode.separateRows ||
+      LumoCallArrayMode.usual =>
+        'Zähle jede markierte Reihe genau einmal, von oben nach unten.',
+      LumoCallArrayMode.skipCount =>
+        'Schau auf die markierte Reihe. Zähle in gleich großen Schritten weiter.',
+      LumoCallArrayMode.buildFromKnown => 'Schau noch einmal genau hin.',
+    };
+    return LumoCallTurn(
+        lines: [line, tableQuestion],
+        board: LumoCallBoard.array(
+            rows: s.board.rows,
+            cols: s.board.cols,
+            mode: picked,
+            focus: LumoCallFocus.group),
+        gesture: LumoCallGesture.point,
+        choices: s.choices,
+        waiting: true,
+        correct: incorrect ? false : null);
   }
 
   static int _cap(int v, int max) => v > max ? max : v;
