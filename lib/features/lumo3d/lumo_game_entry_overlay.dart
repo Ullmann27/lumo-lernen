@@ -24,6 +24,7 @@ class LumoGameEntryArt {
         'skypost' => 'Lumos Sternenpost',
         'stars' => 'Lumo Sternenjagd',
         'escape' => 'Lumos Escape Room',
+        'expedition' => 'Lumo Weltall',
         _ => 'Lumo Spielewelt',
       };
 
@@ -36,6 +37,7 @@ class LumoGameEntryArt {
         'skypost' => 'assets/lumo_design/spielwelt/cover_skypost.jpg',
         'stars' => 'assets/lumo_design/icons/star_gold.png',
         'escape' => 'assets/lumo_design/spielwelt/cover_escape.jpg',
+        'expedition' => 'assets/lumo_design/bg/bg_learn.png',
         'puzzle' => 'assets/lumo_design/gameplay/puzzle.png',
         'rhythm' => 'assets/lumo_design/gameplay/rhythm.png',
         'treasure' => 'assets/lumo_design/gameplay/treasure.png',
@@ -59,6 +61,7 @@ class LumoGameEntryArt {
         'skypost' => '3D-FLUGABENTEUER',
         'stars' => '3D-STERNENJAGD',
         'escape' => '3D-RÄTSELABENTEUER',
+        'expedition' => '3D-ENTDECKUNGSREISE',
         'jump' => 'WOLKENINSELN',
         _ => 'SPIELWELT',
       };

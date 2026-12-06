@@ -8,8 +8,10 @@ import 'package:flutter/services.dart';
 
 import '../fox/lumo_animated_fox.dart';
 import 'baby_tutor_audio.dart';
+import 'board_rig.dart';
 import 'baby_tutor_motion.dart';
 import 'baby_tutor_stage.dart';
+import 'lumo_board_pointing.dart';
 
 class BabyTutorMesh {
   BabyTutorMesh._(this.xyz, this.faces, this.materials, this.morphs,
@@ -21,6 +23,7 @@ class BabyTutorMesh {
   int get vertexCount => xyz.length ~/ 3;
   final Float32List uvs;
   final String? texturePath;
+  BoardRig? rig;
   ui.Image? texture;
   ui.ImageShader? shader;
 
@@ -46,6 +49,14 @@ class BabyTutorMesh {
           } on Exception {
             /* The mesh's original per-face colors remain available. */
           }
+        }
+        try {
+          final skin=await BabyTutorMotion.load('motion');
+          if(skin.vertices==mesh.vertexCount&&skin.joints==27){
+            mesh.rig=BoardRig(skin,mesh.xyz,mesh.faces);
+          }
+        } on Exception {
+          // The authored poses remain available without the optional skin.
         }
         return mesh;
       });
@@ -152,6 +163,7 @@ class BabyTutorModelView extends StatefulWidget {
       this.act,
       this.replay = 0,
       this.fallback,
+      this.aim,
       this.closeUp = false})
       : assert(motionClip == null || act == null);
 
@@ -162,6 +174,7 @@ class BabyTutorModelView extends StatefulWidget {
   final TutorAct? act;
   final int replay;
   final Widget? fallback;
+  final LumoBoardAim? aim;
   final double height;
   final TutorLine line;
   final String mouth;
@@ -411,6 +424,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       if (_quiet) {
         _blend.value = 1;
       } else {
+        // Close gently between sentences, but reach short consonants in time.
+        _blend.duration=Duration(milliseconds:widget.mouth=='rest'?110:widget.mouth=='M'?48:72);
         _blend.forward(from: 0);
       }
     }
@@ -512,6 +527,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               fromPhase: _fromPhase,
                               cross: _cross,
                               entrance: _enter,
+                              aim: widget.aim,
                               walkShare: _walkShare),
                           child: const SizedBox.expand()));
                   if (widget.act == null) return figure;
@@ -552,6 +568,7 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.fromPhase = 0,
       this.cross = const AlwaysStoppedAnimation(1),
       this.entrance = const AlwaysStoppedAnimation(1),
+      this.aim,
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
@@ -572,6 +589,7 @@ class BabyTutorMeshPainter extends CustomPainter {
   /// place, after that he turns to the child.
   final Animation<double> entrance;
   final double walkShare;
+  final LumoBoardAim? aim;
 
   /// While walking, Lumo looks to the board on screen right.
   static const walkYaw = 1.2;
@@ -630,6 +648,9 @@ class BabyTutorMeshPainter extends CustomPainter {
         ? point.value
         : reach(motionClip, body.value) * cross.value +
             reach(fromClip, fromPhase) * (1 - cross.value);
+    // Look ahead of the paw and let the head follow. Both measures are
+    // continuous through the return gesture and respect the quiet pose.
+    final attention = pointing * (2 - pointing);
     final scale = stageScale(size, closeUp);
     var view = yaw, shift = 0.0;
     if (entrance.value < 1) {
@@ -643,20 +664,29 @@ class BabyTutorMeshPainter extends CustomPainter {
     }
     // The ten-frame is on screen right. Select the corresponding paw on
     // both front and rear camera views; free rotation never changes the task.
+    if (!quiet && closeUp && entrance.value >= 1) {
+      view += .09 * pointing * math.cos(view);
+    }
     final c = math.cos(view), s = math.sin(view);
     if (pointing > 0) {
-      final arm = c >= 0 ? 'pointRight' : 'pointLeft';
+      final right = (c >= 0) == (aim?.pointsRight ?? true);
+      final arm = right ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
-      if (mesh.morphs.containsKey(stops[1])) {
-        final t = pointing * 4;
-        final lower = t.floor(), upper = t.ceil();
-        if (lower > 0) morph(stops[lower], 1 - (t - lower));
-        if (upper != lower) morph(stops[upper], t - lower);
+      if(mesh.rig!=null){
+        mesh.rig!.pose(xyz, pointing, attention, right, pitch: aim?.pitch ?? 0);
+      }else if (mesh.morphs.containsKey(stops[1])) {
+        // A quartic Bézier through the authored paw poses keeps velocity
+        // continuous at quarter turns. The rest pose contributes no delta.
+        final t = pointing, u = 1 - t;
+        morph(stops[1], 4 * u * u * u * t);
+        morph(stops[2], 6 * u * u * t * t);
+        morph(stops[3], 4 * u * t * t * t);
+        morph(stops[4], t * t * t * t);
       } else {
         morph(arm, pointing);
       }
-      morph(c >= 0 ? 'gazeRight' : 'gazeLeft', .92 * pointing);
-      morph(c >= 0 ? 'turnRight' : 'turnLeft', .28 * pointing);
+      morph(right ? 'gazeRight' : 'gazeLeft', .94 * attention);
+      if(mesh.rig==null)morph(right ? 'turnRight' : 'turnLeft', .38 * attention);
     }
     if (line == TutorLine.right) {
       morph('smile', .84);
@@ -673,8 +703,8 @@ class BabyTutorMeshPainter extends CustomPainter {
       morph('weightShift', breathing * .32);
       morph(sway >= 0 ? 'tailSwayRight' : 'tailSwayLeft', sway.abs() * .48);
       morph('blink', math.max(0, 1 - (phase - .67).abs() / .03));
-      if (pointing == 0 && line != TutorLine.right) {
-        morph('nod', .10 + .08 * math.sin(phase * math.pi * 2));
+      if (line != TutorLine.right) {
+        morph('nod', (1 - attention) * (.10 + .08 * math.sin(phase * math.pi * 2)));
       }
       final arrived = blend.value;
       (mouthFrom ?? {if (previousMouth != 'rest') previousMouth: 1.0})
@@ -714,6 +744,7 @@ class BabyTutorMeshPainter extends CustomPainter {
     final indices = <int>[];
     final depth = Float32List(faces.length ~/ 4);
     for (var t = 0; t < faces.length; t += 4) {
+      if(pointing>.08 && (mesh.rig?.seams.contains(t)??false))continue;
       final a = faces[t], b = faces[t + 1], d = faces[t + 2];
       if ((sx[b] - sx[a]) * (sy[d] - sy[a]) -
               (sy[b] - sy[a]) * (sx[d] - sx[a]) >=
@@ -775,5 +806,6 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.mouthFrom != mouthFrom ||
       old.fromClip != fromClip ||
       old.fromPhase != fromPhase ||
+      old.aim != aim ||
       old.walkShare != walkShare;
 }

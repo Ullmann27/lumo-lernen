@@ -17,6 +17,7 @@ import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
 import '../../core/lumo_voice.dart';
+import '../../core/lumo_voice_clips.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/settings_repository.dart';
 import '../../domain/learning/learning_dna_engine.dart';
@@ -35,6 +36,8 @@ import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
 import 'parent_lock_card.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../tutoring/lumo_call_parent_sheet.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -548,6 +551,21 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 const SizedBox(height: 12),
                 const ParentLockCard(),
                 const SizedBox(height: 18),
+                FilledButton.icon(
+                  key: const ValueKey('lumo-call-parent-settings'),
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                  onPressed: () async {
+                    final owner =
+                        await widget.appState.captureLearningProfile();
+                    if (!context.mounted) return;
+                    await showLumoCallParentSheet(
+                        context, owner.studentId, LumoCallPolicyRepository());
+                  },
+                  icon: const Icon(Icons.support_agent_rounded),
+                  label: const Text('LUMO anrufen: Freigabe und Zeitlimit'),
+                ),
+                const SizedBox(height: 18),
                 _AppUpdateCard(
                   info: _updateInfo,
                   checking: _checkingUpdate,
@@ -745,14 +763,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       onChanged: (v) => _save(_settings.copyWith(voiceRate: v)),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
+                    if (LumoVoiceClips.website)
+                      const Text('Die deutsche Website-Stimme ist als Offline-Aufnahme verfügbar. Für neue Tafel- und Anrufsätze kannst du zusätzlich die lokale Ersatzstimme erlauben.')
+                    else const Text(
                         'Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
                         style: TextStyle(fontSize: 12)),
                     const SizedBox(height: 10),
                     _SwitchRow(
                       title: 'Neue Sätze offline vorlesen',
                       subtitle:
-                          'Neue Erklärungen direkt auf diesem Gerät vertonen. Kostenloser Sprachdienst ohne Internet, Mikrofon oder Übertragung an einen Sprachserver. Für das lokale Modell gelten die angezeigten Nutzungsbedingungen. Ohne Freigabe bleiben die mitgelieferten Lernaufnahmen verfügbar.',
+                          'Fehlt eine Aufnahme, darf die lokale Lumo-Frei-Stimme neue Tafel- oder Anrufsätze vorlesen. Dafür sind weder Internet noch Mikrofon nötig. Ohne Freigabe bleiben die Website-Aufnahmen unverändert verfügbar.',
                       value: _settings.localVoiceLicenseAccepted,
                       onChanged: _setLocalVoiceLicense,
                     ),
@@ -768,7 +788,13 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                           icon: const Icon(Icons.volume_up_rounded),
                           label: const Text('Stimme testen'),
                         ),
-                        OutlinedButton.icon(
+                        if (LumoVoiceClips.website)
+                          OutlinedButton.icon(
+                            onPressed: _settings.voiceEnabled ? () => LumoVoice.instance.speak('Eine Reihe mit 4 Kugeln. Einmal 4 ist 4.', style: VoiceStyle.explain) : null,
+                            icon: const Icon(Icons.auto_stories_rounded),
+                            label: const Text('Rechenhilfe anhören'),
+                          )
+                        else OutlinedButton.icon(
                           onPressed: _settings.voiceEnabled &&
                                   _settings.localVoiceLicenseAccepted
                               ? () => LumoVoice.instance.speak(
@@ -784,7 +810,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
+                    if (!LumoVoiceClips.website) Text(
                         'Aktuelle Stimme: Lumo Frei, lokal. Kein automatischer Wechsel zu Google Gemini oder zur Android-Systemstimme. Die bisherigen Sulafat-Originalaufnahmen bleiben unverändert erhalten.',
                         style: LumoTextStyles.caption
                             .copyWith(color: LumoVisualTokens.muted)),

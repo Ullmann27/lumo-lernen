@@ -1,0 +1,1129 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../app/app_state.dart';
+import '../../core/lumo_voice.dart';
+import '../../core/parent_lock.dart';
+import '../../core/lumo_speech_listener.dart';
+import '../../core/lumo_voice_clips.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_session.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_syllable_trial.dart';
+import '../../widgets/baby_tutor/lesson_presenter.dart';
+import '../../widgets/baby_tutor/lumo_board_pointing.dart';
+import '../../widgets/parent_lock_dialog.dart';
+import 'lumo_call_board_view.dart';
+import 'lumo_call_parent_sheet.dart';
+
+/// Einstieg „LUMO anrufen“. Mindestens 48 × 48 dp, verdeckt keine Aufgabe.
+class LumoCallButton extends StatelessWidget {
+  const LumoCallButton({
+    super.key,
+    required this.appState,
+    this.task,
+    this.compact = true,
+    this.captureSyllableTask,
+    this.adultSyllableVerifier,
+    this.voice,
+  });
+
+  final LumoAppState appState;
+
+  /// Aufgabe, die LUMO übernehmen soll, z. B. „7 plus 5“.
+  final String? task;
+  final bool compact;
+  final LumoCallSyllableTask? Function()? captureSyllableTask;
+  final LumoCallSyllableVerifier? adultSyllableVerifier;
+
+  final LumoVoice? voice;
+
+  void _open(BuildContext context) {
+    final checkedTask =
+        adultSyllableVerifier == null ? null : captureSyllableTask?.call();
+    Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) => LumoCallScreen(
+              appState: appState,
+              task: task,
+              syllableTask: checkedTask,
+              adultSyllableVerifier: adultSyllableVerifier,
+              voice: voice,
+            )));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const label = 'LUMO anrufen';
+    if (compact) {
+      return Tooltip(
+        message: label,
+        child: IconButton(
+          key: const ValueKey('lumo-call-open'),
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          onPressed: () => _open(context),
+          icon: const Icon(Icons.support_agent_rounded),
+          tooltip: label,
+        ),
+      );
+    }
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+      child: FilledButton.icon(
+        key: const ValueKey('lumo-call-open'),
+        onPressed: () => _open(context),
+        icon: const Icon(Icons.support_agent_rounded),
+        label: const Text(label),
+      ),
+    );
+  }
+}
+
+enum _Stage { gate, menu, call, ended }
+
+/// Gesprächsansicht mit animiertem LUMO, Tafel, Untertiteln und Auflegen.
+/// Es ist kein echter Telefonanruf; es braucht keine Kamera.
+class LumoCallScreen extends StatefulWidget {
+  const LumoCallScreen({
+    super.key,
+    required this.appState,
+    this.task,
+    this.voice,
+    this.speechListener,
+    this.repository,
+    this.syllableTask,
+    this.adultSyllableVerifier,
+    this.readVerifiedMinutes,
+  });
+
+  final LumoAppState appState;
+  final String? task;
+  final LumoVoice? voice;
+  final LumoSpeechListener? speechListener;
+  final LumoCallPolicyRepository? repository;
+  final LumoCallSyllableTask? syllableTask;
+  final LumoCallSyllableVerifier? adultSyllableVerifier;
+
+  /// Authenticated purchase-service seam. No local label, balance or parent
+  /// setting can create entitlement. The release has no provider until
+  /// receipt verification and server-authoritative metering are connected.
+  final Future<Duration?> Function(String profileId)? readVerifiedMinutes;
+
+  @override
+  State<LumoCallScreen> createState() => _LumoCallScreenState();
+}
+
+class _LumoCallScreenState extends State<LumoCallScreen>
+    with WidgetsBindingObserver {
+  late final _mic = widget.speechListener ?? LumoSpeechListener();
+  final _session = LumoCallSession();
+  final _text = TextEditingController();
+  final _report = LumoCallProductionReport();
+  late final LumoCallPolicyRepository _repo =
+      widget.repository ?? LumoCallPolicyRepository();
+  late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
+  late final int _generation;
+  String _student = '';
+
+  _Stage _stage = _Stage.gate;
+  LumoCallParentPolicy _policy = const LumoCallParentPolicy();
+  Duration _usedBefore = Duration.zero;
+  Duration _verifiedTime = Duration.zero;
+  Duration _elapsed = Duration.zero;
+  Duration _allowance = Duration.zero;
+  Timer? _timer;
+  Timer? _handsFreeTimer;
+  bool _handsFree = false;
+  int? _spokenQuestionTicket;
+  // A short quiet gap after our own audio, before opening the local mic.
+  // This is not a timeout for how long the learner may take to answer.
+  static const _turnHandoff = Duration(milliseconds: 450);
+  LumoCallLesson? _lesson;
+  LumoCallTurn? _turn;
+  LumoCallBoard _board = const LumoCallBoard.none();
+  LumoCallGesture _gesture = LumoCallGesture.listen;
+  String _subtitle = '';
+  String? _speaking;
+  String? _endReason;
+  int _beat = 0;
+  bool _loaded = false;
+  bool _spent = false;
+
+  bool get _isSyllableTrial =>
+      widget.syllableTask != null && widget.adultSyllableVerifier != null;
+  bool get _canAnswer =>
+      !_isSyllableTrial || _session.phase == LumoCallPhase.awaitingAnswer;
+
+  bool get _quiet =>
+      widget.appState.state.settings.reduceAnimations ||
+      widget.appState.state.settings.calmMode ||
+      MediaQuery.disableAnimationsOf(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _generation = widget.appState.profileGeneration;
+    WidgetsBinding.instance.addObserver(this);
+    widget.appState.addListener(_appChanged);
+    _mic.addListener(_micChanged);
+    _session.addListener(_rebuild);
+    unawaited(_loadPolicy());
+  }
+
+  void _micChanged() {
+    if (_mic.error != null && _session.phase == LumoCallPhase.listening) {
+      _session.interrupt();
+    }
+    _rebuild();
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  void _appChanged() {
+    if (widget.appState.profileGeneration != _generation) {
+      _end('Das Kinderprofil wurde gewechselt.');
+    }
+  }
+
+  Future<void> _loadPolicy() async {
+    if (_student.isEmpty) {
+      final owner = await widget.appState.captureLearningProfile();
+      _student = owner.studentId;
+    }
+    unawaited(LumoVoiceClips.ensureFreeLoaded());
+    final stored = await _repo.load(_student);
+    final policy = stored.approved && !await ParentLock.instance.refresh()
+        ? stored.copyWith(approved: false, micApproved: false)
+        : stored;
+    final used = await _repo.usedToday(_student);
+    Duration? verified;
+    try {
+      verified = _isSyllableTrial && widget.adultSyllableVerifier != null
+          ? const Duration(minutes: 10)
+          : await widget.readVerifiedMinutes?.call(_student);
+    } catch (_) {
+      // No successful verification means no paid call.
+    }
+    if (!mounted || _session.ended) return;
+    setState(() {
+      _policy = policy;
+      _usedBefore = used;
+      _verifiedTime = verified == null || verified.isNegative
+          ? Duration.zero
+          : verified;
+      _loaded = true;
+      _stage = _canStart ? _Stage.menu : _Stage.gate;
+    });
+    final task = widget.task;
+    if (_stage == _Stage.menu && _isSyllableTrial) {
+      _enterCall();
+      unawaited(_startSyllableTrial());
+    } else if (task != null && _stage == _Stage.menu) {
+      _enterCall();
+      _handleText(task);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) return;
+    if (_stage != _Stage.call || _session.ended) return;
+    _handsFree = false;
+    _stopVoice();
+    _session.onBackground();
+  }
+
+  void _scheduleHandsFree() {
+    _handsFreeTimer?.cancel();
+    final ticket = _spokenQuestionTicket;
+    if (!_handsFree || ticket == null || !_session.accepts(ticket) ||
+        !_policy.micApproved || _session.muted || _isSyllableTrial ||
+        _session.phase != LumoCallPhase.awaitingAnswer) return;
+    _handsFreeTimer = Timer(_turnHandoff, () {
+      if (!mounted || !_handsFree || !_session.accepts(ticket) ||
+          _session.phase != LumoCallPhase.awaitingAnswer) return;
+      unawaited(_listen(keepHandsFree: true));
+    });
+  }
+
+  void _setHandsFree(bool enabled) {
+    setState(() => _handsFree = enabled);
+    if (enabled) {
+      _scheduleHandsFree();
+    } else {
+      _handsFreeTimer?.cancel();
+      if (_session.phase == LumoCallPhase.listening) _interrupt();
+    }
+  }
+
+  Future<void> _listen({bool keepHandsFree = false}) async {
+    if (_isSyllableTrial ||
+        !_policy.micApproved ||
+        _stage != _Stage.call ||
+        _session.ended ||
+        _session.phase == LumoCallPhase.paused) {
+      return;
+    }
+    _interrupt(disarmHandsFree: !keepHandsFree);
+    final ticket = _session.begin();
+    var authorized = false;
+    try {
+      final renewed = await _repo.load(_student);
+      authorized = renewed.approved &&
+          renewed.micApproved &&
+          await ParentLock.instance.refresh();
+    } catch (_) {
+      // An unavailable permission check never opens the microphone.
+    }
+    if (!mounted || !_session.accepts(ticket)) return;
+    if (!authorized) {
+      setState(() {
+        _policy = _policy.copyWith(micApproved: false);
+        _handsFree = false;
+      });
+      return;
+    }
+    _session.moveTo(LumoCallPhase.listening);
+    void finish(String words) {
+      if (!mounted || !_session.accepts(ticket)) return;
+      _session.interrupt();
+      final transcript = words.trim();
+      // A deliberately started, finalized local microphone turn goes down
+      // the same guarded route as typing, without another tap or draft echo.
+      if (transcript.isNotEmpty) {
+        _handleText(transcript);
+      } else {
+        setState(() => _handsFree = false);
+      }
+    }
+
+    try {
+      await _mic.startListening(
+          onFinalResult: finish, onNoMatch: () => finish(''));
+      if (_mic.error != null) finish('');
+    } catch (_) {
+      if (mounted && _session.accepts(ticket)) {
+        finish('');
+        await _mic.cancel();
+      }
+    }
+  }
+
+  void _stopVoice() {
+    _handsFreeTimer?.cancel();
+    _spokenQuestionTicket = null;
+    unawaited(_mic.cancel());
+    _speaking = null;
+    unawaited(_voice.stop());
+  }
+
+  bool get _canStart =>
+      _verifiedTime > Duration.zero && _policy.canStart(_usedBefore);
+
+  Duration get _allowedTime {
+    final parentTime = _policy.allowanceFor(_usedBefore);
+    return parentTime < _verifiedTime ? parentTime : _verifiedTime;
+  }
+
+  void _startTimer() {
+    _allowance = _allowedTime;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) async {
+      if (_session.ended || _session.phase == LumoCallPhase.paused) return;
+      _elapsed += const Duration(seconds: 1);
+      if (_elapsed.inSeconds % 5 == 0) {
+        LumoCallParentPolicy fresh;
+        try {
+          fresh = await _repo.load(_student);
+          if (!await ParentLock.instance.refresh()) {
+            fresh = fresh.copyWith(approved: false);
+          }
+        } catch (_) {
+          if (mounted && !_session.ended) {
+            _end(
+                'Die Freigabe konnte nicht geprüft werden. Bitte erneut starten.');
+          }
+          return;
+        }
+        if (!mounted || _session.ended) return;
+        if (_policy.micApproved && !fresh.micApproved) {
+          _policy = fresh;
+          if (_session.phase != LumoCallPhase.paused) _interrupt();
+        }
+        if (!fresh.approved) {
+          _end('Die Eltern haben LUMO anrufen beendet.');
+          return;
+        }
+      }
+      if (_elapsed >= _allowance) {
+        _end('Die Zeit für heute ist um. Bis bald!');
+        return;
+      }
+      _rebuild();
+    });
+  }
+
+  void _enterCall() {
+    setState(() => _stage = _Stage.call);
+    _startTimer();
+  }
+
+  void _begin() {
+    if (!_canStart) return;
+    _enterCall();
+    _say([
+      'Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!',
+      'Ich bin eine digitale Lernfigur in der App, kein echter Anruf.',
+    ], gesture: LumoCallGesture.explain);
+  }
+
+  void _end(String reason) {
+    if (_session.ended) return;
+    _timer?.cancel();
+    _text.clear();
+    _stopVoice();
+    _session.hangUp();
+    if (!_spent && _elapsed > Duration.zero) {
+      _spent = true;
+      unawaited(_repo.addUsage(_student, _elapsed));
+    }
+    if (mounted) {
+      setState(() {
+        _stage = _Stage.ended;
+        _endReason = reason;
+        _speaking = null;
+      });
+    }
+  }
+
+  void _hangUp() => _end('Aufgelegt. Bis bald!');
+
+  Future<void> _startSyllableTrial() async {
+    final ticket = _session.begin();
+    _session.moveTo(LumoCallPhase.processing);
+    bool current() => mounted &&
+        _session.accepts(ticket) &&
+        widget.appState.profileGeneration == _generation;
+    LumoCallLesson? lesson;
+    try {
+      lesson = await widget.syllableTask!.prepare(
+          verify: widget.adultSyllableVerifier!, isCurrent: current);
+    } catch (_) {
+      // A failed or mismatched acknowledgement never starts another task.
+    }
+    if (!current()) return;
+    if (lesson == null) {
+      _say(['Diese Aufgabe konnte für den Test nicht bestätigt werden.']);
+    } else {
+      _startLesson(lesson);
+    }
+  }
+
+  void _startLesson(LumoCallLesson lesson) {
+    _lesson = lesson;
+    _present(lesson.current());
+  }
+
+  void _say(List<String> lines,
+      {LumoCallGesture gesture = LumoCallGesture.explain,
+      LumoCallBoard? board}) {
+    _present(
+        LumoCallTurn(lines: lines, gesture: gesture, board: board ?? _board));
+  }
+
+  void _present(LumoCallTurn turn) {
+    if (_session.ended) return;
+    _stopVoice();
+    final ticket = _session.begin();
+    _session.moveTo(LumoCallPhase.explaining);
+    setState(() {
+      _turn = turn;
+      _board = turn.board;
+      _gesture = turn.gesture;
+      _beat++;
+    });
+    unawaited(_speakAll(turn, ticket));
+  }
+
+  Future<void> _speakAll(LumoCallTurn turn, int ticket) async {
+    // Let navigation render immediately, but never start a turn against an
+    // unloaded catalog or revive a turn abandoned during the asset load.
+    if (LumoVoiceClips.freeCount == 0) {
+      await LumoVoiceClips.ensureFreeLoaded();
+    }
+    var questionSpoken = false;
+    for (final line in turn.lines) {
+      if (!mounted || !_session.accepts(ticket)) return;
+      setState(() {
+        _subtitle = line;
+      });
+      final settings = widget.appState.state.settings;
+      final hasClip = LumoVoiceClips.freeLessonSequence(line).isNotEmpty;
+      final allowLocal = settings.localVoiceLicenseAccepted;
+      final canSpeak =
+          !_session.muted && settings.voiceEnabled && (hasClip || allowLocal);
+      if (canSpeak) {
+        setState(() => _speaking = line);
+        final played = await _voice
+            .speakAndWaitCompleted(line,
+                style: VoiceStyle.explain,
+                speedFactor: _session.slow ? .8 : 1,
+                allowLocalLessonSpeech: allowLocal)
+            .catchError((Object _) => false);
+        if (!mounted || !_session.accepts(ticket)) return;
+        if (played) {
+          _report.recordSpoken();
+          questionSpoken = turn.waiting && line.trimRight().endsWith('?');
+        } else {
+          questionSpoken = false;
+          _report.recordMissing(line);
+          setState(() => _speaking = null);
+          await Future<void>.delayed(
+              Duration(milliseconds: 900 + 45 * line.length));
+        }
+        if (!mounted || !_session.accepts(ticket)) return;
+        setState(() => _speaking = null);
+      } else {
+        // Ohne Aufnahme: Text zeigen, Mund geschlossen, Satz melden.
+        questionSpoken = false;
+        if (!hasClip) _report.recordMissing(line);
+        final ms = 900 + line.length * (_session.slow ? 70 : 45);
+        await Future<void>.delayed(Duration(milliseconds: ms));
+        if (!mounted || !_session.accepts(ticket)) return;
+      }
+    }
+    if (!mounted || !_session.accepts(ticket)) return;
+    if (turn.finished) {
+      _session.moveTo(LumoCallPhase.ready);
+    } else {
+      _session.moveTo(
+          turn.waiting ? LumoCallPhase.awaitingAnswer : LumoCallPhase.ready);
+    }
+    if (questionSpoken) {
+      _spokenQuestionTicket = ticket;
+      _scheduleHandsFree();
+    }
+    if (mounted) setState(() {});
+  }
+
+  void _answer(int value) {
+    final lesson = _lesson;
+    if (lesson == null || _session.ended || !_canAnswer) return;
+    _session.moveTo(LumoCallPhase.processing);
+    _present(lesson.answer(value));
+  }
+
+  void _next() {
+    final lesson = _lesson;
+    if (lesson == null ||
+        _session.ended ||
+        _turn?.waiting == true ||
+        (_isSyllableTrial && _session.phase != LumoCallPhase.ready)) {
+      return;
+    }
+    _present(lesson.advance());
+  }
+
+  void _repeat() {
+    final lesson = _lesson;
+    if (lesson == null) {
+      final t = _turn;
+      if (t != null) _present(t);
+      return;
+    }
+    _present(lesson.repeat());
+  }
+
+  void _different([LumoCallArrayMode? mode]) {
+    final lesson = _lesson;
+    if (lesson == null) return _repeat();
+    _present(
+        mode == null ? lesson.explainDifferently() : lesson.explainWith(mode));
+  }
+
+  void _slower() {
+    _session.setSlow(!_session.slow);
+    _repeat();
+  }
+
+  void _mute() {
+    _session.setMuted(!_session.muted);
+    if (_session.muted) _interrupt();
+  }
+
+  void _interrupt({bool disarmHandsFree = true}) {
+    if (disarmHandsFree) _handsFree = false;
+    _stopVoice();
+    _session.interrupt();
+    final t = _turn;
+    if (t != null && t.waiting && !_session.ended) {
+      _session.moveTo(LumoCallPhase.awaitingAnswer);
+    }
+  }
+
+  Future<void> _submitText() async {
+    final raw = _text.text.trim();
+    if (raw.isEmpty) return;
+    if (_session.ended || _session.phase == LumoCallPhase.paused) return;
+    _text.clear();
+    _handleText(raw);
+  }
+
+  void _handleText(String raw) {
+    if (_session.ended) return;
+    final waiting = _turn?.waiting == true && _turn!.choices.isNotEmpty;
+    final intent =
+        const GuidedOfflineDialogue().interpret(raw, awaitingNumber: waiting);
+    switch (intent.kind) {
+      case LumoCallIntentKind.hangUp:
+        _hangUp();
+      case LumoCallIntentKind.interrupt:
+        _interrupt();
+      case LumoCallIntentKind.repeat:
+        _repeat();
+      case LumoCallIntentKind.slower:
+        _slower();
+      case LumoCallIntentKind.different:
+        _different(intent.arrayMode);
+      case LumoCallIntentKind.next:
+        _next();
+      case LumoCallIntentKind.safetyRedirect:
+        // Keep the active exercise recoverable, without reading any of the
+        // rejected input or framing it as a valid learning answer.
+        final last = _lesson?.repeat();
+        _present(LumoCallTurn(
+            lines: [intent.reply!],
+            board: _board,
+            gesture: LumoCallGesture.listen,
+            waiting: last?.waiting ?? false,
+            choices: last?.choices ?? const []));
+      case LumoCallIntentKind.mute:
+        if (!_session.muted) _mute();
+      case LumoCallIntentKind.unmute:
+        if (_session.muted) _mute();
+      case LumoCallIntentKind.startLesson:
+        if (!_isSyllableTrial) _startLesson(intent.lesson!);
+      case LumoCallIntentKind.answer:
+        _answer(intent.number!);
+      case LumoCallIntentKind.addingFactors:
+        final (a, b) = intent.factors!;
+        final help = _lesson?.respondToAddedFactors(a, b);
+        if (help != null) {
+          _present(help);
+        } else {
+          _present(LumoCallTurn(
+            lines: ['Meinst du die Aufgabe auf unserer Tafel? Wie hast du angefangen?'],
+            board: _board,
+            gesture: LumoCallGesture.ask,
+            waiting: waiting,
+            choices: _turn?.choices ?? const [],
+          ));
+        }
+      case LumoCallIntentKind.checkClaim:
+        if (_isSyllableTrial) return;
+        if (intent.claimCorrect == true) {
+          _say(['Genau richtig!'], gesture: LumoCallGesture.cheer);
+        } else if (intent.lesson != null) {
+          _startLesson(intent.lesson!);
+        } else {
+          _say(['Das war fast richtig. Probier nochmal!'],
+              gesture: LumoCallGesture.think);
+        }
+      case LumoCallIntentKind.unclear:
+      case LumoCallIntentKind.unknown:
+        if (_isSyllableTrial && !_canAnswer) return;
+        if (waiting && _lesson != null) {
+          final t = _lesson!.repeat();
+          _present(LumoCallTurn(
+              lines: [intent.reply ?? 'Welche Antwort meinst du?', ...t.lines],
+              board: t.board,
+              choices: t.choices,
+              waiting: true,
+              gesture: LumoCallGesture.ask));
+          return;
+        }
+        _say([
+          intent.reply ?? 'Das habe ich nicht verstanden. Sag es noch einmal.'
+        ], gesture: LumoCallGesture.ask);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _session.removeListener(_rebuild);
+    widget.appState.removeListener(_appChanged);
+    _timer?.cancel();
+    _handsFreeTimer?.cancel();
+    if (!_session.ended) {
+      _session.hangUp();
+      if (!_spent && _elapsed > Duration.zero) {
+        _spent = true;
+        unawaited(_repo.addUsage(_student, _elapsed));
+      }
+    }
+    unawaited(_voice.stop());
+    _mic.removeListener(_micChanged);
+    if (widget.speechListener == null) {
+      _mic.dispose();
+    } else {
+      unawaited(_mic.cancel());
+    }
+    _text.clear();
+    _session.dispose();
+    _text.dispose();
+    super.dispose();
+  }
+
+  String _mmss(Duration d) =>
+      '${d.inMinutes.toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final body = switch (_stage) {
+      _Stage.gate => _gate(),
+      _Stage.menu => _menu(),
+      _Stage.call => _call(),
+      _Stage.ended => _endedView(),
+    };
+    return PopScope(
+      canPop: true,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF14213D),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF14213D),
+          foregroundColor: Colors.white,
+          title: const Text('LUMO anrufen'),
+          actions: [
+            if (_stage == _Stage.call)
+              IconButton(
+                  tooltip: 'Gespräch beenden',
+                  onPressed: _hangUp,
+                  icon: const Icon(Icons.call_end, color: Colors.redAccent))
+          ],
+        ),
+        body: SafeArea(child: body),
+      ),
+    );
+  }
+
+  Widget _card(List<Widget> children) => Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children),
+          ),
+        ),
+      );
+
+  static const _white = TextStyle(
+      color: Colors.white,
+      fontSize: 18,
+      height: 1.4,
+      fontWeight: FontWeight.w700);
+
+  Widget _intro() => const Text(
+        'LUMO ist eine digitale Lernfigur in der App. Das ist kein echter '
+        'Telefonanruf, und du brauchst keine Kamera. Du kannst tippen, '
+        'Antwortkarten wählen oder – wenn deine Eltern es erlauben – '
+        'sprechen.',
+        style: _white,
+      );
+
+  bool _editingPolicy = false;
+  Future<void> _parentSettings() async {
+    if (_editingPolicy) return;
+    setState(() => _editingPolicy = true);
+    try {
+      final locked = await ParentLock.instance.refresh();
+      if (!mounted || _session.ended) return;
+      final allowed = locked
+          ? await ParentLockDialog.open(context)
+          : await ParentLockSetupDialog.show(context);
+      if (!allowed ||
+          !mounted ||
+          _session.ended ||
+          !ParentLock.instance.enabled) {
+        return;
+      }
+      await showLumoCallParentSheet(context, _student, _repo);
+      if (mounted && !_session.ended) await _loadPolicy();
+    } finally {
+      if (mounted) setState(() => _editingPolicy = false);
+    }
+  }
+
+  Widget _gate() {
+    if (!_loaded) return const Center(child: CircularProgressIndicator());
+    final left = _policy.remainingToday(_usedBefore);
+    final blockedByTime = _policy.approved && left == Duration.zero;
+    return _card([
+      _intro(),
+      const SizedBox(height: 16),
+      Text(
+          _verifiedTime <= Duration.zero
+              ? 'LUMO anrufen ist Premium. Für einen Anruf brauchen deine Eltern '
+                  'bestätigte Nachhilfeminuten und müssen den Anruf freigeben.'
+              : blockedByTime
+                  ? 'Die Zeit für heute ist aufgebraucht. Morgen geht es weiter.'
+                  : 'Deine Eltern müssen LUMO anrufen erst freigeben.',
+          key: const ValueKey('lumo-call-gate'),
+          style: _white),
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+        onPressed: _parentSettings,
+        icon: const Icon(Icons.lock_open_rounded),
+        label: const Text('Eltern: Einstellungen'),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
+        onPressed: () => Navigator.of(context).maybePop(),
+        child: const Text('Zurück zur Aufgabe',
+            style: TextStyle(color: Colors.white)),
+      ),
+    ]);
+  }
+
+  Widget _menu() {
+    final left = _allowedTime;
+    return _card([
+      _intro(),
+      const SizedBox(height: 12),
+      OutlinedButton(
+          onPressed: _parentSettings,
+          child: const Text('Eltern: Einstellungen', style: _white)),
+      Text(
+          'Heute noch ${_mmss(_policy.remainingToday(_usedBefore))} · '
+          'dieses Gespräch bis ${_mmss(left)}',
+          key: const ValueKey('lumo-call-remaining'),
+          style: _white),
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        key: const ValueKey('lumo-call-start'),
+        style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 64),
+            backgroundColor: const Color(0xFF2E7D32)),
+        onPressed: _editingPolicy ? null : _begin,
+        icon: const Icon(Icons.call_rounded),
+        label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
+      ),
+      const SizedBox(height: 12),
+      const Text(
+          'Danach kannst du eine Aufgabe wählen oder eine Rechenaufgabe tippen.',
+          style: _white),
+      const SizedBox(height: 12),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
+        onPressed: () => Navigator.of(context).maybePop(),
+        child: const Text('Zurück', style: TextStyle(color: Colors.white)),
+      ),
+    ]);
+  }
+
+  Widget _endedView() => _card([
+        Text(_endReason ?? 'Das Gespräch ist beendet.',
+            key: const ValueKey('lumo-call-ended'), style: _white),
+        const SizedBox(height: 16),
+        FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: const Text('Zurück zur Aufgabe'),
+        ),
+      ]);
+
+  Widget _presenter(double size) => LumoBoardPointerOrigin(
+      builder: (aim) => LessonPresenter(
+            size: size,
+            height: size,
+            voice: !_session.muted &&
+                    widget.appState.state.settings.voiceEnabled &&
+                    identical(_voice, LumoVoice.instance)
+                ? _voice
+                : null,
+            ownedText: () =>
+                _session.phase == LumoCallPhase.explaining ? _speaking : null,
+            beat: _beat,
+            groundedPraise: true,
+            loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
+            aim: aim,
+            quiet: _quiet || _session.phase == LumoCallPhase.paused,
+            pointing: _gesture == LumoCallGesture.point ||
+                (_session.phase == LumoCallPhase.explaining && aim != null),
+            listening: _session.phase == LumoCallPhase.listening ||
+                _session.phase == LumoCallPhase.awaitingAnswer,
+            thinking: _session.phase == LumoCallPhase.processing ||
+                _gesture == LumoCallGesture.think,
+            outcome: _gesture == LumoCallGesture.cheer ? true : null,
+          ));
+
+  Widget _call() {
+    final phase = _session.phase;
+    final turn = _turn;
+    final remaining = _allowance - _elapsed;
+    return LayoutBuilder(builder: (context, c) {
+      final wide = c.maxWidth >= 720;
+      final figure =
+          (wide ? c.maxHeight * .6 : c.maxHeight * .32).clamp(140.0, 360.0);
+      final stage = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(child: _presenter(figure)),
+          _status(phase, remaining),
+        ],
+      );
+      final work = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_lesson != null)
+            Text(_lesson!.title,
+                textAlign: TextAlign.center,
+                style: _white.copyWith(fontSize: 24)),
+          if (_board.kind != LumoCallBoardKind.none)
+            LumoCallBoardView(board: _board, quiet: _quiet),
+          const SizedBox(height: 10),
+          _subtitleCard(),
+          const SizedBox(height: 10),
+          if (phase == LumoCallPhase.paused)
+            FilledButton(
+              key: const ValueKey('lumo-call-resume'),
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+              onPressed: () {
+                if (_session.resume() && _turn != null && !_turn!.waiting) {
+                  _repeat();
+                }
+              },
+              child: const Text('Weiter'),
+            )
+          else ...[
+            if (turn != null && turn.waiting && turn.choices.isNotEmpty)
+              _answerCards(turn.choices)
+            else if (turn != null &&
+                !turn.waiting &&
+                !turn.finished &&
+                _lesson != null &&
+                phase == LumoCallPhase.ready)
+              FilledButton(
+                key: const ValueKey('lumo-call-next'),
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+                onPressed: _next,
+                child: const Text('Weiter'),
+              ),
+            if (!_isSyllableTrial &&
+                (_lesson == null || turn?.finished == true))
+              _starters(),
+            const SizedBox(height: 10),
+            if (_policy.micApproved && !_isSyllableTrial) ...[
+              SwitchListTile(
+                key: const ValueKey('lumo-call-hands-free'),
+                title: const Text('Freihändig antworten', style: _white),
+                subtitle: const Text(
+                  'Nur in diesem Gespräch. Das Mikrofon öffnet nach einer gesprochenen Frage.',
+                  style: TextStyle(color: Colors.white),
+                ),
+                value: _handsFree,
+                onChanged: _setHandsFree,
+              ),
+              FilledButton(
+                  onPressed: _mic.starting ||
+                          _mic.listening ||
+                          _mic.awaitingFinalResult
+                      ? _interrupt
+                      : _listen,
+                  child: Text(_mic.listening
+                      ? 'Aufnahme läuft · Abbrechen'
+                      : _mic.starting || _mic.awaitingFinalResult
+                          ? 'Abbrechen'
+                          : 'Sprechen')),
+              Text(
+                  _mic.error ??
+                      (_handsFree
+                          ? 'LUMO hört nach seiner Frage zu. Du kannst jederzeit abbrechen.'
+                          : 'Tippe auf Sprechen. Sobald du fertig bist, antwortet LUMO. Das Mikrofon bleibt danach aus.'),
+                  style: const TextStyle(color: Colors.white)),
+            ],
+            _textRow(),
+          ],
+          const SizedBox(height: 10),
+          if (phase != LumoCallPhase.paused) _controls(),
+        ],
+      );
+      final content = wide
+          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                  flex: 4,
+                  child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(12), child: stage)),
+              Expanded(
+                  flex: 5,
+                  child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(12), child: work)),
+            ])
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(12),
+              child: Column(children: [stage, const SizedBox(height: 8), work]),
+            );
+      return LumoBoardPointing(
+        quiet: _quiet || phase != LumoCallPhase.explaining,
+        // Let the actual paw and board highlight explain, not a ray from a
+        // fixed estimate of the paw's position.
+        drawGuideLine: false,
+        child: content,
+      );
+    });
+  }
+
+  Widget _status(LumoCallPhase phase, Duration remaining) {
+    final label = switch (phase) {
+      LumoCallPhase.ready => 'LUMO ist bereit',
+      LumoCallPhase.listening => 'LUMO hört zu',
+      LumoCallPhase.processing => 'LUMO denkt nach',
+      LumoCallPhase.explaining => 'LUMO erklärt',
+      LumoCallPhase.awaitingAnswer => 'LUMO wartet auf deine Antwort',
+      LumoCallPhase.paused => 'Pause',
+      LumoCallPhase.ended => 'Beendet',
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Text(
+          '$label · noch ${_mmss(remaining.isNegative ? Duration.zero : remaining)}'
+          '${_session.muted ? ' · stumm' : ''}',
+          key: const ValueKey('lumo-call-status'),
+          textAlign: TextAlign.center,
+          style: _white.copyWith(fontSize: 16)),
+    );
+  }
+
+  Widget _subtitleCard() => Semantics(
+        liveRegion: true,
+        child: Container(
+          key: const ValueKey('lumo-call-subtitle'),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+              color: Colors.white12, borderRadius: BorderRadius.circular(16)),
+          child: Text(_subtitle.isEmpty ? '…' : _subtitle, style: _white),
+        ),
+      );
+
+  Widget _answerCards(List<int> choices) => Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          for (final n in choices)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 88, minHeight: 64),
+              child: FilledButton(
+                key: ValueKey('lumo-call-answer-$n'),
+                onPressed:
+                    _session.phase == LumoCallPhase.processing || !_canAnswer
+                        ? null
+                        : () => _answer(n),
+                child: Text('$n', style: const TextStyle(fontSize: 28)),
+              ),
+            ),
+        ],
+      );
+
+  Widget _starters() => Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _starter('13 − 5',
+              () => _startLesson(LumoCallLesson.callExample(times: false))),
+          _starter('2 × 4',
+              () => _startLesson(LumoCallLesson.callExample(times: true))),
+          _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
+          _starter(
+              '3 × 4', () => _startLesson(LumoCallLesson.multiplication(3, 4))),
+          _starter(
+              'Fünferreihe', () => _startLesson(LumoCallLesson.timesTable(5))),
+          _starter('Silben: Banane',
+              () => _startLesson(LumoCallLesson.syllables('Banane'))),
+        ],
+      );
+
+  Widget _starter(String label, VoidCallback onTap) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: OutlinedButton(
+          onPressed: onTap,
+          child: Text(label, style: const TextStyle(color: Colors.white)),
+        ),
+      );
+
+  Widget _textRow() => Row(children: [
+        Expanded(
+          child: TextField(
+            key: const ValueKey('lumo-call-input'),
+            controller: _text,
+            style: const TextStyle(color: Colors.white),
+            textInputAction: TextInputAction.send,
+            onSubmitted: (_) => unawaited(_submitText()),
+            decoration: const InputDecoration(
+              hintText: 'Tippe z. B. 7 plus 5 oder deine Antwort',
+              hintStyle: TextStyle(color: Colors.white60),
+              border: OutlineInputBorder(),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton.filled(
+          constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+          onPressed: () => unawaited(_submitText()),
+          icon: const Icon(Icons.send_rounded),
+          tooltip: 'Senden',
+        ),
+      ]);
+
+  Widget _controls() {
+    ButtonStyle s() => OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        side: const BorderSide(color: Colors.white54));
+    Widget b(String label, IconData icon, VoidCallback onTap, {Key? key}) =>
+        OutlinedButton.icon(
+          key: key,
+          style: s(),
+          onPressed: onTap,
+          icon: Icon(icon, color: Colors.white),
+          label: Text(label, style: const TextStyle(color: Colors.white)),
+        );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        b('Pause', Icons.pause, () {
+          _handsFree = false;
+          _stopVoice();
+          _session.onBackground();
+        }),
+        b('Noch einmal', Icons.replay_rounded, _repeat),
+        b(_session.slow ? 'Normal' : 'Langsamer',
+            Icons.slow_motion_video_rounded, _slower),
+        b('Anders erklären', Icons.lightbulb_outline_rounded, _different),
+        b('Unterbrechen', Icons.pan_tool_rounded, _interrupt),
+        b(
+            _session.muted ? 'Ton an' : 'Stumm',
+            _session.muted ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+            _mute),
+        FilledButton.icon(
+          key: const ValueKey('lumo-call-hangup'),
+          style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 56),
+              backgroundColor: const Color(0xFFC62828)),
+          onPressed: _hangUp,
+          icon: const Icon(Icons.call_end_rounded),
+          label: const Text('Auflegen'),
+        ),
+      ],
+    );
+  }
+}

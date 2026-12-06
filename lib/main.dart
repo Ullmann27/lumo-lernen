@@ -10,6 +10,7 @@ import 'core/lumo_asset_paths.dart';
 import 'core/lumo_error_log.dart';
 import 'core/lumo_sound.dart';
 import 'core/lumo_voice.dart';
+import 'core/lumo_voice_clips.dart';
 import 'core/profile_repository.dart';
 import 'core/user_profile.dart';
 import 'features/companion/lumo_lottie.dart';
@@ -17,6 +18,7 @@ import 'features/onboarding/lumo_onboarding_holo_screen.dart';
 import 'widgets/fox/stage/lumo_actor_library.dart';
 
 Future<void> main() async {
+  LumoVoiceClips.useWebsiteVoice();
   WidgetsFlutterBinding.ensureInitialized();
 
   // Globaler Fehler-Logger: faengt jeden Widget-Crash ein, speichert die

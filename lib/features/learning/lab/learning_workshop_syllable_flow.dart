@@ -8,6 +8,7 @@ import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 import 'learning_workshop_catalog.dart';
+import 'lumo_syllable_magic_demo.dart';
 
 // ════════════════════════════════════════════════════════════════════════
 // A07 – Silben bauen als geführter, sanft animierter Lernablauf
@@ -539,6 +540,13 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                     size: 96,
                     semanticLabel: 'Bild: ${task.word}'),
               ),
+            ),
+          if (enabled)
+            LumoSyllableMagicDemo(
+              key: ValueKey(('syllable-demo', revealKey)),
+              word: example.word,
+              parts: example.syllables,
+              reduced: reduced,
             ),
           // Wortzeile: gelegte Silben mit Silbenbögen; Ziel für Ziehen.
           DragTarget<int>(

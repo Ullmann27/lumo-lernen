@@ -11,9 +11,12 @@ class TutorAct {
     this.speaking = false,
     this.pointing = false,
     this.writing = false,
+    this.listening = false,
+    this.thinking = false,
     this.mood = TutorMood.neutral,
     this.beat = 0,
     this.entrance = true,
+    this.groundedPraise = false,
   });
 
   /// Lumo's voice is audible.
@@ -24,6 +27,7 @@ class TutorAct {
 
   /// The chalk is writing.
   final bool writing;
+  final bool listening, thinking;
   final TutorMood mood;
 
   /// Changes with every new hint or step: Lumo starts a fresh gesture.
@@ -31,6 +35,9 @@ class TutorAct {
 
   /// Lumo walks in when the board appears.
   final bool entrance;
+
+  /// Use an approving nod rather than a full-body jump in close-up calls.
+  final bool groundedPraise;
 
   static const set = 'meshy_motion';
   static const idle = 'tafel_idle', walk = 'tafel_walk', wave = 'tafel_wave';
@@ -41,11 +48,15 @@ class TutorAct {
 
   /// A new scene begins when this changes. Speech alone does not restart a
   /// gesture: the movement under way ends first.
-  (bool, bool, TutorMood, int) get scene => (pointing, writing, mood, beat);
+  (bool, bool, bool, bool, TutorMood, int, bool) get scene =>
+      (pointing, writing, listening, thinking, mood, beat, groundedPraise);
 
   /// The movement for the [turn]-th gesture since the scene began.
   String clip(int turn) {
+    if (listening) return turn == 0 ? 'tafel_yes' : idle;
+    if (thinking) return turn == 0 ? 'tafel_think' : idle;
     if (mood == TutorMood.right) {
+      if (groundedPraise) return turn == 0 ? 'tafel_yes' : idle;
       return const ['tafel_hop', 'tafel_yes'].elementAtOrNull(turn) ??
           'tafel_sway';
     }
@@ -54,7 +65,15 @@ class TutorAct {
     }
     if (writing) return 'tafel_write';
     if (speaking) {
-      if (pointing) return turn.isEven ? 'tafel_show' : 'tafel_point';
+      if (pointing) {
+        const explanation = [
+          'tafel_show',
+          'tafel_point',
+          'tafel_talk',
+          'tafel_talk_open'
+        ];
+        return explanation[turn % explanation.length];
+      }
       return turn.isEven ? 'tafel_talk' : 'tafel_talk_open';
     }
     return pointing && turn == 0 ? 'tafel_show' : idle;
@@ -64,6 +83,8 @@ class TutorAct {
   (String, double) get still => switch (mood) {
         TutorMood.right => ('tafel_yes', .5),
         TutorMood.wrong => ('tafel_think', .35),
+        TutorMood.neutral when thinking => ('tafel_think', .35),
+        TutorMood.neutral when listening => (idle, 0),
         TutorMood.neutral when writing => ('tafel_write', .5),
         TutorMood.neutral when pointing => ('tafel_point', .5),
         TutorMood.neutral => (idle, 0),

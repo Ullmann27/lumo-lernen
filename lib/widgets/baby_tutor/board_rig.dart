@@ -1,0 +1,73 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'baby_tutor_motion.dart';
+
+/// Same bind-space pivots and skin groups as the website presenter.
+/// Rotate the forearm around the elbow before lifting the entire arm.
+/// Vertices on a rigid segment keep their distances throughout the arc.
+class BoardRig {
+  final _parts = List.generate(5, (_) => <(int, double)>[]);
+  final Set<int> seams = {};
+  BoardRig(BabyTutorMotion skin, Float32List rest, Int32List faces) {
+    final arm = Float32List(skin.vertices);
+    for (var i = 0; i < skin.vertices; i++) {
+      final weights = List<double>.filled(5, 0);
+      for (int k = i * 4; k < i * 4 + 4; k++) {
+        final j = skin.bytes[k], w = skin.bytes[skin.weightsOffset + k] / 255;
+        if (const {3, 4, 5, 17, 18, 19}.contains(j)) {
+          weights[0] += w;
+          if (j != 3) weights[1] += w;
+        }
+        if (const {6, 7, 8, 22, 23, 24}.contains(j)) {
+          weights[2] += w;
+          if (j != 6) weights[3] += w;
+        }
+        if (const {2, 20, 25}.contains(j)) weights[4] += w;
+      }
+      arm[i] = weights[0] + weights[2];
+      for (var k = 0; k < 5; k++) {
+        if (weights[k] > 0) _parts[k].add((3 * i, weights[k]));
+      }
+    }
+    for (int f = 0; f < faces.length; f += 4) {
+      final a = faces[f], b = faces[f + 1], c = faces[f + 2];
+      final y = (rest[3 * a + 1] + rest[3 * b + 1] + rest[3 * c + 1]) / 3;
+      if (y > .50 &&
+          y < .79 &&
+          math.max(arm[a], math.max(arm[b], arm[c])) -
+                  math.min(arm[a], math.min(arm[b], arm[c])) >
+              .24) {
+        seams.add(f);
+      }
+    }
+  }
+  void pose(Float32List p, double reach, double attention, bool right,
+      {double pitch = 0}) {
+    final side = right ? 1.0 : -1.0, arm = right ? 0 : 2;
+    final tilt = (pitch * 180 / math.pi).clamp(-33.0, 40.0);
+    _rotate(p, arm + 1, .325 * side, .755, right ? .29 : .24, -12 * reach, 0,
+        19 * side * reach);
+    _rotate(p, arm, .23 * side, .93, .25, -13 * reach, 0,
+        (69 - tilt) * side * reach);
+    _rotate(p, 4, 0, 1.15, .25, (1.5 + tilt * .23) * attention,
+        15 * side * attention, -2 * side * attention);
+  }
+
+  void _rotate(Float32List p, int part, double px, double py, double pz,
+      double x, double y, double z) {
+    const rad = math.pi / 180;
+    final cx = math.cos(x * rad),
+        sx = math.sin(x * rad),
+        cy = math.cos(y * rad),
+        sy = math.sin(y * rad),
+        cz = math.cos(z * rad),
+        sz = math.sin(z * rad);
+    for (final (i, w) in _parts[part]) {
+      final a = p[i] - px, b = p[i + 1] - py, c = p[i + 2] - pz;
+      final h = cx * b - sx * c, d = sx * b + cx * c, l = cy * a + sy * d;
+      p[i] += w * (cz * l - sz * h - a);
+      p[i + 1] += w * (sz * l + cz * h - b);
+      p[i + 2] += w * (cy * d - sy * a - c);
+    }
+  }
+}

@@ -102,7 +102,10 @@ void main() {
     final entry = find.byKey(const ValueKey('home-reading-comprehension'));
     await tester.scrollUntilVisible(entry, 240,
         scrollable: find.byType(Scrollable).first, maxScrolls: 60);
-    await tester.tap(entry);
+    await tester.ensureVisible(entry);
+    await tester.pump(const Duration(milliseconds: 650));
+    expect(entry.hitTestable(), findsOneWidget);
+    await tester.tap(entry.hitTestable());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     final story = find.text('Im Winter');
