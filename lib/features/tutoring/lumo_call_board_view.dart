@@ -9,10 +9,11 @@ import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 /// gerade zeigt.
 class LumoCallBoardView extends StatelessWidget {
   const LumoCallBoardView(
-      {super.key, required this.board, required this.quiet});
+      {super.key, required this.board, required this.quiet, this.onAction});
 
   final LumoCallBoard board;
   final bool quiet;
+  final ValueChanged<LumoCallBoardAction>? onAction;
 
   static const _blue = Color(0xFF4FC3F7);
   static const _orange = Color(0xFFFFB74D);
@@ -48,6 +49,10 @@ class LumoCallBoardView extends StatelessWidget {
       LumoCallBoardKind.subtract => _subtract(),
       LumoCallBoardKind.none => const SizedBox(height: 40),
       LumoCallBoardKind.bridgeTen => _bridge(),
+      LumoCallBoardKind.placeValueSum ||
+      LumoCallBoardKind.placeValueDifference =>
+        _placeValue(),
+      LumoCallBoardKind.division => _divide(),
       LumoCallBoardKind.groups || LumoCallBoardKind.array => _array(),
       LumoCallBoardKind.syllables => _syllables(),
       LumoCallBoardKind.waterCycle => _waterCycle(),
@@ -58,7 +63,13 @@ class LumoCallBoardView extends StatelessWidget {
       child: LumoTeachingBoardSurface(
         key: const ValueKey('lumo-call-board'),
         padding: const EdgeInsets.all(12),
-        child: Center(child: ExcludeSemantics(child: child)),
+        child: Center(
+          child: onAction != null &&
+                  (board.kind == LumoCallBoardKind.syllables ||
+                      board.kind == LumoCallBoardKind.waterCycle)
+              ? child
+              : ExcludeSemantics(child: child),
+        ),
       ),
     );
   }
@@ -67,8 +78,14 @@ class LumoCallBoardView extends StatelessWidget {
         LumoCallBoardKind.subtract => '13 minus 5. ${board.moved} weggenommen.',
         LumoCallBoardKind.none => 'Tafel leer',
         LumoCallBoardKind.bridgeTen =>
-          'Tafel: ${board.a} Plättchen im Zehnerfeld und ${board.b} daneben, '
+          '${board.a} plus ${board.b}. Tafel: ${board.a} Plättchen im Zehnerfeld und ${board.b} daneben, '
               '${board.moved} davon ins Zehnerfeld geschoben',
+        LumoCallBoardKind.placeValueSum =>
+          '${board.a} plus ${board.b}. ${board.moved} dazugelegt.',
+        LumoCallBoardKind.placeValueDifference =>
+          '${board.a} minus ${board.b}. ${board.moved} weggenommen.',
+        LumoCallBoardKind.division =>
+          '${board.a} geteilt durch ${board.rows}. ${board.moved} verteilt.',
         LumoCallBoardKind.groups ||
         LumoCallBoardKind.array =>
           'Tafel: ${board.rows} Reihen mit je ${board.cols} Plättchen',
@@ -79,14 +96,35 @@ class LumoCallBoardView extends StatelessWidget {
               '${LumoWaterStage.values[board.activePart].label}',
       };
 
+  Widget _pick(
+      Widget child, String key, String label, LumoCallBoardAction action) {
+    final select = onAction;
+    if (select == null) return child;
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        key: ValueKey(key),
+        onTap: () => select(action),
+        borderRadius: BorderRadius.circular(12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: ExcludeSemantics(child: child)),
+        ),
+      ),
+    );
+  }
+
   Widget _waterCycle() {
     Widget stage(LumoWaterStage item, IconData icon) {
       final active = board.activePart == item.index;
       final color = active ? _ring : _blue;
       final symbol = Icon(icon, size: 29, color: color);
-      return AnimatedContainer(
+      final tile = AnimatedContainer(
         duration: _d,
-        width: 106,
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         decoration: BoxDecoration(
           color: active ? Colors.white12 : Colors.transparent,
@@ -101,24 +139,157 @@ class LumoCallBoardView extends StatelessWidget {
               style: const TextStyle(color: Colors.white)),
         ]),
       );
+      return _pick(tile, 'lumo-call-water-${item.name}', item.label,
+          LumoCallBoardAction.water(item));
     }
+
+    Widget arrow(String transition, IconData direction) => Padding(
+          padding: const EdgeInsets.all(4),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(direction, color: _ring, size: 19),
+            Text(transition,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: _ring, fontSize: 11)),
+          ]),
+        );
 
     return Column(mainAxisSize: MainAxisSize.min, children: [
       const Text('Der Wasserkreislauf',
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
       const SizedBox(height: 10),
-      Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 6,
-          runSpacing: 8,
-          children: [
-            stage(LumoWaterStage.lake, Icons.water),
-            stage(LumoWaterStage.vapor, Icons.air),
-            stage(LumoWaterStage.cloud, Icons.cloud_outlined),
-            stage(LumoWaterStage.rain, Icons.water_drop_outlined),
-          ]),
+      Row(children: [
+        Expanded(child: stage(LumoWaterStage.lake, Icons.water)),
+        Expanded(child: arrow('Verdunsten', Icons.arrow_forward)),
+        Expanded(child: stage(LumoWaterStage.vapor, Icons.air)),
+      ]),
+      Row(children: [
+        const Spacer(flex: 2),
+        Expanded(
+            child: arrow('Abkühlen und Kondensieren', Icons.arrow_downward)),
+      ]),
+      Row(children: [
+        Expanded(child: stage(LumoWaterStage.rain, Icons.water_drop_outlined)),
+        Expanded(child: arrow('Niederschlag', Icons.arrow_back)),
+        Expanded(child: stage(LumoWaterStage.cloud, Icons.cloud_outlined)),
+      ]),
+      arrow('Wasser fließt zurück zum See', Icons.restart_alt),
     ]);
+  }
+
+  Widget _equation(String value) => Text(
+        value,
+        key: const ValueKey('lumo-call-equation'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+            color: Colors.white, fontWeight: FontWeight.w800, fontSize: 22),
+      );
+
+  Widget _rod(Color color, {Key? key}) => Container(
+        key: key,
+        margin: const EdgeInsets.all(3),
+        width: 82,
+        height: 13,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: Colors.white54),
+        ),
+        child: Row(children: [
+          for (var n = 0; n < 10; n++)
+            Expanded(
+              child: Container(
+                decoration: const BoxDecoration(
+                  border: Border(right: BorderSide(color: Colors.black26)),
+                ),
+              ),
+            ),
+        ]),
+      );
+
+  Widget _pile(String name, int count, Color color) {
+    final marks = <Widget>[
+      for (var i = 0; i < count ~/ 10; i++) _rod(color),
+      for (var i = 0; i < count % 10; i++) _tile(color, s: 16),
+    ];
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Text(name, style: const TextStyle(color: Colors.white)),
+      const SizedBox(height: 5),
+      Wrap(alignment: WrapAlignment.center, children: marks),
+    ]);
+  }
+
+  Widget _pileMotion(String id, int count, Widget child) => AnimatedSwitcher(
+        duration: _d,
+        // Keep exactly one semantic/pointing target during the transition.
+        layoutBuilder: (current, previous) => current ?? const SizedBox(),
+        transitionBuilder: (child, animation) => SlideTransition(
+          position: Tween(begin: const Offset(0, .16), end: Offset.zero)
+              .animate(animation),
+          child: FadeTransition(opacity: animation, child: child),
+        ),
+        child: KeyedSubtree(key: ValueKey('$id-$count'), child: child),
+      );
+
+  Widget _placeValue() {
+    final minus = board.kind == LumoCallBoardKind.placeValueDifference;
+    final left = minus ? board.a - board.moved : board.a + board.moved;
+    final right = minus ? board.moved : board.b - board.moved;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      _equation('${board.a} ${minus ? '−' : '+'} ${board.b}'),
+      LumoBoardPointerTarget(
+        child: _pileMotion('work', left,
+            _pile(minus ? 'Auf der Tafel' : 'Zusammengelegt', left, _blue)),
+      ),
+      const SizedBox(height: 8),
+      _pileMotion('other', right,
+          _pile(minus ? 'Weggenommen' : 'Noch daneben', right, _orange)),
+    ]);
+  }
+
+  Widget _divide() => Column(mainAxisSize: MainAxisSize.min, children: [
+        _equation('${board.a} ÷ ${board.rows}'),
+        if (board.moved < board.a)
+          _pileMotion('reserve', board.a - board.moved,
+              _pile('Noch zu verteilen', board.a - board.moved, _orange)),
+        const SizedBox(height: 8),
+        Wrap(
+          key: const ValueKey('lumo-call-division-groups'),
+          alignment: WrapAlignment.center,
+          spacing: 5,
+          runSpacing: 5,
+          children: [
+            for (var group = 0; group < board.rows; group++)
+              _divisionBowl(group),
+          ],
+        ),
+      ]);
+
+  Widget _divisionBowl(int group) {
+    final count =
+        board.moved ~/ board.rows + (group < board.moved % board.rows ? 1 : 0);
+    final bowl = Container(
+      key: ValueKey('lumo-call-bowl-$group'),
+      width: 76,
+      constraints: const BoxConstraints(minHeight: 42),
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Colors.white12,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _palette[group % _palette.length]),
+      ),
+      child: _pileMotion(
+          'bowl-$group',
+          count,
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              for (var i = 0; i < count; i++)
+                _tile(_palette[group % _palette.length], s: 10),
+            ],
+          )),
+    );
+    return group == 0 ? LumoBoardPointerTarget(child: bowl) : bowl;
   }
 
   Widget _subtract() => FittedBox(
@@ -177,11 +348,16 @@ class LumoCallBoardView extends StatelessWidget {
     }
     final rest = board.b - board.moved;
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(
-        width: 5 * 36.0,
-        child:
-            Wrap(key: const ValueKey('lumo-call-ten-frame'), children: tiles),
-      ),
+      _equation('${board.a} + ${board.b}'),
+      if (inFrame == 10)
+        _pileMotion('ten', inFrame,
+            _rod(_green, key: const ValueKey('lumo-call-ten-rod')))
+      else
+        SizedBox(
+          width: 5 * 36.0,
+          child:
+              Wrap(key: const ValueKey('lumo-call-ten-frame'), children: tiles),
+        ),
       const SizedBox(height: 10),
       Wrap(
         alignment: WrapAlignment.center,
@@ -233,6 +409,7 @@ class LumoCallBoardView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          _equation('${board.rows} × ${board.cols}'),
           if (title != null) ...[
             Text(title,
                 textAlign: TextAlign.center,
@@ -301,7 +478,8 @@ class LumoCallBoardView extends StatelessWidget {
                     color: i == board.activePart ? _ring : Colors.white24,
                     width: i == board.activePart ? 4 : 1.5),
               ),
-              child: _syllableText(i),
+              child: _pick(_syllableText(i), 'lumo-call-syllable-$i',
+                  board.parts[i], LumoCallBoardAction.syllable(i)),
             ),
         ],
       );

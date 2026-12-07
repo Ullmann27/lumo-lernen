@@ -179,9 +179,153 @@ void main() {
       final i = d.interpret('sieben plus fünf');
       expect(i.kind, LumoCallIntentKind.startLesson);
       expect(i.lesson!.kind, LumoCallLessonKind.bridgeTen);
-      expect(d.interpret('3 x 4').kind, LumoCallIntentKind.unclear);
+      expect(
+          d.interpret('3 x 4').lesson!.kind, LumoCallLessonKind.multiplication);
       expect(d.interpret('3 mal 4').lesson!.kind,
           LumoCallLessonKind.multiplication);
+    });
+
+    test('bindet freie Aufgaben und lehnt Teiltreffer ab', () {
+      for (final (words, label, kind) in [
+        (
+          'Bitte vierzehn plus acht erklären.',
+          '14 plus 8',
+          LumoCallLessonKind.placeValue
+        ),
+        (
+          'Rechne achtundzwanzig minus neun.',
+          '28 minus 9',
+          LumoCallLessonKind.placeValue
+        ),
+        ('Was sind fünf × vier?', '5 mal 4', LumoCallLessonKind.multiplication),
+        (
+          'Verteile achtzehn auf drei Gruppen.',
+          '18 geteilt durch 3',
+          LumoCallLessonKind.division
+        ),
+        ('Rechne 18 : 3.', '18 geteilt durch 3', LumoCallLessonKind.division),
+        ('18/3', '18 geteilt durch 3', LumoCallLessonKind.division),
+        ('12 ÷ 4', '12 geteilt durch 4', LumoCallLessonKind.division),
+      ]) {
+        final intent = d.interpret(words);
+        expect(intent.kind, LumoCallIntentKind.startLesson, reason: words);
+        expect(intent.lesson?.originalTask, label);
+        expect(intent.lesson?.kind, kind);
+      }
+      for (final input in [
+        '8 + 7 − 2',
+        'zwei plus drei oder vier plus fünf',
+        '2,5 plus 1',
+        '-4 plus 5',
+        '18 : 0',
+        '18 : 5',
+        '200 plus 5',
+      ]) {
+        final invalid = d.interpret(input);
+        expect(invalid.lesson, isNull, reason: input);
+        expect(invalid.reply, isNotEmpty, reason: input);
+      }
+      expect(d.interpret('18 geteilt durch 3 ist 6').claimCorrect, isTrue);
+      expect(d.interpret('18 geteilt durch 3 ist 5').claimCorrect, isFalse);
+    });
+
+    test('Rückfragen binden nur die fehlende Zahl oder Operation', () {
+      final missing = d.interpret('Ich möchte 18 geteilt rechnen.');
+      expect(missing.pending, isNotNull);
+      final other = d.interpret('Was ist 4 plus 3?', pending: missing.pending);
+      expect(other.lesson?.originalTask, '4 plus 3');
+      expect(
+          d
+              .interpret('durch drei', pending: missing.pending)
+              .lesson
+              ?.originalTask,
+          '18 geteilt durch 3');
+      final pair = d.interpret('Rechne bitte acht und sieben.');
+      expect(pair.pending, isNotNull);
+      expect(d.interpret('minus', pending: pair.pending).lesson?.originalTask,
+          '8 minus 7');
+      expect(d.interpret('minus').lesson, isNull);
+    });
+
+    test('prüft Tafeldaten und wartet beim Verteilen auf eigene Antworten', () {
+      expect(() => LumoCallBoard.division(a: 17, rows: 3, moved: 0),
+          throwsArgumentError);
+      expect(() => LumoCallBoard.division(a: 18, rows: 3, moved: 19),
+          throwsRangeError);
+      expect(
+          () => LumoCallBoard.placeValue(a: 8, b: 7, moved: 8, subtract: false),
+          throwsRangeError);
+      final lesson = d.interpret('18 geteilt durch 3').lesson!;
+      final start = lesson.current();
+      expect((start.board.a, start.board.rows, start.board.moved), (18, 3, 0));
+      expect(start.waiting, isTrue);
+      final incorrect = lesson.answer(2);
+      expect(incorrect.correct, isFalse);
+      expect(incorrect.board.moved, 0);
+      expect(lesson.answer(3).board.moved, 3);
+      final all = lesson.answer(1);
+      expect(all.board.moved, 18);
+      expect(all.lines.last, contains('einer Gruppe'));
+      expect(all.waiting, isTrue);
+      expect(lesson.answer(6).correct, isTrue);
+    });
+
+    test(
+        'Fachwechsel und geprüfte Tafelaktionen bleiben an der aktuellen Sache',
+        () {
+      final what = d.interpret('Wie viele Silben hat das Wort?');
+      expect(what.pending, isA<LumoCallSyllablePrompt>());
+      final language =
+          d.interpret('Regenschirm', pending: what.pending).lesson!;
+      final before = language.current();
+      expect(before.board.parts, ['Re', 'gen', 'schirm']);
+      expect(
+          language.applyBoardAction(
+              before.board, const LumoCallBoardAction.syllable(-1)),
+          isNull);
+      expect(
+          language.applyBoardAction(
+              before.board, const LumoCallBoardAction.syllable(3)),
+          isNull);
+      expect(
+          language.applyBoardAction(
+              before.board, LumoCallBoardAction.water(LumoWaterStage.lake)),
+          isNull);
+      final selected = language.applyBoardAction(
+          before.board, const LumoCallBoardAction.syllable(1))!;
+      expect(selected.board.activePart, 1);
+      expect(selected.waiting, isTrue);
+      expect(
+          d
+              .interpret('Ich höre zwei Silben', currentBoard: selected.board)
+              .number,
+          2);
+      expect(language.answer(2).correct, isFalse);
+
+      final science = d
+          .interpret('Wie kommt das Wasser in die Wolken?',
+              currentBoard: selected.board)
+          .lesson!;
+      final stage = science.current();
+      expect(stage.board.activePart, LumoWaterStage.vapor.index);
+      expect(
+          science.applyBoardAction(
+              stage.board, const LumoCallBoardAction.syllable(0)),
+          isNull);
+      final misconception = d.interpret('Die Wolke saugt Wasser hoch.',
+          currentBoard: stage.board);
+      expect(misconception.kind, LumoCallIntentKind.boardAction);
+      final feedback =
+          science.applyBoardAction(stage.board, misconception.boardAction!)!;
+      expect(feedback.board.activePart, LumoWaterStage.lake.index);
+      expect(feedback.lines.first, contains('saugt das Wasser nicht'));
+      expect(feedback.waiting, isTrue);
+      expect(
+          d
+              .interpret('Die Sonne erwärmt es.', currentBoard: feedback.board)
+              .boardAction
+              ?.index,
+          LumoWaterStage.lake.index);
     });
 
     test('rechnet Behauptungen lokal nach', () {

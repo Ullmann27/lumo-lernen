@@ -11,7 +11,9 @@ import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
 import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_call_internal_premium.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_offline_preview.dart';
 import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_mesh.dart';
 import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_motion.dart';
@@ -31,6 +33,165 @@ void main() {
           contains('tafel_show'));
     });
   }
+
+  const internalBuild = bool.fromEnvironment('LUMO_INTERNAL_PREMIUM_TEST') &&
+      bool.fromEnvironment('LUMO_SIDE_BY_SIDE');
+  testWidgets('privater Anruf ab Hauptmenü bindet wechselnde Aufgaben lokal',
+      (t) async {
+    await t.binding.setSurfaceSize(const Size(412, 980));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final app = LumoAppState();
+    addTearDown(app.dispose);
+    app.updateSettings(app.state.settings.copyWith(
+      voiceEnabled: false,
+      autoReadEnabled: false,
+      reduceAnimations: true,
+    ));
+    final premium = LumoCallInternalPremium.forBuild()!;
+    final repo = LumoCallPolicyRepository(internalTest: true);
+    await t.runAsync(() async {
+      await ParentLock.instance.enable('4826');
+      final owner = await app.captureLearningProfile();
+      await premium.simulatePurchase(owner.studentId);
+      await repo.save(
+          owner.studentId,
+          const LumoCallParentPolicy(
+            approved: true,
+            micApproved: false,
+            externalProcessingApproved: false,
+          ));
+      await LumoVoiceClips.ensureFreeLoaded();
+    });
+    await t.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: HomeContent(
+      appState: app,
+      onSection: (_) {},
+      drawBackground: false,
+    ))));
+    await t.pump(const Duration(milliseconds: 400));
+    Future<void> tap(Finder target) async {
+      await t.ensureVisible(target);
+      await t.pump();
+      expect(target.hitTestable(), findsOneWidget);
+      await t.tap(target);
+      await t.pump(const Duration(milliseconds: 450));
+      await t.pump();
+    }
+
+    await tap(find.byKey(const ValueKey('home-register-call')));
+    expect(find.byType(LumoCallScreen), findsOneWidget);
+    final start = find.byKey(const ValueKey('lumo-call-start'));
+    for (var frame = 0; frame < 12 && start.evaluate().isEmpty; frame++) {
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump(const Duration(milliseconds: 120));
+    }
+    expect(start, findsOneWidget,
+        reason: (t
+                .widgetList<Text>(find.byType(Text))
+                .map((text) => text.data)
+                .whereType<String>()
+                .toList())
+            .toString());
+    await tap(start);
+    expect(find.text('Sprechen'), findsNothing);
+    expect(find.byKey(const ValueKey('lumo-call-openai-test')), findsNothing);
+    final input = find.byKey(const ValueKey('lumo-call-input'));
+    final boardView = find.byType(LumoCallBoardView);
+    LumoCallBoard board() => t.widget<LumoCallBoardView>(boardView).board;
+    Future<void> say(String inputText) async {
+      await t.ensureVisible(input);
+      await t.pump();
+      await t.enterText(input, inputText);
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await t.pump();
+      t.testTextInput.hide();
+      await t.pump(const Duration(seconds: 9));
+      await t.pump();
+    }
+
+    await say('Kannst du mir acht plus sieben erklären?');
+    expect(find.text('8 + 7'), findsOneWidget);
+    expect((board().kind, board().a, board().b, board().moved),
+        (LumoCallBoardKind.bridgeTen, 8, 7, 0));
+    await say('zwei');
+    expect(board().moved, 2);
+    expect(find.byKey(const ValueKey('lumo-call-ten-rod')), findsOneWidget);
+
+    await say('Ich habe eine Frage: Wie viel ist fünf mal vier?');
+    expect(find.text('5 × 4'), findsOneWidget);
+    expect((board().rows, board().cols), (5, 4));
+    await say('Ich rechne fünf plus vier');
+    expect(board().arrayMode, LumoCallArrayMode.separateRows);
+    expect((board().rows, board().cols), (5, 4));
+    await say('neun');
+    expect((board().rows, board().cols), (5, 4));
+    await say('zwanzig');
+    expect(board().rotated, isTrue);
+
+    await say('Ich möchte achtzehn geteilt rechnen.');
+    expect(
+        find.text('Welche zweite Zahl gehört zur Rechnung?'), findsOneWidget);
+    await say('durch drei');
+    expect(find.text('18 ÷ 3'), findsOneWidget);
+    expect((board().a, board().rows, board().moved), (18, 3, 0));
+    await say('drei');
+    expect(board().moved, 3);
+    await say('eins');
+    expect(board().moved, 18);
+    expect(find.byKey(const ValueKey('lumo-call-division-groups')),
+        findsOneWidget);
+    await say('sechs');
+    expect(board().moved, 18);
+
+    await say('Rechne bitte achtundzwanzig minus neun.');
+    expect(find.text('28 − 9'), findsOneWidget);
+    expect((board().a, board().b), (28, 9));
+    await tap(find.byKey(const ValueKey('lumo-call-next')));
+    expect(board().moved, 8);
+    await say('eins');
+    expect(board().moved, 9);
+    await say('8 + 7 oder 5 mal 4');
+    expect(find.textContaining('Welche einzelne Aufgabe'), findsOneWidget);
+    expect((board().a, board().b), (28, 9));
+    expect(find.byKey(const ValueKey('lumo-call-openai-test')), findsNothing);
+    await say('Wie viele Silben hat das Wort?');
+    expect(
+        find.text('Welches Wort soll ich in Silben zeigen?'), findsOneWidget);
+    expect((board().a, board().b), (28, 9));
+    await say('Regenschirm');
+    expect(board().kind, LumoCallBoardKind.syllables);
+    expect(board().parts, ['Re', 'gen', 'schirm']);
+    final syllable = find.byKey(const ValueKey('lumo-call-syllable-1'));
+    expect(t.getSize(syllable).shortestSide, greaterThanOrEqualTo(48));
+    await tap(syllable);
+    expect(board().activePart, 1);
+    await say('Ich höre zwei Silben');
+    expect(find.textContaining('Klatsche einmal'), findsOneWidget);
+    expect(board().parts, ['Re', 'gen', 'schirm']);
+
+    await say('Wie kommt Wasser in die Wolken?');
+    expect((board().kind, board().activePart),
+        (LumoCallBoardKind.waterCycle, LumoWaterStage.vapor.index));
+    expect(find.text('Verdunsten'), findsOneWidget);
+    expect(find.text('Abkühlen und Kondensieren'), findsOneWidget);
+    await say('Ich dachte, die Wolke saugt das Wasser hoch.');
+    expect(board().activePart, LumoWaterStage.lake.index);
+    expect(find.text('Was erwärmt das Wasser im See?'), findsOneWidget);
+    await say('Die Sonne erwärmt das Wasser.');
+    expect(board().activePart, LumoWaterStage.lake.index);
+    expect(find.textContaining('Wasser verdunstet'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('lumo-call-water-rain')));
+    expect(board().activePart, LumoWaterStage.rain.index);
+    expect(find.text('Wasser fließt zurück zum See'), findsOneWidget);
+    expect(find.byKey(const ValueKey('lumo-call-openai-test')), findsNothing);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox.shrink());
+    // Allow the interrupted text display delay to expire after disposal.
+    await t.pump(const Duration(seconds: 12));
+  },
+      variant: const TargetPlatformVariant({TargetPlatform.android}),
+      skip: !internalBuild);
 
   for (final (width, scale) in [(320.0, 2.0), (412.0, 1.0), (720.0, 1.0)]) {
     testWidgets(

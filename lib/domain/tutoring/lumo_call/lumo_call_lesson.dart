@@ -10,6 +10,9 @@ enum LumoCallBoardKind {
   subtract,
   none,
   bridgeTen,
+  placeValueSum,
+  placeValueDifference,
+  division,
   groups,
   array,
   syllables,
@@ -26,6 +29,22 @@ enum LumoWaterStage {
 
   const LumoWaterStage(this.label);
   final String label;
+}
+
+enum LumoCallBoardActionKind { syllable, waterStage }
+
+/// Nur geprüfte Tafelaktionen, weder Rohtext noch ausführbarer Code.
+class LumoCallBoardAction {
+  const LumoCallBoardAction.syllable(this.index)
+      : kind = LumoCallBoardActionKind.syllable,
+        correctSuction = false;
+  LumoCallBoardAction.water(LumoWaterStage stage, {this.correctSuction = false})
+      : kind = LumoCallBoardActionKind.waterStage,
+        index = stage.index;
+
+  final LumoCallBoardActionKind kind;
+  final int index;
+  final bool correctSuction;
 }
 
 /// Unveränderlicher Tafelzustand. Er enthält nur Daten; die Darstellung
@@ -68,6 +87,46 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         _arrayMode = LumoCallArrayMode.usual;
+
+  LumoCallBoard.placeValue({
+    required this.a,
+    required this.b,
+    required this.moved,
+    required bool subtract,
+  })  : kind = subtract
+            ? LumoCallBoardKind.placeValueDifference
+            : LumoCallBoardKind.placeValueSum,
+        rows = 0,
+        cols = 0,
+        rotated = false,
+        parts = const [],
+        activePart = -1,
+        focus = LumoCallFocus.moved,
+        _arrayMode = LumoCallArrayMode.usual {
+    RangeError.checkValueInInterval(a, 0, 100, 'a');
+    RangeError.checkValueInInterval(b, 0, subtract ? a : 100 - a, 'b');
+    RangeError.checkValueInInterval(moved, 0, b, 'moved');
+  }
+
+  /// [a] Plättchen werden reihum auf [rows] Gruppen verteilt. [moved]
+  /// ist die Zahl der bereits verteilten Plättchen, nicht der Quotient.
+  LumoCallBoard.division({
+    required this.a,
+    required this.rows,
+    required this.moved,
+  })  : kind = LumoCallBoardKind.division,
+        b = rows,
+        cols = 0,
+        rotated = false,
+        parts = const [],
+        activePart = -1,
+        focus = LumoCallFocus.group,
+        _arrayMode = LumoCallArrayMode.usual {
+    RangeError.checkValueInInterval(rows, 1, 10, 'rows');
+    RangeError.checkValueInInterval(a, rows, 10 * rows, 'a');
+    if (a % rows != 0) throw ArgumentError('Unvollständige Gruppen');
+    RangeError.checkValueInInterval(moved, 0, a, 'moved');
+  }
 
   /// [rows] Gruppen mit je [cols] Plättchen; [rotated] zeigt das gedrehte Feld.
   const LumoCallBoard.array(
@@ -151,6 +210,8 @@ class LumoCallTurn {
 
 enum LumoCallLessonKind {
   bridgeTen,
+  placeValue,
+  division,
   multiplication,
   timesTable,
   syllables,
@@ -198,30 +259,33 @@ class LumoCallLesson {
 
   static const tableQuestion = 'Wie viele Kugeln habe ich jetzt zusammen?';
 
-  factory LumoCallLesson.waterCycle() {
-    const lines = {
-      LumoWaterStage.lake:
-          'Schau auf den See. Wenn Wasser verdunstet, gelangt es als unsichtbarer Wasserdampf in die Luft.',
-      LumoWaterStage.vapor:
-          'Hier ist Wasserdampf in der Luft. Kühlt die Luft ab, können winzige Wassertröpfchen entstehen.',
-      LumoWaterStage.cloud:
-          'Schau auf die Wolke. Kleine Tröpfchen können zusammenstoßen und zu größeren Tropfen werden.',
-      LumoWaterStage.rain:
-          'Hier fällt Niederschlag. Ein Teil des Wassers fließt über Bäche und Flüsse zurück in einen See.',
-    };
-    return LumoCallLesson._(
+  static const _waterLines = {
+    LumoWaterStage.lake:
+        'Schau auf den See. Wenn Wasser verdunstet, gelangt es als unsichtbarer Wasserdampf in die Luft.',
+    LumoWaterStage.vapor:
+        'Hier ist Wasserdampf in der Luft. Kühlt die Luft ab, können winzige Wassertröpfchen entstehen.',
+    LumoWaterStage.cloud:
+        'Schau auf die Wolke. Kleine Tröpfchen können zusammenstoßen und zu größeren Tropfen werden.',
+    LumoWaterStage.rain:
+        'Hier fällt Niederschlag. Ein Teil des Wassers fließt über Bäche und Flüsse zurück in einen See.',
+  };
+
+  factory LumoCallLesson.waterCycle(
+          {LumoWaterStage start = LumoWaterStage.lake}) =>
+      LumoCallLesson._(
         LumoCallLessonKind.waterCycle,
         'Wasserkreislauf',
         [
           for (final stage in LumoWaterStage.values)
             _Step(
-                lines: [lines[stage]!],
-                board: LumoCallBoard.waterCycle(stage),
-                gesture: LumoCallGesture.point,
-                finish: stage == LumoWaterStage.rain),
+              lines: [_waterLines[stage]!],
+              board: LumoCallBoard.waterCycle(stage),
+              gesture: LumoCallGesture.point,
+              finish: stage == LumoWaterStage.rain,
+            ),
         ],
-        'Wasserkreislauf');
-  }
+        'Wasserkreislauf',
+      ).._index = start.index;
 
   /// Same authored recordings as the main practice UI. A worked one- and
   /// two-row example comes before the two independent questions.
@@ -320,6 +384,8 @@ class LumoCallLesson {
     'Haus': ['Haus'],
     'Tiger': ['Ti', 'ger'],
     'Schule': ['Schu', 'le'],
+    // Worttrennung: https://www.duden.de/deklination/substantive/Regenschirm
+    'Regenschirm': ['Re', 'gen', 'schirm'],
   };
 
   // Use the same reviewed syllables as the learning room, never a guess.
@@ -360,7 +426,8 @@ class LumoCallLesson {
   }
 
   /// Zehnerübergang. Gültig, wenn [isBridgeTen] erfüllt ist (z. B. 7 + 5).
-  factory LumoCallLesson.bridgeTen(int a, int b, {String? task}) {
+  factory LumoCallLesson.bridgeTen(int a, int b,
+      {String? task, bool direct = false}) {
     assert(isBridgeTen(a, b));
     final need = 10 - a, rest = b - need;
     final t = _transferPair(a, b);
@@ -373,7 +440,10 @@ class LumoCallLesson {
       [
         _Step(
           lines: [
-            'Ich zeige dir eine ähnliche Aufgabe. Wir starten bei $a und rechnen plus $b. Unser Zwischenstopp ist 10.',
+            if (direct)
+              'Wir rechnen $a plus $b. Unser Zwischenstopp ist 10.'
+            else
+              'Ich zeige dir eine ähnliche Aufgabe. Wir starten bei $a und rechnen plus $b. Unser Zwischenstopp ist 10.',
             'Schau auf das Zehnerfeld. Wie viele Plätze fehlen noch bis zehn?',
           ],
           board: board(a, b, 0, LumoCallFocus.a),
@@ -455,9 +525,113 @@ class LumoCallLesson {
     );
   }
 
+  factory LumoCallLesson.placeValue(int a, int b,
+      {required bool subtract, required String task}) {
+    final first = subtract ? (a % 10 < b ? a % 10 : b) : b ~/ 10 * 10;
+    final total = subtract ? a - b : a + b;
+    LumoCallBoard board(int moved) =>
+        LumoCallBoard.placeValue(a: a, b: b, moved: moved, subtract: subtract);
+    _Step question(String line, int answer, String hint, int moved) => _Step(
+          lines: [line],
+          board: board(moved),
+          gesture: LumoCallGesture.ask,
+          expected: answer,
+          choices: _cards(answer),
+          hints: [hint],
+        );
+    // Validate the full operation and every position before the lesson exists.
+    final start = board(0);
+    final end = board(b);
+    return LumoCallLesson._(
+      LumoCallLessonKind.placeValue,
+      subtract ? 'Wegnehmen' : 'Zusammenlegen',
+      [
+        _Step(
+          lines: [
+            subtract
+                ? 'Wir starten bei $a und nehmen $b weg. Schau auf die Zehnerstangen und Einer.'
+                : 'Wir legen $a und $b zusammen. Schau auf die Zehnerstangen und Einer.',
+          ],
+          board: start,
+          gesture: LumoCallGesture.point,
+        ),
+        if (first > 0 && first < b)
+          question(
+            subtract
+                ? 'Ich habe $first weggenommen. Wie viele soll ich noch wegnehmen?'
+                : 'Die Zehner von $b liegen schon dabei. Wie viele Einer fehlen noch?',
+            b - first,
+            subtract
+                ? 'Du sollst insgesamt $b wegnehmen. $first liegen schon daneben.'
+                : 'Zähle die Einer, die noch daneben liegen.',
+            first,
+          ),
+        question(
+          subtract ? 'Wie viele bleiben übrig?' : 'Wie viele sind es zusammen?',
+          total,
+          'Zähle jede Zehnerstange als zehn und jeden Punkt als eins.',
+          b,
+        ),
+        _Step(
+          lines: ['Super! Das hast du toll gemacht!'],
+          board: end,
+          gesture: LumoCallGesture.cheer,
+          finish: true,
+        ),
+      ],
+      task,
+    );
+  }
+
+  factory LumoCallLesson.division(int a, int b, {required String task}) {
+    LumoCallBoard board(int moved) =>
+        LumoCallBoard.division(a: a, rows: b, moved: moved);
+    _Step question(String line, int answer, String hint, int moved) => _Step(
+          lines: [line],
+          board: board(moved),
+          gesture: LumoCallGesture.ask,
+          expected: answer,
+          choices: _cards(answer),
+          hints: [hint],
+        );
+    return LumoCallLesson._(
+      LumoCallLessonKind.division,
+      'Gerecht verteilen',
+      [
+        question(
+          'Wir verteilen $a Plättchen gerecht. Wie viele Gruppen siehst du?',
+          b,
+          'Zähle die leeren Schalen.',
+          0,
+        ),
+        if (a > b)
+          question(
+            'Ich verteile reihum. Wie viele Plättchen liegen nach dieser Runde in jeder Gruppe?',
+            1,
+            'In jede Schale kommt pro Runde ein Plättchen.',
+            b,
+          ),
+        question(
+          'Jetzt sind alle verteilt. Wie viele liegen in einer Gruppe?',
+          a ~/ b,
+          'Zähle nur die Plättchen in einer Schale.',
+          a,
+        ),
+        _Step(
+          lines: ['Super! Das hast du toll gemacht!'],
+          board: board(a),
+          gesture: LumoCallGesture.cheer,
+          finish: true,
+        ),
+      ],
+      task,
+    );
+  }
+
   /// Malaufgabe a × b: a Gruppen mit je b Plättchen.
   factory LumoCallLesson.multiplication(int a, int b, {String? task}) {
-    assert(a >= 2 && a <= 10 && b >= 2 && b <= 10);
+    RangeError.checkValueInInterval(a, 1, 10, 'a');
+    RangeError.checkValueInInterval(b, 1, 10, 'b');
     final product = a * b;
     final t = const [(2, 5), (3, 3), (4, 2), (5, 3)]
         .firstWhere((p) => p != (a, b) && p != (b, a));
@@ -534,7 +708,7 @@ class LumoCallLesson {
 
   /// Silbenlektion für ein geprüftes Wort aus [knownWords].
   factory LumoCallLesson.syllables(String word,
-      {String? task, bool singleQuestion = false}) {
+      {String? task, bool singleQuestion = false, bool direct = false}) {
     final parts = syllablesOf(word)!;
     final other = _words.entries.firstWhere((e) =>
         e.key.toLowerCase() != word.toLowerCase() &&
@@ -545,16 +719,17 @@ class LumoCallLesson {
       LumoCallLessonKind.syllables,
       'Silben',
       [
-        for (var i = 0; i < parts.length; i++)
-          _Step(
-            lines: [
-              i == 0
-                  ? 'Wir sprechen $word in Silben. ${parts[i]}.'
-                  : '${parts[i]}.'
-            ],
-            board: b(parts, i),
-            gesture: LumoCallGesture.point,
-          ),
+        if (!direct)
+          for (var i = 0; i < parts.length; i++)
+            _Step(
+              lines: [
+                i == 0
+                    ? 'Wir sprechen $word in Silben. ${parts[i]}.'
+                    : '${parts[i]}.'
+              ],
+              board: b(parts, i),
+              gesture: LumoCallGesture.point,
+            ),
         _Step(
           lines: ['Wie viele Silben hat das Wort $word?'],
           board: b(parts, -1),
@@ -656,6 +831,55 @@ class LumoCallLesson {
           ...s.hints.isEmpty ? const <String>[] : [s.hints.first],
         ],
         board: board);
+  }
+
+  /// Validiert am sichtbaren aktuellen Inhalt und bindet die Antwort
+  /// an denselben Schritt. Antippen einer Silbe bewertet keine Zahl.
+  LumoCallTurn? applyBoardAction(
+      LumoCallBoard shown, LumoCallBoardAction action) {
+    switch (action.kind) {
+      case LumoCallBoardActionKind.syllable:
+        if (kind != LumoCallLessonKind.syllables ||
+            shown.kind != LumoCallBoardKind.syllables ||
+            shown.parts.join() != _step.board.parts.join() ||
+            action.index < 0 ||
+            action.index >= shown.parts.length) {
+          return null;
+        }
+        final step = _step;
+        return _turn(
+          step,
+          lines: [
+            '${shown.parts[action.index]}.',
+            if (step.expected != null) ...step.lines,
+          ],
+          board: LumoCallBoard.syllables(
+            parts: shown.parts,
+            activePart: action.index,
+          ),
+        );
+      case LumoCallBoardActionKind.waterStage:
+        if (kind != LumoCallLessonKind.waterCycle ||
+            shown.kind != LumoCallBoardKind.waterCycle ||
+            action.index < 0 ||
+            action.index >= LumoWaterStage.values.length) {
+          return null;
+        }
+        _index = action.index;
+        final step = _step;
+        _done = step.finish;
+        if (!action.correctSuction) return current();
+        return LumoCallTurn(
+          lines: [
+            'Die Wolke saugt das Wasser nicht hoch. Wärme lässt Wasser verdunsten. '
+                'Der unsichtbare Wasserdampf steigt mit der warmen Luft auf.',
+            'Was erwärmt das Wasser im See?',
+          ],
+          board: LumoCallBoard.waterCycle(LumoWaterStage.lake),
+          gesture: LumoCallGesture.point,
+          waiting: true,
+        );
+    }
   }
 
   /// Work on the exact array on screen, without grading or advancing.

@@ -107,7 +107,8 @@ void main() {
       expect(motion.clips.keys, contains('tafel_show'));
     });
   }
-  testWidgets('Erwachsenen-QA: Prüfen, gekürzte Ausgabe, Sperrgrund und Abbruch',
+  testWidgets(
+      'Erwachsenen-QA: Prüfen, gekürzte Ausgabe, Sperrgrund und Abbruch',
       (t) async {
     await t.binding.setSurfaceSize(const Size(420, 860));
     addTearDown(() => t.binding.setSurfaceSize(null));
@@ -122,11 +123,15 @@ void main() {
       await ParentLock.instance.enable('4826');
       final owner = await app.captureLearningProfile();
       await premium.simulatePurchase(owner.studentId);
-      await repo.save(owner.studentId, const LumoCallParentPolicy(
-        approved: true, externalProcessingApproved: true,
-      ));
+      await repo.save(
+          owner.studentId,
+          const LumoCallParentPolicy(
+            approved: true,
+            externalProcessingApproved: true,
+          ));
     });
-    await t.pumpWidget(MaterialApp(home: LumoCallScreen(
+    await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
       appState: app,
       repository: repo,
       internalPremium: premium,
@@ -144,7 +149,8 @@ void main() {
     final rendered = find.byKey(const ValueKey('lumo-call-openai-answer'));
     Future<void> request() async {
       await _qaTap(t, open);
-      await t.enterText(find.byKey(const ValueKey('parent-lock-field')), '4826');
+      await t.enterText(
+          find.byKey(const ValueKey('parent-lock-field')), '4826');
       await _qaTap(t, find.byKey(const ValueKey('parent-lock-open')));
       await _qaTap(t, find.text(LumoCallDemoQuestion.dayNight.text));
       await _qaTap(t, find.text('Senden erlauben'));
@@ -153,13 +159,22 @@ void main() {
     }
 
     await request();
+    qa.last.output
+        .complete((outcome: LumoCallQaOutcome.providerUnavailable, text: null));
+    await _qaFrames(t);
+    expect(
+        find.textContaining('keine bestätigte OpenAI-Antwort'), findsOneWidget);
+    expect(rendered, findsNothing);
+
+    await request();
     qa.last.output.complete((outcome: LumoCallQaOutcome.blocked, text: null));
     await _qaFrames(t);
     expect(find.textContaining('Antwort blockiert'), findsOneWidget);
     expect(rendered, findsNothing);
     await request();
     const display = 'Die Erde dreht sich.';
-    qa.last.output.complete((outcome: LumoCallQaOutcome.shortenedReply, text: display));
+    qa.last.output
+        .complete((outcome: LumoCallQaOutcome.shortenedReply, text: display));
     await _qaFrames(t);
     expect(find.text('Antwort von OpenAI · gekürzt'), findsOneWidget);
     expect(t.widget<Text>(rendered).data, display);
@@ -169,7 +184,8 @@ void main() {
     await request();
     await _qaTap(t, find.byKey(const ValueKey('lumo-call-cancel-openai-test')));
     expect(qa.last.closed, isTrue);
-    qa.last.output.complete((outcome: LumoCallQaOutcome.reply, text: 'Altes Ergebnis.'));
+    qa.last.output
+        .complete((outcome: LumoCallQaOutcome.reply, text: 'Altes Ergebnis.'));
     await _qaFrames(t);
     expect(rendered, findsNothing);
     expect(find.text('KI-Test abgebrochen.'), findsOneWidget);
@@ -178,7 +194,8 @@ void main() {
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await t.pump();
     expect(qa.last.closed, isTrue);
-    qa.last.output.complete((outcome: LumoCallQaOutcome.reply, text: 'Spätes Ergebnis.'));
+    qa.last.output
+        .complete((outcome: LumoCallQaOutcome.reply, text: 'Spätes Ergebnis.'));
     await _qaFrames(t);
     expect(rendered, findsNothing);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -188,7 +205,8 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('Elternfreigabe allein schaltet Premium-Anruf nicht frei', (t) async {
+  testWidgets('Elternfreigabe allein schaltet Premium-Anruf nicht frei',
+      (t) async {
     SharedPreferences.setMockInitialValues({});
     final app = LumoAppState();
     final repo = LumoCallPolicyRepository();
@@ -222,8 +240,12 @@ void main() {
           const LumoCallParentPolicy(approved: true, micApproved: true));
       final mic = _OneTurnMic();
       await t.pumpWidget(MaterialApp(
-        home: LumoCallScreen(appState: app, repository: repo,
-          readVerifiedMinutes: readMinutes, speechListener: mic, task: '5 × 4'),
+        home: LumoCallScreen(
+            appState: app,
+            repository: repo,
+            readVerifiedMinutes: readMinutes,
+            speechListener: mic,
+            task: '5 × 4'),
       ));
       await t.pump();
       await t.pump(const Duration(seconds: 6));
@@ -244,8 +266,8 @@ void main() {
     LumoVoiceClips.useWebsiteVoice();
     await t.runAsync(() => LumoVoiceClips.ensureFreeLoaded());
     final app = LumoAppState();
-    app.updateSettings(app.state.settings.copyWith(
-        voiceEnabled: true, localVoiceLicenseAccepted: true));
+    app.updateSettings(app.state.settings
+        .copyWith(voiceEnabled: true, localVoiceLicenseAccepted: true));
     final repo = LumoCallPolicyRepository();
     final mic = _OneTurnMic();
     await ParentLock.instance.enable('4826');
@@ -331,10 +353,22 @@ void main() {
     await t.tap(speech);
     await t.pump();
     expect(mic.starts, 2);
+    mic.finalResult!('Teile achtzehn Plättchen auf drei Gruppen.');
+    await t.pump();
+    final divided = t.widget<LumoCallBoardView>(boardView).board;
+    expect((divided.kind, divided.a, divided.rows),
+        (LumoCallBoardKind.division, 18, 3));
+    expect(find.text('18 ÷ 3'), findsOneWidget);
+
+    await t.ensureVisible(speech);
+    await t.tap(speech);
+    await t.pump();
+    expect(mic.starts, 3);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     mic.finalResult!('Die Zehnerreihe bitte');
     await t.pump();
-    expect(t.widget<LumoCallBoardView>(boardView).board.cols, 5);
+    expect(t.widget<LumoCallBoardView>(boardView).board.kind,
+        LumoCallBoardKind.division);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -374,8 +408,11 @@ void main() {
             debugShowCheckedModeBanner: false,
             theme: ThemeData(fontFamily: 'Nunito'),
             home: LumoCallScreen(
-                appState: app, repository: repo, voice: audio,
-                readVerifiedMinutes: (_) async => const Duration(minutes: 10)))));
+                appState: app,
+                repository: repo,
+                voice: audio,
+                readVerifiedMinutes: (_) async =>
+                    const Duration(minutes: 10)))));
     await t.pump();
     Finder by(String k) => find.byKey(ValueKey('lumo-call-$k'));
     Future<void> tap(Finder f) async {
@@ -452,7 +489,8 @@ void main() {
     expect((explained.rows, explained.cols), (2, 4));
     expect(explained.focus, LumoCallFocus.group);
     expect(explained.arrayMode, LumoCallArrayMode.separateRows);
-    final boardPointer = t.widgetList<CustomPaint>(find.byType(CustomPaint))
+    final boardPointer = t
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
         .map((w) => w.painter)
         .whereType<LumoBoardPointerPainter>()
         .single;
@@ -460,10 +498,14 @@ void main() {
     await capture('Malrechnen-Denkfehler');
     if (output.isNotEmpty) {
       // Proof captures must show the live vertex painter, not a stand-in.
-      expect(find.byWidgetPredicate(
-        (widget) => widget is CustomPaint && widget.painter is BabyTutorMeshPainter,
-      ), findsOneWidget);
-      expect(find.byKey(const ValueKey('lumo-original-loading-portrait')), findsNothing);
+      expect(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is CustomPaint && widget.painter is BabyTutorMeshPainter,
+          ),
+          findsOneWidget);
+      expect(find.byKey(const ValueKey('lumo-original-loading-portrait')),
+          findsNothing);
     }
     await tap(by('answer-8'));
     expect(

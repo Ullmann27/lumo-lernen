@@ -164,6 +164,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   // This is not a timeout for how long the learner may take to answer.
   static const _turnHandoff = Duration(milliseconds: 450);
   LumoCallLesson? _lesson;
+  LumoCallClarification? _pendingClarification;
   LumoCallTurn? _turn;
   LumoCallBoard _board = const LumoCallBoard.none();
   LumoCallGesture _gesture = LumoCallGesture.listen;
@@ -516,6 +517,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _startLesson(LumoCallLesson lesson) {
+    _pendingClarification = null;
     _lesson = lesson;
     _aiFeedback = null;
     _present(lesson.current());
@@ -790,13 +792,46 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _handleText(raw);
   }
 
+  void _applyBoardAction(LumoCallBoard shown, LumoCallBoardAction action) {
+    if (_stage != _Stage.call ||
+        _session.ended ||
+        _session.phase == LumoCallPhase.paused ||
+        _isSyllableTrial ||
+        !identical(shown, _board)) {
+      return;
+    }
+    final turn = _lesson?.applyBoardAction(shown, action);
+    if (turn == null) return;
+    _pendingClarification = null;
+    _present(turn);
+  }
+
   void _handleText(String raw) {
-    if (_session.ended) return;
+    if (_stage != _Stage.call ||
+        _session.ended ||
+        _session.phase == LumoCallPhase.paused) {
+      return;
+    }
     final waiting = _turn?.waiting == true && _turn!.choices.isNotEmpty;
+    final array = _board.kind == LumoCallBoardKind.array;
     final intent = const GuidedOfflineDialogue().interpret(
       raw,
       awaitingNumber: waiting,
+      recognizeAddingFactors: array,
+      activeArray: array ? (_board.rows, _board.cols) : null,
+      currentBoard: _isSyllableTrial ? null : _board,
+      pending: _isSyllableTrial ? null : _pendingClarification,
     );
+    _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    if (_pendingClarification != null) {
+      _present(LumoCallTurn(
+        lines: [intent.reply!],
+        board: _board,
+        gesture: LumoCallGesture.ask,
+        waiting: true,
+      ));
+      return;
+    }
     switch (intent.kind) {
       case LumoCallIntentKind.hangUp:
         _hangUp();
@@ -830,7 +865,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       case LumoCallIntentKind.startLesson:
         if (!_isSyllableTrial) _startLesson(intent.lesson!);
       case LumoCallIntentKind.answer:
-        _answer(intent.number!);
+        // A format-matched answer only belongs to a question on this board.
+        if (waiting) _answer(intent.number!);
+      case LumoCallIntentKind.boardAction:
+        _applyBoardAction(_board, intent.boardAction!);
       case LumoCallIntentKind.addingFactors:
         final (a, b) = intent.factors!;
         final help = _lesson?.respondToAddedFactors(a, b);
@@ -1183,6 +1221,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   Widget _call() {
     final phase = _session.phase;
     final turn = _turn;
+    final shownBoard = _board;
     final remaining = _allowance - _elapsed;
     return LayoutBuilder(
       builder: (context, c) {
@@ -1207,8 +1246,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 textAlign: TextAlign.center,
                 style: _white.copyWith(fontSize: 24),
               ),
-            if (_board.kind != LumoCallBoardKind.none)
-              LumoCallBoardView(board: _board, quiet: _quiet),
+            if (shownBoard.kind != LumoCallBoardKind.none)
+              LumoCallBoardView(
+                board: shownBoard,
+                quiet: _quiet,
+                onAction: _isSyllableTrial || phase == LumoCallPhase.paused
+                    ? null
+                    : (action) => _applyBoardAction(shownBoard, action),
+              ),
             const SizedBox(height: 10),
             _subtitleCard(),
             const SizedBox(height: 10),
