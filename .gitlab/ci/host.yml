@@ -91,7 +91,7 @@ apk:
       import json
       
       release = Path('release')
-      apk = release / 'Lumo-Lernen-Test-0.15.23-2131.apk'
+      apk = release / 'Lumo-Lernen-Test-0.15.23-2132.apk'
       audio_path = 'assets/flutter_assets/assets/audio/music/lumo_menu_sanfte_reise.m4a'
       with ZipFile(apk) as archive:
           music_hash = sha256(archive.read(audio_path)).hexdigest()
@@ -102,7 +102,7 @@ apk:
               if marker not in payload and marker.decode('ascii').encode('utf-16-le') not in payload:
                   raise SystemExit('Missing internal Premium feature in the ARM64 application')
       verification = json.loads((release / 'APK-VERIFICATION.json').read_text())
-      record = {'build': 2131, 'apk_sha256': verification['sha256'],
+      record = {'build': 2132, 'apk_sha256': verification['sha256'],
                 'menu_music_sha256': music_hash, 'internal_premium_compiled': True,
                 'device_tested': False, 'published': False}
       (release / 'INTERNAL-PREMIUM.json').write_text(json.dumps(record, indent=2) + '\n')
@@ -173,6 +173,27 @@ android-tour:
       artifacts: true
   timeout: 120 minutes
   script:
+    - |
+      python3 - <<'PY'
+      from hashlib import file_digest
+      import json
+      from pathlib import Path
+
+      release = Path('release')
+      apk = release / 'Lumo-Lernen-Test-0.15.23-2132.apk'
+      expected = json.loads((release / 'APK-VERIFICATION.json').read_text())
+      with apk.open('rb') as binary:
+          actual_hash = file_digest(binary, 'sha256').hexdigest()
+      actual_bytes = apk.stat().st_size
+      if (expected['versionCode'] != 2132 or expected['abis'] != ['arm64-v8a']
+              or expected['sha256'] != actual_hash or expected['bytes'] != actual_bytes):
+          raise SystemExit('APK extracted from the downloaded private job artifact failed readback')
+      result = {'source': 'downloaded same-pipeline private GitLab artifact',
+                'file': apk.name, 'bytes': actual_bytes, 'sha256': actual_hash}
+      Path('tour').mkdir(exist_ok=True)
+      Path('tour/ARM64-DOWNLOAD-READBACK.json').write_text(json.dumps(result, indent=2) + '\n')
+      print('ARM64 artifact readback confirmed:', json.dumps(result))
+      PY
     - |
       if [ ! -c /dev/kvm ] || [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
         mkdir -p tour
