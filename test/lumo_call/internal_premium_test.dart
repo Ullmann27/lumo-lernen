@@ -8,12 +8,12 @@ import 'package:lumo_lernen/features/tutoring/lumo_call_parent_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _ParentSheetObserver extends NavigatorObserver {
-  final opened = Completer<void>();
+  bool opened = false;
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     super.didPush(route, previousRoute);
-    if (route is ModalBottomSheetRoute<bool>) opened.complete();
+    if (route is ModalBottomSheetRoute<bool>) opened = true;
   }
 }
 
@@ -85,13 +85,18 @@ void main() {
           ),
         ),
       );
-      // Preferences and the serial ledger can outlive a FakeAsync test zone.
-      // Wait for real I/O and match the actual route before interacting with it.
-      await t.runAsync(() async {
-        await t.tap(find.text('Elternbereich öffnen'));
-        await observer.opened.future.timeout(ioTimeout);
-      });
-      await t.pumpAndSettle();
+      Future<void> waitFor(bool Function() ready) async {
+        for (var frame = 0; frame < 16 && !ready(); frame++) {
+          await t.runAsync(() => Future<void>.delayed(Duration.zero));
+          await t.pump(const Duration(milliseconds: 180));
+        }
+        expect(ready(), isTrue);
+        await t.pumpAndSettle();
+      }
+
+      // Let preference futures and the navigator process their frames together.
+      await t.runAsync(() => t.tap(find.text('Elternbereich öffnen')));
+      await waitFor(() => observer.opened);
       await t.runAsync(() async {
         expect(await premium.balance('qa-a').timeout(ioTimeout), isNull);
       });
@@ -103,11 +108,11 @@ void main() {
         expect(await premium.balance('qa-a').timeout(ioTimeout), isNull);
       });
       await t.ensureVisible(find.text('Fertig'));
-      await t.runAsync(() async {
-        await t.tap(find.text('Fertig'));
-        expect(await saved.timeout(ioTimeout), isTrue);
-      });
-      await t.pumpAndSettle();
+      bool? saveResult;
+      unawaited(saved.then<void>((value) => saveResult = value));
+      await t.runAsync(() => t.tap(find.text('Fertig')));
+      await waitFor(() => saveResult != null);
+      expect(saveResult, isTrue);
       await t.runAsync(() async {
         expect(
           await premium.balance('qa-a').timeout(ioTimeout),

@@ -14,6 +14,7 @@ import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_call_internal_premium.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
 import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_mesh.dart';
 import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_motion.dart';
@@ -59,6 +60,42 @@ class _OneTurnMic extends LumoSpeechListener {
   Future<void> cancel() async {}
 }
 
+class _ControlledAi implements LumoCallInternalAiRequest {
+  final output = Completer<LumoCallQaResult>();
+  bool closed = false;
+  LumoCallDemoQuestion? question;
+
+  @override
+  Future<LumoCallQaResult> ask(
+    LumoCallDemoQuestion value, {
+    ValueChanged<LumoCallQaStage>? onStage,
+  }) {
+    question = value;
+    onStage?.call(LumoCallQaStage.checkingServer);
+    return output.future; // Deliberately delivers late even after close.
+  }
+
+  @override
+  void close() => closed = true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+Future<void> _qaFrames(WidgetTester t, [int count = 6]) async {
+  for (var i = 0; i < count; i++) {
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump(const Duration(milliseconds: 220));
+  }
+}
+
+Future<void> _qaTap(WidgetTester t, Finder finder) async {
+  await t.ensureVisible(finder);
+  await t.pump();
+  await t.tap(finder);
+  await _qaFrames(t);
+}
+
 void main() {
   const output = String.fromEnvironment('LUMO_CAPTURE');
   if (output.isNotEmpty) {
@@ -70,6 +107,87 @@ void main() {
       expect(motion.clips.keys, contains('tafel_show'));
     });
   }
+  testWidgets('Erwachsenen-QA: Prüfen, gekürzte Ausgabe, Sperrgrund und Abbruch',
+      (t) async {
+    await t.binding.setSurfaceSize(const Size(420, 860));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    const premium = LumoCallInternalPremium.forTesting();
+    final repo = LumoCallPolicyRepository(internalTest: true);
+    final app = LumoAppState();
+    final mic = _OneTurnMic();
+    final voice = _UnavailableAudio();
+    final qa = <_ControlledAi>[];
+    await t.runAsync(() async {
+      await ParentLock.instance.enable('4826');
+      final owner = await app.captureLearningProfile();
+      await premium.simulatePurchase(owner.studentId);
+      await repo.save(owner.studentId, const LumoCallParentPolicy(
+        approved: true, externalProcessingApproved: true,
+      ));
+    });
+    await t.pumpWidget(MaterialApp(home: LumoCallScreen(
+      appState: app,
+      repository: repo,
+      internalPremium: premium,
+      internalAiRequestForTest: () {
+        final request = _ControlledAi();
+        qa.add(request);
+        return request;
+      },
+      speechListener: mic,
+      voice: voice,
+    )));
+    await _qaFrames(t);
+    await _qaTap(t, find.byKey(const ValueKey('lumo-call-start')));
+    final open = find.byKey(const ValueKey('lumo-call-openai-test'));
+    final rendered = find.byKey(const ValueKey('lumo-call-openai-answer'));
+    Future<void> request() async {
+      await _qaTap(t, open);
+      await t.enterText(find.byKey(const ValueKey('parent-lock-field')), '4826');
+      await _qaTap(t, find.byKey(const ValueKey('parent-lock-open')));
+      await _qaTap(t, find.text(LumoCallDemoQuestion.dayNight.text));
+      await _qaTap(t, find.text('Senden erlauben'));
+      expect(find.textContaining('Testserver wird geprüft'), findsOneWidget);
+      expect(qa.last.question, LumoCallDemoQuestion.dayNight);
+    }
+
+    await request();
+    qa.last.output.complete((outcome: LumoCallQaOutcome.blocked, text: null));
+    await _qaFrames(t);
+    expect(find.textContaining('Antwort blockiert'), findsOneWidget);
+    expect(rendered, findsNothing);
+    await request();
+    const display = 'Die Erde dreht sich.';
+    qa.last.output.complete((outcome: LumoCallQaOutcome.shortenedReply, text: display));
+    await _qaFrames(t);
+    expect(find.text('Antwort von OpenAI · gekürzt'), findsOneWidget);
+    expect(t.widget<Text>(rendered).data, display);
+    expect(voice.requested, isNot(contains(display)));
+    expect(mic.starts, 0);
+
+    await request();
+    await _qaTap(t, find.byKey(const ValueKey('lumo-call-cancel-openai-test')));
+    expect(qa.last.closed, isTrue);
+    qa.last.output.complete((outcome: LumoCallQaOutcome.reply, text: 'Altes Ergebnis.'));
+    await _qaFrames(t);
+    expect(rendered, findsNothing);
+    expect(find.text('KI-Test abgebrochen.'), findsOneWidget);
+
+    await request();
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    expect(qa.last.closed, isTrue);
+    qa.last.output.complete((outcome: LumoCallQaOutcome.reply, text: 'Spätes Ergebnis.'));
+    await _qaFrames(t);
+    expect(rendered, findsNothing);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pumpWidget(const SizedBox.shrink());
+    await _qaFrames(t);
+    app.dispose();
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('Elternfreigabe allein schaltet Premium-Anruf nicht frei', (t) async {
     SharedPreferences.setMockInitialValues({});
     final app = LumoAppState();

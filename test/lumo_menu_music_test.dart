@@ -13,6 +13,7 @@ import 'package:lumo_lernen/core/lumo_music.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/features/home/home_content.dart';
 import 'package:lumo_lernen/features/home/widgets/home_music_switch.dart';
+import 'package:lumo_lernen/features/settings/settings_content.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _LocalAudioCache extends AudioCache {
@@ -237,7 +238,7 @@ void main() {
     final study = ValueNotifier(false);
     final navigator = GlobalKey<NavigatorState>();
     addTearDown(study.dispose);
-    await tester.pumpWidget(MaterialApp(
+    await tester.runAsync(() => tester.pumpWidget(MaterialApp(
       navigatorKey: navigator,
       home: ValueListenableBuilder(
         valueListenable: study,
@@ -247,7 +248,7 @@ void main() {
           child: const Scaffold(body: Text('Flutter shell')),
         ),
       ),
-    ));
+    )));
     await _frames(tester);
     expect(native('setSourceUrl').single.arguments['url'],
         endsWith('/audio/music/lumo_menu_sanfte_reise.m4a'));
@@ -281,9 +282,14 @@ void main() {
     expect(native('setSourceUrl'), hasLength(1));
     expect(native('stop'), hasLength(1));
     expect(music.current, LumoMusicTrack.chillLoop);
-    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() => tester.pumpWidget(const SizedBox.shrink()));
     await _frames(tester);
     expect(native('stop'), hasLength(2));
+    // Release the platform player's event subscription while the widget
+    // harness is still alive. The next case must not wait on this one.
+    await tester.runAsync(
+      () => music.dispose().timeout(const Duration(seconds: 5)),
+    );
   });
 
   test('a cancelled native start stays silent even if resume completes late',
@@ -308,10 +314,24 @@ void main() {
     const window = Size(900, 940);
     final toggle = find.widgetWithText(SwitchListTile, 'Leise Hintergrundmusik');
     Future<void> tap(Finder finder) async {
-      await tester.runAsync(() async {
-        await tester.ensureVisible(finder);
-        await tester.tap(finder);
-      });
+      await tester.ensureVisible(finder);
+      await _frames(tester);
+      if (finder == toggle) {
+        expect(find.byType(SettingsContent), findsOneWidget);
+        // The full settings column is laid out even outside the viewport.
+        // Gesture coordinates are inside the desktop content pane, not
+        // relative to the potentially off-screen scrollable's render box.
+        final gestureStart = Offset(window.width * .62, window.height * .81);
+        final gestureDelta = Offset(0, -window.height * .36);
+        for (var drag = 0;
+            drag < 10 && finder.hitTestable().evaluate().isEmpty;
+            drag++) {
+          await tester.dragFrom(gestureStart, gestureDelta);
+          await _frames(tester);
+        }
+      }
+      expect(finder.hitTestable(), findsOneWidget);
+      await tester.runAsync(() => tester.tap(finder));
       await _frames(tester);
     }
 

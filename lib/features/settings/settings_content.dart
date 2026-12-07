@@ -16,6 +16,7 @@ import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
+import '../../core/parent_lock.dart';
 import '../../core/lumo_voice.dart';
 import '../../core/lumo_voice_clips.dart';
 import '../../core/school_exercise_generator.dart';
@@ -37,8 +38,10 @@ import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
 import 'parent_lock_card.dart';
+import '../../widgets/parent_lock_dialog.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import '../tutoring/lumo_call_parent_sheet.dart';
+import '../tutoring/lumo_call_internal_premium.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -497,9 +500,33 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     }
   }
 
+  Future<void> _openInternalAiSettings(LumoCallInternalPremium premium) async {
+    if (!await ParentLock.instance.refresh()) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
+          content: Text('Richte zuerst eine Eltern-PIN für den KI-Test ein.'),
+        ));
+      }
+      return;
+    }
+    if (!mounted || !await ParentLockDialog.open(context, action: 'Test öffnen')) {
+      return;
+    }
+    if (!mounted || !await ParentLock.instance.refresh()) return;
+    final owner = await widget.appState.captureLearningProfile();
+    if (!mounted) return;
+    await showLumoCallParentSheet(
+      context,
+      owner.studentId,
+      LumoCallPolicyRepository(internalTest: true),
+      internalPremium: premium,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = widget.appState.state;
+    final internalPremium = LumoCallInternalPremium.forBuild();
     // Same approved night scene as the profile; controls retain a quiet glass surface.
     return LumoSceneBackground(
       scene: LumoScene.profile,
@@ -552,6 +579,31 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 const SizedBox(height: 12),
                 const ParentLockCard(),
                 const SizedBox(height: 18),
+                if (LumoExternalServicePolicy.current.isCandidateLocked) ...[
+                  _SettingsCard(
+                    title: 'Lumo KI',
+                    children: [
+                      const _SwitchRow(
+                        title: 'Online-KI für Kinder',
+                        subtitle: 'In dieser Version aus und gesperrt. '
+                            'Die Offline-Lernhilfe bleibt verfügbar.',
+                        value: false,
+                        onChanged: null,
+                      ),
+                      if (internalPremium != null)
+                        OutlinedButton.icon(
+                          key: const ValueKey('lumo-parent-adult-ai-entry'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                          ),
+                          onPressed: () => _openInternalAiSettings(internalPremium),
+                          icon: const Icon(Icons.science_outlined),
+                          label: const Text('Interner OpenAI-Test für Erwachsene'),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                ],
                 FilledButton.icon(
                   key: const ValueKey('lumo-call-parent-settings'),
                   style:

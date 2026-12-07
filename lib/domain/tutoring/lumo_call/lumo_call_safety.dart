@@ -42,6 +42,20 @@ abstract final class LumoCallSafety {
   /// diagnostics, a provider request, or storage.
   static String? redirect(String input) {
     if (input.length > 240) return _stop;
+    return _contentRedirect(input);
+  }
+
+  // The confirmed proxy caps its replies at 800 characters plus " ...".
+  // Inspect that entire bounded output before extracting a <=240-character
+  // display excerpt. The original 240-character offline input gate is unchanged.
+  static const maxProviderReplyChars = 804;
+
+  static String? redirectProviderReply(String input) {
+    if (input.length > maxProviderReplyChars) return _stop;
+    return _contentRedirect(input);
+  }
+
+  static String? _contentRedirect(String input) {
     final text = folded(input)
         .replaceAll(RegExp(r'[^a-z0-9@.+%-]+'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ');

@@ -241,20 +241,22 @@ class _ParentSheetState extends State<_ParentSheet> {
                     : (v) => _set(_p.copyWith(micApproved: v)),
               ),
               SwitchListTile(
+                key: const ValueKey('lumo-call-parent-online-consent'),
                 title: Text(
                   widget.internalPremium == null
-                      ? 'Externe Verarbeitung erlauben'
+                      ? 'Online-KI für Kinder (gesperrt)'
                       : 'OpenAI-Testfragen im Anruf erlauben',
                 ),
                 subtitle: Text(
                   widget.internalPremium == null
-                      ? 'Derzeit ist kein externer Dienst konfiguriert. Ohne '
-                            'Konfiguration bleibt LUMO im geführten Offline-Modus.'
-                      : 'Nur vorgegebene Fragen nach PIN-Freigabe. Eigene Texte '
-                            'und Mikrofon bleiben offline.',
+                      ? 'Die geführte Offline-Hilfe bleibt verfügbar.'
+                      : 'Nur vorgegebene Erwachsenenfragen nach PIN-Freigabe '
+                            'und Einzelbestätigung. Keine eigenen Texte, '
+                            'Mikrofon- oder Profildaten.',
                 ),
-                value: _p.externalProcessingApproved,
-                onChanged: _saving
+                value: widget.internalPremium != null &&
+                    _p.externalProcessingApproved,
+                onChanged: _saving || widget.internalPremium == null
                     ? null
                     : (v) => _set(_p.copyWith(externalProcessingApproved: v)),
               ),
