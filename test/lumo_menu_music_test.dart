@@ -12,6 +12,7 @@ import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_music.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/features/home/home_content.dart';
+import 'package:lumo_lernen/features/home/widgets/home_music_switch.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _LocalAudioCache extends AudioCache {
@@ -229,6 +230,51 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await _frames(tester);
     expect(native('resume'), isEmpty);
+  });
+
+  testWidgets('main menu stays silent with saved sound on after study and Kart',
+      (tester) async {
+    final study = ValueNotifier(false);
+    final navigator = GlobalKey<NavigatorState>();
+    addTearDown(study.dispose);
+    await tester.pumpWidget(MaterialApp(
+      navigatorKey: navigator,
+      home: ValueListenableBuilder(
+        valueListenable: study,
+        builder: (_, learning, __) => LumoHostMusicScope(
+          enabled: true,
+          learning: learning,
+          child: const Scaffold(body: Text('Flutter shell')),
+        ),
+      ),
+    ));
+    await _frames(tester);
+    expect(native('setSourceUrl'), isEmpty);
+    expect(native('resume'), isEmpty);
+
+    study.value = true;
+    await _frames(tester);
+    expect(native('resume'), hasLength(1));
+    expect(volumes().last, closeTo(0.06, 0.001));
+
+    study.value = false;
+    await _frames(tester);
+    expect(native('stop'), hasLength(1));
+    expect(volumes().last, 0);
+    unawaited(navigator.currentState!.push<void>(
+      MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Kart'))),
+    ));
+    await _frames(tester);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await _frames(tester);
+    navigator.currentState!.pop();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _frames(tester);
+    expect(native('resume'), hasLength(1));
+    expect(native('setSourceUrl'), hasLength(1));
+    expect(native('stop'), hasLength(1));
+    expect(music.current, isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   test('a cancelled native start stays silent even if resume completes late',

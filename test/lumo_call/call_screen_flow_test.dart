@@ -1,5 +1,6 @@
 import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'dart:io';
+import 'dart:async';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
@@ -84,6 +85,40 @@ void main() {
     expect(find.byKey(const ValueKey('lumo-call-start')), findsNothing);
     expect(find.byType(LumoCallBoardView), findsNothing);
   });
+
+  final failures = <(String, Future<Duration?> Function(String), String)>[
+    ('unbestätigt', (_) async => null, 'nicht bestätigt'),
+    ('null Minuten', (_) async => Duration.zero, 'keine Nachhilfeminuten'),
+    ('negativ', (_) async => const Duration(minutes: -5), 'nicht bestätigt'),
+    ('Fehler', (_) async => throw StateError('test'), 'nicht geprüft'),
+    ('Timeout', (_) => Completer<Duration?>().future, 'nicht geprüft'),
+  ];
+  for (final (name, readMinutes, feedback) in failures) {
+    testWidgets('Minutenprüfung bleibt bei $name gesperrt', (t) async {
+      SharedPreferences.setMockInitialValues({});
+      final app = LumoAppState();
+      final repo = LumoCallPolicyRepository();
+      await ParentLock.instance.enable('4826');
+      final owner = await app.captureLearningProfile();
+      await repo.save(owner.studentId,
+          const LumoCallParentPolicy(approved: true, micApproved: true));
+      final mic = _OneTurnMic();
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(appState: app, repository: repo,
+          readVerifiedMinutes: readMinutes, speechListener: mic, task: '5 × 4'),
+      ));
+      await t.pump();
+      await t.pump(const Duration(seconds: 6));
+      expect(find.textContaining(feedback), findsOneWidget);
+      expect(find.byKey(const ValueKey('lumo-call-start')), findsNothing);
+      expect(find.byType(LumoCallBoardView), findsNothing);
+      expect(mic.starts, 0);
+      expect(await repo.usedToday(owner.studentId), Duration.zero);
+      await t.pumpWidget(const SizedBox.shrink());
+      mic.dispose();
+      app.dispose();
+    });
+  }
 
   testWidgets('freihändig nur nach Zustimmung, Frage und Audiopause',
       (t) async {

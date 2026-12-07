@@ -117,7 +117,9 @@ class LumoCallPolicyRepository {
 
   Future<void> save(String studentId, LumoCallParentPolicy policy) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(policyKey(studentId), jsonEncode(policy.toJson()));
+    final saved =
+        await prefs.setString(policyKey(studentId), jsonEncode(policy.toJson()));
+    if (!saved) throw StateError('Could not save LUMO call policy.');
   }
 
   Future<Duration> usedToday(String studentId) async {

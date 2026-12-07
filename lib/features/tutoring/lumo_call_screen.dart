@@ -17,6 +17,7 @@ import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../widgets/parent_lock_dialog.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_parent_sheet.dart';
+import 'lumo_call_offline_preview.dart';
 
 /// Einstieg „LUMO anrufen“. Mindestens 48 × 48 dp, verdeckt keine Aufgabe.
 class LumoCallButton extends StatelessWidget {
@@ -130,6 +131,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallParentPolicy _policy = const LumoCallParentPolicy();
   Duration _usedBefore = Duration.zero;
   Duration _verifiedTime = Duration.zero;
+  String? _accountMessage;
+  String? _parentFeedback;
   Duration _elapsed = Duration.zero;
   Duration _allowance = Duration.zero;
   Timer? _timer;
@@ -200,17 +203,34 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         : stored;
     final used = await _repo.usedToday(_student);
     Duration? verified;
-    try {
-      verified = _isSyllableTrial && widget.adultSyllableVerifier != null
-          ? const Duration(minutes: 10)
-          : await widget.readVerifiedMinutes?.call(_student);
-    } catch (_) {
-      // No successful verification means no paid call.
+    String? accountMessage;
+    if (_isSyllableTrial) {
+      verified = const Duration(minutes: 10);
+    } else {
+      final verify = widget.readVerifiedMinutes;
+      if (verify == null) {
+        accountMessage = lumoCallNoMinutesService;
+      } else {
+        try {
+          verified = await verify(_student).timeout(const Duration(seconds: 5));
+          if (verified == null || verified.isNegative) {
+            accountMessage = 'Das Minutenkonto ist nicht bestätigt. '
+                'Bitte später noch einmal prüfen.';
+          } else if (verified == Duration.zero) {
+            accountMessage = 'Im bestätigten Minutenkonto sind keine '
+                'Nachhilfeminuten verfügbar.';
+          }
+        } catch (_) {
+          accountMessage = 'Das Minutenkonto konnte gerade nicht geprüft werden. '
+              'Bitte später noch einmal versuchen.';
+        }
+      }
     }
     if (!mounted || _session.ended) return;
     setState(() {
       _policy = policy;
       _usedBefore = used;
+      _accountMessage = accountMessage;
       _verifiedTime = verified == null || verified.isNegative
           ? Duration.zero
           : verified;
@@ -739,21 +759,36 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   bool _editingPolicy = false;
   Future<void> _parentSettings() async {
     if (_editingPolicy) return;
-    setState(() => _editingPolicy = true);
+    setState(() {
+      _editingPolicy = true;
+      _parentFeedback = null;
+    });
     try {
       final locked = await ParentLock.instance.refresh();
       if (!mounted || _session.ended) return;
       final allowed = locked
           ? await ParentLockDialog.open(context)
           : await ParentLockSetupDialog.show(context);
-      if (!allowed ||
-          !mounted ||
-          _session.ended ||
-          !ParentLock.instance.enabled) {
+      if (!mounted || _session.ended) return;
+      if (!allowed || !ParentLock.instance.enabled) {
+        setState(() => _parentFeedback = 'Abgebrochen. Nichts geändert.');
         return;
       }
-      await showLumoCallParentSheet(context, _student, _repo);
-      if (mounted && !_session.ended) await _loadPolicy();
+      final saved = await showLumoCallParentSheet(
+        context, _student, _repo, accountMessage: _accountMessage);
+      if (!mounted || _session.ended) return;
+      if (!saved) {
+        setState(() => _parentFeedback = 'Abgebrochen. Nichts geändert.');
+        return;
+      }
+      setState(() => _parentFeedback = 'Elterneinstellungen gespeichert. '
+          'Es wurden keine Minuten gebucht.');
+      await _loadPolicy();
+    } catch (_) {
+      if (mounted && !_session.ended) {
+        setState(() => _parentFeedback =
+            'Die Einstellungen konnten gerade nicht erneut geprüft werden.');
+      }
     } finally {
       if (mounted) setState(() => _editingPolicy = false);
     }
@@ -764,23 +799,41 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     final left = _policy.remainingToday(_usedBefore);
     final blockedByTime = _policy.approved && left == Duration.zero;
     return _card([
-      _intro(),
-      const SizedBox(height: 16),
-      Text(
-          _verifiedTime <= Duration.zero
-              ? 'LUMO anrufen ist Premium. Für einen Anruf brauchen deine Eltern '
-                  'bestätigte Nachhilfeminuten und müssen den Anruf freigeben.'
-              : blockedByTime
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          _accountMessage ??
+              (blockedByTime
                   ? 'Die Zeit für heute ist aufgebraucht. Morgen geht es weiter.'
-                  : 'Deine Eltern müssen LUMO anrufen erst freigeben.',
+                  : 'Deine Eltern müssen LUMO anrufen erst freigeben.'),
           key: const ValueKey('lumo-call-gate'),
-          style: _white),
+          style: _white,
+        ),
+      ),
+      const SizedBox(height: 8),
+      const Text(
+        'Für den Premium-Anruf brauchst du bestätigte Nachhilfeminuten '
+        'und eine Elternfreigabe.',
+        style: TextStyle(color: Colors.white),
+      ),
+      if (_parentFeedback != null) _feedback(),
       const SizedBox(height: 16),
       FilledButton.icon(
+        key: const ValueKey('lumo-call-offline-preview'),
         style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
-        onPressed: _parentSettings,
-        icon: const Icon(Icons.lock_open_rounded),
-        label: const Text('Eltern: Einstellungen'),
+        onPressed: _editingPolicy ? null : () => Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) =>
+                LumoCallOfflinePreview(appState: widget.appState))),
+        icon: const Icon(Icons.dashboard_outlined),
+        label: const Text('Kostenlose Offline-Tafel'),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+            foregroundColor: Colors.white, minimumSize: const Size(48, 56)),
+        onPressed: _editingPolicy ? null : _parentSettings,
+        icon: const Icon(Icons.lock_outline_rounded),
+        label: Text(_editingPolicy ? 'Bitte warten …' : 'Eltern: Einstellungen'),
       ),
       const SizedBox(height: 8),
       OutlinedButton(
@@ -792,10 +845,19 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     ]);
   }
 
+  Widget _feedback() => Semantics(
+        liveRegion: true,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(_parentFeedback!, style: const TextStyle(color: Colors.white)),
+        ),
+      );
+
   Widget _menu() {
     final left = _allowedTime;
     return _card([
       _intro(),
+      if (_parentFeedback != null) _feedback(),
       const SizedBox(height: 12),
       OutlinedButton(
           onPressed: _parentSettings,

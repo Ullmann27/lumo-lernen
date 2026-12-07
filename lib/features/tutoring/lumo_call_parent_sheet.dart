@@ -2,19 +2,35 @@ import 'package:flutter/material.dart';
 
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 
+const lumoCallNoMinutesService =
+    'In dieser App-Version ist kein Minutenkonto verbunden. '
+    'Der Premium-Anruf bleibt gesperrt.';
+
 /// Elternbereich für „LUMO anrufen“: Freigabe, Gesprächsdauer, Tageslimit,
 /// Restzeit und Abschaltung. Die Freigabe allein ist kein Kaufnachweis.
-Future<void> showLumoCallParentSheet(BuildContext context, String studentId,
-    LumoCallPolicyRepository repo) async {
+Future<bool> showLumoCallParentSheet(
+  BuildContext context,
+  String studentId,
+  LumoCallPolicyRepository repo, {
+  String? accountMessage,
+}) async {
   final policy = await repo.load(studentId);
   final used = await repo.usedToday(studentId);
-  if (!context.mounted) return;
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    builder: (_) => _ParentSheet(
-        studentId: studentId, repo: repo, initial: policy, used: used),
-  );
+  if (!context.mounted) return false;
+  return await showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true,
+        isDismissible: false,
+        enableDrag: false,
+        builder: (_) => _ParentSheet(
+          studentId: studentId,
+          repo: repo,
+          initial: policy,
+          used: used,
+          accountMessage: accountMessage,
+        ),
+      ) ??
+      false;
 }
 
 /// Freitext darf nur nach Elternfreigabe an eine freie KI gehen.
@@ -23,29 +39,36 @@ Future<bool> showLumoCallTextReview(BuildContext context, String text) async =>
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Eltern prüfen'),
-        content: Text('Dieser Text würde an einen externen Dienst gesendet:\n\n$text'),
+        content: Text(
+          'Dieser Text würde an einen externen Dienst gesendet:\n\n$text',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Verwerfen')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Verwerfen'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Senden erlauben')),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Senden erlauben'),
+          ),
         ],
       ),
     ) ??
     false;
 
 class _ParentSheet extends StatefulWidget {
-  const _ParentSheet(
-      {required this.studentId,
-      required this.repo,
-      required this.initial,
-      required this.used});
+  const _ParentSheet({
+    required this.studentId,
+    required this.repo,
+    required this.initial,
+    required this.used,
+    required this.accountMessage,
+  });
   final String studentId;
   final LumoCallPolicyRepository repo;
   final LumoCallParentPolicy initial;
   final Duration used;
+  final String? accountMessage;
 
   @override
   State<_ParentSheet> createState() => _ParentSheetState();
@@ -57,98 +80,158 @@ class _ParentSheetState extends State<_ParentSheet> {
   static const _sessions = [5, 10, 15, 20];
   static const _days = [10, 20, 30, 45, 60];
 
-  Future<void> _set(LumoCallParentPolicy next) async {
-    setState(() => _p = next);
-    await widget.repo.save(widget.studentId, next);
+  bool _saving = false;
+  bool _saveFailed = false;
+
+  void _set(LumoCallParentPolicy next) => setState(() => _p = next);
+
+  Future<void> _save() async {
+    setState(() {
+      _saving = true;
+      _saveFailed = false;
+    });
+    try {
+      await widget.repo.save(widget.studentId, _p);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _saveFailed = true;
+          _saving = false;
+        });
+      }
+      return;
+    }
+    if (mounted) Navigator.pop(context, true);
   }
 
   @override
   Widget build(BuildContext context) {
     final left = _p.remainingToday(widget.used);
-    return Padding(
-      padding: EdgeInsets.only(
+    return PopScope(
+      canPop: !_saving,
+      child: Padding(
+        padding: EdgeInsets.only(
           bottom: MediaQuery.viewInsetsOf(context).bottom,
           left: 16,
           right: 16,
-          top: 8),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('LUMO anrufen – Eltern',
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            const Text(
+          top: 8,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'LUMO anrufen – Eltern',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 4),
+              const Text(
                 'LUMO ist eine digitale Lernfigur, kein echter Anruf. Es werden '
                 'weder Stimme noch Gespräche dauerhaft gespeichert. Der geführte '
-                'Modus arbeitet offline.'),
-            SwitchListTile(
-              key: const ValueKey('lumo-call-approve'),
-              title: const Text('LUMO anrufen erlauben'),
-              value: _p.approved,
-              onChanged: (v) => _set(_p.copyWith(approved: v)),
-            ),
-            ListTile(
-              title: const Text('Dauer pro Gespräch'),
-              trailing: DropdownButton<int>(
-                value: _sessions.contains(_p.maxSession.inMinutes)
-                    ? _p.maxSession.inMinutes
-                    : 10,
-                items: [
-                  for (final m in _sessions)
-                    DropdownMenuItem(value: m, child: Text('$m Min.'))
-                ],
-                onChanged: (m) => _set(_p.copyWith(
-                    maxSession: Duration(minutes: m ?? 10))),
+                'Modus arbeitet offline.',
               ),
-            ),
-            ListTile(
-              title: const Text('Tageslimit'),
-              subtitle: Text('Heute noch ${left.inMinutes} Min.'),
-              trailing: DropdownButton<int>(
-                value: _days.contains(_p.dailyLimit.inMinutes)
-                    ? _p.dailyLimit.inMinutes
-                    : 30,
-                items: [
-                  for (final m in _days)
-                    DropdownMenuItem(value: m, child: Text('$m Min.'))
-                ],
-                onChanged: (m) =>
-                    _set(_p.copyWith(dailyLimit: Duration(minutes: m ?? 30))),
+              const SizedBox(height: 12),
+              if (widget.accountMessage != null)
+                Text(
+                  widget.accountMessage!,
+                  key: const ValueKey('lumo-call-parent-account'),
+                ),
+              const Text(
+                'Gesprächs- und Tageslimit sind Obergrenzen, '
+                'kein Guthaben. Hier werden keine Minuten gebucht.',
               ),
-            ),
-            SwitchListTile(
-              title: const Text('Mikrofon erlauben'),
-              subtitle: const Text(
+              SwitchListTile(
+                key: const ValueKey('lumo-call-approve'),
+                title: const Text('LUMO anrufen erlauben'),
+                value: _p.approved,
+                onChanged:
+                    _saving ? null : (v) => _set(_p.copyWith(approved: v)),
+              ),
+              ListTile(
+                title: const Text('Limit pro Gespräch'),
+                trailing: DropdownButton<int>(
+                  value: _sessions.contains(_p.maxSession.inMinutes)
+                      ? _p.maxSession.inMinutes
+                      : 10,
+                  items: [
+                    for (final m in _sessions)
+                      DropdownMenuItem(value: m, child: Text('$m Min.')),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (m) => _set(
+                            _p.copyWith(maxSession: Duration(minutes: m ?? 10)),
+                          ),
+                ),
+              ),
+              ListTile(
+                title: const Text('Tageslimit'),
+                subtitle: Text('Vom Tageslimit noch ${left.inMinutes} Min.'),
+                trailing: DropdownButton<int>(
+                  value: _days.contains(_p.dailyLimit.inMinutes)
+                      ? _p.dailyLimit.inMinutes
+                      : 30,
+                  items: [
+                    for (final m in _days)
+                      DropdownMenuItem(value: m, child: Text('$m Min.')),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (m) => _set(
+                            _p.copyWith(dailyLimit: Duration(minutes: m ?? 30)),
+                          ),
+                ),
+              ),
+              SwitchListTile(
+                title: const Text('Mikrofon erlauben'),
+                subtitle: const Text(
                   'Aufnahme per Taste oder nach einer gesprochenen Frage, '
                   'wenn das Kind im Anruf „Freihändig antworten“ einschaltet. '
-                  'Außerhalb des Anrufs bleibt das Mikrofon aus.'),
-              value: _p.micApproved,
-              onChanged: (v) => _set(_p.copyWith(micApproved: v)),
-            ),
-            SwitchListTile(
-              title: const Text('Externe Verarbeitung erlauben'),
-              subtitle: const Text(
+                  'Außerhalb des Anrufs bleibt das Mikrofon aus.',
+                ),
+                value: _p.micApproved,
+                onChanged:
+                    _saving ? null : (v) => _set(_p.copyWith(micApproved: v)),
+              ),
+              SwitchListTile(
+                title: const Text('Externe Verarbeitung erlauben'),
+                subtitle: const Text(
                   'Derzeit ist kein externer Dienst konfiguriert. Ohne '
-                  'Konfiguration bleibt LUMO im geführten Offline-Modus.'),
-              value: _p.externalProcessingApproved,
-              onChanged: (v) =>
-                  _set(_p.copyWith(externalProcessingApproved: v)),
-            ),
-            const ListTile(
-              title: Text('Premium · gebuchte Nachhilfeminuten'),
-              subtitle: Text('Die Elternfreigabe ersetzt keine Buchung. '
-                  'Ein Gespräch startet erst mit bestätigtem Minutenguthaben.'),
-            ),
-            const SizedBox(height: 8),
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Fertig'),
-            ),
-            const SizedBox(height: 12),
-          ],
+                  'Konfiguration bleibt LUMO im geführten Offline-Modus.',
+                ),
+                value: _p.externalProcessingApproved,
+                onChanged: _saving
+                    ? null
+                    : (v) => _set(_p.copyWith(externalProcessingApproved: v)),
+              ),
+              const ListTile(
+                title: Text('Premium · gebuchte Nachhilfeminuten'),
+                subtitle: Text(
+                  'Die Elternfreigabe ersetzt keine Buchung. '
+                  'Ein Gespräch startet erst mit bestätigtem Minutenguthaben.',
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (_saveFailed)
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    'Nicht gespeichert. Bitte versuch es noch einmal.',
+                  ),
+                ),
+              FilledButton(
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: _saving ? null : _save,
+                child: Text(_saving ? 'Speichert …' : 'Fertig'),
+              ),
+              TextButton(
+                onPressed: _saving ? null : () => Navigator.pop(context, false),
+                child: const Text('Abbrechen'),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
         ),
       ),
     );

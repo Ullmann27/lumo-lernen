@@ -237,8 +237,13 @@ class LumoVoice {
     bool freshLocalAudio = false,
     double speedFactor = 1,
     bool allowLocalLessonSpeech = false,
+    bool websiteRecordingOnly = false,
   }) async {
     if (!_enabled || text.trim().isEmpty) return false;
+    if (websiteRecordingOnly &&
+        (_identity != LumoVoiceIdentity.freeOffline || !LumoVoiceClips.website)) {
+      return false;
+    }
     // Preflight is independent of the playing generation. Missing offline
     // task audio must not cut a valid praise/welcome recording in mid-sentence.
     final revision = ++_requestRevision;
@@ -262,6 +267,10 @@ class LumoVoice {
                   profile == LumoVoiceIdentity.freeOffline
               ? LumoVoiceClips.freeLessonSequence(text) : const <LumoVoiceClip>[];
       if (!_enabled || revision != _requestRevision) return false;
+      if (websiteRecordingOnly &&
+          (recordings.isEmpty || recordings.any((c) => !c.id.startsWith('web_')))) {
+        return false;
+      }
       final localLessonFallback = allowLocalLessonSpeech &&
           profile == LumoVoiceIdentity.freeOffline && _localVoiceLicenseAccepted;
       if (LumoVoiceClips.website && recordings.isEmpty && !localLessonFallback) {
@@ -514,6 +523,12 @@ class LumoVoice {
       _speakRequest(text,
           style: style, waitForCompletion: true, speedFactor: speedFactor,
           allowLocalLessonSpeech: allowLocalLessonSpeech);
+
+  /// Only the original bundled website audio. No local or remote synthesis
+  /// if a recording is absent, unavailable or disallowed for this profile.
+  Future<bool> speakBundledWebsiteRecording(String authoredText) =>
+      _speakRequest(authoredText, style: VoiceStyle.explain,
+          waitForCompletion: true, websiteRecordingOnly: true);
 
   Future<void> _play(
     Source source,

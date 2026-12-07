@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/lumo_music.dart';
 
-/// The shell owns the loop across home and study. When a call, another
+/// The shell owns the loop on eligible study routes. When a call, another
 /// route, or Android takes the foreground, the shell withdraws its request.
 class LumoHostMusicScope extends StatefulWidget {
   const LumoHostMusicScope(
@@ -37,7 +37,7 @@ class _LumoHostMusicScopeState extends State<LumoHostMusicScope>
   void _sync() {
     unawaited(LumoMusic.instance.setMenuActive(
       this,
-      widget.enabled && _current && _foreground,
+      widget.enabled && widget.learning && _current && _foreground,
       learning: widget.learning,
     ));
   }
@@ -103,7 +103,7 @@ class _HomeMusicSwitchState extends State<HomeMusicSwitch> {
   Widget build(BuildContext context) => widget.builder(SwitchListTile(
         key: const ValueKey('home-quiet-music'),
         secondary: const Icon(Icons.music_note_rounded),
-        title: const Text('Leise Musik beim Lernen und im Menü'),
+        title: const Text('Leise Musik beim Lernen'),
         value: !_music.muted,
         onChanged:
             !_loaded ? null : (value) => setState(() => _music.muted = !value),

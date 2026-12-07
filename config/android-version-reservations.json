@@ -279,6 +279,16 @@
       "release_accepted": false,
       "gitlab_reservations_checked": true,
       "note": "Am 2026-12-06 in den ausgewerteten GitHub-Zweigen/Tags, GitLab-Zweigen, jüngsten Pipelines und Releases keine 2127-Kollision gefunden. Privat. Geräteabnahme bleibt offen."
+    },
+    {
+      "version": "0.15.23+2129",
+      "status": "reserved_for_private_fold7_feedback_candidate",
+      "gitlab_branch": "diagnostics/lumo-2129-fold7-20261207",
+      "host_parent_commit": "08ba1645744416f24d3dbe3ec8226bc6df000d74",
+      "native_commit": "d1262d3802f82392488740dcea9a3f8c50b868f6",
+      "native_tree": "41ba5bf53bfa28db384be3f13cd0adcd6a9eb83b",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

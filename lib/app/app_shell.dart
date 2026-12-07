@@ -907,8 +907,10 @@ class _AppShellState extends State<AppShell>
           LumoSection.learn, LumoSection.exercises, LumoSection.reading,
         }.contains(section);
         return LumoHostMusicScope(
-          enabled: LumoMusic.nativeMenuEnabled && settings.soundEnabled && !settings.calmMode &&
-              (section == LumoSection.home || studyMusic),
+          // The rejected loop is not a main-menu soundtrack. Keep study
+          // accompaniment separate, and do not restart it on home or Kart return.
+          enabled: LumoMusic.nativeMenuEnabled && settings.soundEnabled &&
+              !settings.calmMode,
           learning: studyMusic,
           child: LumoStartGreeting(
             enabled: section == LumoSection.home && widget.initialSection == null,

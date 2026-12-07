@@ -559,8 +559,14 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     final owner =
                         await widget.appState.captureLearningProfile();
                     if (!context.mounted) return;
-                    await showLumoCallParentSheet(
-                        context, owner.studentId, LumoCallPolicyRepository());
+                    final saved = await showLumoCallParentSheet(
+                        context, owner.studentId, LumoCallPolicyRepository(),
+                        accountMessage: lumoCallNoMinutesService);
+                    if (!context.mounted || !saved) return;
+                    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      const SnackBar(content: Text('Elterneinstellungen gespeichert. '
+                          'Es wurden keine Minuten gebucht.')),
+                    );
                   },
                   icon: const Icon(Icons.support_agent_rounded),
                   label: const Text('LUMO anrufen: Freigabe und Zeitlimit'),
