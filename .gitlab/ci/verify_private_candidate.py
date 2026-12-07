@@ -13,7 +13,7 @@ if not os.environ.get("CI_JOB_TOKEN"):
     raise RuntimeError("The pipeline has no scoped GitLab job token")
 proof = verify_source_contract(root, contract, dict(os.environ))
 env = environment(root, contract, "intelligence-tests", "")
-ref = "refs/heads/integration/lumo-2133-weltraum-freiflug-20261207"
+ref = "refs/heads/integration/lumo-2133-cockpit-layout-20261207"
 actual = subprocess.check_output(
     ["git", "--no-replace-objects", "ls-remote", "--refs",
      contract["native_canonical_url"], ref], cwd=root, env=env, text=True
