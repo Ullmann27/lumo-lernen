@@ -129,7 +129,8 @@ void main() {
   late _Voice voice;
 
   Future<void> open(WidgetTester tester, String page,
-      {GuidedLesson lesson = GuidedLessonCatalog.plantParts}) async {
+      {GuidedLesson lesson = GuidedLessonCatalog.plantParts,
+      LumoSessionKind sessionKind = LumoSessionKind.quickPractice}) async {
     SharedPreferences.setMockInitialValues(
         {'lumo_app_settings_v1': jsonEncode(_settings.toJson())});
     bus.clearLearningScope();
@@ -146,7 +147,7 @@ void main() {
         grade: 1,
         subject: 'Mathematik',
         unit: 'Plus bis 10',
-        sessionKind: LumoSessionKind.quickPractice,
+        sessionKind: sessionKind,
       ));
     });
     await tester.pumpWidget(MaterialApp(
@@ -214,6 +215,12 @@ void main() {
     await _frames(tester);
     expect(find.textContaining('Mein Beispiel ·'), findsNothing);
     expect(bus.learningIdentity.value!.taskId, before);
+  });
+
+  testWidgets('The direct practice tutor stays hidden in a test',
+      (tester) async {
+    await open(tester, 'adaptive', sessionKind: LumoSessionKind.test);
+    expect(find.byKey(const ValueKey('principle-preview')), findsNothing);
   });
 
   for (final page in ['adaptive', 'guided']) {

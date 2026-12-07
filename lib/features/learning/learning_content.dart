@@ -3357,6 +3357,23 @@ class _LearningContentState extends State<LearningContent>
         ),
       );
 
+  Widget _buildDirectTutorEntry() {
+    final lesson = lessonFor(_taskInstance);
+    return FilledButton.icon(
+      key: const ValueKey('principle-preview'),
+      onPressed: () => _openBoardWindow(lesson: lesson != null),
+      style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+      icon: const Icon(Icons.co_present_rounded),
+      label: Text(
+        lesson == null
+            ? 'Nachhilfe mit Lumo'
+            : _wrongCount > 0
+                ? 'Mit LUMO an der Tafel üben'
+                : 'LUMO erklärt · ${lesson.topic}',
+      ),
+    );
+  }
+
   Widget _coachControls() {
     Widget action(String label, IconData icon, VoidCallback onPressed,
             {Key? key, String? hint}) =>
@@ -4028,6 +4045,13 @@ class _LearningContentState extends State<LearningContent>
                                 MediaQuery.disableAnimationsOf(context),
                           ),
                           const SizedBox(height: 12),
+                          if (_allowHelp &&
+                              !_answered &&
+                              !window &&
+                              !_sessionFinished) ...[
+                            _buildDirectTutorEntry(),
+                            const SizedBox(height: 8),
+                          ],
                           if (_allowHelp)
                             LumoStageTarget(
                               id: 'coach-controls',
@@ -4230,19 +4254,6 @@ class _LearningContentState extends State<LearningContent>
                               ),
                             ),
                           ],
-                          if (_allowHelp && !_answered && !window && !_sessionFinished)
-                            if (lessonFor(_taskInstance) case final lesson?)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 6),
-                                child: FilledButton.icon(
-                                  key: const ValueKey('principle-preview'),
-                                  onPressed: () => _openBoardWindow(lesson: true),
-                                  icon: const Icon(Icons.play_circle_outline),
-                                  label: Text(_wrongCount > 0
-                                      ? 'Mit LUMO an der Tafel üben'
-                                      : 'LUMO erklärt · ${lesson.topic}'),
-                                ),
-                              ),
                           if (_isTwin && !_answered) ...[
                             const SizedBox(height: 12),
                             const LumoTwinTaskBanner(),

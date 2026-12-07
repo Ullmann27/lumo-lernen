@@ -823,7 +823,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
         onPressed: _editingPolicy ? null : () => Navigator.of(context).push<void>(
             MaterialPageRoute(builder: (_) =>
-                LumoCallOfflinePreview(appState: widget.appState))),
+                LumoCallOfflinePreview(
+                  appState: widget.appState,
+                  task: widget.task,
+                ))),
         icon: const Icon(Icons.dashboard_outlined),
         label: const Text('Kostenlose Offline-Tafel'),
       ),

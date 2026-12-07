@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
@@ -12,9 +13,10 @@ import 'lumo_call_board_view.dart';
 /// Standalone authored exercise. There is no call, microphone, free text,
 /// profile writer, verified-minute reader or usage/metering in this route.
 class LumoCallOfflinePreview extends StatefulWidget {
-  const LumoCallOfflinePreview({super.key, required this.appState});
+  const LumoCallOfflinePreview({super.key, required this.appState, this.task});
 
   final LumoAppState appState;
+  final String? task;
 
   @override
   State<LumoCallOfflinePreview> createState() => _LumoCallOfflinePreviewState();
@@ -22,7 +24,10 @@ class LumoCallOfflinePreview extends StatefulWidget {
 
 class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
     with WidgetsBindingObserver {
-  late final _lesson = LumoCallLesson.timesTable(5);
+  late final _taskLesson = widget.task == null
+      ? null
+      : const GuidedOfflineDialogue().interpret(widget.task!).lesson;
+  late final _lesson = _taskLesson ?? LumoCallLesson.timesTable(5);
   late var _turn = _lesson.current();
   final _voice = LumoVoice.instance;
   int _beat = 0;
@@ -93,9 +98,11 @@ class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Ein Übungsbeispiel mit LUMO. Kein Anruf, kein '
-              'Mikrofon, keine Buchung.',
+            Text(
+              _taskLesson == null
+                  ? 'Ein Übungsbeispiel mit LUMO. Kein Mikrofon, keine Buchung.'
+                  : 'LUMO zeigt deine Aufgabe an der Tafel. '
+                      'Kein Mikrofon, keine Buchung.',
             ),
             LumoBoardPointerOrigin(
               builder: (aim) => Column(
