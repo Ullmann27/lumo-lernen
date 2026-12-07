@@ -91,7 +91,7 @@ apk:
       import json
       
       release = Path('release')
-      apk = release / 'Lumo-Lernen-Test-0.15.23-2132.apk'
+      apk = release / 'Lumo-Lernen-Test-0.15.23-2133.apk'
       audio_path = 'assets/flutter_assets/assets/audio/music/lumo_menu_sanfte_reise.m4a'
       with ZipFile(apk) as archive:
           music_hash = sha256(archive.read(audio_path)).hexdigest()
@@ -102,7 +102,7 @@ apk:
               if marker not in payload and marker.decode('ascii').encode('utf-16-le') not in payload:
                   raise SystemExit('Missing internal Premium feature in the ARM64 application')
       verification = json.loads((release / 'APK-VERIFICATION.json').read_text())
-      record = {'build': 2132, 'apk_sha256': verification['sha256'],
+      record = {'build': 2133, 'apk_sha256': verification['sha256'],
                 'menu_music_sha256': music_hash, 'internal_premium_compiled': True,
                 'device_tested': False, 'published': False}
       (release / 'INTERNAL-PREMIUM.json').write_text(json.dumps(record, indent=2) + '\n')
@@ -120,6 +120,18 @@ apk:
           --log build-proof/GODOT-space-expedition-apk-pck.txt -- \
           "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
           --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
+      mkdir -p "$CI_PROJECT_DIR/release/weltraum-vorschau"
+      if command -v xvfb-run >/dev/null 2>&1; then
+        LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
+          XDG_DATA_HOME="$runtime/lumo-expedition-visual" LUMO_PREVIEW_DIR="$CI_PROJECT_DIR/release/weltraum-vorschau" \
+          timeout 90 xvfb-run -a -s '-screen 0 1280x720x24' "$engine" \
+          --resolution 960x432 --rendering-method gl_compatibility --audio-driver Dummy \
+          --path "$pack" --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_flight_preview.gd" \
+          >"$CI_PROJECT_DIR/release/weltraum-vorschau/renderer.log" 2>&1 \
+          || echo 'Visual verification incomplete; inspect renderer.log before delivery.'
+      else
+        printf '%s\n' 'No graphical preview: xvfb-run unavailable on this runner.' >"$CI_PROJECT_DIR/release/weltraum-vorschau/renderer.log"
+      fi
       cat >"$runtime/film_content_probe.gd" <<'LUMO_FILM_GODOT'
       extends SceneTree
       
@@ -180,12 +192,12 @@ android-tour:
       from pathlib import Path
 
       release = Path('release')
-      apk = release / 'Lumo-Lernen-Test-0.15.23-2132.apk'
+      apk = release / 'Lumo-Lernen-Test-0.15.23-2133.apk'
       expected = json.loads((release / 'APK-VERIFICATION.json').read_text())
       with apk.open('rb') as binary:
           actual_hash = file_digest(binary, 'sha256').hexdigest()
       actual_bytes = apk.stat().st_size
-      if (expected['versionCode'] != 2132 or expected['abis'] != ['arm64-v8a']
+      if (expected['versionCode'] != 2133 or expected['abis'] != ['arm64-v8a']
               or expected['sha256'] != actual_hash or expected['bytes'] != actual_bytes):
           raise SystemExit('APK extracted from the downloaded private job artifact failed readback')
       result = {'source': 'downloaded same-pipeline private GitLab artifact',
