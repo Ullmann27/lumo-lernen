@@ -1,117 +1,28 @@
-# Private, artifact-only candidate. The normal acceptance DAG is unchanged.
 include:
   - local: .gitlab/ci/dual-platform-provenance.yml
+
+variables:
+  GIT_DEPTH: '6'
 
 workflow:
   auto_cancel:
     on_new_commit: none
   rules:
-    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "diagnostics/lumo-2129-fold7-20261207" && $CI_PIPELINE_SOURCE == "api"'
+    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2130-fold7-20261207" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'
     - when: never
 
-stages: [package]
-variables:
-  GIT_DEPTH: '6'
-  GIT_STRATEGY: clone
-  GIT_SUBMODULE_STRATEGY: none
-  CI: 'true'
-  FLUTTER_SUPPRESS_ANALYTICS: 'true'
-  PYTHONUNBUFFERED: '1'
-  FF_USE_FASTZIP: 'true'
-  ARTIFACT_COMPRESSION_LEVEL: fastest
+stages: [host]
 
-apk:
-  stage: package
-  image: eclipse-temurin:17.0.21.1_2-jdk-noble
-  tags: [saas-linux-medium-amd64]
-  interruptible: false
-  retry: 0
-  resource_group: lumo-host-integration-lumo-abschluss-sol-20261206-host
-  timeout: 150 minutes
-  needs:
-    - job: dual-platform-source-provenance
-      artifacts: false
-  variables:
-    LUMO_SPLIT_PER_ABI: '1'
-    LUMO_NDK_DISPOSABLE_RUNNER: '1'
-  before_script:
-    - bash .gitlab/ci/bootstrap.sh
-    - python3 .gitlab/ci/checkout_canonical.py
-  script:
-    - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
-    - |
-      set -euo pipefail
-      runtime="$CI_PROJECT_DIR/.ci-tools/tmp/$CI_JOB_ID"
-      engine="$runtime/lumo-godot-engine-4.6.3/godot"
-      pack="$runtime/lumo-pck-runtime"
-      native="$CI_PROJECT_DIR/build/lumo-godot-qa"
-      test -s "$pack/lumo_game.pck"
-      XDG_DATA_HOME="$runtime/lumo-expedition-actual-arm64-pck" \
-        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required 'failures=0' \
-          --log build-proof/GODOT-space-expedition-apk-pck.txt -- \
-          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
-          --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
-      cat >"$runtime/film_content_probe.gd" <<'LUMO_FILM_GODOT'
-      extends SceneTree
-      
-      const EXPECTED := {
-      	"erde": "0248ef1595b05130d1d91439902ce435861b1c9f01758d286428bff656f39e24",
-      	"saturn": "691e5829732d2d16b40b3239b21d30d8e057b6387b68496c2aafc4f4b3f5d365",
-      	"wasser": "8554d4b7feb75ccd7fa6456ca6a39ad623dabd3dc831c33b2e691022b182e0b2",
-      }
-      
-      func _initialize() -> void:
-      	var checked: int = 0
-      	for film: String in EXPECTED:
-      		var path: String = "res://assets/learning/research_films/%s.ogv" % film
-      		var movie: VideoStream = load(path) as VideoStream
-      		if movie == null or FileAccess.get_sha256(path) != EXPECTED[film]:
-      			push_error("Packed film is missing, unplayable or differs: " + film)
-      			quit(1)
-      			return
-      		checked += 1
-      		print("[PackedResearchFilms] verified original ", film)
-      	print("[PackedResearchFilms] PASS ", checked)
-      	quit(0)
-      LUMO_FILM_GODOT
-      XDG_DATA_HOME="$runtime/lumo-film-bytes-actual-arm64-pck" \
-        python3 "$native/tools/run_godot_probe.py" --timeout 120 --required '[PackedResearchFilms] PASS 3' \
-          --log build-proof/GODOT-film-bytes-apk-pck.txt -- \
-          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
-          --main-pack "$pack/lumo_game.pck" --script "$runtime/film_content_probe.gd"
-      python3 - <<'PY'
-      import json
-      import os
-      from pathlib import Path
-      contract = json.loads(Path('.gitlab/ci/source-contract.json').read_text())
-      assert contract['publish'] is False and contract['version'] == '0.15.23+2129'
-      assert contract['native_commit'] == 'd1262d3802f82392488740dcea9a3f8c50b868f6'
-      assert contract['native_tree'] == '41ba5bf53bfa28db384be3f13cd0adcd6a9eb83b'
-      receipt = {
-          'schema': 'lumo.private-qa-candidate-scope/v1',
-          'status': 'INTERNAL_QA_CANDIDATE_ONLY',
-          'pipeline': int(os.environ['CI_PIPELINE_ID']),
-          'job': int(os.environ['CI_JOB_ID']),
-          'controller_commit': os.environ['CI_COMMIT_SHA'],
-          'host_product_commit': contract['host_base_commit'],
-          'native_commit': contract['native_commit'],
-          'packaging_and_pck_probes_passed': True,
-          'all_groups_rerun_in_current_pipeline': False,
-          'same_pipeline_full_acceptance': False,
-          'android_tour_executed': False,
-          'fold7_executed': False,
-          'release_accepted': False,
-          'publish': False,
-      }
-      (Path('release') / 'INTERNAL-QA-SCOPE.json').write_text(json.dumps(receipt, indent=2) + '\n')
-      PY
-  after_script:
-    - python3 .gitlab/ci/host_ci.py collect
-  artifacts:
-    when: always
-    access: developer
-    name: 'LUMO-INTERNAL-QA-APK-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
-    expire_in: 30 days
-    paths:
-      - release/
-      - ci-evidence/
+# The lock covers the complete downstream pipeline, including the Android tour.
+# A subsequent commit never cancels an already running acceptance attempt.
+lumo-host:
+  stage: host
+  needs: [dual-platform-source-provenance]
+  resource_group: 'lumo-host-$CI_COMMIT_REF_SLUG'
+  trigger:
+    include:
+      - local: .gitlab/ci/host.yml
+    strategy: mirror
+    forward:
+      yaml_variables: false
+      pipeline_variables: false

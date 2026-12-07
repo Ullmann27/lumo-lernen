@@ -86,6 +86,55 @@ apk:
     LUMO_NDK_DISPOSABLE_RUNNER: '1'
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
+    - |
+      set -euo pipefail
+      runtime="$CI_PROJECT_DIR/.ci-tools/tmp/$CI_JOB_ID"
+      engine="$runtime/lumo-godot-engine-4.6.3/godot"
+      pack="$runtime/lumo-pck-runtime"
+      native="$CI_PROJECT_DIR/build/lumo-godot-qa"
+      test -s "$pack/lumo_game.pck"
+      XDG_DATA_HOME="$runtime/lumo-expedition-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required 'failures=0' \
+          --log build-proof/GODOT-space-expedition-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
+      cat >"$runtime/film_content_probe.gd" <<'LUMO_FILM_GODOT'
+      extends SceneTree
+      
+      const EXPECTED := {
+      	"erde": "0248ef1595b05130d1d91439902ce435861b1c9f01758d286428bff656f39e24",
+      	"saturn": "691e5829732d2d16b40b3239b21d30d8e057b6387b68496c2aafc4f4b3f5d365",
+      	"wasser": "8554d4b7feb75ccd7fa6456ca6a39ad623dabd3dc831c33b2e691022b182e0b2",
+      }
+      
+      func _initialize() -> void:
+      	var checked: int = 0
+      	for film: String in EXPECTED:
+      		var path: String = "res://assets/learning/research_films/%s.ogv" % film
+      		var movie: VideoStream = load(path) as VideoStream
+      		if movie == null or FileAccess.get_sha256(path) != EXPECTED[film]:
+      			push_error("Packed film is missing, unplayable or differs: " + film)
+      			quit(1)
+      			return
+      		checked += 1
+      		print("[PackedResearchFilms] verified original ", film)
+      	print("[PackedResearchFilms] PASS ", checked)
+      	quit(0)
+      LUMO_FILM_GODOT
+      XDG_DATA_HOME="$runtime/lumo-film-bytes-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 120 --required '[PackedResearchFilms] PASS 3' \
+          --log build-proof/GODOT-film-bytes-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$runtime/film_content_probe.gd"
+      for mode in cold after-kart; do
+        warm=no
+        if [ "$mode" = after-kart ]; then warm=yes; fi
+        XDG_DATA_HOME="$runtime/expedition-host-$mode" LUMO_EXPEDITION_PREVIOUS_KART="$warm" \
+          python3 "$native/tools/run_godot_probe.py" --timeout 150 --required '[ExpeditionHost] PASS' \
+            --log "build-proof/GODOT-expedition-host-$mode-actual-arm64-pck.txt" -- \
+            "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+            --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/native_expedition_boot_regression.gd"
+      done
   artifacts:
     when: always
     name: 'LUMO-TEST-APK-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
@@ -102,6 +151,12 @@ android-tour:
       artifacts: true
   timeout: 120 minutes
   script:
+    - |
+      if [ ! -c /dev/kvm ] || [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+        mkdir -p tour
+        printf '%s\n' 'NOT RUN: Android tour requires accessible /dev/kvm. No Android acceptance.' | tee tour/KVM-INFRASTRUCTURE-BLOCKER.txt
+        exit 1
+      fi
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run android-tour
 
 # This candidate remains publish:false. This mandatory final job verifies and
