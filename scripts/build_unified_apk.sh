@@ -60,6 +60,15 @@ case "$lumo_website_url" in
 esac
 version_values=$(python3 scripts/build_version.py)
 read -r lumo_version_name lumo_build_number <<< "$version_values"
+premium_options=()
+case "${LUMO_INTERNAL_PREMIUM_TEST:-0}" in
+  0) ;;
+  1)
+    bash scripts/verify_internal_premium_candidate.sh "$lumo_version_name" "$lumo_build_number"
+    premium_options+=(--dart-define=LUMO_INTERNAL_PREMIUM_TEST=true)
+    ;;
+  *) echo 'LUMO_INTERNAL_PREMIUM_TEST must be 0 or 1' >&2; exit 1 ;;
+esac
 if [ ! -d android ]; then
   # A Flutter scaffold may replace dependency metadata even with --no-pub.
   # Generate outside this repository and copy ONLY its native Android host.
@@ -82,19 +91,6 @@ build/lumo-icon-tools/bin/python scripts/prepare_launcher_icons.py
 python3 scripts/export_embedded_game.py "${@}"
 flutter pub get --enforce-lockfile
 require_clean_sources
-premium_options=()
-case "${LUMO_INTERNAL_PREMIUM_TEST:-0}" in
-  0) ;;
-  1)
-    if [ "${CI_PROJECT_ID:-}" != 88341389 ] ||
-       [ "${CI_COMMIT_BRANCH:-}" != "integration/lumo-2131-premium-test-20261207" ]; then
-      echo 'Internal Premium is only allowed on the reserved private GitLab test branch.' >&2
-      exit 1
-    fi
-    premium_options+=(--dart-define=LUMO_INTERNAL_PREMIUM_TEST=true)
-    ;;
-  *) echo 'LUMO_INTERNAL_PREMIUM_TEST must be 0 or 1' >&2; exit 1 ;;
-esac
 split_options=()
 if [ "$split_apks" = 1 ]; then
   split_options+=(--split-per-abi)
