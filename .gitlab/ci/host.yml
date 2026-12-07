@@ -83,9 +83,35 @@ apk:
   timeout: 150 minutes
   variables:
     LUMO_SPLIT_PER_ABI: '1'
+    LUMO_INTERNAL_PREMIUM_TEST: '1'
     LUMO_NDK_DISPOSABLE_RUNNER: '1'
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
+    - |
+      python3 - <<'PY'
+      from hashlib import sha256
+      from pathlib import Path
+      from zipfile import ZipFile
+      import json
+      
+      release = Path('release')
+      apk = release / 'Lumo-Lernen-Test-0.15.23-2131.apk'
+      audio_path = 'assets/flutter_assets/assets/audio/music/lumo_menu_sanfte_reise.m4a'
+      with ZipFile(apk) as archive:
+          music_hash = sha256(archive.read(audio_path)).hexdigest()
+          if music_hash != '381c04246652ca716c5389c870033120f5e3f2ab1fd8745cf92b462a78965f06':
+              raise SystemExit('Packed menu music differs from the verified source')
+          payload = archive.read('lib/arm64-v8a/libapp.so')
+          for marker in (b'Testkauf simulieren', b'OpenAI im Testanruf'):
+              if marker not in payload and marker.decode('ascii').encode('utf-16-le') not in payload:
+                  raise SystemExit('Missing internal Premium feature in the ARM64 application')
+      verification = json.loads((release / 'APK-VERIFICATION.json').read_text())
+      record = {'build': 2131, 'apk_sha256': verification['sha256'],
+                'menu_music_sha256': music_hash, 'internal_premium_compiled': True,
+                'device_tested': False, 'published': False}
+      (release / 'INTERNAL-PREMIUM.json').write_text(json.dumps(record, indent=2) + '\n')
+      print('Actual ARM64 app contains the internal Premium UI and original calm menu audio.')
+      PY
     - |
       set -euo pipefail
       runtime="$CI_PROJECT_DIR/.ci-tools/tmp/$CI_JOB_ID"
