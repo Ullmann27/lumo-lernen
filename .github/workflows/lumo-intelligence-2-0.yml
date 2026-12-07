@@ -97,6 +97,9 @@ jobs:
             test/design/lumo_mentor_journal_contrast_test.dart \
             test/local_backup_format_test.dart \
             test/features/report_screen_test.dart \
+            test/lumo_menu_music_test.dart \
+            test/lumo_call/internal_premium_test.dart \
+            test/lumo_call/call_screen_flow_test.dart \
             test/parents \
             test/qa \
             test/tutoring \

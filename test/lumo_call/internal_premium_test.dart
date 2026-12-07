@@ -1,9 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_internal_premium.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_parent_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+class _ParentSheetObserver extends NavigatorObserver {
+  final opened = Completer<void>();
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
+    if (route is ModalBottomSheetRoute<bool>) opened.complete();
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -50,13 +62,17 @@ void main() {
     'a visible test purchase commits on save, with separate call settings',
     (t) async {
       final testRepo = LumoCallPolicyRepository(internalTest: true);
+      final observer = _ParentSheetObserver();
+      const ioTimeout = Duration(seconds: 5);
+      late Future<bool> saved;
       await t.pumpWidget(
         MaterialApp(
+          navigatorObservers: [observer],
           home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
-                onPressed: () async {
-                  await showLumoCallParentSheet(
+                onPressed: () {
+                  saved = showLumoCallParentSheet(
                     context,
                     'qa-a',
                     testRepo,
@@ -69,21 +85,43 @@ void main() {
           ),
         ),
       );
-      await t.tap(find.text('Elternbereich öffnen'));
+      // Preferences and the serial ledger can outlive a FakeAsync test zone.
+      // Wait for real I/O and match the actual route before interacting with it.
+      await t.runAsync(() async {
+        await t.tap(find.text('Elternbereich öffnen'));
+        await observer.opened.future.timeout(ioTimeout);
+      });
       await t.pumpAndSettle();
-      expect(await premium.balance('qa-a'), isNull);
+      await t.runAsync(() async {
+        expect(await premium.balance('qa-a').timeout(ioTimeout), isNull);
+      });
       final buy = find.byKey(const ValueKey('lumo-call-simulate-purchase'));
       await t.ensureVisible(buy);
       await t.tap(buy);
       await t.pumpAndSettle();
-      expect(await premium.balance('qa-a'), isNull);
+      await t.runAsync(() async {
+        expect(await premium.balance('qa-a').timeout(ioTimeout), isNull);
+      });
       await t.ensureVisible(find.text('Fertig'));
-      await t.tap(find.text('Fertig'));
+      await t.runAsync(() async {
+        await t.tap(find.text('Fertig'));
+        expect(await saved.timeout(ioTimeout), isTrue);
+      });
       await t.pumpAndSettle();
-      expect(await premium.balance('qa-a'), const Duration(minutes: 60));
-      expect((await testRepo.load('qa-a')).approved, isTrue);
-      expect((await LumoCallPolicyRepository().load('qa-a')).approved, isFalse);
-      expect((await testRepo.load('qa-a')).externalProcessingApproved, isFalse);
+      await t.runAsync(() async {
+        expect(
+          await premium.balance('qa-a').timeout(ioTimeout),
+          const Duration(minutes: 60),
+        );
+        final policy = await testRepo.load('qa-a').timeout(ioTimeout);
+        expect(policy.approved, isTrue);
+        expect(policy.externalProcessingApproved, isFalse);
+        expect(
+          (await LumoCallPolicyRepository().load('qa-a').timeout(ioTimeout))
+              .approved,
+          isFalse,
+        );
+      });
     },
   );
 

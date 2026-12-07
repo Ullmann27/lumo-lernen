@@ -22,6 +22,7 @@ import '../../core/school_exercise_generator.dart';
 import '../../core/settings_repository.dart';
 import '../../domain/learning/learning_dna_engine.dart';
 import '../learning/learning_dna_card.dart';
+import '../home/widgets/home_music_switch.dart';
 import '../rewards/test_photo_entry_card.dart';
 import '../teacher/teacher_dashboard_screen.dart';
 import 'legacy_learning_data_card.dart';
@@ -854,6 +855,11 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       value: _settings.soundEnabled,
                       onChanged: (v) =>
                           _save(_settings.copyWith(soundEnabled: v)),
+                    ),
+                    HomeMusicSwitch(
+                      title: 'Leise Hintergrundmusik',
+                      subtitle: 'Für das Hauptmenü und beim Lernen.',
+                      builder: (control) => control,
                     ),
                   ],
                 ),

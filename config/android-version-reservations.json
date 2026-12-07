@@ -309,6 +309,16 @@
       "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2132",
+      "status": "reserved_for_private_menu_audio_and_premium_validation",
+      "gitlab_branch": "integration/lumo-2132-menu-premium-20261207",
+      "host_parent_commit": "167a7e41489fcceeddc9fa57e234a5252a9d0296",
+      "native_commit": "bebaeada7c34967ebb70246d92e3b8bd87d04b07",
+      "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
