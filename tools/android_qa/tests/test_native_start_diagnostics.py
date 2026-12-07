@@ -64,8 +64,15 @@ class FilterTests(unittest.TestCase):
 class PlanTests(unittest.TestCase):
     def test_plan_scenes_come_from_the_main_activity_whitelist(self):
         source = MAIN_ACTIVITY.read_text()
-        allowed = set(re.findall(r'"(\w+)"', re.search(
-            r'val game = if \(requested in setOf\(([^)]*)\)', source).group(1)))
+        # The complete whitelist is the fail-closed Android launch guard.
+        # Invalid or missing routes must report an error before constructing
+        # an Intent, never substitute Kart.
+        guard = re.search(
+            r'if \(requested == null \|\| requested !in setOf\(([^)]*)\)\) \{\s*'
+            r'refuse\("invalid_scene", "[^"]+"\)\s*return\s*\}\s*'
+            r'val game = requested\b', source)
+        self.assertIsNotNone(guard)
+        allowed = set(re.findall(r'"(\w+)"', guard.group(1)))
         planned = {scene for _, scene, *_ in diag.PLAN}
         self.assertTrue({'run', 'quiz', 'cards', 'settlement', 'build', 'kart', 'chess', 'world'} <= planned)
         self.assertEqual(planned | set(diag.NOT_COVERED), allowed)

@@ -289,6 +289,16 @@
       "native_tree": "41ba5bf53bfa28db384be3f13cd0adcd6a9eb83b",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2130",
+      "status": "reserved_for_private_combined_fold7_fixes",
+      "gitlab_branch": "integration/lumo-2130-fold7-20261207",
+      "host_parent_commit": "49274265d85229800a563e0615a044dd37750ca6",
+      "native_commit": "c0e767be0b35fa50f7f179d68a342e193126bcc2",
+      "native_tree": "9cbd44a191dcb2456a997a5a394155acf6bf0e7e",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
