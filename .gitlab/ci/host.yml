@@ -120,6 +120,11 @@ apk:
           --log build-proof/GODOT-space-expedition-apk-pck.txt -- \
           "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
           --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
+      XDG_DATA_HOME="$runtime/lumo-expedition-bearing-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required '[Bearing] checks=34 failures=0' \
+          --log build-proof/GODOT-space-bearing-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_cockpit_bearing_regression.gd"
       mkdir -p "$CI_PROJECT_DIR/release/weltraum-vorschau"
       if command -v xvfb-run >/dev/null 2>&1; then
         LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
