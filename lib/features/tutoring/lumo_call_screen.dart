@@ -102,6 +102,7 @@ class LumoCallScreen extends StatefulWidget {
     this.adultSyllableVerifier,
     this.readVerifiedMinutes,
     this.internalPremium,
+    this.internalAiRequestForTest,
   });
 
   final LumoAppState appState;
@@ -117,6 +118,9 @@ class LumoCallScreen extends StatefulWidget {
   /// receipt verification and server-authoritative metering are connected.
   final Future<Duration?> Function(String profileId)? readVerifiedMinutes;
   final LumoCallInternalPremium? internalPremium;
+
+  @visibleForTesting
+  final LumoCallInternalAiRequest Function()? internalAiRequestForTest;
 
   @override
   State<LumoCallScreen> createState() => _LumoCallScreenState();
@@ -146,6 +150,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   String? _parentFeedback;
   String? _usageFeedback;
   String? _aiFeedback;
+  String? _aiReply;
   bool _checkingAi = false;
   int _aiAttempts = 0;
   LumoCallInternalAiRequest? _aiRequest;
@@ -368,8 +373,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _stopVoice() {
+    if (_aiRequest != null || _aiReply != null) _aiFeedback = null;
     _aiRequest?.close();
     _aiRequest = null;
+    _aiReply = null;
     _handsFreeTimer?.cancel();
     _spokenQuestionTicket = null;
     unawaited(_mic.cancel());
@@ -417,7 +424,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         }
         if (_policy.externalProcessingApproved &&
             !fresh.externalProcessingApproved &&
-            _checkingAi) {
+            (_checkingAi || _aiReply != null)) {
           _interrupt();
         }
         _policy = fresh;
@@ -665,21 +672,37 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         _stage != _Stage.call ||
         !_policy.externalProcessingApproved ||
         _session.phase == LumoCallPhase.paused ||
-        _aiAttempts >= 6)
+        _aiAttempts >= 6) {
       return;
+    }
     _interrupt();
     final ticket = _session.begin();
     bool current() =>
         mounted &&
         _stage == _Stage.call &&
+        widget.appState.profileGeneration == _generation &&
         _session.accepts(ticket) &&
         _session.phase != LumoCallPhase.paused;
+    Future<bool> stillApproved() async {
+      final policy = await _repo.load(_student);
+      return current() &&
+          policy.approved &&
+          policy.externalProcessingApproved &&
+          await ParentLock.instance.refresh() &&
+          current();
+    }
+
     setState(() {
       _checkingAi = true;
       _aiFeedback = null;
     });
     try {
-      if (!await ParentLock.instance.refresh() || !current()) return;
+      if (!await ParentLock.instance.refresh() || !current()) {
+        if (current()) {
+          setState(() => _aiFeedback = 'Für den KI-Test ist eine Eltern-PIN nötig.');
+        }
+        return;
+      }
       if (!await ParentLockDialog.open(context) || !current()) return;
       final question = await showDialog<LumoCallDemoQuestion>(
         context: context,
@@ -695,31 +718,36 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ),
       );
       if (question == null || !current()) return;
-      if (!await showLumoCallTextReview(context, question.text) || !current())
+      if (!await showLumoCallTextReview(context, question.text) || !current()) {
         return;
-      final policy = await _repo.load(_student);
-      if (!current() || !policy.approved || !policy.externalProcessingApproved)
-        return;
-      final request = LumoCallInternalAiRequest.forBuild();
+      }
+      if (!await stillApproved()) return;
+      final request = widget.internalAiRequestForTest?.call() ??
+          LumoCallInternalAiRequest.forBuild();
       if (request == null) return;
       _aiAttempts++;
       _aiRequest = request;
       _session.moveTo(LumoCallPhase.processing);
-      setState(() => _aiFeedback = 'LUMO wartet auf die OpenAI-Antwort …');
-      final reply = await request.ask(question);
+      final result = await request.ask(question, onStage: (stage) {
+        if (!current()) return;
+        setState(() => _aiFeedback = switch (stage) {
+          LumoCallQaStage.checkingServer => 'Der Testserver wird geprüft und wacht eventuell auf …',
+          LumoCallQaStage.waitingForReply => 'LUMO wartet auf die OpenAI-Antwort …',
+        });
+      });
+      if (!current()) return;
+      final approved = await stillApproved();
       if (!current()) return;
       _aiRequest = null;
-      if (reply == null) {
-        _session.moveTo(LumoCallPhase.ready);
-        setState(
-          () => _aiFeedback =
-              'Keine OpenAI-Antwort erhalten. '
-              'Du kannst mit der Offline-Nachhilfe weiterlernen.',
-        );
-        return;
-      }
-      setState(() => _aiFeedback = 'Antwort von OpenAI');
-      _say([reply]);
+      _session.moveTo(LumoCallPhase.ready);
+      // Adult QA output belongs only to this request. It is not copied into
+      // the offline lesson, read aloud, persisted or sent to another provider.
+      setState(() {
+        _aiReply = approved ? result.text : null;
+        _aiFeedback = approved
+            ? _aiResultMessage(result.outcome)
+            : 'Die Testfreigabe gilt nicht mehr. Es wird keine Antwort angezeigt.';
+      });
     } catch (_) {
       if (current()) {
         _session.moveTo(LumoCallPhase.ready);
@@ -727,15 +755,31 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       }
     } finally {
       if (mounted) {
-        setState(() {
-          _checkingAi = false;
-          if (!current() &&
-              _aiFeedback == 'LUMO wartet auf die OpenAI-Antwort …') {
-            _aiFeedback = null;
-          }
-        });
+        _aiRequest?.close();
+        _aiRequest = null;
+        setState(() => _checkingAi = false);
       }
     }
+  }
+
+  static String _aiResultMessage(LumoCallQaOutcome outcome) => switch (outcome) {
+    LumoCallQaOutcome.reply => 'Antwort von OpenAI',
+    LumoCallQaOutcome.shortenedReply => 'Antwort von OpenAI · gekürzt',
+    LumoCallQaOutcome.serverUnavailable =>
+      'Der Testserver ist gerade nicht erreichbar. Die Offline-Hilfe bleibt verfügbar.',
+    LumoCallQaOutcome.providerUnavailable =>
+      'Der Testserver hat keine bestätigte OpenAI-Antwort geliefert.',
+    LumoCallQaOutcome.timeout => 'Der KI-Test hat zu lange gedauert. Es wird nicht automatisch erneut gesendet.',
+    LumoCallQaOutcome.invalidResponse => 'Der Testserver lieferte eine Antwort in einem unerwarteten Format.',
+    LumoCallQaOutcome.blocked => 'Der Testserver hat die Antwort blockiert. Sie wird nicht angezeigt.',
+    LumoCallQaOutcome.tooLong => 'Die Antwort ist zu lang und konnte nicht sicher gekürzt werden.',
+    LumoCallQaOutcome.unsafe => 'Die Antwort hat die Sicherheitsprüfung nicht bestanden.',
+    LumoCallQaOutcome.cancelled => 'KI-Test abgebrochen.',
+  };
+
+  void _cancelAi() {
+    _interrupt();
+    setState(() => _aiFeedback = _aiResultMessage(LumoCallQaOutcome.cancelled));
   }
 
   Future<void> _submitText() async {
@@ -1210,10 +1254,23 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                   icon: const Icon(Icons.science_outlined),
                   label: const Text('OpenAI im Testanruf'),
                 ),
+                if (_checkingAi && _aiRequest != null)
+                  TextButton(
+                    key: const ValueKey('lumo-call-cancel-openai-test'),
+                    style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                    onPressed: _cancelAi,
+                    child: const Text('KI-Test abbrechen'),
+                  ),
                 if (_aiFeedback != null)
                   Semantics(
                     liveRegion: true,
                     child: Text(_aiFeedback!, style: _white),
+                  ),
+                if (_aiReply != null)
+                  Text(
+                    _aiReply!,
+                    key: const ValueKey('lumo-call-openai-answer'),
+                    style: _white,
                   ),
               ],
               const SizedBox(height: 10),

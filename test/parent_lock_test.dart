@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:lumo_lernen/app/app_shell.dart';
 import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/core/app_settings.dart';
+import 'package:lumo_lernen/core/settings_repository.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/domain/backup/local_backup.dart';
@@ -280,6 +283,87 @@ void main() {
       expect(find.byKey(const ValueKey('parent-lock-card')), findsOneWidget);
       expect(find.text('Aus: Der Elternbereich ist offen.'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Mehr → Elternbereich zeigt Kindersperre und ggf. Erwachsenen-Test',
+        (tester) async {
+      const isPrivateQa =
+          bool.fromEnvironment('LUMO_INTERNAL_PREMIUM_TEST') &&
+          bool.fromEnvironment('LUMO_SIDE_BY_SIDE');
+      await tester.binding.setSurfaceSize(const Size(360, 820));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.runAsync(() async {
+        await ParentLock.instance.enable('4821');
+        await SettingsRepository.save(const AppSettings(
+          aiProxyEnabled: true, soundEnabled: false, voiceEnabled: false,
+          autoReadEnabled: false, reduceAnimations: true, calmMode: true,
+        ));
+      });
+      await tester.pumpWidget(const MaterialApp(home: AppShell()));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('lumo-nav-more')));
+      await _settle(tester);
+      final nav = find.byKey(const ValueKey('lumo-nav-extra-settings'));
+      await tester.scrollUntilVisible(
+        nav, 220,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('lumo-nav-extra-scroll')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.ensureVisible(nav);
+      await _settle(tester);
+      expect(nav.hitTestable(), findsOneWidget);
+      await tester.tap(nav);
+      await _settle(tester);
+      final childSwitch = find.widgetWithText(SwitchListTile, 'Online-KI für Kinder');
+      expect(childSwitch, findsNothing);
+      await _type(tester, _field, '4821');
+      await tester.tap(find.byKey(const ValueKey('parent-lock-open')));
+      await _settle(tester);
+      expect(find.byType(SettingsContent), findsOneWidget);
+      expect(childSwitch, findsOneWidget);
+      await tester.ensureVisible(childSwitch);
+      await _settle(tester);
+      final childTile = tester.widget<SwitchListTile>(childSwitch);
+      expect(childTile.value, isFalse);
+      expect(childTile.onChanged, isNull);
+      expect(find.textContaining('Die Offline-Lernhilfe bleibt verfügbar.'), findsOneWidget);
+      final settings = tester.widget<SettingsContent>(find.byType(SettingsContent));
+      expect(settings.appState.state.settings.aiProxyEnabled, isTrue);
+
+      final testEntry = find.byKey(const ValueKey('lumo-parent-adult-ai-entry'));
+      if (isPrivateQa) {
+        expect(testEntry, findsOneWidget);
+        await tester.ensureVisible(testEntry);
+        await tester.tap(testEntry);
+        await _settle(tester);
+        await _type(tester, _field, '4821');
+        await tester.tap(find.byKey(const ValueKey('parent-lock-open')));
+        await _settle(tester);
+        final consent = find.byKey(const ValueKey('lumo-call-parent-online-consent'));
+        await tester.ensureVisible(consent);
+        expect(tester.widget<SwitchListTile>(consent).value, isFalse);
+        await tester.tap(consent);
+        await _settle(tester);
+        expect(tester.widget<SwitchListTile>(consent).value, isTrue);
+        final saved = find.text('Fertig');
+        await tester.ensureVisible(saved);
+        await tester.tap(saved);
+        await _settle(tester);
+        await tester.runAsync(() async {
+          final owner = await settings.appState.captureLearningProfile();
+          expect((await LumoCallPolicyRepository(internalTest: true)
+              .load(owner.studentId)).externalProcessingApproved, isTrue);
+          expect((await LumoCallPolicyRepository().load(owner.studentId))
+              .externalProcessingApproved, isFalse);
+        });
+      } else {
+        expect(testEntry, findsNothing);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _settle(tester);
       expect(tester.takeException(), isNull);
     });
 
