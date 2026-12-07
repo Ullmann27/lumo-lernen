@@ -71,14 +71,10 @@ native-qa:
 apk:
   stage: package
   tags: [saas-linux-medium-amd64]
+  # In this private candidate the APK can compile alongside the full suites.
+  # The final acceptance job still requires all of them and the Android tour.
   needs:
     - job: intelligence-tests
-      artifacts: false
-    - job: flutter-full
-      artifacts: false
-    - job: native-contracts
-      artifacts: false
-    - job: native-qa
       artifacts: false
   timeout: 150 minutes
   variables:
