@@ -299,6 +299,16 @@
       "native_tree": "9cbd44a191dcb2456a997a5a394155acf6bf0e7e",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2131",
+      "status": "reserved_for_private_internal_premium_test",
+      "gitlab_branch": "integration/lumo-2131-premium-test-20261207",
+      "host_parent_commit": "e59aa4ef6133f99b188b5b25d34a4217d4ff475e",
+      "native_commit": "bebaeada7c34967ebb70246d92e3b8bd87d04b07",
+      "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

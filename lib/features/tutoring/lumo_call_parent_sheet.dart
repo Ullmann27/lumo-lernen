@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import 'lumo_call_internal_premium.dart';
 
 const lumoCallNoMinutesService =
     'In dieser App-Version ist kein Minutenkonto verbunden. '
@@ -13,9 +14,11 @@ Future<bool> showLumoCallParentSheet(
   String studentId,
   LumoCallPolicyRepository repo, {
   String? accountMessage,
+  LumoCallInternalPremium? internalPremium,
 }) async {
   final policy = await repo.load(studentId);
   final used = await repo.usedToday(studentId);
+  final testBalance = await internalPremium?.balance(studentId);
   if (!context.mounted) return false;
   return await showModalBottomSheet<bool>(
         context: context,
@@ -28,6 +31,8 @@ Future<bool> showLumoCallParentSheet(
           initial: policy,
           used: used,
           accountMessage: accountMessage,
+          internalPremium: internalPremium,
+          testBalance: testBalance,
         ),
       ) ??
       false;
@@ -63,12 +68,16 @@ class _ParentSheet extends StatefulWidget {
     required this.initial,
     required this.used,
     required this.accountMessage,
+    required this.internalPremium,
+    required this.testBalance,
   });
   final String studentId;
   final LumoCallPolicyRepository repo;
   final LumoCallParentPolicy initial;
   final Duration used;
   final String? accountMessage;
+  final LumoCallInternalPremium? internalPremium;
+  final Duration? testBalance;
 
   @override
   State<_ParentSheet> createState() => _ParentSheetState();
@@ -82,6 +91,7 @@ class _ParentSheetState extends State<_ParentSheet> {
 
   bool _saving = false;
   bool _saveFailed = false;
+  bool _simulatePurchase = false;
 
   void _set(LumoCallParentPolicy next) => setState(() => _p = next);
 
@@ -92,6 +102,9 @@ class _ParentSheetState extends State<_ParentSheet> {
     });
     try {
       await widget.repo.save(widget.studentId, _p);
+      if (_simulatePurchase) {
+        await widget.internalPremium!.simulatePurchase(widget.studentId);
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -137,16 +150,48 @@ class _ParentSheetState extends State<_ParentSheet> {
                   widget.accountMessage!,
                   key: const ValueKey('lumo-call-parent-account'),
                 ),
-              const Text(
-                'Gesprächs- und Tageslimit sind Obergrenzen, '
-                'kein Guthaben. Hier werden keine Minuten gebucht.',
-              ),
+              if (widget.internalPremium == null)
+                const Text(
+                  'Gesprächs- und Tageslimit sind Obergrenzen, '
+                  'kein Guthaben. Hier werden keine Minuten gebucht.',
+                )
+              else ...[
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.science_outlined),
+                  title: const Text('Interner Premium-Test'),
+                  subtitle: Text(
+                    widget.testBalance == null
+                        ? '60 Testminuten einmalig pro Profil. Keine Zahlung.'
+                        : 'Restguthaben: ${widget.testBalance!.inMinutes} Min. '
+                              '${widget.testBalance!.inSeconds % 60} Sek.',
+                  ),
+                ),
+                if (widget.testBalance == null)
+                  FilledButton.tonal(
+                    key: const ValueKey('lumo-call-simulate-purchase'),
+                    onPressed: _saving || _simulatePurchase
+                        ? null
+                        : () {
+                            setState(() {
+                              _simulatePurchase = true;
+                              _p = _p.copyWith(approved: true);
+                            });
+                          },
+                    child: Text(
+                      _simulatePurchase
+                          ? 'Testkauf vorgemerkt. Jetzt Fertig wählen.'
+                          : 'Testkauf simulieren',
+                    ),
+                  ),
+              ],
               SwitchListTile(
                 key: const ValueKey('lumo-call-approve'),
                 title: const Text('LUMO anrufen erlauben'),
                 value: _p.approved,
-                onChanged:
-                    _saving ? null : (v) => _set(_p.copyWith(approved: v)),
+                onChanged: _saving
+                    ? null
+                    : (v) => _set(_p.copyWith(approved: v)),
               ),
               ListTile(
                 title: const Text('Limit pro Gespräch'),
@@ -161,8 +206,8 @@ class _ParentSheetState extends State<_ParentSheet> {
                   onChanged: _saving
                       ? null
                       : (m) => _set(
-                            _p.copyWith(maxSession: Duration(minutes: m ?? 10)),
-                          ),
+                          _p.copyWith(maxSession: Duration(minutes: m ?? 10)),
+                        ),
                 ),
               ),
               ListTile(
@@ -179,8 +224,8 @@ class _ParentSheetState extends State<_ParentSheet> {
                   onChanged: _saving
                       ? null
                       : (m) => _set(
-                            _p.copyWith(dailyLimit: Duration(minutes: m ?? 30)),
-                          ),
+                          _p.copyWith(dailyLimit: Duration(minutes: m ?? 30)),
+                        ),
                 ),
               ),
               SwitchListTile(
@@ -191,27 +236,36 @@ class _ParentSheetState extends State<_ParentSheet> {
                   'Außerhalb des Anrufs bleibt das Mikrofon aus.',
                 ),
                 value: _p.micApproved,
-                onChanged:
-                    _saving ? null : (v) => _set(_p.copyWith(micApproved: v)),
+                onChanged: _saving
+                    ? null
+                    : (v) => _set(_p.copyWith(micApproved: v)),
               ),
               SwitchListTile(
-                title: const Text('Externe Verarbeitung erlauben'),
-                subtitle: const Text(
-                  'Derzeit ist kein externer Dienst konfiguriert. Ohne '
-                  'Konfiguration bleibt LUMO im geführten Offline-Modus.',
+                title: Text(
+                  widget.internalPremium == null
+                      ? 'Externe Verarbeitung erlauben'
+                      : 'OpenAI-Testfragen im Anruf erlauben',
+                ),
+                subtitle: Text(
+                  widget.internalPremium == null
+                      ? 'Derzeit ist kein externer Dienst konfiguriert. Ohne '
+                            'Konfiguration bleibt LUMO im geführten Offline-Modus.'
+                      : 'Nur vorgegebene Fragen nach PIN-Freigabe. Eigene Texte '
+                            'und Mikrofon bleiben offline.',
                 ),
                 value: _p.externalProcessingApproved,
                 onChanged: _saving
                     ? null
                     : (v) => _set(_p.copyWith(externalProcessingApproved: v)),
               ),
-              const ListTile(
-                title: Text('Premium · gebuchte Nachhilfeminuten'),
-                subtitle: Text(
-                  'Die Elternfreigabe ersetzt keine Buchung. '
-                  'Ein Gespräch startet erst mit bestätigtem Minutenguthaben.',
+              if (widget.internalPremium == null)
+                const ListTile(
+                  title: Text('Premium · gebuchte Nachhilfeminuten'),
+                  subtitle: Text(
+                    'Die Elternfreigabe ersetzt keine Buchung. '
+                    'Ein Gespräch startet erst mit bestätigtem Minutenguthaben.',
+                  ),
                 ),
-              ),
               const SizedBox(height: 8),
               if (_saveFailed)
                 Semantics(
