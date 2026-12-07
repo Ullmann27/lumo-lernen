@@ -325,8 +325,8 @@
       "status": "reserved_for_private_call_and_3d_flight",
       "gitlab_branch": "integration/lumo-2133-anruf-weltraum-20261207",
       "host_parent_commit": "a36915e2b9f9be8511635f2674374357d8c39fff",
-      "native_commit": "d0675afd456b3e533b6ffe45ee0cf536603c6055",
-      "native_tree": "4566824d578c7f950d968247ceb181c4a8be24aa",
+      "native_commit": "d7f3e72a0465cf0d410dafeebc82f465e893f496",
+      "native_tree": "29eace658c0665a32bf921417372ce4bc81efe77",
       "binary_exists": false,
       "release_accepted": false
     }
