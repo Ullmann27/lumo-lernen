@@ -319,6 +319,16 @@
       "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2133",
+      "status": "reserved_for_private_call_and_3d_flight",
+      "gitlab_branch": "integration/lumo-2133-anruf-weltraum-20261207",
+      "host_parent_commit": "a36915e2b9f9be8511635f2674374357d8c39fff",
+      "native_commit": "d0675afd456b3e533b6ffe45ee0cf536603c6055",
+      "native_tree": "4566824d578c7f950d968247ceb181c4a8be24aa",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

@@ -8,7 +8,7 @@ import unittest
 
 
 GUARD = Path(__file__).resolve().parents[1] / 'verify_internal_premium_candidate.sh'
-BRANCH = 'integration/lumo-2132-menu-premium-20261207'
+BRANCH = 'integration/lumo-2133-anruf-weltraum-20261207'
 ORIGIN = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen.git'
 CONTEXT = ('CI', 'CI_PROJECT_ID', 'CI_COMMIT_BRANCH', 'GITLAB_CI', 'GITHUB_ACTIONS',
            'LUMO_INTERNAL_PREMIUM_LOCAL')
@@ -28,7 +28,7 @@ class PrivatePremiumCandidateTests(unittest.TestCase):
     def git(self, *args):
         subprocess.run(['git', *args], cwd=self.root, check=True, capture_output=True)
 
-    def guard(self, code='2132', **overlay):
+    def guard(self, code='2133', **overlay):
         env = {name: value for name, value in os.environ.items() if name not in CONTEXT}
         return subprocess.run(['bash', str(GUARD), '0.15.23', code],
                               cwd=self.root, env={**env, **overlay},
@@ -37,7 +37,7 @@ class PrivatePremiumCandidateTests(unittest.TestCase):
     def test_owner_opt_in_for_clean_private_checkout(self):
         self.assertEqual(self.guard(LUMO_INTERNAL_PREMIUM_LOCAL='1').returncode, 0)
         self.assertNotEqual(self.guard().returncode, 0)
-        self.assertNotEqual(self.guard(code='2131', LUMO_INTERNAL_PREMIUM_LOCAL='1').returncode, 0)
+        self.assertNotEqual(self.guard(code='2132', LUMO_INTERNAL_PREMIUM_LOCAL='1').returncode, 0)
 
     def test_dirty_checkout_wrong_origin_or_missing_ref_fail(self):
         (self.root / 'unsaved.txt').write_text('leave me alone', encoding='utf-8')
