@@ -10,8 +10,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('lumo_lernen/bridge');
 
-  for (final (width, scale) in [(320.0, 1.5), (690.0, 1.0)]) {
-    testWidgets('Weltall sends the actual offline route at $width dp',
+  for (final (width, scale, refuse) in [
+    (320.0, 1.5, false), (690.0, 1.0, false),
+    (320.0, 1.5, true), (690.0, 1.0, true),
+  ]) {
+    testWidgets('Weltall uses the actual route at $width dp, refused=$refuse',
         (tester) async {
       SharedPreferences.setMockInitialValues({});
       await tester.binding.setSurfaceSize(Size(width, 915));
@@ -24,6 +27,7 @@ void main() {
       messenger.setMockMethodCallHandler(channel, (call) async {
         if (call.method == 'launch3D') {
           calls.add(call);
+          if (refuse) throw PlatformException(code: 'invalid_scene');
           return {'destination': 'games'};
         }
         return null;
@@ -70,6 +74,13 @@ void main() {
       expect(calls.single.arguments['subject'], 'Sachunterricht');
       expect(calls.single.arguments['livingVillage'], isNull);
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
+      if (refuse) {
+        expect(find.textContaining('Die angeforderte 3D-Welt ist nicht verfügbar'),
+            findsOneWidget);
+        expect(find.byType(HomeContent), findsOneWidget);
+        expect(calls.map((call) => call.arguments['scene']), ['expedition']);
+      }
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     }, variant: TargetPlatformVariant({TargetPlatform.android}));
