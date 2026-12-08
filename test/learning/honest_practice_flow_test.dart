@@ -883,6 +883,29 @@ void main() {
           reason: 'the new task is read without asking');
     });
 
+    testWidgets('grade 4 receives the whole task including its example', (tester) async {
+      final voice = _Voice();
+      await _open(tester, grade: 4, subject: 'Mathematik', unit: 'Textaufgaben',
+          settings: speaking, voice: voice, taskSeed: 11);
+      await _afterReadingPause(tester);
+      final prompt = _renderer(tester).task.prompt;
+      expect(prompt, contains('?'));
+      expect(voice.spoken, contains(prompt));
+    });
+
+    testWidgets('a wrong tap reads a different question without the result', (tester) async {
+      final voice = _Voice();
+      await _open(tester, unit: 'Plus bis 10',
+          settings: speaking.copyWith(autoReadEnabled: false),
+          voice: voice, taskSeed: 1);
+      final task = _renderer(tester).task;
+      await _tap(tester, _wrongOptions(task).first);
+      await _settle(tester);
+      expect(voice.spoken.single, isNot(task.prompt));
+      expect(voice.spoken.single, endsWith('?'));
+      expect(voice.spoken.single, isNot(contains('Die Lösung ist')));
+    });
+
     testWidgets('the stop control ends an automatic reading', (tester) async {
       final voice = _Voice()..hold = true;
       await _open(tester, settings: speaking, voice: voice);
@@ -957,14 +980,14 @@ void main() {
       await _settle(tester);
     });
 
-    testWidgets('from grade 3 on tasks are not read automatically',
+    testWidgets('grade 3 receives the whole task when auto-read is on',
         (tester) async {
       final voice = _Voice();
       await _open(tester,
           grade: 3, unit: 'Alle', settings: speaking, voice: voice);
       await _afterReadingPause(tester);
       final prompt = _renderer(tester).task.prompt;
-      expect(voice.spoken, isNot(contains(prompt)));
+      expect(voice.spoken, contains(prompt));
     });
   });
 

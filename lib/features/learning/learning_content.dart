@@ -32,6 +32,7 @@ import '../../core/session_variety_guard.dart';
 import '../../core/session_round_resume.dart';
 import '../../domain/learning/practice_session_plan.dart';
 import '../../core/lumo_voice.dart';
+import 'lumo_task_narration.dart';
 import '../../core/lumo_voice_clips.dart';
 import '../../core/lumo_feature_permissions.dart';
 import '../../core/lumo_learning_dialogue_intent.dart';
@@ -1067,12 +1068,10 @@ class _LearningContentState extends State<LearningContent>
     ));
   }
 
-  /// Grades 1 and 2 hear every new task without asking, as long as Lumo's
-  /// voice and automatic reading are switched on. Nothing plays otherwise.
+  /// Read the whole prompt at every grade when the family enables it.
   bool get _autoReadApplies {
     final st = widget.appState.state;
-    return st.grade <= 2 &&
-        st.settings.voiceEnabled &&
+    return st.settings.voiceEnabled &&
         st.settings.autoReadEnabled &&
         !st.settings.calmMode;
   }
@@ -1104,10 +1103,14 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     unawaited(_speakTutorHint(
-      _isTwin ? '${LumoTwinTaskBanner.text} ${_task.prompt}' : _task.prompt,
+      _currentTaskSpeech,
       automatic: true,
+      taskReading: true,
     ));
   }
+
+  String get _currentTaskSpeech =>
+      LumoTaskNarration.read(_task.prompt, twin: _isTwin);
 
   /// A different task for the same competency in the same unit, preferably
   /// with the same task pattern. It deliberately bypasses the no-repeat memory.
@@ -1664,14 +1667,17 @@ class _LearningContentState extends State<LearningContent>
 
   Future<void> _playOwnedVoice(String text,
       {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1,
-      bool allowLocalLessonSpeech = false}) async {
+      bool allowLocalLessonSpeech = false,
+      bool originalWebsiteOnly = false}) async {
     // Never start audio while the family has switched Lumo's voice off.
     if (!widget.appState.state.settings.voiceEnabled) return;
     final before = _voice.requestRevision;
-    final playing = allowLocalLessonSpeech
-        ? _voice.speakAndWaitCompleted(text, style: style, speedFactor: speedFactor,
-              allowLocalLessonSpeech: true).then<void>((_) {})
-        : _voice.speakAndWait(text, style: style, speedFactor: speedFactor);
+    final playing = originalWebsiteOnly
+        ? _voice.speakBundledWebsiteRecording(text).then<void>((_) {})
+        : allowLocalLessonSpeech
+            ? _voice.speakAndWaitCompleted(text, style: style, speedFactor: speedFactor,
+                  allowLocalLessonSpeech: true).then<void>((_) {})
+            : _voice.speakAndWait(text, style: style, speedFactor: speedFactor);
     final request =
         _voice.requestRevision == before ? null : _voice.requestRevision;
     _voiceRequest = request;
@@ -2204,7 +2210,10 @@ class _LearningContentState extends State<LearningContent>
   Future<void> _speakTutorHint(String text,
       {bool explainAvailability = false,
       bool slower = false,
-      bool automatic = false}) async {
+      bool automatic = false,
+      bool taskReading = false,
+      String? recordedFallback,
+      bool repeatTaskWithFallback = false}) async {
     final generation = widget.appState.profileGeneration;
     final taskId = _taskInstance.taskInstanceId;
     final serial = ++_speechSerial;
@@ -2237,8 +2246,54 @@ class _LearningContentState extends State<LearningContent>
     if (!isCurrent() || _voice.requestRevision != transportBeforePreparation) {
       return;
     }
+    if (taskReading && LumoVoiceClips.website) {
+      final candidates = text == _currentTaskSpeech
+          ? LumoTaskNarration.recordingAlternatives(_task.prompt, twin: _isTwin)
+          : [text];
+      if (recordedFallback != null) {
+        candidates.addAll([
+          if (repeatTaskWithFallback) ...[
+            '$recordedFallback $_currentTaskSpeech',
+            if (!_isTwin) ...LumoTaskNarration.recordingAlternatives(_task.prompt)
+                .skip(1).map((question) => '$recordedFallback $question'),
+          ],
+          recordedFallback,
+        ]);
+      }
+      for (final candidate in candidates) {
+        final clips = LumoVoiceClips.freeLessonSequence(candidate);
+        if (clips.isNotEmpty &&
+            LumoTaskNarration.matchesRecording(
+                candidate, clips.map((clip) => clip.text))) {
+          await _playOwnedVoice(candidate, originalWebsiteOnly: true);
+          return;
+        }
+      }
+      if (explainAvailability) {
+        _showTutorSpeechNotice(
+          'Für diese Frage gibt es noch keine Aufnahme mit Lumos Originalstimme. '
+          'Der vollständige Text bleibt sichtbar.',
+        );
+      }
+      return;
+    }
     final recorded = LumoVoiceClips.freeLessonSequence(text).isNotEmpty;
     if (!recorded && !settings.localVoiceLicenseAccepted) {
+      if (recordedFallback != null &&
+          LumoVoiceClips.freeLookup(recordedFallback) != null) {
+        await _playOwnedVoice(recordedFallback);
+        return;
+      }
+      if (taskReading) {
+        if (explainAvailability) {
+          _showTutorSpeechNotice(
+            'Für diese Frage gibt es noch keine Originalaufnahme. '
+            'Neue Aufgabentexte können nach Freigabe im Elternbereich '
+            'offline vorgelesen werden.',
+          );
+        }
+        return;
+      }
       // Automatic reading of a task stays silent instead of announcing a
       // tip that nobody asked for; the read-aloud button explains why.
       if (automatic) return;
@@ -2258,10 +2313,13 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     if (!recorded && !await _voice.localSpeechAvailable()) {
-      if (isCurrent() && !automatic) {
+      if (isCurrent() && recordedFallback != null &&
+          LumoVoiceClips.freeLookup(recordedFallback) != null) {
+        await _playOwnedVoice(recordedFallback);
+      } else if (isCurrent() && !automatic) {
         _showTutorSpeechNotice(
           'Die lokale Lumo-Sprachausgabe ist auf diesem Gerät '
-          'noch nicht verfügbar. Der Tipp bleibt lesbar.',
+          'noch nicht verfügbar. Der Text bleibt lesbar.',
         );
       }
       return;
@@ -2271,7 +2329,8 @@ class _LearningContentState extends State<LearningContent>
     }
     await _playOwnedVoice(text,
         style: VoiceStyle.explain, speedFactor: slower ? .7 : 1,
-        allowLocalLessonSpeech: !automatic && !recorded && LumoVoiceClips.website);
+        allowLocalLessonSpeech:
+            !automatic && !recorded && LumoVoiceClips.website);
   }
 
   void _showTutorSpeechNotice(String message) {
@@ -3079,7 +3138,9 @@ class _LearningContentState extends State<LearningContent>
     } else if (correct) {
       _stage.goHome();
     }
-    _publishTaskContext();
+    // Publish the new attempt identity before queuing its voice. Otherwise the
+    // post-frame identity change cancels the just-started feedback.
+    _publishTaskContext(immediately: true);
     final evidence = LumoCompanionRequests.instance.recordLearningEvent(
         correct
             ? LumoLearningEventKind.answerCorrect
@@ -3114,7 +3175,13 @@ class _LearningContentState extends State<LearningContent>
         method: methode,
       );
       if (!workshopFeedback) {
-        _playOwnedVoice(_praiseFor(feedback, alone: !hintUsed).message);
+        final specific = LumoTaskNarration.praise(
+            unit: _task.unit, alone: !hintUsed && !_isTwin);
+        final praise = specific.isNotEmpty
+            ? specific : _praiseFor(feedback, alone: !hintUsed).message;
+        const recordedPraise = ['Genau richtig!', 'Toll gemacht!', 'Voll richtig!'];
+        unawaited(_speakTutorHint(praise, automatic: true, taskReading: true,
+            recordedFallback: recordedPraise[(_questionNum - 1) % recordedPraise.length]));
         _autoAdvanceTimer = Timer(
           Duration(milliseconds: feedback.autoAdvanceDelayMs),
           _nextQuestion,
@@ -3137,11 +3204,19 @@ class _LearningContentState extends State<LearningContent>
         reference: vergleich ? _twinSource!.prompt : '',
         method: methode,
       );
-      _playOwnedVoice(_allowHelp
-          ? (workedSteps.isNotEmpty
-              ? 'Wir lösen es gemeinsam, Schritt für Schritt.'
-              : mistakeMessage ?? _neutralMistakeMessage)
-          : _wrongTestMessage(detection!));
+      if (_allowHelp && workedSteps.isEmpty) {
+        final retry = LumoTaskNarration.retry(_task.prompt,
+            unit: _task.unit, attempt: _wrongCount);
+        unawaited(_speakTutorHint(retry,
+            automatic: true, taskReading: true, repeatTaskWithFallback: true,
+            recordedFallback: _wrongCount.isOdd
+                ? 'Schau noch einmal genau hin.'
+                : 'Das war fast richtig. Probier nochmal!'));
+      } else {
+        _playOwnedVoice(_allowHelp
+            ? 'Wir lösen es gemeinsam, Schritt für Schritt.'
+            : _wrongTestMessage(detection!));
+      }
     }
   }
 
@@ -3996,8 +4071,12 @@ class _LearningContentState extends State<LearningContent>
                                       color: Colors.white, size: 24),
                                   onPressed: () {
                                     unawaited(_speakTutorHint(
-                                      _task.prompt,
+                                      _allowHelp && !_answered && _wrongCount > 0
+                                          ? LumoTaskNarration.retry(_task.prompt,
+                                              unit: _task.unit, attempt: _wrongCount)
+                                          : _currentTaskSpeech,
                                       explainAvailability: true,
+                                      taskReading: true,
                                     ));
                                   },
                                 ),
