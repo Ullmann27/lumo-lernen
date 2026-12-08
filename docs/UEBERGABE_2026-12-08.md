@@ -114,3 +114,35 @@ lumo-godot (auf da1ee0b5):
 - KI-Anbieter für freie Fragen.
 - Tafel kostenpflichtig oder gratis.
 - 3D-Modelle kaufen oder generieren.
+
+## 7. Nachtrag 08.12.2026 abends – Bau 2136 „Portal-Expedition fertig“ (Auftrag Heinz: „Bau sie fertig!!!!“)
+
+### Zweige / SHAs
+- lumo-godot `grok/kart-portal-fertig-20261208` (von `grok/kart-integration-20261208` @ f9ca161e):
+  - 7c5c1dec – Portal-Expedition regulär im Streckenmenü
+  - **ba36a9b22cb3044ebff3c5a29028de681c27e3c7** – Rivalen fahren nach dem Zieleinlauf ins Ziel (gebauter Godot-Stand, auch `qa/lumo-2136-kart-portal-20261208`)
+- lumo-lernen `integration/lumo-2136-portal-20261208` (von a8acd745):
+  - 229ec1c3 – Produkt-Commit (0.15.23+2136, Godot-Pin ba36a9b2, Katalog-Marker `tracks=23` in Workflow/Belegprüfung, Geist-Streckenname „Portal-Expedition“, Reservierung, Testguthaben 2136)
+  - **09bcbeaa** – CI-Commit (Zweigregel, Vertrag, nur APK-Job) = gebauter Commit
+- Beide auf GitLab und GitHub (Ullmann27) gespiegelt. Kein MR angelegt.
+
+### CI-Build 2136: GESCHEITERT (kein APK)
+- Pipeline 3171642334 → Kind-Pipeline 3171650219 → APK-Job 18775657040: **failed** (script_failure, 17,3 min, Ende 21:53 Wiener Zeit). Nur dieser eine Lauf; nicht neu gestartet.
+- Grund: Die Paketprüfung des Godot-Pakets meldet `[Kart-PCK] FAIL portal_expedition_qa full-size track photograph` – `res://assets/kart/track_stage/portal_expedition_qa.webp` fehlt. Durch die Aufnahme der Portal-Expedition ins Streckenmenü (7c5c1dec) verlangt sie ein Streckenbild für die neue Strecke, und das gibt es im Repo nicht. Alle übrigen PCK-Prüfungen bestanden (ein FAIL insgesamt).
+- Es wurde keine APK erzeugt („release/: no matching files“). APK-Prüfwerte für 2136 gibt es daher nicht. Die letzte geprüfte APK bleibt 2135 (Job 18772186452, gebaut aus 9b1ec031).
+- Lösung (nicht umgesetzt, Heinz' Regel: keine Platzhalter statt Originalressourcen): ein echtes Streckenbild der Portal-Expedition rendern (`scripts/tests/kart_track_stage_render.gd`, Vulkan) und ablegen – oder Heinz entscheidet.
+
+### Was fertig ist
+1. **Portal-Expedition im Kart-Streckenmenü** (Katalog-Eintrag Nr. 23, ID bleibt `portal_expedition_qa` aus Kompatibilität mit Regeln/Tests). Eigene Kursrevision `20261208-portal1` (Bestzeiten nicht mit Holo City vermischt). Einstellungen werden auf dieser Strecke jetzt gespeichert. Musik der Strecke = Holo-City-Musik (wie bisher); Lernmenü-Musik und andere Strecken unverändert. Rennen-Fortsetzen (Sitzung) wird auf der Portal-Strecke weiterhin nicht gespeichert.
+2. **KI-Fahrer erreichen das Ziel.** Ursache: Beim Zieleinlauf des Kindes fror das ganze Feld ein; zusätzlich setzte `_update_vehicles` das Rivalentempo jedes Bild auf 0. Rivalen lagen 1–9 % vor dem Ziel und kamen nie an (vorher 0/5, 0/7, 2/11). Jetzt fahren sie mit derselben KI und demselben Gate-Regler weiter, bis alle im Ziel sind (max. 120 s). Gilt für alle Rennen mit Gate-Regler (Portal, grand_prix). Das Abnahme-Harness misst jetzt nach dem Auslaufen (Änderung im Harness dokumentiert).
+
+### Tests auf ba36a9b2 (headless, kein Gerätenachweis)
+- Abnahme-Harness `--runs=3`: **135 Checks, 15 Fehler** (vorher 132/18). KI im Ziel: **5/5, 7/7, 11/11** (Auslaufen 28,5 / 32,6 / 17,2 s).
+- Rennregeln-Regulator 51 Checks / 0 Fehler; Portal-Ereignis-Durchlauf 23 / 0; Streckenideen live 23 Strecken, 140 Checks / 0; Menü-Rückkehr 30× 692 Checks / 0 (beschleunigt, nicht gefahren, nicht speziell Portal); Regel-Rennen 0 Fehler; Portal-City-Fahrt 0 Fehler.
+- Katalog-Manifest PASS tracks=23; Streckenwahl 210 Checks, 39 Starts über 23 Strecken (inkl. Portal-Expedition, über das Menü gestartet).
+- Flutter: kart_friends_ui_test + kart_friend_ghost_test 15/15. Volle Flutter-Suite/npm für 2136 NICHT erneut gelaufen (Produktänderung gegenüber 2135: nur ein Streckenname in kart_friend_ghost.dart + Version/Pin/Marker).
+
+### Weiterhin offen (bewusst nicht gemacht – Wochenlimit)
+- Punkt 3 des Auftrags: Welten Himmel/Kristall/Orbit/Finale fehlen; 34 statt 40 befahrbare Ereignisse; Erde/Saturn als SphereMesh; Warnschilder als BoxMesh auf 9 Strecken. Nicht begonnen.
+- Punkt 4: Menü auf grand_prix/3 Runden nicht umgestellt.
+- Kein Gerätetest; keine Vulkan-Bilder erstellt.
