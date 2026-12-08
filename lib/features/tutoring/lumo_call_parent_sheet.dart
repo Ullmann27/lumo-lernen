@@ -1,7 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../../core/billing/lumo_call_store_adapter.dart';
+import '../../core/billing/lumo_verified_balance.dart';
 import 'lumo_call_internal_premium.dart';
+import 'lumo_call_minutes_view.dart';
+
+/// Serverseitiges Minutenkonto (Bot 1). Null, solange kein verifiziertes
+/// Elternkonto und kein Lumo-Server-Minutenkonto verbunden sind.
+class LumoCallMinutesAccount {
+  const LumoCallMinutesAccount({
+    required this.service,
+    required this.coordinator,
+  });
+  final LumoBalanceService service;
+  final LumoCallPurchaseCoordinator coordinator;
+}
 
 const lumoCallNoMinutesService =
     'In dieser App-Version ist kein Minutenkonto verbunden. '
@@ -15,6 +29,7 @@ Future<bool> showLumoCallParentSheet(
   LumoCallPolicyRepository repo, {
   String? accountMessage,
   LumoCallInternalPremium? internalPremium,
+  LumoCallMinutesAccount? minutesAccount,
 }) async {
   final policy = await repo.load(studentId);
   final used = await repo.usedToday(studentId);
@@ -33,6 +48,7 @@ Future<bool> showLumoCallParentSheet(
           accountMessage: accountMessage,
           internalPremium: internalPremium,
           testBalance: testBalance,
+          minutesAccount: minutesAccount,
         ),
       ) ??
       false;
@@ -70,6 +86,7 @@ class _ParentSheet extends StatefulWidget {
     required this.accountMessage,
     required this.internalPremium,
     required this.testBalance,
+    this.minutesAccount,
   });
   final String studentId;
   final LumoCallPolicyRepository repo;
@@ -78,6 +95,7 @@ class _ParentSheet extends StatefulWidget {
   final String? accountMessage;
   final LumoCallInternalPremium? internalPremium;
   final Duration? testBalance;
+  final LumoCallMinutesAccount? minutesAccount;
 
   @override
   State<_ParentSheet> createState() => _ParentSheetState();
@@ -260,7 +278,25 @@ class _ParentSheetState extends State<_ParentSheet> {
                     ? null
                     : (v) => _set(_p.copyWith(externalProcessingApproved: v)),
               ),
-              if (widget.internalPremium == null)
+              if (widget.internalPremium == null &&
+                  widget.minutesAccount != null)
+                ListTile(
+                  key: const ValueKey('lumo-call-parent-minutes'),
+                  leading: const Icon(Icons.timer_outlined),
+                  title: const Text('Minuten kaufen und Verlauf'),
+                  subtitle: const Text(
+                    '30 oder 60 Minuten für LUMO anrufen. Restzeit, Käufe, '
+                    'Verbrauch und Korrekturen.',
+                  ),
+                  onTap: _saving
+                      ? null
+                      : () => showLumoCallMinutesSheet(
+                            context,
+                            service: widget.minutesAccount!.service,
+                            coordinator: widget.minutesAccount!.coordinator,
+                          ),
+                )
+              else if (widget.internalPremium == null)
                 const ListTile(
                   title: Text('Premium · gebuchte Nachhilfeminuten'),
                   subtitle: Text(
