@@ -219,9 +219,19 @@ class LumoBoardTutor {
       return _startArithmetic(a, op, b);
     }
     final lower = q.toLowerCase();
-    final syl = RegExp(r'(?:trenn\w*|silben?\s+(?:von|bei)?)\s*„?"?([A-Za-zÄÖÜäöüß]{2,20})')
-        .firstMatch(q);
-    if (syl != null) return startSyllables(syl.group(1)!);
+    if (lower.contains('trenn') || lower.contains('silbe')) {
+      const filler = {
+        'wie', 'trennt', 'trenne', 'trennen', 'trenn', 'man', 'du', 'ich',
+        'das', 'wort', 'die', 'silben', 'silbe', 'von', 'bei', 'in', 'hat',
+        'viele', 'wieviele', 'mir', 'bitte', 'zeig', 'mal', 'kannst', 'wir',
+      };
+      final words = RegExp(r'[A-Za-zÄÖÜäöüß]{2,20}')
+          .allMatches(q)
+          .map((m) => m.group(0)!)
+          .where((w) => !filler.contains(w.toLowerCase()))
+          .toList();
+      if (words.isNotEmpty) return startSyllables(words.last);
+    }
     if (lower.contains('pflanze') &&
         (lower.contains('wächst') || lower.contains('wachsen') || lower.contains('wachst'))) {
       return _startPlant();
@@ -363,7 +373,7 @@ class LumoBoardTutor {
           ]);
         }
         _wrong++;
-        if (_wrong >= 2) return _bridgeSplit(supported: true);
+        if (_wrong >= 3) return _bridgeSplit(supported: true);
         if ((n - gap).abs() == 1) {
           return _turn([
             'Fast! Zähl die leeren Plätze im Zehnerfeld noch einmal.',
