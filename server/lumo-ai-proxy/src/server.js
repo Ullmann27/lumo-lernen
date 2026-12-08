@@ -3,6 +3,7 @@ import { synthesizeSulafat, validateSpeechRequest, DEFAULT_TTS_MODEL, SULAFAT_PR
 import { pathToFileURL } from 'node:url';
 import { normalizePrompt, buildCalculationTask } from './taskValidation.js';
 import { inspectChildSafety, buildLumoSystemPrompt, allowedTopicHints } from './childSafetyPolicy.js';
+import { handleCallRoute } from './callRoutes.js';
 
 const port = Number(process.env.PORT || 8787);
 const openAiApiKey = process.env.OPENAI_API_KEY || '';
@@ -370,6 +371,10 @@ export function createLumoServer({
   authorizeSpeech = null,
   ttsPerParentDay = Number(process.env.LUMO_TTS_PER_PARENT_DAY || process.env.LUMO_TTS_PER_IP_DAY || 200),
   ttsTotalDay = Number(process.env.LUMO_TTS_TOTAL_DAY || 1600),
+  // LUMO anrufen (Bot 2): serverseitige Sitzungen. Beides ist standardmäßig
+  // nicht installiert; dann antworten /call/session/* mit 503.
+  callSessions = null,
+  authorizeCall = null,
 } = {}) {
 let upstreamStatus = 'not_checked';
 const taskHistory = new Map();
@@ -434,6 +439,8 @@ function speechBudgetFor(principalId) {
 return createServer(async (req, res) => {
   const path = requestPath(req);
   if (req.method === 'OPTIONS') return json(res, 204, {});
+  if (path.startsWith('/call/session/') &&
+      await handleCallRoute(req, res, path, { callSessions, authorizeCall, json, readJson })) return;
   if (req.method === 'GET' && (path === '/' || path === '/health')) {
     return json(res, 200, {
       ...healthPayload(apiKey, upstreamStatus),
