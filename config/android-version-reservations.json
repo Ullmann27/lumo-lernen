@@ -349,6 +349,16 @@
       "native_tree": "84e07fef9f453c272a1e4adc6ec2deaf1f02e382",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2136",
+      "status": "reserved_for_private_portal_bundle_20261208",
+      "gitlab_branch": "integration/lumo-2136-portal-20261208",
+      "host_parent_commit": "a8acd7450b49e12dcbe28dc5a2a7926936404888",
+      "native_commit": "ba36a9b22cb3044ebff3c5a29028de681c27e3c7",
+      "native_tree": "7ce2b01d84fd68b1d038038a7f542b265b66f6ce",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

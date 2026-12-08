@@ -63,7 +63,7 @@ class HostEvidenceTest(unittest.TestCase):
             (directory / 'QA-GODOT-COMMIT.txt').write_text(self.native['revision'] + '\n')
             (directory / 'QA-ORIGINAL-RUN.txt').write_text('101\n')
             if group == 'racing':
-                (directory / 'GODOT-kart-catalog-20.txt').write_text('[KartCatalogManifest] PASS tracks=22\n')
+                (directory / 'GODOT-kart-catalog-20.txt').write_text('[KartCatalogManifest] PASS tracks=23\n')
                 (directory / 'GODOT-production-menu.txt').write_text('[KartProductionMenu] PASS\n')
                 (directory / 'GODOT-native-render.txt').write_text('[NativeCandidateRender] PASS\n')
                 for part in ('legacy', 'apex_lagune', 'tiefenrausch'):
@@ -77,7 +77,7 @@ class HostEvidenceTest(unittest.TestCase):
         evidence.write_json(android / 'NATIVE-GAME-STARTS.json',
                             {'status': 'PASS', 'required_scenes': {key: {} for key in evidence.NATIVE_SCENES}})
         for name, marker in {
-            'kart-catalog-20-apk-pck.txt': '[KartCatalogManifest] PASS tracks=22',
+            'kart-catalog-20-apk-pck.txt': '[KartCatalogManifest] PASS tracks=23',
             'kart_track_selection_regression-apk-pck.txt': '[KartTrackSelection] PASS',
             'kart_start_hero_regression-apk-pck.txt': '[StartHero] PASS',
             'kart-production-vehicle-apk-pck.txt': '[ProductionKart] PASS:',

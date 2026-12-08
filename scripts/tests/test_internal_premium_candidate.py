@@ -78,3 +78,10 @@ class PrivatePremiumCandidate2135Tests(unittest.TestCase):
         self.assertNotEqual(self.run_guard('2135', BRANCH).returncode, 0)
         self.assertNotEqual(self.run_guard('2134', own).returncode, 0)
         self.assertNotEqual(self.run_guard('2136', own).returncode, 0)
+
+    def test_2136_only_on_its_branch(self):
+        own = 'integration/lumo-2136-portal-20261208'
+        self.assertEqual(self.run_guard('2136', own).returncode, 0)
+        self.assertNotEqual(self.run_guard('2136', 'integration/lumo-2135-abschluss-20261208').returncode, 0)
+        self.assertNotEqual(self.run_guard('2135', own).returncode, 0)
+        self.assertNotEqual(self.run_guard('2137', own).returncode, 0)

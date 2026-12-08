@@ -59,6 +59,7 @@ class KartFriendGhost {
     'dino_schlucht': 'Dino-Schlucht',
     'apex_lagune': 'Apex-Lagune',
     'tiefenrausch': 'Tiefenrausch',
+    'portal_expedition_qa': 'Portal-Expedition',
   };
 
   String get trackName => trackNames[track] ?? 'eine Kart-Strecke';
