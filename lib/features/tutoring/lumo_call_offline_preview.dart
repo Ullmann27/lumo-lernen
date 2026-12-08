@@ -32,6 +32,8 @@ class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
   final _voice = LumoVoice.instance;
   int _beat = 0;
   int? _ownedRequest;
+  int _audioAttempt = 0;
+  bool _audioUnavailable = false;
   String? _speaking;
 
   @override
@@ -41,6 +43,8 @@ class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
   }
 
   void _stop() {
+    _audioAttempt++;
+    _audioUnavailable = false;
     if (_ownedRequest == _voice.requestRevision) unawaited(_voice.stop());
     _ownedRequest = null;
     _speaking = null;
@@ -59,37 +63,43 @@ class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
   }
 
   void _show(LumoCallTurn turn) => setState(() {
-    _stop();
-    _turn = turn;
-    _beat++;
-  });
+        _stop();
+        _turn = turn;
+        _beat++;
+      });
 
   Future<void> _listen() async {
     final settings = widget.appState.state.settings;
     if (!settings.voiceEnabled || !settings.soundEnabled) return;
+    final attempt = ++_audioAttempt;
     final line = _turn.lines.last; // Only authored turns, never user input.
     final before = _voice.requestRevision;
     final playback = _voice.speakBundledWebsiteRecording(line);
     final request = _voice.requestRevision;
-    if (request != before) {
-      setState(() {
+    setState(() {
+      _audioUnavailable = false;
+      if (request != before) {
         _ownedRequest = request;
         _speaking = line;
-      });
-    }
-    await playback;
-    if (!mounted || _ownedRequest != request) return;
+      }
+    });
+    final heard = await playback;
+    if (!mounted || attempt != _audioAttempt) return;
+    final latest = widget.appState.state.settings;
     setState(() {
       _ownedRequest = null;
       _speaking = null;
+      _audioUnavailable = !heard &&
+          _voice.requestRevision == request &&
+          latest.voiceEnabled &&
+          latest.soundEnabled;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final settings = widget.appState.state.settings;
-    final quiet =
-        settings.reduceAnimations ||
+    final quiet = settings.reduceAnimations ||
         settings.calmMode ||
         MediaQuery.disableAnimationsOf(context);
     return Scaffold(
@@ -135,6 +145,15 @@ class _LumoCallOfflinePreviewState extends State<LumoCallOfflinePreview>
                 onPressed: _speaking == null ? _listen : () => setState(_stop),
                 icon: Icon(_speaking == null ? Icons.volume_up : Icons.stop),
                 label: Text(_speaking == null ? 'Anhören' : 'Stopp'),
+              ),
+            if (settings.soundEnabled &&
+                settings.voiceEnabled &&
+                _audioUnavailable)
+              Semantics(
+                liveRegion: true,
+                child: const Text(
+                  'Für diesen Schritt ist die Originalstimme gerade nicht verfügbar.',
+                ),
               ),
             if (_turn.waiting)
               Wrap(
