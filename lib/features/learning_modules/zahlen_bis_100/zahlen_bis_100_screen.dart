@@ -22,13 +22,19 @@ import '../../../app/app_state.dart';
 import '../../../core/lumo_voice.dart';
 import '../lumo_phrases.dart';
 import '../learning_module_progress.dart';
+import '../number_task_narration.dart';
 import '../../learning/nextgen/module_task_scope.dart';
 
 enum _Zahl100FrageTyp { nachfolger, vorgaenger, vergleich, zehnerEiner }
 
 class ZahlenBis100Screen extends StatefulWidget {
-  const ZahlenBis100Screen({super.key, required this.appState});
+  const ZahlenBis100Screen({
+    super.key,
+    required this.appState,
+    this.taskRandom,
+  });
   final LumoAppState appState;
+  final math.Random? taskRandom;
 
   @override
   State<ZahlenBis100Screen> createState() => _ZahlenBis100ScreenState();
@@ -47,7 +53,7 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
   late final AnimationController _entryCtrl;
   final _taskScopeKey = GlobalKey();
   late final LearningModuleProgress _progress;
-  final _rng = math.Random();
+  late final _rng = widget.taskRandom ?? math.Random();
 
   int _taskIdx = 0;
   int _correctCount = 0;
@@ -91,18 +97,18 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
         _Zahl100FrageTyp.values[_rng.nextInt(_Zahl100FrageTyp.values.length)];
     switch (_typ) {
       case _Zahl100FrageTyp.nachfolger:
-        _zahl1 = 10 + _rng.nextInt(89); // 10..98
+        _zahl1 = 10 + _rng.nextInt(90); // 10..99, einschließlich 99 → 100
         _correctAnswer = _zahl1 + 1;
         break;
       case _Zahl100FrageTyp.vorgaenger:
-        _zahl1 = 11 + _rng.nextInt(89); // 11..99
+        _zahl1 = 11 + _rng.nextInt(90); // 11..100
         _correctAnswer = _zahl1 - 1;
         break;
       case _Zahl100FrageTyp.vergleich:
-        _zahl1 = 10 + _rng.nextInt(89);
-        _zahl2 = 10 + _rng.nextInt(89);
+        _zahl1 = 10 + _rng.nextInt(91);
+        _zahl2 = 10 + _rng.nextInt(91);
         while (_zahl2 == _zahl1) {
-          _zahl2 = 10 + _rng.nextInt(89);
+          _zahl2 = 10 + _rng.nextInt(91);
         }
         _correctAnswer = math.max(_zahl1, _zahl2);
         break;
@@ -146,26 +152,20 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
     _selectedAnswer = null;
   }
 
-  void _speakTask() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    String text;
-    switch (_typ) {
-      case _Zahl100FrageTyp.nachfolger:
-        text = 'Welche Zahl kommt nach $_zahl1?';
-        break;
-      case _Zahl100FrageTyp.vorgaenger:
-        text = 'Welche Zahl kommt vor $_zahl1?';
-        break;
-      case _Zahl100FrageTyp.vergleich:
-        text = 'Welche Zahl ist größer: $_zahl1 oder $_zahl2?';
-        break;
-      case _Zahl100FrageTyp.zehnerEiner:
-        text = 'Wie viele Zehner hat die Zahl $_zahl1?';
-        break;
-    }
-    try {
-      LumoVoice.instance.speak(text);
-    } catch (_) {}
+  String get _taskPrompt => switch (_typ) {
+        _Zahl100FrageTyp.nachfolger => 'Welche Zahl kommt nach $_zahl1?',
+        _Zahl100FrageTyp.vorgaenger => 'Welche Zahl kommt vor $_zahl1?',
+        _Zahl100FrageTyp.vergleich =>
+          'Welche Zahl ist größer: $_zahl1 oder $_zahl2?',
+        _Zahl100FrageTyp.zehnerEiner =>
+          'Wie viele Zehner hat die Zahl $_zahl1?',
+      };
+
+  void _speakTask({bool automatic = true}) {
+    if (!mounted || _answered) return;
+    NumberTaskNarration.read(
+        context, widget.appState.state.settings, _taskPrompt,
+        automatic: automatic);
   }
 
   void _onAnswer(int answer) async {
@@ -290,14 +290,7 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
         progress: _progress,
         moduleId: 'm2_zahlen100',
         taskKey: _taskIdx,
-        prompt: switch (_typ) {
-          _Zahl100FrageTyp.nachfolger => 'Welche Zahl kommt nach $_zahl1?',
-          _Zahl100FrageTyp.vorgaenger => 'Welche Zahl kommt vor $_zahl1?',
-          _Zahl100FrageTyp.vergleich =>
-            'Welche Zahl ist größer: $_zahl1 oder $_zahl2?',
-          _Zahl100FrageTyp.zehnerEiner =>
-            'Wie viele Zehner hat die Zahl $_zahl1?',
-        },
+        prompt: _taskPrompt,
         objective: switch (_typ) {
           _Zahl100FrageTyp.nachfolger =>
             'Du findest den Nachfolger einer Zahl bis hundert.',
@@ -407,13 +400,29 @@ class _ZahlenBis100ScreenState extends State<ZahlenBis100Screen>
         return Transform.translate(offset: Offset(shake, 0), child: child);
       },
       child: LumoCrystalPanel(
-        child: Text(text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: LumoVisualTokens.white)),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(text,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: LumoVisualTokens.white)),
+            ),
+            IconButton(
+              tooltip: 'Zahlenaufgabe anhören',
+              color: LumoVisualTokens.white,
+              onPressed: !_answered &&
+                      NumberTaskNarration.canRead(
+                          context, widget.appState.state.settings)
+                  ? () => _speakTask(automatic: false)
+                  : null,
+              icon: const Icon(Icons.volume_up_rounded),
+            ),
+          ],
+        ),
       ),
     );
   }
