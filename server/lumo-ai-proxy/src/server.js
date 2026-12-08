@@ -3,6 +3,7 @@ import { synthesizeSulafat, validateSpeechRequest, DEFAULT_TTS_MODEL, SULAFAT_PR
 import { pathToFileURL } from 'node:url';
 import { normalizePrompt, buildCalculationTask } from './taskValidation.js';
 import { inspectChildSafety, buildLumoSystemPrompt, allowedTopicHints } from './childSafetyPolicy.js';
+import { createBillingHandler, billingFromEnv } from './billing/index.js';
 
 const port = Number(process.env.PORT || 8787);
 const openAiApiKey = process.env.OPENAI_API_KEY || '';
@@ -370,7 +371,15 @@ export function createLumoServer({
   authorizeSpeech = null,
   ttsPerParentDay = Number(process.env.LUMO_TTS_PER_PARENT_DAY || process.env.LUMO_TTS_PER_IP_DAY || 200),
   ttsTotalDay = Number(process.env.LUMO_TTS_TOTAL_DAY || 1600),
+  // LUMO-Anruf Minutenkonto (Bot 1): {ledger, purchases, jobToken} aus
+  // billingFromEnv() plus Eltern-Verifizierer. Ohne beides → 503.
+  billing = null,
+  authorizeParent = null,
 } = {}) {
+const handleBilling = createBillingHandler({
+  ledger: billing?.ledger, purchases: billing?.purchases, jobToken: billing?.jobToken || '',
+  authorizeParent, readJson, json,
+});
 let upstreamStatus = 'not_checked';
 const taskHistory = new Map();
 const batchInFlight = new Map();
@@ -434,6 +443,8 @@ function speechBudgetFor(principalId) {
 return createServer(async (req, res) => {
   const path = requestPath(req);
   if (req.method === 'OPTIONS') return json(res, 204, {});
+  if (path.startsWith('/v1/') && await handleBilling(req, res, path,
+    new URL(req.url || '/', 'https://lumo.local').searchParams)) return;
   if (req.method === 'GET' && (path === '/' || path === '/health')) {
     return json(res, 200, {
       ...healthPayload(apiKey, upstreamStatus),
@@ -568,7 +579,8 @@ return createServer(async (req, res) => {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-const server = createLumoServer();
+// Ohne Eltern-Verifizierer bleibt das Minutenkonto bewusst 503.
+const server = createLumoServer({ billing: billingFromEnv() });
 server.listen(port, '0.0.0.0', () => {
   console.log(`Lumo AI proxy listening on 0.0.0.0:${port}`);
 });
