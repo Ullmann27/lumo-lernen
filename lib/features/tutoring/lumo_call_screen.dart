@@ -924,7 +924,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         }
         return;
       }
+      if (!mounted) return;
       if (!await ParentLockDialog.open(context) || !current()) return;
+      if (!mounted) return;
       final question = await showDialog<LumoCallDemoQuestion>(
         context: context,
         builder: (dialog) => SimpleDialog(
@@ -938,7 +940,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           ],
         ),
       );
-      if (question == null || !current()) return;
+      if (question == null || !current() || !mounted) return;
       if (!await showLumoCallTextReview(context, question.text) || !current()) {
         return;
       }

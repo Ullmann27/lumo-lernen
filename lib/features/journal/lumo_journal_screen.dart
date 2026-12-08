@@ -152,7 +152,7 @@ class _LumoJournalScreenState extends State<LumoJournalScreen> {
       setState(() => _writing = false);
       await _reload();
     } catch (_) {
-      if (!_current) return;
+      if (!_current || !mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Dein Text konnte nicht gespeichert werden. '
             'Bitte versuche es erneut.'),
