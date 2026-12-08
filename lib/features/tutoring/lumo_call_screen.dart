@@ -173,6 +173,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   String? _endReason;
   int _beat = 0;
   bool _loaded = false;
+  bool _policyLoading = false;
+  bool _retryAvailability = false;
+  bool _checkingLivePolicy = false;
+  static const _policyReadLimit = Duration(seconds: 5);
   bool _spent = false;
 
   bool get _isSyllableTrial =>
@@ -214,18 +218,45 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Future<void> _loadPolicy() async {
+    if (_policyLoading || !mounted || _session.ended) return;
+    setState(() => _policyLoading = true);
+    try {
+      await _readPolicy();
+    } catch (_) {
+      if (!mounted || _session.ended) return;
+      setState(() {
+        // Never keep a formerly checked allowance after an unreadable policy.
+        _policy = const LumoCallParentPolicy();
+        _usedBefore = Duration.zero;
+        _verifiedTime = Duration.zero;
+        _accountMessage =
+            'Freigabe und Minuten konnten gerade nicht geprüft werden. '
+            'Die kostenlose Offline-Tafel bleibt verfügbar.';
+        _retryAvailability = true;
+        _loaded = true;
+        _stage = _Stage.gate;
+      });
+    } finally {
+      if (mounted && !_session.ended) {
+        setState(() => _policyLoading = false);
+      }
+    }
+  }
+
+  Future<void> _readPolicy() async {
     if (_student.isEmpty) {
-      final owner = await widget.appState.captureLearningProfile();
+      final owner = await widget.appState
+          .captureLearningProfile()
+          .timeout(_policyReadLimit);
+      if (!mounted || _session.ended) return;
       _student = owner.studentId;
     }
     unawaited(LumoVoiceClips.ensureFreeLoaded());
-    final stored = await _repo.load(_student);
-    final policy = stored.approved && !await ParentLock.instance.refresh()
-        ? stored.copyWith(approved: false, micApproved: false)
-        : stored;
-    final used = await _repo.usedToday(_student);
+    final (policy, used) = await _readLocalLimits().timeout(_policyReadLimit);
+    if (!mounted || _session.ended) return;
     Duration? verified;
     String? accountMessage;
+    var retryAvailability = false;
     if (_isSyllableTrial) {
       verified = const Duration(minutes: 10);
     } else {
@@ -234,12 +265,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         accountMessage = lumoCallNoMinutesService;
       } else {
         try {
-          verified = await verify(_student).timeout(const Duration(seconds: 5));
+          verified = await verify(_student).timeout(_policyReadLimit);
           if (verified == null && _premium != null) {
             accountMessage =
                 'Im Elternbereich kannst du den Testkauf für '
                 '60 Minuten simulieren. Es wird nichts verrechnet.';
           } else if (verified == null || verified.isNegative) {
+            retryAvailability = true;
             accountMessage =
                 'Das Minutenkonto ist nicht bestätigt. '
                 'Bitte später noch einmal prüfen.';
@@ -250,6 +282,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                       'Nachhilfeminuten verfügbar.';
           }
         } catch (_) {
+          retryAvailability = true;
           accountMessage =
               'Das Minutenkonto konnte gerade nicht geprüft werden. '
               'Bitte später noch einmal versuchen.';
@@ -261,6 +294,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _policy = policy;
       _usedBefore = used;
       _accountMessage = accountMessage;
+      _retryAvailability = retryAvailability;
       _verifiedTime = verified == null || verified.isNegative
           ? Duration.zero
           : verified;
@@ -275,6 +309,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _enterCall();
       _handleText(task);
     }
+  }
+
+  Future<(LumoCallParentPolicy, Duration)> _readLocalLimits() async {
+    final stored = await _repo.load(_student);
+    final policy = stored.approved && !await ParentLock.instance.refresh()
+        ? stored.copyWith(approved: false, micApproved: false)
+        : stored;
+    return (policy, await _repo.usedToday(_student));
   }
 
   @override
@@ -403,13 +445,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         _end('Die Zeit für heute ist um. Bis bald!');
         return;
       }
-      if (_elapsed.inSeconds % 5 == 0) {
+      if (_elapsed.inSeconds % 5 == 0 && !_checkingLivePolicy) {
+        _checkingLivePolicy = true;
+        final check = _refreshLivePolicy();
         LumoCallParentPolicy fresh;
         try {
-          fresh = await _repo.load(_student);
-          if (!await ParentLock.instance.refresh()) {
-            fresh = fresh.copyWith(approved: false);
-          }
+          fresh = await check.timeout(_policyReadLimit);
         } catch (_) {
           if (mounted && !_session.ended) {
             _end(
@@ -417,25 +458,41 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             );
           }
           return;
+        } finally {
+          _checkingLivePolicy = false;
         }
         if (!mounted || _session.ended) return;
-        if (_policy.micApproved && !fresh.micApproved) {
-          _policy = fresh;
-          if (_session.phase != LumoCallPhase.paused) _interrupt();
-        }
-        if (_policy.externalProcessingApproved &&
+        final microphoneRevoked = _policy.micApproved && !fresh.micApproved;
+        final adultQaRevoked = _policy.externalProcessingApproved &&
             !fresh.externalProcessingApproved &&
-            (_checkingAi || _aiReply != null)) {
+            (_checkingAi || _aiReply != null);
+        _policy = fresh;
+        if (adultQaRevoked ||
+            (microphoneRevoked && _session.phase != LumoCallPhase.paused)) {
           _interrupt();
         }
-        _policy = fresh;
         if (!fresh.approved) {
           _end('Die Eltern haben LUMO anrufen beendet.');
+          return;
+        }
+        // A parent can shorten an ongoing call, but checking again must
+        // never increase the time reserved when this call began.
+        final refreshedAllowance = _allowedTime;
+        if (refreshedAllowance < _allowance) _allowance = refreshedAllowance;
+        if (_elapsed >= _allowance) {
+          _end('Die Zeit für heute ist um. Bis bald!');
           return;
         }
       }
       _rebuild();
     });
+  }
+
+  Future<LumoCallParentPolicy> _refreshLivePolicy() async {
+    final fresh = await _repo.load(_student);
+    return await ParentLock.instance.refresh()
+        ? fresh
+        : fresh.copyWith(approved: false);
   }
 
   void _enterCall() {
@@ -444,7 +501,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _begin() {
-    if (!_canStart) return;
+    if (_policyLoading || !_canStart) return;
     _enterCall();
     _say([
       'Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!',
@@ -1008,7 +1065,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   bool _editingPolicy = false;
   Future<void> _parentSettings() async {
-    if (_editingPolicy) return;
+    if (_editingPolicy || _policyLoading || _student.isEmpty) return;
     setState(() {
       _editingPolicy = true;
       _parentFeedback = null;
@@ -1095,13 +1152,28 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         icon: const Icon(Icons.dashboard_outlined),
         label: const Text('Kostenlose Offline-Tafel'),
       ),
+      if (_retryAvailability) ...[
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('lumo-call-retry-availability'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Colors.white,
+            minimumSize: const Size(48, 56),
+          ),
+          onPressed: _policyLoading || _editingPolicy ? null : _loadPolicy,
+          icon: const Icon(Icons.refresh_rounded),
+          label: Text(_policyLoading ? 'Wird geprüft …' : 'Erneut prüfen'),
+        ),
+      ],
       const SizedBox(height: 8),
       OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: Colors.white,
           minimumSize: const Size(48, 56),
         ),
-        onPressed: _editingPolicy ? null : _parentSettings,
+        onPressed: _editingPolicy || _policyLoading || _student.isEmpty
+            ? null
+            : _parentSettings,
         icon: const Icon(Icons.lock_outline_rounded),
         label: Text(
           _editingPolicy ? 'Bitte warten …' : 'Eltern: Einstellungen',
@@ -1139,7 +1211,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       if (_parentFeedback != null) _feedback(),
       const SizedBox(height: 12),
       OutlinedButton(
-        onPressed: _parentSettings,
+        onPressed: _policyLoading || _editingPolicy ? null : _parentSettings,
         child: const Text('Eltern: Einstellungen', style: _white),
       ),
       Text(
@@ -1155,7 +1227,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           minimumSize: const Size(48, 64),
           backgroundColor: const Color(0xFF2E7D32),
         ),
-        onPressed: _editingPolicy ? null : _begin,
+        onPressed: _editingPolicy || _policyLoading ? null : _begin,
         icon: const Icon(Icons.call_rounded),
         label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
       ),

@@ -30,15 +30,18 @@ bool covered(String text, Map<String, String> catalog) {
 }
 
 void main(List<String> args) {
-  if (args.length != 1)
-    throw ArgumentError('Pass the lumo_free asset directory.');
+  if (args.isEmpty || args.length > 2) {
+    throw ArgumentError(
+        'Pass the lumo_free asset directory and optional recording queue JSON path.');
+  }
+  final queue = <String, Map<String, Object>>{};
   final spoken = <String, String>{};
   for (final name in ['website', 'website_lessons']) {
     final catalog =
-        jsonDecode(File('${args.single}/$name.json').readAsStringSync())
+        jsonDecode(File('${args.first}/$name.json').readAsStringSync())
             as Map<String, dynamic>;
     for (final row in (catalog['clips'] as Map).values) {
-      final audio = File('${args.single}/${row['id']}.m4a');
+      final audio = File('${args.first}/${row['id']}.m4a');
       if (row['id'].toString().startsWith('web_') &&
           audio.existsSync() &&
           audio.lengthSync() > 0) {
@@ -67,9 +70,24 @@ void main(List<String> args) {
               throw StateError('Abweichender Aufgabentext');
             unitSamples++;
             if (covered(prompt, spoken)) unitOriginals++;
-            if (LumoTaskNarration.recordingAlternatives(prompt)
-                .any((candidate) => covered(candidate, spoken)))
+            final alternatives =
+                LumoTaskNarration.recordingAlternatives(prompt);
+            if (alternatives.any((candidate) => covered(candidate, spoken))) {
               originalOrEquivalent++;
+            } else if (args.length == 2) {
+              // No profile, input, recordings or answers ever enter this list.
+              // Only queue prompts authored/generated locally by ExerciseFactory.
+              final spokenText = alternatives.last;
+              queue.putIfAbsent(
+                  spokenText,
+                  () => {
+                        'grade': grade,
+                        'subject': subject,
+                        'unit': unit,
+                        'text': prompt,
+                        'spoken_text': spokenText,
+                      });
+            }
           } catch (e) {
             broken.add({
               'grade': grade,
@@ -94,6 +112,10 @@ void main(List<String> args) {
         'unitsWithGaps': gaps
       });
     }
+  }
+  if (args.length == 2) {
+    File(args[1]).writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert(queue.values.toList()));
   }
   print(const JsonEncoder.withIndent('  ').convert({
     'voiceClipsWithAudio': spoken.length,
