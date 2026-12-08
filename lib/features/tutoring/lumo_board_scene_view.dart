@@ -109,7 +109,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
   }
 
   Widget _target(String id, int? part, Widget child) {
-    final pointed = _pointed(id, part) && (part != null || s.pointer?.part == null);
+    final pointed =
+        _pointed(id, part) && (part != null || s.pointer?.part == null);
     final keyed = KeyedSubtree(key: _k(id, part), child: child);
     return pointed ? LumoBoardPointerTarget(child: keyed) : keyed;
   }
@@ -139,8 +140,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
               duration: _d,
               builder: (context, t, _) => CustomPaint(
                 key: const ValueKey('lumo-board-arrows'),
-                painter: _ArrowPainter(s.arrows, _rects, t,
-                    DefaultTextStyle.of(context).style),
+                painter: _ArrowPainter(
+                    s.arrows, _rects, t, DefaultTextStyle.of(context).style),
               ),
             ),
           ),
@@ -209,16 +210,25 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
       ),
       child: inner,
     );
-    return AnimatedSwitcher(
-      duration: _d,
-      transitionBuilder: (child, a) => FadeTransition(
-        opacity: a,
-        child: ScaleTransition(
-            scale: Tween(begin: .92, end: 1.0).animate(a), child: child),
-      ),
-      child: KeyedSubtree(
-        key: ValueKey('lumo-board-el-${e.id}-${_signature(e)}'),
-        child: _target(e.id, null, framed),
+    // Ändert sich der Inhalt (z. B. „= ?“ → „= 632“), darf der alte Inhalt
+    // nicht mitgebaut werden: seine Zeige-Schlüssel (GlobalKeys der Teile)
+    // gäbe es sonst doppelt. Wie bei _pileMotion: genau ein Ziel; der neue
+    // Inhalt blendet ein.
+    return _target(
+      e.id,
+      null,
+      AnimatedSwitcher(
+        duration: _d,
+        layoutBuilder: (current, previous) => current ?? const SizedBox(),
+        transitionBuilder: (child, a) => FadeTransition(
+          opacity: a,
+          child: ScaleTransition(
+              scale: Tween(begin: .92, end: 1.0).animate(a), child: child),
+        ),
+        child: KeyedSubtree(
+          key: ValueKey('lumo-board-el-${e.id}-${_signature(e)}'),
+          child: framed,
+        ),
       ),
     );
   }
@@ -234,7 +244,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             LumoBoardProcess(:final steps) => 'p${steps.join('>')}',
             LumoBoardColumn(:final rows, :final op) => 'c$op${rows.join('|')}',
             LumoBoardTimesRow(:final factor) => 'r$factor',
-            LumoBoardArray(:final rows, :final cols, :final split) => 'a$rows.$cols.$split',
+            LumoBoardArray(:final rows, :final cols, :final split) =>
+              'a$rows.$cols.$split',
             LumoBoardWords(:final parts) => 'x${parts.join(' ')}',
           },
         LumoBoardGroupElement() => 'g',
@@ -248,7 +259,9 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             key: ValueKey('lumo-board-text-$id'),
             textAlign: TextAlign.center,
             style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w700, fontSize: 18)),
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+                fontSize: 18)),
         LumoBoardMath() => _math(id, c),
         LumoBoardTens(:final tens, :final ones, :final color) =>
           _tens(id, tens, ones, LumoBoardSceneView.colors[color]!),
@@ -352,7 +365,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             children: [
               for (var i = 0; i < tens; i++) _target(id, i, _rod(color)),
               for (var i = 0; i < ones; i++)
-                _target(id, tens + i, _dot(color, size: 14, ring: _mark(id, tens + i))),
+                _target(id, tens + i,
+                    _dot(color, size: 14, ring: _mark(id, tens + i))),
             ],
           ),
         ],
@@ -366,7 +380,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
       key: ValueKey('lumo-board-dots-$id'),
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('$count', style: const TextStyle(color: Colors.white70, fontSize: 13)),
+        Text('$count',
+            style: const TextStyle(color: Colors.white70, fontSize: 13)),
         Wrap(spacing: 8, runSpacing: 6, children: [
           for (var f = 0; f < frames; f++)
             Container(
@@ -479,7 +494,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
           color: const Color(0xFFFFF8E1),
           borderRadius: BorderRadius.circular(12),
           boxShadow: const [
-            BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2))
+            BoxShadow(
+                color: Colors.black38, blurRadius: 4, offset: Offset(0, 2))
           ],
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -516,7 +532,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
                       color: _pointed(id, i)
                           ? LumoBoardSceneView.ring
                           : _partMark(id, i) ?? Colors.white30,
-                      width: _pointed(id, i) || _partMark(id, i) != null ? 3 : 1),
+                      width:
+                          _pointed(id, i) || _partMark(id, i) != null ? 3 : 1),
                 ),
                 child: Text(steps[i],
                     style: const TextStyle(
@@ -594,7 +611,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
     final Widget picture = switch (res) {
       LumoMediaVector() => TweenAnimationBuilder<double>(
           tween: Tween(begin: widget.quiet ? 1 : 0, end: 1),
-          duration: widget.quiet ? Duration.zero : const Duration(milliseconds: 900),
+          duration:
+              widget.quiet ? Duration.zero : const Duration(milliseconds: 900),
           builder: (context, t, _) => CustomPaint(
             painter: LumoBoardGraphics.painterFor(g.mediaId, t),
             size: const Size(220, 140),
@@ -626,17 +644,22 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
           border: Border.all(color: Colors.white24),
         ),
         child: Stack(children: [
-          Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(10), child: picture)),
+          Positioned.fill(
+              child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10), child: picture)),
           for (var i = 0; i < g.labels.length; i++)
             Align(
-              alignment: Alignment(g.labels[i].x * 2 - 1, g.labels[i].y * 2 - 1),
+              alignment:
+                  Alignment(g.labels[i].x * 2 - 1, g.labels[i].y * 2 - 1),
               child: _target(
                 id,
                 i,
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                   decoration: BoxDecoration(
-                    color: _partMark(id, i) ?? Colors.black.withValues(alpha: .65),
+                    color:
+                        _partMark(id, i) ?? Colors.black.withValues(alpha: .65),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(g.labels[i].text,
@@ -658,8 +681,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
 
   Widget _ask(LumoBoardAsk ask) {
     final answer = widget.onAnswer;
-    void send(Object value) => answer?.call(
-        LumoBoardAnswer(questionId: ask.id, kind: ask.answerKind, value: value));
+    void send(Object value) => answer?.call(LumoBoardAnswer(
+        questionId: ask.id, kind: ask.answerKind, value: value));
     Widget chip(String label, Object value, String key) => Padding(
           padding: const EdgeInsets.all(4),
           child: FilledButton.tonal(
@@ -691,7 +714,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
                 child: TextField(
                   key: const ValueKey('lumo-board-input'),
                   controller: _input,
-                  maxLength: ask.answerKind == LumoBoardAnswerKind.number ? 4 : 48,
+                  maxLength:
+                      ask.answerKind == LumoBoardAnswerKind.number ? 4 : 48,
                   keyboardType: ask.answerKind == LumoBoardAnswerKind.number
                       ? TextInputType.number
                       : TextInputType.text,
@@ -710,7 +734,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
                 padding: const EdgeInsets.all(4),
                 child: FilledButton(
                   key: const ValueKey('lumo-board-submit'),
-                  style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                   onPressed: () {
                     final v = _input.text.trim();
                     if (v.isEmpty) return;
@@ -730,7 +755,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
       decoration: BoxDecoration(
         color: Colors.white10,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: LumoBoardSceneView.ring.withValues(alpha: .7)),
+        border:
+            Border.all(color: LumoBoardSceneView.ring.withValues(alpha: .7)),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(children: [
@@ -739,7 +765,9 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
           Expanded(
             child: Text(ask.question,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700)),
           ),
         ]),
         controls,
@@ -763,9 +791,11 @@ class _ArrowPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
     for (final a in arrows) {
-      final from = rects[a.fromPart == null ? a.from : '${a.from}#${a.fromPart}'] ??
-          rects[a.from];
-      final to = rects[a.toPart == null ? a.to : '${a.to}#${a.toPart}'] ?? rects[a.to];
+      final from =
+          rects[a.fromPart == null ? a.from : '${a.from}#${a.fromPart}'] ??
+              rects[a.from];
+      final to =
+          rects[a.toPart == null ? a.to : '${a.to}#${a.toPart}'] ?? rects[a.to];
       if (from == null || to == null) continue;
       final self = a.from == a.to;
       final start = self ? from.bottomCenter : _edge(from, to.center);
@@ -789,8 +819,10 @@ class _ArrowPainter extends CustomPainter {
           canvas.drawPath(
               Path()
                 ..moveTo(tip.dx, tip.dy)
-                ..lineTo((tip - dir * 10 + normal * 5).dx, (tip - dir * 10 + normal * 5).dy)
-                ..lineTo((tip - dir * 10 - normal * 5).dx, (tip - dir * 10 - normal * 5).dy)
+                ..lineTo((tip - dir * 10 + normal * 5).dx,
+                    (tip - dir * 10 + normal * 5).dy)
+                ..lineTo((tip - dir * 10 - normal * 5).dx,
+                    (tip - dir * 10 - normal * 5).dy)
                 ..close(),
               Paint()..color = LumoBoardSceneView.ring);
         }
@@ -807,7 +839,8 @@ class _ArrowPainter extends CustomPainter {
           )..layout(maxWidth: 140);
           final box = Rect.fromCenter(
               center: mid, width: tp.width + 10, height: tp.height + 4);
-          canvas.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(6)),
+          canvas.drawRRect(
+              RRect.fromRectAndRadius(box, const Radius.circular(6)),
               Paint()..color = const Color(0xE6183C3B));
           tp.paint(canvas, mid - Offset(tp.width / 2, tp.height / 2));
         }
