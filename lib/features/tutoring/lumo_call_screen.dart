@@ -176,6 +176,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   bool _policyLoading = false;
   bool _retryAvailability = false;
   bool _checkingLivePolicy = false;
+  int _foregroundEpoch = 0;
   static const _policyReadLimit = Duration(seconds: 5);
   bool _spent = false;
 
@@ -322,6 +323,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) return;
+    _foregroundEpoch++;
     if (_stage != _Stage.call || _session.ended) return;
     _handsFree = false;
     _stopVoice();
@@ -500,8 +502,26 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _startTimer();
   }
 
-  void _begin() {
-    if (_policyLoading || !_canStart) return;
+  Future<void> _begin() async {
+    if (_editingPolicy || _policyLoading || _stage != _Stage.menu || !_canStart) {
+      return;
+    }
+    // A prior positive balance (or parents' approval) can go stale while
+    // this menu is open. Do not start a timer or speak before a fresh read.
+    final startEpoch = _foregroundEpoch;
+    await _loadPolicy();
+    if (!mounted ||
+        _session.ended ||
+        _stage != _Stage.menu ||
+        !_canStart ||
+        startEpoch != _foregroundEpoch) {
+      return;
+    }
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if ((lifecycle != null && lifecycle != AppLifecycleState.resumed) ||
+        ModalRoute.isCurrentOf(context) == false) {
+      return;
+    }
     _enterCall();
     _say([
       'Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!',
@@ -1229,7 +1249,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ),
         onPressed: _editingPolicy || _policyLoading ? null : _begin,
         icon: const Icon(Icons.call_rounded),
-        label: const Text('Gespräch starten', style: TextStyle(fontSize: 20)),
+        label: Text(
+          _policyLoading ? 'Freigabe wird geprüft …' : 'Gespräch starten',
+          style: const TextStyle(fontSize: 20),
+        ),
       ),
       const SizedBox(height: 12),
       const Text(

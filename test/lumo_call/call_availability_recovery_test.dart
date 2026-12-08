@@ -125,6 +125,85 @@ void main() {
     });
   }
 
+  for (final scenario in [
+    'empty',
+    'policy',
+    'timeout',
+    'background',
+    'still verified'
+  ]) {
+    testWidgets('manual start rechecks approval and minutes: $scenario',
+        (t) async {
+      final mic = _SilentMic();
+      final app = LumoAppState();
+      final repo = _LocalSettings(
+          () async => const LumoCallParentPolicy(approved: true));
+      final recheck = Completer<Duration?>();
+      var checks = 0;
+      await t.runAsync(() async {
+        await ParentLock.instance.enable('4826');
+        await app.captureLearningProfile();
+      });
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: repo,
+          readVerifiedMinutes: (_) async =>
+              ++checks == 1 ? const Duration(minutes: 10) : recheck.future,
+          voice: _SilentVoice(),
+          speechListener: mic,
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      expect(start, findsOneWidget);
+      await t.ensureVisible(start);
+      if (scenario == 'policy') {
+        repo.policy = const LumoCallParentPolicy(approved: false);
+      }
+      await t.tap(start);
+      await t.tap(start, warnIfMissed: false);
+      await _frames(t, 3);
+      expect(checks, 2);
+      expect(find.text('Auflegen'), findsNothing);
+      expect(repo.charged, isEmpty);
+      if (scenario == 'background') {
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      }
+      if (scenario == 'timeout') {
+        await t.pump(const Duration(seconds: 6));
+      } else {
+        recheck.complete(
+            scenario == 'empty' ? Duration.zero : const Duration(minutes: 10));
+      }
+      await _frames(t);
+      if (scenario == 'still verified') {
+        expect(find.text('Auflegen'), findsOneWidget);
+      } else if (scenario == 'background') {
+        expect(find.text('Auflegen'), findsNothing);
+        expect(start, findsOneWidget);
+        expect(repo.charged, isEmpty);
+      } else {
+        expect(find.text('Auflegen'), findsNothing);
+        expect(find.byKey(const ValueKey('lumo-call-offline-preview')),
+            findsOneWidget);
+        expect(repo.charged, isEmpty);
+      }
+      if (scenario == 'timeout') {
+        recheck.complete(const Duration(minutes: 10));
+        await _frames(t);
+        expect(find.text('Auflegen'), findsNothing);
+      }
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8)); // Drain the simulated greeting.
+      await t.runAsync(() async {
+        mic.dispose();
+        app.dispose();
+      });
+    });
+  }
+
   for (final (label, initial, changed, expected) in const [
     (
       'shortened maximum',
@@ -148,7 +227,7 @@ void main() {
     testWidgets('a running call respects policy changes: $label', (t) async {
       final mic = _SilentMic();
       final app = LumoAppState();
-      final repo = _LocalSettings(() async => initial);
+      final repo = _LocalSettings(() async => initial)..policy = initial;
       await t.runAsync(() async {
         await ParentLock.instance.enable('4826');
         await app.captureLearningProfile();
@@ -168,6 +247,8 @@ void main() {
       await t.ensureVisible(start);
       await t.tap(start);
       await t.pump();
+      await _frames(t, 3);
+      expect(find.text('Auflegen'), findsOneWidget);
       repo.policy = changed;
       final ended = find.byKey(const ValueKey('lumo-call-ended'));
       for (var second = 1; second < expected; second++) {
@@ -176,7 +257,7 @@ void main() {
         await t.pump();
         expect(ended, findsNothing);
       }
-      expect(repo.reads, 2);
+      expect(repo.reads, 3); // Open, manual start, ongoing policy refresh.
       await t.pump(const Duration(seconds: 1));
       await t.pump();
       expect(ended, findsOneWidget);
