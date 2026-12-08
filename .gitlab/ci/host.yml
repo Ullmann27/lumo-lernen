@@ -31,7 +31,7 @@ variables:
   PYTHONUNBUFFERED: '1'
   FF_USE_FASTZIP: 'true'
   ARTIFACT_COMPRESSION_LEVEL: fastest
-  # Bau 2135 (Abschluss 8.12.2026): nur der APK-Job. Die übrigen Prüf-Jobs
+  # Bau 2135/2136 (8.12.2026): nur der APK-Job. Die übrigen Prüf-Jobs
   # bleiben definiert, laufen aber nur mit LUMO_APK_ONLY != '1'.
   LUMO_APK_ONLY: '1'
 

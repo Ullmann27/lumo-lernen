@@ -369,7 +369,7 @@ class HostPortContracts(unittest.TestCase):
         rules = document['workflow']['rules']
         # Only the reviewed private candidate, explicitly dispatched. A push
         # and every other branch must remain excluded.
-        guard = '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2135-abschluss-20261208"'
+        guard = '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2136-portal-20261208"'
         self.assertEqual(rules, [
             {'if': f'{guard} && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'},
             {'when': 'never'},

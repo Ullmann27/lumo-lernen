@@ -8,7 +8,7 @@ workflow:
   auto_cancel:
     on_new_commit: none
   rules:
-    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2135-abschluss-20261208" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'
+    - if: '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2136-portal-20261208" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'
     - when: never
 
 stages: [host]
