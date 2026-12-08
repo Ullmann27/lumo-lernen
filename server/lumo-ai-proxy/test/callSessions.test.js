@@ -248,3 +248,26 @@ test('mit Bot 1 MinuteLedger: Reservierung sichtbar, settle bucht genau, 2. GerÃ
   assert.equal(b.reservedSeconds, 0); assert.equal(b.usedSeconds, 7); assert.equal(b.availableSeconds, 1793);
   svc.close(); ledger.close();
 });
+
+test('Tafel-Aktionen nur mit Validator, Sprache als Segmente mit cue, seq steigt', async () => {
+  const provider = createMockCallProvider({ reply: () => ({ speech: [{ cue: 0, text: 'Schau, 8 plus 7.' }, { cue: 1, text: 'Erst die 10.' }],
+    boardActions: [{ type: 'write', id: 'eq', content: { kind: 'math', text: '8 + 7 = ?' } }, { type: 'evil' }] }) });
+  const withValidator = await setup({ provider, validateBoardActions: (a) => ({ actions: a.filter((x) => x.type === 'write'), issues: ['unknownType'] }) });
+  let s = await start(withValidator.svc);
+  await withValidator.svc.connected({ accountId: A, sessionId: s.sessionId, deviceId: 'dev1' });
+  const t1 = await withValidator.svc.turn({ accountId: A, sessionId: s.sessionId, deviceId: 'dev1', turnId: 't1', text: 'Was ist 8+7?' });
+  assert.deepEqual(t1.speech.map((x) => x.cue), [0, 1]);
+  assert.equal(t1.boardActions.length, 1); assert.equal(t1.boardError, 'invalid_board_actions'); assert.equal(t1.seq, 1);
+  const t2 = await withValidator.svc.turn({ accountId: A, sessionId: s.sessionId, deviceId: 'dev1', turnId: 't2', text: 'Und 5x4?' });
+  assert.equal(t2.seq, 2);
+  withValidator.svc.close();
+  const hasBoardModule = await import('node:fs').then((fs) => fs.existsSync(new URL('../src/boardActions.js', import.meta.url)));
+  if (!hasBoardModule) {
+    const without = await setup({ provider });
+    s = await start(without.svc);
+    await without.svc.connected({ accountId: A, sessionId: s.sessionId, deviceId: 'dev1' });
+    const t = await without.svc.turn({ accountId: A, sessionId: s.sessionId, deviceId: 'dev1', turnId: 't1', text: 'x' });
+    assert.deepEqual(t.boardActions, []); assert.equal(t.boardError, 'board_validator_missing');
+    without.svc.close();
+  }
+});

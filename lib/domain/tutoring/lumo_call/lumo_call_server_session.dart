@@ -91,18 +91,33 @@ class LumoCallServerException implements Exception {
   String toString() => 'LumoCallServerException($code)';
 }
 
-/// Antwort auf einen KI-Turn. `boardActions` im Schema von Bot 3, hier
-/// unverändert durchgereicht.
+/// Ein Sprachsegment; `cue` synchronisiert Bot 3s Tafel-Aktionen.
+typedef LumoCallSpeechSegment = ({int cue, String text});
+
+/// Antwort auf einen KI-Turn. `boardActions` = Feld `actions` aus Bot 3s
+/// Hülle `lumo.board.v1` (serverseitig geprüft); die App baut daraus mit
+/// `turnId` und `seq` die Hülle und prüft erneut mit Bot 3s Validator.
 @immutable
 class LumoCallServerTurn {
   const LumoCallServerTurn({
     required this.reply,
     required this.boardActions,
     required this.status,
+    this.turnId = '',
+    this.seq = 0,
+    this.speech = const [],
   });
   final String reply;
   final List<Map<String, Object?>> boardActions;
   final LumoCallServerStatus status;
+  final String turnId;
+  final int seq;
+  final List<LumoCallSpeechSegment> speech;
+
+  /// Zu sprechende Zeilen in Reihenfolge (Original-LUMO-Stimme in der App).
+  List<String> get lines => speech.isNotEmpty
+      ? [for (final s in speech) s.text]
+      : [if (reply.trim().isNotEmpty) reply.trim()];
 }
 
 /// Transport zum Anruf-Server. Produktiv: [HttpLumoCallSessionApi]; in Tests
@@ -277,7 +292,17 @@ class HttpLumoCallSessionApi implements LumoCallSessionApi {
       'text': text,
     });
     final actions = json['boardActions'];
+    final speech = json['speech'];
     return LumoCallServerTurn(
+      turnId: json['turnId'] as String? ?? turnId,
+      seq: json['seq'] is int ? json['seq']! as int : 0,
+      speech: speech is List
+          ? [
+              for (final seg in speech.whereType<Map>())
+                if (seg['text'] is String && seg['cue'] is int)
+                  (cue: seg['cue'] as int, text: seg['text'] as String),
+            ]
+          : const [],
       reply: json['reply'] as String? ?? '',
       boardActions: actions is List
           ? actions.whereType<Map<String, Object?>>().toList(growable: false)

@@ -1106,14 +1106,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       turn = null;
     }
     if (!mounted || !_session.accepts(ticket) || !link.active) return;
-    if (turn == null || turn.reply.trim().isEmpty) {
+    if (turn == null || turn.lines.isEmpty) {
       _say(['Das habe ich gerade nicht verstanden. Sag es noch einmal.'],
           gesture: LumoCallGesture.ask);
       return;
     }
     // boardActions (Bot 3) werden vom Tafel-Renderer übernommen; hier wird
     // nur die gesprochene Antwort mit der Originalstimme ausgegeben.
-    _say([turn.reply], gesture: LumoCallGesture.explain);
+    _say(turn.lines, gesture: LumoCallGesture.explain);
   }
 
   @override

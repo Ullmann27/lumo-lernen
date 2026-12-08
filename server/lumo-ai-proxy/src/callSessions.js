@@ -98,8 +98,17 @@ export async function createCallSessionService({
   warnAtSeconds = 60,
   childCloudEnabled = false,
   syntheticAdultEnabled = false,
-  validateBoardActions = (actions) => ({ ok: Array.isArray(actions), actions: Array.isArray(actions) ? actions : [] }),
+  // Bot 3: validateBoardActions(actions) → {actions, issues}. Ohne Validator
+  // werden keine Tafel-Aktionen ausgeliefert (fail-closed).
+  validateBoardActions = null,
 } = {}) {
+  if (typeof validateBoardActions !== 'function') {
+    try {
+      ({ validateBoardActions } = await import('./boardActions.js'));
+    } catch (_) {
+      validateBoardActions = null;
+    }
+  }
   if (!balance || typeof balance.verifiedBalance !== 'function' || typeof balance.postUsage !== 'function') {
     throw new Error('balance ledger missing');
   }
@@ -411,9 +420,29 @@ export async function createCallSessionService({
         if (row.end_reason === 'balance_exhausted') fail(402, 'balance_exhausted', 'Die Nachhilfezeit ist aufgebraucht.');
         fail(410, 'session_ended', 'Das Gespräch ist schon beendet.');
       }
-      const board = validateBoardActions(result?.boardActions ?? []);
-      const payload = { reply: String(result?.reply ?? '').slice(0, 1200), boardActions: board.ok ? board.actions : [],
-        ...(board.ok ? {} : { boardError: 'invalid_board_actions' }) };
+      const raw = Array.isArray(result?.boardActions) ? result.boardActions : [];
+      let boardActions = [];
+      let boardError;
+      if (raw.length && typeof validateBoardActions !== 'function') {
+        boardError = 'board_validator_missing';
+      } else if (raw.length) {
+        try {
+          const board = validateBoardActions(raw);
+          boardActions = Array.isArray(board?.actions) ? board.actions : [];
+          if (board?.ok === false || (Array.isArray(board?.issues) && board.issues.length)) boardError = 'invalid_board_actions';
+        } catch (_) {
+          boardError = 'invalid_board_actions';
+        }
+      }
+      // Sprache als Segmente [{cue, text}] (Bot 3 synchronisiert die Tafel per cue).
+      const speech = (Array.isArray(result?.speech) ? result.speech : [{ cue: 0, text: result?.reply ?? '' }])
+        .filter((seg) => seg && typeof seg.text === 'string' && seg.text.trim())
+        .slice(0, 16)
+        .map((seg, i) => ({ cue: Number.isSafeInteger(seg.cue) && seg.cue >= 0 && seg.cue <= 15 ? seg.cue : i,
+          text: seg.text.trim().slice(0, 300) }));
+      const seq = Number(db.prepare('SELECT count(*) n FROM call_turn WHERE session=?').get(row.id).n) + 1;
+      const payload = { reply: speech.map((seg) => seg.text).join(' ').slice(0, 1200), speech, seq, boardActions,
+        ...(boardError ? { boardError } : {}) };
       db.prepare('INSERT OR IGNORE INTO call_turn VALUES(?,?,?)').run(row.id, turnId, JSON.stringify(payload));
       return { ...payload, status: status(row), turnId };
     },
