@@ -1,7 +1,13 @@
+import '../../tafel/lumo_aufgaben_erkennung.dart';
+import '../../tafel/lumo_einmaleins_merkhilfe.dart';
+import '../../tafel/lumo_silbentrennung.dart';
+import '../../tafel/lumo_wortarten.dart';
 import '../lumo_call_lesson.dart';
 import 'lumo_board_media_catalog.dart';
 import 'lumo_board_schema.dart';
 import 'lumo_board_scene.dart';
+
+part 'lumo_board_tafel_plaene.dart';
 
 /// Ein LUMO-Turn der Offline-Tafel: Sprachsegmente + Tafel-Lieferung im
 /// selben Schema, das auch der Server (Bot 2) liefert.
@@ -29,6 +35,13 @@ enum LumoBoardTopic {
   chestnut,
   fruitTrees,
   unknown,
+  // Tafel-Nachhilfe (8.12.2026)
+  written,
+  timesTrick,
+  timesRow,
+  wordClass,
+  sentencePart,
+  clarify,
 }
 
 /// Kleine Bausteine für Aktionen (nur Datenstrukturen).
@@ -103,6 +116,21 @@ abstract final class B {
         if (keep.isNotEmpty) 'keep': keep,
         'cue': cue
       };
+  static Map<String, Object?> column(List<String> rows,
+          {String? op, String? carry, String? result}) =>
+      {
+        'kind': 'column',
+        'rows': rows,
+        if (op != null) 'op': op,
+        if (carry != null) 'carry': carry,
+        if (result != null) 'result': result,
+      };
+  static Map<String, Object?> timesRow(int factor, {int? mark, bool hide = false}) =>
+      {'kind': 'timesRow', 'factor': factor, if (mark != null) 'mark': mark, if (hide) 'hide': true};
+  static Map<String, Object?> array(int rows, int cols, {int? split, String color = 'blue'}) =>
+      {'kind': 'array', 'rows': rows, 'cols': cols, if (split != null) 'split': split, 'color': color};
+  static Map<String, Object?> words(List<String> parts, List<String> tags) =>
+      {'kind': 'words', 'parts': parts, 'tags': tags};
   static Map<String, Object?> ask(String id, String question, String kind,
           {List<String> choices = const [], Object? expected, int cue = 0}) =>
       {
@@ -166,6 +194,7 @@ class LumoBoardTutor {
   String? _pendingAsk;
   List<String> _word = const [];
   String _wordText = '';
+  final _TafelZustand _tafel = _TafelZustand();
 
   /// Zuletzt offene Frage vor einer spontanen Rückfrage (zum Fortsetzen).
   LumoBoardTurn? _resume;
@@ -197,6 +226,8 @@ class LumoBoardTutor {
     'eq', 'a', 'b', 'split', 'sum', 'count', 'groups', 'word', 'child',
     'right', 'rule', 'proc', 'pic', 'need', 'kastanie', 'kcard', 'frucht',
     'obst', 'baum', 'bluete', 'nadel', 'note', 'result', 'skip', 'hint',
+    'col', 'reihe', 'feld', 'satz', 'frage', 'bsp', 'teil', 'zahlen', 'rest',
+    'probe', 'merk', 'quot',
   };
 
   static final _arith =
@@ -240,6 +271,10 @@ class LumoBoardTutor {
     if (lower.contains('früchte') || lower.contains('frucht') || lower.contains('obst')) {
       if (lower.contains('baum') || lower.contains('bäume')) return _startTrees();
     }
+    // Tafel-Nachhilfe: jede weitere erkannte Aufgabe (Zahlwörter, schriftlich,
+    // Einmaleins-Trick, Wortarten, Satzglieder, Nachfragen).
+    final tafel = _tafelStart(q);
+    if (tafel != null) return tafel;
     _topic = LumoBoardTopic.unknown;
     return _turn([
       'Dazu habe ich noch kein geprüftes Tafelbild.',
@@ -339,6 +374,15 @@ class LumoBoardTutor {
           B.point('groups', part: 0, cue: 2),
           B.ask('q-quot', 'Wie viele bekommt jede Gruppe?', 'number', expected: q, cue: 3),
         ]);
+    }
+    final erkannt = LumoRechenAufgabe(a, switch (op) {
+      '+' => LumoRechenart.plus,
+      '−' => LumoRechenart.minus,
+      '×' => LumoRechenart.mal,
+      _ => LumoRechenart.geteilt,
+    }, b);
+    if (erkannt.weg == LumoRechenweg.schriftlich) {
+      return _startSchriftlich(a, lumoRechenzeichen(erkannt.art), b);
     }
     _topic = LumoBoardTopic.outOfRange;
     return _turn([
@@ -586,7 +630,7 @@ class LumoBoardTutor {
   LumoBoardTurn startSyllables(String word) {
     _topic = LumoBoardTopic.syllables;
     _wrong = 0;
-    final parts = LumoCallLesson.syllablesOf(word);
+    final parts = LumoCallLesson.syllablesOf(word) ?? _silbenRegel(word);
     _wordText = word.trim();
     if (parts == null) {
       _word = const [];
@@ -840,12 +884,39 @@ class LumoBoardTutor {
     if (lower.contains('kastanie')) {
       return _chestnut(resumeAfter: _pendingAsk != null);
     }
+    if (_pendingAsk != null) {
+      final hilfe = _tafelHilfe(utterance);
+      if (hilfe != null) return hilfe;
+      // „Ich versteh’s nicht“ ohne Zahl: einfacher erklären statt „keine Zahl
+      // verstanden“.
+      if (_wantsHelp(utterance) &&
+          lumoParseChildNumber(utterance) == null &&
+          const {
+            LumoBoardTopic.written,
+            LumoBoardTopic.timesTrick,
+            LumoBoardTopic.timesRow,
+            LumoBoardTopic.wordClass,
+            LumoBoardTopic.sentencePart,
+            LumoBoardTopic.clarify,
+          }.contains(_topic)) {
+        final anders = tafelAnders();
+        if (anders != null) return anders;
+      }
+    }
     if (_pendingAsk == null) return start(utterance);
     // Sonst als Antwort auf die offene Frage werten.
     final kind = _askKind();
     return respond(LumoBoardAnswer(
         questionId: _pendingAsk!, kind: kind, value: utterance));
   }
+
+  /// „Anders erklären“ zur laufenden Aufgabe (null, wenn es nichts zu erklären gibt).
+  LumoBoardTurn? erklaereAnders() => tafelAnders();
+
+  static bool _wantsHelp(String u) => RegExp(
+          r"zu schwer|versteh|weiß nicht|weiss nicht|keine ahnung|hilf|kapier|check|kann.*(nicht|ned)|anders|langsam|nochmal|noch einmal",
+          caseSensitive: false)
+      .hasMatch(u);
 
   LumoBoardAnswerKind _askKind() {
     final actions = _last?.board['actions'] as List?;
@@ -1001,6 +1072,8 @@ class LumoBoardTutor {
     if (answer.questionId == 'q-small') {
       return _startArithmetic(8, '+', 7);
     }
+    final tafel = _tafelRespond(answer);
+    if (tafel != null) return tafel;
     return switch (_topic) {
       LumoBoardTopic.bridgeTen ||
       LumoBoardTopic.addition ||

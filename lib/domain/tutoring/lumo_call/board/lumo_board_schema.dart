@@ -34,6 +34,14 @@ abstract final class LumoBoardLimits {
   static const maxOnes = 20;
   static const maxStep = 12;
   static const maxPart = 31;
+  // Tafel-Nachhilfe (additiv, 8.12.2026): Stellenwerttafel, Einmaleins-Reihe,
+  // Malpunktfeld und Wortarten-Markierung.
+  static const maxColumnRows = 3;
+  static const maxColumnWidth = 7;
+  static const maxTimesFactor = 10;
+  static const maxArray = 10;
+  static const maxWords = 10;
+  static const maxWordLength = 16;
 }
 
 enum LumoBoardIssueCode {
@@ -173,6 +181,82 @@ final class LumoBoardProcess extends LumoBoardContent {
   int get partCount => steps.length;
   @override
   int get textLength => steps.fold(0, (s, p) => s + p.length);
+}
+
+/// Stellenwerttafel bzw. schriftliches Rechnen. Alle Zeilen rechtsbündig;
+/// `part` adressiert eine Stelle von rechts (0 = Einer, 1 = Zehner …).
+/// [carry] und [result] sind rechtsbündig, `_` = leer, `?` = noch offen.
+final class LumoBoardColumn extends LumoBoardContent {
+  const LumoBoardColumn(this.rows, {this.op, this.carry, this.result});
+  final List<String> rows;
+
+  /// '+', '−', '×' oder null (reine Stellenwerttafel).
+  final String? op;
+  final String? carry;
+  final String? result;
+
+  int get width => [
+        ...rows.map((r) => r.length),
+        carry?.length ?? 0,
+        result?.length ?? 0,
+      ].reduce((a, b) => a > b ? a : b);
+  @override
+  int get partCount => width;
+  @override
+  int get textLength => 0;
+}
+
+/// Einmaleins-Reihe 1 · f … 10 · f; `part` = Multiplikator − 1.
+final class LumoBoardTimesRow extends LumoBoardContent {
+  const LumoBoardTimesRow(this.factor, {this.mark, this.hide = false});
+  final int factor;
+
+  /// Gesuchte Aufgabe (Multiplikator), wird hervorgehoben.
+  final int? mark;
+
+  /// Ergebnis der markierten Aufgabe verdecken („?“).
+  final bool hide;
+  @override
+  int get partCount => 10;
+  @override
+  int get textLength => 0;
+}
+
+/// Malpunktfeld rows × cols; `part` = Zeile. [split] zeichnet eine
+/// Trennlinie nach dieser Zeile (z. B. 5 für 5 · 8 + 2 · 8).
+final class LumoBoardArray extends LumoBoardContent {
+  const LumoBoardArray(this.rows, this.cols, {this.split, required this.color});
+  final int rows, cols;
+  final int? split;
+  final LumoBoardColor color;
+  @override
+  int get partCount => rows;
+  @override
+  int get textLength => 0;
+}
+
+enum LumoBoardWordTag {
+  none,
+  nomen,
+  verb,
+  adjektiv,
+  artikel,
+  pronomen,
+  subjekt,
+  praedikat,
+  andere,
+}
+
+/// Satz als Wortkarten mit farbiger Wortart-/Satzglied-Markierung;
+/// `part` = Wort.
+final class LumoBoardWords extends LumoBoardContent {
+  const LumoBoardWords(this.parts, this.tags);
+  final List<String> parts;
+  final List<LumoBoardWordTag> tags;
+  @override
+  int get partCount => parts.length;
+  @override
+  int get textLength => parts.fold(0, (s, p) => s + p.length);
 }
 
 // ---------------------------------------------------------------- Aktionen
@@ -397,7 +481,14 @@ class LumoBoardValidator {
     'syllables': {'kind', 'parts'},
     'wordCard': {'kind', 'text', 'note'},
     'process': {'kind', 'steps'},
+    'column': {'kind', 'rows', 'op', 'carry', 'result'},
+    'timesRow': {'kind', 'factor', 'mark', 'hide'},
+    'array': {'kind', 'rows', 'cols', 'split', 'color'},
+    'words': {'kind', 'parts', 'tags'},
   };
+  static final _columnRow = RegExp(r'^[0-9]{1,7}$');
+  static final _columnMarks = RegExp(r'^[0-9_?]{1,7}$');
+  static final _wordPattern = RegExp(r"^[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9'-]{0,15}$");
 
   /// [json] darf ein JSON-String oder bereits dekodiert sein.
   /// [knownIds] sind die Element-IDs, die schon auf der Tafel stehen.
@@ -704,6 +795,56 @@ class LumoBoardValidator {
             LumoBoardLimits.maxProcessSteps, LumoBoardLimits.maxProcessStepText);
         if (steps.length < 2) throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.steps');
         return LumoBoardProcess(steps);
+      case 'column':
+        final rows = _strings(m['rows'], 'content.rows',
+            LumoBoardLimits.maxColumnRows, LumoBoardLimits.maxColumnWidth);
+        if (rows.isEmpty) throw const _Reject(LumoBoardIssueCode.missingField, 'content.rows');
+        if (!rows.every(_columnRow.hasMatch)) {
+          throw const _Reject(LumoBoardIssueCode.forbiddenContent, 'content.rows');
+        }
+        final op = m['op'];
+        if (op != null && op != '+' && op != '−' && op != '×') {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'op');
+        }
+        String? marks(String k) {
+          final v = _text(m, k, LumoBoardLimits.maxColumnWidth);
+          if (v != null && !_columnMarks.hasMatch(v)) {
+            throw _Reject(LumoBoardIssueCode.forbiddenContent, 'content.$k');
+          }
+          return v;
+        }
+        return LumoBoardColumn(rows,
+            op: op as String?, carry: marks('carry'), result: marks('result'));
+      case 'timesRow':
+        final f = _int(m, 'factor', 1, LumoBoardLimits.maxTimesFactor, required: true)!;
+        final mark = _int(m, 'mark', 1, 10);
+        final hide = m['hide'];
+        if (hide != null && hide is! bool) throw const _Reject(LumoBoardIssueCode.badType, 'hide');
+        return LumoBoardTimesRow(f, mark: mark, hide: hide == true);
+      case 'array':
+        final rows = _int(m, 'rows', 1, LumoBoardLimits.maxArray, required: true)!;
+        final cols = _int(m, 'cols', 1, LumoBoardLimits.maxArray, required: true)!;
+        final split = _int(m, 'split', 1, LumoBoardLimits.maxArray);
+        if (split != null && split >= rows) throw const _Reject(LumoBoardIssueCode.outOfRange, 'split');
+        return LumoBoardArray(rows, cols, split: split, color: color(LumoBoardColor.blue));
+      case 'words':
+        final parts = _strings(m['parts'], 'content.parts',
+            LumoBoardLimits.maxWords, LumoBoardLimits.maxWordLength);
+        if (parts.isEmpty) throw const _Reject(LumoBoardIssueCode.missingField, 'content.parts');
+        if (!parts.every(_wordPattern.hasMatch)) {
+          throw const _Reject(LumoBoardIssueCode.forbiddenContent, 'content.parts');
+        }
+        final rawTags = m['tags'];
+        if (rawTags is! List || rawTags.length != parts.length) {
+          throw const _Reject(LumoBoardIssueCode.badType, 'content.tags');
+        }
+        final tags = <LumoBoardWordTag>[];
+        for (final t in rawTags) {
+          final tag = LumoBoardWordTag.values.where((e) => e.name == t);
+          if (tag.isEmpty) throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.tags');
+          tags.add(tag.first);
+        }
+        return LumoBoardWords(parts, List.unmodifiable(tags));
     }
     throw const _Reject(LumoBoardIssueCode.unknownType, 'content.kind');
   }

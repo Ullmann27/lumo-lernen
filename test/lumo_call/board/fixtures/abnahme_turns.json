@@ -1796,5 +1796,1642 @@
         "finished": true
       }
     ]
+  },
+  {
+    "case": "Tafel: schriftlich 347 + 285",
+    "turns": [
+      {
+        "child": "347 + 285",
+        "speech": [
+          "Wir rechnen 347 plus 285 schriftlich.",
+          "Wir schreiben die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner.",
+          "Wir beginnen hinten bei den Einern.",
+          "Bei den Einer: Was ist 7 + 5?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich plus",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "347 + 285 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "result": "__?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 7 + 5?",
+              "answerKind": "number",
+              "expected": 12,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "12",
+        "speech": [
+          "Passt genau, 12!",
+          "Wir schreiben 2 und merken uns 1 bei den Zehner.",
+          "Bei den Zehner: Was ist 4 + 8 + 1 (mit der Merkzahl)?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Jetzt die Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "_1_",
+                "result": "_?2"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 4 + 8 + 1?",
+              "answerKind": "number",
+              "expected": 13,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "12",
+        "speech": [
+          "Fast! Denk an die Merkzahl 1 bei den Zehner."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "orange",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 4 + 8 + 1?",
+              "answerKind": "number",
+              "expected": 13,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "13",
+        "speech": [
+          "Passt genau, 13!",
+          "Wir schreiben 3 und merken uns 1 bei den Hunderter.",
+          "Bei den Hunderter: Was ist 3 + 2 + 1 (mit der Merkzahl)?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Jetzt die Hunderter",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "11_",
+                "result": "?32"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 2,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 3 + 2 + 1?",
+              "answerKind": "number",
+              "expected": 6,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "6",
+        "speech": [
+          "Passt genau, 6!",
+          "Wir schreiben 6.",
+          "Fertig! 347 plus 285 ist 632.",
+          "Probe: 632 minus 285 muss wieder 347 ergeben."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "11_",
+                "result": "632"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "347 + 285 = 632"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Probe"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: schriftlich 702 − 358 (Ergänzen)",
+    "turns": [
+      {
+        "child": "702 - 358",
+        "speech": [
+          "Wir rechnen 702 minus 358 schriftlich.",
+          "Wir schreiben die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner.",
+          "Wir beginnen hinten bei den Einern.",
+          "Bei den Einer ergänzen wir: Von 8 auf 12 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich minus",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "702 − 358 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "result": "__?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 8 auf 12?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Passt genau, 4!",
+          "Wir schreiben 4 und merken uns 1 – die kommt unten bei den Zehner dazu.",
+          "Bei den Zehner ergänzen wir: Von 6 auf 10 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Jetzt die Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "_1_",
+                "result": "_?4"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 6 auf 10?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Passt genau, 4!",
+          "Wir schreiben 4 und merken uns 1 – die kommt unten bei den Hunderter dazu.",
+          "Bei den Hunderter ergänzen wir: Von 4 auf 7 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Jetzt die Hunderter",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "11_",
+                "result": "?44"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 2,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 4 auf 7?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Passt genau, 3!",
+          "Wir schreiben 3.",
+          "Fertig! 702 minus 358 ist 344.",
+          "Probe: 344 plus 358 muss wieder 702 ergeben."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "11_",
+                "result": "344"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "702 − 358 = 344"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Probe"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: 852 : 4",
+    "turns": [
+      {
+        "child": "852 : 4",
+        "speech": [
+          "Wir teilen 852 durch 4 schriftlich.",
+          "Wir beginnen vorne bei der größten Stelle.",
+          "Wie oft passt 4 in 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "852"
+                ]
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 8?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Richtig, 2-mal!",
+          "2 mal 4 ist 8. Von 8 auf 8 fehlen 0 – das ist der Rest.",
+          "Jetzt holen wir die 5 von den Zehner herunter: Das sind 5.",
+          "Wie oft passt 4 in 5?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Nächste Stelle: Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 2?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Rest 0, dazu die 5 → 5"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 5?",
+              "answerKind": "number",
+              "expected": 1,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "3 mal 4 ist 12 – das ist mehr als 5. Es passt weniger oft."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Tipp: 4er-Reihe"
+              },
+              "slot": "side",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 5?",
+              "answerKind": "number",
+              "expected": 1,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "1",
+        "speech": [
+          "Richtig, 1-mal!",
+          "1 mal 4 ist 4. Von 4 auf 5 fehlen 1 – das ist der Rest.",
+          "Jetzt holen wir die 2 von den Einer herunter: Das sind 12.",
+          "Wie oft passt 4 in 12?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Nächste Stelle: Einer",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 21?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Rest 1, dazu die 2 → 12"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 12?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Richtig, 3-mal!",
+          "3 mal 4 ist 12. Von 12 auf 12 fehlen 0 – das ist der Rest.",
+          "Fertig! 852 durch 4 ist 213.",
+          "Probe: 213 mal 4 ergibt wieder 852."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 213"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Probe: 213 · 4 = 852"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Merkhilfe 7 × 8",
+    "turns": [
+      {
+        "child": "Wie merke ich mir 7 mal 8?",
+        "speech": [
+          "7 mal 8 – dafür gibt es einen Trick.",
+          "Mal 8 heißt dreimal verdoppeln – oder mal 10 und zweimal weg.",
+          "Die Anker 1-mal, 2-mal, 5-mal und 10-mal kennst du sicher. Von dort aus rechnen wir weiter.",
+          "Was ist 5 · 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Vom Anker aus: 5 · 8 + 2 · 8",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "7 × 8 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "reihe",
+              "content": {
+                "kind": "timesRow",
+                "factor": 8,
+                "mark": 7,
+                "hide": true
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "reihe",
+              "part": 4,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "reihe",
+              "part": 4,
+              "cue": 3
+            },
+            {
+              "type": "ask",
+              "id": "q-anker",
+              "question": "Was ist 5 · 8?",
+              "answerKind": "number",
+              "expected": 40,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "40",
+        "speech": [
+          "Genau, 5 mal 8 ist 40.",
+          "Im Punktefeld siehst du: 7 Reihen sind 5 Reihen und 2 Reihen.",
+          "Jetzt noch 2 · 8 dazu. Was ist 2 · 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "2 · 8 dazu",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "feld",
+              "content": {
+                "kind": "array",
+                "rows": 7,
+                "cols": 8,
+                "split": 5,
+                "color": "blue"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "teil",
+              "content": {
+                "kind": "math",
+                "text": "5 · 8 = 40"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "teil",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-rest",
+              "question": "Was ist 2 · 8?",
+              "answerKind": "number",
+              "expected": 16,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "16",
+        "speech": [
+          "Super, 2 mal 8 ist 16.",
+          "Jetzt 40 + 16. Wie viel ist das?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Zusammenrechnen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "teil",
+              "content": {
+                "kind": "math",
+                "text": "40 + 16 = ?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-ganz",
+              "question": "Was ist 40 + 16?",
+              "answerKind": "number",
+              "expected": 56,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "56",
+        "speech": [
+          "Richtig: 7 mal 8 ist 56!",
+          "Merkspruch: 5, 6, 7, 8: 56 ist 7 mal 8.",
+          "Und die Tauschaufgabe 8 mal 7 ist genauso viel."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "7 × 8 = 56"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "reihe",
+              "content": {
+                "kind": "timesRow",
+                "factor": 8,
+                "mark": 7
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "reihe",
+              "part": 6,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "merk",
+              "content": {
+                "kind": "text",
+                "text": "5, 6, 7, 8: 56 ist 7 mal 8."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Adjektiv finden",
+    "turns": [
+      {
+        "child": "Finde das Adjektiv: Der kleine Hund bellt.",
+        "speech": [
+          "Wir suchen das Adjektiv in diesem Satz.",
+          "Frag dich: Wie ist etwas?",
+          "Welches Wort ist ein Adjektiv?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Wo ist das Adjektiv?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "kleine",
+                  "Hund",
+                  "bellt"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "frage",
+              "content": {
+                "kind": "wordCard",
+                "text": "Wie ist etwas?",
+                "note": "Wiewort"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-wort",
+              "question": "Welches Wort ist ein Adjektiv?",
+              "answerKind": "free",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "bellt",
+        "speech": [
+          "„bellt“ ist ein Verb – es sagt, was jemand tut.",
+          "Frag noch einmal: Wie ist etwas?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 3,
+              "color": "red",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-wort",
+              "question": "Welches Wort ist ein Adjektiv?",
+              "answerKind": "free",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "kleine",
+        "speech": [
+          "Richtig, „kleine“ ist ein Adjektiv!",
+          "Steigern: groß, größer, am größten."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "kleine",
+                  "Hund",
+                  "bellt"
+                ],
+                "tags": [
+                  "none",
+                  "adjektiv",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Steigern: groß, größer, am größten."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Subjekt finden",
+    "turns": [
+      {
+        "child": "Finde das Subjekt: Der Hund bellt laut.",
+        "speech": [
+          "Wir suchen das Subjekt, den Satzgegenstand.",
+          "Frag mit dem Tunwort: Wer oder was bellt?",
+          "Welche Wörter sind das Subjekt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Wo ist das Subjekt?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "frage",
+              "content": {
+                "kind": "wordCard",
+                "text": "Wer oder was tut etwas?",
+                "note": "Satzgegenstand"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-glied",
+              "question": "Was ist das Subjekt?",
+              "answerKind": "free",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "laut",
+        "speech": [
+          "Das ist nicht ganz das Subjekt.",
+          "Das Tunwort ist schon rot markiert. Frag: Wer oder was bellt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Mit der Frage suchen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "praedikat",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-glied",
+              "question": "Was ist das Subjekt?",
+              "answerKind": "free",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "der Hund",
+        "speech": [
+          "Richtig! „Der Hund“ ist das Subjekt.",
+          "Wer-oder-was-Frage stellen."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "subjekt",
+                  "subjekt",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 0,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Wer-oder-was-Frage stellen."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Sachaufgabe nachfragen",
+    "turns": [
+      {
+        "child": "Im Bus sitzen 12 Kinder, 4 steigen aus.",
+        "speech": [
+          "Ich höre die Zahlen 12 und 4. Was passiert in der Geschichte?",
+          "Kommt etwas dazu, geht etwas weg, sind es gleiche Gruppen oder wird verteilt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 1,
+              "title": "Was passiert?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "zahlen",
+              "content": {
+                "kind": "math",
+                "text": "12 _ 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-art",
+              "question": "Was passiert in der Geschichte?",
+              "answerKind": "choice",
+              "choices": [
+                "Es kommt dazu",
+                "Es geht weg",
+                "Gleiche Gruppen",
+                "Verteilen"
+              ],
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Es geht weg",
+        "speech": [
+          "Es geht etwas weg – also rechnen wir minus.",
+          "Minus heißt wegnehmen. Hier liegen 12.",
+          "Wir nehmen 4 weg.",
+          "Wie viele bleiben übrig?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Wegnehmen",
+              "clear": true,
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "12 − 4 = ?"
+              },
+              "slot": "title",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "a",
+              "content": {
+                "kind": "tens",
+                "tens": 1,
+                "ones": 2,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "content": {
+                "kind": "dots",
+                "count": 4,
+                "color": "red"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "arrow",
+              "from": "a",
+              "to": "b",
+              "label": "4 weg",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-diff",
+              "question": "Wie viele bleiben übrig?",
+              "answerKind": "number",
+              "expected": 8,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "8",
+        "speech": [
+          "Richtig, 8!"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "12 − 4 = 8"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Geschafft",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
   }
 ]

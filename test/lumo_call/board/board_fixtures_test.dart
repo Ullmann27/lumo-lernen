@@ -43,6 +43,14 @@ List<Map<String, Object?>> buildFixtures() => [
           ['!Ist eine Kastanie auch ein Samen?', true, 'Wasser und Wärme', 'Die Wurzel', 'Frucht mit Samen']),
       _case('Welche Bäume tragen Früchte? (unklar → Alltag → Botanik)', 'Welche Bäume tragen Früchte?',
           ['!weiß nicht', 'Obst zum Essen', true, false]),
+      // Tafel-Nachhilfe (8.12.2026): neue Inhalte column, timesRow, array, words.
+      _case('Tafel: schriftlich 347 + 285', '347 + 285', [12, 12, 13, 6]),
+      _case('Tafel: schriftlich 702 − 358 (Ergänzen)', '702 - 358', [4, 4, 3]),
+      _case('Tafel: 852 : 4', '852 : 4', [2, 3, 1, 3]),
+      _case('Tafel: Merkhilfe 7 × 8', 'Wie merke ich mir 7 mal 8?', [40, 16, 56]),
+      _case('Tafel: Adjektiv finden', 'Finde das Adjektiv: Der kleine Hund bellt.', ['bellt', 'kleine']),
+      _case('Tafel: Subjekt finden', 'Finde das Subjekt: Der Hund bellt laut.', ['laut', 'der Hund']),
+      _case('Tafel: Sachaufgabe nachfragen', 'Im Bus sitzen 12 Kinder, 4 steigen aus.', ['Es geht weg', 8]),
     ];
 
 void main() {

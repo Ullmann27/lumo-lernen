@@ -9,6 +9,8 @@ import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice_clips.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_tutor.dart';
+import '../../domain/tutoring/tafel/lumo_tafel_routing.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
@@ -46,9 +48,8 @@ class LumoCallButton extends StatelessWidget {
   final LumoVoice? voice;
 
   void _open(BuildContext context) {
-    final checkedTask = adultSyllableVerifier == null
-        ? null
-        : captureSyllableTask?.call();
+    final checkedTask =
+        adultSyllableVerifier == null ? null : captureSyllableTask?.call();
     Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => LumoCallScreen(
@@ -145,8 +146,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   late final _premium = _isSyllableTrial
       ? null
       : widget.internalPremium ?? LumoCallInternalPremium.forBuild();
-  late final LumoCallPolicyRepository _repo =
-      widget.repository ??
+  late final LumoCallPolicyRepository _repo = widget.repository ??
       LumoCallPolicyRepository(internalTest: _premium != null);
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
   late final int _generation;
@@ -181,6 +181,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   // liefert Sprachsegmente (cue) und geprüfte boardActions.
   final LumoBoardPlayer _boardPlayer = LumoBoardPlayer();
   LumoCallTurn? _syncTurn;
+  LumoBoardPlayer? _syncPlayer;
+  // Tafel-Nachhilfe (offline, deterministisch): erkennt die Aufgabe aus dem
+  // Chat und zeichnet sie Schritt für Schritt. Eigener Player je Aufgabe,
+  // damit Server-Sequenzen und Offline-Sequenzen sich nie kreuzen.
+  LumoBoardTutor? _tafelTutor;
+  LumoBoardPlayer? _tafelPlayer;
   LumoCallGesture _gesture = LumoCallGesture.listen;
   String _subtitle = '';
   String? _speaking;
@@ -342,19 +348,17 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         try {
           verified = await verify(_student).timeout(_policyReadLimit);
           if (verified == null && _premium != null) {
-            accountMessage =
-                'Im Elternbereich kannst du den Testkauf für '
+            accountMessage = 'Im Elternbereich kannst du den Testkauf für '
                 '60 Minuten simulieren. Es wird nichts verrechnet.';
           } else if (verified == null || verified.isNegative) {
             retryAvailability = true;
-            accountMessage =
-                'Das Minutenkonto ist nicht bestätigt. '
+            accountMessage = 'Das Minutenkonto ist nicht bestätigt. '
                 'Bitte später noch einmal prüfen.';
           } else if (verified == Duration.zero) {
             accountMessage = _premium != null
                 ? 'Die 60 Testminuten sind aufgebraucht.'
                 : 'Im bestätigten Minutenkonto sind keine '
-                      'Nachhilfeminuten verfügbar.';
+                    'Nachhilfeminuten verfügbar.';
           }
         } catch (_) {
           retryAvailability = true;
@@ -370,9 +374,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _usedBefore = used;
       _accountMessage = accountMessage;
       _retryAvailability = retryAvailability;
-      _verifiedTime = verified == null || verified.isNegative
-          ? Duration.zero
-          : verified;
+      _verifiedTime =
+          verified == null || verified.isNegative ? Duration.zero : verified;
       _loaded = true;
       _stage = _canStart ? _Stage.menu : _Stage.gate;
     });
@@ -413,14 +416,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         !_policy.micApproved ||
         _session.muted ||
         _isSyllableTrial ||
-        _session.phase != LumoCallPhase.awaitingAnswer)
-      return;
+        _session.phase != LumoCallPhase.awaitingAnswer) return;
     _handsFreeTimer = Timer(_turnHandoff, () {
       if (!mounted ||
           !_handsFree ||
           !_session.accepts(ticket) ||
-          _session.phase != LumoCallPhase.awaitingAnswer)
-        return;
+          _session.phase != LumoCallPhase.awaitingAnswer) return;
       unawaited(_listen(keepHandsFree: true));
     });
   }
@@ -448,8 +449,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     var authorized = false;
     try {
       final renewed = await _repo.load(_student);
-      authorized =
-          renewed.approved &&
+      authorized = renewed.approved &&
           renewed.micApproved &&
           await ParentLock.instance.refresh();
     } catch (_) {
@@ -583,7 +583,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Future<void> _begin() async {
-    if (_editingPolicy || _policyLoading || _stage != _Stage.menu || !_canStart) {
+    if (_editingPolicy ||
+        _policyLoading ||
+        _stage != _Stage.menu ||
+        !_canStart) {
       return;
     }
     // A prior positive balance (or parents' approval) can go stale while
@@ -624,6 +627,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     // zum Ansehen stehen (Offline-Tafel).
     _syncTurn = null;
     _boardPlayer.endSession();
+    _tafelPlayer?.endSession();
+    _tafelTutor = null;
     _session.hangUp();
     final link = _link;
     if (link != null && !fromServer && link.active) {
@@ -650,9 +655,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     Future<void> persist() async {
       try {
         // Mit Server-Sitzung bucht ausschließlich der Server.
-        final rest = _link == null
-            ? await _premium?.debit(_student, _elapsed)
-            : null;
+        final rest =
+            _link == null ? await _premium?.debit(_student, _elapsed) : null;
         await _repo.addUsage(_student, _elapsed);
         if (mounted && rest != null) {
           setState(() => _usageFeedback = 'Testguthaben übrig: ${_mmss(rest)}');
@@ -694,6 +698,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _startLesson(LumoCallLesson lesson) {
+    _endTafel();
     _pendingClarification = null;
     _lesson = lesson;
     _aiFeedback = null;
@@ -797,11 +802,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   /// Antwort, Rest abspielen). Nur für Server-Turns mit geprüften Aktionen.
   void _boardCue(LumoCallTurn turn, int? index) {
     if (!identical(turn, _syncTurn) || _session.ended) return;
-    final applied = index == null
-        ? _boardPlayer.onSpeechDone()
-        : _boardPlayer.onSpeechCue(index);
+    final player = _syncPlayer ?? _boardPlayer;
+    final applied =
+        index == null ? player.onSpeechDone() : player.onSpeechCue(index);
     if (applied.isNotEmpty && mounted) {
-      setState(() => _board = LumoCallBoard.scene(_boardPlayer.scene));
+      setState(() => _board = LumoCallBoard.scene(player.scene));
     }
   }
 
@@ -823,6 +828,17 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _present(lesson.advance());
   }
 
+  /// „Noch einmal“/„Anders erklären“ bei laufender Tafel-Nachhilfe: bezieht
+  /// sich auf DIESE Aufgabe, mit einfacherem bzw. anderem Weg.
+  bool _tafelErklaerAnders() {
+    final tutor = _tafelTutor;
+    if (tutor == null || _session.ended) return false;
+    final t = tutor.erklaereAnders();
+    if (t == null) return false;
+    _showTafel(t);
+    return true;
+  }
+
   void _repeat() {
     final lesson = _lesson;
     if (lesson == null) {
@@ -834,6 +850,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _different([LumoCallArrayMode? mode]) {
+    if (_tafelErklaerAnders()) return;
     final lesson = _lesson;
     if (lesson == null) return _repeat();
     _present(
@@ -855,6 +872,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     if (disarmHandsFree) _handsFree = false;
     _stopVoice();
     _boardPlayer.interrupt();
+    // Offline-Tafel: geprüfter, vollständiger Inhalt wird beim Dazwischenreden
+    // sofort fertig gezeichnet statt verworfen (die nächste Frage baut darauf).
+    final tafel = _tafelPlayer;
+    if (tafel != null && identical(_syncPlayer, tafel)) {
+      tafel.playAll();
+      if (tafel.scene.ids.isNotEmpty) _board = LumoCallBoard.scene(tafel.scene);
+    }
     _session.interrupt();
     final t = _turn;
     if (t != null && t.waiting && !_session.ended) {
@@ -895,7 +919,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     try {
       if (!await ParentLock.instance.refresh() || !current()) {
         if (current()) {
-          setState(() => _aiFeedback = 'Für den KI-Test ist eine Eltern-PIN nötig.');
+          setState(
+              () => _aiFeedback = 'Für den KI-Test ist eine Eltern-PIN nötig.');
         }
         return;
       }
@@ -927,9 +952,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       final result = await request.ask(question, onStage: (stage) {
         if (!current()) return;
         setState(() => _aiFeedback = switch (stage) {
-          LumoCallQaStage.checkingServer => 'Der Testserver wird geprüft und wacht eventuell auf …',
-          LumoCallQaStage.waitingForReply => 'LUMO wartet auf die OpenAI-Antwort …',
-        });
+              LumoCallQaStage.checkingServer =>
+                'Der Testserver wird geprüft und wacht eventuell auf …',
+              LumoCallQaStage.waitingForReply =>
+                'LUMO wartet auf die OpenAI-Antwort …',
+            });
       });
       if (!current()) return;
       final approved = await stillApproved();
@@ -958,20 +985,26 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     }
   }
 
-  static String _aiResultMessage(LumoCallQaOutcome outcome) => switch (outcome) {
-    LumoCallQaOutcome.reply => 'Antwort von OpenAI',
-    LumoCallQaOutcome.shortenedReply => 'Antwort von OpenAI · gekürzt',
-    LumoCallQaOutcome.serverUnavailable =>
-      'Der Testserver ist gerade nicht erreichbar. Die Offline-Hilfe bleibt verfügbar.',
-    LumoCallQaOutcome.providerUnavailable =>
-      'Der Testserver hat keine bestätigte OpenAI-Antwort geliefert.',
-    LumoCallQaOutcome.timeout => 'Der KI-Test hat zu lange gedauert. Es wird nicht automatisch erneut gesendet.',
-    LumoCallQaOutcome.invalidResponse => 'Der Testserver lieferte eine Antwort in einem unerwarteten Format.',
-    LumoCallQaOutcome.blocked => 'Der Testserver hat die Antwort blockiert. Sie wird nicht angezeigt.',
-    LumoCallQaOutcome.tooLong => 'Die Antwort ist zu lang und konnte nicht sicher gekürzt werden.',
-    LumoCallQaOutcome.unsafe => 'Die Antwort hat die Sicherheitsprüfung nicht bestanden.',
-    LumoCallQaOutcome.cancelled => 'KI-Test abgebrochen.',
-  };
+  static String _aiResultMessage(LumoCallQaOutcome outcome) =>
+      switch (outcome) {
+        LumoCallQaOutcome.reply => 'Antwort von OpenAI',
+        LumoCallQaOutcome.shortenedReply => 'Antwort von OpenAI · gekürzt',
+        LumoCallQaOutcome.serverUnavailable =>
+          'Der Testserver ist gerade nicht erreichbar. Die Offline-Hilfe bleibt verfügbar.',
+        LumoCallQaOutcome.providerUnavailable =>
+          'Der Testserver hat keine bestätigte OpenAI-Antwort geliefert.',
+        LumoCallQaOutcome.timeout =>
+          'Der KI-Test hat zu lange gedauert. Es wird nicht automatisch erneut gesendet.',
+        LumoCallQaOutcome.invalidResponse =>
+          'Der Testserver lieferte eine Antwort in einem unerwarteten Format.',
+        LumoCallQaOutcome.blocked =>
+          'Der Testserver hat die Antwort blockiert. Sie wird nicht angezeigt.',
+        LumoCallQaOutcome.tooLong =>
+          'Die Antwort ist zu lang und konnte nicht sicher gekürzt werden.',
+        LumoCallQaOutcome.unsafe =>
+          'Die Antwort hat die Sicherheitsprüfung nicht bestanden.',
+        LumoCallQaOutcome.cancelled => 'KI-Test abgebrochen.',
+      };
 
   void _cancelAi() {
     _interrupt();
@@ -1017,6 +1050,31 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    // Laufende Tafel-Nachhilfe mit offener Frage: Antworten und freie Sätze
+    // gehören zur Tafel; Steuerbefehle (auflegen, wiederholen, …) nicht.
+    if (!_isSyllableTrial &&
+        _tafelTutor?.pendingQuestionId != null &&
+        const {
+          LumoCallIntentKind.answer,
+          LumoCallIntentKind.unknown,
+          LumoCallIntentKind.unclear,
+          LumoCallIntentKind.checkClaim,
+          LumoCallIntentKind.addingFactors,
+        }.contains(intent.kind)) {
+      _pendingClarification = null;
+      _showTafel(_tafelTutor!.childSays(raw));
+      return;
+    }
+    // Fragt das Kind ausdrücklich nach einer Merkhilfe („Wie merke ich mir
+    // 7 mal 8?“), zeigt LUMO den Merkweg an der Tafel statt der normalen
+    // Übungsstunde. Ohne diese Bitte bleibt die bestehende Stunde.
+    if (!_isSyllableTrial &&
+        intent.kind == LumoCallIntentKind.startLesson &&
+        lumoTafelPruefen(intent.kind, raw) &&
+        _startTafel(raw)) {
+      _pendingClarification = null;
+      return;
+    }
     if (_pendingClarification != null) {
       _present(LumoCallTurn(
         lines: [intent.reply!],
@@ -1108,6 +1166,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           );
           return;
         }
+        if (!_isSyllableTrial && _startTafel(raw)) return;
         if (_link?.active == true) {
           unawaited(_askServer(raw));
           return;
@@ -1124,6 +1183,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     final link = _link;
     if (link == null || !link.active) return;
     _interrupt();
+    _endTafel();
     final ticket = _session.begin();
     _session.moveTo(LumoCallPhase.processing);
     LumoCallServerTurn? turn;
@@ -1153,6 +1213,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       sync = result.envelope != null;
       if (sync) board = LumoCallBoard.scene(_boardPlayer.scene);
     }
+    _syncPlayer = _boardPlayer;
     final shown = LumoCallTurn(
       lines: turn.lines,
       gesture: LumoCallGesture.explain,
@@ -1162,11 +1223,68 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _present(shown);
   }
 
+  /// Neue Aufgabe aus dem Chat: nur wenn die Offline-Erkennung sie sicher
+  /// (oder mit klarer Rückfrage) zuordnet. Sonst bleibt alles wie bisher
+  /// (Server-Frage bzw. „nicht verstanden“).
+  bool _startTafel(String raw) {
+    final tutor = LumoBoardTutor();
+    final turn = tutor.start(raw);
+    if (turn.topic == LumoBoardTopic.unknown) return false;
+    _tafelPlayer?.endSession();
+    _tafelTutor = tutor;
+    _tafelPlayer = LumoBoardPlayer();
+    _showTafel(turn);
+    return true;
+  }
+
+  void _endTafel() {
+    _tafelPlayer?.endSession();
+    if (identical(_syncPlayer, _tafelPlayer)) {
+      _syncPlayer = null;
+      _syncTurn = null;
+    }
+    _tafelPlayer = null;
+    _tafelTutor = null;
+  }
+
+  void _showTafel(LumoBoardTurn t) {
+    final player = _tafelPlayer;
+    final tutor = _tafelTutor;
+    if (player == null || tutor == null || _session.ended) return;
+    player.playAll(); // Rest der vorigen Tafel zuerst fertig zeichnen
+    final result = player.load(t.board);
+    if (result.envelope == null) {
+      // Fail-closed: kein halbes Tafelbild, Lumo fragt nach.
+      _endTafel();
+      _say([
+        'Das zeichne ich dir anders. Sag mir die Aufgabe bitte noch einmal.'
+      ], gesture: LumoCallGesture.ask);
+      return;
+    }
+    final asks = tutor.pendingQuestionId != null;
+    final shown = LumoCallTurn(
+      lines: t.speech,
+      gesture: asks ? LumoCallGesture.ask : LumoCallGesture.explain,
+      board:
+          player.scene.ids.isEmpty ? _board : LumoCallBoard.scene(player.scene),
+      waiting: asks,
+    );
+    _syncTurn = shown;
+    _syncPlayer = player;
+    _present(shown);
+  }
+
   /// Antwort des Kindes auf eine Tafelfrage. Der Server-Turn nimmt (noch)
   /// nur Text an; die Antwort geht daher als kurzer Text. Nach dem Ende
   /// gibt es keinen Aufruf mehr.
   void _sceneAnswered(LumoBoardAnswer answer) {
-    if (_session.ended || _link?.active != true) return;
+    if (_session.ended) return;
+    final tutor = _tafelTutor;
+    if (tutor != null && tutor.pendingQuestionId == answer.questionId) {
+      _showTafel(tutor.respond(answer));
+      return;
+    }
+    if (_link?.active != true) return;
     final v = answer.value;
     final text = v is bool
         ? (v ? 'ja' : 'nein')
@@ -1242,17 +1360,17 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Widget _card(List<Widget> children) => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   static const _white = TextStyle(
     color: Colors.white,
@@ -1262,12 +1380,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   );
 
   Widget _intro() => const Text(
-    'LUMO ist eine digitale Lernfigur in der App. Das ist kein echter '
-    'Telefonanruf, und du brauchst keine Kamera. Du kannst tippen, '
-    'Antwortkarten wählen oder – wenn deine Eltern es erlauben – '
-    'sprechen.',
-    style: _white,
-  );
+        'LUMO ist eine digitale Lernfigur in der App. Das ist kein echter '
+        'Telefonanruf, und du brauchst keine Kamera. Du kannst tippen, '
+        'Antwortkarten wählen oder – wenn deine Eltern es erlauben – '
+        'sprechen.',
+        style: _white,
+      );
 
   bool _editingPolicy = false;
   Future<void> _parentSettings() async {
@@ -1348,13 +1466,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         onPressed: _editingPolicy
             ? null
             : () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => LumoCallOfflinePreview(
-                    appState: widget.appState,
-                    task: widget.task,
+                  MaterialPageRoute(
+                    builder: (_) => LumoCallOfflinePreview(
+                      appState: widget.appState,
+                      task: widget.task,
+                    ),
                   ),
                 ),
-              ),
         icon: const Icon(Icons.dashboard_outlined),
         label: const Text('Kostenlose Offline-Tafel'),
       ),
@@ -1398,15 +1516,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Widget _feedback() => Semantics(
-    liveRegion: true,
-    child: Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Text(
-        _parentFeedback!,
-        style: const TextStyle(color: Colors.white),
-      ),
-    ),
-  );
+        liveRegion: true,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            _parentFeedback!,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
+      );
 
   Widget _menu() {
     final left = _allowedTime;
@@ -1455,66 +1573,62 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Widget _endedView() => _card([
-    Text(
-      _endReason ?? 'Das Gespräch ist beendet.',
-      key: const ValueKey('lumo-call-ended'),
-      style: _white,
-    ),
-    if (_usageFeedback != null) Text(_usageFeedback!, style: _white),
-    if (_offerOffline) ...[
-      const SizedBox(height: 16),
-      FilledButton.icon(
-        key: const ValueKey('lumo-call-ended-offline-preview'),
-        style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
-        onPressed: () => Navigator.of(context).push<void>(
-          MaterialPageRoute(
-            builder: (_) => LumoCallOfflinePreview(
-              appState: widget.appState,
-              task: widget.task,
-            ),
-          ),
+        Text(
+          _endReason ?? 'Das Gespräch ist beendet.',
+          key: const ValueKey('lumo-call-ended'),
+          style: _white,
         ),
-        icon: const Icon(Icons.dashboard_outlined),
-        label: const Text('Kostenlose Offline-Tafel'),
-      ),
-    ],
-    const SizedBox(height: 16),
-    FilledButton(
-      style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
-      onPressed: () => Navigator.of(context).maybePop(),
-      child: const Text('Zurück zur Aufgabe'),
-    ),
-  ]);
+        if (_usageFeedback != null) Text(_usageFeedback!, style: _white),
+        if (_offerOffline) ...[
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            key: const ValueKey('lumo-call-ended-offline-preview'),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => LumoCallOfflinePreview(
+                  appState: widget.appState,
+                  task: widget.task,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.dashboard_outlined),
+            label: const Text('Kostenlose Offline-Tafel'),
+          ),
+        ],
+        const SizedBox(height: 16),
+        FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: const Text('Zurück zur Aufgabe'),
+        ),
+      ]);
 
   Widget _presenter(double size) => LumoBoardPointerOrigin(
-    builder: (aim) => LessonPresenter(
-      size: size,
-      height: size,
-      voice:
-          !_session.muted &&
-              widget.appState.state.settings.voiceEnabled &&
-              identical(_voice, LumoVoice.instance)
-          ? _voice
-          : null,
-      ownedText: () =>
-          _session.phase == LumoCallPhase.explaining ? _speaking : null,
-      beat: _beat,
-      groundedPraise: true,
-      loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
-      aim: aim,
-      quiet: _quiet || _session.phase == LumoCallPhase.paused,
-      pointing:
-          _gesture == LumoCallGesture.point ||
-          (_session.phase == LumoCallPhase.explaining && aim != null),
-      listening:
-          _session.phase == LumoCallPhase.listening ||
-          _session.phase == LumoCallPhase.awaitingAnswer,
-      thinking:
-          _session.phase == LumoCallPhase.processing ||
-          _gesture == LumoCallGesture.think,
-      outcome: _gesture == LumoCallGesture.cheer ? true : null,
-    ),
-  );
+        builder: (aim) => LessonPresenter(
+          size: size,
+          height: size,
+          voice: !_session.muted &&
+                  widget.appState.state.settings.voiceEnabled &&
+                  identical(_voice, LumoVoice.instance)
+              ? _voice
+              : null,
+          ownedText: () =>
+              _session.phase == LumoCallPhase.explaining ? _speaking : null,
+          beat: _beat,
+          groundedPraise: true,
+          loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
+          aim: aim,
+          quiet: _quiet || _session.phase == LumoCallPhase.paused,
+          pointing: _gesture == LumoCallGesture.point ||
+              (_session.phase == LumoCallPhase.explaining && aim != null),
+          listening: _session.phase == LumoCallPhase.listening ||
+              _session.phase == LumoCallPhase.awaitingAnswer,
+          thinking: _session.phase == LumoCallPhase.processing ||
+              _gesture == LumoCallGesture.think,
+          outcome: _gesture == LumoCallGesture.cheer ? true : null,
+        ),
+      );
 
   Widget _call() {
     final phase = _session.phase;
@@ -1559,7 +1673,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 board: shownBoard,
                 quiet: _quiet,
                 onSceneAnswer: _session.ended ||
-                        _link?.active != true ||
+                        (_link?.active != true && _tafelTutor == null) ||
                         phase == LumoCallPhase.paused
                     ? null
                     : _sceneAnswered,
@@ -1615,7 +1729,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 if (_checkingAi && _aiRequest != null)
                   TextButton(
                     key: const ValueKey('lumo-call-cancel-openai-test'),
-                    style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                    style:
+                        TextButton.styleFrom(minimumSize: const Size(48, 48)),
                     onPressed: _cancelAi,
                     child: const Text('KI-Test abbrechen'),
                   ),
@@ -1644,8 +1759,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                   onChanged: _setHandsFree,
                 ),
                 FilledButton(
-                  onPressed:
-                      _mic.starting ||
+                  onPressed: _mic.starting ||
                           _mic.listening ||
                           _mic.awaitingFinalResult
                       ? _interrupt
@@ -1654,8 +1768,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                     _mic.listening
                         ? 'Aufnahme läuft · Abbrechen'
                         : _mic.starting || _mic.awaitingFinalResult
-                        ? 'Abbrechen'
-                        : 'Sprechen',
+                            ? 'Abbrechen'
+                            : 'Sprechen',
                   ),
                 ),
                 Text(
@@ -1742,102 +1856,104 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   Widget _subtitleCard() => Semantics(
-    liveRegion: true,
-    child: Container(
-      key: const ValueKey('lumo-call-subtitle'),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white12,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Text(_subtitle.isEmpty ? '…' : _subtitle, style: _white),
-    ),
-  );
+        liveRegion: true,
+        child: Container(
+          key: const ValueKey('lumo-call-subtitle'),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: Colors.white12,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Text(_subtitle.isEmpty ? '…' : _subtitle, style: _white),
+        ),
+      );
 
   Widget _answerCards(List<int> choices) => Wrap(
-    alignment: WrapAlignment.center,
-    spacing: 12,
-    runSpacing: 12,
-    children: [
-      for (final n in choices)
-        ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 88, minHeight: 64),
-          child: FilledButton(
-            key: ValueKey('lumo-call-answer-$n'),
-            onPressed: _session.phase == LumoCallPhase.processing || !_canAnswer
-                ? null
-                : () => _answer(n),
-            child: Text('$n', style: const TextStyle(fontSize: 28)),
-          ),
-        ),
-    ],
-  );
+        alignment: WrapAlignment.center,
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          for (final n in choices)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 88, minHeight: 64),
+              child: FilledButton(
+                key: ValueKey('lumo-call-answer-$n'),
+                onPressed:
+                    _session.phase == LumoCallPhase.processing || !_canAnswer
+                        ? null
+                        : () => _answer(n),
+                child: Text('$n', style: const TextStyle(fontSize: 28)),
+              ),
+            ),
+        ],
+      );
 
   Widget _starters() => Wrap(
-    alignment: WrapAlignment.center,
-    spacing: 8,
-    runSpacing: 8,
-    children: [
-      _starter(
-        '13 − 5',
-        () => _startLesson(LumoCallLesson.callExample(times: false)),
-      ),
-      _starter(
-        '2 × 4',
-        () => _startLesson(LumoCallLesson.callExample(times: true)),
-      ),
-      _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
-      _starter(
-        '3 × 4',
-        () => _startLesson(LumoCallLesson.multiplication(3, 4)),
-      ),
-      _starter('Fünferreihe', () => _startLesson(LumoCallLesson.timesTable(5))),
-      _starter(
-        'Silben: Banane',
-        () => _startLesson(LumoCallLesson.syllables('Banane')),
-      ),
-    ],
-  );
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _starter(
+            '13 − 5',
+            () => _startLesson(LumoCallLesson.callExample(times: false)),
+          ),
+          _starter(
+            '2 × 4',
+            () => _startLesson(LumoCallLesson.callExample(times: true)),
+          ),
+          _starter('7 + 5', () => _startLesson(LumoCallLesson.bridgeTen(7, 5))),
+          _starter(
+            '3 × 4',
+            () => _startLesson(LumoCallLesson.multiplication(3, 4)),
+          ),
+          _starter(
+              'Fünferreihe', () => _startLesson(LumoCallLesson.timesTable(5))),
+          _starter(
+            'Silben: Banane',
+            () => _startLesson(LumoCallLesson.syllables('Banane')),
+          ),
+        ],
+      );
 
   Widget _starter(String label, VoidCallback onTap) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-    child: OutlinedButton(
-      onPressed: onTap,
-      child: Text(label, style: const TextStyle(color: Colors.white)),
-    ),
-  );
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: OutlinedButton(
+          onPressed: onTap,
+          child: Text(label, style: const TextStyle(color: Colors.white)),
+        ),
+      );
 
   Widget _textRow() => Row(
-    children: [
-      Expanded(
-        child: TextField(
-          key: const ValueKey('lumo-call-input'),
-          controller: _text,
-          style: const TextStyle(color: Colors.white),
-          textInputAction: TextInputAction.send,
-          onSubmitted: (_) => unawaited(_submitText()),
-          decoration: const InputDecoration(
-            hintText: 'Tippe z. B. 7 plus 5 oder deine Antwort',
-            hintStyle: TextStyle(color: Colors.white60),
-            border: OutlineInputBorder(),
+        children: [
+          Expanded(
+            child: TextField(
+              key: const ValueKey('lumo-call-input'),
+              controller: _text,
+              style: const TextStyle(color: Colors.white),
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => unawaited(_submitText()),
+              decoration: const InputDecoration(
+                hintText: 'Tippe z. B. 7 plus 5 oder deine Antwort',
+                hintStyle: TextStyle(color: Colors.white60),
+                border: OutlineInputBorder(),
+              ),
+            ),
           ),
-        ),
-      ),
-      const SizedBox(width: 8),
-      IconButton.filled(
-        constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
-        onPressed: () => unawaited(_submitText()),
-        icon: const Icon(Icons.send_rounded),
-        tooltip: 'Senden',
-      ),
-    ],
-  );
+          const SizedBox(width: 8),
+          IconButton.filled(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
+            onPressed: () => unawaited(_submitText()),
+            icon: const Icon(Icons.send_rounded),
+            tooltip: 'Senden',
+          ),
+        ],
+      );
 
   Widget _controls() {
     ButtonStyle s() => OutlinedButton.styleFrom(
-      minimumSize: const Size(48, 48),
-      side: const BorderSide(color: Colors.white54),
-    );
+          minimumSize: const Size(48, 48),
+          side: const BorderSide(color: Colors.white54),
+        );
     Widget b(String label, IconData icon, VoidCallback onTap, {Key? key}) =>
         OutlinedButton.icon(
           key: key,
