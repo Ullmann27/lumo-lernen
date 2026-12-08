@@ -355,8 +355,8 @@
       "status": "reserved_for_private_portal_bundle_20261208",
       "gitlab_branch": "integration/lumo-2136-portal-20261208",
       "host_parent_commit": "a8acd7450b49e12dcbe28dc5a2a7926936404888",
-      "native_commit": "ba36a9b22cb3044ebff3c5a29028de681c27e3c7",
-      "native_tree": "7ce2b01d84fd68b1d038038a7f542b265b66f6ce",
+      "native_commit": "b92b146fcb3c83ae37a3bd67ffb99149114b081d",
+      "native_tree": "9c26654612b78513b22221a681b29c9375683b5f",
       "binary_exists": false,
       "release_accepted": false
     }
