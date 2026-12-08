@@ -1,19 +1,31 @@
 import 'package:flutter/material.dart';
 
+import '../../domain/tutoring/lumo_call/board/lumo_board_media_catalog.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../widgets/baby_tutor/lumo_teaching_board_surface.dart';
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
+import 'lumo_board_scene_view.dart';
 
 /// Tafel für „LUMO anrufen“. Reine Darstellung des [LumoCallBoard]; der
 /// Fokus ([LumoCallFocus]) wird als Ring um das Objekt gezeigt, auf das LUMO
 /// gerade zeigt.
 class LumoCallBoardView extends StatelessWidget {
   const LumoCallBoardView(
-      {super.key, required this.board, required this.quiet, this.onAction});
+      {super.key,
+      required this.board,
+      required this.quiet,
+      this.onAction,
+      this.onSceneAnswer,
+      this.media});
 
   final LumoCallBoard board;
   final bool quiet;
   final ValueChanged<LumoCallBoardAction>? onAction;
+
+  /// Antwort des Kindes auf eine `ask`-Aktion der universellen Tafel.
+  final ValueChanged<LumoBoardAnswer>? onSceneAnswer;
+  final LumoBoardMediaLibrary? media;
 
   static const _blue = Color(0xFF4FC3F7);
   static const _orange = Color(0xFFFFB74D);
@@ -56,6 +68,12 @@ class LumoCallBoardView extends StatelessWidget {
       LumoCallBoardKind.groups || LumoCallBoardKind.array => _array(),
       LumoCallBoardKind.syllables => _syllables(),
       LumoCallBoardKind.waterCycle => _waterCycle(),
+      LumoCallBoardKind.scene => LumoBoardSceneView(
+          scene: board.boardScene ?? LumoBoardScene.empty,
+          quiet: quiet,
+          media: media,
+          onAnswer: onSceneAnswer,
+        ),
     };
     return Semantics(
       container: true,
@@ -64,9 +82,10 @@ class LumoCallBoardView extends StatelessWidget {
         key: const ValueKey('lumo-call-board'),
         padding: const EdgeInsets.all(12),
         child: Center(
-          child: onAction != null &&
-                  (board.kind == LumoCallBoardKind.syllables ||
-                      board.kind == LumoCallBoardKind.waterCycle)
+          child: board.kind == LumoCallBoardKind.scene ||
+                  onAction != null &&
+                      (board.kind == LumoCallBoardKind.syllables ||
+                          board.kind == LumoCallBoardKind.waterCycle)
               ? child
               : ExcludeSemantics(child: child),
         ),
@@ -94,7 +113,20 @@ class LumoCallBoardView extends StatelessWidget {
         LumoCallBoardKind.waterCycle =>
           'Wasserkreislauf. Schritt ${board.activePart + 1} von 4: '
               '${LumoWaterStage.values[board.activePart].label}',
+        LumoCallBoardKind.scene => _sceneLabel(),
       };
+
+  String _sceneLabel() {
+    final scene = board.boardScene;
+    final step = scene?.step;
+    final ask = scene?.ask;
+    return [
+      'Tafel',
+      if (step != null) 'Schritt ${step.index} von ${step.total}',
+      if (step?.title != null) step!.title!,
+      if (ask != null) 'Frage: ${ask.question}',
+    ].join('. ');
+  }
 
   Widget _pick(
       Widget child, String key, String label, LumoCallBoardAction action) {
