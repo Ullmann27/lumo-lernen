@@ -40,6 +40,14 @@ def read_contract() -> dict:
     return json.loads(CONTRACT_PATH.read_text())
 
 
+def private_native_candidate_ref(contract: dict) -> str:
+    ref = contract.get('native_candidate_ref')
+    if not isinstance(ref, str) or not re.fullmatch(
+            r'refs/heads/qa/[A-Za-z0-9][A-Za-z0-9_-]*', ref):
+        raise RuntimeError('A named QA ref is required for the private Godot candidate')
+    return ref
+
+
 def validate_native_transport(contract: dict) -> str:
     mode = contract.get('native_transport_mode')
     if (contract.get('native_canonical_url') != NATIVE_CANONICAL_URL
@@ -367,7 +375,7 @@ def require_native_android_compile(root: Path) -> dict:
 
 
 def acceptance(root: Path, contract: dict, identity: dict) -> None:
-    from artifact_transport import digest, version_identity
+    from artifact_transport import candidate_apk_identity, digest
     for field in ('source_tree', 'pipeline_config_commit'):
         if not re.fullmatch(r'[0-9a-f]{40}', identity.get(field, '')):
             raise RuntimeError('Missing exact source or pipeline configuration identity')
@@ -389,11 +397,10 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
                     contract['native_repository_migration_complete']):
             raise RuntimeError('Missing successful exact-source same-pipeline host gate: ' + key)
     release = root / 'release'
-    name = 'Lumo-Lernen-Test-' + contract['version'].replace('+', '-') + '.apk'
+    name, version_name, version_code = candidate_apk_identity(contract)
     apk = release / name
     provenance = json.loads((release / 'BUILD-PROVENANCE.json').read_text())
     verified = json.loads((release / 'APK-VERIFICATION.json').read_text())
-    version_name, version_code = version_identity(contract)
     expected = {'package': contract['package'], 'versionName': version_name, 'versionCode': version_code,
                 'flutter_source_commit': identity['commit'], 'abis': ['arm64-v8a'],
                 'signingCertificateSha256': contract['signer_sha256'],

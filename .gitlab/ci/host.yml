@@ -84,14 +84,18 @@ apk:
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
     - |
-      python3 - <<'PY'
+      PYTHONPATH=.gitlab/ci python3 - <<'PY'
       from hashlib import sha256
       from pathlib import Path
       from zipfile import ZipFile
       import json
       
+      from artifact_transport import candidate_apk_identity
+      from host_ci import read_contract
+
       release = Path('release')
-      apk = release / 'Lumo-Lernen-Test-0.15.23-2134.apk'
+      name, _, version_code = candidate_apk_identity(read_contract())
+      apk = release / name
       audio_path = 'assets/flutter_assets/assets/audio/music/lumo_menu_sanfte_reise.m4a'
       with ZipFile(apk) as archive:
           music_hash = sha256(archive.read(audio_path)).hexdigest()
@@ -102,7 +106,7 @@ apk:
               if marker not in payload and marker.decode('ascii').encode('utf-16-le') not in payload:
                   raise SystemExit('Missing internal Premium feature in the ARM64 application')
       verification = json.loads((release / 'APK-VERIFICATION.json').read_text())
-      record = {'build': 2134, 'apk_sha256': verification['sha256'],
+      record = {'build': version_code, 'apk_sha256': verification['sha256'],
                 'menu_music_sha256': music_hash, 'internal_premium_compiled': True,
                 'device_tested': False, 'published': False}
       (release / 'INTERNAL-PREMIUM.json').write_text(json.dumps(record, indent=2) + '\n')
@@ -191,18 +195,22 @@ android-tour:
   timeout: 120 minutes
   script:
     - |
-      python3 - <<'PY'
+      PYTHONPATH=.gitlab/ci python3 - <<'PY'
       from hashlib import file_digest
       import json
       from pathlib import Path
 
+      from artifact_transport import candidate_apk_identity
+      from host_ci import read_contract
+
       release = Path('release')
-      apk = release / 'Lumo-Lernen-Test-0.15.23-2134.apk'
+      name, _, version_code = candidate_apk_identity(read_contract())
+      apk = release / name
       expected = json.loads((release / 'APK-VERIFICATION.json').read_text())
       with apk.open('rb') as binary:
           actual_hash = file_digest(binary, 'sha256').hexdigest()
       actual_bytes = apk.stat().st_size
-      if (expected['versionCode'] != 2134 or expected['abis'] != ['arm64-v8a']
+      if (expected['versionCode'] != version_code or expected['abis'] != ['arm64-v8a']
               or expected['sha256'] != actual_hash or expected['bytes'] != actual_bytes):
           raise SystemExit('APK extracted from the downloaded private job artifact failed readback')
       result = {'source': 'downloaded same-pipeline private GitLab artifact',

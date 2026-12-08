@@ -3,7 +3,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
-from host_ci import environment, read_contract, verify_source_contract
+from host_ci import (environment, private_native_candidate_ref, read_contract,
+                     verify_source_contract)
 
 root = Path(__file__).resolve().parents[2]
 contract = read_contract()
@@ -13,7 +14,7 @@ if not os.environ.get("CI_JOB_TOKEN"):
     raise RuntimeError("The pipeline has no scoped GitLab job token")
 proof = verify_source_contract(root, contract, dict(os.environ))
 env = environment(root, contract, "intelligence-tests", "")
-ref = "refs/heads/qa/lumo-2133-saturn-pruefweg-20261207"
+ref = private_native_candidate_ref(contract)
 actual = subprocess.check_output(
     ["git", "--no-replace-objects", "ls-remote", "--refs",
      contract["native_canonical_url"], ref], cwd=root, env=env, text=True

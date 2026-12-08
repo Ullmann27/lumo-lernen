@@ -10,6 +10,7 @@
   "native_project_id": "88341388",
   "native_canonical_url": "https://github.com/Ullmann27/lumo-godot.git",
   "native_gitlab_mirror_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130.git",
+  "native_candidate_ref": "refs/heads/qa/lumo-2133-saturn-pruefweg-20261207",
   "native_transport_mode": "gitlab_private_candidate",
   "native_transport_url": "https://gitlab.com/continuum-devicce-ai-group1/lumo-godot.git",
   "native_repository_migration_complete": false,
