@@ -10,6 +10,7 @@ import '../../core/lumo_voice_clips.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_tutor.dart';
+import '../../domain/tutoring/tafel/lumo_tafel_routing.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
@@ -827,6 +828,17 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _present(lesson.advance());
   }
 
+  /// „Noch einmal“/„Anders erklären“ bei laufender Tafel-Nachhilfe: bezieht
+  /// sich auf DIESE Aufgabe, mit einfacherem bzw. anderem Weg.
+  bool _tafelErklaerAnders() {
+    final tutor = _tafelTutor;
+    if (tutor == null || _session.ended) return false;
+    final t = tutor.erklaereAnders();
+    if (t == null) return false;
+    _showTafel(t);
+    return true;
+  }
+
   void _repeat() {
     final lesson = _lesson;
     if (lesson == null) {
@@ -838,6 +850,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _different([LumoCallArrayMode? mode]) {
+    if (_tafelErklaerAnders()) return;
     final lesson = _lesson;
     if (lesson == null) return _repeat();
     _present(
@@ -1057,7 +1070,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     // Übungsstunde. Ohne diese Bitte bleibt die bestehende Stunde.
     if (!_isSyllableTrial &&
         intent.kind == LumoCallIntentKind.startLesson &&
-        _merkBitte.hasMatch(raw) &&
+        lumoTafelPruefen(intent.kind, raw) &&
         _startTafel(raw)) {
       _pendingClarification = null;
       return;
@@ -1213,10 +1226,6 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   /// Neue Aufgabe aus dem Chat: nur wenn die Offline-Erkennung sie sicher
   /// (oder mit klarer Rückfrage) zuordnet. Sonst bleibt alles wie bisher
   /// (Server-Frage bzw. „nicht verstanden“).
-  static final _merkBitte = RegExp(
-      r'merk|trick|eselsbr|wie lern|wie kann ich mir|zeig.*tafel|aufzeichnen|aufmalen',
-      caseSensitive: false);
-
   bool _startTafel(String raw) {
     final tutor = LumoBoardTutor();
     final turn = tutor.start(raw);

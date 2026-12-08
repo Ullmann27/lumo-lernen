@@ -125,7 +125,10 @@ final class LumoSilbenAufgabe extends LumoErkannteAufgabe {
 
 /// Wortart in einem Satz finden (oder, ohne Satz, den Begriff erklären).
 final class LumoWortartAufgabe extends LumoErkannteAufgabe {
-  const LumoWortartAufgabe(this.ziel, this.satz);
+  const LumoWortartAufgabe(this.ziel, this.satz, {this.wort});
+
+  /// Einzelnes Wort, nach dessen Wortart das Kind gefragt hat („Das Wort Auto …“).
+  final String? wort;
   final LumoWortart ziel;
 
   /// null = Begriff erklären („Was ist ein Adjektiv?“).
@@ -159,6 +162,10 @@ enum LumoUnsicherGrund {
 
   /// Gebiet nicht erkannt.
   unbekannt,
+
+  /// Gebiet erkannt, aber dafür gibt es (noch) keine Tafel (Brüche, Prozent,
+  /// Potenzen, Rechtschreibung …): ehrlich sagen statt raten.
+  nochNichtMoeglich,
 }
 
 final class LumoUnsicher extends LumoErkannteAufgabe {
@@ -192,13 +199,16 @@ LumoErkannteAufgabe? lumoErkenneAufgabe(String text) {
   if (raw.isEmpty || raw.length > 240) return null;
   final lower = raw.toLowerCase();
 
+  final spaeter = _nochNicht(lower);
+  if (spaeter != null) return spaeter;
+
   final deutsch = _deutsch(raw, lower);
   if (deutsch != null) return deutsch;
 
   final reihe = _einmaleinsReihe(lower);
   if (reihe != null) return reihe;
 
-  return _rechnen(raw, lower);
+  return _rechnen(raw, lower) ?? _allgemein(raw, lower);
 }
 
 LumoErkannteAufgabe? _rechnen(String raw, String lower) {
@@ -338,6 +348,88 @@ LumoErkannteAufgabe? _deutsch(String raw, String lower) {
     if (RegExp('(?<![a-zäöüß])$k(e|en|s|er)?(?![a-zäöüß])').hasMatch(einzahl)) {
       return LumoWortartAufgabe(_wortartBegriffe[k]!, satz);
     }
+  }
+  // „Das Wort Auto, welche Wortart ist das?“ → Wortart des Wortes, wenn sicher.
+  if (RegExp(r'wortart').hasMatch(lower)) {
+    final m = RegExp(r'\b[Ww]ort\s+[„"]?([A-Za-zÄÖÜäöüß]{2,24})').firstMatch(raw);
+    final wort = m?[1];
+    if (wort != null) {
+      final a = lumoAnalysiereSatz(wort);
+      if (a.arten.length == 1 && a.arten.single.sicher) {
+        final art = a.arten.single.art;
+        if (art == LumoWortart.nomen ||
+            art == LumoWortart.verb ||
+            art == LumoWortart.adjektiv) {
+          return LumoWortartAufgabe(art, satz, wort: wort);
+        }
+      }
+    }
+    // Großgeschrieben getippt = Nomen (Spracherkennung liefert das nicht).
+    if (wort != null && RegExp(r'^[A-ZÄÖÜ]').hasMatch(wort)) {
+      return LumoWortartAufgabe(LumoWortart.nomen, satz, wort: wort);
+    }
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Welche Wortart meinst du: Nomen, Verb oder Adjektiv? Oder gib mir einen Satz, dann suchen wir sie gemeinsam.');
+  }
+  return null;
+}
+
+/// Gebiete, für die es (noch) keine Tafel gibt. LUMO sagt es ehrlich, statt
+/// Zahlen oder Wörter falsch zu deuten.
+LumoUnsicher? _nochNicht(String lower) {
+  String? was;
+  final bruchBeleg = RegExp(r'(\d+)/(\d+)').allMatches(lower).toList();
+  final echterBruch = bruchBeleg.length >= 2 ||
+      bruchBeleg.any((m) => int.parse(m[1]!) < int.parse(m[2]!));
+  if (echterBruch ||
+      RegExp(r'\bbruch|\bbrüche|\bbrueche|\bnenner|\bzähler\b').hasMatch(lower)) {
+    was = 'Brüche';
+  } else if (RegExp(r'prozent|%').hasMatch(lower)) {
+    was = 'Prozent';
+  } else if (RegExp(r'\bhoch\b|wurzel|quadrat|potenz').hasMatch(lower)) {
+    was = 'Potenzen und Wurzeln';
+  } else if (RegExp(
+          r'mehrzahl|einzahl|plural|wie schreibt man(?!.*\d)|rechtschreib|großschreib|kleinschreib|groß oder klein|das oder dass|ie oder i')
+      .hasMatch(lower)) {
+    was = 'Rechtschreibung und Mehrzahl';
+  }
+  if (was == null) return null;
+  return LumoUnsicher(LumoUnsicherGrund.nochNichtMoeglich,
+      '$was kann ich noch nicht an der Tafel zeichnen. Das sage ich dir ehrlich, damit ich nichts Falsches zeige. Frag deine Lehrerin oder deine Eltern, und zeig mir gern eine andere Aufgabe.');
+}
+
+/// Lernwunsch ohne konkrete Aufgabe: nachfragen statt raten.
+LumoUnsicher? _allgemein(String raw, String lower) {
+  if (RegExp(r'einmaleins|einmal eins').hasMatch(lower)) {
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Welche Reihe möchtest du üben? Sag zum Beispiel: Siebenerreihe. Oder eine Aufgabe wie 7 mal 8.');
+  }
+  if (RegExp(r'(plus|minus|mal|malnehmen|geteilt|dividier|zehnerübergang|zehnerueber|rechnen)')
+          .hasMatch(lower) &&
+      RegExp(r'wie geht|wie funktioniert|wie rechne|erkläre|erklär|versteh|kann ich nicht|kann i ned|hilf|zeig')
+          .hasMatch(lower)) {
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Dabei helfe ich dir gern. Sag mir eine Aufgabe, zum Beispiel 8 plus 5, dann zeichne ich sie dir auf.');
+  }
+  if (RegExp(r'deutsch|wörter|woerter|satz|sätze|silben|lesen')
+          .hasMatch(lower) &&
+      RegExp(r'hilf|versteh|kapier|schwer|weiß nicht|weiss nicht|ned|nicht')
+          .hasMatch(lower)) {
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Gern! Geht es um Silben, Wortarten wie Nomen und Verb, oder um Satzglieder? Oder gib mir ein Wort oder einen Satz.');
+  }
+  if (RegExp(r'mathe|rechnen|zahlen').hasMatch(lower) &&
+      RegExp(r'hilf|versteh|kapier|schwer|weiß nicht|weiss nicht|ned|nicht')
+          .hasMatch(lower)) {
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Gern! Sag mir die Aufgabe, zum Beispiel 8 plus 5 oder 7 mal 8, dann zeichne ich sie dir auf.');
+  }
+  if (RegExp(r"versteh|verstehe|kapier|check|weiß nicht|weiss nicht|hilf|anders erkl|zu schwer|keine ahnung|ned|nicht")
+          .hasMatch(lower) &&
+      RegExp(r'versteh|kapier|hilf|anders|schwer|keine ahnung|check|weiß|weiss')
+          .hasMatch(lower)) {
+    return const LumoUnsicher(LumoUnsicherGrund.unbekannt,
+        'Ich helfe dir gern! Sag oder schreib mir die Aufgabe, die dir schwerfällt, dann zeichne ich sie dir Schritt für Schritt auf.');
   }
   return null;
 }

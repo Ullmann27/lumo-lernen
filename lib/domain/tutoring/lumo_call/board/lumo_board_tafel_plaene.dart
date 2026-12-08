@@ -82,7 +82,10 @@ extension _TafelPlaene on LumoBoardTutor {
       LumoRechenAufgabe r => _tafelRechnen(r),
       LumoEinmaleinsReihe(:final reihe) => _startReihe(reihe),
       LumoSilbenAufgabe(:final wort) => startSyllables(wort),
-      LumoWortartAufgabe(:final ziel, :final satz) => _startWortart(ziel, satz),
+      LumoWortartAufgabe(:final ziel, :final satz, :final wort) => wort == null
+          ? _startWortart(ziel, satz)
+          : _startWortart(ziel, satz)._mitIntro(
+              '„$wort“ ist ${ziel == LumoWortart.verb ? 'ein Verb' : ziel == LumoWortart.adjektiv ? 'ein Adjektiv' : 'ein Nomen'} – ${ziel == LumoWortart.verb ? 'ein Tunwort' : ziel == LumoWortart.adjektiv ? 'ein Wiewort' : 'ein Namenwort'}.'),
       LumoSatzgliedAufgabe(:final ziel, :final satz) => _startSatzglied(ziel, satz),
       LumoUnsicher u => _klaeren(u),
     };
@@ -976,6 +979,14 @@ extension _TafelPlaene on LumoBoardTutor {
   // ------------------------------------------------------------ Klären
 
   LumoBoardTurn _klaeren(LumoUnsicher u) {
+    if (u.grund == LumoUnsicherGrund.nochNichtMoeglich) {
+      _topic = LumoBoardTopic.outOfRange;
+      return _turn([u.rueckfrage], [
+        B.step(1, 1, title: 'Dafür habe ich noch keine Tafel', clear: true),
+        B.write('note', B.text('Noch nicht an der Tafel'), slot: 'title'),
+        B.ask('q-neu', 'Welche andere Aufgabe rechnen wir?', 'free'),
+      ]);
+    }
     _topic = LumoBoardTopic.clarify;
     z.zahlen = u.zahlen;
     if (u.grund == LumoUnsicherGrund.rechenartFehlt) {
@@ -1067,6 +1078,30 @@ extension _TafelPlaene on LumoBoardTutor {
       default:
         return null;
     }
+  }
+}
+
+extension _TafelAnders on LumoBoardTutor {
+  /// „Anders erklären“ / „ich versteh es nicht“: ein einfacherer oder anderer
+  /// Weg zur SELBEN Aufgabe, nie dieselbe Wiederholung.
+  LumoBoardTurn? tafelAnders() {
+    final h = _tafelHilfe('ich brauche hilfe');
+    if (h != null) return h;
+    if (_topic == LumoBoardTopic.bridgeTen && _a > 0) {
+      return _bridgeSplit(supported: true)
+          ._mitIntro('Kein Problem, ich zeig es dir in kleineren Schritten.');
+    }
+    final last = _last;
+    if (last == null) return null;
+    final actions = (last.board['actions'] as List).cast<Map<String, Object?>>();
+    // Gleiche Tafel, aber langsamer und mit Einstiegssatz; Fragen bleiben offen.
+    return _turn([
+      'Ich erkläre es noch einmal ganz langsam.',
+      ...last.speech,
+    ], [
+      for (final a in actions)
+        {...a, 'cue': ((a['cue'] as int? ?? 0) + 1).clamp(0, LumoBoardLimits.maxCue)}
+    ], finished: last.finished);
   }
 }
 

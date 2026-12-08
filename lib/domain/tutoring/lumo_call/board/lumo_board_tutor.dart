@@ -887,6 +887,21 @@ class LumoBoardTutor {
     if (_pendingAsk != null) {
       final hilfe = _tafelHilfe(utterance);
       if (hilfe != null) return hilfe;
+      // „Ich versteh’s nicht“ ohne Zahl: einfacher erklären statt „keine Zahl
+      // verstanden“.
+      if (_wantsHelp(utterance) &&
+          lumoParseChildNumber(utterance) == null &&
+          const {
+            LumoBoardTopic.written,
+            LumoBoardTopic.timesTrick,
+            LumoBoardTopic.timesRow,
+            LumoBoardTopic.wordClass,
+            LumoBoardTopic.sentencePart,
+            LumoBoardTopic.clarify,
+          }.contains(_topic)) {
+        final anders = tafelAnders();
+        if (anders != null) return anders;
+      }
     }
     if (_pendingAsk == null) return start(utterance);
     // Sonst als Antwort auf die offene Frage werten.
@@ -894,6 +909,14 @@ class LumoBoardTutor {
     return respond(LumoBoardAnswer(
         questionId: _pendingAsk!, kind: kind, value: utterance));
   }
+
+  /// „Anders erklären“ zur laufenden Aufgabe (null, wenn es nichts zu erklären gibt).
+  LumoBoardTurn? erklaereAnders() => tafelAnders();
+
+  static bool _wantsHelp(String u) => RegExp(
+          r"zu schwer|versteh|weiß nicht|weiss nicht|keine ahnung|hilf|kapier|check|kann.*(nicht|ned)|anders|langsam|nochmal|noch einmal",
+          caseSensitive: false)
+      .hasMatch(u);
 
   LumoBoardAnswerKind _askKind() {
     final actions = _last?.board['actions'] as List?;
