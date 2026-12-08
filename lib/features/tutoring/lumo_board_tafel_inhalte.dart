@@ -34,8 +34,13 @@ class LumoBoardTafelTeile {
 
   static const stellen = ['E', 'Z', 'H', 'T', 'ZT', 'HT', 'M'];
   static const stellenNamen = [
-    'Einer', 'Zehner', 'Hunderter', 'Tausender', 'Zehntausender',
-    'Hunderttausender', 'Millionen',
+    'Einer',
+    'Zehner',
+    'Hunderter',
+    'Tausender',
+    'Zehntausender',
+    'Hunderttausender',
+    'Millionen',
   ];
   static const _stellenFarben = [blau, gruen, rot, lila, orange, gelb, blau];
 
@@ -60,7 +65,8 @@ class LumoBoardTafelTeile {
             transitionBuilder: (child, a) => FadeTransition(
                 opacity: a,
                 child: ScaleTransition(
-                    scale: Tween(begin: .6, end: 1.0).animate(a), child: child)),
+                    scale: Tween(begin: .6, end: 1.0).animate(a),
+                    child: child)),
             child: open
                 ? Container(
                     key: const ValueKey('offen'),
@@ -106,7 +112,9 @@ class LumoBoardTafelTeile {
             color: mark?.withValues(alpha: .26) ?? farbe.withValues(alpha: .07),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-                color: pointed(place) ? gelb : mark ?? farbe.withValues(alpha: .35),
+                color: pointed(place)
+                    ? gelb
+                    : mark ?? farbe.withValues(alpha: .35),
                 width: pointed(place) || mark != null ? 3 : 1),
           ),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -115,7 +123,8 @@ class LumoBoardTafelTeile {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: farbe.withValues(alpha: .85),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(9)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(9)),
               ),
               child: Text(stellen[place],
                   style: const TextStyle(
@@ -128,10 +137,13 @@ class LumoBoardTafelTeile {
               SizedBox(
                 height: 16,
                 child: Center(
-                  child: Text(at(c.carry, place) == '_' ? '' : at(c.carry, place),
+                  child: Text(
+                      at(c.carry, place) == '_' ? '' : at(c.carry, place),
                       key: ValueKey('lumo-board-carry-$id-$place'),
                       style: const TextStyle(
-                          color: orange, fontSize: 15, fontWeight: FontWeight.w900)),
+                          color: orange,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900)),
                 ),
               ),
               Container(height: 3, color: kreide.withValues(alpha: .85)),
@@ -203,23 +215,42 @@ class LumoBoardTafelTeile {
                 border: Border.all(
                     color: pointed(k - 1)
                         ? gelb
-                        : mark ?? (isMark ? gelb : isAnker ? gruen : Colors.white24),
+                        : mark ??
+                            (isMark
+                                ? gelb
+                                : isAnker
+                                    ? gruen
+                                    : Colors.white24),
                     width: pointed(k - 1) || isMark || mark != null ? 3 : 1.4),
               ),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  if (isAnker)
-                    const Padding(
-                      padding: EdgeInsets.only(right: 2),
-                      child: Icon(Icons.anchor, size: 13, color: gruen),
-                    ),
-                  Text('$k · ${t.factor}',
-                      style: const TextStyle(
-                          color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w700)),
-                ]),
-                Text(verdeckt ? '?' : leer ? '…' : '${k * t.factor}',
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (isAnker)
+                      const Padding(
+                        padding: EdgeInsets.only(right: 2),
+                        child: Icon(Icons.anchor, size: 13, color: gruen),
+                      ),
+                    Text('$k · ${t.factor}',
+                        style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700)),
+                  ]),
+                ),
+                Text(
+                    verdeckt
+                        ? '?'
+                        : leer
+                            ? '…'
+                            : '${k * t.factor}',
                     style: TextStyle(
-                        color: verdeckt ? gelb : leer ? Colors.white38 : kreide,
+                        color: verdeckt
+                            ? gelb
+                            : leer
+                                ? Colors.white38
+                                : kreide,
                         fontSize: 22,
                         fontWeight: FontWeight.w900)),
               ]),
@@ -272,7 +303,8 @@ class LumoBoardTafelTeile {
               width: 58,
               child: Text('${bis - von} · ${a.cols}',
                   textAlign: TextAlign.right,
-                  style: TextStyle(color: c, fontSize: 15, fontWeight: FontWeight.w800)),
+                  style: TextStyle(
+                      color: c, fontSize: 15, fontWeight: FontWeight.w800)),
             ),
             const SizedBox(width: 6),
             Column(mainAxisSize: MainAxisSize.min, children: [
@@ -347,15 +379,20 @@ class LumoBoardTafelTeile {
                 children: [
                   AnimatedContainer(
                     duration: duration,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
-                      color: farbe?.withValues(alpha: .9) ?? const Color(0xFFFFF8E1),
+                      color: farbe?.withValues(alpha: .9) ??
+                          const Color(0xFFFFF8E1),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                           color: pointed(i) ? gelb : Colors.white24,
                           width: pointed(i) ? 3 : 1),
                       boxShadow: const [
-                        BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2))
+                        BoxShadow(
+                            color: Colors.black38,
+                            blurRadius: 4,
+                            offset: Offset(0, 2))
                       ],
                     ),
                     child: Text(w.parts[i],
@@ -394,7 +431,8 @@ class LumoSilbenbogenPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     final path = Path()
       ..moveTo(4, 2)
-      ..quadraticBezierTo(size.width / 2, size.height * 2 - 2, size.width - 4, 2);
+      ..quadraticBezierTo(
+          size.width / 2, size.height * 2 - 2, size.width - 4, 2);
     canvas.drawPath(path, p);
   }
 
