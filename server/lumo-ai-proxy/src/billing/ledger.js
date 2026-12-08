@@ -14,7 +14,7 @@ export function sha256Hex(value) {
 }
 
 const ACCOUNT_RE = /^[A-Za-z0-9._:@-]{1,120}$/;
-const KEY_RE = /^[A-Za-z0-9._:-]{1,160}$/;
+const KEY_RE = /^[A-Za-z0-9._:@-]{1,200}$/;
 
 function checkAccount(accountId) {
   if (typeof accountId !== 'string' || !ACCOUNT_RE.test(accountId)) throw new LedgerError('invalid_account');

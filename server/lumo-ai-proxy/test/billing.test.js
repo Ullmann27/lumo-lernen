@@ -216,6 +216,11 @@ test('Bot-2-Schnittstelle: postUsage idempotent, Reservierung exklusiv je Konto'
   assert.equal(ledger.expireStale(Date.now() + 10), 1);
   assert.equal(ledger.balance('fam1').availableSeconds, 0);
   assert.throws(() => ledger.reserve({ accountId: 'fam1', sessionId: 's5', requestedSeconds: 1, idempotencyKey: 'res:s5' }), { code: 'insufficient_balance' });
+  // Bot-2-Schlüsselformat "start:<account>:<clientRequestId>" mit @ im Konto
+  ledger.correct({ accountId: 'eltern@fam2', seconds: 60, key: 'seed-2' });
+  const k = ledger.reserve({ accountId: 'eltern@fam2', sessionId: 'cs_1', requestedSeconds: 60, idempotencyKey: 'start:eltern@fam2:req-1' });
+  assert.equal(k.grantedSeconds, 60);
+  assert.equal(ledger.settle({ reservationId: k.reservationId, usedSeconds: 60 }).balance.availableSeconds, 0);
 });
 
 test('Konfiguration: ohne Service-Account/Secret kein Minutenkonto', () => {
