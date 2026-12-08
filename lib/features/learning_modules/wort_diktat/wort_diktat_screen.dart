@@ -23,6 +23,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app/app_state.dart';
 import '../../../core/lumo_voice.dart';
+import '../../../core/lumo_voice_clips.dart';
 import '../../writing/widgets/lumo_ink_surface.dart';
 import '../learning_module_progress.dart';
 import '../lumo_phrases.dart';
@@ -89,6 +90,8 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
   int? _activeRow;
   List<Offset>? _activeStroke;
 
+  bool _playingWord = false;
+  bool _wordPlaybackFailed = false;
   bool _answerAccepted = false;
   bool _showReveal = false; // wird auf true wenn 'Fertig' gedrueckt
 
@@ -121,19 +124,64 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
   }
 
   void _sayWord() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    try {
-      LumoVoice.instance
-          .speak('Schreibe das Wort: ${_currentWord.toLowerCase()}');
-    } catch (_) {}
+    if (!mounted) return;
+    final settings = widget.appState.state.settings;
+    if (settings.autoReadEnabled && !settings.calmMode) {
+      _playDictation();
+    }
   }
 
   void _repeatWord() {
     HapticFeedback.selectionClick();
-    if (!widget.appState.state.settings.voiceEnabled) return;
+    _playDictation(repeatOnly: true);
+  }
+
+  Future<void> _playDictation({bool repeatOnly = false}) async {
+    if (!mounted ||
+        _showReveal ||
+        _playingWord ||
+        !widget.appState.state.settings.voiceEnabled ||
+        !(ModalRoute.isCurrentOf(context) ?? true)) {
+      return;
+    }
+    final task = _taskIdx;
+    final word = _currentWord[0] + _currentWord.substring(1).toLowerCase();
+    final instruction = 'Schreibe das Wort: $word.';
+    final voice = LumoVoice.instance;
+    setState(() {
+      _playingWord = true;
+      _wordPlaybackFailed = false;
+    });
+    var completed = false;
     try {
-      LumoVoice.instance.speak(_currentWord.toLowerCase());
-    } catch (_) {}
+      if (LumoVoiceClips.website) {
+        await LumoVoiceClips.ensureFreeLoaded();
+        if (!mounted || task != _taskIdx || _showReveal) return;
+        // A single approved recording per word can serve both entry points.
+        // Prefer the full instruction or a standalone word when that is all
+        // the original-voice catalog can actually play.
+        final preferWord =
+            repeatOnly && LumoVoiceClips.freeLookup(word) != null;
+        final preferred = preferWord
+            ? word
+            : LumoVoiceClips.freeLookup(instruction) == null
+                ? word
+                : instruction;
+        completed = await voice.speakBundledWebsiteRecording(preferred);
+      } else {
+        completed =
+            await voice.speakAndWaitCompleted(repeatOnly ? word : instruction);
+      }
+    } catch (_) {
+      // Playback failure is shown without revealing the spelling.
+    } finally {
+      if (mounted && task == _taskIdx && !_showReveal) {
+        setState(() {
+          _playingWord = false;
+          _wordPlaybackFailed = !completed;
+        });
+      }
+    }
   }
 
   void _clearAllStrokes() {
@@ -236,6 +284,8 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
     setState(() {
       _taskIdx++;
       _showReveal = false;
+      _playingWord = false;
+      _wordPlaybackFailed = false;
       _answerAccepted = false;
       for (final r in _rows) {
         r.clear();
@@ -343,10 +393,19 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
   /// HEINZ' KERN-WUNSCH: Wort WIRD NICHT GEZEIGT, nur ein "Hör mir zu"-Box
   /// mit dem Lautsprecher-Button. Kind muss das Wort aus dem Klang erschliessen.
   Widget _buildHearWordBox() {
+    final enabled = widget.appState.state.settings.voiceEnabled;
+    final audioHint = !enabled
+        ? 'Die Stimme ist in den Einstellungen ausgeschaltet.'
+        : _playingWord
+            ? 'LUMO versucht, das Wort vorzulesen.'
+            : _wordPlaybackFailed
+                ? 'LUMO konnte das Wort nicht vorsprechen.'
+                : 'Tippe zum Anhören.';
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
       child: GestureDetector(
-        onTap: _repeatWord,
+        key: const ValueKey('diktat-audio-play'),
+        onTap: enabled && !_playingWord ? _repeatWord : null,
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -387,12 +446,15 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
                           fontWeight: FontWeight.w800,
                           color: LumoVisualTokens.white)),
                   const SizedBox(height: 2),
-                  const Text('Tippe für nochmal',
-                      style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: LumoVisualTokens.muted)),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(audioHint,
+                        style: const TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: LumoVisualTokens.muted)),
+                  ),
                 ],
               ),
             ),
@@ -415,7 +477,8 @@ class _WortDiktatScreenState extends State<WortDiktatScreen>
                 gradient: _gradient,
                 strokes: [
                   ..._rows[row],
-                  if (_activeRow == row && _activeStroke != null) _activeStroke!,
+                  if (_activeRow == row && _activeStroke != null)
+                    _activeStroke!,
                 ],
                 onStart: (position) => _startStroke(row, position),
                 onUpdate: (position) => _updateStroke(row, position),
