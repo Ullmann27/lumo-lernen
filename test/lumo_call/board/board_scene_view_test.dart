@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_scene.dart';
-import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_tutor.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
