@@ -37,6 +37,7 @@ import numpy as np
 from free_arms import free_arms
 from joint_pivots import TAIL_PIVOTS as TAIL_PIVOT_LIST, joint_pivots
 from steady_face import steady_face
+from steady_jaw import steady_jaw
 
 ROOT = Path(__file__).resolve().parents[2]
 MEDIA = ROOT / "tools/baby_tutor/media/meshy"
@@ -381,6 +382,9 @@ def bake():
     steady_face(data, mesh, rig["names"])
     # Arme und Flanke/Hüfte hängen bei Meshy aneinander; siehe free_arms.py.
     free_arms(data, mesh, rig["names"])
+    # Kinn, Unterlippe und untere Wangen liegen unter der Naht von
+    # steady_face und hingen noch an den Schultern; siehe steady_jaw.py.
+    steady_jaw(data, mesh, rig["names"])
     info = dict(
         vertices=len(joints),
         joints=count,
