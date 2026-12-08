@@ -18,10 +18,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app/app_state.dart';
-import '../../../core/lumo_voice.dart';
 import '../../learning/widgets/lumo_mistake_help_card.dart';
 import '../lumo_phrases.dart';
 import '../learning_module_progress.dart';
+import '../number_task_narration.dart';
 
 /// Antwortmöglichkeiten einer Malaufgabe: das Ergebnis und drei verschiedene
 /// falsche Zahlen zwischen 1 und 100, gemischt.
@@ -54,10 +54,12 @@ class EinmaleinsScreen extends StatefulWidget {
   const EinmaleinsScreen({
     super.key,
     required this.appState,
+    this.taskRandom,
     this.fullRange = false, // false = nur 2/5/10er (Klasse 2)
   });
   final LumoAppState appState;
   final bool fullRange;
+  final math.Random? taskRandom;
 
   @override
   State<EinmaleinsScreen> createState() => _EinmaleinsScreenState();
@@ -76,7 +78,7 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
   late final AnimationController _entryCtrl;
   final _taskScopeKey = GlobalKey();
   late final LearningModuleProgress _progress;
-  final _rng = math.Random();
+  late final _rng = widget.taskRandom ?? math.Random();
 
   int _taskIdx = 0;
   int _correctCount = 0;
@@ -134,7 +136,9 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
         vsync: this, duration: const Duration(milliseconds: 350));
     _generateTask();
     _entryCtrl.forward();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _speakTask());
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _speakTask(automatic: true),
+    );
   }
 
   @override
@@ -148,7 +152,7 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
 
   void _generateTask() {
     _a = _availableRows[_rng.nextInt(_availableRows.length)];
-    _b = 2 + _rng.nextInt(9); // 2..10
+    _b = 1 + _rng.nextInt(10); // 1..10
     _answers = einmaleinsAnswers(_a, _b, _rng);
     _answered = false;
     _selectedAnswer = null;
@@ -162,17 +166,21 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
     _countedGroups = {};
   }
 
-  void _speakTask() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    try {
-      LumoVoice.instance.speak('$_a mal $_b. Wie viel ist das?');
-    } catch (_) {}
+  String get _spokenQuestion => '$_a mal $_b. Wie viel ist das?';
+
+  void _speakTask({bool automatic = false}) {
+    if (!mounted) return;
+    NumberTaskNarration.read(
+      context,
+      widget.appState.state.settings,
+      _spokenQuestion,
+      automatic: automatic,
+    );
   }
 
   void _speak(String text) {
-    try {
-      LumoVoice.instance.speak(text);
-    } catch (_) {}
+    if (!mounted) return;
+    NumberTaskNarration.read(context, widget.appState.state.settings, text);
   }
 
   /// What a wrong product tells: one group too many or too few is the
@@ -283,7 +291,7 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
       _generateTask();
     });
     _entryCtrl.forward(from: 0);
-    _speakTask();
+    _speakTask(automatic: true);
   }
 
   Future<void> _showFinish() async {
@@ -397,6 +405,14 @@ class _EinmaleinsScreenState extends State<EinmaleinsScreen>
             },
             child: Column(children: [
               enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
+              IconButton(
+                tooltip: 'Malaufgabe anhören',
+                icon: const Icon(Icons.volume_up_rounded),
+                onPressed: NumberTaskNarration.canRead(
+                        context, widget.appState.state.settings)
+                    ? () => _speakTask()
+                    : null,
+              ),
               const SizedBox(height: 12),
               LumoTaskReveal(
                 revealKey: _taskIdx,
