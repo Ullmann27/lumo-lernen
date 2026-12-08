@@ -30,10 +30,10 @@ und keinen bezahlten Dienst.
 | Dividieren | „84 : 4“ | von links teilen, Rest |
 | Einmaleins-Merkhilfe | „Wie merke ich mir 7 mal 8?“ | Ankerreihe 1·/2·/5·/10·, Punktefeld 5·8 + 2·8, Tauschaufgabe, Merksprüche |
 | Einmaleins-Reihe | „Siebenerreihe“ | Reihe mit Ankern |
-| Silben | „Wie trennt man Rakete?“ | Silbenbögen; unsichere Wörter (Komposita, Fremdwörter) werden nachgefragt |
+| Silben | „Wie trennt man Rakete?“ | Silbenbögen; bei ungeprüften Wörtern (z. B. „Spielplatzecke“) wird gemeinsam geklatscht statt geraten |
 | Wortarten | „Finde das Adjektiv: Der kleine Hund bellt.“ | Wortkarten markiert, Merkfrage („Wie ist etwas?“), Beispielsätze |
-| Satzglieder | „Was ist das Subjekt?“ | Prädikat als Hilfe rot, Wer-/Was-Frage, Eselsbrücke |
-| Unklar | „3 und 4“ | Rückfrage: plus, minus, mal oder geteilt? |
+| Satzglieder | „Was ist das Subjekt in: Die Katze schläft.“ | Prädikat als Hilfe rot, Wer-/Was-Frage, Eselsbrücke |
+| Sachaufgabe ohne Zeichen | „Im Bus sitzen 12 Kinder, 4 steigen aus. Wie viele bleiben?“ | Rückfrage zur Rechenart (Auswahl), danach Tafel |
 
 ## Schnittstelle (additiv)
 
