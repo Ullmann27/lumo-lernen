@@ -308,6 +308,7 @@ class _GamesContentState extends State<GamesContent> {
       final owner = hubOwner ?? await widget.appState.captureLearningProfile();
       await widget.appState.prepareLearningLease(owner);
       while (mounted && widget.appState.isCurrentLearningLease(owner)) {
+        if (!mounted) break;
         WorldSchoolMissionRequest? school;
         final launched = await launchLumo3D(
           context,

@@ -145,7 +145,7 @@ class _LumoConnectFourScreenState extends State<LumoConnectFourScreen>
     var opened = false;
     try {
       await session.open();
-      if (_currentOwner())
+      if (_currentOwner() && mounted)
         opened = await launchLumo3D(context,
             scene: 'connect_four',
             appState: widget.appState,
