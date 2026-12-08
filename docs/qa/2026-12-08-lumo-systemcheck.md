@@ -72,3 +72,31 @@ separat geprüft. Kein aktueller Android-Hörtest.
    und Kernspielprüfungen mit dem gemeinsamen Kandidaten wiederholen.
 4. Eine gemeinsame APK erst nach dem vereinbarten größeren Paket, nicht
    nach diesem einzelnen Zwischenstand. GitLab-Minuten bis dahin nicht nutzen.
+
+## Geräteabnahme der gemeinsamen ARM64-APK: Audio und Kernspiele
+
+**Status: offen.** Diese Zeilen ergänzen die bestehenden Prüfungen und ersetzen
+keine der drei Systemprüfrunden. Die Standard-Android-Tour läuft auf einem
+x86_64-Pixel-5-Emulator mit `-noaudio`. Sie kann Navigation und UI belegen,
+nicht hörbaren Ton. Ein erfolgreicher Dateihash, ein ausgelöster Player und
+ein grüner Godot-Test zählen jeweils nicht als Hörbeleg. Der aktuelle
+Tourcode spielt zudem weder Memory noch Vier Gewinnt bis zum Ende.
+
+Belege immer am gleichen signierten Kandidaten erfassen: Buildnummer, APK-
+SHA-256, Gerät und Android-Version, Audioausgabe (z. B. Gerätelautsprecher),
+Testprofil und Beobachtung. Fold7 und Tab A11+ getrennt protokollieren. Mit
+einem frischen lokalen Erwachsenen-Testprofil arbeiten; keine Kinderdaten,
+kein echter Kauf und kein Live-Anruf nötig.
+
+| Physischer Test | Bestanden nur wenn | Stand |
+| --- | --- | --- |
+| Originalstimme, Lernmenü und Weltall | Bekannter deutscher Fuchs-Referenzclip und eine im Kandidaten nachweislich vertonte Aufgabe mit Hinweis sind vollständig, korrekt und verständlich hörbar; Menü-Musik lässt Sprache verständlich, Cockpit-Ton stoppt beim Verlassen, Stummschalten wirkt und bleibt beim erneuten Öffnen erhalten. Fehlender Originalclip bleibt „nicht vertont“. | Offen |
+| Memory und Vier Gewinnt | Je eine Runde am Gerät beginnen, pausieren, wieder öffnen, denselben Spielstand bis zum Ergebnis spielen, Rückkehr zu Flutter prüfen und nach erneutem Öffnen genau eine gutgeschriebene Belohnung nachweisen. | Offen |
+
+Die vorhandenen lokalen Dart-/Godot-Zweiprozessprüfungen für Memory und Vier
+Gewinnt werden mit fixierten Ständen vorab als Regel-/Übergabenachweis
+verwendet, sobald die passende Testumgebung verfügbar ist. Datei-IPC ersetzt
+nicht den Android-Transport. Alte APK-Identitäten der Geräteprüfer nicht auf
+einen neuen Kandidaten übertragen. Die Puzzle-OGG-Warnung beim unmittelbaren
+Prozessende separat von freigegebenen Szenen im laufenden Spiel und von der
+Geräteabnahme protokollieren.
