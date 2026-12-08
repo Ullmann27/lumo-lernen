@@ -232,6 +232,16 @@ class HomeContent extends StatelessWidget {
               state.settings.calmMode ||
               MediaQuery.disableAnimationsOf(context);
           final recommendation = appState.topLearningRecommendation();
+          final missionUnit = recommendation?.unit;
+          final missionTitle = missionUnit != null && missionUnit != 'Alle'
+              ? Curriculum.prettifyUnit(missionUnit)
+              : recommendation == null
+                  ? 'Kurze Mathe-Runde'
+                  : 'Kurze Runde: ${recommendation.subject}';
+          void startMission() => _startPractice(
+                recommendation?.subject ?? 'Mathematik',
+                unit: missionUnit,
+              );
           final personalSteps = appState.learningProfileLoaded
               ? const LumoPersonalDailyTutorPlanner().buildEvidencePlan(
                   appState.learningSkills(),
@@ -252,6 +262,7 @@ class HomeContent extends StatelessWidget {
               final textScale = MediaQuery.textScalerOf(context).scale(1);
               // Exactly two primary routes; keep them balanced on Fold too.
               const columns = 2;
+              final missionInHero = constraints.maxWidth / textScale >= 235;
               final actions = <Widget>[
                 LumoColorTile(
                   key: const ValueKey('home-learn'),
@@ -286,6 +297,8 @@ class HomeContent extends StatelessWidget {
                         reduceMotion: reduceMotion,
                         onLearn: () => onSection(LumoSection.learn),
                         onTutor: () => _chooseTutorTask(context),
+                        missionTitle: missionInHero ? missionTitle : null,
+                        onMission: missionInHero ? startMission : null,
                       ),
                     ),
                     SizedBox(height: compact ? 4 : 10),
@@ -384,6 +397,13 @@ class HomeContent extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (!missionInHero) ...[
+                      const SizedBox(height: 10),
+                      LumoHomeMissionButton(
+                        title: missionTitle,
+                        onTap: startMission,
+                      ),
+                    ],
                     const SizedBox(height: 10),
                     FilledButton.icon(
                       key: const ValueKey('home-3d-workshop'),
@@ -1341,3 +1361,4 @@ class _KartBanner extends StatelessWidget {
         ),
       );
 }
+

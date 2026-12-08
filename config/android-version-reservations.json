@@ -329,6 +329,16 @@
       "native_tree": "c8fffe7541ac4ff4ffd11fb4d9f6a524cf2a8017",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2134",
+      "status": "reserved_for_private_learning_home_refresh",
+      "gitlab_branch": "integration/lumo-2134-lernreise-20261208",
+      "host_parent_commit": "c34592f894b286c0491caa86a97835c4df236b32",
+      "native_commit": "b004b1e10034ceff9371d441ef0797b5e5b010a4",
+      "native_tree": "c6bfb5d7a0c29c150b857d62e348e681752565dc",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
