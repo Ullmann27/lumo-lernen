@@ -154,3 +154,13 @@ lumo-godot (auf da1ee0b5):
 - Pipeline 3171865440 → Kind-Pipeline 3171871103 → APK-Job 18777709152: **failed** (script_failure, 18,9 min, Ende 22:56 Wiener Zeit). Nicht neu gestartet.
 - Grund: `[KartMusicRefresh] FAIL: course has an explicit music theme: portal_expedition_qa` und `FAIL: correct packaged music master: portal_expedition_qa` (311 Checks, 2 Fehler). Die Portal-Strecke hat keinen Eintrag in `MUSIC_THEMES` (`kart_audio.gd`); im Spiel wird für sie die Holo-City-Musik abgespielt (Zuordnung in `kart_island.gd`).
 - Es wurde keine APK erzeugt. Die letzte geprüfte APK bleibt 2135 (Job 18772186452).
+
+## 9. Nachtrag 08.12.2026, 23:00–23:45 – dritter APK-Lauf 2136: ERFOLGREICH
+- lumo-godot `grok/kart-portal-fertig-20261208` = **89da4f8eec6d389c0579f9ff0329f4b2b17854c3** (auch `qa/lumo-2136-kart-portal-20261208`): `"portal_expedition_qa": "neon"` in `MUSIC_THEMES` (`kart_audio.gd`). Gleiches Thema wie Holo City, das im Rennen ohnehin läuft.
+- Vorab lokal gegen 89da4f8e gelaufen, alle grün: PCK-Probe assets+--console-assets (286 PASS) und race (22 PASS), Intelligence2083Pack PASS, KartSampleMotor 378/0, KartMusicRefresh 311/0 (23 Strecken), WorkshopMotorVoices PASS, ProductionKart PASS (581), KartFleet PASS (24), Katalog-Manifest PASS tracks=23, Streckenwahl 210/0 (39 Starts, 23 Strecken), StartHero PASS (222/0), Expedition 147/0, Bearing 42/0, ExpeditionHost PASS 18, KartAudio PASS.
+- lumo-lernen `integration/lumo-2136-portal-20261208`: 95bdda8a (Godot-Pin 89da4f8e), **95a7a6b4** (Vertrag) = gebauter Commit.
+- Pipeline **3172000854** → Kind-Pipeline **3172005646** → APK-Job **18778867175**: **success** (25,8 min, Ende 23:38 Wiener Zeit). Genau ein Lauf. Alle Proben im Job PASS, auch „portal_expedition_qa full-size track photograph“.
+- APK `release/Lumo-Lernen-Test-0.15.23-2136.apk`: Paket `dev.ullmann.lumo.lumo_lernen.coachpreview`, versionName 0.15.23, versionCode 2136; Signatur „Verifies“, `CN=Android Debug, O=Lumo Lernen, C=AT`, SHA-256 `a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702` = Referenz; Datei-SHA-256 `d93b98ad10e22890579116432045a45ba129c96d7f6a707b6bd0837477d4da3b`; 785 991 949 Bytes. Menümusik-SHA 381c0424… unverändert. Flutter-Quelle 95a7a6b4, Godot 89da4f8e.
+- Job: https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18778867175
+- Artefakt: https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18778867175/artifacts/download
+- Nicht auf Gerät installiert/getestet.
