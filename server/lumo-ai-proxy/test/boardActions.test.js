@@ -80,3 +80,35 @@ test('alle Offline-Abnahme-Turns der App bestehen auch die Serverprüfung', () =
     }
   }
 });
+
+test('Tafel-Nachhilfe: Stellenwerttafel, Einmaleins-Reihe, Punktefeld und Wortarten', () => {
+  const ok = [
+    {type: 'write', id: 'col', content: {kind: 'column', rows: ['347', '285'], op: '+', carry: '_1_', result: '_?2'}},
+    {type: 'write', id: 'stellen', content: {kind: 'column', rows: ['852']}},
+    {type: 'write', id: 'reihe', content: {kind: 'timesRow', factor: 8, mark: 7, hide: true}},
+    {type: 'write', id: 'feld', content: {kind: 'array', rows: 7, cols: 8, split: 5, color: 'blue'}},
+    {type: 'write', id: 'satz', content: {kind: 'words', parts: ['Der', 'kleine', 'Hund', 'bellt'], tags: ['none', 'adjektiv', 'nomen', 'verb']}},
+  ];
+  const r = validateBoardActions(ok);
+  assert.deepEqual(r.issues, []);
+  assert.equal(r.actions.length, 5);
+
+  const bad = [
+    {type: 'write', id: 'a', content: {kind: 'column', rows: ['12a']}},
+    {type: 'write', id: 'b', content: {kind: 'column', rows: ['1', '2', '3', '4']}},
+    {type: 'write', id: 'c', content: {kind: 'column', rows: ['12'], op: '/'}},
+    {type: 'write', id: 'd', content: {kind: 'column', rows: ['12'], result: '<b>'}},
+    {type: 'write', id: 'e', content: {kind: 'timesRow', factor: 11}},
+    {type: 'write', id: 'f', content: {kind: 'timesRow', factor: 3, hide: 'ja'}},
+    {type: 'write', id: 'g', content: {kind: 'array', rows: 5, cols: 4, split: 5}},
+    {type: 'write', id: 'h', content: {kind: 'words', parts: ['Der', 'Hund'], tags: ['none']}},
+    {type: 'write', id: 'i', content: {kind: 'words', parts: ['Der', 'Hund'], tags: ['none', 'boese']}},
+    {type: 'write', id: 'j', content: {kind: 'words', parts: ['https://x'], tags: ['none']}},
+  ];
+  const r2 = validateBoardActions(bad);
+  assert.equal(r2.actions.length, 0);
+  assert.deepEqual(r2.issues.map((i) => i.code), [
+    'forbiddenContent', 'outOfRange', 'outOfRange', 'forbiddenContent', 'outOfRange',
+    'badType', 'outOfRange', 'badType', 'outOfRange', 'forbiddenContent',
+  ]);
+});

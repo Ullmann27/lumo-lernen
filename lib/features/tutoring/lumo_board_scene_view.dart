@@ -7,6 +7,7 @@ import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 import 'lumo_board_graphics.dart';
+import 'lumo_board_tafel_inhalte.dart';
 
 /// Renderer der universellen Anruf-Tafel (Schema `lumo.board.v1`).
 ///
@@ -231,6 +232,10 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             LumoBoardSyllables(:final parts) => 's${parts.join('-')}',
             LumoBoardWordCard(:final text) => 'w$text',
             LumoBoardProcess(:final steps) => 'p${steps.join('>')}',
+            LumoBoardColumn(:final rows, :final op) => 'c$op${rows.join('|')}',
+            LumoBoardTimesRow(:final factor) => 'r$factor',
+            LumoBoardArray(:final rows, :final cols, :final split) => 'a$rows.$cols.$split',
+            LumoBoardWords(:final parts) => 'x${parts.join(' ')}',
           },
         LumoBoardGroupElement() => 'g',
         LumoBoardGraphicElement(:final graphic) => 'i${graphic.mediaId}',
@@ -249,10 +254,23 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
           _tens(id, tens, ones, LumoBoardSceneView.colors[color]!),
         LumoBoardDots(:final count, :final color) =>
           _dots(id, count, LumoBoardSceneView.colors[color]!),
-        LumoBoardSyllables(:final parts) => _syllables(id, parts),
+        LumoBoardSyllables(:final parts) => _syllablesWithBows(id, parts),
         LumoBoardWordCard(:final text, :final note) => _card(id, text, note),
         LumoBoardProcess(:final steps) => _process(id, steps),
+        LumoBoardColumn() => _tafel(id).column(c),
+        LumoBoardTimesRow() => _tafel(id).timesRow(c),
+        LumoBoardArray(:final color) =>
+          _tafel(id).array(c, LumoBoardSceneView.colors[color]!),
+        LumoBoardWords() => _tafel(id).words(c),
       };
+
+  LumoBoardTafelTeile _tafel(String id) => LumoBoardTafelTeile(
+        id: id,
+        duration: _d,
+        partMark: (p) => _partMark(id, p),
+        pointed: (p) => _pointed(id, p),
+        target: (p, child) => _target(id, p, child),
+      );
 
   Widget _math(String id, LumoBoardMath m) {
     final tokens = m.tokens;
@@ -415,6 +433,38 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             ),
         ],
       );
+
+  /// Silben mit Silbenbögen darunter (Tafel-Nachhilfe). Die Karten selbst
+  /// bleiben unverändert; der Bogen wird nur ergänzt.
+  Widget _syllablesWithBows(String id, List<String> parts) {
+    final chips = _syllables(id, parts) as Wrap;
+    return Wrap(
+      key: ValueKey('lumo-board-syllables-$id'),
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (var i = 0; i < chips.children.length; i++)
+          IntrinsicWidth(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                chips.children[i],
+                SizedBox(
+                  key: ValueKey('lumo-board-bow-$id-$i'),
+                  height: 12,
+                  child: CustomPaint(
+                    painter: LumoSilbenbogenPainter(
+                        _partMark(id, i) ?? LumoBoardSceneView.ring),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 
   Color? _partMark(String id, int part) {
     final m = s.markFor(id, part);

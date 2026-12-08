@@ -11,6 +11,9 @@ export const BOARD_LIMITS = Object.freeze({
   maxLabels: 6, maxSyllables: 8, maxSyllableLength: 12, maxProcessSteps: 6,
   maxProcessStepText: 20, maxGroups: 10, maxPerGroup: 10, maxPool: 100, maxDots: 100,
   maxTens: 10, maxOnes: 20, maxStep: 12, maxPart: 31,
+  // Tafel-Nachhilfe (additiv, 8.12.2026), gleich wie LumoBoardLimits in Dart.
+  maxColumnRows: 3, maxColumnWidth: 7, maxTimesFactor: 10, maxArray: 10,
+  maxWords: 10, maxWordLength: 16,
 });
 
 const ID = /^[a-z][a-z0-9_-]{0,23}$/;
@@ -37,7 +40,15 @@ const CONTENT_KEYS = {
   text: ['kind', 'text'], math: ['kind', 'text'], tens: ['kind', 'tens', 'ones', 'color'],
   dots: ['kind', 'count', 'color'], syllables: ['kind', 'parts'],
   wordCard: ['kind', 'text', 'note'], process: ['kind', 'steps'],
+  column: ['kind', 'rows', 'op', 'carry', 'result'],
+  timesRow: ['kind', 'factor', 'mark', 'hide'],
+  array: ['kind', 'rows', 'cols', 'split', 'color'],
+  words: ['kind', 'parts', 'tags'],
 };
+const COLUMN_ROW = /^[0-9]{1,7}$/;
+const COLUMN_MARKS = /^[0-9_?]{1,7}$/;
+const WORD = /^[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9'-]{0,15}$/;
+const WORD_TAGS = ['none', 'nomen', 'verb', 'adjektiv', 'artikel', 'pronomen', 'subjekt', 'praedikat', 'andere'];
 
 class Reject extends Error {
   constructor(code, field) { super(code); this.code = code; this.field = field; }
@@ -130,6 +141,36 @@ function content(raw) {
     case 'process':
       if (strings(raw.steps, 'content.steps', L.maxProcessSteps, L.maxProcessStepText).length < 2) throw new Reject('outOfRange', 'content.steps');
       break;
+    case 'column': {
+      const rows = strings(raw.rows, 'content.rows', L.maxColumnRows, L.maxColumnWidth);
+      if (rows.length === 0) throw new Reject('missingField', 'content.rows');
+      if (!rows.every((r) => COLUMN_ROW.test(r))) throw new Reject('forbiddenContent', 'content.rows');
+      if (raw.op !== undefined && raw.op !== null && !['+', '−', '×'].includes(raw.op)) throw new Reject('outOfRange', 'op');
+      for (const k of ['carry', 'result']) {
+        const v = text(raw, k, L.maxColumnWidth);
+        if (v !== undefined && !COLUMN_MARKS.test(v)) throw new Reject('forbiddenContent', 'content.' + k);
+      }
+      break;
+    }
+    case 'timesRow':
+      int(raw, 'factor', 1, L.maxTimesFactor, true); int(raw, 'mark', 1, 10);
+      if (raw.hide !== undefined && raw.hide !== null && typeof raw.hide !== 'boolean') throw new Reject('badType', 'hide');
+      break;
+    case 'array': {
+      const rows = int(raw, 'rows', 1, L.maxArray, true); int(raw, 'cols', 1, L.maxArray, true);
+      const split = int(raw, 'split', 1, L.maxArray);
+      if (split !== undefined && split >= rows) throw new Reject('outOfRange', 'split');
+      oneOf(raw, 'color', COLORS);
+      break;
+    }
+    case 'words': {
+      const parts = strings(raw.parts, 'content.parts', L.maxWords, L.maxWordLength);
+      if (parts.length === 0) throw new Reject('missingField', 'content.parts');
+      if (!parts.every((p) => WORD.test(p))) throw new Reject('forbiddenContent', 'content.parts');
+      if (!Array.isArray(raw.tags) || raw.tags.length !== parts.length) throw new Reject('badType', 'content.tags');
+      if (!raw.tags.every((t) => WORD_TAGS.includes(t))) throw new Reject('outOfRange', 'content.tags');
+      break;
+    }
   }
 }
 
