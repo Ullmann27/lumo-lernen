@@ -187,10 +187,10 @@ test('B5 Neustart: Guthaben bleibt; offene Sitzung wird nur bis zum letzten Lebe
     now: clock2.now, setTimer: clock2.setTimer, clearTimer: clock2.clearTimer, syntheticAdultEnabled: true });
   t.after(() => { calls2.close(); ledger2.close(); });
   assert.equal(ledger2.balance(A).purchasedSeconds, 1800, 'Guthaben nach Neustart da');
-  assert.equal(ledger2.balance(A).reservedSeconds, s.reservedSeconds, 'Reservierung des abgestürzten Anrufs noch offen');
+  assert.equal(ledger2.balance(A).reservedSeconds, 0, 'Neustart räumt Reservierung vor der ersten Anfrage auf');
   const st = await calls2.status({ accountId: A, sessionId: s.sessionId, deviceId: 'geraet1' });
-  assert.equal(st.state, 'ended'); assert.equal(st.endReason, 'heartbeat_timeout');
-  assert.ok(st.billedSeconds >= 20 && st.billedSeconds <= 21, 'nur bis zum letzten Heartbeat: ' + st.billedSeconds);
+  assert.equal(st.state, 'ended'); assert.equal(st.endReason, 'server_stop');
+  assert.equal(st.billedSeconds, 20, 'keine Buchung während des Ausfalls');
   const b = ledger2.balance(A);
   assert.equal(b.reservedSeconds, 0); assert.equal(b.availableSeconds, 1800 - st.billedSeconds);
   await assert.rejects(calls2.turn({ accountId: A, sessionId: s.sessionId, deviceId: 'geraet1', turnId: 't1', text: 'Hallo' }),

@@ -257,6 +257,27 @@ export async function createCallSessionService({
     return sweep(sessionId);
   }
 
+  // Diese SQLite-Datei hat genau einen Dienstprozess als Eigentümer.
+  // Nach dessen Neustart gibt es keine laufenden Timer oder Medienverbindungen
+  // mehr. Nur bereits im Journal erfasste Sekunden zählen, nicht die Ausfallzeit.
+  try {
+    const pending = atomic(() => {
+      const open = db.prepare(`SELECT * FROM call_session WHERE state IN ${OPEN_STATES}`).all();
+      const endedAt = now();
+      for (const row of open) {
+        db.prepare(`UPDATE call_session SET state='ended', phase='ended', ended_at=?,
+          end_reason='server_stop', billed_s=?, last_accrual_at=NULL WHERE id=?`)
+          .run(endedAt, billedSeconds(row), row.id);
+      }
+      return db.prepare(`SELECT * FROM call_session WHERE state='ended' AND
+        (posted=0 OR (provider_session IS NOT NULL AND provider_stopped=0))`).all();
+    });
+    for (const row of pending) await afterEnd(row);
+  } catch (error) {
+    db.close();
+    throw error;
+  }
+
   return {
     async start({ accountId, deviceId, clientRequestId, audience, maxSeconds }) {
       id(accountId, 'Konto', ACCOUNT); id(deviceId, 'Gerät'); id(clientRequestId, 'Anfrage');
