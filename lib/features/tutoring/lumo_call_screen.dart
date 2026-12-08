@@ -7,9 +7,12 @@ import '../../core/lumo_voice.dart';
 import '../../core/parent_lock.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice_clips.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_server_session.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_session.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_syllable_trial.dart';
 import '../../widgets/baby_tutor/lesson_presenter.dart';
@@ -103,6 +106,7 @@ class LumoCallScreen extends StatefulWidget {
     this.readVerifiedMinutes,
     this.internalPremium,
     this.internalAiRequestForTest,
+    this.serverSession,
   });
 
   final LumoAppState appState;
@@ -118,6 +122,12 @@ class LumoCallScreen extends StatefulWidget {
   /// receipt verification and server-authoritative metering are connected.
   final Future<Duration?> Function(String profileId)? readVerifiedMinutes;
   final LumoCallInternalPremium? internalPremium;
+
+  /// Serverseitige Sitzung (Bot 2): Reservierung, sekundengenaue Buchung und
+  /// harter Stopp bei 0 entscheidet der Server. Ohne Anbindung (Standard)
+  /// bleibt der bisherige Ablauf unverändert. Solange der Kinder-
+  /// Cloudbetrieb aus ist, lehnt der Server `audience: child` ab.
+  final LumoCallServerSession Function()? serverSession;
 
   @visibleForTesting
   final LumoCallInternalAiRequest Function()? internalAiRequestForTest;
@@ -167,6 +177,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallClarification? _pendingClarification;
   LumoCallTurn? _turn;
   LumoCallBoard _board = const LumoCallBoard.none();
+  // Universelle Tafel (Bot 3): je Sitzung ein Player; die Server-Antwort
+  // liefert Sprachsegmente (cue) und geprüfte boardActions.
+  final LumoBoardPlayer _boardPlayer = LumoBoardPlayer();
+  LumoCallTurn? _syncTurn;
   LumoCallGesture _gesture = LumoCallGesture.listen;
   String _subtitle = '';
   String? _speaking;
@@ -179,6 +193,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   int _foregroundEpoch = 0;
   static const _policyReadLimit = Duration(seconds: 5);
   bool _spent = false;
+  LumoCallServerSession? _link;
+  bool _connecting = false;
+  bool _offerOffline = false;
 
   bool get _isSyllableTrial =>
       widget.syllableTask != null && widget.adultSyllableVerifier != null;
@@ -198,6 +215,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     widget.appState.addListener(_appChanged);
     _mic.addListener(_micChanged);
     _session.addListener(_rebuild);
+    _session.addListener(_reportLinkPhase);
     unawaited(_loadPolicy());
   }
 
@@ -210,6 +228,62 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   void _rebuild() {
     if (mounted) setState(() {});
+  }
+
+  /// Sichtbarer Zustand → Server (Zuhören, Nachdenken, Sprechen, Pause).
+  void _reportLinkPhase() {
+    final link = _link;
+    if (link == null || !link.active) return;
+    link.report(switch (_session.phase) {
+      LumoCallPhase.listening => LumoCallLinkPhase.listening,
+      LumoCallPhase.processing => LumoCallLinkPhase.thinking,
+      LumoCallPhase.explaining => LumoCallLinkPhase.speaking,
+      LumoCallPhase.paused => LumoCallLinkPhase.paused,
+      LumoCallPhase.ended => LumoCallLinkPhase.ending,
+      _ => LumoCallLinkPhase.connected,
+    });
+  }
+
+  /// Verbindet die Server-Sitzung. Erst nach erfolgreicher Verbindung zählt
+  /// der Server. Fehler lassen den Anruf geschlossen; die Offline-Tafel
+  /// bleibt erreichbar.
+  Future<bool> _connectLink() async {
+    final factory = widget.serverSession;
+    if (factory == null) return true;
+    setState(() => _connecting = true);
+    final link = factory();
+    link.onEnded = (status, reason) {
+      if (!mounted || _link != link) return;
+      // Server meldet Ende (0 Sekunden, Netzverlust, Eltern): sofort Mikrofon
+      // und Wiedergabe stoppen, freundlich verabschieden.
+      _end(lumoCallEndMessage(reason), offerOffline: true, fromServer: true);
+    };
+    link.addListener(_rebuild);
+    try {
+      final status = await link.connect(
+        maxSeconds: _allowedTime.inSeconds > 0 ? _allowedTime.inSeconds : null,
+      );
+      if (!mounted || _session.ended) {
+        unawaited(link.hangUp());
+        return false;
+      }
+      _link = link;
+      _verifiedTime = status.remaining;
+      return true;
+    } on LumoCallServerException catch (e) {
+      link.removeListener(_rebuild);
+      link.dispose();
+      if (mounted) {
+        setState(() {
+          _accountMessage = e.message;
+          _retryAvailability = e.code != 'child_cloud_disabled';
+          _stage = _Stage.gate;
+        });
+      }
+      return false;
+    } finally {
+      if (mounted) setState(() => _connecting = false);
+    }
   }
 
   void _appChanged() {
@@ -443,8 +517,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _timer = Timer.periodic(const Duration(seconds: 1), (_) async {
       if (_session.ended || _session.phase == LumoCallPhase.paused) return;
       _elapsed += const Duration(seconds: 1);
+      // Server entscheidet: seine Restzeit begrenzt die Anzeige nach oben.
+      final link = _link;
+      if (link != null && link.active) {
+        final serverEnd = _elapsed + link.remaining;
+        if (serverEnd < _allowance) _allowance = serverEnd;
+      }
       if (_elapsed >= _allowance) {
-        _end('Die Zeit für heute ist um. Bis bald!');
+        _end('Die Zeit für heute ist um. Bis bald!', offerOffline: true);
         return;
       }
       if (_elapsed.inSeconds % 5 == 0 && !_checkingLivePolicy) {
@@ -522,6 +602,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ModalRoute.isCurrentOf(context) == false) {
       return;
     }
+    if (_connecting || !await _connectLink()) return;
+    if (!mounted || _session.ended || _stage != _Stage.menu) return;
     _enterCall();
     _say([
       'Hallo! Schön, dass du da bist. Ich bin Lumo. Komm, wir entdecken zusammen etwas Neues!',
@@ -529,18 +611,33 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     ], gesture: LumoCallGesture.explain);
   }
 
-  void _end(String reason) {
+  void _end(
+    String reason, {
+    bool offerOffline = false,
+    bool fromServer = false,
+  }) {
     if (_session.ended) return;
     _timer?.cancel();
     _text.clear();
     _stopVoice();
+    // Sitzungsende: keine Tafelaktion wird mehr angenommen; die Tafel bleibt
+    // zum Ansehen stehen (Offline-Tafel).
+    _syncTurn = null;
+    _boardPlayer.endSession();
     _session.hangUp();
+    final link = _link;
+    if (link != null && !fromServer && link.active) {
+      unawaited(link.hangUp(
+        reason: reason.startsWith('Die Eltern') ? 'parent_revoked' : 'hangup',
+      ));
+    }
     _storeUsage();
     if (mounted) {
       setState(() {
         _stage = _Stage.ended;
         _endReason = reason;
         _speaking = null;
+        _offerOffline = offerOffline || link != null;
       });
     }
   }
@@ -552,7 +649,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _spent = true;
     Future<void> persist() async {
       try {
-        final rest = await _premium?.debit(_student, _elapsed);
+        // Mit Server-Sitzung bucht ausschließlich der Server.
+        final rest = _link == null
+            ? await _premium?.debit(_student, _elapsed)
+            : null;
         await _repo.addUsage(_student, _elapsed);
         if (mounted && rest != null) {
           setState(() => _usageFeedback = 'Testguthaben übrig: ${_mmss(rest)}');
@@ -631,8 +731,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       await LumoVoiceClips.ensureFreeLoaded();
     }
     var questionSpoken = false;
+    var lineIndex = -1;
     for (final line in turn.lines) {
       if (!mounted || !_session.accepts(ticket)) return;
+      lineIndex++;
+      _boardCue(turn, lineIndex);
       setState(() {
         _subtitle = line;
       });
@@ -675,6 +778,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       }
     }
     if (!mounted || !_session.accepts(ticket)) return;
+    _boardCue(turn, null);
     if (turn.finished) {
       _session.moveTo(LumoCallPhase.ready);
     } else {
@@ -687,6 +791,18 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _scheduleHandsFree();
     }
     if (mounted) setState(() {});
+  }
+
+  /// Tafelaktionen sprachsynchron: Segment [index] beginnt (null = Ende der
+  /// Antwort, Rest abspielen). Nur für Server-Turns mit geprüften Aktionen.
+  void _boardCue(LumoCallTurn turn, int? index) {
+    if (!identical(turn, _syncTurn) || _session.ended) return;
+    final applied = index == null
+        ? _boardPlayer.onSpeechDone()
+        : _boardPlayer.onSpeechCue(index);
+    if (applied.isNotEmpty && mounted) {
+      setState(() => _board = LumoCallBoard.scene(_boardPlayer.scene));
+    }
   }
 
   void _answer(int value) {
@@ -738,6 +854,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _interrupt({bool disarmHandsFree = true}) {
     if (disarmHandsFree) _handsFree = false;
     _stopVoice();
+    _boardPlayer.interrupt();
     _session.interrupt();
     final t = _turn;
     if (t != null && t.waiting && !_session.ended) {
@@ -991,17 +1108,86 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           );
           return;
         }
+        if (_link?.active == true) {
+          unawaited(_askServer(raw));
+          return;
+        }
         _say([
           intent.reply ?? 'Das habe ich nicht verstanden. Sag es noch einmal.',
         ], gesture: LumoCallGesture.ask);
     }
   }
 
+  /// Freie Frage an LUMO über die Server-Sitzung. Nach dem Ende kommt keine
+  /// Antwort mehr an; verspätete Antworten werden verworfen.
+  Future<void> _askServer(String raw) async {
+    final link = _link;
+    if (link == null || !link.active) return;
+    _interrupt();
+    final ticket = _session.begin();
+    _session.moveTo(LumoCallPhase.processing);
+    LumoCallServerTurn? turn;
+    try {
+      turn = await link.ask(raw);
+    } on LumoCallServerException {
+      turn = null;
+    }
+    if (!mounted || !_session.accepts(ticket) || !link.active) return;
+    if (turn == null || turn.lines.isEmpty) {
+      _say(['Das habe ich gerade nicht verstanden. Sag es noch einmal.'],
+          gesture: LumoCallGesture.ask);
+      return;
+    }
+    // Tafel (Bot 3): geprüfte boardActions werden sprachsynchron gespielt
+    // (Segment i beginnt → Aktionen mit cue ≤ i). Ungültige Lieferungen
+    // lässt der Player fallen (fail-closed); gesprochen wird trotzdem mit der
+    // Originalstimme.
+    var board = _board;
+    var sync = false;
+    if (turn.boardActions.isNotEmpty) {
+      final result = _boardPlayer.load(LumoBoardEnvelope.fromTurn(
+        turnId: turn.turnId,
+        seq: turn.seq,
+        actions: turn.boardActions,
+      ));
+      sync = result.envelope != null;
+      if (sync) board = LumoCallBoard.scene(_boardPlayer.scene);
+    }
+    final shown = LumoCallTurn(
+      lines: turn.lines,
+      gesture: LumoCallGesture.explain,
+      board: board,
+    );
+    _syncTurn = sync ? shown : null;
+    _present(shown);
+  }
+
+  /// Antwort des Kindes auf eine Tafelfrage. Der Server-Turn nimmt (noch)
+  /// nur Text an; die Antwort geht daher als kurzer Text. Nach dem Ende
+  /// gibt es keinen Aufruf mehr.
+  void _sceneAnswered(LumoBoardAnswer answer) {
+    if (_session.ended || _link?.active != true) return;
+    final v = answer.value;
+    final text = v is bool
+        ? (v ? 'ja' : 'nein')
+        : v is List
+            ? v.join('-')
+            : '$v';
+    unawaited(_askServer(text));
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _session.removeListener(_rebuild);
+    _session.removeListener(_reportLinkPhase);
     widget.appState.removeListener(_appChanged);
+    final link = _link;
+    if (link != null) {
+      link.removeListener(_rebuild);
+      if (link.active) unawaited(link.hangUp());
+      link.dispose();
+    }
     _timer?.cancel();
     _handsFreeTimer?.cancel();
     _aiRequest?.close();
@@ -1275,6 +1461,23 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       style: _white,
     ),
     if (_usageFeedback != null) Text(_usageFeedback!, style: _white),
+    if (_offerOffline) ...[
+      const SizedBox(height: 16),
+      FilledButton.icon(
+        key: const ValueKey('lumo-call-ended-offline-preview'),
+        style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
+        onPressed: () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => LumoCallOfflinePreview(
+              appState: widget.appState,
+              task: widget.task,
+            ),
+          ),
+        ),
+        icon: const Icon(Icons.dashboard_outlined),
+        label: const Text('Kostenlose Offline-Tafel'),
+      ),
+    ],
     const SizedBox(height: 16),
     FilledButton(
       style: FilledButton.styleFrom(minimumSize: const Size(48, 56)),
@@ -1330,6 +1533,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           children: [
             Center(child: _presenter(figure)),
             _status(phase, remaining),
+            if (_timeWarning(remaining) case final warning?)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  warning,
+                  key: const ValueKey('lumo-call-time-warning'),
+                  textAlign: TextAlign.center,
+                  style: _white.copyWith(fontSize: 16),
+                ),
+              ),
           ],
         );
         final work = Column(
@@ -1345,6 +1558,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
               LumoCallBoardView(
                 board: shownBoard,
                 quiet: _quiet,
+                onSceneAnswer: _session.ended ||
+                        _link?.active != true ||
+                        phase == LumoCallPhase.paused
+                    ? null
+                    : _sceneAnswered,
                 onAction: _isSyllableTrial || phase == LumoCallPhase.paused
                     ? null
                     : (action) => _applyBoardAction(shownBoard, action),
@@ -1489,6 +1707,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         );
       },
     );
+  }
+
+  /// Rechtzeitiger Restzeit-Hinweis (Server-Warnschwelle, sonst 60 s).
+  String? _timeWarning(Duration remaining) {
+    if (_session.ended) return null;
+    final threshold = Duration(seconds: _link?.status?.warnAtSeconds ?? 60);
+    if (remaining > threshold || remaining.isNegative) return null;
+    return remaining.inSeconds <= 10
+        ? 'Gleich verabschiedet sich LUMO.'
+        : 'Noch ${_mmss(remaining)} – dann verabschiedet sich LUMO.';
   }
 
   Widget _status(LumoCallPhase phase, Duration remaining) {

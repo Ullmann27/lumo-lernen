@@ -1,4 +1,5 @@
 import '../../../core/holo_lesson_catalog.dart';
+import 'board/lumo_board_scene.dart';
 
 /// Gesten, die der Tafel-LUMO für einen Schritt zeigt.
 enum LumoCallGesture { explain, point, ask, cheer, think, listen }
@@ -16,7 +17,10 @@ enum LumoCallBoardKind {
   groups,
   array,
   syllables,
-  waterCycle
+  waterCycle,
+
+  /// Universelle Tafel aus geprüften `boardActions` (Schema lumo.board.v1).
+  scene
 }
 
 enum LumoCallArrayMode { usual, separateRows, skipCount, buildFromKnown }
@@ -61,7 +65,8 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         focus = LumoCallFocus.none,
-        _arrayMode = LumoCallArrayMode.usual;
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null;
 
   const LumoCallBoard.subtract(this.moved)
       : kind = LumoCallBoardKind.subtract,
@@ -73,7 +78,8 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         focus = LumoCallFocus.rest,
-        _arrayMode = LumoCallArrayMode.usual;
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null;
 
   const LumoCallBoard.bridgeTen(
       {required this.a,
@@ -86,7 +92,8 @@ class LumoCallBoard {
         rotated = false,
         parts = const [],
         activePart = -1,
-        _arrayMode = LumoCallArrayMode.usual;
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null;
 
   LumoCallBoard.placeValue({
     required this.a,
@@ -102,7 +109,8 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         focus = LumoCallFocus.moved,
-        _arrayMode = LumoCallArrayMode.usual {
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null {
     RangeError.checkValueInInterval(a, 0, 100, 'a');
     RangeError.checkValueInInterval(b, 0, subtract ? a : 100 - a, 'b');
     RangeError.checkValueInInterval(moved, 0, b, 'moved');
@@ -121,7 +129,8 @@ class LumoCallBoard {
         parts = const [],
         activePart = -1,
         focus = LumoCallFocus.group,
-        _arrayMode = LumoCallArrayMode.usual {
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null {
     RangeError.checkValueInInterval(rows, 1, 10, 'rows');
     RangeError.checkValueInInterval(a, rows, 10 * rows, 'a');
     if (a % rows != 0) throw ArgumentError('Unvollständige Gruppen');
@@ -141,7 +150,8 @@ class LumoCallBoard {
         moved = 0,
         parts = const [],
         activePart = -1,
-        _arrayMode = mode;
+        _arrayMode = mode,
+        boardScene = null;
 
   const LumoCallBoard.syllables({required this.parts, this.activePart = -1})
       : kind = LumoCallBoardKind.syllables,
@@ -152,7 +162,8 @@ class LumoCallBoard {
         cols = 0,
         rotated = false,
         focus = LumoCallFocus.syllable,
-        _arrayMode = LumoCallArrayMode.usual;
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null;
 
   LumoCallBoard.waterCycle(LumoWaterStage stage)
       : kind = LumoCallBoardKind.waterCycle,
@@ -165,8 +176,24 @@ class LumoCallBoard {
         parts = const [],
         activePart = stage.index,
         focus = LumoCallFocus.none,
+        _arrayMode = LumoCallArrayMode.usual,
+        boardScene = null;
+
+  /// Universelle Tafel: Zustand aus geprüften `boardActions` (Bot 3).
+  const LumoCallBoard.scene(LumoBoardScene this.boardScene)
+      : kind = LumoCallBoardKind.scene,
+        a = 0,
+        b = 0,
+        moved = 0,
+        rows = 0,
+        cols = 0,
+        rotated = false,
+        parts = const [],
+        activePart = -1,
+        focus = LumoCallFocus.none,
         _arrayMode = LumoCallArrayMode.usual;
 
+  final LumoBoardScene? boardScene;
   final LumoCallBoardKind kind;
   final int a, b, moved, rows, cols;
   final bool rotated;
