@@ -339,6 +339,16 @@
       "native_tree": "c6bfb5d7a0c29c150b857d62e348e681752565dc",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2135",
+      "status": "reserved_for_private_final_bundle_20261208",
+      "gitlab_branch": "integration/lumo-2135-abschluss-20261208",
+      "host_parent_commit": "b8d33b9979fa6d80d2e13ae5457b0c5b252e0d4d",
+      "native_commit": "da1ee0b59f5795311040573d4f3cddc7db784726",
+      "native_tree": "84e07fef9f453c272a1e4adc6ec2deaf1f02e382",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

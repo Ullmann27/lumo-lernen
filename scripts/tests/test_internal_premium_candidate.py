@@ -61,3 +61,20 @@ class PrivatePremiumCandidateTests(unittest.TestCase):
         self.assertNotEqual(self.guard(**bound, LUMO_INTERNAL_PREMIUM_LOCAL='1').returncode, 0)
         self.assertNotEqual(self.guard(GITHUB_ACTIONS='true',
                                        LUMO_INTERNAL_PREMIUM_LOCAL='1').returncode, 0)
+
+
+class PrivatePremiumCandidate2135Tests(unittest.TestCase):
+    """2135 (Abschluss 8.12.2026) is bound to its own private build branch only."""
+
+    def run_guard(self, code, branch):
+        env = {name: value for name, value in os.environ.items() if name not in CONTEXT}
+        env.update(CI='true', GITLAB_CI='true', CI_PROJECT_ID='88341389', CI_COMMIT_BRANCH=branch)
+        return subprocess.run(['bash', str(GUARD), '0.15.23', code], env=env,
+                              check=False, capture_output=True, text=True)
+
+    def test_2135_only_on_its_branch(self):
+        own = 'integration/lumo-2135-abschluss-20261208'
+        self.assertEqual(self.run_guard('2135', own).returncode, 0)
+        self.assertNotEqual(self.run_guard('2135', BRANCH).returncode, 0)
+        self.assertNotEqual(self.run_guard('2134', own).returncode, 0)
+        self.assertNotEqual(self.run_guard('2136', own).returncode, 0)
