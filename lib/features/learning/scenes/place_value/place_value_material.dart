@@ -417,7 +417,8 @@ class PlaceValueBadge extends StatelessWidget {
           ],
         ),
         child: Text(text,
-            textScaler: TextScaler.noScaling,
+            textScaler: MediaQuery.textScalerOf(context)
+            .clamp(minScaleFactor: 1, maxScaleFactor: 1.3),
             style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: small ? 11 : 13,
