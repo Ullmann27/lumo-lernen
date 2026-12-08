@@ -7,6 +7,8 @@ import '../../core/lumo_voice.dart';
 import '../../core/parent_lock.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice_clips.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
+import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
@@ -175,6 +177,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallClarification? _pendingClarification;
   LumoCallTurn? _turn;
   LumoCallBoard _board = const LumoCallBoard.none();
+  // Universelle Tafel (Bot 3): je Sitzung ein Player; die Server-Antwort
+  // liefert Sprachsegmente (cue) und geprüfte boardActions.
+  final LumoBoardPlayer _boardPlayer = LumoBoardPlayer();
+  LumoCallTurn? _syncTurn;
   LumoCallGesture _gesture = LumoCallGesture.listen;
   String _subtitle = '';
   String? _speaking;
@@ -614,6 +620,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _timer?.cancel();
     _text.clear();
     _stopVoice();
+    // Sitzungsende: keine Tafelaktion wird mehr angenommen; die Tafel bleibt
+    // zum Ansehen stehen (Offline-Tafel).
+    _syncTurn = null;
+    _boardPlayer.endSession();
     _session.hangUp();
     final link = _link;
     if (link != null && !fromServer && link.active) {
@@ -721,8 +731,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       await LumoVoiceClips.ensureFreeLoaded();
     }
     var questionSpoken = false;
+    var lineIndex = -1;
     for (final line in turn.lines) {
       if (!mounted || !_session.accepts(ticket)) return;
+      lineIndex++;
+      _boardCue(turn, lineIndex);
       setState(() {
         _subtitle = line;
       });
@@ -765,6 +778,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       }
     }
     if (!mounted || !_session.accepts(ticket)) return;
+    _boardCue(turn, null);
     if (turn.finished) {
       _session.moveTo(LumoCallPhase.ready);
     } else {
@@ -777,6 +791,18 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _scheduleHandsFree();
     }
     if (mounted) setState(() {});
+  }
+
+  /// Tafelaktionen sprachsynchron: Segment [index] beginnt (null = Ende der
+  /// Antwort, Rest abspielen). Nur für Server-Turns mit geprüften Aktionen.
+  void _boardCue(LumoCallTurn turn, int? index) {
+    if (!identical(turn, _syncTurn) || _session.ended) return;
+    final applied = index == null
+        ? _boardPlayer.onSpeechDone()
+        : _boardPlayer.onSpeechCue(index);
+    if (applied.isNotEmpty && mounted) {
+      setState(() => _board = LumoCallBoard.scene(_boardPlayer.scene));
+    }
   }
 
   void _answer(int value) {
@@ -828,6 +854,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _interrupt({bool disarmHandsFree = true}) {
     if (disarmHandsFree) _handsFree = false;
     _stopVoice();
+    _boardPlayer.interrupt();
     _session.interrupt();
     final t = _turn;
     if (t != null && t.waiting && !_session.ended) {
@@ -1111,9 +1138,42 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           gesture: LumoCallGesture.ask);
       return;
     }
-    // boardActions (Bot 3) werden vom Tafel-Renderer übernommen; hier wird
-    // nur die gesprochene Antwort mit der Originalstimme ausgegeben.
-    _say(turn.lines, gesture: LumoCallGesture.explain);
+    // Tafel (Bot 3): geprüfte boardActions werden sprachsynchron gespielt
+    // (Segment i beginnt → Aktionen mit cue ≤ i). Ungültige Lieferungen
+    // lässt der Player fallen (fail-closed); gesprochen wird trotzdem mit der
+    // Originalstimme.
+    var board = _board;
+    var sync = false;
+    if (turn.boardActions.isNotEmpty) {
+      final result = _boardPlayer.load(LumoBoardEnvelope.fromTurn(
+        turnId: turn.turnId,
+        seq: turn.seq,
+        actions: turn.boardActions,
+      ));
+      sync = result.envelope != null;
+      if (sync) board = LumoCallBoard.scene(_boardPlayer.scene);
+    }
+    final shown = LumoCallTurn(
+      lines: turn.lines,
+      gesture: LumoCallGesture.explain,
+      board: board,
+    );
+    _syncTurn = sync ? shown : null;
+    _present(shown);
+  }
+
+  /// Antwort des Kindes auf eine Tafelfrage. Der Server-Turn nimmt (noch)
+  /// nur Text an; die Antwort geht daher als kurzer Text. Nach dem Ende
+  /// gibt es keinen Aufruf mehr.
+  void _sceneAnswered(LumoBoardAnswer answer) {
+    if (_session.ended || _link?.active != true) return;
+    final v = answer.value;
+    final text = v is bool
+        ? (v ? 'ja' : 'nein')
+        : v is List
+            ? v.join('-')
+            : '$v';
+    unawaited(_askServer(text));
   }
 
   @override
@@ -1498,6 +1558,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
               LumoCallBoardView(
                 board: shownBoard,
                 quiet: _quiet,
+                onSceneAnswer: _session.ended ||
+                        _link?.active != true ||
+                        phase == LumoCallPhase.paused
+                    ? null
+                    : _sceneAnswered,
                 onAction: _isSyllableTrial || phase == LumoCallPhase.paused
                     ? null
                     : (action) => _applyBoardAction(shownBoard, action),

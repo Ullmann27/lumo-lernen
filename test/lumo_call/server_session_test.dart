@@ -8,6 +8,8 @@ import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_scene.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_board_scene_view.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_server_session.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,6 +29,10 @@ class FakeCallApi implements LumoCallSessionApi {
   var failed = 0;
   var turns = 0;
   var stops = 0;
+
+  /// Optional: eigene Antwort mit Sprachsegmenten und Tafelaktionen.
+  LumoCallServerTurn Function(String turnId, LumoCallServerStatus status)?
+      turnBuilder;
 
   LumoCallServerStatus _s() => LumoCallServerStatus(
     sessionId: 'cs_test',
@@ -99,6 +105,7 @@ class FakeCallApi implements LumoCallSessionApi {
       throw const LumoCallServerException('balance_exhausted', 'aufgebraucht');
     }
     turns++;
+    if (turnBuilder != null) return turnBuilder!(turnId, _s());
     return LumoCallServerTurn(
       reply: 'Synthetische Antwort',
       boardActions: const [],
@@ -333,6 +340,71 @@ void main() {
       await _frames(t, 3);
       expect(api.stops, 1);
       expect(find.byKey(const ValueKey('lumo-call-ended-offline-preview')), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+    testWidgets('Tafel läuft sprachsynchron zu den Server-Segmenten (cue) ; Auflegen beendet die Sitzung', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      api.turnBuilder = (turnId, status) => LumoCallServerTurn(
+        turnId: turnId,
+        seq: 1,
+        reply: 'Erst die Gleichung. Dann die Plättchen.',
+        speech: const [
+          (cue: 0, text: 'Erst die Gleichung, ganz in Ruhe.'),
+          (cue: 1, text: 'Dann kommen die Plättchen dazu.'),
+        ],
+        boardActions: const [
+          {'type': 'write', 'id': 'eq', 'slot': 'title', 'cue': 0,
+           'content': {'kind': 'math', 'text': '8 + 7 = ?'}},
+          {'type': 'write', 'id': 'a', 'slot': 'work', 'cue': 1,
+           'content': {'kind': 'dots', 'count': 8, 'color': 'blue'}},
+        ],
+        status: status,
+      );
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api,
+              deviceId: 'dev1', audience: 'adult_synthetic',
+              heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      // Begrüßung läuft ohne Server-Tafel; erst jetzt die freie Frage.
+      await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
+          'Warum ist der Himmel blau');
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(api.turns, 1);
+      LumoBoardScene scene() => t
+          .widget<LumoBoardSceneView>(find.byType(LumoBoardSceneView))
+          .scene;
+      // Segment 0 läuft: nur die Gleichung liegt auf der Tafel.
+      expect(scene().elements.keys, ['eq']);
+      // Nach Segment 0 beginnt Segment 1: die Plättchen kommen dazu.
+      for (var i = 0; i < 40 && scene().elements.length < 2; i++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      expect(scene().elements.keys.toSet(), {'eq', 'a'});
+      // Auflegen: Sitzung und Tafel-Player enden.
+      final hang = find.text('Auflegen');
+      await t.ensureVisible(hang);
+      await t.tap(hang);
+      await _frames(t, 3);
+      expect(api.stops, 1);
       await t.pumpWidget(const SizedBox.shrink());
       await t.pump(const Duration(seconds: 8));
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
