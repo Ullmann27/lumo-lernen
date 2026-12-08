@@ -146,3 +146,11 @@ lumo-godot (auf da1ee0b5):
 - Punkt 3 des Auftrags: Welten Himmel/Kristall/Orbit/Finale fehlen; 34 statt 40 befahrbare Ereignisse; Erde/Saturn als SphereMesh; Warnschilder als BoxMesh auf 9 Strecken. Nicht begonnen.
 - Punkt 4: Menü auf grand_prix/3 Runden nicht umgestellt.
 - Kein Gerätetest; keine Vulkan-Bilder erstellt.
+
+## 8. Nachtrag 08.12.2026, 22:20–23:00 – Streckenbild Portal-Expedition, zweiter APK-Lauf
+- lumo-godot `grok/kart-portal-fertig-20261208` = **b92b146fcb3c83ae37a3bd67ffb99149114b081d**: echtes, aus dem Spiel gerendertes Streckenbild `assets/kart/track_stage/portal_expedition_qa.webp` (1920×1080) und Karte `cards/portal_expedition_qa.webp` (512×288), gerendert mit `scripts/tests/kart_track_stage_render.gd` (Vulkan Forward+, Software-Gerät llvmpipe), Kamera f=0.750, Seite −1 (Weltraum-Abschnitt mit Portal-Bogen). `.import` wird wie bei den anderen Streckenbildern nicht versioniert (`.gitignore`). Kein Ersatzbild.
+- Lokale Nachstellung der PCK-Prüfung (Probe aus lumo-lernen `.github/probes/lumo_kart_driver_package_probe.gd`, Phasen assets+--console-assets und race): PASS, „portal_expedition_qa full-size track photograph“ bestanden.
+- lumo-lernen `integration/lumo-2136-portal-20261208`: 7f715e6b (Godot-Pin b92b146f), **7945f368** (Vertrag) = gebauter Commit.
+- Pipeline 3171865440 → Kind-Pipeline 3171871103 → APK-Job 18777709152: **failed** (script_failure, 18,9 min, Ende 22:56 Wiener Zeit). Nicht neu gestartet.
+- Grund: `[KartMusicRefresh] FAIL: course has an explicit music theme: portal_expedition_qa` und `FAIL: correct packaged music master: portal_expedition_qa` (311 Checks, 2 Fehler). Die Portal-Strecke hat keinen Eintrag in `MUSIC_THEMES` (`kart_audio.gd`); im Spiel wird für sie die Holo-City-Musik abgespielt (Zuordnung in `kart_island.gd`).
+- Es wurde keine APK erzeugt. Die letzte geprüfte APK bleibt 2135 (Job 18772186452).
