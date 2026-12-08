@@ -1,0 +1,341 @@
+// Bot 2: App-Seite der serverseitigen Anrufsitzung. Nur Mocks und
+// synthetische Erwachsenenkonten; kein Netz, kein Kauf, keine Kinderdaten.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/app/app_state.dart';
+import 'package:lumo_lernen/core/lumo_speech_listener.dart';
+import 'package:lumo_lernen/core/lumo_voice.dart';
+import 'package:lumo_lernen/core/parent_lock.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_server_session.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Mock-Server: verhält sich wie /call/session/* für ein Konto.
+class FakeCallApi implements LumoCallSessionApi {
+  FakeCallApi({this.reserved = 1800, this.startError, this.connectFails = false});
+
+  int reserved;
+  int billed = 0;
+  bool ended = false;
+  String? endReason;
+  final LumoCallServerException? startError;
+  final bool connectFails;
+  final startRequests = <String>[];
+  final heartbeats = <(int, LumoCallLinkPhase)>[];
+  var failed = 0;
+  var turns = 0;
+  var stops = 0;
+
+  LumoCallServerStatus _s() => LumoCallServerStatus(
+    sessionId: 'cs_test',
+    state: ended ? 'ended' : 'connected',
+    phase: ended ? LumoCallLinkPhase.ended : LumoCallLinkPhase.connected,
+    reservedSeconds: reserved,
+    billedSeconds: billed,
+    remainingSeconds: ended ? 0 : reserved - billed,
+    warnAtSeconds: 60,
+    endReason: endReason,
+  );
+
+  /// Server-Uhr läuft (nur der Server zählt).
+  void serverTick(int seconds) {
+    if (ended) return;
+    billed = (billed + seconds).clamp(0, reserved);
+    if (billed >= reserved) {
+      ended = true;
+      endReason = 'balance_exhausted';
+    }
+  }
+
+  @override
+  Future<LumoCallServerStatus> start({
+    required String deviceId,
+    required String clientRequestId,
+    required String audience,
+    int? maxSeconds,
+  }) async {
+    startRequests.add(clientRequestId);
+    if (startError != null) throw startError!;
+    return _s();
+  }
+
+  @override
+  Future<LumoCallServerStatus> connected(String id, String device) async {
+    if (connectFails) {
+      throw const LumoCallServerException('connect_failed', 'nicht verbunden');
+    }
+    return _s();
+  }
+
+  @override
+  Future<LumoCallServerStatus> fail(String id, String device) async {
+    failed++;
+    ended = true;
+    endReason = 'connect_failed';
+    return _s();
+  }
+
+  @override
+  Future<LumoCallServerStatus> heartbeat(
+    String id,
+    String device,
+    int seq,
+    LumoCallLinkPhase phase,
+  ) async {
+    heartbeats.add((seq, phase));
+    return _s();
+  }
+
+  @override
+  Future<LumoCallServerTurn> turn(
+    String id,
+    String device,
+    String turnId,
+    String text,
+  ) async {
+    if (ended) {
+      throw const LumoCallServerException('balance_exhausted', 'aufgebraucht');
+    }
+    turns++;
+    return LumoCallServerTurn(
+      reply: 'Synthetische Antwort',
+      boardActions: const [],
+      status: _s(),
+    );
+  }
+
+  @override
+  Future<LumoCallServerStatus> stop(
+    String id,
+    String device, {
+    String reason = 'hangup',
+  }) async {
+    stops++;
+    if (!ended) {
+      ended = true;
+      endReason = reason;
+    }
+    return _s();
+  }
+}
+
+class _Settings extends LumoCallPolicyRepository {
+  LumoCallParentPolicy policy = const LumoCallParentPolicy(
+    approved: true,
+    micApproved: true,
+  );
+  final charged = <Duration>[];
+  @override
+  Future<LumoCallParentPolicy> load(String profile) async => policy;
+  @override
+  Future<Duration> usedToday(String profile) async => Duration.zero;
+  @override
+  Future<void> addUsage(String profile, Duration duration) async =>
+      charged.add(duration);
+}
+
+class _CountingVoice extends Fake implements LumoVoice {
+  var stops = 0;
+  @override
+  Future<void> stop() async => stops++;
+  @override
+  Future<bool> speakAndWaitCompleted(
+    String text, {
+    VoiceStyle style = VoiceStyle.warm,
+    double speedFactor = 1,
+    bool allowLocalLessonSpeech = false,
+  }) async => false;
+}
+
+class _CountingMic extends LumoSpeechListener {
+  var cancels = 0;
+  @override
+  Future<void> cancel() async => cancels++;
+}
+
+Future<void> _frames(WidgetTester t, [int count = 8]) async {
+  for (var i = 0; i < count; i++) {
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump(const Duration(milliseconds: 220));
+  }
+}
+
+void main() {
+  group('LumoCallServerSession', () {
+    test('fehlgeschlagener Aufbau: nichts aktiv, Server-Freigabe gemeldet', () async {
+      final api = FakeCallApi(connectFails: true);
+      final link = LumoCallServerSession(api: api, deviceId: 'dev1',
+          audience: 'adult_synthetic', newRequestId: () => 'r1');
+      await expectLater(link.connect(), throwsA(isA<LumoCallServerException>()));
+      await Future<void>.delayed(Duration.zero);
+      expect(link.active, isFalse);
+      expect(api.failed, 1);
+      expect(api.heartbeats, isEmpty);
+      link.dispose();
+    });
+
+    test('erneuter Start nutzt dieselbe Anfrage-ID (keine Doppelreservierung)', () async {
+      var n = 0;
+      final api = FakeCallApi(startError: const LumoCallServerException('network', 'weg'));
+      final link = LumoCallServerSession(api: api, deviceId: 'dev1',
+          newRequestId: () => 'r${++n}');
+      await expectLater(link.connect(), throwsA(isA<LumoCallServerException>()));
+      await expectLater(link.connect(), throwsA(isA<LumoCallServerException>()));
+      expect(api.startRequests, ['r1', 'r1']);
+      link.dispose();
+    });
+
+    test('5 Restsekunden: Server-Ende meldet genau einmal, danach kein Turn', () async {
+      final api = FakeCallApi(reserved: 5);
+      final ends = <String>[];
+      final link = LumoCallServerSession(api: api, deviceId: 'dev1',
+          audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1));
+      link.onEnded = (_, reason) => ends.add(reason);
+      await link.connect();
+      api.serverTick(3);
+      await link.beat();
+      expect(link.warn, isTrue);
+      expect(link.remaining, const Duration(seconds: 2));
+      api.serverTick(2);
+      await link.beat();
+      await link.beat();
+      expect(ends, ['balance_exhausted']);
+      expect(link.active, isFalse);
+      expect(await link.ask('Noch eine Frage?'), isNull);
+      expect(api.turns, 0);
+      await link.hangUp();
+      expect(ends, hasLength(1));
+      link.dispose();
+    });
+
+    test('Pause wird sofort gemeldet', () async {
+      final api = FakeCallApi();
+      final link = LumoCallServerSession(api: api, deviceId: 'dev1',
+          heartbeatEvery: const Duration(hours: 1));
+      await link.connect();
+      link.report(LumoCallLinkPhase.paused);
+      await Future<void>.delayed(Duration.zero);
+      expect(api.heartbeats.last.$2, LumoCallLinkPhase.paused);
+      link.dispose();
+    });
+  });
+
+  group('LumoCallScreen mit Server-Sitzung', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    Future<(LumoAppState, _CountingMic)> boot(WidgetTester t) async {
+      final app = LumoAppState();
+      final mic = _CountingMic();
+      await t.runAsync(() async {
+        await ParentLock.instance.enable('4826');
+        await app.captureLearningProfile();
+      });
+      return (app, mic);
+    }
+
+    testWidgets('Server meldet 0 Sekunden: Ende, Mikrofon und Stimme aus, Offline-Tafel', (t) async {
+      final (app, mic) = await boot(t);
+      final voice = _CountingVoice();
+      final repo = _Settings();
+      final api = FakeCallApi(reserved: 5);
+      late LumoCallServerSession link;
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: repo,
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: voice,
+          speechListener: mic,
+          serverSession: () => link = LumoCallServerSession(
+            api: api, deviceId: 'dev1', audience: 'adult_synthetic',
+            heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      expect(find.text('Auflegen'), findsOneWidget);
+      // Restzeit-Hinweis (Server reserviert nur 5 s).
+      expect(find.byKey(const ValueKey('lumo-call-time-warning')), findsOneWidget);
+      final stopsBefore = voice.stops;
+      final cancelsBefore = mic.cancels;
+      api.serverTick(5);
+      await t.runAsync(link.beat);
+      await _frames(t, 3);
+      expect(find.text('Auflegen'), findsNothing);
+      expect(find.textContaining('Nachhilfezeit ist für heute um'), findsOneWidget);
+      expect(find.byKey(const ValueKey('lumo-call-ended-offline-preview')), findsOneWidget);
+      expect(voice.stops, greaterThan(stopsBefore), reason: 'Wiedergabe gestoppt');
+      expect(mic.cancels, greaterThan(cancelsBefore), reason: 'Aufnahme gestoppt');
+      expect(link.active, isFalse);
+      expect(api.turns, 0);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
+    testWidgets('Kinder-Cloud aus: Server lehnt ab, kein Anruf, Offline-Tafel bleibt', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi(startError: const LumoCallServerException(
+        'child_cloud_disabled',
+        'Der Cloud-Anruf für Kinder ist noch nicht freigegeben. Die Offline-Tafel bleibt verfügbar.',
+        status: 403));
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1'),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      expect(find.text('Auflegen'), findsNothing);
+      expect(find.textContaining('noch nicht freigegeben'), findsOneWidget);
+      expect(find.byKey(const ValueKey('lumo-call-offline-preview')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lumo-call-retry-availability')), findsNothing);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
+    testWidgets('Auflegen stoppt die Server-Sitzung', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
+              audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      final hang = find.text('Auflegen');
+      expect(hang, findsOneWidget);
+      await t.ensureVisible(hang);
+      await t.tap(hang);
+      await _frames(t, 3);
+      expect(api.stops, 1);
+      expect(find.byKey(const ValueKey('lumo-call-ended-offline-preview')), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+  });
+}
