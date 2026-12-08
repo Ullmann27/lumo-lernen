@@ -1,0 +1,149 @@
+{
+  "status": "not_recorded",
+  "voice": "existing LUMO website voice",
+  "locale": "de-DE",
+  "scope": "record only each missing story; the stable original question is already bundled",
+  "existing_question_clip": "web_f3cab14d052688e5",
+  "entries": [
+    {
+      "total": 2,
+      "eaten": 1,
+      "text": "Von 2 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 3,
+      "eaten": 1,
+      "text": "Von 3 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 3,
+      "eaten": 2,
+      "text": "Von 3 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 4,
+      "eaten": 1,
+      "text": "Von 4 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 4,
+      "eaten": 2,
+      "text": "Von 4 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 4,
+      "eaten": 3,
+      "text": "Von 4 Stücken wurden 3 gegessen."
+    },
+    {
+      "total": 5,
+      "eaten": 1,
+      "text": "Von 5 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 5,
+      "eaten": 2,
+      "text": "Von 5 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 5,
+      "eaten": 3,
+      "text": "Von 5 Stücken wurden 3 gegessen."
+    },
+    {
+      "total": 5,
+      "eaten": 4,
+      "text": "Von 5 Stücken wurden 4 gegessen."
+    },
+    {
+      "total": 6,
+      "eaten": 1,
+      "text": "Von 6 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 6,
+      "eaten": 2,
+      "text": "Von 6 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 6,
+      "eaten": 3,
+      "text": "Von 6 Stücken wurden 3 gegessen."
+    },
+    {
+      "total": 6,
+      "eaten": 4,
+      "text": "Von 6 Stücken wurden 4 gegessen."
+    },
+    {
+      "total": 6,
+      "eaten": 5,
+      "text": "Von 6 Stücken wurden 5 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 1,
+      "text": "Von 7 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 2,
+      "text": "Von 7 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 3,
+      "text": "Von 7 Stücken wurden 3 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 4,
+      "text": "Von 7 Stücken wurden 4 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 5,
+      "text": "Von 7 Stücken wurden 5 gegessen."
+    },
+    {
+      "total": 7,
+      "eaten": 6,
+      "text": "Von 7 Stücken wurden 6 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 1,
+      "text": "Von 8 Stücken wurde 1 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 2,
+      "text": "Von 8 Stücken wurden 2 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 3,
+      "text": "Von 8 Stücken wurden 3 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 4,
+      "text": "Von 8 Stücken wurden 4 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 5,
+      "text": "Von 8 Stücken wurden 5 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 6,
+      "text": "Von 8 Stücken wurden 6 gegessen."
+    },
+    {
+      "total": 8,
+      "eaten": 7,
+      "text": "Von 8 Stücken wurden 7 gegessen."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app/app_state.dart';
 import '../../../core/lumo_voice.dart';
+import '../../../core/lumo_voice_clips.dart';
 import '../learning_module_progress.dart';
 import '../../learning/nextgen/module_task_scope.dart';
 import '../lumo_phrases.dart';
@@ -71,6 +72,10 @@ class _BruchrechnenScreenState extends State<BruchrechnenScreen>
   late int _gegessen;
   late List<String> _answers;
 
+  static const _question = 'Welcher Bruch wurde gegessen?';
+  String get _story =>
+      'Von $_nenner Stücken ${_gegessen == 1 ? 'wurde' : 'wurden'} $_gegessen gegessen.';
+  String get _prompt => '$_story $_question';
   String get _correctText => '$_gegessen/$_nenner';
 
   @override
@@ -139,11 +144,33 @@ class _BruchrechnenScreenState extends State<BruchrechnenScreen>
   }
 
   void _speakTask() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    try {
-      LumoVoice.instance.speak('Welcher Bruch wurde gegessen?');
-    } catch (_) {}
+    if (!mounted) return;
+    final settings = widget.appState.state.settings;
+    if (settings.autoReadEnabled && !settings.calmMode) _playTask();
   }
+
+  Future<void> _playTask() async {
+    if (!_canSpeakTask) return;
+    final task = _taskIdx;
+    final voice = LumoVoice.instance;
+    if (LumoVoiceClips.website) {
+      await LumoVoiceClips.ensureFreeLoaded();
+      if (!_canSpeakTask || task != _taskIdx) return;
+      // Do not lose the original short question while the complete story
+      // still has no matching original recording. Never switch voices.
+      final full = LumoVoiceClips.freeLessonSequence(_prompt);
+      await voice
+          .speakBundledWebsiteRecording(full.isEmpty ? _question : _prompt);
+    } else {
+      await voice.speakAndWait(_prompt);
+    }
+  }
+
+  bool get _canSpeakTask =>
+      mounted &&
+      !_answered &&
+      widget.appState.state.settings.voiceEnabled &&
+      (ModalRoute.isCurrentOf(context) ?? true);
 
   void _onAnswer(String answer) async {
     if (_answered || _progress.hasPending) return;
@@ -263,8 +290,7 @@ class _BruchrechnenScreenState extends State<BruchrechnenScreen>
         progress: _progress,
         moduleId: 'm4_bruch',
         taskKey: _taskIdx,
-        prompt:
-            'Eine Pizza hat $_nenner gleich große Stücke. $_gegessen wurden gegessen. Welcher Bruch wurde gegessen?',
+        prompt: _prompt,
         objective: 'Du beschreibst einen Anteil mit Zähler und Nenner.',
         answerChoices: _answers,
         onConfirmChoice: (index) => _onAnswer(_answers[index]),
@@ -304,17 +330,30 @@ class _BruchrechnenScreenState extends State<BruchrechnenScreen>
                   : _entryCtrl.value,
               child: child),
           child: Column(children: [
-            const Text('Welcher Bruch wurde gegessen?',
-                style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: LumoVisualTokens.white)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Flexible(
+                  child: Text(_question,
+                      style: TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: LumoVisualTokens.white)),
+                ),
+                IconButton(
+                  tooltip: 'Bruchaufgabe anhören',
+                  color: LumoVisualTokens.white,
+                  onPressed: _canSpeakTask ? _playTask : null,
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
+              ],
+            ),
             const SizedBox(height: 8),
-            enterModuleQuestion(widget.appState, _taskIdx, _buildPizzaVisualization()),
+            enterModuleQuestion(
+                widget.appState, _taskIdx, _buildPizzaVisualization()),
             const SizedBox(height: 8),
-            Text(
-                'Von $_nenner Stücken ${_gegessen == 1 ? 'wurde' : 'wurden'} $_gegessen gegessen.',
+            Text(_story,
                 style: const TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 14,
