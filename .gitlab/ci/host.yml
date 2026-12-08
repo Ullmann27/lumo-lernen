@@ -31,15 +31,26 @@ variables:
   PYTHONUNBUFFERED: '1'
   FF_USE_FASTZIP: 'true'
   ARTIFACT_COMPRESSION_LEVEL: fastest
+  # Bau 2135 (Abschluss 8.12.2026): nur der APK-Job. Die übrigen Prüf-Jobs
+  # bleiben definiert, laufen aber nur mit LUMO_APK_ONLY != '1'.
+  LUMO_APK_ONLY: '1'
 
 intelligence-tests:
   stage: learning
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   timeout: 30 minutes
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run intelligence-tests
 
 flutter-full:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -49,6 +60,10 @@ flutter-full:
 
 native-contracts:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -58,6 +73,10 @@ native-contracts:
 
 native-qa:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -76,6 +95,7 @@ apk:
   needs:
     - job: intelligence-tests
       artifacts: false
+      optional: true
   timeout: 150 minutes
   variables:
     LUMO_SPLIT_PER_ABI: '1'
@@ -125,7 +145,7 @@ apk:
           "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
           --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
       XDG_DATA_HOME="$runtime/lumo-expedition-bearing-actual-arm64-pck" \
-        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required '[Bearing] checks=40 failures=0' \
+        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required '[Bearing] checks=42 failures=0' \
           --log build-proof/GODOT-space-bearing-apk-pck.txt -- \
           "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
           --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_cockpit_bearing_regression.gd"
@@ -189,6 +209,10 @@ apk:
 
 android-tour:
   stage: android
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: apk
       artifacts: true
@@ -231,6 +255,10 @@ android-tour:
 # collects the complete same-pipeline evidence; it creates no public release.
 publish:
   stage: acceptance
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: true

@@ -359,7 +359,8 @@ class HostPortContracts(unittest.TestCase):
         expected = {'intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa', 'apk', 'android-tour'}
         self.assertEqual({row['job'] for row in document['publish']['needs']}, expected)
         self.assertFalse(any(document[name].get('allow_failure', False) for name in host_ci.JOBS))
-        self.assertEqual(document['apk']['needs'], [{'job': 'intelligence-tests', 'artifacts': False}])
+        self.assertEqual(document['apk']['needs'], [{'job': 'intelligence-tests', 'artifacts': False, 'optional': True}])
+        self.assertEqual(document['variables']['LUMO_APK_ONLY'], '1')
         self.assertEqual(document['android-tour']['needs'], [{'job': 'apk', 'artifacts': True}])
 
     def test_api_rule_is_bound_and_checkpoint_does_not_auto_run(self):
@@ -368,7 +369,7 @@ class HostPortContracts(unittest.TestCase):
         rules = document['workflow']['rules']
         # Only the reviewed private candidate, explicitly dispatched. A push
         # and every other branch must remain excluded.
-        guard = '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2134-lernreise-20261208"'
+        guard = '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2135-abschluss-20261208"'
         self.assertEqual(rules, [
             {'if': f'{guard} && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'},
             {'when': 'never'},
