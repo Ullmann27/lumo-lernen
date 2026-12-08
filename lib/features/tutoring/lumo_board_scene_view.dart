@@ -138,7 +138,8 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
               duration: _d,
               builder: (context, t, _) => CustomPaint(
                 key: const ValueKey('lumo-board-arrows'),
-                painter: _ArrowPainter(s.arrows, _rects, t),
+                painter: _ArrowPainter(s.arrows, _rects, t,
+                    DefaultTextStyle.of(context).style),
               ),
             ),
           ),
@@ -585,12 +586,14 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                   decoration: BoxDecoration(
-                    color: (_partMark(id, i) ?? Colors.black).withValues(alpha: .65),
+                    color: _partMark(id, i) ?? Colors.black.withValues(alpha: .65),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(g.labels[i].text,
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _partMark(id, i) == null
+                              ? Colors.white
+                              : Colors.black87,
                           fontSize: 11,
                           fontWeight: FontWeight.w700)),
                 ),
@@ -696,8 +699,9 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
 }
 
 class _ArrowPainter extends CustomPainter {
-  _ArrowPainter(this.arrows, this.rects, this.t);
+  _ArrowPainter(this.arrows, this.rects, this.t, this.base);
   final List<LumoBoardArrow> arrows;
+  final TextStyle base;
   final Map<String, Rect> rects;
   final double t;
 
@@ -745,13 +749,16 @@ class _ArrowPainter extends CustomPainter {
           final tp = TextPainter(
             text: TextSpan(
                 text: label,
-                style: const TextStyle(
+                style: base.copyWith(
                     color: LumoBoardSceneView.ring,
                     fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    backgroundColor: Color(0xCC183C3B))),
+                    fontWeight: FontWeight.w700)),
             textDirection: TextDirection.ltr,
           )..layout(maxWidth: 140);
+          final box = Rect.fromCenter(
+              center: mid, width: tp.width + 10, height: tp.height + 4);
+          canvas.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(6)),
+              Paint()..color = const Color(0xE6183C3B));
           tp.paint(canvas, mid - Offset(tp.width / 2, tp.height / 2));
         }
       }
