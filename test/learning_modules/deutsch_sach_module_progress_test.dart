@@ -16,6 +16,7 @@ import 'package:lumo_lernen/core/progress_repository.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/features/learning_modules/learning_module_registry.dart';
 import 'package:lumo_lernen/features/learning_modules/wort_diktat/wort_diktat_screen.dart';
+import 'package:lumo_lernen/features/learning_modules/zeitformen/zeitformen_screen.dart';
 import 'package:lumo_lernen/features/teacher_mode/topic_curriculum.dart';
 import 'package:lumo_lernen/features/writing/widgets/lumo_ink_surface.dart';
 import 'package:lumo_lernen/widgets/design/lumo_learning_module_frame.dart';
@@ -166,14 +167,16 @@ Future<void> _frames(WidgetTester tester, [int count = 200]) async {
 Future<Type> _open(
   WidgetTester tester,
   LumoAppState app,
-  String topicId,
-) async {
-  await tester.binding.setSurfaceSize(const Size(840, 1000));
-  app.updateSettings(const AppSettings(
+  String topicId, {
+  Widget? instrumentedModule,
+  AppSettings settings = const AppSettings(
     soundEnabled: false,
     voiceEnabled: false,
     autoReadEnabled: false,
-  ));
+  ),
+}) async {
+  await tester.binding.setSurfaceSize(const Size(840, 1000));
+  app.updateSettings(settings);
   final ready = await tester.runAsync(() async {
     await app.hydrateFromWallet().timeout(const Duration(seconds: 15));
     await app.loadLearningProfile().timeout(const Duration(seconds: 15));
@@ -186,7 +189,8 @@ Future<Type> _open(
     navigatorKey: navigator,
     home: const Scaffold(body: Text('Modulauswahl')),
   ));
-  final module = LearningModuleRegistry.builderFor(topicId, app);
+  final module =
+      instrumentedModule ?? LearningModuleRegistry.builderFor(topicId, app);
   expect(module, isNotNull);
   unawaited(navigator.currentState!.push(MaterialPageRoute<void>(
     builder: (_) => module!,
@@ -412,6 +416,69 @@ void main() {
           stars: correct,
           xp: correct * 8,
           hints: 1);
+      await _dispose(tester, app);
+    });
+  }
+
+  testWidgets('tense narration reads the displayed sentence or all choices',
+      (tester) async {
+    final app = await nativeStorageFixture(tester, LumoAppState.new);
+    final prompts = <String>[];
+    await _open(tester, app, 'd3_zeitformen',
+        instrumentedModule:
+            ZeitformenScreen(appState: app, narratePrompt: prompts.add),
+        settings: const AppSettings(soundEnabled: false));
+    final observedModes = <int>{};
+    for (var index = 1; index <= 20; index++) {
+      expect(prompts, hasLength(index));
+      final prompt = prompts.last;
+      final options = tester
+          .widgetList<LumoLessonAnswerTap>(find.byType(LumoLessonAnswerTap))
+          .toList();
+      observedModes.add(options.length);
+      if (options.length == 3) {
+        final visible = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((item) => item.data ?? '')
+            .singleWhere((text) => text.startsWith('"') && text.endsWith('"'));
+        expect(prompt, contains(visible.substring(1, visible.length - 1)));
+        expect(prompt, endsWith('In welcher Zeit steht der Satz?'));
+      } else {
+        expect(options, hasLength(4));
+        final visible = options
+            .map((tap) =>
+                ((tap.child as AnimatedContainer).child! as Text).data!)
+            .join(' ');
+        expect(prompt, startsWith('Welcher Satz steht in der '));
+        expect(prompt, endsWith(visible));
+      }
+      if (index == 20) break;
+      final first = _firstVisibleAnswer();
+      await tester.ensureVisible(first);
+      await tester.pump();
+      await tester.tap(first);
+      await _frames(tester, 115);
+      if (index == 10) {
+        await _tapText(tester, 'Weiter mit Runde 2', frames: 40);
+      }
+    }
+    expect(observedModes, {3, 4});
+    await _dispose(tester, app);
+  });
+
+  for (final (label, settings) in [
+    ('voice disabled', const AppSettings(voiceEnabled: false)),
+    ('automatic reading disabled', const AppSettings(autoReadEnabled: false)),
+    ('calm mode', const AppSettings(calmMode: true)),
+  ]) {
+    testWidgets('tense narration honors $label', (tester) async {
+      final app = await nativeStorageFixture(tester, LumoAppState.new);
+      final prompts = <String>[];
+      await _open(tester, app, 'd3_zeitformen',
+          instrumentedModule:
+              ZeitformenScreen(appState: app, narratePrompt: prompts.add),
+          settings: settings.copyWith(soundEnabled: false));
+      expect(prompts, isEmpty);
       await _dispose(tester, app);
     });
   }
