@@ -55,8 +55,7 @@ void main() {
     LumoHolo.debugAmbient = true;
     await tester.pumpWidget(host(
       const Column(mainAxisSize: MainAxisSize.min, children: [
-        LumoHoloStage(
-            flyInId: 'a', child: SizedBox(width: 200, height: 80)),
+        LumoHoloStage(flyInId: 'a', child: SizedBox(width: 200, height: 80)),
         LumoHoloFlyIn(
             flyInId: 'a', index: 2, child: SizedBox(width: 80, height: 40)),
         LumoHoloPedestal(child: SizedBox(width: 120, height: 120)),
@@ -71,8 +70,8 @@ void main() {
       (tester) async {
     LumoHolo.debugAmbient = true;
     await tester.pumpWidget(host(const LumoHoloBackdrop(
-      child: LumoHoloStage(
-          flyInId: 'a', child: SizedBox(width: 200, height: 80)),
+      child:
+          LumoHoloStage(flyInId: 'a', child: SizedBox(width: 200, height: 80)),
     )));
     await tester.pump(const Duration(seconds: 2));
     expect(tester.binding.hasScheduledFrame, isTrue);
@@ -95,26 +94,70 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets('Kamerafahrt bringt eine Aufgabe unter dem Bildrand ins Bild',
+  testWidgets('ein zurückgesetzter Zähler löst keinen Lichtimpuls aus',
       (tester) async {
-    final controller = ScrollController();
-    addTearDown(controller.dispose);
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: SingleChildScrollView(
-          controller: controller,
-          child: const Column(children: [
-            SizedBox(height: 900),
-            LumoHoloStage(
-              flyInId: 'a',
-              focus: true,
-              child: SizedBox(height: 160, child: Text('Aufgabe')),
-            ),
-            SizedBox(height: 900),
-          ]),
+    Widget stage(int burst) => host(LumoHoloStage(
+          flyInId: 'a',
+          burstSerial: burst,
+          frame: false,
+          beam: false,
+          texture: false,
+          child: const SizedBox(width: 200, height: 80),
+        ));
+    await tester.pumpWidget(stage(3));
+    await tester.pumpAndSettle();
+    // Wiederhergestellte oder neu begonnene Runde: der Zähler springt zurück.
+    await tester.pumpWidget(stage(0));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('der Holo-Raum füllt die ganze Fläche hinter kleinem Inhalt',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: SizedBox.expand(
+        child: LumoHoloBackdrop(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(width: 120, height: 60),
+          ),
         ),
       ),
     ));
+    await tester.pump();
+    expect(tester.getSize(find.byKey(const ValueKey('lumo-holo-room'))),
+        tester.getSize(find.byType(LumoHoloBackdrop)));
+    expect(tester.getSize(find.byType(LumoHoloBackdrop)), const Size(800, 600));
+  });
+
+  testWidgets(
+      'Kamerafahrt holt die neue Aufgabe ins Bild, wenn unten gelesen wird',
+      (tester) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    Widget page(String id) => MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              controller: controller,
+              child: Column(children: [
+                const SizedBox(height: 900),
+                LumoHoloStage(
+                  flyInId: id,
+                  focus: true,
+                  child: const SizedBox(height: 160, child: Text('Aufgabe')),
+                ),
+                const SizedBox(height: 900),
+              ]),
+            ),
+          ),
+        );
+    await tester.pumpWidget(page('a'));
+    await tester.pumpAndSettle();
+    // Am Seitenanfang bleiben Lektionskopf, Hilfe und Vorlesen stehen.
+    expect(controller.offset, 0);
+
+    // Das Kind ist bei den Antworten; die nächste Aufgabe kommt ins Bild.
+    controller.jumpTo(1300);
+    await tester.pumpWidget(page('b'));
     await tester.pumpAndSettle();
     expect(controller.offset, closeTo(890, 1));
     final top = tester.getTopLeft(find.text('Aufgabe')).dy;

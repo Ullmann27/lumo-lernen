@@ -64,8 +64,10 @@ class LumoHoloStage extends StatefulWidget {
   final Widget child;
   final Color accent;
 
-  /// Kamerafahrt: Beginnt eine neue Projektion weit unten oder außerhalb des
-  /// sichtbaren Bereichs, gleitet die Seite zu ihr, bevor sie sich aufbaut.
+  /// Kamerafahrt: Hat das Kind die Seite schon nach unten bewegt und beginnt
+  /// eine neue Projektion außerhalb des oberen Bildbereichs, gleitet die
+  /// Seite zu ihr, bevor sie sich aufbaut. Am Seitenanfang bleibt alles
+  /// stehen, damit Lektionskopf, Hilfe und Vorlesen sichtbar sind.
   final bool focus;
 
   /// Wechselt dieser Wert, baut sich die Projektion neu aus Licht auf.
@@ -142,14 +144,18 @@ class _LumoHoloStageState extends State<LumoHoloStage>
   void didUpdateWidget(covariant LumoHoloStage oldWidget) {
     super.didUpdateWidget(oldWidget);
     _sync(entering: oldWidget.flyInId != widget.flyInId);
-    if (oldWidget.burstSerial != widget.burstSerial && !_quiet) {
+    // Nur eine Erhöhung ist ein Erfolg; ein zurückgesetzter Zähler bleibt still.
+    if (widget.burstSerial > oldWidget.burstSerial && !_quiet) {
       _burst.forward(from: 0);
     }
   }
 
   void _sync({required bool entering}) {
     _quiet = widget.reduceMotion || LumoMotion.reduced(context);
-    if (_quiet || !LumoHolo.ambient) {
+    // Große Flächen ohne Rahmen, Lichtkegel und Raster haben kein Dauerlicht:
+    // Dort wird nur beim Aufbau und beim Lichtimpuls gezeichnet.
+    final ambient = widget.frame || widget.beam || widget.texture;
+    if (_quiet || !ambient || !LumoHolo.ambient) {
       _clock.stop();
     } else if (!_clock.isAnimating) {
       _clock.repeat();
@@ -178,6 +184,12 @@ class _LumoHoloStageState extends State<LumoHoloStage>
       if (viewport == null) return;
       final position = scrollable.position;
       if (!position.hasContentDimensions) return;
+      // Am Seitenanfang bleibt alles stehen: Lektionskopf, Lumo, Hilfe und
+      // Vorlesen sind dort zu sehen. Die Fahrt hilft erst, wenn das Kind
+      // schon nach unten zu den Antworten gegangen ist.
+      if (position.pixels <= position.minScrollExtent + 24) return;
+      // Wer die Seite gerade selbst bewegt, behält sie in der Hand.
+      if (position.isScrollingNotifier.value) return;
       final target = (viewport.getOffsetToReveal(box, 0).offset - 10)
           .clamp(position.minScrollExtent, position.maxScrollExtent);
       final offset = target - position.pixels;
@@ -245,12 +257,16 @@ class _LumoHoloStageState extends State<LumoHoloStage>
           final enter = Curves.easeOutCubic.transform(_enter.value);
           final tilt = _tilt.value;
           final lift = 1 - enter;
-          final matrix = Matrix4.identity()
-            ..setEntry(3, 2, .0011)
-            ..translate(0.0, 22.0 * lift)
-            ..rotateX(.32 * lift - tilt.dy * .055)
-            ..rotateY(tilt.dx * .07)
-            ..scale(.9 + .1 * enter);
+          // In Ruhe bleibt die Fläche unverformt: Schrift wird dann wie
+          // überall sonst gestochen scharf gezeichnet.
+          final matrix = lift == 0 && tilt == Offset.zero
+              ? Matrix4.identity()
+              : (Matrix4.identity()
+                ..setEntry(3, 2, .0011)
+                ..translate(0.0, 22.0 * lift)
+                ..rotateX(.32 * lift - tilt.dy * .055)
+                ..rotateY(tilt.dx * .07)
+                ..scale(.9 + .1 * enter));
           return _HoloPaintTransform(
             transform: matrix,
             child: Opacity(
@@ -394,21 +410,23 @@ class _HoloLightPainter extends CustomPainter {
     canvas.save();
     canvas.clipRRect(rrect);
 
-    // Abtastlinien: feines Raster, das langsam nach oben wandert.
-    final drift = (t * 24) % 6;
-    final lines = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          accent.withOpacity(.0),
-          accent.withOpacity(.055),
-          accent.withOpacity(.0),
-        ],
-        stops: const [.0, .5, 1],
-        tileMode: TileMode.repeated,
-      ).createShader(Rect.fromLTWH(0, -drift, size.width, 6));
-    if (texture) canvas.drawRect(rect, lines);
+    if (texture) {
+      // Abtastlinien: feines Raster, das langsam nach oben wandert.
+      final drift = (t * 24) % 6;
+      final lines = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            accent.withOpacity(.0),
+            accent.withOpacity(.055),
+            accent.withOpacity(.0),
+          ],
+          stops: const [.0, .5, 1],
+          tileMode: TileMode.repeated,
+        ).createShader(Rect.fromLTWH(0, -drift, size.width, 6));
+      canvas.drawRect(rect, lines);
+    }
 
     // Folienglanz: ein schräges Lichtband, das der Hand folgt.
     final sweep = ((t * 1.35) % 1.6) - .3 + lean.dx * .22;
@@ -426,7 +444,7 @@ class _HoloLightPainter extends CustomPainter {
         ],
         stops: const [0, .35, .5, .65, 1],
       ).createShader(rect);
-    canvas.drawRect(rect, band);
+    if (frame || beam || texture) canvas.drawRect(rect, band);
 
     // Lichtkegel des Projektors an der Unterkante.
     if (beam) {
@@ -453,8 +471,8 @@ class _HoloLightPainter extends CustomPainter {
       final rise = (t * (.55 + (seed * 3.7) % .6) + seed) % 1;
       final y = size.height * (1.02 - rise * 1.04);
       final twinkle = .5 + .5 * math.sin((t * 6 + seed * 9) * math.pi * 2);
-      dots.color = (i.isEven ? accent : Colors.white)
-          .withOpacity(.10 + .22 * twinkle * (1 - (rise - .5).abs() * 2).clamp(0.0, 1.0));
+      dots.color = (i.isEven ? accent : Colors.white).withOpacity(
+          .10 + .22 * twinkle * (1 - (rise - .5).abs() * 2).clamp(0.0, 1.0));
       canvas.drawCircle(
         Offset(x + math.sin((t * 2 + seed) * math.pi * 2) * 6, y),
         1.1 + (i % 3) * .55,
@@ -676,17 +694,20 @@ class _LumoHoloFlyInState extends State<LumoHoloFlyIn>
     return AnimatedBuilder(
       animation: _fly,
       builder: (context, child) {
-        final start = (70.0 * widget.index.clamp(0, 8)) /
-            _fly.duration!.inMilliseconds;
+        final start =
+            (70.0 * widget.index.clamp(0, 8)) / _fly.duration!.inMilliseconds;
         final p = ((_fly.value - start) / (1 - start)).clamp(0.0, 1.0);
         final e = Curves.easeOutBack.transform(p);
         final fade = Curves.easeOut.transform((p * 1.8).clamp(0.0, 1.0));
         return _HoloPaintTransform(
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, .0012)
-            ..translate(widget.from.dx * (1 - e), widget.from.dy * (1 - e))
-            ..rotateX(.55 * (1 - e))
-            ..scale(.82 + .18 * e),
+          // Angekommen bleibt die Karte unverformt und die Schrift scharf.
+          transform: p >= 1
+              ? Matrix4.identity()
+              : (Matrix4.identity()
+                ..setEntry(3, 2, .0012)
+                ..translate(widget.from.dx * (1 - e), widget.from.dy * (1 - e))
+                ..rotateX(.55 * (1 - e))
+                ..scale(.82 + .18 * e)),
           child: Opacity(opacity: fade, child: child),
         );
       },
@@ -753,20 +774,35 @@ class _LumoHoloBackdropState extends State<LumoHoloBackdrop>
 
   @override
   Widget build(BuildContext context) => Stack(
+        // Der Raum füllt immer die ganze Fläche, auch wenn der Inhalt kurz ist.
+        fit: StackFit.expand,
         children: [
           Positioned.fill(
             child: IgnorePointer(
               child: ExcludeSemantics(
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    key: const ValueKey('lumo-holo-room'),
-                    painter: _HoloRoomPainter(
-                      clock: _clock,
-                      accent: widget.accent,
-                      horizon: widget.horizon,
+                // Ruhender Raum und bewegtes Licht liegen getrennt: Pro Bild
+                // werden nur Gitterlinien und Lichtpunkte neu gezeichnet.
+                child: Stack(fit: StackFit.expand, children: [
+                  RepaintBoundary(
+                    child: CustomPaint(
+                      key: const ValueKey('lumo-holo-room'),
+                      painter: _HoloRoomPainter(
+                        clock: null,
+                        accent: widget.accent,
+                        horizon: widget.horizon,
+                      ),
                     ),
                   ),
-                ),
+                  RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _HoloRoomPainter(
+                        clock: _clock,
+                        accent: widget.accent,
+                        horizon: widget.horizon,
+                      ),
+                    ),
+                  ),
+                ]),
               ),
             ),
           ),
@@ -782,15 +818,24 @@ class _HoloRoomPainter extends CustomPainter {
     required this.horizon,
   }) : super(repaint: clock);
 
-  final Animation<double> clock;
+  /// Ohne Uhr: der ruhende Raum. Mit Uhr: nur das bewegte Licht.
+  final Animation<double>? clock;
   final Color accent;
   final double horizon;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
+    final clock = this.clock;
+    if (clock == null) {
+      _paintRoom(canvas, size);
+    } else {
+      _paintLight(canvas, size, clock.value);
+    }
+  }
+
+  void _paintRoom(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final t = clock.value;
     canvas.drawRect(
       rect,
       Paint()
@@ -823,7 +868,6 @@ class _HoloRoomPainter extends CustomPainter {
     // Bodengitter in Fluchtperspektive, das auf das Kind zuläuft.
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(0, hy, size.width, size.height));
-    final floor = size.height - hy;
     final line = Paint()
       ..blendMode = BlendMode.plus
       ..strokeWidth = 1.1;
@@ -831,14 +875,8 @@ class _HoloRoomPainter extends CustomPainter {
     for (var i = -9; i <= 9; i++) {
       final x = size.width / 2 + i * size.width * .16;
       line.color = accent.withOpacity(.20 - (i.abs() * .012));
-      canvas.drawLine(vanish, Offset(x + (x - vanish.dx) * 2.2, size.height),
-          line);
-    }
-    for (var k = 0; k < 9; k++) {
-      final depth = ((k + (t * 6) % 1) / 9);
-      final y = hy + floor * depth * depth;
-      line.color = accent.withOpacity(.05 + .20 * depth);
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+      canvas.drawLine(
+          vanish, Offset(x + (x - vanish.dx) * 2.2, size.height), line);
     }
     canvas.restore();
 
@@ -855,6 +893,21 @@ class _HoloRoomPainter extends CustomPainter {
           ],
         ).createShader(Rect.fromLTWH(0, hy - 1, size.width, 2)),
     );
+  }
+
+  void _paintLight(Canvas canvas, Size size, double t) {
+    final hy = size.height * horizon;
+    final floor = size.height - hy;
+    // Querlinien des Bodengitters laufen auf das Kind zu.
+    final line = Paint()
+      ..blendMode = BlendMode.plus
+      ..strokeWidth = 1.1;
+    for (var k = 0; k < 9; k++) {
+      final depth = ((k + (t * 6) % 1) / 9);
+      final y = hy + floor * depth * depth;
+      line.color = accent.withOpacity(.05 + .20 * depth);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+    }
 
     // Treibendes Licht über dem Horizont.
     final dot = Paint()..blendMode = BlendMode.plus;
@@ -929,14 +982,17 @@ class _LumoHoloPedestalState extends State<LumoHoloPedestal>
   }
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-        key: const ValueKey('lumo-holo-pedestal'),
-        painter: _HoloPedestalPainter(
-          clock: _clock,
-          accent: widget.accent,
-          active: widget.active,
+  Widget build(BuildContext context) => RepaintBoundary(
+        // Der Sockel pulsiert dauerhaft; die Fläche darum bleibt stehen.
+        child: CustomPaint(
+          key: const ValueKey('lumo-holo-pedestal'),
+          painter: _HoloPedestalPainter(
+            clock: _clock,
+            accent: widget.accent,
+            active: widget.active,
+          ),
+          child: widget.child,
         ),
-        child: widget.child,
       );
 }
 
@@ -1089,7 +1145,8 @@ class _LumoHoloAvatarState extends State<LumoHoloAvatar>
       child: SizedBox(
         width: size * 1.5,
         height: size * 1.5,
-        child: CustomPaint(
+        child: RepaintBoundary(
+            child: CustomPaint(
           key: const ValueKey('lumo-holo-avatar'),
           painter: _HoloAvatarRings(clock: _clock, accent: widget.accent),
           child: Center(
@@ -1122,7 +1179,7 @@ class _LumoHoloAvatarState extends State<LumoHoloAvatar>
               ),
             ),
           ),
-        ),
+        )),
       ),
     );
   }
