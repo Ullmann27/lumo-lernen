@@ -730,6 +730,56 @@ void main() {
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
     });
 
+    testWidgets('Getippte Schreibfrage blendet die Tastatur aus und zeigt die ganze Tafel', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      t.view.physicalSize = const Size(344, 882);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      addTearDown(t.view.resetViewInsets);
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings()..policy = const LumoCallParentPolicy(
+            approved: true, micApproved: true, externalProcessingApproved: true,
+          ),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
+              audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      final input = find.byKey(const ValueKey('lumo-call-input'));
+      t.view.viewInsets = const FakeViewPadding(bottom: 320);
+      await _frames(t, 3);
+      await t.ensureVisible(input);
+      await t.showKeyboard(input);
+      await t.enterText(input, 'Wie schreibt man ein A?');
+      expect(t.testTextInput.isVisible, isTrue);
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await _frames(t, 4);
+      final board = find.byKey(const ValueKey('lumo-call-trace-canvas'));
+      expect(board, findsOneWidget);
+      expect(t.testTextInput.isVisible, isFalse);
+      expect(api.turns, 0, reason: 'Auch die getippte Frage bleibt lokal.');
+      t.view.viewInsets = const FakeViewPadding();
+      await _frames(t, 3);
+      expect(t.getTopLeft(board).dy, greaterThanOrEqualTo(
+        t.getBottomLeft(find.byType(AppBar)).dy));
+      expect(t.getBottomRight(board).dy, lessThan(882));
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
     testWidgets('Gesperrte Server-Inhalte gelangen weder als Text noch auf die Tafel', (t) async {
       final (app, mic) = await boot(t);
       final api = FakeCallApi();
