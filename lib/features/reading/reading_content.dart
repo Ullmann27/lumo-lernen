@@ -15,6 +15,7 @@ import '../../domain/reading/reading_attempt_history.dart';
 import '../../domain/reading/reading_domain.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
+import '../../widgets/fox/lumo_character.dart';
 import '../../widgets/fox/lumo_companion_requests.dart';
 import 'widgets/reading_active_sentence_view.dart';
 import 'reading_lesson_companion.dart';
@@ -55,10 +56,8 @@ class _ReadingContentState extends State<ReadingContent>
 
   ReadingSessionProgress? _progress;
   late String _readingSessionId;
-  String _lastTranscript = '';
   String _processedTranscript = '';
   String _lumoLine = 'Bereit? Lumo hört dir Satz für Satz zu.';
-  double? _lastScore;
   int _interventionCount = 0;
   int _activeWordIndex = 0;
   String? _liveProblemWord;
@@ -221,7 +220,10 @@ class _ReadingContentState extends State<ReadingContent>
   }
 
   Future<void> _openStoryLibrary() async {
-    if (_openingLibrary || ModalRoute.of(context)?.isCurrent != true) return;
+    if (_openingLibrary ||
+        _speech.starting ||
+        _speech.awaitingFinalResult ||
+        ModalRoute.of(context)?.isCurrent != true) return;
     final profileGeneration = widget.appState.profileGeneration;
     setState(() => _openingLibrary = true);
     try {
@@ -281,7 +283,6 @@ class _ReadingContentState extends State<ReadingContent>
         profileGeneration != widget.appState.profileGeneration) return;
 
     setState(() {
-      _lastTranscript = '';
       _processedTranscript = '';
       _activeWordIndex = 0;
       _liveProblemWord = null;
@@ -298,19 +299,23 @@ class _ReadingContentState extends State<ReadingContent>
         final sentence = _safeProgress.currentSentence;
         final live =
             _liveReadingPosition(sentence: sentence, transcript: words);
-        setState(() {
-          _lastTranscript = words;
-          _activeWordIndex = live.activeIndex;
-          _liveProblemWord = live.problemWord;
-        });
-        if (_looksLikeSentenceComplete(words)) {
-          _speech.stopListening();
+        // Mutable speech previews can only move the reading cursor. They
+        // cannot close the microphone, label a mistake or confirm a sentence.
+        if (live.activeIndex != _activeWordIndex) {
+          setState(() => _activeWordIndex = live.activeIndex);
         }
       },
       onFinalResult: (words) {
         if (!currentCapture() ||
             profileGeneration != widget.appState.profileGeneration) return;
-        _processTranscript(words);
+        final evidence = _speech.lastRecognition;
+        if (evidence == null ||
+            evidence.text != words ||
+            evidence.needsConfirmation) {
+          _handleNoMatch();
+        } else {
+          _processTranscript(words);
+        }
       },
       onNoMatch: () {
         if (!currentCapture() ||
@@ -318,30 +323,6 @@ class _ReadingContentState extends State<ReadingContent>
         _handleNoMatch();
       },
     );
-  }
-
-  bool _looksLikeSentenceComplete(String words) {
-    final spoken = _normalizeTokens(words);
-    final expected = _normalizeTokens(_safeProgress.currentSentence.text);
-    if (spoken.isEmpty || expected.isEmpty) return false;
-    final lastExpected = expected.last;
-    final containsLastWord = spoken.contains(lastExpected) ||
-        _similarTokenExists(lastExpected, spoken);
-    final enoughWords =
-        spoken.length >= (expected.length - 1).clamp(1, expected.length);
-    return containsLastWord && enoughWords;
-  }
-
-  bool _similarTokenExists(String expected, List<String> spoken) {
-    return spoken.any((token) {
-      if (token == expected) return true;
-      if (expected == 'lumo' &&
-          <String>{'limo', 'luna', 'luno', 'lumos', 'lu'}.contains(token))
-        return true;
-      return token.length > 3 &&
-          expected.length > 3 &&
-          token.substring(0, 2) == expected.substring(0, 2);
-    });
   }
 
   _LiveReadingPosition _liveReadingPosition(
@@ -352,7 +333,6 @@ class _ReadingContentState extends State<ReadingContent>
       return const _LiveReadingPosition(activeIndex: 0);
 
     var expectedIndex = 0;
-    String? problemWord;
     for (final spokenToken in spoken) {
       if (expectedIndex >= expected.length) break;
       final expectedToken = expected[expectedIndex];
@@ -364,13 +344,12 @@ class _ReadingContentState extends State<ReadingContent>
         continue;
       }
       if (score < .34) {
-        problemWord = expectedToken;
         break;
       }
     }
 
     final active = expectedIndex.clamp(0, expected.length - 1).toInt();
-    return _LiveReadingPosition(activeIndex: active, problemWord: problemWord);
+    return _LiveReadingPosition(activeIndex: active);
   }
 
   double _tokenSimilarity(String a, String b) {
@@ -421,21 +400,59 @@ class _ReadingContentState extends State<ReadingContent>
   List<String> _normalizeTokens(String value) {
     return value
         .toLowerCase()
-        .replaceAll('ü', 'ü')
-        .replaceAll('ö', 'ö')
-        .replaceAll('ä', 'ä')
         .replaceAll('ß', 'ss')
-        .replaceAll(RegExp(r'[^a-z\s]'), '')
+        .replaceAll(RegExp(r'[^a-zäöü\s]'), ' ')
         .split(RegExp(r'\s+'))
         .where((token) => token.isNotEmpty)
         .toList(growable: false);
+  }
+
+  Future<void> _advanceWithoutMicrophone() async {
+    final current = _progress;
+    if (current == null ||
+        _finished ||
+        !_currentOwner ||
+        !_foreground ||
+        _speech.starting ||
+        _speech.listening ||
+        _speech.awaitingFinalResult ||
+        ModalRoute.of(context)?.isCurrent != true) return;
+    await _prepareCompanionInteraction();
+    if (!_currentOwner ||
+        !_foreground ||
+        !identical(current, _progress) ||
+        ModalRoute.of(context)?.isCurrent != true) return;
+    final next = current.currentSentenceIndex + 1;
+    final done = next >= current.story.sentences.length;
+    setState(() {
+      _listenStartedAt = null;
+      _activeWordIndex = 0;
+      _liveProblemWord = null;
+      _showNotHeardHint = false;
+      _readingHelpUsed = false;
+      _finished = done;
+      _progress = current.copyWith(
+        currentSentenceIndex: done ? current.currentSentenceIndex : next,
+        completedSentenceIds: <String>{
+          ...current.completedSentenceIds,
+          current.currentSentence.id,
+        }.toList(growable: false),
+        attemptNumber: 1,
+        isComplete: done,
+      );
+      _lumoLine = done
+          ? 'Geschafft! Du hast selbst gelesen.'
+          : 'Jetzt kommt der nächste Satz. Lies in deinem Tempo.';
+    });
+    // This is self-guided practice, not a scored reading attempt.
   }
 
   void _handleNoMatch() {
     // A partial recognition followed by no-match is not a final reading answer.
     const calm = _unclearReadingMessage;
     setState(() {
-      _lastScore = null;
+      _activeWordIndex = 0;
+      _liveProblemWord = null;
       _lumoLine = calm;
       _showNotHeardHint = true;
     });
@@ -485,10 +502,8 @@ class _ReadingContentState extends State<ReadingContent>
     );
 
     setState(() {
-      _lastTranscript = text;
       _showNotHeardHint = false;
       _progress = adjustedProgress;
-      _lastScore = result.analysis.alignmentScore;
       if (adjustedProgress.currentSentenceIndex !=
               progress.currentSentenceIndex ||
           adjustedProgress.isComplete) {
@@ -499,7 +514,10 @@ class _ReadingContentState extends State<ReadingContent>
         final live = _liveReadingPosition(
             sentence: progress.currentSentence, transcript: text);
         _activeWordIndex = live.activeIndex;
-        _liveProblemWord = result.analysis.problemWord ?? live.problemWord;
+        _liveProblemWord = attemptDecision.outcome ==
+                ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear
+            ? null
+            : result.analysis.problemWord;
       }
       _lumoLine = adjustedProgress.isComplete
           ? 'Geschafft! Du hast die Geschichte gelesen. Lumo merkt sich deine starken Sätze und Übungswörter.'
@@ -645,6 +663,7 @@ class _ReadingContentState extends State<ReadingContent>
         final sentence = progress.currentSentence;
         return LumoSceneBackground(
           scene: LumoScene.library,
+          dimmed: true,
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Center(
@@ -672,15 +691,6 @@ class _ReadingContentState extends State<ReadingContent>
                         total: story.sentences.length,
                       ),
                       const SizedBox(height: 14),
-                      _StoryTextCard(
-                        story: story,
-                        currentIndex: progress.currentSentenceIndex,
-                        activeWordIndex: _activeWordIndex,
-                        liveProblemWord: _liveProblemWord,
-                        listening: _speech.listening,
-                        problemWords: progress.problemWords,
-                      ),
-                      const SizedBox(height: 14),
                       ReadingLessonCompanion(
                         appState: widget.appState,
                         voice: widget.voice,
@@ -697,8 +707,10 @@ class _ReadingContentState extends State<ReadingContent>
                         ],
                         child: _ActiveSentenceCard(
                           sentence: sentence,
-                          attemptNumber: progress.attemptNumber,
-                          lastScore: _lastScore,
+                          reduceMotion:
+                              widget.appState.state.settings.reduceAnimations,
+                          awaiting: _speech.awaitingFinalResult,
+                          finished: _finished,
                           lumoLine: _lumoLine,
                           activeWordIndex: _activeWordIndex,
                           liveProblemWord: _liveProblemWord,
@@ -710,12 +722,51 @@ class _ReadingContentState extends State<ReadingContent>
                         listening: _speech.listening,
                         enabled:
                             widget.appState.state.settings.microphoneEnabled,
-                        lastTranscript: _lastTranscript,
+                        waiting:
+                            _speech.starting || _speech.awaitingFinalResult,
                         error: _speech.error,
                         showNotHeardHint: _showNotHeardHint,
                         onTap: _finished || _openingLibrary
                             ? null
                             : _toggleListening,
+                      ),
+                      if (!_finished &&
+                          !_speech.listening &&
+                          !_speech.starting &&
+                          !_speech.awaitingFinalResult) ...[
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size(48, 48),
+                            side: const BorderSide(color: Color(0xFF6D9FC6)),
+                          ),
+                          onPressed: _advanceWithoutMicrophone,
+                          icon: const Icon(Icons.arrow_forward_rounded),
+                          label: const Text('Ohne Mikro weiter'),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      Theme(
+                        data: Theme.of(context)
+                            .copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
+                          key: const PageStorageKey('reading-full-story'),
+                          title: const Text('Ganze Geschichte',
+                              style: TextStyle(
+                                  color: LumoVisualTokens.white,
+                                  fontWeight: FontWeight.w900)),
+                          collapsedIconColor: LumoVisualTokens.cyanBright,
+                          iconColor: LumoVisualTokens.cyanBright,
+                          tilePadding:
+                              const EdgeInsets.symmetric(horizontal: 14),
+                          children: [
+                            _StoryTextCard(
+                              story: story,
+                              currentIndex: progress.currentSentenceIndex,
+                            ),
+                          ],
+                        ),
                       ),
                       if (progress.problemWords.isNotEmpty) ...[
                         const SizedBox(height: 12),
@@ -736,10 +787,9 @@ class _ReadingContentState extends State<ReadingContent>
 }
 
 class _LiveReadingPosition {
-  const _LiveReadingPosition({required this.activeIndex, this.problemWord});
+  const _LiveReadingPosition({required this.activeIndex});
 
   final int activeIndex;
-  final String? problemWord;
 }
 
 class _ReadingHeader extends StatelessWidget {
@@ -776,7 +826,7 @@ class _ReadingHeader extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   title,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontFamily: 'Nunito',
@@ -850,214 +900,203 @@ class _StoryProgressBar extends StatelessWidget {
 }
 
 class _StoryTextCard extends StatelessWidget {
-  const _StoryTextCard({
-    required this.story,
-    required this.currentIndex,
-    required this.activeWordIndex,
-    required this.liveProblemWord,
-    required this.listening,
-    required this.problemWords,
-  });
-
+  const _StoryTextCard({required this.story, required this.currentIndex});
   final Story story;
   final int currentIndex;
-  final int activeWordIndex;
-  final String? liveProblemWord;
-  final bool listening;
-  final List<String> problemWords;
 
   @override
-  Widget build(BuildContext context) {
-    final problemSet = problemWords.map((w) => w.toLowerCase()).toSet();
-    final liveProblem = liveProblemWord?.toLowerCase();
-    return LumoGlassCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final sentence in story.sentences) ...[
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+  Widget build(BuildContext context) => LumoGlassCard(
+        padding: const EdgeInsets.all(14),
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final sentence in story.sentences)
+            Container(
+              margin: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               decoration: BoxDecoration(
                 color: sentence.index == currentIndex
-                    ? LumoVisualTokens.glassRow
+                    ? const Color(0xFF1E4973)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(LumoRadius.md),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Wrap(
-                spacing: 5,
-                runSpacing: 5,
-                children: sentence.words.asMap().entries.map((entry) {
-                  final normalized = entry.value.text
-                      .toLowerCase()
-                      .replaceAll(RegExp(r'[^a-zäöüß]'), '');
-                  final isProblem = problemSet.contains(normalized) ||
-                      normalized == liveProblem ||
-                      entry.value.isProblemWord;
-                  final isCurrent = sentence.index == currentIndex &&
-                      entry.key == activeWordIndex;
-                  return _SyllableWord(
-                    word: entry.value,
-                    active: sentence.index == currentIndex,
-                    current: isCurrent,
-                    listening: listening,
-                    problem: isProblem,
-                  );
-                }).toList(),
-              ),
+              child: Text(sentence.text,
+                  style: TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 17,
+                    height: 1.4,
+                    color: Colors.white,
+                    fontWeight: sentence.index == currentIndex
+                        ? FontWeight.w900
+                        : FontWeight.w700,
+                  )),
             ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _SyllableWord extends StatelessWidget {
-  const _SyllableWord({
-    required this.word,
-    required this.active,
-    required this.current,
-    required this.listening,
-    required this.problem,
-  });
-
-  final WordToken word;
-  final bool active;
-  final bool current;
-  final bool listening;
-  final bool problem;
-
-  @override
-  Widget build(BuildContext context) {
-    final highlight = current && active;
-    final bg = problem
-        ? LumoColors.goldSurface
-        : highlight
-            ? LumoVisualTokens.white
-            : Colors.transparent;
-    final border = problem
-        ? Border.all(color: LumoColors.gold.withOpacity(.48), width: 1.4)
-        : highlight
-            ? Border.all(
-                color: listening ? LumoColors.teal : LumoColors.orange,
-                width: 2)
-            : null;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 120),
-      padding: EdgeInsets.symmetric(
-          horizontal: highlight || problem ? 8 : 0,
-          vertical: highlight || problem ? 5 : 2),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(LumoRadius.sm),
-        border: border,
-        boxShadow: highlight
-            ? [
-                BoxShadow(
-                    color: LumoColors.orange.withOpacity(.16),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4))
-              ]
-            : null,
-      ),
-      child: RichText(
-        text: TextSpan(
-          children: word.syllables.asMap().entries.map((entry) {
-            return TextSpan(
-              text: entry.value,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: highlight
-                    ? 25
-                    : active
-                        ? 22
-                        : 18,
-                fontWeight: FontWeight.w900,
-                color: problem
-                    ? LumoColors.orange
-                    : highlight
-                        ? LumoVisualTokens.night
-                        : entry.key.isEven
-                            ? LumoVisualTokens.cyanBright
-                            : LumoVisualTokens.white,
-                decoration: active && !highlight
-                    ? TextDecoration.underline
-                    : TextDecoration.none,
-              ),
-            );
-          }).toList(),
-        ),
-      ),
-    );
-  }
+        ]),
+      );
 }
 
 class _ActiveSentenceCard extends StatelessWidget {
   const _ActiveSentenceCard({
     required this.sentence,
-    required this.attemptNumber,
-    required this.lastScore,
+    required this.reduceMotion,
     required this.lumoLine,
     required this.activeWordIndex,
     required this.liveProblemWord,
     required this.listening,
+    required this.awaiting,
+    required this.finished,
   });
 
   final StorySentence sentence;
-  final int attemptNumber;
-  final double? lastScore;
+  final bool reduceMotion, awaiting, finished;
   final String lumoLine;
   final int activeWordIndex;
   final String? liveProblemWord;
   final bool listening;
 
   @override
-  Widget build(BuildContext context) {
-    return LumoGlassCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Jetzt lesen · Versuch ${attemptNumber.clamp(1, 3)} von 3',
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              color: LumoVisualTokens.cyanBright,
-              fontSize: 13,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 8),
-          ReadingActiveSentenceView(
-            sentence: sentence,
-            activeWordIndex: activeWordIndex,
-            problemWord: liveProblemWord,
+  Widget build(BuildContext context) => LumoGlassCard(
+        padding: const EdgeInsets.all(14),
+        child: LayoutBuilder(builder: (context, box) {
+          final wide = box.maxWidth >= 500 &&
+              MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+          final partner = _ReadingPartner(
             listening: listening,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            lumoLine,
-            style: const TextStyle(
-              fontFamily: 'Nunito',
-              color: LumoVisualTokens.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
+            awaiting: awaiting,
+            finished: finished,
+            reduceMotion: reduceMotion,
+            size: wide ? 115 : 68,
+          );
+          final page = Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF2F9FF),
+              border: Border.all(color: const Color(0xFF3179AA)),
+              borderRadius: BorderRadius.circular(20),
             ),
-          ),
-          if (lastScore != null) ...[
-            const SizedBox(height: 10),
-            Text(
-              'Lesesicherheit: ${(lastScore! * 100).round()}%',
-              style: const TextStyle(
-                fontFamily: 'Nunito',
-                color: LumoVisualTokens.muted,
-                fontSize: 12,
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('DEIN LESESATZ',
+                  style: TextStyle(
+                    color: const Color(0xFF155176),
+                    fontSize: 12,
+                    letterSpacing: 1.45,
+                    fontWeight: FontWeight.w900,
+                  )),
+              const SizedBox(height: 10),
+              ReadingActiveSentenceView(
+                sentence: sentence,
+                activeWordIndex: activeWordIndex,
+                problemWord: liveProblemWord,
+                listening: listening,
+                paper: true,
               ),
-            ),
-          ],
+              const SizedBox(height: 14),
+              if (!listening && liveProblemWord != null) ...[
+                const Text('Übungswort',
+                    style: TextStyle(
+                      color: const Color(0xFF825014),
+                      fontWeight: FontWeight.w900,
+                    )),
+                const SizedBox(height: 5),
+              ],
+              Semantics(
+                  liveRegion: !listening,
+                  child: Text(
+                    lumoLine,
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      color: const Color(0xFF14365A),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  )),
+            ]),
+          );
+          return wide
+              ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  SizedBox(width: 156, child: partner),
+                  const SizedBox(width: 14),
+                  Expanded(child: page),
+                ])
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                      partner,
+                      const SizedBox(height: 8),
+                      page,
+                    ]);
+        }),
+      );
+}
+
+class _ReadingPartner extends StatelessWidget {
+  const _ReadingPartner({
+    required this.listening,
+    required this.awaiting,
+    required this.finished,
+    required this.reduceMotion,
+    required this.size,
+  });
+
+  final bool listening, awaiting, finished, reduceMotion;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, icon, pose) = switch ((listening, awaiting, finished)) {
+      (true, _, _) => (
+          'Lumo hört zu',
+          Icons.hearing_rounded,
+          LumoDesignFoxPose.bookPoint
+        ),
+      (_, true, _) => (
+          'Lumo denkt nach',
+          Icons.more_horiz_rounded,
+          LumoDesignFoxPose.bookPoint
+        ),
+      (_, _, true) => (
+          'Geschichte gelesen',
+          Icons.auto_awesome_rounded,
+          LumoDesignFoxPose.thumbWink
+        ),
+      _ => (
+          'Dein Lesepartner',
+          Icons.menu_book_rounded,
+          LumoDesignFoxPose.bookWelcome
+        ),
+    };
+    return Semantics(
+      liveRegion: true,
+      label: label,
+      excludeSemantics: true,
+      key: listening ? const ValueKey('reading-lumo-listening') : null,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: 4,
+        spacing: 8,
+        children: [
+          LumoCharacter(
+            pose: pose,
+            size: size,
+            reduceMotion: reduceMotion,
+            intro: false,
+            idleHops: false,
+          ),
+          Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              children: [
+                Icon(icon, size: 18, color: LumoVisualTokens.cyanBright),
+                Text(label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Nunito',
+                        fontWeight: FontWeight.w900)),
+              ]),
         ],
       ),
     );
@@ -1068,7 +1107,7 @@ class _MicrophonePanel extends StatelessWidget {
   const _MicrophonePanel({
     required this.listening,
     required this.enabled,
-    required this.lastTranscript,
+    required this.waiting,
     required this.error,
     required this.showNotHeardHint,
     required this.onTap,
@@ -1076,7 +1115,7 @@ class _MicrophonePanel extends StatelessWidget {
 
   final bool listening;
   final bool enabled;
-  final String lastTranscript;
+  final bool waiting;
   final String? error;
   final bool showNotHeardHint;
   final VoidCallback? onTap;
@@ -1090,7 +1129,10 @@ class _MicrophonePanel extends StatelessWidget {
       subline = 'Im Elternbereich kann das Mikrofon eingeschaltet werden.';
     } else if (listening) {
       headline = 'Ich höre zu …';
-      subline = 'Lies den Satz ruhig bis zum Ende. Tippe zum Stoppen.';
+      subline = 'Lies bis zum Punkt. Wenn du fertig bist, tippe auf Stopp.';
+    } else if (waiting) {
+      headline = 'Einen Moment …';
+      subline = 'Das Mikrofon verarbeitet gerade die Aufnahme.';
     } else if (showNotHeardHint) {
       headline = 'Ich habe dich nicht gut gehört.';
       subline =
@@ -1134,50 +1176,23 @@ class _MicrophonePanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              GestureDetector(
+              IconButton.filled(
                 key: const ValueKey('reading-microphone'),
-                onTap: enabled ? onTap : null,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: !enabled
-                        ? LumoVisualTokens.glassRow
-                        : listening
-                            ? const Color(0xFF16885A)
-                            : LumoVisualTokens.cyan,
-                    boxShadow: enabled
-                        ? [
-                            BoxShadow(
-                              color: LumoVisualTokens.cyan.withOpacity(.25),
-                              blurRadius: 14,
-                              offset: const Offset(0, 5),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Icon(
-                    listening ? Icons.stop_rounded : Icons.mic_rounded,
-                    color: Colors.white,
-                    size: 32,
-                  ),
+                tooltip: listening ? 'Lesen beenden' : 'Lumo zuhören lassen',
+                onPressed: enabled && !waiting ? onTap : null,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(58, 58),
+                  backgroundColor: listening
+                      ? const Color(0xFF12745C)
+                      : LumoVisualTokens.cyan,
+                  foregroundColor:
+                      listening ? Colors.white : LumoVisualTokens.night,
                 ),
+                icon: Icon(listening ? Icons.stop_rounded : Icons.mic_rounded,
+                    size: 28),
               ),
             ],
           ),
-          if (lastTranscript.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(
-              'Gehört: $lastTranscript',
-              style: const TextStyle(
-                fontFamily: 'Nunito',
-                color: LumoVisualTokens.white,
-                fontSize: 13,
-              ),
-            ),
-          ],
           if (error != null && error != 'error_no_match') ...[
             const SizedBox(height: 8),
             Text(

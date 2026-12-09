@@ -18,7 +18,11 @@ class ReadingTextCleaner {
       targetSkills: story.targetSkills,
       signature: story.signature,
       sentences: story.sentences.map((s) {
-        final clean = sentence(s.text)
+        // Preserve pauses and end marks in the actual reading exercise.
+        // The recognizer independently strips punctuation during alignment.
+        final clean = s.text
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim()
             .replaceAll('Neüs', 'Neues')
             .replaceAll('Baürnhof', 'Bauernhof')
             .replaceAll('genaüm Schaün', 'genauem Schauen')
@@ -27,7 +31,11 @@ class ReadingTextCleaner {
           id: s.id,
           index: s.index,
           text: clean,
-          words: const SyllableWordColorizer().tokenize(clean, problemWords: s.words.where((w) => w.isProblemWord).map((w) => w.text).toList(growable: false)),
+          words: const SyllableWordColorizer().tokenize(clean,
+              problemWords: s.words
+                  .where((w) => w.isProblemWord)
+                  .map((w) => w.text)
+                  .toList(growable: false)),
         );
       }).toList(growable: false),
     );

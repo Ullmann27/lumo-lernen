@@ -322,7 +322,7 @@ void main() {
     expect(app.learningSkills(), isEmpty);
     Navigator.of(tester.element(find.byType(LumoStoryLibraryScreen))).pop();
     await frames(tester);
-    expect(tester.widget<GestureDetector>(microphone).onTap, isNotNull);
+    expect(tester.widget<IconButton>(microphone).onPressed, isNotNull);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     await frames(tester);

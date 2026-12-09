@@ -13,13 +13,17 @@ import 'package:lumo_lernen/features/reading/lumo_reading_buddy_screen.dart';
 import 'package:lumo_lernen/features/reading/reading_comprehension.dart';
 import 'package:lumo_lernen/features/reading/reading_text_library.dart';
 import 'package:lumo_lernen/features/reading/reading_content.dart';
+import 'package:lumo_lernen/features/reading/widgets/reading_active_sentence_view.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 
 class _Speech extends LumoSpeechListener {
   ValueChanged<String>? result;
   ValueChanged<String>? finalResult;
   VoidCallback? noMatch;
-  int starts = 0;
+  int starts = 0, stops = 0;
+  LumoSpeechRecognition? evidence;
+  @override
+  LumoSpeechRecognition? get lastRecognition => evidence;
   bool active = false;
   @override
   bool get listening => active;
@@ -33,6 +37,7 @@ class _Speech extends LumoSpeechListener {
       ValueChanged<String>? onFinalResult,
       VoidCallback? onNoMatch}) async {
     starts++;
+    evidence = null;
     active = true;
     result = onResult;
     finalResult = onFinalResult;
@@ -45,7 +50,9 @@ class _Speech extends LumoSpeechListener {
     notifyListeners();
   }
 
-  void finish(String text) {
+  void finish(String text, {double? confidence = .95}) {
+    evidence = LumoSpeechRecognition(
+        captureId: starts, text: text, isFinal: true, confidence: confidence);
     active = false;
     finalResult?.call(text);
     notifyListeners();
@@ -57,7 +64,10 @@ class _Speech extends LumoSpeechListener {
   }
 
   @override
-  Future<void> stopListening() => cancel();
+  Future<void> stopListening() {
+    stops++;
+    return cancel();
+  }
 }
 
 class _ReadingState extends LumoAppState {
@@ -189,10 +199,12 @@ void main() {
   }
 
   for (final showLine in [false, true]) {
-    testWidgets('grade two reader can repair an answer without regrading (showLine=$showLine)',
+    testWidgets(
+        'grade two reader can repair an answer without regrading (showLine=$showLine)',
         (tester) async {
       final speech = _Speech();
-      final app = await _mount(tester, speech, microphone: false, title: 'Im Winter');
+      final app =
+          await _mount(tester, speech, microphone: false, title: 'Im Winter');
       Finder key(String value) => find.byKey(ValueKey(value));
       expect(find.byIcon(Icons.mic_rounded), findsNothing);
       expect(find.textContaining('vom Mikrofon zugeordnet'), findsNothing);
@@ -201,7 +213,8 @@ void main() {
       await _tap(tester, key('reading-answer-2'));
       expect(_record(app)!.wrong, 1);
       final bus = LumoCompanionRequests.instance;
-      expect(bus.taskContext.value!.answerChoices, ReadingTextLibrary.forGrade(2).first.lines);
+      expect(bus.taskContext.value!.answerChoices,
+          ReadingTextLibrary.forGrade(2).first.lines);
       expect(bus.taskContext.value!.prompt, contains('Welcher Satz'));
       expect(find.textContaining('Hier steht es:'), findsNothing);
       await _tap(tester, key('reading-line-0'));
@@ -214,15 +227,24 @@ void main() {
         expect(find.textContaining('genau diese Auskunft'), findsOneWidget);
         expect(_record(app)!.wrong, 1);
       }
-      await _tap(tester, showLine ? find.text('Zeig mir den Satz') : key('reading-line-2'));
-      expect(find.textContaining('Hier steht es: Sie geben ihm eine Karotte als Nase.'), findsOneWidget);
+      await _tap(tester,
+          showLine ? find.text('Zeig mir den Satz') : key('reading-line-2'));
+      expect(
+          find.textContaining(
+              'Hier steht es: Sie geben ihm eine Karotte als Nase.'),
+          findsOneWidget);
       await _tap(tester, key('reading-answer-1'));
       expect(find.textContaining('Vergleiche deine Antwort'), findsOneWidget);
-      expect(bus.requestLearningAction(LumoLearningAction.proposeAnswer,
-          identity: evidenceIdentity, candidate: 'Eine Karotte'), isFalse);
+      expect(
+          bus.requestLearningAction(LumoLearningAction.proposeAnswer,
+              identity: evidenceIdentity, candidate: 'Eine Karotte'),
+          isFalse);
       if (showLine) {
-        expect(bus.requestLearningAction(LumoLearningAction.proposeAnswer,
-            identity: bus.learningIdentity.value!, candidate: 'Eine Karotte'), isTrue);
+        expect(
+            bus.requestLearningAction(LumoLearningAction.proposeAnswer,
+                identity: bus.learningIdentity.value!,
+                candidate: 'Eine Karotte'),
+            isTrue);
         await _frames(tester);
         await _tap(tester, key('reading-lumo-confirm'));
       } else {
@@ -231,7 +253,10 @@ void main() {
       expect(bus.taskContext.value!.lastCorrect, isTrue);
       expect(bus.taskContext.value!.lastAnswer, 'Eine Karotte');
 
-      expect(find.text('Genau! Im Text steht: Sie geben ihm eine Karotte als Nase.'), findsOneWidget);
+      expect(
+          find.text(
+              'Genau! Im Text steht: Sie geben ihm eine Karotte als Nase.'),
+          findsOneWidget);
       expect(_record(app)!.wrong, 1);
       expect(_record(app)!.correct, 0);
       expect(app.state.stars, 0);
@@ -361,12 +386,10 @@ void main() {
         bus.requestLearningAction(LumoLearningAction.proposeAnswer,
             identity: original, candidate: 'Kuchen'),
         isFalse);
-    tester.binding
-        .handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await _frames(tester);
     expect(bus.taskContext.value, isNull);
-    tester.binding
-        .handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await _frames(tester);
     for (final size in [const Size(344, 882), const Size(690, 829)]) {
       await tester.binding.setSurfaceSize(size);
@@ -402,6 +425,67 @@ void main() {
         isNull);
     expect(app.learningDailyDone(), 0);
     expect(find.textContaining('Das war kein Fehler.'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Satzcoach wartet trotz vollständiger Vorschau auf das Satzende',
+      (tester) async {
+    final speech = _Speech();
+    final app = await _mount(tester, _Speech());
+    LumoVoice.instance.isEnabled = false;
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: ReadingContent(
+      appState: app,
+      onBack: () {},
+      speechListener: speech,
+    ))));
+    await _frames(tester);
+    final task = LumoCompanionRequests.instance.taskContext.value!;
+    expect(task.prompt, matches(RegExp(r'[.!?]$')));
+    expect(find.textContaining(RegExp(r'[.!?]$'), findRichText: true),
+        findsWidgets);
+    await _tap(tester, find.byIcon(Icons.mic_rounded));
+    speech.emit(task.prompt);
+    await _frames(tester);
+    expect(speech.stops, 0);
+    expect(
+        find.byKey(const ValueKey('reading-lumo-listening')), findsOneWidget);
+    speech.emit('Zitrone');
+    await _frames(tester);
+    expect(
+        tester
+            .widget<ReadingActiveSentenceView>(
+                find.byType(ReadingActiveSentenceView))
+            .problemWord,
+        isNull);
+    speech.finish(task.prompt, confidence: .37);
+    await _frames(tester);
+    expect(
+        LumoCompanionRequests.instance.taskContext.value!.prompt, task.prompt);
+    expect(app.learningDailyDone(), 0);
+    expect(find.textContaining('Das war kein Fehler.'), findsWidgets);
+    expect(find.textContaining('Lesesicherheit:'), findsNothing);
+    expect(find.byKey(const ValueKey('reading-lumo-listening')), findsNothing);
+  });
+  testWidgets('Satz lässt sich ohne Mikrofon und ohne Bewertung weiterlesen',
+      (tester) async {
+    final speech = _Speech();
+    final app = await _mount(tester, _Speech(), microphone: false);
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: ReadingContent(
+      appState: app,
+      onBack: () {},
+      speechListener: speech,
+    ))));
+    await _frames(tester);
+    final bus = LumoCompanionRequests.instance;
+    final original = bus.learningIdentity.value!.taskId;
+    await _tap(tester, find.text('Ohne Mikro weiter'));
+    expect(bus.learningIdentity.value!.taskId, isNot(original));
+    expect(speech.starts, 0);
+    expect(app.learningDailyDone(), 0);
+    expect(app.learningSkills(), isEmpty);
     expect(tester.takeException(), isNull);
   });
 }

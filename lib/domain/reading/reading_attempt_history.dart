@@ -32,7 +32,10 @@ class ReadingSentenceAttempt {
   final String? problemWord;
 
   bool get reliableReadingProblem =>
-      !correctEnough && !recognitionUnclear && problemWord != null && problemWord!.trim().isNotEmpty;
+      !correctEnough &&
+      !recognitionUnclear &&
+      problemWord != null &&
+      problemWord!.trim().isNotEmpty;
 }
 
 class ReadingAttemptDecision {
@@ -51,12 +54,15 @@ class ReadingAttemptDecision {
       outcome == ReadingAttemptOutcome.confirmedProblemWord ||
       outcome == ReadingAttemptOutcome.controlledContinueAfterMaxAttempts;
 
-  bool get shouldKeepSameAttempt => outcome == ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear;
-  bool get shouldAdvanceControlled => outcome == ReadingAttemptOutcome.controlledContinueAfterMaxAttempts;
+  bool get shouldKeepSameAttempt =>
+      outcome == ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear;
+  bool get shouldAdvanceControlled =>
+      outcome == ReadingAttemptOutcome.controlledContinueAfterMaxAttempts;
 }
 
 class ReadingAttemptLedger {
-  final Map<String, List<ReadingSentenceAttempt>> _attemptsBySentence = <String, List<ReadingSentenceAttempt>>{};
+  final Map<String, List<ReadingSentenceAttempt>> _attemptsBySentence =
+      <String, List<ReadingSentenceAttempt>>{};
   final Set<String> _correctedSentenceIds = <String>{};
   final Set<String> _clearedProblemWords = <String>{};
 
@@ -77,7 +83,8 @@ class ReadingAttemptLedger {
       problemWord: analysis.problemWord,
       occurredAt: DateTime.now(),
     );
-    final attempts = _attemptsBySentence.putIfAbsent(sentence.id, () => <ReadingSentenceAttempt>[]);
+    final attempts = _attemptsBySentence.putIfAbsent(
+        sentence.id, () => <ReadingSentenceAttempt>[]);
     attempts.add(attempt);
 
     if (analysis.correctEnough) {
@@ -88,20 +95,22 @@ class ReadingAttemptLedger {
       }
       return const ReadingAttemptDecision(
         outcome: ReadingAttemptOutcome.accepted,
-        childMessage: 'Ich habe den Satz gut erkannt. Wir lesen jetzt ruhig weiter.',
+        childMessage:
+            'Ich habe den Satz gut erkannt. Wir lesen jetzt ruhig weiter.',
       );
     }
 
     if (recognitionUnclear) {
       return const ReadingAttemptDecision(
         outcome: ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear,
-        childMessage: 'Ich habe dich nicht gut verstanden. Wir zaehlen das nicht als Fehler. Lies denselben Satz nochmal langsam.',
+        childMessage:
+            'Ich habe dich nicht gut verstanden. Wir zaehlen das nicht als Fehler. Lies denselben Satz nochmal langsam.',
       );
     }
 
     final confirmed = _confirmedProblemWordFor(sentence.id);
     if (attemptNumber >= 3) {
-      final word = confirmed ?? analysis.problemWord;
+      final word = confirmed;
       return ReadingAttemptDecision(
         outcome: ReadingAttemptOutcome.controlledContinueAfterMaxAttempts,
         confirmedProblemWord: word,
@@ -115,7 +124,8 @@ class ReadingAttemptLedger {
       return ReadingAttemptDecision(
         outcome: ReadingAttemptOutcome.confirmedProblemWord,
         confirmedProblemWord: confirmed,
-        childMessage: 'Stopp, kleiner Lesefuchs. Das Wort "$confirmed" lesen wir langsam: $confirmed. Lies den Satz ab dort nochmal.',
+        childMessage:
+            'Schau auf „$confirmed“. Sprich es Silbe für Silbe. Lies dann den ganzen Satz noch einmal.',
       );
     }
 
@@ -123,13 +133,15 @@ class ReadingAttemptLedger {
     return ReadingAttemptDecision(
       outcome: ReadingAttemptOutcome.retryBecauseReadingNeedsPractice,
       childMessage: word == null
-          ? 'Fast. Lies den Satz noch einmal langsam und deutlich.'
-          : 'Fast. Schau auf das Wort "$word". Lumo liest es vor: $word. Dann lies den Satz nochmal.',
+          ? 'Lies den Satz in deinem Tempo noch einmal.'
+          : 'Schau auf „$word“. Probiere das Wort langsam und lies dann den ganzen Satz noch einmal.',
     );
   }
 
-  ReadingAttemptDecision recordNoSpeech({required StorySentence sentence, required int attemptNumber}) {
-    final attempts = _attemptsBySentence.putIfAbsent(sentence.id, () => <ReadingSentenceAttempt>[]);
+  ReadingAttemptDecision recordNoSpeech(
+      {required StorySentence sentence, required int attemptNumber}) {
+    final attempts = _attemptsBySentence.putIfAbsent(
+        sentence.id, () => <ReadingSentenceAttempt>[]);
     attempts.add(ReadingSentenceAttempt(
       sentenceId: sentence.id,
       sentenceText: sentence.text,
@@ -142,7 +154,8 @@ class ReadingAttemptLedger {
     ));
     return const ReadingAttemptDecision(
       outcome: ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear,
-      childMessage: 'Ich habe dich nicht gut verstanden. Wir zaehlen das nicht als Fehler. Lies denselben Satz nochmal langsam.',
+      childMessage:
+          'Ich habe dich nicht gut verstanden. Wir zaehlen das nicht als Fehler. Lies denselben Satz nochmal langsam.',
     );
   }
 
@@ -151,12 +164,14 @@ class ReadingAttemptLedger {
     for (final entry in _attemptsBySentence.entries) {
       if (_correctedSentenceIds.contains(entry.key)) continue;
       final confirmed = _confirmedProblemWordFor(entry.key);
-      if (confirmed != null && !_clearedProblemWords.contains(confirmed)) words.add(confirmed);
+      if (confirmed != null && !_clearedProblemWords.contains(confirmed))
+        words.add(confirmed);
     }
     return words.toList(growable: false);
   }
 
-  int get totalAttempts => _attemptsBySentence.values.fold<int>(0, (sum, attempts) => sum + attempts.length);
+  int get totalAttempts => _attemptsBySentence.values
+      .fold<int>(0, (sum, attempts) => sum + attempts.length);
 
   int get recognitionUnclearCount => _attemptsBySentence.values
       .expand((attempts) => attempts)
@@ -165,9 +180,11 @@ class ReadingAttemptLedger {
 
   String? _confirmedProblemWordFor(String sentenceId) {
     if (_correctedSentenceIds.contains(sentenceId)) return null;
-    final attempts = _attemptsBySentence[sentenceId] ?? const <ReadingSentenceAttempt>[];
+    final attempts =
+        _attemptsBySentence[sentenceId] ?? const <ReadingSentenceAttempt>[];
     final counts = <String, int>{};
-    for (final attempt in attempts.where((attempt) => attempt.reliableReadingProblem)) {
+    for (final attempt
+        in attempts.where((attempt) => attempt.reliableReadingProblem)) {
       final word = attempt.problemWord!.trim().toLowerCase();
       if (_clearedProblemWords.contains(word)) continue;
       counts[word] = (counts[word] ?? 0) + 1;
@@ -175,14 +192,11 @@ class ReadingAttemptLedger {
     for (final entry in counts.entries) {
       if (entry.value >= 2) return entry.key;
     }
-    // Nach drei Versuchen reicht ein wiederholt plausibler Einzelfehler,
-    // damit Lumo das Wort in die Leseschwaechen aufnimmt.
-    final reliable = attempts.where((attempt) => attempt.reliableReadingProblem).toList(growable: false);
-    if (reliable.length >= 2) return reliable.last.problemWord?.trim().toLowerCase();
     return null;
   }
 
-  bool _isRecognitionUnclear(String expectedText, SentenceReadingAnalysis analysis) {
+  bool _isRecognitionUnclear(
+      String expectedText, SentenceReadingAnalysis analysis) {
     final spokenTokens = _tokens(analysis.spokenText);
     final expectedTokens = _tokens(expectedText);
     if (spokenTokens.isEmpty) return true;
@@ -190,7 +204,9 @@ class ReadingAttemptLedger {
     if (spokenTokens.length <= 1 && expectedTokens.length >= 3) return true;
     if (analysis.alignmentScore < .20) return true;
     // Wenn die Analyse ein konkretes Problemwort hat, ist das nicht nur Mikrofonrauschen.
-    if (analysis.problemWord != null && analysis.problemWord!.trim().isNotEmpty && analysis.alignmentScore >= .28) return false;
+    if (analysis.problemWord != null &&
+        analysis.problemWord!.trim().isNotEmpty &&
+        analysis.alignmentScore >= .28) return false;
     if (analysis.problemWord == null && analysis.events.isEmpty) return true;
     return false;
   }
