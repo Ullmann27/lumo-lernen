@@ -1869,6 +1869,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           chalkTurn: chalkTurn,
           chalkPin: chalkPin,
           chalkApplause: writing != null && _gesture == LumoCallGesture.cheer,
+          containedSpeech: writing != null,
           walkingOnBoard: traveling,
           groundedPraise: true,
           loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',

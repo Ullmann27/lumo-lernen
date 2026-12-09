@@ -654,7 +654,7 @@ void main() {
       await frames(18);
       mic.finish('Wie schreibt man ein A?');
       await _frames(t, captureDir == null ? 4 : 1);
-      await frames(56);
+      await frames(39);
       expect(api.turns, 0, reason: 'ABC bleibt eine lokale Übung.');
       expect(find.byKey(const ValueKey('lumo-call-trace-canvas')), findsOneWidget);
       final coach = t.widget<LumoCallTraceCoach>(
@@ -682,7 +682,7 @@ void main() {
         await illustrate(paths.first.reversed.toList(), 39);
         expect(find.text('Starte am orangefarbenen Punkt.'), findsOneWidget);
         for (final stroke in paths) {
-          await illustrate(stroke, 36);
+          await illustrate(stroke, 24);
         }
         expect(find.text('Fertig'), findsOneWidget);
         await frames(30);

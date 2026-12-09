@@ -113,6 +113,47 @@ void main() {
     expect(feedback, isEmpty, reason: 'Kein Abschluss vor dem Querstrich.');
   });
 
+  testWidgets(
+      'child can start as soon as the chalk lifts, before Lumo turns back',
+      (t) async {
+    final feedback = <LumoTraceFeedback>[];
+    final pointer = <bool>[];
+    await t.pumpWidget(MaterialApp(
+      home: Scaffold(
+          body: LumoCallTraceCoach(
+        symbols: const ['A'],
+        quiet: false,
+        onFeedback: feedback.add,
+        onClose: () {},
+        onTracePointerActive: pointer.add,
+        buildLumo: (size, contact, aim, walking, yaw, pin) =>
+            SizedBox.square(dimension: size),
+      )),
+    ));
+    final r = t.getRect(find.byKey(const ValueKey('lumo-call-trace-canvas')));
+    final line = LetterTemplates.all['A']!.demoStrokes.first;
+    Offset place(Offset p) =>
+        r.center +
+        Offset(-r.width * .03, r.height * .24) +
+        (p - const Offset(50, 50)) * (r.shortestSide * .0034);
+    await t.pump(const Duration(milliseconds: 2220));
+    await t.tapAt(place(line.first));
+    expect(pointer, isEmpty, reason: 'Chalk is still drawing.');
+    await t.pump(const Duration(milliseconds: 280));
+    expect(find.text('Du zeichnest Strich 1'), findsOneWidget);
+    final g = await t.startGesture(place(line.first));
+    for (final p in line.skip(1)) {
+      await g.moveTo(place(p));
+    }
+    await g.up();
+    expect(pointer, [true, false], reason: 'No pause while he turns.');
+    await t.pump(const Duration(milliseconds: 830));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 2050));
+    expect(find.text('Du zeichnest Strich 2'), findsOneWidget);
+    expect(feedback, isEmpty);
+  });
+
   testWidgets('A waits for three strokes, rejects a bad stroke, then approves',
       (t) async {
     final feedback = <LumoTraceFeedback>[];

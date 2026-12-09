@@ -8,6 +8,7 @@ import 'baby_tutor_motion.dart';
 /// Vertices on a rigid segment keep their distances throughout the arc.
 class BoardRig {
   final _parts = List.generate(5, (_) => <(int, double)>[]);
+  final _chalkParts = List.generate(5, (_) => <(int, double)>[]);
   final Set<int> seams = {};
   final _hands = List.generate(2, (_) => <(int, double)>[]);
   final _upper = List.generate(2, (_) => <(int, double)>[]);
@@ -42,8 +43,15 @@ class BoardRig {
         if (elbow[side] >= .38) _elbow[side].add((i, elbow[side]));
       }
       arm[i] = weights[0] + weights[2];
+      final x = rest[3 * i].abs(), y = rest[3 * i + 1];
+      final sleeve = _fade((x - .245) / .16);
+      final hood = _fade((y - .98) / .18);
       for (var k = 0; k < 5; k++) {
-        if (weights[k] > 0) _parts[k].add((3 * i, weights[k]));
+        if (weights[k] > 0) {
+          _parts[k].add((3 * i, weights[k]));
+          final mask = k == 4 ? hood : sleeve;
+          if (mask > 0) _chalkParts[k].add((3 * i, weights[k] * mask));
+        }
       }
     }
     for (int f = 0; f < faces.length; f += 4) {
@@ -57,6 +65,11 @@ class BoardRig {
         seams.add(f);
       }
     }
+  }
+
+  static double _fade(double t) {
+    final u = t.clamp(0, 1).toDouble();
+    return u * u * (3 - 2 * u);
   }
 
   /// Palm anchor measured from the real, already posed paw vertices.
@@ -100,16 +113,16 @@ class BoardRig {
     final angle = ray.direction;
     final bend = ((a * a + distance * distance - b * b) / (2 * a * distance))
         .clamp(-1.0, 1.0);
-    final oldTurn = (h - e).direction - (e - s).direction;
-    final direction =
-        angle + (math.sin(oldTurn) > 0 ? -1 : 1) * math.acos(bend);
+    // Keep a consistent elbow bend while the tip moves across the board.
+    final bendSide = right ? -1 : 1;
+    final direction = angle + bendSide * math.acos(bend);
     final nextElbow = s + Offset(math.cos(direction), math.sin(direction)) * a;
     final nextHand = s + ray / ray.distance * distance;
     final upperTurn = direction - (e - s).direction;
-    _rotate2D(x, y, _parts[side * 2], s, upperTurn);
+    _rotate2D(x, y, _chalkParts[side * 2], s, upperTurn);
     final lowerTurn =
         (nextHand - nextElbow).direction - (h - e).direction - upperTurn;
-    _rotate2D(x, y, _parts[side * 2 + 1], nextElbow, lowerTurn);
+    _rotate2D(x, y, _chalkParts[side * 2 + 1], nextElbow, lowerTurn);
   }
 
   void _rotate2D(Float32List x, Float32List y, List<(int, double)> vertices,
@@ -124,19 +137,23 @@ class BoardRig {
   }
 
   void pose(Float32List p, double reach, double attention, bool right,
-      {double pitch = 0}) {
+      {double pitch = 0, bool protectTorso = false}) {
     final side = right ? 1.0 : -1.0, arm = right ? 0 : 2;
     final tilt = (pitch * 180 / math.pi).clamp(-33.0, 40.0);
     _rotate(p, arm + 1, .325 * side, .755, right ? .29 : .24, -12 * reach, 0,
-        19 * side * reach);
+        19 * side * reach,
+        protectTorso: protectTorso);
     _rotate(p, arm, .23 * side, .93, .25, -13 * reach, 0,
-        (69 - tilt) * side * reach);
+        (69 - tilt) * side * reach,
+        protectTorso: protectTorso);
     _rotate(p, 4, 0, 1.15, .25, (1.5 + tilt * .23) * attention,
-        15 * side * attention, -2 * side * attention);
+        15 * side * attention, -2 * side * attention,
+        protectTorso: protectTorso);
   }
 
   void _rotate(Float32List p, int part, double px, double py, double pz,
-      double x, double y, double z) {
+      double x, double y, double z,
+      {bool protectTorso = false}) {
     const rad = math.pi / 180;
     final cx = math.cos(x * rad),
         sx = math.sin(x * rad),
@@ -144,7 +161,7 @@ class BoardRig {
         sy = math.sin(y * rad),
         cz = math.cos(z * rad),
         sz = math.sin(z * rad);
-    for (final (i, w) in _parts[part]) {
+    for (final (i, w) in (protectTorso ? _chalkParts : _parts)[part]) {
       final a = p[i] - px, b = p[i + 1] - py, c = p[i + 2] - pz;
       final h = cx * b - sx * c, d = sx * b + cx * c, l = cy * a + sy * d;
       p[i] += w * (cz * l - sz * h - a);

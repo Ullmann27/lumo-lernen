@@ -242,6 +242,11 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
           _arrived = true;
           _previousStep = _step;
         });
+        if (_handoffSubmitted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _handoffSubmitted) _commitStroke();
+          });
+        }
       }
     });
   var _symbol = 0;
@@ -251,6 +256,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   var _arrived = false;
   var _firstApproach = true;
   var _returning = false;
+  var _handoffSubmitted = false;
   double get _approachEnd => widget.buildLumo == null ? .25 : .47;
   double get _drawEnd => widget.buildLumo == null ? .81 : .77;
   var _retry = false;
@@ -264,6 +270,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   LetterTemplate get _template => _traceTemplate(widget.symbols[_symbol])!;
   List<List<Offset>> get _paths => _template.demoStrokes;
   bool get _complete => _step == _paths.length;
+
+  bool get _childTurn => !_showing || _lead.value >= _drawEnd;
 
   bool get _entering => _showing && _lead.value < _approachEnd;
   double get _drawFraction =>
@@ -289,6 +297,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
 
   void _reset() {
     _pointer = null;
+    _handoffSubmitted = false;
     _step = 0;
     _previousStep = 0;
     _finished.clear();
@@ -338,7 +347,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   }
 
   void _begin(PointerDownEvent event, Size size) {
-    if (_pointer != null || _showing || _complete) return;
+    if (_pointer != null || !_childTurn || _complete || _handoffSubmitted)
+      return;
     _pointer = event.pointer;
     widget.onTracePointerActive?.call(true);
     _ink = [_normalize(event.localPosition, size)];
@@ -358,6 +368,16 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     widget.onTracePointerActive?.call(false);
     final end = _normalize(event.localPosition, size);
     if ((end - _ink.last).distance > .4) _ink.add(end);
+    if (_showing) {
+      // Keep the accepted touch line visible while Lumo finishes his turn.
+      // Do not snap his head and feet to the next demonstration.
+      setState(() => _handoffSubmitted = true);
+      return;
+    }
+    _commitStroke();
+  }
+
+  void _commitStroke() {
     final matches = lumoCallTraceMatches(_paths[_step], _ink);
     final finalStroke = _step + 1 == _paths.length;
     final coaching = matches
@@ -374,6 +394,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
         : lumoCallTraceCoaching(_paths[_step], _ink, retries: _tries);
     _lead.stop();
     setState(() {
+      _handoffSubmitted = false;
       _retry = !matches;
       _cue = coaching;
       _tries = matches ? 0 : _tries + 1;
@@ -437,7 +458,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
             final grip = inkTip - Offset(chalkLength * .90, -chalkLength * .43);
             final palm = spot + Offset(character * .70, character * .50);
             final contact = _showing ? pose.reach : 0.0;
-            final gaze = !_showing && _ink.isNotEmpty
+            final gaze = _childTurn && _ink.isNotEmpty
                 ? _boardPoint(size, _ink.last, sharedStage: true)
                 : inkTip;
             return Stack(
@@ -568,7 +589,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
               runSpacing: 6,
               children: [
                 FilledButton.tonalIcon(
-                  onPressed: _complete || _pointer != null
+                  onPressed: _complete || _pointer != null || _handoffSubmitted
                       ? null
                       : () => setState(() {
                             _retry = false;
@@ -593,11 +614,11 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                       liveRegion: true,
                       child: Chip(
                         avatar: Icon(
-                            _showing ? Icons.edit_outlined : Icons.touch_app,
+                            _childTurn ? Icons.touch_app : Icons.edit_outlined,
                             color: const Color(0xFF145CBE)),
                         label: Text(_entering
                             ? 'Lumo geht zur Tafel'
-                            : _showing
+                            : !_childTurn
                                 ? 'Lumo zeichnet Strich ${_step + 1}'
                                 : _retry
                                     ? 'Noch mal: Strich ${_step + 1}'

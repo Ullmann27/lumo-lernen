@@ -30,6 +30,7 @@ class LessonPresenter extends StatelessWidget {
       this.chalkTurn = 0,
       this.chalkPin,
       this.chalkApplause = false,
+      this.containedSpeech = false,
       this.outcome});
   final double size, height;
   final LumoVoice? voice;
@@ -41,7 +42,7 @@ class LessonPresenter extends StatelessWidget {
   final LumoBoardAim? aim;
   final double chalkContact, chalkTurn;
   final Offset? chalkPin;
-  final bool chalkApplause;
+  final bool chalkApplause, containedSpeech;
   final bool watchingBoard, walkingOnBoard;
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -88,7 +89,9 @@ class LessonPresenter extends StatelessWidget {
                       errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                     ),
               act: TutorAct(
-                speaking: speaking,
+                // Keep the original mouth cues without an oversized
+                // talking-arm gesture on a tight shared-board stage.
+                speaking: speaking && !containedSpeech,
                 mood: outcome == true
                     ? TutorMood.right
                     : outcome == false

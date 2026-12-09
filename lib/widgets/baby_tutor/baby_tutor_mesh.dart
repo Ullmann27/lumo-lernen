@@ -759,7 +759,7 @@ class BabyTutorMeshPainter extends CustomPainter {
     final phase = clock.value;
     final crossWeight = tutorEase(cross.value);
     final pointing = chalkContact > 0
-        ? .72 * chalkContact + .15
+        ? .87 * chalkContact
         : motionClip == null
         ? point.value
         : boardReach(motionClip, body.value) * crossWeight +
@@ -789,7 +789,9 @@ class BabyTutorMeshPainter extends CustomPainter {
       final arm = right ? 'pointRight' : 'pointLeft';
       final stops = ['', '${arm}25', '${arm}50', '${arm}75', arm];
       if(mesh.rig!=null){
-        mesh.rig!.pose(xyz, pointing, attention, right, pitch: aim?.pitch ?? 0);
+        mesh.rig!.pose(xyz, pointing, attention, right,
+            pitch: aim?.pitch ?? 0,
+            protectTorso: chalkPin != null || chalkApplause);
       }else if (mesh.morphs.containsKey(stops[1])) {
         // A quartic Bézier through the authored paw poses keeps velocity
         // continuous at quarter turns. The rest pose contributes no delta.
