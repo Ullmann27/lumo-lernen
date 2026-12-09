@@ -741,7 +741,10 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
   Widget _holoTask() => LumoHoloStage(
         key: const ValueKey('learning-module-holo-stage'),
         flyInId: widget.taskIndex,
-        burstSerial: widget.correctAnswers,
+        // Derselbe Anlass wie der Sternmoment: eine richtige Antwort in der
+        // Aufgabe auf dem Bildschirm. Eine wiederhergestellte oder neu
+        // begonnene Runde bleibt still.
+        burstSerial: _starMoments,
         reduceMotion: _reduced,
         radius: 20,
         tilt: false,
