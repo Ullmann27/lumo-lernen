@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../fox/lumo_animated_fox.dart';
 import 'baby_tutor_audio.dart';
+import 'baby_tutor_face_performance.dart';
 import 'board_rig.dart';
 import 'baby_tutor_motion.dart';
 import 'baby_tutor_stage.dart';
@@ -243,9 +244,11 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   // place (1); `_cross` hands one movement over to the next.
   late final _enter = AnimationController(vsync: this, value: 1);
   late final _cross = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 220), value: 1);
+      vsync: this, duration: const Duration(milliseconds: 290), value: 1);
   String? _clip, _fromClip;
+  Float32List? _fromPose;
   double _fromPhase = 0, _walkShare = 1;
+  double? _fromReach;
   int _turn = 0;
   Object? _scene;
   bool _entered = false, _greeting = false;
@@ -258,8 +261,21 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   void _play(String name) {
     final clip = _skeleton?.clips[name];
     if (clip == null) return;
-    if (_clip != null && _clip != name) {
-      _fromClip = _clip;
+    // Keep an identical active gesture moving instead of jumping to frame
+    // zero merely because a new lesson beat arrived.
+    if (_clip == name && _body.isAnimating) return;
+    if (_clip case final current?) {
+      final blend = tutorEase(_cross.value);
+      final currentReach = BabyTutorMeshPainter.boardReach(current, _body.value);
+      final previousReach = _fromReach ??
+          BabyTutorMeshPainter.boardReach(_fromClip, _fromPhase);
+      _fromReach = currentReach * blend + previousReach * (1 - blend);
+      _fromPose = _skeleton!.capturePose(current, _body.value,
+          bindPose: BabyTutorMeshPainter.isBoardGesture(current),
+          from: _fromClip, fromPhase: _fromPhase, mix: blend,
+          fromBindPose: BabyTutorMeshPainter.isBoardGesture(_fromClip),
+          fromPose: _fromPose);
+      _fromClip = current;
       _fromPhase = _body.value;
       _cross.forward(from: 0);
     }
@@ -296,6 +312,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       _body.stop();
       _clip = clip;
       _fromClip = null;
+      _fromPose = null;
+      _fromReach = null;
       _body.value = phase;
       _cross.value = 1;
       _enter.value = 1;
@@ -379,13 +397,25 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   }
 
   final _phase = ValueNotifier<double>(0);
+  final _faceSeconds = ValueNotifier<double>(0);
+  double _lastMotionValue = 0;
+  int _faceCycles = 0;
   @override
   void initState() {
     super.initState();
     _body.addStatusListener(_gestureEnded);
     _enter.addListener(_entranceStep);
     _motion.addListener(() {
-      _phase.value = (_motion.value * 144).floor() / 144;
+      final now = _motion.value;
+      if (now < _lastMotionValue && _motion.isAnimating) {
+        _faceCycles = (_faceCycles + 1) % 4;
+      }
+      _lastMotionValue = now;
+      // Preserve the established 24 Hz model paint cadence. The independent
+      // four-cycle time stamp makes eyelid motion vary across breath cycles.
+      final step = (now * 144).floor() / 144;
+      _phase.value = step;
+      _faceSeconds.value = 6 * (_faceCycles + step);
     });
   }
 
@@ -411,7 +441,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     if (oldWidget.mouth != widget.mouth) {
       // The mouth glides on from wherever it is right now, also when it
       // closes. It never jumps shut between two sounds.
-      final done = _blend.value;
+      final done = tutorEase(_blend.value);
       final from = <String, double>{};
       _mouthFrom.forEach((shape, weight) {
         if (weight * (1 - done) > .02) from[shape] = weight * (1 - done);
@@ -469,6 +499,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     _point.dispose();
     _motion.dispose();
     _phase.dispose();
+    _faceSeconds.dispose();
     _blend.dispose();
     super.dispose();
   }
@@ -523,7 +554,10 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                                   : _clip,
                               body: _body,
                               mouthFrom: _mouthFrom,
+                              faceSeconds: _faceSeconds,
                               fromClip: _fromClip,
+                              fromPose: _fromPose,
+                              fromReach: _fromReach,
                               fromPhase: _fromPhase,
                               cross: _cross,
                               entrance: _enter,
@@ -564,7 +598,10 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.body = const AlwaysStoppedAnimation(0),
       this.celebration = const AlwaysStoppedAnimation(1),
       this.mouthFrom,
+      this.faceSeconds,
       this.fromClip,
+      this.fromPose,
+      this.fromReach,
       this.fromPhase = 0,
       this.cross = const AlwaysStoppedAnimation(1),
       this.entrance = const AlwaysStoppedAnimation(1),
@@ -572,16 +609,19 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
-                [clock, blend, point, celebration, body, cross, entrance]));
+                [clock, if (faceSeconds != null) faceSeconds, blend, point, celebration, body, cross, entrance]));
   final BabyTutorMotion? skeleton;
   final String? motionClip;
   final Animation<double> body;
 
   /// Mouth shapes that are still fading out, with their weights.
   final Map<String, double>? mouthFrom;
+  final ValueListenable<double>? faceSeconds;
 
   /// The movement that hands over to [motionClip], frozen at [fromPhase].
   final String? fromClip;
+  final Float32List? fromPose;
+  final double? fromReach;
   final double fromPhase;
   final Animation<double> cross;
 
@@ -596,6 +636,18 @@ class BabyTutorMeshPainter extends CustomPainter {
 
   static double stageScale(Size size, bool closeUp) =>
       math.min(size.width * .62, size.height * (closeUp ? .43 : .42));
+
+  // Use the progressive bent-elbow poses authored on Baby-Lumo for board
+  // gestures. Keep the rig for breathing, walking and transitions.
+  static bool isBoardGesture(String? clip) =>
+      clip == 'tafel_point' || clip == 'tafel_show';
+
+  static double boardReach(String? clip, double phase) {
+    if (!isBoardGesture(clip)) return 0;
+    final lift = Curves.easeInOut.transform((phase / .25).clamp(0.0, 1.0));
+    final lower = Curves.easeInOut.transform(((1 - phase) / .22).clamp(0.0, 1.0));
+    return lift * lower * (clip == 'tafel_show' ? .74 : 1);
+  }
 
   /// From just outside the left edge to Lumo's place, in model units.
   static double entranceDistance(Size size, bool closeUp) =>
@@ -620,34 +672,29 @@ class BabyTutorMeshPainter extends CustomPainter {
         sy = Float32List(n),
         sz = Float32List(n),
         light = Float32List(n);
-    void morph(String name, double weight) {
+    void morph(String name, double weight, {bool vowel = false}) {
       if (weight <= 0) return;
       for (final d
           in mesh.morphs[name] ?? const <(int, double, double, double)>[]) {
         final vertex = d.$1 * 3;
+        final gain = vowel
+            ? tutorMouthGain(name, mesh.xyz[vertex], mesh.xyz[vertex + 1],
+                mesh.xyz[vertex + 2])
+            : 1.0;
+        // A/E/O open the mouth vertically, without widening the muzzle or
+        // pushing the nose/skin forward.
         xyz[vertex] += d.$2 * weight;
-        xyz[vertex + 1] += d.$3 * weight;
+        xyz[vertex + 1] += d.$3 * weight * gain;
         xyz[vertex + 2] += d.$4 * weight;
       }
     }
 
     final phase = clock.value;
-    // Use the progressive, bent-elbow poses authored on Baby-Lumo for
-    // board gestures. Keep the rig for breathing, walking and transitions.
-    bool boardGesture(String? clip) =>
-        clip == 'tafel_point' || clip == 'tafel_show';
-    double reach(String? clip, double phase) {
-      if (!boardGesture(clip)) return 0;
-      final lift = Curves.easeInOut.transform((phase / .25).clamp(0.0, 1.0));
-      final lower =
-          Curves.easeInOut.transform(((1 - phase) / .22).clamp(0.0, 1.0));
-      return lift * lower * (clip == 'tafel_show' ? .74 : 1);
-    }
-
+    final crossWeight = tutorEase(cross.value);
     final pointing = motionClip == null
         ? point.value
-        : reach(motionClip, body.value) * cross.value +
-            reach(fromClip, fromPhase) * (1 - cross.value);
+        : boardReach(motionClip, body.value) * crossWeight +
+            (fromReach ?? boardReach(fromClip, fromPhase)) * (1 - crossWeight);
     // Look ahead of the paw and let the head follow. Both measures are
     // continuous through the return gesture and respect the quiet pose.
     final attention = pointing * (2 - pointing);
@@ -702,22 +749,23 @@ class BabyTutorMeshPainter extends CustomPainter {
       morph('breathe', breathing * .65);
       morph('weightShift', breathing * .32);
       morph(sway >= 0 ? 'tailSwayRight' : 'tailSwayLeft', sway.abs() * .48);
-      morph('blink', math.max(0, 1 - (phase - .67).abs() / .03));
+      morph('blink', tutorBlinkAt(faceSeconds?.value ?? phase * 6));
       if (line != TutorLine.right) {
         morph('nod', (1 - attention) * (.10 + .08 * math.sin(phase * math.pi * 2)));
       }
-      final arrived = blend.value;
+      final arrived = tutorEase(blend.value);
       (mouthFrom ?? {if (previousMouth != 'rest') previousMouth: 1.0})
-          .forEach((shape, weight) => morph(shape, weight * (1 - arrived)));
-      if (mouth != 'rest') morph(mouth, arrived);
+          .forEach((shape, weight) => morph(shape, weight * (1 - arrived), vowel: true));
+      if (mouth != 'rest') morph(mouth, arrived, vowel: true);
     }
     if (motionClip != null) {
       skeleton?.deform(xyz, motionClip!, body.value,
-          bindPose: boardGesture(motionClip),
-          fromBindPose: boardGesture(fromClip),
+          bindPose: isBoardGesture(motionClip),
+          fromBindPose: isBoardGesture(fromClip),
+          fromPose: fromPose,
           from: fromClip,
           fromPhase: fromPhase,
-          mix: cross.value);
+          mix: crossWeight);
     }
     const frontLight = .68;
     for (var i = 0; i < n; i++) {
@@ -804,7 +852,10 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.closeUp != closeUp ||
       old.previousMouth != previousMouth ||
       old.mouthFrom != mouthFrom ||
+      old.faceSeconds != faceSeconds ||
       old.fromClip != fromClip ||
+      old.fromPose != fromPose ||
+      old.fromReach != fromReach ||
       old.fromPhase != fromPhase ||
       old.aim != aim ||
       old.walkShare != walkShare;

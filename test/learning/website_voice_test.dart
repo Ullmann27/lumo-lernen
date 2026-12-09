@@ -1,13 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 
+import '../helpers/lumo_native_audio_harness.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  final native = LumoNativeAudioHarness();
+  setUpAll(native.install);
   test(
       'Website profile covers both prior inventories and never synthesizes missing speech',
       () async {
@@ -91,4 +96,79 @@ void main() {
             '$first Das besitzt keinen Clip. $second'),
         isEmpty);
   });
+  test('Anruf spielt geprüfte Website-Fuchsstimme auch bei anderer globaler Stimmauswahl', () async {
+    final voice = LumoVoice.instance;
+    LumoVoiceClips.useWebsiteVoice();
+    await LumoVoiceClips.ensureFreeLoaded();
+    await voice.configure(
+      enabled: true,
+      identity: LumoVoiceIdentity.sulafatOriginal,
+      cloudVoiceEnabled: false,
+      localVoiceLicenseAccepted: false,
+    );
+    addTearDown(() async {
+      await voice.stop();
+      await voice.configure(identity: LumoVoiceIdentity.freeOffline);
+    });
+    const text = 'Eine Reihe mit 4 Kugeln. Einmal 4 ist 4.';
+    final clip = LumoVoiceClips.freeLookup(text)!;
+    final startBefore = voice.startedPlaybackCount;
+    final outcome = voice.speakBundledWebsiteRecording(text);
+    for (var i = 0; i < 80 && voice.startedPlaybackCount == startBefore; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(voice.startedPlaybackCount, startBefore + 1);
+    expect(voice.lastStartedAudioIdentity,
+        'LUMO Website / lokale Aufnahme ${clip.id}.m4a');
+    expect(native.retiredTtsCalls, isEmpty);
+    native.nativePositionMs = clip.duration.inMilliseconds;
+    native.complete();
+    expect(await outcome, isTrue);
+    expect(voice.identity, LumoVoiceIdentity.sulafatOriginal);
+  });
+
+  test('Neue Originalantwort spielt PCM mit bestätigtem Abschluss, keine Ersatzstimme', () async {
+    final voice = LumoVoice.instance;
+    LumoVoiceClips.useWebsiteVoice();
+    await voice.configure(enabled: true, cloudVoiceEnabled: false);
+    await voice.stop();
+    addTearDown(voice.stop);
+    const rate = 24000;
+    const samples = 2400;
+    final wav = Uint8List(44 + samples * 2);
+    final header = ByteData.sublistView(wav);
+    wav.setAll(0, 'RIFF'.codeUnits);
+    header.setUint32(4, wav.length - 8, Endian.little);
+    wav.setAll(8, 'WAVEfmt '.codeUnits);
+    header.setUint32(16, 16, Endian.little);
+    header.setUint16(20, 1, Endian.little);
+    header.setUint16(22, 1, Endian.little);
+    header.setUint32(24, rate, Endian.little);
+    header.setUint32(28, rate * 2, Endian.little);
+    header.setUint16(32, 2, Endian.little);
+    header.setUint16(34, 16, Endian.little);
+    wav.setAll(36, 'data'.codeUnits);
+    header.setUint32(40, samples * 2, Endian.little);
+    for (var i = 0; i < samples; i++) {
+      header.setInt16(44 + i * 2, i.isEven ? 2400 : -2400, Endian.little);
+    }
+    const question = 'Wieso wirkt dieses Blatt auf dem Foto fast blau?';
+    final started = voice.startedPlaybackCount;
+    final completed = voice.completedPlaybackCount;
+    expect(await voice.playOriginalFoxCallWav(question, Uint8List(44)), isFalse);
+    expect(voice.startedPlaybackCount, started);
+    final answer = voice.playOriginalFoxCallWav(question, wav);
+    for (var i = 0; i < 80 && voice.startedPlaybackCount == started; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    expect(voice.startedPlaybackCount, started + 1);
+    expect(voice.lastStartedAudioIdentity, 'LUMO Website / Original-Fuchsstimme live');
+    expect(native.retiredTtsCalls, isEmpty);
+    expect(voice.completedPlaybackCount, completed);
+    native.nativePositionMs = 100;
+    native.complete();
+    expect(await answer, isTrue);
+    expect(voice.completedPlaybackCount, completed + 1);
+  });
+
 }

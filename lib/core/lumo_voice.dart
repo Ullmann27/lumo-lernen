@@ -240,14 +240,14 @@ class LumoVoice {
     bool websiteRecordingOnly = false,
   }) async {
     if (!_enabled || text.trim().isEmpty) return false;
-    if (websiteRecordingOnly &&
-        (_identity != LumoVoiceIdentity.freeOffline || !LumoVoiceClips.website)) {
-      return false;
-    }
+    if (websiteRecordingOnly && !LumoVoiceClips.website) return false;
     // Preflight is independent of the playing generation. Missing offline
     // task audio must not cut a valid praise/welcome recording in mid-sentence.
     final revision = ++_requestRevision;
-    final profile = _identity;
+    // A call explicitly owns the authenticated website catalog. A legacy
+    // profile elsewhere must neither mute that recording nor replace it.
+    final profile =
+        websiteRecordingOnly ? LumoVoiceIdentity.freeOffline : _identity;
     final effectiveStyle =
         style == VoiceStyle.warm ? suggestedStyle(text) : style;
     int? generation;
@@ -335,7 +335,9 @@ class LumoVoice {
               .contains(_playingStyle)) {
         final finished = _playbackFinished;
         if (finished != null) await finished.future;
-        if (!_enabled || profile != _identity || revision != _requestRevision) {
+        if (!_enabled ||
+            (!websiteRecordingOnly && profile != _identity) ||
+            revision != _requestRevision) {
           return false;
         }
       }
@@ -537,6 +539,50 @@ class LumoVoice {
         speedFactor: speedFactor,
         websiteRecordingOnly: true,
       );
+
+  /// Audio already authenticated to the adult test session and accepted cue
+  /// by the LUMO server. No synthesis or alternate voice is invoked here.
+  Future<bool> playOriginalFoxCallWav(
+    String text,
+    Uint8List data, {
+    double speedFactor = 1,
+  }) async {
+    if (!_enabled || !LumoVoiceClips.website || data.length > 960044) return false;
+    int? generation;
+    try {
+      final pcm = LumoWavAudio.parse(data);
+      if (pcm.sampleRate != 24000 ||
+          pcm.duration > const Duration(seconds: 20)) {
+        return false;
+      }
+      final revision = ++_requestRevision;
+      generation = ++_speechGeneration;
+      await _stopPlayback();
+      if (!_enabled || generation != _speechGeneration) return false;
+      _speechSpeedFactor =
+          speedFactor.isFinite ? speedFactor.clamp(0.70, 1.60).toDouble() : 1;
+      _playingStyle = VoiceStyle.explain;
+      lastError.value = null;
+      status.value = VoiceStatus.preparing;
+      final done = Completer<bool>();
+      await _play(
+        BytesSource(data, mimeType: 'audio/wav'),
+        generation,
+        requestRevision: revision,
+        duration: pcm.duration,
+        mouth: pcm.mouthAt,
+        track: TutorMouthTrack.audio(text, pcm),
+        onFinished: done,
+        identity: 'LUMO Website / Original-Fuchsstimme live',
+      );
+      return await done.future && generation == _speechGeneration;
+    } catch (_) {
+      if (generation == _speechGeneration && _enabled) {
+        _reportUnavailable('LUMOs Originalstimme konnte nicht abgespielt werden.');
+      }
+      return false;
+    }
+  }
 
   Future<void> _play(
     Source source,

@@ -116,9 +116,8 @@ void blendTutorPose(
 
 /// The GLB and this mobile cache are sampled from the same retargeted poses.
 class BabyTutorMotion {
-  BabyTutorMotion._(
-      this.vertices, this.joints, this.weightsOffset, this.bytes, this.clips,
-      this.pivots, this.parents);
+  BabyTutorMotion._(this.vertices, this.joints, this.weightsOffset, this.bytes,
+      this.clips, this.pivots, this.parents);
 
   final int vertices, joints, weightsOffset;
   final Uint8List bytes;
@@ -208,34 +207,62 @@ class BabyTutorMotion {
     }
   }
 
-  /// Moves [xyz] into the pose of [clip] at [phase]. While one movement
-  /// hands over to the next, [from] at [fromPhase] is still mixed in:
-  /// [mix] runs from 0 (only the previous pose) to 1 (only [clip]).
+  /// Copy the effective skinned pose, including any interrupted blend.
+  /// The next gesture can start exactly where the previous frame was.
+  Float32List capturePose(String clip, double phase,
+      {String? from,
+      double fromPhase = 0,
+      double mix = 1,
+      bool bindPose = false,
+      bool fromBindPose = false,
+      Float32List? fromPose}) {
+    _compose(
+        clip, phase, from, fromPhase, mix, bindPose, fromBindPose, fromPose);
+    return Float32List.fromList(_pose);
+  }
+
+  void _compose(String clip, double phase, String? from, double fromPhase,
+      double mix, bool bindPose, bool fromBindPose, Float32List? fromPose) {
+    final track = clips[clip];
+    if (track == null || bindPose) {
+      _bindPose(_pose);
+    } else {
+      _sample(_pose, track, phase);
+    }
+    if (mix >= 1) return;
+    final captured = fromPose != null && fromPose.length == _pose.length;
+    final before = from == null ? null : clips[from];
+    if (!captured && before == null) return;
+    if (captured) {
+      _previous.setAll(0, fromPose);
+    } else if (fromBindPose) {
+      _bindPose(_previous);
+    } else {
+      _sample(_previous, before!, fromPhase);
+    }
+    if (mix <= 0) {
+      _pose.setAll(0, _previous);
+      return;
+    }
+    blendTutorPose(_pose, 0, _previous, 0, 1 - mix, _pose,
+        pivots: pivots, parents: parents, anchors: _anchors);
+  }
+
+  /// Moves [xyz] into the pose of [clip] at [phase], optionally mixed with
+  /// a prior clip or a captured pose from a transition already under way.
   void deform(Float32List xyz, String clip, double phase,
       {String? from,
       double fromPhase = 0,
       double mix = 1,
       bool bindPose = false,
-      bool fromBindPose = false}) {
-    final track = clips[clip];
-    if (track == null || xyz.length != vertices * 3) return;
-    if (bindPose && (mix >= 1 || from == null || fromBindPose)) return;
-    if (bindPose) {
-      _bindPose(_pose);
-    } else {
-      _sample(_pose, track, phase);
-    }
-    final before = from == null || mix >= 1 ? null : clips[from];
-    if (before != null) {
-      if (fromBindPose) {
-        _bindPose(_previous);
-      } else {
-        _sample(_previous, before, fromPhase);
-      }
-      final keep = 1 - mix.clamp(0.0, 1.0);
-      blendTutorPose(_pose, 0, _previous, 0, keep, _pose,
-          pivots: pivots, parents: parents, anchors: _anchors);
-    }
+      bool fromBindPose = false,
+      Float32List? fromPose}) {
+    if (!clips.containsKey(clip) || xyz.length != vertices * 3) return;
+    if (bindPose &&
+        (mix >= 1 || (fromPose == null && (from == null || fromBindPose))))
+      return;
+    _compose(
+        clip, phase, from, fromPhase, mix, bindPose, fromBindPose, fromPose);
     for (var i = 0; i < vertices; i++) {
       final v = i * 3;
       final x = xyz[v], y = xyz[v + 1], z = xyz[v + 2];

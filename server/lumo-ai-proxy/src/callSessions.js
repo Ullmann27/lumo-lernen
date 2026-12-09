@@ -98,6 +98,7 @@ export async function createCallSessionService({
   warnAtSeconds = 60,
   childCloudEnabled = false,
   syntheticAdultEnabled = false,
+  foxVoiceOptions = null,
   // Bot 3: validateBoardActions(actions) → {actions, issues}. Ohne Validator
   // werden keine Tafel-Aktionen ausgeliefert (fail-closed).
   validateBoardActions = null,
@@ -113,6 +114,21 @@ export async function createCallSessionService({
     throw new Error('balance ledger missing');
   }
   if (!provider || typeof provider.open !== 'function') throw new Error('call provider missing');
+  const foxProof = Symbol('verified adult session speech');
+  let foxVoice;
+  if (foxVoiceOptions != null) {
+    if (!syntheticAdultEnabled || childCloudEnabled) throw new Error('fox_voice_adult_only');
+    const {createOriginalFoxVoice} = await import('./originalFoxVoice.js');
+    foxVoice = createOriginalFoxVoice({
+      ...foxVoiceOptions, enabled: true, output: 'wav',
+      authorizePlayback(proof, {turnId, cue}) {
+        if (proof?.[foxProof] !== true || proof.turnId !== turnId || proof.cue !== cue ||
+            speechTurns.get(proof.sessionId)?.turnId !== turnId) return null;
+        return {parentVerified: true, adultTesterVerified: true,
+          speechConsentVerified: true, text: proof.text};
+      },
+    });
+  }
   const { DatabaseSync } = await import('node:sqlite');
   const db = new DatabaseSync(dbPath);
   db.exec(`
@@ -144,6 +160,39 @@ export async function createCallSessionService({
   const timers = new Map();
   const inflight = new Map(); // sessionId -> Set<AbortController>
   let sessionCounter = 0;
+  // Only latest accepted adult turn; audio stays in memory for at most 30 s.
+  // Eviction also removes access on pause, generation change, end and close.
+  const speechTurns = new Map();
+  const audioCacheMs = 30_000;
+
+  function forgetSpeech(sessionId) {
+    const turn = speechTurns.get(sessionId);
+    if (!turn) return;
+    speechTurns.delete(sessionId);
+    for (const cue of turn.cues.values()) {
+      cue.controller.abort();
+      if (cue.timer != null) clearTimer(cue.timer);
+      cue.audio = null;
+    }
+  }
+
+  function allowSpeech(row) {
+    if (row.audience !== 'adult_synthetic') fail(403, 'speech_approval_required', 'Sprachausgabe nicht freigegeben.');
+    if (row.state === 'ended') {
+      if (row.end_reason === 'balance_exhausted') fail(402, 'balance_exhausted', 'Die Nachhilfezeit ist aufgebraucht.');
+      fail(410, 'session_ended', 'Das Gespräch ist schon beendet.');
+    }
+    if (row.state !== 'connected') fail(409, 'session_not_active', 'Das Gespräch ist pausiert.');
+  }
+  function waitForAudio(record, signal) {
+    return new Promise((resolve, reject) => {
+      const cleanup = () => signal?.removeEventListener('abort', cancel);
+      const cancel = () => { cleanup(); reject(new DOMException('Aborted', 'AbortError')); };
+      signal?.addEventListener('abort', cancel, {once: true});
+      if (signal?.aborted) cancel();
+      record.promise.then(value => { cleanup(); resolve(value); }, error => { cleanup(); reject(error); });
+    });
+  }
 
   function atomic(fn) {
     db.exec('BEGIN IMMEDIATE');
@@ -208,6 +257,7 @@ export async function createCallSessionService({
   async function afterEnd(row) {
     if (row.state !== 'ended') return row;
     clearTimer(timers.get(row.id)); timers.delete(row.id);
+    forgetSpeech(row.id);
     for (const c of inflight.get(row.id) ?? []) c.abort();
     inflight.delete(row.id);
     if (row.provider_session && provider.stop && !row.provider_stopped) {
@@ -279,7 +329,7 @@ export async function createCallSessionService({
   }
 
   return {
-    async start({ accountId, deviceId, clientRequestId, audience, maxSeconds }) {
+    async start({ accountId, deviceId, clientRequestId, audience, maxSeconds, exactStartRequest = false }) {
       id(accountId, 'Konto', ACCOUNT); id(deviceId, 'Gerät'); id(clientRequestId, 'Anfrage');
       if (audience === 'child' && !childCloudEnabled) {
         fail(403, 'child_cloud_disabled', 'Der Cloud-Anruf für Kinder ist noch nicht freigegeben. Die Offline-Tafel bleibt verfügbar.');
@@ -293,6 +343,9 @@ export async function createCallSessionService({
         const row = await sweep(existing.id);
         if (row.state !== 'ended') {
           if (row.device !== deviceId) fail(409, 'session_active_other_device', 'LUMO telefoniert gerade auf einem anderen Gerät.');
+          if (exactStartRequest && row.client_request !== clientRequestId) {
+            fail(409, 'session_active_other_device', 'Es läuft bereits ein anderes LUMO-Gespräch.');
+          }
           return status(row); // Wiederverbindung desselben Geräts: dieselbe Sitzung, keine neue Reservierung.
         }
       }
@@ -396,6 +449,7 @@ export async function createCallSessionService({
         return get(r.id);
       });
       row = await afterEnd(row);
+      if (row.state === 'paused') forgetSpeech(row.id);
       schedule(row);
       return status(row);
     },
@@ -412,6 +466,7 @@ export async function createCallSessionService({
         fail(410, 'session_ended', 'Das Gespräch ist schon beendet.');
       }
       if (row.state !== 'connected') fail(409, 'session_not_active', 'Das Gespräch ist pausiert.');
+      forgetSpeech(row.id);
       const controller = new AbortController();
       if (!inflight.has(row.id)) inflight.set(row.id, new Set());
       inflight.get(row.id).add(controller);
@@ -464,8 +519,65 @@ export async function createCallSessionService({
       const seq = Number(db.prepare('SELECT count(*) n FROM call_turn WHERE session=?').get(row.id).n) + 1;
       const payload = { reply: speech.map((seg) => seg.text).join(' ').slice(0, 1200), speech, seq, boardActions,
         ...(boardError ? { boardError } : {}) };
-      db.prepare('INSERT OR IGNORE INTO call_turn VALUES(?,?,?)').run(row.id, turnId, JSON.stringify(payload));
+      const written = db.prepare('INSERT OR IGNORE INTO call_turn VALUES(?,?,?)').run(row.id, turnId, JSON.stringify(payload));
+      if (foxVoice && written.changes === 1 && row.state === 'connected' &&
+          row.audience === 'adult_synthetic' && !boardError) {
+        forgetSpeech(row.id);
+        speechTurns.set(row.id, {turnId, lines: speech, cues: new Map()});
+      }
       return { ...payload, status: status(row), turnId };
+    },
+
+    get speechEnabled() { return Boolean(foxVoice); },
+
+    revokeSpeech({accountId, sessionId, deviceId}) {
+      owned(sessionId, accountId, deviceId);
+      forgetSpeech(sessionId);
+    },
+
+    async speech({accountId, sessionId, deviceId, turnId, cue, identity, signal}) {
+      if (!foxVoice) fail(503, 'speech_not_configured', 'Sprachausgabe nicht verfügbar.');
+      if (identity?.accountId !== accountId || identity.parentVerified !== true ||
+          identity.adultTesterVerified !== true || identity.callApproved !== true ||
+          identity.speechConsentVerified !== true) {
+        fail(403, 'speech_approval_required', 'Sprachausgabe nicht freigegeben.');
+      }
+      id(turnId, 'Turn');
+      if (!Number.isInteger(cue) || cue < 0 || cue > 7) fail(400, 'invalid_request', 'Ungültiger Sprachabschnitt.');
+      allowSpeech(await current(sessionId, accountId, deviceId));
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      const turn = speechTurns.get(sessionId);
+      const lines = turn?.turnId === turnId ? turn.lines.filter(s => s.cue === cue) : [];
+      if (lines.length !== 1) fail(404, 'speech_cue_not_available', 'Sprachabschnitt nicht verfügbar.');
+      let record = turn.cues.get(cue);
+      if (!record) {
+        const controller = new AbortController();
+        const auth = { [foxProof]: true, sessionId, turnId, cue, text: lines[0].text };
+        record = { controller, readers: 0, pending: true, audio: null, timer: null, expires: 0 };
+        turn.cues.set(cue, record);
+        record.promise = foxVoice.speak({authorization: auth, turnId, cue, signal: controller.signal})
+          .then(result => {
+            if (controller.signal.aborted || speechTurns.get(sessionId) !== turn || !result) return;
+            record.audio = result;
+            record.expires = now() + audioCacheMs;
+            record.timer = setTimer(() => { record.audio = null; record.timer = null; }, audioCacheMs);
+          }).catch(() => { /* no errors or provider data in logs */ })
+          .finally(() => { record.pending = false; });
+      }
+      record.readers++;
+      try {
+        await waitForAudio(record, signal);
+      } finally {
+        if (--record.readers === 0 && record.pending) record.controller.abort();
+      }
+      async function assertCurrent() {
+        allowSpeech(await current(sessionId, accountId, deviceId));
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (speechTurns.get(sessionId) !== turn) fail(404, 'speech_cue_not_available', 'Sprachabschnitt nicht verfügbar.');
+        if (!record.audio || record.expires <= now()) fail(502, 'speech_unavailable', 'LUMOs Stimme ist gerade nicht verfügbar.');
+      }
+      await assertCurrent();
+      return {...record.audio, assertCurrent};
     },
 
     async stop({ accountId, sessionId, deviceId, reason = 'hangup' }) {
@@ -489,6 +601,11 @@ export async function createCallSessionService({
       return db.prepare('SELECT at, ms, source FROM call_accrual WHERE session=? ORDER BY rowid').all(sessionId);
     },
     sweep,
-    close() { for (const t of timers.values()) clearTimer(t); timers.clear(); db.close(); },
+    close() {
+      for (const t of timers.values()) clearTimer(t);
+      timers.clear();
+      for (const sessionId of speechTurns.keys()) forgetSpeech(sessionId);
+      db.close();
+    },
   };
 }

@@ -1,11 +1,14 @@
 // Bot 2: App-Seite der serverseitigen Anrufsitzung. Nur Mocks und
 // synthetische Erwachsenenkonten; kein Netz, kein Kauf, keine Kinderdaten.
 
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
+import 'package:lumo_lernen/core/lumo_sulafat_client.dart';
 import 'package:lumo_lernen/core/parent_lock.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_scene.dart';
@@ -15,7 +18,7 @@ import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Mock-Server: verhält sich wie /call/session/* für ein Konto.
-class FakeCallApi implements LumoCallSessionApi {
+class FakeCallApi implements LumoCallSessionApi, LumoCallSpeechApi {
   FakeCallApi({this.reserved = 1800, this.startError, this.connectFails = false});
 
   int reserved;
@@ -28,6 +31,7 @@ class FakeCallApi implements LumoCallSessionApi {
   final heartbeats = <(int, LumoCallLinkPhase)>[];
   var failed = 0;
   var turns = 0;
+  final turnInputs = <String>[];
   var stops = 0;
 
   /// Optional: eigene Antwort mit Sprachsegmenten und Tafelaktionen.
@@ -105,12 +109,22 @@ class FakeCallApi implements LumoCallSessionApi {
       throw const LumoCallServerException('balance_exhausted', 'aufgebraucht');
     }
     turns++;
+    turnInputs.add(text);
     if (turnBuilder != null) return turnBuilder!(turnId, _s());
     return LumoCallServerTurn(
       reply: 'Synthetische Antwort',
       boardActions: const [],
       status: _s(),
     );
+  }
+
+  final audioRequests = <(String, int)>[];
+  Future<Uint8List?> originalFoxAudio(
+    String sessionId, String deviceId, String turnId, int cue,
+    LumoSpeechCancellation cancellation,
+  ) async {
+    audioRequests.add((turnId, cue));
+    return Uint8List.fromList([7, 8, 9]);
   }
 
   @override
@@ -144,6 +158,13 @@ class _Settings extends LumoCallPolicyRepository {
 }
 
 class _CountingVoice extends Fake implements LumoVoice {
+  final adultWav = <String>[];
+  Future<bool> playOriginalFoxCallWav(String text, Uint8List data,
+      {double speedFactor = 1}) async {
+    adultWav.add(text);
+    expect(data, [7, 8, 9]);
+    return true;
+  }
   var stops = 0;
   @override
   Future<void> stop() async => stops++;
@@ -156,8 +177,28 @@ class _CountingVoice extends Fake implements LumoVoice {
 
 class _CountingMic extends LumoSpeechListener {
   var cancels = 0;
+  ValueChanged<String>? finalResult;
+
   @override
-  Future<void> cancel() async => cancels++;
+  Future<void> startListening({
+    ValueChanged<String>? onResult,
+    ValueChanged<String>? onFinalResult,
+    VoidCallback? onNoMatch,
+  }) async {
+    finalResult = onFinalResult;
+  }
+
+  @override
+  Future<void> cancel() async {
+    cancels++;
+    finalResult = null;
+  }
+
+  void finish(String words) {
+    final callback = finalResult;
+    finalResult = null;
+    callback?.call(words);
+  }
 }
 
 Future<void> _frames(WidgetTester t, [int count = 8]) async {
@@ -417,6 +458,119 @@ void main() {
       await say('Warum ist der Himmel blau?');
       expect(api.turns, 1, reason: 'Eine sichere freie Frage darf weitergehen.');
       expect(find.textContaining('Synthetische Antwort'), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
+    testWidgets('Live-Tafel wartet und nimmt eine Mikrofonantwort ohne Fragewort an', (t) async {
+      await t.binding.setSurfaceSize(const Size(1000, 720));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      api.turnBuilder = (turnId, status) => LumoCallServerTurn(
+        turnId: turnId,
+        seq: api.turns,
+        reply: api.turns == 1
+            ? 'Woran erinnert dich der blaue Himmel?'
+            : 'Wolken können wie Watte aussehen.',
+        boardActions: const [
+          {'type': 'write', 'id': 'himmel', 'slot': 'title',
+           'content': {'kind': 'text', 'text': 'Der Himmel und seine Wolken'}},
+        ],
+        status: status,
+      );
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api,
+              deviceId: 'dev1', audience: 'adult_synthetic',
+              heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      Future<void> say(String text) async {
+        await t.enterText(find.byKey(const ValueKey('lumo-call-input')), text);
+        await t.testTextInput.receiveAction(TextInputAction.send);
+        await _frames(t, 3);
+      }
+      await say('Warum ist der Himmel blau?');
+      expect(api.turns, 1);
+      await t.pump(const Duration(seconds: 5));
+      await _frames(t, 2);
+      expect(find.textContaining('LUMO wartet auf deine Antwort'), findsOneWidget);
+      expect(api.turns, 1, reason: 'Ohne Antwort kein zweiter Server-Turn.');
+      final speak = find.text('Sprechen');
+      await t.ensureVisible(speak);
+      await t.tap(speak);
+      await _frames(t, 3);
+      expect(find.textContaining('LUMO hört zu'), findsOneWidget);
+      expect(mic.finalResult, isNotNull);
+      mic.finish('Die Wolken sehen wie Watte aus.');
+      await _frames(t, 3);
+      expect(api.turnInputs, ['Warum ist der Himmel blau?', 'Die Wolken sehen wie Watte aus.']);
+      expect(find.textContaining('Wolken können wie Watte aussehen.'), findsOneWidget);
+      expect(t.getSize(find.byType(LumoBoardSceneView)).width, greaterThan(630));
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
+    testWidgets('Neue Serverantwort wird ausschließlich mit der Original-Fuchsstimme abgespielt', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      final voice = _CountingVoice();
+      api.turnBuilder = (turnId, status) => LumoCallServerTurn(
+        turnId: turnId,
+        seq: 1,
+        reply: 'Das Wort malt ist das Prädikat. Welches Wort beschreibt den Fuchs?',
+        boardActions: const [
+          {'type': 'write', 'id': 'satz', 'slot': 'work', 'cue': 0,
+            'content': {'kind': 'words', 'parts': ['Der', 'blaue', 'Fuchs', 'malt'],
+              'tags': ['artikel', 'adjektiv', 'subjekt', 'praedikat']}},
+          {'type': 'pointAt', 'target': 'satz', 'part': 3, 'cue': 0},
+        ],
+        status: status,
+      );
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings()..policy = const LumoCallParentPolicy(
+            approved: true, micApproved: true, externalProcessingApproved: true,
+          ),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: voice,
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
+              audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
+          'Was bedeuten Prädikat und Adjektiv?');
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await _frames(t, 6);
+      expect(voice.adultWav, ['Das Wort malt ist das Prädikat. Welches Wort beschreibt den Fuchs?']);
+      expect(api.audioRequests, [('t1', 0)]);
+      final scene = t.widget<LumoBoardSceneView>(
+          find.byType(LumoBoardSceneView)).scene;
+      expect(scene.pointer?.target, 'satz');
+      expect(scene.pointer?.part, 3, reason: 'Wort „malt“, nicht Satzmitte');
+
+      expect(api.turnInputs, ['Was bedeuten Prädikat und Adjektiv?']);
+      expect(find.textContaining('LUMO wartet auf deine Antwort'), findsOneWidget);
       await t.pumpWidget(const SizedBox.shrink());
       await t.pump(const Duration(seconds: 8));
       await t.runAsync(() async { mic.dispose(); app.dispose(); });

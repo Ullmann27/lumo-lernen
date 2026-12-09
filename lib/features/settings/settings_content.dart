@@ -42,6 +42,7 @@ import '../../widgets/parent_lock_dialog.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
 import '../tutoring/lumo_call_parent_sheet.dart';
 import '../tutoring/lumo_call_internal_premium.dart';
+import '../tutoring/lumo_private_adult_call.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -823,7 +824,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     ),
                     const SizedBox(height: 6),
                     if (LumoVoiceClips.website)
-                      const Text('Die deutsche Website-Stimme ist als Offline-Aufnahme verfügbar. Für neue Tafel- und Anrufsätze kannst du zusätzlich die lokale Ersatzstimme erlauben.')
+                      const Text('Die deutsche Website-Stimme ist als Offline-Aufnahme verfügbar. „LUMO anrufen“ verwendet keine Ersatz- oder Android-Stimme.')
                     else const Text(
                         'Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
                         style: TextStyle(fontSize: 12)),
@@ -831,7 +832,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     _SwitchRow(
                       title: 'Neue Sätze offline vorlesen',
                       subtitle:
-                          'Fehlt eine Aufnahme, darf die lokale Lumo-Frei-Stimme neue Tafel- oder Anrufsätze vorlesen. Dafür sind weder Internet noch Mikrofon nötig. Ohne Freigabe bleiben die Website-Aufnahmen unverändert verfügbar.',
+                          'Fehlt eine Aufnahme, darf Lumo Frei in unterstützten Offline-Lernhilfen vorlesen. Diese Einstellung ändert die Fuchsstimme im Anruf nicht.',
                       value: _settings.localVoiceLicenseAccepted,
                       onChanged: _setLocalVoiceLicense,
                     ),
@@ -875,6 +876,7 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                             .copyWith(color: LumoVisualTokens.muted)),
                     const SizedBox(height: 12),
                     LumoVoiceDiagnosticsCard(serverUrl: _settings.aiProxyUrl),
+                    LumoPrivateAdultCallEntry(appState: widget.appState),
                   ],
                 ),
                 const SizedBox(height: 14),

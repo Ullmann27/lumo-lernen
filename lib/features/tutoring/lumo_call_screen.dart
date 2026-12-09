@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
 import '../../core/parent_lock.dart';
+import '../../core/lumo_sulafat_client.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_voice_clips.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
@@ -177,6 +179,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallLesson? _lesson;
   LumoCallClarification? _pendingClarification;
   LumoCallTurn? _turn;
+  LumoCallTurn? _serverTurn;
+  LumoCallServerTurn? _serverAudioTurn;
+  LumoSpeechCancellation? _voiceTransfer;
   LumoCallBoard _board = const LumoCallBoard.none();
   // Universelle Tafel (Bot 3): je Sitzung ein Player; die Server-Antwort
   // liefert Sprachsegmente (cue) und geprüfte boardActions.
@@ -494,6 +499,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _stopVoice() {
+    _voiceTransfer?.cancel();
+    _voiceTransfer = null;
     if (_aiRequest != null || _aiReply != null) _aiFeedback = null;
     _aiRequest?.close();
     _aiRequest = null;
@@ -549,8 +556,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         final microphoneRevoked = _policy.micApproved && !fresh.micApproved;
         final adultQaRevoked = _policy.externalProcessingApproved &&
             !fresh.externalProcessingApproved &&
-            (_checkingAi || _aiReply != null);
+            (_checkingAi || _aiReply != null || _link?.audience == 'adult_synthetic');
         _policy = fresh;
+        if (adultQaRevoked && _link?.audience == 'adult_synthetic') {
+          _end('Die Freigabe für den Live-Test wurde beendet.', offerOffline: true);
+          return;
+        }
         if (adultQaRevoked ||
             (microphoneRevoked && _session.phase != LumoCallPhase.paused)) {
           _interrupt();
@@ -742,22 +753,42 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     for (final line in turn.lines) {
       if (!mounted || !_session.accepts(ticket)) return;
       lineIndex++;
-      _boardCue(turn, lineIndex);
-      setState(() {
-        _subtitle = line;
-      });
       final settings = widget.appState.state.settings;
       final hasClip = LumoVoiceClips.freeLessonSequence(line).isNotEmpty;
-      // The general local narration preference must never change the
-      // character's speaker in a call. Without an original clip, use text.
-      final canSpeak = !_session.muted && settings.voiceEnabled && hasClip;
-      if (canSpeak) {
+      final soundOn = !_session.muted && settings.voiceEnabled;
+      final serverAudio = identical(turn, _serverTurn) ? _serverAudioTurn : null;
+      final link = _link;
+      Uint8List? wave;
+      if (soundOn &&
+          !hasClip &&
+          _policy.externalProcessingApproved &&
+          link != null &&
+          serverAudio != null &&
+          serverAudio.turnId.isNotEmpty) {
+        final transfer = LumoSpeechCancellation();
+        _voiceTransfer = transfer;
+        try {
+          final cue = serverAudio.speech.isEmpty ? lineIndex : serverAudio.speech[lineIndex].cue;
+          wave = await link.originalFoxAudio(serverAudio.turnId, cue, transfer);
+        } catch (_) {
+          // No other voice may replace the original if the transfer fails.
+        } finally {
+          if (identical(_voiceTransfer, transfer)) _voiceTransfer = null;
+        }
+        if (!mounted || !_session.accepts(ticket)) return;
+        if (transfer.cancelled || !_policy.externalProcessingApproved ||
+            _session.muted || !widget.appState.state.settings.voiceEnabled) {
+          wave = null;
+        }
+      }
+      _boardCue(turn, lineIndex);
+      setState(() => _subtitle = line);
+      if (soundOn && (hasClip || wave != null)) {
         setState(() => _speaking = line);
-        final played = await _voice
-            .speakBundledWebsiteRecording(
-              line,
-              speedFactor: _session.slow ? .8 : 1,
-            )
+        final rate = _session.slow ? .8 : 1.0;
+        final played = await (wave != null
+                ? _voice.playOriginalFoxCallWav(line, wave, speedFactor: rate)
+                : _voice.speakBundledWebsiteRecording(line, speedFactor: rate))
             .catchError((Object _) => false);
         if (!mounted || !_session.accepts(ticket)) return;
         if (played) {
@@ -850,6 +881,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _different([LumoCallArrayMode? mode]) {
+    if (_verifiedAdultDialogue &&
+        _serverTurn != null &&
+        identical(_turn, _serverTurn)) {
+      unawaited(_askServer('Bitte erkläre mir das einfacher und mit einem neuen Beispiel.'));
+      return;
+    }
     if (_tafelErklaerAnders()) return;
     final lesson = _lesson;
     if (lesson == null) return _repeat();
@@ -1042,6 +1079,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     r'hast\s+du\s+(?:einen|tipps)|gib\s+mir\s+(?:einen\s+tipp|tipps))\b',
   );
 
+  bool get _verifiedAdultDialogue =>
+      _policy.externalProcessingApproved &&
+      _link?.active == true &&
+      _link?.audience == 'adult_synthetic';
+
   void _handleText(String raw) {
     if (_stage != _Stage.call ||
         _session.ended ||
@@ -1059,6 +1101,24 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    // A verified, explicitly approved adult QA call uses the server for
+    // explanations even when the offline catalog knows that topic. It still
+    // handles safety and local controls locally, and never enables a child.
+    if (!_isSyllableTrial &&
+        _verifiedAdultDialogue &&
+        const {
+          LumoCallIntentKind.unknown,
+          LumoCallIntentKind.unclear,
+          LumoCallIntentKind.startLesson,
+          LumoCallIntentKind.answer,
+          LumoCallIntentKind.checkClaim,
+          LumoCallIntentKind.addingFactors,
+          LumoCallIntentKind.different,
+        }.contains(intent.kind)) {
+      _pendingClarification = null;
+      unawaited(_askServer(raw));
+      return;
+    }
     // Do not funnel an explicit switch to German through a numeric answer.
     // The safe text screen and control intents have already been classified.
     if (!_isSyllableTrial &&
@@ -1068,6 +1128,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         _startTafel(raw)) {
       _pendingClarification = null;
       _lesson = null;
+      return;
+    }
+    // A reply to a server question can be a statement, a number, or a
+    // request for a simpler explanation. Never send local controls or a
+    // safety redirect as conversation text.
+    if (!_isSyllableTrial &&
+        _link?.active == true &&
+        _serverTurn != null &&
+        identical(_turn, _serverTurn) &&
+        _session.phase != LumoCallPhase.processing &&
+        (intent.kind == LumoCallIntentKind.different ||
+            (_serverTurn!.waiting &&
+                const {
+                  LumoCallIntentKind.answer,
+                  LumoCallIntentKind.unknown,
+                  LumoCallIntentKind.unclear,
+                  LumoCallIntentKind.checkClaim,
+                  LumoCallIntentKind.addingFactors,
+                }.contains(intent.kind)))) {
+      _pendingClarification = null;
+      unawaited(_askServer(raw));
       return;
     }
     // An explicit new question is not a wrong numeric answer. Keep local
@@ -1256,11 +1337,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       if (sync) board = LumoCallBoard.scene(_boardPlayer.scene);
     }
     _syncPlayer = _boardPlayer;
+    final awaitsReply = turn.lines.last.trimRight().endsWith('?');
     final shown = LumoCallTurn(
       lines: turn.lines,
       gesture: LumoCallGesture.explain,
       board: board,
+      waiting: awaitsReply,
     );
+    _serverTurn = shown;
+    _serverAudioTurn = turn;
     _syncTurn = sync ? shown : null;
     _present(shown);
   }
@@ -1684,9 +1769,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     return LayoutBuilder(
       builder: (context, c) {
         final wide = c.maxWidth >= 720;
-        final figure = (wide ? c.maxHeight * .6 : c.maxHeight * .32).clamp(
-          140.0,
-          360.0,
+        final figure = (wide ? c.maxHeight * .52 : c.maxHeight * .24).clamp(
+          118.0,
+          wide ? 300.0 : 210.0,
         );
         final stage = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1837,14 +1922,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 4,
+                    flex: 3,
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.all(12),
                       child: stage,
                     ),
                   ),
                   Expanded(
-                    flex: 5,
+                    flex: 7,
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.all(12),
                       child: work,

@@ -134,3 +134,31 @@ die alten Stimmen. Eine technische Test-APK mit dieser Sperre ist kein fertiges
 app-weites Sprachrelease: Dafür muss `sulafat_manifest.json` vollständig sein
 und jede neue Datei, das Referenzmodell und das Profil verifizieren.
 Niemals nur die Flutter-Stimmprobe als vollständige app-weite Hörprüfung ausgeben.
+
+### Private Probe: mehrstufiger Erwachsenen-Anruf
+
+`src/adultLiveCallProvider.js` stellt eine **explizite**, nicht mit dem
+Standardserver verbundene Komposition bereit. Ein bereits zugelassener,
+privater Starter muss `createVerifiedAdultCallIntegration` mit einem
+vertrauenswürdigen Verifizierer des bereits bestehenden Identitätsdienstes,
+einem separaten Test-Minutenkonto sowie explizitem Modell und Anbieterzugang
+aufrufen. Das Ergebnis ist mit `createLumoServer` kompatibel. Ein API-Schlüssel,
+ein Client-Flag oder ein selbst erfundener Bearer-Wert sind kein Ersatz.
+Der Verifizierer muss für den Testberechtigten aus serverseitigen Daten
+`parentVerified: true`, `adultTesterVerified: true`, `callApproved: true` und
+die zugehörige Konto-ID bestätigen. Das Standardprogramm bleibt unverändert;
+`audience: child` bleibt in dieser Komposition technisch gesperrt.
+
+Nur frei erfundene Testaufgaben und Antworten verwenden.
+Eingabe-Filterschutz, befristete Sitzung, Ausgabefilter und strikte Prüfung
+der Tafel-Cues ergänzen einander; sie sind keine Freigabe für echte Kinderdaten.
+Dem gewählten Sprachmodell werden Text und bis zu drei geprüfte ältere
+Dialogwechsel zugesendet, keine Konto-ID, keine Audiodateien und kein
+unverifizierter Clientkontext. Die App darf Tafel-Cues ausschließlich als
+Daten ausführen. Die Ausgabe hat Segmente und Tafel-Aktionen, aber **keinen
+Ton**; die Original-Fuchsstimme benötigt einen getrennten, autorisierten
+Anbieterweg. Es wird keine Ersatzstimme eingebaut.
+
+Zum Testlaufen: Node.js >= 22.13 für die vorhandenen Sitzungs-/SQLite-Tests,
+`npm test`. Der neue HTTP-Test nutzt synthetische Identitäten und einen
+injizierten OpenAI-Transport, nicht das tatsächliche Anbieterkonto.

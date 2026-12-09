@@ -5,6 +5,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/lumo_sulafat_client.dart';
+import '../../../core/lumo_wav_audio.dart';
+
 /// Serverseitige Sitzung für „LUMO anrufen“ (Bot 2, Schnittstelle in
 /// SCHNITTSTELLEN.md „start/stop/status“). Der Server entscheidet über Zeit
 /// und Guthaben; die App zeigt nur an und stoppt sofort, wenn der Server ein
@@ -150,9 +153,17 @@ abstract interface class LumoCallSessionApi {
   });
 }
 
+/// Optional voice channel for a previously accepted adult test turn.
+abstract interface class LumoCallSpeechApi {
+  Future<Uint8List?> originalFoxAudio(
+    String sessionId, String deviceId, String turnId, int cue,
+    LumoSpeechCancellation cancellation,
+  );
+}
+
 /// HTTP-Transport (dart:io). Das Eltern-Token liefert der bestehende
 /// Elternkonto-Dienst; es wird nie geloggt oder gespeichert.
-class HttpLumoCallSessionApi implements LumoCallSessionApi {
+class HttpLumoCallSessionApi implements LumoCallSessionApi, LumoCallSpeechApi {
   HttpLumoCallSessionApi({
     required this.origin,
     required this.parentToken,
@@ -164,6 +175,70 @@ class HttpLumoCallSessionApi implements LumoCallSessionApi {
   final HttpClient Function() _openClient;
   static const _timeout = Duration(seconds: 8);
   static const _maxBytes = 16 * 1024;
+
+  @override
+  Future<Uint8List?> originalFoxAudio(
+    String sessionId, String deviceId, String turnId, int cue,
+    LumoSpeechCancellation cancellation,
+  ) async {
+    if (origin.scheme != 'https' ||
+        origin.host.isEmpty ||
+        origin.userInfo.isNotEmpty ||
+        cancellation.cancelled ||
+        cue < 0 ||
+        cue > 7 ||
+        turnId.isEmpty) {
+      return null;
+    }
+    HttpClient? client;
+    try {
+      final token = await parentToken().timeout(_timeout);
+      if (token == null || token.isEmpty || cancellation.cancelled) return null;
+      final scopedClient = _openClient()..connectionTimeout = _timeout;
+      client = scopedClient;
+      cancellation.attach(() => scopedClient.close(force: true));
+      final uri = origin.replace(path: '/call/session/speech', query: '', fragment: '');
+      final request = await scopedClient.postUrl(uri).timeout(_timeout);
+      request.followRedirects = false;
+      request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      request.headers.set(HttpHeaders.acceptHeader, 'audio/wav');
+      request.headers.contentType = ContentType.json;
+      request.write(jsonEncode({
+        'sessionId': sessionId,
+        'deviceId': deviceId,
+        'turnId': turnId,
+        'cue': cue,
+      }));
+      final response = await request.close().timeout(const Duration(seconds: 14));
+      if (response.statusCode != HttpStatus.ok ||
+          response.headers.contentType?.mimeType != 'audio/wav' ||
+          response.headers.value('x-lumo-voice-id') != 'AVYJxaX5Uon5HKPfdVo9' ||
+          response.headers.value('x-lumo-voice-model') != 'eleven_v4' ||
+          response.headers.value('x-lumo-voice-locale') != 'de') {
+        return null;
+      }
+      final bytes = BytesBuilder(copy: false);
+      const maximum = 960044;
+      if (response.contentLength > maximum) return null;
+      await for (final part in response.timeout(_timeout)) {
+        if (cancellation.cancelled || bytes.length + part.length > maximum) return null;
+        bytes.add(part);
+      }
+      final data = bytes.takeBytes();
+      final pcm = LumoWavAudio.parse(data);
+      return !cancellation.cancelled &&
+              pcm.sampleRate == 24000 &&
+              pcm.duration <= const Duration(seconds: 20)
+          ? data
+          : null;
+    } catch (_) {
+      // Do not leak credentials, utterances or provider responses.
+      return null;
+    } finally {
+      cancellation.detach();
+      client?.close(force: true);
+    }
+  }
 
   Future<Map<String, Object?>> _send(
     String method,
@@ -456,6 +531,27 @@ class LumoCallServerSession extends ChangeNotifier {
       if (e.ended) _finish(_status, e.exhausted ? 'balance_exhausted' : 'session_ended');
       rethrow;
     }
+  }
+
+  Future<Uint8List?> originalFoxAudio(
+    String turnId, int cue, LumoSpeechCancellation cancellation,
+  ) async {
+    final s = _status;
+    final transport = api;
+    if (audience != 'adult_synthetic' ||
+        s == null ||
+        !active ||
+        phase == LumoCallLinkPhase.paused ||
+        cancellation.cancelled ||
+        transport is! LumoCallSpeechApi) {
+      return null;
+    }
+    final data = await (transport as LumoCallSpeechApi).originalFoxAudio(
+      s.sessionId, deviceId, turnId, cue, cancellation,
+    );
+    return active && phase != LumoCallLinkPhase.paused && !cancellation.cancelled
+        ? data
+        : null;
   }
 
   /// Auflegen durch die App (oder Eltern). Wiederholbar.
