@@ -1515,6 +1515,331 @@
         8060,
         8700
       ]
+    },
+    "a wie affe": {
+      "id": "web_639e9799fdf4f8d0",
+      "text": "A wie Affe",
+      "asset_sha256": "e64eaae74a7e5c02641a08a77281300ee47d44611e73cfc07c3551aeba2b7c6f",
+      "ms": 1347,
+      "env": "13799887655555543210000001477765421100000015874211111123332211000000",
+      "visemes": "AAAAAAAAAAAAAAAAAAAXXXXXXFFFEEEEEEEEXXXXXXAAAAAAFFFFFFFFFFFEEEXXXXXX",
+      "wordStarts": [
+        0,
+        500,
+        840
+      ]
+    },
+    "b wie ball": {
+      "id": "web_30f5cf70c5990fb3",
+      "text": "B wie Ball",
+      "asset_sha256": "4e439d2017e4db3d067f7466038a67480c0632960a9a4161250dfb83608024f8",
+      "ms": 1416,
+      "env": "00000134433333333333332110000001135555421000014996555555432222111000000",
+      "visemes": "XXXXXMMMMMMMMMMMMMMMMMMMMXXXXXXFEEEEEEEEEXXXXMMMMAAAAAAAAAEEEEEEEXXXXXX",
+      "wordStarts": [
+        181,
+        601,
+        881
+      ]
+    },
+    "c wie clown": {
+      "id": "web_51e590fd51809f6c",
+      "text": "C wie Clown",
+      "asset_sha256": "2e465ae8372fbc2e31ad13135736c3c888d7e1152b50f0880cd24ab6eb3291f4",
+      "ms": 1602,
+      "env": "000000111122345544445544321100000012676431001112212699998655565433222211110000000",
+      "visemes": "XXXXXXXXXXXXXXXXXXXXEEEEEFFFXXXXXXEEEEEEEEXXEEEEEEEEEEEOOOOOOOOOOOFFFFFFFFXXXXXXX",
+      "wordStarts": [
+        411,
+        611,
+        991
+      ]
+    },
+    "d wie dino": {
+      "id": "web_c426464e5c3aee3f",
+      "text": "D wie Dino",
+      "asset_sha256": "d0790d19df4672f57343cb66a418e9349c96421716bb71bc3aa405b9abd9a679",
+      "ms": 1579,
+      "env": "0000012566678875443332211000000113433332100000123455679976555543322211111000000",
+      "visemes": "XXXXXXXXXEEEEEEEEEEEEEFFFXXXXXXFEEEEEEEEEXXXXXEEEEEEEEEEEEEEEEEEOOOOOOOOOXXXXXX",
+      "wordStarts": [
+        173,
+        573,
+        953
+      ]
+    },
+    "e wie esel": {
+      "id": "web_d4ac196fdd8a94f3",
+      "text": "E wie Esel",
+      "asset_sha256": "553f9162982ca1d2453adf5d9a4069a38d48e73fba274edfe72d3bdd501c7fde",
+      "ms": 1486,
+      "env": "000001345444444443333221100112466653211000135689876643222234433222110000000",
+      "visemes": "XXXXXXXXXXXXXXEEEEEEEEFFFXXFFEEEEEEEEEEXXXEEEEEEEEEEEEEEEEEEEEEEEEEEXXXXXXX",
+      "wordStarts": [
+        340,
+        500,
+        900
+      ]
+    },
+    "f wie fisch": {
+      "id": "web_2ed355f8bae76c1e",
+      "text": "F wie Fisch",
+      "asset_sha256": "ac00cc29e5022f8402a3c8834f44ce9001189a86537865e1a4281a10281dbb11",
+      "ms": 1463,
+      "env": "00000148976421111111110000000013676542111111111489743333333222211100000000",
+      "visemes": "XXXXXFFFFFFFFFFFFFFFFFXXXXXXXXEEEEEEEEEEEEEFFFFFEEEEEEEEEEEEEEEEEEXXXXXXXX",
+      "wordStarts": [
+        131,
+        511,
+        911
+      ]
+    },
+    "g wie gans": {
+      "id": "web_e0ecb4ef13740bfa",
+      "text": "G wie Gans",
+      "asset_sha256": "4270e395a91a6e6db914040b33913dda94515e73ec7d573fc67bf4829e84770e",
+      "ms": 1509,
+      "env": "0000012466555445544443211000000157875210001369865676544321111222222111000000",
+      "visemes": "XXXXXXXXXXXXXXXXXFFFFFFFFXXXXXXEEEEEEEEXXXEEEAAAAAAAAAAAAAAAAEEEEEEEEEXXXXXX",
+      "wordStarts": [
+        392,
+        492,
+        892
+      ]
+    },
+    "h wie hamster": {
+      "id": "web_fc8796d742596a74",
+      "text": "H wie Hamster",
+      "asset_sha256": "4dbd9c9b05362102cc68ba44bff49e7110c8bc50665fce0bcf203df070eb2080",
+      "ms": 1532,
+      "env": "00000011233456665555543321100000146677532223458964554222221113543222111000000",
+      "visemes": "XXXXXXXXXXXXXXXXXXEEEEFFFFFXXXXXEEEEEEEEEEEEEAAAAAAAMMMMMMMMMEEEEEEEEEEXXXXXX",
+      "wordStarts": [
+        379,
+        539,
+        899
+      ]
+    },
+    "i wie igel": {
+      "id": "web_f2f984a6f8afd369",
+      "text": "I wie Igel",
+      "asset_sha256": "5bf2d6c1b8bac9e77826b3fbbadf6631a57a7a044f46f6f2f411913898f502cf",
+      "ms": 1486,
+      "env": "000001478986555555431100000013566543211000012456666664212354433222111000000",
+      "visemes": "XXXXXXXXXXXXXXEEEEEEEEXXXXXXFEEEEEEEEEEXXXXEEEEEEEEEEEEEEEEEEEEEEEEEEXXXXXX",
+      "wordStarts": [
+        354,
+        474,
+        954
+      ]
+    },
+    "j wie jacke": {
+      "id": "web_2c3cc47bf47e34fc",
+      "text": "J wie Jacke",
+      "asset_sha256": "9364eaa196e48e0b17e3743228f07a3a25e9a22478a9bc58d36ea9cdbdefe3e8",
+      "ms": 1416,
+      "env": "00000122235898764100011111000000013677665432138975210111244322111000000",
+      "visemes": "XXXXXXXXXXXXXXXXXXXXXEEFFFXXXXXXXEEEEEEEEEEEEAAAAAAAXAAAAEEEEEEEEXXXXXX",
+      "wordStarts": [
+        380,
+        560,
+        900
+      ]
+    },
+    "k wie kakao": {
+      "id": "web_44ec5c00245b1af0",
+      "text": "K wie Kakao",
+      "asset_sha256": "3451b0f01048ac2a7f09196066d23b667bd92b93fc5784027d5bfc20b8fecb58",
+      "ms": 1463,
+      "env": "00000112355677655555543321000001477621111357731112456899878986432110000000",
+      "visemes": "XXXXXXXXXXXXXXXXXXXEEEFFFFXXXXXEEEEEEEEEEEAAAAAAAAAAAAAAAAAAAAAAAOOXXXXXXX",
+      "wordStarts": [
+        407,
+        527,
+        827
+      ]
+    },
+    "l wie lampe": {
+      "id": "web_b81e9b26f20abd7a",
+      "text": "L wie Lampe",
+      "asset_sha256": "80b74c6f215c3ffaa88f6dc09fef9f6281b7cfb9409882e1b37cc4cc0ce94443",
+      "ms": 1393,
+      "env": "0000013676667765565421100000136899867777788655457631111344432211000000",
+      "visemes": "XXXXXXXXXEEEEEEEEEEEFFFXXXXXEEEEEEEEEEEEAAAAAAAAMMMMMMMMMMMMMEEEXXXXXX",
+      "wordStarts": [
+        186,
+        506,
+        786
+      ]
+    },
+    "m wie maus": {
+      "id": "web_a0500d87476ff0a5",
+      "text": "M wie Maus",
+      "asset_sha256": "070ece83ee799e3e1e5c4e7cc17ada8ba76a7e7dbb090321515b626342eefaae",
+      "ms": 1486,
+      "env": "000001356765544567632110000011223333443333345568987543221122222121110000000",
+      "visemes": "XXXXXMMMMMMMMMMMMMMMMMMXXXXXFEEEEEEEEEEEEMMMMMMMMMMAAAAAAOOOOOOOOOOOXXXXXXX",
+      "wordStarts": [
+        198,
+        518,
+        878
+      ]
+    },
+    "n wie nest": {
+      "id": "web_7ff99d3338a780a7",
+      "text": "N wie Nest",
+      "asset_sha256": "d8bccd1a574228956007243263d15ebe85122db87bcbe9446e52e1cc99a021eb",
+      "ms": 1416,
+      "env": "00000146666554444456521000000125779998889865444432111122110011110000000",
+      "visemes": "XXXXXXXXXEEEEEEEEEEFFFFXXXXXXEEEEEEEEEEEEEEEEEEEEEEEEEEEEEXXEEEEXXXXXXX",
+      "wordStarts": [
+        183,
+        503,
+        863
+      ]
+    },
+    "o wie oma": {
+      "id": "web_b9f20a1231c5f27f",
+      "text": "O wie Oma",
+      "asset_sha256": "38049b5db279e22a109d5e827f94c781f30b1a1eb5f0a910761b6cb8bd16a824",
+      "ms": 1440,
+      "env": "000002566567876655432110000136775431110012567788985455543322211111000000",
+      "visemes": "XXXXXOOOOOOOOOOOOOOOOOFXXXXFEEEEEEEEEEXXOOOOOOOOOMMMMMMMMMMMAAAAAAXXXXXX",
+      "wordStarts": [
+        145,
+        505,
+        845
+      ]
+    },
+    "p wie papagei": {
+      "id": "web_6b2a79ab214d9276",
+      "text": "P wie Papagei",
+      "asset_sha256": "2f04a97c0ff6b0075e4f28ad41d9cfd6e4defd889c63f39a89e3327c8e948cf7",
+      "ms": 1556,
+      "env": "000001223698755555543210001379986200012344541124566521125766665433221110000000",
+      "visemes": "XXXXXXXXXXXXMMMMMMMMFFFXXXEEEEEEEEXXXMMMMMMMAAAAAMMMMMMAAAAAAAAAAAAAAAAXXXXXXX",
+      "wordStarts": [
+        306,
+        446,
+        806
+      ]
+    },
+    "q wie quartett": {
+      "id": "web_e61463b25e6a17c8",
+      "text": "Q wie Quartett",
+      "asset_sha256": "c4a358be79d9b68defff0dbc4a786828f8a85f77c515880f6edab992d3d89a50",
+      "ms": 1532,
+      "env": "00000011222577765445542100000124675310111212698642101122476542100111110000000",
+      "visemes": "XXXXXXXXXXXXXXXXXXEEEEFFXXXXXEEEEEEEEXEEEEOOOOOOAAAXAAAEEEEEEEEXXEEEEEXXXXXXX",
+      "wordStarts": [
+        393,
+        533,
+        853
+      ]
+    },
+    "r wie rad": {
+      "id": "web_74101e36da7b5fe7",
+      "text": "R wie Rad",
+      "asset_sha256": "0d81c0bbf26bbd8480f4aee1c66bc7e8bc614db23465a306910aab1d3707f14d",
+      "ms": 1347,
+      "env": "00000136666555444443321000011467787642225898677654321000111110000000",
+      "visemes": "XXXXXXXXEEEEEEEEEEEEEEFXXXXFFFEEEEEEEEEEEEEEAAAAAAAAAXXXAAEEEXXXXXXX",
+      "wordStarts": [
+        149,
+        549,
+        869
+      ]
+    },
+    "s wie sonne": {
+      "id": "web_f7da0295b156ab8c",
+      "text": "S wie Sonne",
+      "asset_sha256": "f3f3bed154f389891e8276737709d323e8ec06ba863c5b61aaeec7d2735e27ce",
+      "ms": 1370,
+      "env": "000002698653222222222111011223554443322222346777876555544322111000000",
+      "visemes": "XXXXXEEEEEEEEEEEEEEEXXFFXFFFFEEEEEEEEEEEEOOOOOOOOOOOOOEEEEEEEEEXXXXXX",
+      "wordStarts": [
+        0,
+        548,
+        808
+      ]
+    },
+    "t wie tisch": {
+      "id": "web_2008b6159325d5c3",
+      "text": "T wie Tisch",
+      "asset_sha256": "890601cbeb62f3430ab55c0bc0d2ff80515af1f87694a2d698b8adacb18841b1",
+      "ms": 1347,
+      "env": "00000123334666655544333211000147897310001223697644333322221110000000",
+      "visemes": "XXXXXXXXXXEEEEEEEFFFFFFFFFXXXEEEEEEEEXXXEEEEEEEEEEEEEEEEEEEEEXXXXXXX",
+      "wordStarts": [
+        201,
+        461,
+        861
+      ]
+    },
+    "u wie uhr": {
+      "id": "web_1b6c84bd1931dcc5",
+      "text": "U wie Uhr",
+      "asset_sha256": "6a948cf52e3622c2998fef924771cf46d994a0d3beaccc9effef35a714ecbc97",
+      "ms": 1347,
+      "env": "00000146766654445553110000011246665421111113467998775433221110000000",
+      "visemes": "XXXXXXXXXXOOOOOOOOOOOOXXXXXFFEEEEEEEEEEEEOOOOOOOOOOOOEEEEEEEEXXXXXXX",
+      "wordStarts": [
+        282,
+        522,
+        862
+      ]
+    },
+    "v wie vogel": {
+      "id": "web_9f5c222b3b6abd13",
+      "text": "V wie Vogel",
+      "asset_sha256": "faf1cdc6f7073576e3c1382ef1ccb3ddd7fb7a77ec12f2f5b3686c9a981d8351",
+      "ms": 1532,
+      "env": "00000011111123578766688644321000012589974211111137998888731256544332110000000",
+      "visemes": "XXXXXXXXXXXXXXXFFFFFFFFFFFFFFXXXXFEEEEEEEEEEEFFFFFOOOOOOOOOOEEEEEEEEEEXXXXXXX",
+      "wordStarts": [
+        362,
+        622,
+        942
+      ]
+    },
+    "w wie wald": {
+      "id": "web_e05f6356f9478382",
+      "text": "W wie Wald",
+      "asset_sha256": "aee9f232578adf12c749276894ed75761812b7584beebc0707b137939c327728",
+      "ms": 1486,
+      "env": "000001122236888998654433321100013555555432211124567776433211001111110000000",
+      "visemes": "XXXXXXXXXXXXXFFFFFFFFFFFFFFFXXXFEEEEEEEEEEEEFFFFFAAAAAAAAAEEXXEEEEEXXXXXXXX",
+      "wordStarts": [
+        327,
+        587,
+        927
+      ]
+    },
+    "y wie yacht": {
+      "id": "web_868dc9e2cf73aaae",
+      "text": "Y wie Yacht",
+      "asset_sha256": "80f9bd13ba904460137655f6914bb1bdfdac90cb830b097d22b69535dcbddf3b",
+      "ms": 1602,
+      "env": "000002599520112223468877788777544433221111344444332224666654422211110011110000000",
+      "visemes": "XXXXXXXEEEEXEEEEEEEFFFFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEAAAAAAAAAAAAAAEEXXEEEEXXXXXXX",
+      "wordStarts": [
+        144,
+        524,
+        1044
+      ]
+    },
+    "z wie zebra": {
+      "id": "web_a06f2c3e767cc66b",
+      "text": "Z wie Zebra",
+      "asset_sha256": "47b1c2c59b1d66e95bfc761e3820248e43549ed0ebd09042a7a71932243b5749",
+      "ms": 1672,
+      "env": "000000111234897521001111100000012688631000112235676665311222244432221111000000000000",
+      "visemes": "XXXXXXXXXEEEEEEEEEXXEFFFFXXXXXXEEEEEEEEXXXEEEEEEEEEEEMMMMMMMAAAAAAAAAAAAXXXXXXXXXXXX",
+      "wordStarts": [
+        180,
+        540,
+        920
+      ]
     }
   }
 }
