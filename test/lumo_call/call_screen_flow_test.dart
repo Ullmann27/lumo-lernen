@@ -27,6 +27,7 @@ class _UnavailableAudio implements LumoVoice {
   _UnavailableAudio({this.completed = false});
   final bool completed;
   final requested = <String>[];
+  final generalSpeechRequests = <String>[];
   @override
   Future<void> stop() async {}
   @override
@@ -34,6 +35,15 @@ class _UnavailableAudio implements LumoVoice {
       {VoiceStyle style = VoiceStyle.warm,
       double speedFactor = 1,
       bool allowLocalLessonSpeech = false}) async {
+    generalSpeechRequests.add(text);
+    return false;
+  }
+
+  @override
+  Future<bool> speakBundledWebsiteRecording(String text,
+      {double speedFactor = 1}) async {
+    expect(LumoVoiceClips.freeLessonSequence(text), isNotEmpty,
+        reason: 'Nur Zeilen mit Originalaufnahme an den Spieler übergeben.');
     requested.add(text);
     return completed;
   }
@@ -264,7 +274,20 @@ void main() {
       (t) async {
     SharedPreferences.setMockInitialValues({});
     LumoVoiceClips.useWebsiteVoice();
-    await t.runAsync(() => LumoVoiceClips.ensureFreeLoaded());
+    // The test assumes a complete, audible question. The shipped
+    // recording catalog does not cover every generated 7 + 5 sentence.
+    final lines = LumoCallLesson.bridgeTen(7, 5, direct: true).current().lines;
+    LumoVoiceClips.debugSetFreeCatalog({
+      for (final (index, line) in lines.indexed)
+        LumoVoiceClips.keyFor(line): LumoVoiceClip(
+          id: 'web_hands_free_test_$index',
+          text: line,
+          duration: const Duration(milliseconds: 100),
+          envelope: const [],
+          fps: 25,
+        ),
+    });
+    addTearDown(() => LumoVoiceClips.debugSetFreeCatalog(null));
     final app = LumoAppState();
     app.updateSettings(app.state.settings
         .copyWith(voiceEnabled: true, localVoiceLicenseAccepted: true));
@@ -308,6 +331,8 @@ void main() {
     await t.runAsync(() => LumoVoiceClips.ensureFreeLoaded());
     SharedPreferences.setMockInitialValues({});
     final app = LumoAppState();
+    app.updateSettings(app.state.settings
+        .copyWith(voiceEnabled: true, localVoiceLicenseAccepted: true));
     final repo = LumoCallPolicyRepository();
     final audio = _UnavailableAudio();
     final mic = _OneTurnMic();
@@ -359,6 +384,8 @@ void main() {
     expect((divided.kind, divided.a, divided.rows),
         (LumoCallBoardKind.division, 18, 3));
     expect(find.text('18 ÷ 3'), findsOneWidget);
+    expect(audio.generalSpeechRequests, isEmpty,
+        reason: 'Auch mit erlaubter Geräte-Sprache bleibt der Anruf beim Fuchs.');
 
     await t.ensureVisible(speech);
     await t.tap(speech);

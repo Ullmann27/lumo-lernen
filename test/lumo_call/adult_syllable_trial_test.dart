@@ -35,11 +35,9 @@ class _AdultVoiceFake implements LumoVoice {
   }
 
   @override
-  Future<bool> speakAndWaitCompleted(
+  Future<bool> speakBundledWebsiteRecording(
     String text, {
-    VoiceStyle style = VoiceStyle.warm,
     double speedFactor = 1,
-    bool allowLocalLessonSpeech = false,
   }) {
     spoken.add(text);
     return text == question ? heldQuestion.future : Future.value(true);
@@ -58,7 +56,26 @@ void main() {
     final voice = _AdultVoiceFake();
     late LumoAppState app;
     await t.runAsync(() async {
-      await LumoVoiceClips.ensureFreeLoaded();
+      // Exercise interruption with synthetic playback metadata, not by
+      // granting the real call permission to generate a replacement voice.
+      const lines = [
+        'Wir sprechen Regenbogen in Silben. Re.',
+        'gen.',
+        'bo.',
+        _AdultVoiceFake.question,
+        'Genau richtig!',
+      ];
+      LumoVoiceClips.debugSetFreeCatalog({
+        for (final (index, line) in lines.indexed)
+          LumoVoiceClips.keyFor(line): LumoVoiceClip(
+            id: 'web_adult_test_$index',
+            text: line,
+            duration: const Duration(milliseconds: 100),
+            envelope: const [],
+            fps: 25,
+          ),
+      });
+      addTearDown(() => LumoVoiceClips.debugSetFreeCatalog(null));
       app = LumoAppState();
       app.update(app.state.copyWith(grade: 1, section: LumoSection.learn));
       final owner = await app.captureLearningProfile();

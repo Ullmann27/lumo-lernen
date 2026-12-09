@@ -526,9 +526,17 @@ class LumoVoice {
 
   /// Only the original bundled website audio. No local or remote synthesis
   /// if a recording is absent, unavailable or disallowed for this profile.
-  Future<bool> speakBundledWebsiteRecording(String authoredText) =>
-      _speakRequest(authoredText, style: VoiceStyle.explain,
-          waitForCompletion: true, websiteRecordingOnly: true);
+  Future<bool> speakBundledWebsiteRecording(
+    String authoredText, {
+    double speedFactor = 1,
+  }) =>
+      _speakRequest(
+        authoredText,
+        style: VoiceStyle.explain,
+        waitForCompletion: true,
+        speedFactor: speedFactor,
+        websiteRecordingOnly: true,
+      );
 
   Future<void> _play(
     Source source,

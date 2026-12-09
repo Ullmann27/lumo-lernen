@@ -746,17 +746,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       });
       final settings = widget.appState.state.settings;
       final hasClip = LumoVoiceClips.freeLessonSequence(line).isNotEmpty;
-      final allowLocal = settings.localVoiceLicenseAccepted;
-      final canSpeak =
-          !_session.muted && settings.voiceEnabled && (hasClip || allowLocal);
+      // The general local narration preference must never change the
+      // character's speaker in a call. Without an original clip, use text.
+      final canSpeak = !_session.muted && settings.voiceEnabled && hasClip;
       if (canSpeak) {
         setState(() => _speaking = line);
         final played = await _voice
-            .speakAndWaitCompleted(
+            .speakBundledWebsiteRecording(
               line,
-              style: VoiceStyle.explain,
               speedFactor: _session.slow ? .8 : 1,
-              allowLocalLessonSpeech: allowLocal,
             )
             .catchError((Object _) => false);
         if (!mounted || !_session.accepts(ticket)) return;

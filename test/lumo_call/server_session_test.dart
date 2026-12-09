@@ -148,11 +148,9 @@ class _CountingVoice extends Fake implements LumoVoice {
   @override
   Future<void> stop() async => stops++;
   @override
-  Future<bool> speakAndWaitCompleted(
+  Future<bool> speakBundledWebsiteRecording(
     String text, {
-    VoiceStyle style = VoiceStyle.warm,
     double speedFactor = 1,
-    bool allowLocalLessonSpeech = false,
   }) async => false;
 }
 

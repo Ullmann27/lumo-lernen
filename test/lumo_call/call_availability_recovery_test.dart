@@ -38,11 +38,9 @@ class _SilentVoice extends Fake implements LumoVoice {
   Future<void> stop() async {}
 
   @override
-  Future<bool> speakAndWaitCompleted(
+  Future<bool> speakBundledWebsiteRecording(
     String text, {
-    VoiceStyle style = VoiceStyle.warm,
     double speedFactor = 1,
-    bool allowLocalLessonSpeech = false,
   }) async =>
       false;
 }

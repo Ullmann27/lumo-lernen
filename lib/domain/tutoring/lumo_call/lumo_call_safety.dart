@@ -35,7 +35,12 @@ abstract final class LumoCallSafety {
     r'gewalt(?:en|tat(?:en)?|verbrechen)?|mord(?:e|en|fall|waffe)?|'
     r'toeten|erschiessen|hinrichten|folter(?:n)?|hass(?:rede|kommentar(?:e)?|tat(?:en)?)?|'
     r'waffe[n]?|pistole[n]?|bombe[n]?|krieg|kriegs\w*|drogen(?:konsum)?|'
-    r'kokain|terror(?:ismus)?|nazi(?:s)?|rassismus)\b',
+    r'kokain|terror(?:ismus)?|nazi(?:s)?|rassismus|'
+    r'politik(?:er(?:in|innen)?|en)?|politisch[a-z]*|parteien?|'
+    r'parteiprogramm(?:e|en|s)?|wahlkampf|wahlprogramm(?:e|en|s)?|'
+    r'(?:nationalrats|bundestags|landtags|europa|praesidentschafts)wahl(?:en)?|'
+    r'parlament(?:e|en|s)?|nationalrat(?:es|s)?|bundestag(?:es|s)?|'
+    r'bundeskanzler(?:in|innen)?|bundespraesident(?:in|innen|en)?)\b',
   );
 
   /// Returns only fixed copy. Do not copy the offending text to subtitles,
