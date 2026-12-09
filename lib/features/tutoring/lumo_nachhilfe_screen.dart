@@ -856,6 +856,27 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
     );
   }
 
+  IconData _stufenSymbol(NachhilfeStufe stufe) => switch (stufe) {
+        NachhilfeStufe.hinweis => Icons.lightbulb_outline_rounded,
+        NachhilfeStufe.andereErklaerung => Icons.swap_horiz_rounded,
+        NachhilfeStufe.vorzeigen => Icons.visibility_rounded,
+        NachhilfeStufe.teilschritt => Icons.touch_app_rounded,
+        NachhilfeStufe.ueben => Icons.edit_rounded,
+      };
+
+  Widget _stufenMarke(NachhilfeStufe stufe) {
+    final color =
+        stufe == _stufe ? const Color(0xFF10243A) : Colors.white;
+    // Klasse 1 soll die Hilfestufe am Symbol finden können, ohne die
+    // Nummer oder den Namen der Stufe erst lesen zu müssen.
+    if (widget.appState?.state.grade == 1) {
+      return Icon(_stufenSymbol(stufe), color: color, size: 27);
+    }
+    return Text('${stufe.index + 1}',
+        style: TextStyle(
+            color: color, fontSize: 22, fontWeight: FontWeight.w900));
+  }
+
   /// Hilfeleiter: fünf runde Stufen (je 52 dp) und der Name der aktuellen.
   Widget _stufenLeiste() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -891,13 +912,7 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
                             width: stufe == _stufe ? 3 : 1.5),
                       ),
                       child: ExcludeSemantics(
-                        child: Text('${stufe.index + 1}',
-                            style: TextStyle(
-                                color: stufe == _stufe
-                                    ? const Color(0xFF10243A)
-                                    : Colors.white,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w900)),
+                        child: _stufenMarke(stufe),
                       ),
                     ),
                   ),
