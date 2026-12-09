@@ -12,6 +12,7 @@ import '../learning/curriculum_activities_screen.dart';
 import '../learning/cross_grade_practice_screen.dart';
 import '../learning/cross_grade_writing_screen.dart';
 import '../writing/lumo_writing_coach_screen.dart';
+import '../writing/lumo_writing_lab_screen.dart';
 import '../writing/lumo_writing_word_coach_screen.dart';
 import '../writing/writing_feature_flags.dart';
 import '../tutoring/guided_learning_hub.dart';
@@ -164,10 +165,10 @@ class LumoCurriculum {
               topics: const [
                 LearningTopic(
                   id: 'd1_schreibcoach',
-                  title: '✨ Schreibcoach LIVE',
+                  title: 'Schreiblabor',
                   icon: Icons.draw_rounded,
-                  gradient: [Color(0xFFEC4899), Color(0xFFDB2777)],
-                  shortDesc: 'Buchstaben schreiben, Lumo schaut zu',
+                  gradient: [Color(0xFF168AB8), Color(0xFF183967)],
+                  shortDesc: 'Schreiben, Wörter und Beistriche üben',
                 ),
                 LearningTopic(
                   id: 'd1_buchstaben_alle',
@@ -1177,7 +1178,7 @@ class _LumoAkademieScreenState extends State<LumoAkademieScreen> {
     if (t.id == 'd1_schreibcoach') {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => LumoWritingCoachScreen(appState: widget.appState),
+          builder: (_) => LumoWritingLabScreen(appState: widget.appState),
         ),
       );
       return;
@@ -1265,7 +1266,7 @@ class _LumoAkademieScreenState extends State<LumoAkademieScreen> {
     if (t.id == 'd1_schreibcoach') {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => LumoWritingCoachScreen(appState: widget.appState),
+          builder: (_) => LumoWritingLabScreen(appState: widget.appState),
         ),
       );
       return;

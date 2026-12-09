@@ -54,10 +54,12 @@ class LumoWritingCoachScreen extends StatefulWidget {
     this.sourceTitle,
   });
   final LumoAppState appState;
+
   /// Optional: Wenn gesetzt werden diese Woerter als Custom-Uebung
   /// durchgegangen (z.B. neue Woerter aus einer Lumo-Story-Heft).
   /// Buchstabe fuer Buchstabe.
   final List<String>? customWords;
+
   /// Quelle der Custom-Words (z.B. Story-Titel) fuer Anzeige.
   final String? sourceTitle;
 
@@ -91,6 +93,13 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   List<Offset> _currentPoints = [];
   WritingFeedback? _lastFeedback;
   bool _showDemo = false;
+  bool _traceMode = false;
+  bool _guidedSuccess = false;
+  final ChangeNotifier _inkChanged = ChangeNotifier();
+
+  // Keep the same proportions when Android resizes the window on a fold.
+  static const _paperHeight = 320.0;
+  static const _paperAspect = 1.12;
 
   /// A failed try or a replayed demonstration on the current letter: the
   /// next success is then recorded as accompanied, not as written alone.
@@ -119,6 +128,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
 
   @override
   void dispose() {
+    _inkChanged.dispose();
     _demoCtrl.dispose();
     _bounceCtrl.dispose();
     _entryCtrl.dispose();
@@ -153,12 +163,14 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
           }
         }
         _currentLetter = letter;
-        _currentTemplate = LetterTemplates.all[_currentLetter] ??
-            LetterTemplates.all['A']!;
+        _currentTemplate =
+            LetterTemplates.all[_currentLetter] ?? LetterTemplates.all['A']!;
         _strokes.clear();
         _currentPoints = [];
         _lastFeedback = null;
         _showDemo = false;
+        _traceMode = false;
+        _guidedSuccess = false;
         _letterAssisted = false;
         return;
       }
@@ -178,12 +190,14 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
         _currentLetter = pool[idx];
       }
     }
-    _currentTemplate = LetterTemplates.all[_currentLetter] ??
-        LetterTemplates.all['A']!;
+    _currentTemplate =
+        LetterTemplates.all[_currentLetter] ?? LetterTemplates.all['A']!;
     _strokes.clear();
     _currentPoints = [];
     _lastFeedback = null;
     _showDemo = false;
+    _traceMode = false;
+    _guidedSuccess = false;
     _letterAssisted = false;
   }
 
@@ -220,25 +234,33 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _speakPrompt() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    try {
-      LumoVoice.instance.speak('Schreib ein $_currentLetter!');
-    } catch (_) {}
+    _speakCoachLine('Schreib ein $_currentLetter!');
+  }
+
+  void _speakCoachLine(String text) {
+    if (!mounted || !widget.appState.state.settings.voiceEnabled) return;
+    unawaited(LumoVoice.instance.speakBundledWebsiteRecording(text).then<void>(
+          (_) {},
+          onError: (Object _, StackTrace __) {},
+        ));
   }
 
   void _onPanStart(Offset localPosition) {
-    if (_checkInFlight || _lastFeedback?.matched == true) return;
+    if (_checkInFlight || _lastFeedback != null || _showDemo || _guidedSuccess)
+      return;
     setState(() => _currentPoints = [localPosition]);
   }
 
   void _onPanUpdate(Offset localPosition) {
     if (_currentPoints.isEmpty) return;
-    setState(() => _currentPoints = [..._currentPoints, localPosition]);
+    if ((_currentPoints.last - localPosition).distanceSquared < 0.16) return;
+    _currentPoints.add(localPosition);
+    _inkChanged.notifyListeners();
   }
 
   void _onPanEnd() {
     setState(() {
-      if (_currentPoints.length > 1) {
+      if (_currentPoints.isNotEmpty) {
         _strokes.add(WritingStroke(List.of(_currentPoints)));
       }
       _currentPoints = [];
@@ -250,20 +272,42 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _clearCanvas() {
-    if (_lastFeedback?.matched == true) return;
+    if (_lastFeedback?.matched == true || _guidedSuccess) return;
     HapticFeedback.lightImpact();
     setState(() {
       _strokes.clear();
       _currentPoints = [];
       _lastFeedback = null;
       _showDemo = false;
+      _traceMode = false;
     });
+  }
+
+  void _resumeAttempt() {
+    if (_lastFeedback == null || _lastFeedback!.matched) return;
+    _demoCtrl.stop();
+    setState(() {
+      _lastFeedback = null;
+      _showDemo = false;
+    });
+  }
+
+  void _undoStroke() {
+    if (_strokes.isEmpty ||
+        _currentPoints.isNotEmpty ||
+        _lastFeedback != null ||
+        _guidedSuccess ||
+        _showDemo) return;
+    setState(() => _strokes.removeLast());
   }
 
   void _checkWriting() {
     // Re-Entry-Guard fuer Doppel-Taps.
     if (_checkInFlight) return;
-    if (_strokes.isEmpty || _currentPoints.isNotEmpty) return;
+    if (_strokes.isEmpty ||
+        _currentPoints.isNotEmpty ||
+        _showDemo ||
+        _guidedSuccess) return;
     if (_lastFeedback != null && _lastFeedback!.matched) return;
 
     _checkInFlight = true;
@@ -273,6 +317,14 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
         template: _currentTemplate,
         userStrokes: _strokes,
       );
+      // Tracing is rehearsal. It must not earn stars or finish the task.
+      if (_traceMode && feedback.matched) {
+        setState(() {
+          _guidedSuccess = true;
+          _showDemo = false;
+        });
+        return;
+      }
       // Phase 6: Schreibversuch in WritingProgressRepository protokollieren,
       // damit die Eltern-Karte 'Schreibcoach-Uebungsstand' echte Daten zeigt.
       if (WritingFeatureFlags.enableProgressTracking) {
@@ -292,11 +344,9 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
       if (!feedback.matched) _letterAssisted = true;
       setState(() {
         _lastFeedback = feedback;
-        _showDemo = feedback.showDemo;
+        _showDemo = !feedback.matched;
       });
-      try {
-        LumoVoice.instance.speak(feedback.message);
-      } catch (_) {}
+      _speakCoachLine(feedback.message);
       if (feedback.type == FeedbackType.correct) {
         _bounceCtrl.forward(from: 0);
         _correctCount++;
@@ -309,7 +359,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
         // The child reviews the successful stroke and selects Weiter.
         // No delayed duplicate advance after a fast tap.
       } else if (_showDemo) {
-        _demoCtrl.forward(from: 0);
+        _playDemoAnimation();
       }
     } finally {
       _checkInFlight = false;
@@ -330,31 +380,42 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     _speakPrompt();
   }
 
-  void _retry() {
+  void _retry({bool withTrace = false}) {
     HapticFeedback.lightImpact();
     setState(() {
       _strokes.clear();
       _currentPoints = [];
       _lastFeedback = null;
       _showDemo = false;
+      _guidedSuccess = false;
+      _traceMode = withTrace;
+      if (withTrace) _letterAssisted = true;
     });
   }
 
+  void _playDemoAnimation() {
+    if (widget.appState.state.settings.reduceAnimations ||
+        MediaQuery.disableAnimationsOf(context)) {
+      _demoCtrl.value = 1;
+    } else {
+      _demoCtrl.forward(from: 0);
+    }
+  }
+
   void _replayDemo() {
-    if (_lastFeedback?.matched == true) return;
+    if (_lastFeedback?.matched == true ||
+        _currentPoints.isNotEmpty ||
+        _guidedSuccess) return;
     _letterAssisted = true;
     setState(() => _showDemo = true);
-    _demoCtrl.forward(from: 0);
-    try {
-      LumoVoice.instance.speak(_currentTemplate.description);
-    } catch (_) {}
+    _playDemoAnimation();
+    _speakCoachLine(_currentTemplate.description);
   }
 
   void _showFinish() {
     if (_finishing) return;
     _finishing = true;
-    final stars =
-        ((_correctCount / _totalTasks) * 5).round().clamp(1, 5);
+    final stars = ((_correctCount / _totalTasks) * 5).round().clamp(1, 5);
     widget.appState.addStars(stars);
     widget.appState.addXp(_correctCount * 12);
     showDialog<void>(
@@ -362,12 +423,11 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
       barrierDismissible: false,
       builder: (_) => AlertDialog(
         backgroundColor: LumoVisualTokens.white,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: const Text('✏️ Schreibcoach fertig!',
             textAlign: TextAlign.center,
-            style: TextStyle(
-                fontFamily: 'Nunito', fontWeight: FontWeight.w900)),
+            style:
+                TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w900)),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('$_correctCount / $_totalTasks Buchstaben richtig!',
               style: const TextStyle(
@@ -445,6 +505,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
                             _buildModePicker(),
                             const SizedBox(height: 14),
                           ],
+                          _buildStudioLabel(),
                           _buildCanvas(),
                           const SizedBox(height: 12),
                           if (_lastFeedback != null) ...[
@@ -470,13 +531,12 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: _gradient),
-        borderRadius:
-            const BorderRadius.vertical(bottom: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
       child: Row(children: [
         IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded,
-              color: Colors.white),
+          icon:
+              const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
           onPressed: () => Navigator.of(context).pop(),
         ),
         Expanded(
@@ -503,8 +563,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(children: [
-            const Icon(Icons.star_rounded,
-                color: Color(0xFFFCD34D), size: 18),
+            const Icon(Icons.star_rounded, color: Color(0xFFFCD34D), size: 18),
             const SizedBox(width: 4),
             Text('$_correctCount',
                 style: const TextStyle(
@@ -575,9 +634,10 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
                 foregroundColor: _mode == mode
                     ? LumoVisualTokens.night
                     : LumoVisualTokens.white,
-                side: BorderSide(color: _mode == mode
-                    ? LumoVisualTokens.goldLight
-                    : LumoVisualTokens.cyan.withOpacity(.60)),
+                side: BorderSide(
+                    color: _mode == mode
+                        ? LumoVisualTokens.goldLight
+                        : LumoVisualTokens.cyan.withOpacity(.60)),
                 minimumSize: const Size(54, 48),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
@@ -595,48 +655,80 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     );
   }
 
+  Widget _buildStudioLabel() {
+    final (label, icon) = switch ((_guidedSuccess, _showDemo, _traceMode)) {
+      (true, _, _) => ('Jetzt ohne Spur!', Icons.auto_awesome_rounded),
+      (_, true, _) => ('Lumo zeichnet vor', Icons.play_circle_outline_rounded),
+      (_, _, true) => ('Folge der hellen Spur.', Icons.route_rounded),
+      _ => ('Deine Schreibtafel', Icons.edit_rounded),
+    };
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [
+            LumoVisualTokens.lessonPanel,
+            LumoVisualTokens.glassDeep,
+          ]),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        ),
+        child: Row(children: [
+          Icon(icon, size: 19, color: LumoVisualTokens.cyan),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontFamily: 'Nunito',
+                  ))),
+          const Icon(Icons.gesture_rounded,
+              size: 18, color: LumoVisualTokens.gold),
+        ]),
+      ),
+    );
+  }
+
   Widget _buildCanvas() {
-    const canvasHeight = 280.0;
     return AspectRatio(
-      aspectRatio: 1.12,
+      aspectRatio: _paperAspect,
       child: Container(
         decoration: BoxDecoration(
-          color: LumoVisualTokens.white,
-          borderRadius: BorderRadius.circular(20),
+          color: const Color(0xFFF3FAFF),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(20)),
           border: Border.all(color: LumoVisualTokens.cyan, width: 2),
-          boxShadow: [
-            BoxShadow(
-                color: LumoVisualTokens.cyan.withOpacity(0.22),
-                blurRadius: 12,
-                offset: const Offset(0, 4))
-          ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(17),
-          child: LumoInkSurface(
-            key: const ValueKey('lumo-letter-ink-surface'),
-            onStart: _onPanStart,
-            onUpdate: _onPanUpdate,
-            onEnd: _onPanEnd,
-            onCancel: _onPanCancel,
-            child: AnimatedBuilder(
-              animation: _demoCtrl,
-              builder: (ctx, child) {
-                return CustomPaint(
-                  size: const Size(double.infinity, canvasHeight),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(17)),
+          child: LayoutBuilder(builder: (context, box) {
+            Offset toPaper(Offset point) =>
+                point * (_paperHeight / box.maxHeight);
+            return LumoInkSurface(
+              key: const ValueKey('lumo-letter-ink-surface'),
+              onStart: (point) => _onPanStart(toPaper(point)),
+              onUpdate: (point) => _onPanUpdate(toPaper(point)),
+              onEnd: _onPanEnd,
+              onCancel: _onPanCancel,
+              child: RepaintBoundary(
+                child: CustomPaint(
                   painter: _WritingCanvasPainter(
-                    strokes: _strokes,
+                    strokes: List.of(_strokes),
                     currentPoints: _currentPoints,
                     showDemo: _showDemo,
-                    demoProgress: _demoCtrl.value,
+                    traceMode: _traceMode,
+                    demo: _demoCtrl,
+                    inkChanged: _inkChanged,
                     template: _currentTemplate,
                     accent: LumoVisualTokens.lessonAnswerDeep,
                   ),
-                  child: Container(),
-                );
-              },
-            ),
-          ),
+                  child: const SizedBox.expand(),
+                ),
+              ),
+            );
+          }),
         ),
       ),
     );
@@ -646,16 +738,16 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     final f = _lastFeedback!;
     Color bg = const Color(0xFFD1FAE5);
     Color border = const Color(0xFF10B981);
-    String icon = '✅';
+    IconData icon = Icons.check_circle_rounded;
     if (f.type == FeedbackType.almost) {
       bg = const Color(0xFFFEF3C7);
       border = const Color(0xFFFCD34D);
-      icon = '👍';
+      icon = Icons.auto_awesome_rounded;
     } else if (f.type == FeedbackType.missingStroke ||
         f.type == FeedbackType.demo) {
       bg = const Color(0xFFFEE2E2);
       border = const Color(0xFFEF4444);
-      icon = '💡';
+      icon = Icons.lightbulb_rounded;
     }
     return AnimatedBuilder(
       animation: _bounceCtrl,
@@ -674,7 +766,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
           border: Border.all(color: border, width: 2),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(icon, style: const TextStyle(fontSize: 24)),
+          Icon(icon, color: const Color(0xFF143254), size: 24),
           const SizedBox(width: 10),
           Expanded(
             child: Text(f.message,
@@ -682,7 +774,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
                     fontFamily: 'Nunito',
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: border)),
+                    color: const Color(0xFF143254))),
           ),
         ]),
       ),
@@ -691,25 +783,44 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
 
   Widget _buildControls() {
     final readyForCheck = _strokes.isNotEmpty &&
-        _currentPoints.isEmpty && _lastFeedback == null;
+        _currentPoints.isEmpty &&
+        _lastFeedback == null &&
+        !_showDemo &&
+        !_guidedSuccess;
+    final correcting = _lastFeedback != null && !_lastFeedback!.matched;
     return Wrap(
       spacing: 10,
       runSpacing: 10,
       alignment: WrapAlignment.center,
       children: [
-        if (_lastFeedback?.matched != true) ...[
-          _btn(Icons.clear_rounded, 'Löschen', LumoVisualTokens.glassDeep, _clearCanvas),
-          _btn(Icons.visibility_rounded, 'Lumo zeigt', LumoVisualTokens.lessonPanel,
+        if (_guidedSuccess)
+          _btn(Icons.edit_rounded, 'Selbst schreiben', LumoVisualTokens.gold,
+              () => _retry())
+        else if (correcting || _showDemo) ...[
+          _btn(Icons.route_rounded, 'Mit Spur üben', LumoVisualTokens.gold,
+              () => _retry(withTrace: true)),
+          _btn(Icons.edit_rounded, 'Selbst schreiben', _gradient[0],
+              () => _retry()),
+          if (correcting)
+            _btn(Icons.gesture_rounded, 'Zeichnung ergänzen', _gradient[0],
+                _resumeAttempt),
+          _btn(Icons.replay_rounded, 'Nochmal zeigen', _gradient[0],
               _replayDemo),
+        ] else if (_lastFeedback?.matched != true) ...[
+          if (_strokes.isNotEmpty)
+            _btn(Icons.undo_rounded, 'Strich zurück',
+                LumoVisualTokens.glassDeep, _undoStroke),
+          _btn(Icons.clear_rounded, 'Löschen', LumoVisualTokens.glassDeep,
+              _clearCanvas),
+          _btn(Icons.visibility_rounded, 'Lumo zeigt',
+              LumoVisualTokens.lessonPanel, _replayDemo),
         ],
-        if (_lastFeedback != null && !_lastFeedback!.matched)
-          _btn(Icons.refresh_rounded, 'Nochmal', _gradient[0], _retry),
         if (readyForCheck)
-          _btn(Icons.check_circle_rounded, 'Fertig',
-              LumoVisualTokens.gold, _checkWriting),
+          _btn(Icons.check_circle_rounded, 'Fertig', LumoVisualTokens.gold,
+              _checkWriting),
         if (_lastFeedback != null && _lastFeedback!.matched)
-          _btn(Icons.arrow_forward_rounded, 'Weiter',
-              LumoVisualTokens.gold, _nextTask),
+          _btn(Icons.arrow_forward_rounded, 'Weiter', LumoVisualTokens.gold,
+              _nextTask),
       ],
     );
   }
@@ -730,8 +841,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
         backgroundColor: color,
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );
   }
@@ -746,19 +856,26 @@ class _WritingCanvasPainter extends CustomPainter {
     required this.strokes,
     required this.currentPoints,
     required this.showDemo,
-    required this.demoProgress,
+    required this.traceMode,
+    required this.demo,
+    required Listenable inkChanged,
     required this.template,
     required this.accent,
-  });
+  }) : super(repaint: Listenable.merge([demo, inkChanged]));
   final List<WritingStroke> strokes;
   final List<Offset> currentPoints;
   final bool showDemo;
-  final double demoProgress;
+  final bool traceMode;
+  final Animation<double> demo;
   final LetterTemplate template;
   final Color accent;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final scale = size.height / _LumoWritingCoachScreenState._paperHeight;
+    canvas.save();
+    canvas.scale(scale);
+    size = Size(size.width / scale, size.height / scale);
     final w = size.width;
     final h = size.height;
 
@@ -776,7 +893,7 @@ class _WritingCanvasPainter extends CustomPainter {
     canvas.drawLine(Offset(20, botY), Offset(w - 20, botY), linePaint);
 
     // Demo-Stroke: skaliere Template (100x100) auf einen Buchstaben-Bereich
-    if (showDemo) {
+    if (showDemo || traceMode) {
       _drawDemo(canvas, size);
     }
 
@@ -788,12 +905,13 @@ class _WritingCanvasPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
 
-    for (final s in strokes) {
-      _drawStroke(canvas, s.points, userPaint);
-    }
-    if (currentPoints.isNotEmpty) {
+    if (!showDemo) {
+      for (final s in strokes) {
+        _drawStroke(canvas, s.points, userPaint);
+      }
       _drawStroke(canvas, currentPoints, userPaint);
     }
+    canvas.restore();
   }
 
   void _drawDemo(Canvas canvas, Size size) {
@@ -804,44 +922,88 @@ class _WritingCanvasPainter extends CustomPainter {
     final offsetX = (w - letterSize) / 2;
     final offsetY = (h - letterSize) / 2;
 
-    final demoPaint = Paint()
-      ..color = const Color(0xFFFCD34D).withOpacity(0.8)
-      ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-
-    // Anzahl Strokes
-    final totalStrokes = template.demoStrokes.length;
-    if (totalStrokes == 0) return;
-    // Welcher Stroke ist gerade dran?
-    final currentStrokeIdx = (demoProgress * totalStrokes).floor();
-    final localProgress = (demoProgress * totalStrokes) - currentStrokeIdx;
-
-    for (int i = 0; i < totalStrokes; i++) {
-      final stroke = template.demoStrokes[i];
-      final scaled = stroke
-          .map((p) => Offset(
-                offsetX + (p.dx / 100) * letterSize,
-                offsetY + (p.dy / 100) * letterSize,
-              ))
-          .toList();
-      if (i < currentStrokeIdx) {
-        // Vollstaendig gezeichnet
-        _drawStroke(canvas, scaled, demoPaint);
-      } else if (i == currentStrokeIdx) {
-        // Teilweise gezeichnet
-        final partLen = (scaled.length * localProgress).ceil();
-        if (partLen >= 2) {
-          _drawStroke(canvas, scaled.sublist(0, partLen), demoPaint);
+    final signature = template.demoStrokes.where((s) => s.isNotEmpty);
+    final paths = [
+      for (final stroke in signature)
+        [
+          for (final p in stroke)
+            Offset(offsetX + p.dx * letterSize / 100,
+                offsetY + p.dy * letterSize / 100)
+        ],
+    ];
+    if (paths.isEmpty) return;
+    final rounds = const {'O', 'o', '0'}.contains(template.letter);
+    Path mkPath(List<Offset> points) {
+      final result = Path()..moveTo(points.first.dx, points.first.dy);
+      if (rounds && points.length > 4) {
+        final bounds = WritingStroke(points).bounds;
+        final half = (template.letter == 'O' ? 1 : -1) * math.pi;
+        result.arcTo(bounds, -math.pi / 2, half, true);
+        result.arcTo(bounds, -math.pi / 2 + half, half, false);
+      } else {
+        for (final point in points.skip(1)) {
+          result.lineTo(point.dx, point.dy);
         }
       }
-      // i > currentStrokeIdx: noch nicht
+      return result;
+    }
+
+    final visualPaths = [for (final points in paths) mkPath(points)];
+    final ghostPaint =
+        _pen(const Color(0xFF2C7CBC).withOpacity(traceMode ? .25 : .16), 8);
+    final startDot = Paint()..color = const Color(0xFF117C94);
+    for (var i = 0; i < paths.length; i++) {
+      if (paths[i].length == 1) {
+        canvas.drawCircle(paths[i].first, 4, Paint()..color = ghostPaint.color);
+      } else {
+        canvas.drawPath(visualPaths[i], ghostPaint);
+      }
+      if (!showDemo) canvas.drawCircle(paths[i].first, 4, startDot);
+    }
+    if (!showDemo) return;
+
+    // Trace by path length, preserving the original corner shapes on
+    // letters such as A, while round templates can use a real ellipse.
+    final demoPaint = _pen(const Color(0xFF127B9B), 6);
+    final metrics = [
+      for (final path in visualPaths) path.computeMetrics().firstOrNull
+    ];
+    final total =
+        metrics.fold<double>(0, (n, metric) => n + (metric?.length ?? 0));
+    var remaining = total * demo.value;
+    for (var i = 0; i < paths.length; i++) {
+      final metric = metrics[i];
+      if (metric == null) {
+        canvas.drawCircle(paths[i].first, 3, Paint()..color = demoPaint.color);
+        continue;
+      }
+      if (remaining >= metric.length || demo.value >= 1) {
+        canvas.drawPath(visualPaths[i], demoPaint);
+        remaining -= metric.length;
+        continue;
+      }
+      canvas.drawPath(metric.extractPath(0, remaining), demoPaint);
+      final tip =
+          metric.getTangentForOffset(remaining)?.position ?? paths[i].first;
+      canvas.drawCircle(tip, 7, Paint()..color = const Color(0xFFE2A423));
+      return;
     }
   }
 
+  Paint _pen(Color color, double width) => Paint()
+    ..color = color
+    ..strokeWidth = width
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..style = PaintingStyle.stroke;
+
   void _drawStroke(Canvas canvas, List<Offset> pts, Paint paint) {
-    if (pts.length < 2) return;
+    if (pts.isEmpty) return;
+    if (pts.length == 1) {
+      canvas.drawCircle(
+          pts.first, paint.strokeWidth / 2, Paint()..color = paint.color);
+      return;
+    }
     final path = Path()..moveTo(pts.first.dx, pts.first.dy);
     for (int i = 1; i < pts.length; i++) {
       path.lineTo(pts[i].dx, pts[i].dy);
@@ -851,9 +1013,9 @@ class _WritingCanvasPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WritingCanvasPainter old) =>
-      old.strokes.length != strokes.length ||
+      old.strokes != strokes ||
       old.currentPoints != currentPoints ||
       old.showDemo != showDemo ||
-      old.demoProgress != demoProgress ||
+      old.traceMode != traceMode ||
       old.template.letter != template.letter;
 }

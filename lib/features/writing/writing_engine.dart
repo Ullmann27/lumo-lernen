@@ -1811,10 +1811,8 @@ class LetterShapeAnalyzer {
     final first = parts.first;
     if (parts.length == 1) return near(first.first, first.last);
     final second = parts.last;
-    return (near(first.last, second.first) &&
-            near(second.last, first.first)) ||
-        (near(first.last, second.last) &&
-            near(second.first, first.first));
+    return (near(first.last, second.first) && near(second.last, first.first)) ||
+        (near(first.last, second.last) && near(second.first, first.first));
   }
 
   /// Heuristik: ist der Stroke ein geschlossener Kreis?
@@ -1872,6 +1870,30 @@ class WritingFeedbackEngine {
       userStrokes: userStrokes,
       template: template,
     );
+
+    // A close match to the explicitly known mirror letter is stronger
+    // evidence than generic stroke counts. Keep a margin so ordinary
+    // handwriting variation does not trigger a misleading correction.
+    final mirror = switch (template.letter) {
+      'b' => 'd',
+      'd' => 'b',
+      _ => null,
+    };
+    if (mirror != null && userStrokes.isNotEmpty) {
+      final match = LetterShapeAnalyzer.shapeDistance(
+          userStrokes, LetterTemplates.all[mirror]!);
+      final target = LetterShapeAnalyzer.shapeDistance(userStrokes, template);
+      if (match <= .040 && target - match >= .045) {
+        final side = template.letter == 'b' ? 'rechts' : 'links';
+        return WritingFeedback(
+          type: FeedbackType.missingStroke,
+          message:
+              'Beim ${template.letter} sitzt der Bauch $side. Schau, wo Lumo ihn zeichnet.',
+          showDemo: true,
+          matched: false,
+        );
+      }
+    }
 
     // Exact geometry also recognises letters like the single-stroke p,
     // where the expected stroke categories can undercount the loop.
