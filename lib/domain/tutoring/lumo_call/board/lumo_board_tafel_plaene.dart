@@ -87,6 +87,7 @@ extension _TafelPlaene on LumoBoardTutor {
           : _startWortart(ziel, satz)._mitIntro(
               '„$wort“ ist ${ziel == LumoWortart.verb ? 'ein Verb' : ziel == LumoWortart.adjektiv ? 'ein Adjektiv' : 'ein Nomen'} – ${ziel == LumoWortart.verb ? 'ein Tunwort' : ziel == LumoWortart.adjektiv ? 'ein Wiewort' : 'ein Namenwort'}.'),
       LumoSatzgliedAufgabe(:final ziel, :final satz) => _startSatzglied(ziel, satz),
+      LumoPraedikatAdjektivVergleich(:final satz) => _vergleicheGrammatik(satz),
       LumoUnsicher u => _klaeren(u),
     };
   }
@@ -875,6 +876,50 @@ extension _TafelPlaene on LumoBoardTutor {
       };
 
   // ------------------------------------------------------------ Satzglieder
+
+  LumoBoardTurn _vergleicheGrammatik(String? vorgeschlagen) {
+    _topic = LumoBoardTopic.sentencePart;
+    const beispiel = 'Der kleine Hund bellt.';
+    var satz = vorgeschlagen ?? beispiel;
+    var analyse = lumoAnalysiereSatz(satz);
+
+    bool verwendbar(LumoSatzAnalyse a) =>
+        a.satzgliederSicher &&
+        a.woerter.length <= LumoBoardLimits.maxWords &&
+        a.woerter.every((w) => w.length <= LumoBoardLimits.maxWordLength) &&
+        a.arten.any((w) => w.sicher && w.art == LumoWortart.adjektiv);
+    if (!verwendbar(analyse)) {
+      satz = beispiel;
+      analyse = lumoAnalysiereSatz(satz);
+    }
+
+    final praedikat = analyse.indizesVonGlied(LumoSatzglied.praedikat).toSet();
+    final tags = [
+      for (var i = 0; i < analyse.woerter.length; i++)
+        if (praedikat.contains(i))
+          'praedikat'
+        else if (analyse.arten[i].sicher &&
+            analyse.arten[i].art == LumoWortart.adjektiv)
+          'adjektiv'
+        else
+          'none',
+    ];
+    return _turn([
+      'Das Prädikat ist ein Satzglied. Es enthält das Verb und sagt, was im Satz passiert.',
+      'Das Adjektiv ist eine Wortart. Es beschreibt, wie jemand oder etwas ist.',
+      if (vorgeschlagen != null && vorgeschlagen != satz)
+        'Bei deinem Satz bin ich mir nicht sicher. Schauen wir ein einfaches Beispiel an.',
+      'Auf der Tafel siehst du: $satz',
+      if (satz == beispiel)
+        '„Bellt“ ist das Prädikat. „Kleine“ ist das Adjektiv und beschreibt den Hund.',
+      'Sag mir einen Satz, dann können wir die Wörter darin suchen.',
+    ], [
+      B.step(1, 1, title: 'Prädikat und Adjektiv', clear: true),
+      B.write('satz', B.words(analyse.woerter, tags), slot: 'work'),
+      B.write('frage', B.text('Prädikat: Was passiert?'), slot: 'side'),
+      B.write('merk', B.text('Adjektiv: Wie ist etwas?'), slot: 'side'),
+    ], finished: true);
+  }
 
   LumoBoardTurn _startSatzglied(LumoSatzglied ziel, String? satz) {
     _topic = LumoBoardTopic.sentencePart;

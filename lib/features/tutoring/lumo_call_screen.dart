@@ -1059,6 +1059,17 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    // Do not funnel an explicit switch to German through a numeric answer.
+    // The safe text screen and control intents have already been classified.
+    if (!_isSyllableTrial &&
+        (intent.kind == LumoCallIntentKind.unknown ||
+            intent.kind == LumoCallIntentKind.unclear) &&
+        lumoIstGrammatikFrage(raw) &&
+        _startTafel(raw)) {
+      _pendingClarification = null;
+      _lesson = null;
+      return;
+    }
     // An explicit new question is not a wrong numeric answer. Keep local
     // lessons and safety redirects first; offer the free question only in an
     // already authenticated server session.

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_schema.dart';
+import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_tutor.dart';
+import 'package:lumo_lernen/domain/tutoring/tafel/lumo_tafel_routing.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_session.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_board_view.dart';
@@ -39,6 +42,24 @@ void main() {
     expect(session.accepts(last), false);
     session.dispose();
   });
+  test('Deutschfrage erkennt beide Begriffe, Antwortwörter bleiben Antworten',
+      () {
+    const question =
+        'Lumo kannst du mir helfen bitte bei Prädikat, Adjektiv? Wie funktioniert das? Was ist das?';
+    expect(lumoIstGrammatikFrage(question), isTrue);
+    expect(lumoIstGrammatikFrage('Was ist ein Adjektiv?'), isTrue);
+    expect(lumoIstGrammatikFrage('Verb'), isFalse);
+    expect(lumoIstGrammatikFrage('zwei'), isFalse);
+    final turn = LumoBoardTutor().start(question);
+    final envelope = LumoBoardValidator().parse(turn.board).envelope!;
+    final cards = envelope.actions
+        .whereType<LumoBoardWrite>()
+        .singleWhere((action) => action.id == 'satz')
+        .content as LumoBoardWords;
+    expect(cards.parts[cards.tags.indexOf(LumoBoardWordTag.adjektiv)], 'kleine');
+    expect(cards.parts[cards.tags.indexOf(LumoBoardWordTag.praedikat)], 'bellt');
+  });
+
   for (final width in [320.0, 412.0, 720.0, 1024.0]) {
     testWidgets('Tafeln bei $width dp', (tester) async {
       await tester.binding.setSurfaceSize(Size(width, 640));

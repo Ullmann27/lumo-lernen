@@ -342,6 +342,49 @@ void main() {
       await t.pump(const Duration(seconds: 8));
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
     });
+    testWidgets('Prädikat und Adjektiv wechseln eine offene Mathestunde offline zu Deutsch', (t) async {
+      final (app, mic) = await boot(t);
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+
+      Future<void> say(String text) async {
+        await t.enterText(find.byKey(const ValueKey('lumo-call-input')), text);
+        await t.testTextInput.receiveAction(TextInputAction.send);
+        await _frames(t, 3);
+      }
+
+      final view = find.byType(LumoBoardSceneView);
+      for (final math in ['8 + 7', '347 + 285']) {
+        await say(math);
+        await say('Lumo kannst du mir helfen bitte bei Prädikat, Adjektiv? Wie funktioniert das? Was ist das?');
+        expect(find.textContaining('Wähle eine Zahl'), findsNothing);
+        expect(view, findsOneWidget);
+        for (var i = 0; i < 10; i++) {
+          await t.pump(const Duration(seconds: 2));
+        }
+        final scene = t.widget<LumoBoardSceneView>(view).scene;
+        expect(scene.elements.keys, containsAll(['satz', 'frage', 'merk']));
+        expect(find.textContaining('Prädikat'), findsWidgets);
+        expect(find.textContaining('Adjektiv'), findsWidgets);
+      }
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
     testWidgets('Eine freie Rückfrage bleibt bei offener Rechenaufgabe nicht hängen', (t) async {
       final (app, mic) = await boot(t);
       final api = FakeCallApi();

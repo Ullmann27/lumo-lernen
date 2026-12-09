@@ -149,6 +149,17 @@ final class LumoSatzgliedAufgabe extends LumoErkannteAufgabe {
   int get schulstufe => 3;
 }
 
+/// Anfrage zu Wortart und Satzglied im selben Beispiel.
+final class LumoPraedikatAdjektivVergleich extends LumoErkannteAufgabe {
+  const LumoPraedikatAdjektivVergleich(this.satz);
+  final String? satz;
+
+  @override
+  String get gebiet => 'deutsch';
+  @override
+  int get schulstufe => 3;
+}
+
 /// Gründe, aus denen LUMO nachfragt.
 enum LumoUnsicherGrund {
   /// Zahlen ohne Rechenzeichen (Sachaufgabe): Welche Rechenart?
@@ -338,6 +349,12 @@ LumoErkannteAufgabe? _deutsch(String raw, String lower) {
     return LumoSilbenAufgabe(words.last);
   }
   final satz = _satzAus(raw);
+  if (RegExp(r'(?:^|[^a-zäöüß])(?:prädikat|praedikat)(?:e|en|s)?(?![a-zäöüß])')
+          .hasMatch(lower) &&
+      RegExp(r'(?:^|[^a-zäöüß])(?:adjektiv|wiewort)(?:e|en|s)?(?![a-zäöüß])')
+          .hasMatch(lower)) {
+    return LumoPraedikatAdjektivVergleich(satz);
+  }
   for (final e in _satzgliedBegriffe.entries) {
     if (lower.contains(e.key)) return LumoSatzgliedAufgabe(e.value, satz);
   }
