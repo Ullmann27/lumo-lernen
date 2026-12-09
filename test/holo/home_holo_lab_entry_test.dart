@@ -31,6 +31,8 @@ void main() {
     expect(find.textContaining('null'), findsNothing);
 
     final tile = find.byKey(const ValueKey('home-holo-lab'));
+    await t.scrollUntilVisible(tile, 160,
+        scrollable: find.byType(Scrollable).first);
     await t.ensureVisible(tile);
     await t.pump();
     expect(tile.hitTestable(), findsOneWidget);

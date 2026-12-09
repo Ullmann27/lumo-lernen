@@ -421,24 +421,6 @@ class HomeContent extends StatelessWidget {
                       icon: const Icon(Icons.view_in_ar_rounded),
                       label: const Text('3D-Lernwerkstatt mit Lumo'),
                     ),
-                    const SizedBox(height: 8),
-                    // Eigener Platz neben der Werkstatt: Die Fächerreihe
-                    // darüber bleibt auf schmalen Geräten unverändert.
-                    OutlinedButton.icon(
-                      key: const ValueKey('home-holo-lab'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(56),
-                        backgroundColor: const Color(0xCC071A33),
-                        foregroundColor: LumoVisualTokens.white,
-                        side: const BorderSide(
-                            color: LumoVisualTokens.cyanBright, width: 1.4),
-                      ),
-                      onPressed: () => _open(context,
-                          LumoHoloLabScreen(reduceMotion: reduceMotion)),
-                      icon: const Icon(Icons.blur_on_rounded,
-                          color: LumoVisualTokens.cyanBright),
-                      label: const Text('Holo-Labor: Körper drehen und zählen'),
-                    ),
                     const SizedBox(height: 12),
                     SizedBox(
                       height: textScale > 1.2 ? 80 * textScale : 82,
@@ -470,18 +452,52 @@ class HomeContent extends StatelessWidget {
                       ]),
                     ),
                     const SizedBox(height: 10),
-                    FilledButton.icon(
-                      key: const ValueKey('home-lumo-news'),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(56),
-                        backgroundColor: const Color(0xFF103A7A),
-                        foregroundColor: LumoVisualTokens.white,
-                        side: const BorderSide(color: LumoVisualTokens.cyan),
+                    // News und Holo-Labor teilen sich eine Zeile: Die Startseite
+                    // wird dadurch nicht höher, nichts darunter rutscht weg.
+                    Row(children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-lumo-news'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(56),
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            backgroundColor: const Color(0xFF103A7A),
+                            foregroundColor: LumoVisualTokens.white,
+                            side:
+                                const BorderSide(color: LumoVisualTokens.cyan),
+                          ),
+                          onPressed: () =>
+                              _open(context, const LumoNewsScreen()),
+                          icon: const Icon(Icons.newspaper_rounded),
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('LUMO News', maxLines: 1),
+                          ),
+                        ),
                       ),
-                      onPressed: () => _open(context, const LumoNewsScreen()),
-                      icon: const Icon(Icons.newspaper_rounded),
-                      label: const Text('LUMO News'),
-                    ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-holo-lab'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(56),
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            backgroundColor: const Color(0xFF0B2C5C),
+                            foregroundColor: LumoVisualTokens.white,
+                            side: const BorderSide(
+                                color: LumoVisualTokens.cyanBright, width: 1.4),
+                          ),
+                          onPressed: () => _open(context,
+                              LumoHoloLabScreen(reduceMotion: reduceMotion)),
+                          icon: const Icon(Icons.blur_on_rounded,
+                              color: LumoVisualTokens.cyanBright),
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Holo-Labor', maxLines: 1),
+                          ),
+                        ),
+                      ),
+                    ]),
                     const SizedBox(height: 8),
                     _HomeEntrance(
                       reduceMotion: reduceMotion,
@@ -1382,4 +1398,3 @@ class _KartBanner extends StatelessWidget {
         ),
       );
 }
-
