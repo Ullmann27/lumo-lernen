@@ -88,7 +88,16 @@ class HoloSolid {
       [2, 3, 4],
       [3, 0, 4],
     ],
-    edges: const [(0, 1), (1, 2), (2, 3), (3, 0), (0, 4), (1, 4), (2, 4), (3, 4)],
+    edges: const [
+      (0, 1),
+      (1, 2),
+      (2, 3),
+      (3, 0),
+      (0, 4),
+      (1, 4),
+      (2, 4),
+      (3, 4)
+    ],
     corners: const [0, 1, 2, 3, 4],
     cornerCount: 5,
     edgeCount: 8,
@@ -117,7 +126,15 @@ class HoloSolid {
       [2, 0, 3, 5],
     ],
     edges: const [
-      (0, 1), (1, 2), (2, 0), (3, 4), (4, 5), (5, 3), (0, 3), (1, 4), (2, 5),
+      (0, 1),
+      (1, 2),
+      (2, 0),
+      (3, 4),
+      (4, 5),
+      (5, 3),
+      (0, 3),
+      (1, 4),
+      (2, 5),
     ],
     corners: const [0, 1, 2, 3, 4, 5],
     cornerCount: 6,
@@ -181,8 +198,18 @@ class HoloSolid {
           [0, 3, 7, 4],
         ],
         edges: const [
-          (0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4),
-          (0, 4), (1, 5), (2, 6), (3, 7),
+          (0, 1),
+          (1, 2),
+          (2, 3),
+          (3, 0),
+          (4, 5),
+          (5, 6),
+          (6, 7),
+          (7, 4),
+          (0, 4),
+          (1, 5),
+          (2, 6),
+          (3, 7),
         ],
         corners: const [0, 1, 2, 3, 4, 5, 6, 7],
         cornerCount: 8,
@@ -274,8 +301,8 @@ class HoloSolid {
       for (var i = 0; i < _sphereSteps; i++) {
         final a = i / _sphereSteps * math.pi * 2;
         final x = math.cos(a) * 1.2;
-        vertices.add(
-            [x * math.cos(turn), math.sin(a) * 1.2, x * math.sin(turn)]);
+        vertices
+            .add([x * math.cos(turn), math.sin(a) * 1.2, x * math.sin(turn)]);
       }
     }
     return vertices;
@@ -413,16 +440,16 @@ class HoloSolidPainter extends CustomPainter {
     }
 
     // Flächen von hinten nach vorn.
-    final order = [for (var i = 0; i < solid.faces.length; i++) i]
-      ..sort((a, b) => _depth(world, solid.faces[a])
-          .compareTo(_depth(world, solid.faces[b])));
+    final order = [
+      for (var i = 0; i < solid.faces.length; i++) i
+    ]..sort((a, b) =>
+        _depth(world, solid.faces[a]).compareTo(_depth(world, solid.faces[b])));
     final faceLit = counting == HoloCount.faces
         ? (shown * _countable(HoloCount.faces)).floor()
         : -1;
     for (final index in order) {
       final face = solid.faces[index];
-      final path = Path()
-        ..addPolygon([for (final v in face) screen[v]], true);
+      final path = Path()..addPolygon([for (final v in face) screen[v]], true);
       final facing = _facing(world, face);
       final group = _faceGroup(index);
       final lit = faceLit >= 0 && group < faceLit;
@@ -470,8 +497,7 @@ class HoloSolidPainter extends CustomPainter {
       final lit = !solid.sphere && r < edgeLit;
       for (var i = 0; i < ring.length; i++) {
         final a = ring[i], b = ring[(i + 1) % ring.length];
-        stroke(screen[a], screen[b], (world[a][2] + world[b][2]) / 2,
-            lit: lit);
+        stroke(screen[a], screen[b], (world[a][2] + world[b][2]) / 2, lit: lit);
       }
     }
     // Mantellinien runder Körper am sichtbaren Rand.
@@ -595,6 +621,7 @@ class HoloSolidPainter extends CustomPainter {
       canvas.drawCircle(at, 13, Paint()..color = LumoHolo.gold);
     }
     painter.paint(canvas, at - Offset(painter.width / 2, painter.height / 2));
+    painter.dispose();
   }
 
   @override

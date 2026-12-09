@@ -126,7 +126,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('holo-lab-show-edges')));
     await tester.pumpAndSettle();
     expect(find.text('2 runde Kanten.'), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('holo-lab-solid-kugel')));
+    await tester
+        .ensureVisible(find.byKey(const ValueKey('holo-lab-solid-kugel')));
     await tester.tap(find.byKey(const ValueKey('holo-lab-solid-kugel')));
     await tester.pumpAndSettle();
     await tester
@@ -134,6 +135,80 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('holo-lab-show-faces')));
     await tester.pumpAndSettle();
     expect(find.text('1 Fläche.'), findsOneWidget);
+  });
+
+  testWidgets('Tablet quer: jede Ecke lässt sich dort antippen, wo sie steht',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: LumoHoloLabScreen()));
+    await tester.pumpAndSettle();
+    final stage = find.byKey(const ValueKey('holo-lab-stage'));
+    final origin = tester.getTopLeft(stage);
+    final points = HoloSolidPainter.project(
+        HoloSolid.cube, .62, .42, tester.getSize(stage));
+    for (final v in HoloSolid.cube.corners) {
+      await tester.tapAt(origin + points[v]);
+      await tester.pump();
+    }
+    expect(find.text('Gezählt: 8'), findsOneWidget);
+  });
+
+  testWidgets('den Körper kippen scrollt die Seite nicht', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: LumoHoloLabScreen()));
+    await tester.pumpAndSettle();
+    final list = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    expect(list.position.maxScrollExtent, greaterThan(0));
+    final stage = find.byKey(const ValueKey('holo-lab-stage'));
+    final before = tester.getTopLeft(stage);
+    final gesture = await tester.startGesture(tester.getCenter(stage));
+    for (var i = 0; i < 12; i++) {
+      await gesture.moveBy(const Offset(0, -10));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(list.position.pixels, 0);
+    expect(tester.getTopLeft(stage), before);
+    // Außerhalb des Körpers scrollt die Seite wie gewohnt.
+    await tester.drag(find.byKey(const ValueKey('holo-lab-turn-left')),
+        const Offset(0, -120));
+    await tester.pumpAndSettle();
+    expect(list.position.pixels, greaterThan(0));
+  });
+
+  testWidgets('große Schrift auf kleinem Handy läuft nicht über',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(
+      home: MediaQuery(
+        data: MediaQueryData(
+            size: Size(320, 640), textScaler: TextScaler.linear(2)),
+        child: LumoHoloLabScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    Future<void> tapVisible(String key) async {
+      final target = find.byKey(ValueKey(key));
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tapVisible('holo-lab-count-for-me');
+    await tapVisible('holo-lab-next');
+    await tester.ensureVisible(find.byKey(const ValueKey('holo-lab-answer-6')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('holo-lab-answer-6')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('breites Format (Fold innen) ohne Überlauf', (tester) async {

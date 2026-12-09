@@ -86,8 +86,8 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
 
   void _tap(TapUpDetails details) {
     if (_step != _Step.corners || _counting != HoloCount.none) return;
-    final points = HoloSolidPainter.project(
-        _solid, _yaw.value, _pitch.value, _stage);
+    final points =
+        HoloSolidPainter.project(_solid, _yaw.value, _pitch.value, _stage);
     int? best;
     var reach = 34.0;
     for (final v in _solid.corners) {
@@ -231,34 +231,47 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
               final hologram = SizedBox(
                 height: stageHeight,
                 child: LayoutBuilder(builder: (context, c) {
-                  _stage = Size(c.maxWidth, stageHeight);
+                  // Dieselbe Größe wie der Zeichner: Im breiten Format
+                  // bestimmt die Spalte die Höhe, nicht stageHeight.
+                  _stage = c.biggest;
                   return Semantics(
                     label: '${_solid.name} als Hologramm. '
                         'Mit dem Finger drehen, Ecken antippen.',
                     child: GestureDetector(
                       key: const ValueKey('holo-lab-stage'),
                       behavior: HitTestBehavior.opaque,
-                      onPanStart: (_) => _dragging = true,
-                      onPanEnd: (_) => _dragging = false,
-                      onPanCancel: () => _dragging = false,
-                      onPanUpdate: (d) {
-                        _yaw.value += d.delta.dx * .012;
-                        _pitch.value = (_pitch.value + d.delta.dy * .012)
-                            .clamp(-1.25, 1.25);
-                      },
+                      // Beide Richtungen gehören dem Körper: Die Seite
+                      // scrollt nicht, während das Kind ihn dreht oder kippt.
+                      onHorizontalDragStart: (_) => _dragging = true,
+                      onHorizontalDragUpdate: (_) {},
+                      onHorizontalDragEnd: (_) => _dragging = false,
+                      onHorizontalDragCancel: () => _dragging = false,
+                      onVerticalDragStart: (_) => _dragging = true,
+                      onVerticalDragUpdate: (_) {},
+                      onVerticalDragEnd: (_) => _dragging = false,
+                      onVerticalDragCancel: () => _dragging = false,
                       onTapUp: _tap,
-                      child: RepaintBoundary(
-                        child: CustomPaint(
-                          size: Size.infinite,
-                          painter: HoloSolidPainter(
-                            solid: _solid,
-                            yaw: _yaw,
-                            pitch: _pitch,
-                            accent: accent,
-                            counted: List.of(_counted),
-                            counting: _counting,
-                            progress: _count,
-                            repaint: Listenable.merge([_yaw, _pitch, _count]),
+                      child: Listener(
+                        // Frei in beide Richtungen drehen, sobald gezogen wird.
+                        onPointerMove: (e) {
+                          if (!_dragging) return;
+                          _yaw.value += e.delta.dx * .012;
+                          _pitch.value = (_pitch.value + e.delta.dy * .012)
+                              .clamp(-1.25, 1.25);
+                        },
+                        child: RepaintBoundary(
+                          child: CustomPaint(
+                            size: Size.infinite,
+                            painter: HoloSolidPainter(
+                              solid: _solid,
+                              yaw: _yaw,
+                              pitch: _pitch,
+                              accent: accent,
+                              counted: List.of(_counted),
+                              counting: _counting,
+                              progress: _count,
+                              repaint: Listenable.merge([_yaw, _pitch, _count]),
+                            ),
                           ),
                         ),
                       ),
@@ -279,7 +292,8 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
                   ),
                   const SizedBox(width: 14),
                   if (_step == _Step.corners)
-                    AnimatedBuilder(
+                    Flexible(
+                        child: AnimatedBuilder(
                       animation: _count,
                       builder: (context, _) {
                         // Beim Vorzählen läuft die Zahl mit den Ecken mit.
@@ -289,11 +303,15 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
                                 .floor()
                                 .clamp(0, total)
                             : _counted.length;
-                        return Text('Gezählt: $n',
-                            key: const ValueKey('holo-lab-counted'),
-                            style: title);
+                        return FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('Gezählt: $n',
+                              key: const ValueKey('holo-lab-counted'),
+                              maxLines: 1,
+                              style: title),
+                        );
                       },
-                    ),
+                    )),
                   const SizedBox(width: 14),
                   IconButton.filledTonal(
                     key: const ValueKey('holo-lab-turn-right'),
@@ -403,8 +421,11 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
                                 onPressed: _wrong.contains(value)
                                     ? null
                                     : () => _answer(value),
-                                child: Text('$value',
-                                    style: title.copyWith(fontSize: 26)),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text('$value',
+                                      style: title.copyWith(fontSize: 26)),
+                                ),
                               ),
                             ),
                           ),
