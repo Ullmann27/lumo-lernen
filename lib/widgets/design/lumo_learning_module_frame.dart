@@ -13,6 +13,7 @@ import 'lumo_design_system.dart';
 import 'lumo_motion.dart';
 import 'lumo_lesson_progress.dart';
 import 'lumo_lesson_success.dart';
+import '../holo/lumo_holo.dart';
 
 /// Presentation only. Task generation, answer evaluation, storage leases and
 /// rewards remain owned by the existing learning module and its progress scope.
@@ -641,7 +642,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       _progress(),
       const SizedBox(height: 10),
       _helpOffer(),
-      if (fill) Expanded(child: widget.child) else widget.child,
+      if (fill) Expanded(child: _holoTask()) else _holoTask(),
     ];
     if (widget.immersive) {
       return Padding(
@@ -722,8 +723,8 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         _helpOffer(),
                         widget.scrollable
-                            ? widget.child
-                            : SizedBox(height: 440, child: widget.child),
+                            ? _holoTask()
+                            : SizedBox(height: 440, child: _holoTask()),
                       ]),
                     ),
                   ),
@@ -733,6 +734,22 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
           ),
         );
       });
+
+  /// Holografische Lernfläche: Jede neue Aufgabe baut sich als Projektion
+  /// auf, jede richtige Antwort löst einen Lichtimpuls aus. Nur Darstellung;
+  /// Aufgaben, Auswertung und Fortschritt bleiben beim Modul.
+  Widget _holoTask() => LumoHoloStage(
+        key: const ValueKey('learning-module-holo-stage'),
+        flyInId: widget.taskIndex,
+        burstSerial: widget.correctAnswers,
+        reduceMotion: _reduced,
+        radius: 20,
+        tilt: false,
+        beam: false,
+        frame: false,
+        texture: false,
+        child: widget.child,
+      );
 
   @override
   Widget build(BuildContext context) {
