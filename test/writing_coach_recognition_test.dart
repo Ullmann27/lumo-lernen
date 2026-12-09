@@ -70,6 +70,33 @@ void main() {
     expect(accepted / pairs, lessThan(0.15), reason: '$accepted von $pairs angenommen');
   });
 
+  test('offenes O, o und 0 werden nicht als fertig bewertet', () {
+    for (final symbol in ['O', 'o', '0']) {
+      final template = all[symbol]!;
+      List<WritingStroke> make(double ratio) => [
+        WritingStroke([
+          for (var i = 0; i <= 48; i++)
+            Offset(110 + 62 * math.cos(2 * math.pi * ratio * i / 48),
+                110 + 72 * math.sin(2 * math.pi * ratio * i / 48)),
+        ]),
+      ];
+      expect(_accepted(template, make(.92)), isFalse, reason: 'Offener Bogen: $symbol');
+      expect(_accepted(template, make(.985)), isTrue, reason: 'Fast geschlossene Handschrift: $symbol');
+    }
+  });
+
+  test('ein O mit zwei aneinandergelegten Bögen bleibt zulässig', () {
+    final points = [
+      for (var i = 0; i <= 48; i++)
+        Offset(100 + 60 * math.cos(2 * math.pi * i / 48),
+            100 + 68 * math.sin(2 * math.pi * i / 48)),
+    ];
+    expect(_accepted(all['O']!, [
+      WritingStroke(points.sublist(0, 25)),
+      WritingStroke(points.sublist(24)),
+    ]), isTrue);
+  });
+
   test('O statt L und Ä ohne Punkte reichen nicht', () {
     expect(_accepted(all['L']!, _drawn(all['O']!)), isFalse);
     expect(_accepted(all['Ä']!, _drawn(all['Ä']!, dropLast: 2)), isFalse);

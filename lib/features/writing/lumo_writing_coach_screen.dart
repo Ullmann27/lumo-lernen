@@ -21,6 +21,8 @@ import 'package:flutter/services.dart';
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
 import '../../core/writing_progress_repository.dart';
+import '../../theme/lumo_visual_tokens.dart';
+import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/lumo/lumo.dart';
 import '../learning_modules/lumo_phrases.dart';
 import 'widgets/lumo_ink_surface.dart';
@@ -67,8 +69,8 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     with TickerProviderStateMixin {
   static const int _totalTasks = 8;
   static const List<Color> _gradient = [
-    Color(0xFF8B5CF6),
-    Color(0xFF6D28D9),
+    LumoVisualTokens.lessonPanel,
+    LumoVisualTokens.night,
   ];
 
   late final AnimationController _demoCtrl;
@@ -79,6 +81,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
 
   /// Verhindert doppelte _checkWriting-Aufrufe bei Doppel-Taps.
   bool _checkInFlight = false;
+  bool _finishing = false;
 
   int _taskIdx = 0;
   int _correctCount = 0;
@@ -224,6 +227,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _onPanStart(Offset localPosition) {
+    if (_checkInFlight || _lastFeedback?.matched == true) return;
     setState(() => _currentPoints = [localPosition]);
   }
 
@@ -246,6 +250,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _clearCanvas() {
+    if (_lastFeedback?.matched == true) return;
     HapticFeedback.lightImpact();
     setState(() {
       _strokes.clear();
@@ -255,10 +260,10 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     });
   }
 
-  void _checkWriting() async {
+  void _checkWriting() {
     // Re-Entry-Guard fuer Doppel-Taps.
     if (_checkInFlight) return;
-    if (_strokes.isEmpty) return;
+    if (_strokes.isEmpty || _currentPoints.isNotEmpty) return;
     if (_lastFeedback != null && _lastFeedback!.matched) return;
 
     _checkInFlight = true;
@@ -301,9 +306,8 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
         _curriculumIdx = (_curriculumIdx + 1).clamp(0, pool.length - 1);
         widget.appState.addStars(2);
         widget.appState.addXp(10);
-        await Future.delayed(const Duration(milliseconds: 1800));
-        if (!mounted) return;
-        _nextTask();
+        // The child reviews the successful stroke and selects Weiter.
+        // No delayed duplicate advance after a fast tap.
       } else if (_showDemo) {
         _demoCtrl.forward(from: 0);
       }
@@ -313,6 +317,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _nextTask() {
+    if (_lastFeedback?.matched != true) return;
     if (_taskIdx + 1 >= _totalTasks) {
       _showFinish();
       return;
@@ -336,6 +341,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _replayDemo() {
+    if (_lastFeedback?.matched == true) return;
     _letterAssisted = true;
     setState(() => _showDemo = true);
     _demoCtrl.forward(from: 0);
@@ -345,6 +351,8 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   void _showFinish() {
+    if (_finishing) return;
+    _finishing = true;
     final stars =
         ((_correctCount / _totalTasks) * 5).round().clamp(1, 5);
     widget.appState.addStars(stars);
@@ -353,7 +361,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        backgroundColor: const Color(0xFFFFFBEB),
+        backgroundColor: LumoVisualTokens.white,
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: const Text('✏️ Schreibcoach fertig!',
@@ -410,33 +418,49 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBEB),
-      body: SafeArea(
-        child: Column(children: [
-          _buildTopBar(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: AnimatedBuilder(
-                animation: _entryCtrl,
-                builder: (_, child) {
-                  return Opacity(opacity: _entryCtrl.value, child: child);
-                },
-                child: Column(children: [
-                  _buildPrompt(),
-                  const SizedBox(height: 12),
-                  _buildModePicker(),
-                  const SizedBox(height: 16),
-                  _buildCanvas(),
-                  const SizedBox(height: 12),
-                  if (_lastFeedback != null) _buildFeedback(),
-                  const SizedBox(height: 12),
-                  _buildControls(),
-                ]),
+      backgroundColor: LumoVisualTokens.night,
+      body: LumoSceneBackground(
+        key: const ValueKey('writing-coach-blue-scene'),
+        scene: LumoScene.learning,
+        dimmed: true,
+        child: SafeArea(
+          child: Column(children: [
+            _buildTopBar(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 680),
+                    child: AnimatedBuilder(
+                      animation: _entryCtrl,
+                      builder: (_, child) =>
+                          Opacity(opacity: _entryCtrl.value, child: child),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildPrompt(),
+                          const SizedBox(height: 12),
+                          if (widget.customWords?.isNotEmpty != true) ...[
+                            _buildModePicker(),
+                            const SizedBox(height: 14),
+                          ],
+                          _buildCanvas(),
+                          const SizedBox(height: 12),
+                          if (_lastFeedback != null) ...[
+                            _buildFeedback(),
+                            const SizedBox(height: 12),
+                          ],
+                          _buildControls(),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-        ]),
+          ]),
+        ),
       ),
     );
   }
@@ -500,97 +524,89 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
     // Konsistente Hierarchie mit WordCoach: Label oben (klein),
     // Title unten (gross + Akzentfarbe). Speaker-Icon rechts.
     return LumoPromptCard(
-      label: 'Mit dem Finger - keine Eile!',
-      title: 'Schreibe den Buchstaben $_currentLetter.',
-      accent: _gradient[1],
-      onSpeakerTap: _speakPrompt,
+      label: 'Mit dem Finger oder Stift. Lass dir Zeit!',
+      title: RegExp(r'^\d$').hasMatch(_currentLetter)
+          ? 'Schreibe die Zahl $_currentLetter.'
+          : 'Schreibe den Buchstaben $_currentLetter.',
+      accent: LumoVisualTokens.lessonAnswerDeep,
+      leading: SizedBox(
+        width: 44,
+        height: 44,
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: LumoVisualTokens.glassDeep,
+          ),
+          child: ClipOval(
+            child: Image.asset(LumoDesignFoxPose.avatar.assetPath,
+                fit: BoxFit.cover, excludeFromSemantics: true),
+          ),
+        ),
+      ),
+      onSpeakerTap:
+          widget.appState.state.settings.voiceEnabled ? _speakPrompt : null,
     );
   }
 
   /// Heinz-Erweiterung: 4-Modus-Picker (Gross/Klein/Zahlen/Gemischt).
   /// Premium-Pills mit aktivem Highlight.
   Widget _buildModePicker() {
-    final modes = [
-      (WritingMode.uppercase, 'ABC', 'Gross'),
+    const modes = [
+      (WritingMode.uppercase, 'ABC', 'Groß'),
       (WritingMode.lowercase, 'abc', 'Klein'),
       (WritingMode.numbers, '123', 'Zahlen'),
-      (WritingMode.mixed, '🎲', 'Mix'),
+      (WritingMode.mixed, '', 'Mix'),
     ];
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: modes.map((m) {
-          final active = _mode == m.$1;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
-              onTap: () => _switchMode(m.$1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 10),
-                decoration: BoxDecoration(
-                  gradient: active
-                      ? LinearGradient(colors: _gradient)
-                      : null,
-                  color: active ? null : Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: active
-                        ? Colors.transparent
-                        : _gradient[0].withOpacity(0.3),
-                    width: 2,
-                  ),
-                  boxShadow: active
-                      ? [
-                          BoxShadow(
-                            color: _gradient[0].withOpacity(0.3),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(m.$2,
-                        style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                            color: active ? Colors.white : _gradient[1])),
-                    const SizedBox(width: 6),
-                    Text(m.$3,
-                        style: TextStyle(
-                            fontFamily: 'Nunito',
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: active
-                                ? Colors.white
-                                : _gradient[1].withOpacity(0.8))),
-                  ],
-                ),
+    return Wrap(
+      key: const ValueKey('writing-coach-mode-picker'),
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final (mode, symbol, label) in modes)
+          Semantics(
+            selected: _mode == mode,
+            child: OutlinedButton(
+              onPressed: () => _switchMode(mode),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: _mode == mode
+                    ? LumoVisualTokens.gold
+                    : LumoVisualTokens.glassDeep,
+                foregroundColor: _mode == mode
+                    ? LumoVisualTokens.night
+                    : LumoVisualTokens.white,
+                side: BorderSide(color: _mode == mode
+                    ? LumoVisualTokens.goldLight
+                    : LumoVisualTokens.cyan.withOpacity(.60)),
+                minimumSize: const Size(54, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (symbol.isEmpty) ...[
+                  const Icon(Icons.shuffle_rounded, size: 18),
+                  const SizedBox(width: 6),
+                ],
+                Text(symbol.isEmpty ? label : '$symbol $label',
+                    style: const TextStyle(fontWeight: FontWeight.w800)),
+              ]),
             ),
-          );
-        }).toList(),
-      ),
+          ),
+      ],
     );
   }
 
   Widget _buildCanvas() {
     const canvasHeight = 280.0;
     return AspectRatio(
-      aspectRatio: 1.4,
+      aspectRatio: 1.12,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: LumoVisualTokens.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _gradient[0].withOpacity(0.4), width: 3),
+          border: Border.all(color: LumoVisualTokens.cyan, width: 2),
           boxShadow: [
             BoxShadow(
-                color: _gradient[0].withOpacity(0.15),
+                color: LumoVisualTokens.cyan.withOpacity(0.22),
                 blurRadius: 12,
                 offset: const Offset(0, 4))
           ],
@@ -614,7 +630,7 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
                     showDemo: _showDemo,
                     demoProgress: _demoCtrl.value,
                     template: _currentTemplate,
-                    accent: _gradient[0],
+                    accent: LumoVisualTokens.lessonAnswerDeep,
                   ),
                   child: Container(),
                 );
@@ -674,39 +690,45 @@ class _LumoWritingCoachScreenState extends State<LumoWritingCoachScreen>
   }
 
   Widget _buildControls() {
-    final readyForCheck = _strokes.isNotEmpty && _lastFeedback == null;
+    final readyForCheck = _strokes.isNotEmpty &&
+        _currentPoints.isEmpty && _lastFeedback == null;
     return Wrap(
       spacing: 10,
       runSpacing: 10,
       alignment: WrapAlignment.center,
       children: [
-        _btn(Icons.clear_rounded, 'Loeschen', const Color(0xFF6B7280), _clearCanvas),
-        _btn(Icons.help_outline_rounded, 'Lumo zeigt', _gradient[0],
-            _replayDemo),
+        if (_lastFeedback?.matched != true) ...[
+          _btn(Icons.clear_rounded, 'Löschen', LumoVisualTokens.glassDeep, _clearCanvas),
+          _btn(Icons.visibility_rounded, 'Lumo zeigt', LumoVisualTokens.lessonPanel,
+              _replayDemo),
+        ],
         if (_lastFeedback != null && !_lastFeedback!.matched)
           _btn(Icons.refresh_rounded, 'Nochmal', _gradient[0], _retry),
         if (readyForCheck)
           _btn(Icons.check_circle_rounded, 'Fertig',
-              const Color(0xFF10B981), _checkWriting),
+              LumoVisualTokens.gold, _checkWriting),
         if (_lastFeedback != null && _lastFeedback!.matched)
           _btn(Icons.arrow_forward_rounded, 'Weiter',
-              const Color(0xFF10B981), _nextTask),
+              LumoVisualTokens.gold, _nextTask),
       ],
     );
   }
 
   Widget _btn(IconData icon, String label, Color color, VoidCallback onTap) {
+    final foreground =
+        color == LumoVisualTokens.gold ? LumoVisualTokens.night : Colors.white;
     return ElevatedButton.icon(
       onPressed: onTap,
-      icon: Icon(icon, color: Colors.white, size: 20),
+      icon: Icon(icon, color: foreground, size: 20),
       label: Text(label,
-          style: const TextStyle(
+          style: TextStyle(
               fontFamily: 'Nunito',
               fontWeight: FontWeight.w900,
-              color: Colors.white,
+              color: foreground,
               fontSize: 13)),
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
+        minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16)),
