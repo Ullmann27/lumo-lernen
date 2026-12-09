@@ -25,6 +25,7 @@ import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../widgets/parent_lock_dialog.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_internal_premium.dart';
+import 'lumo_call_trace_coach.dart';
 import 'lumo_call_parent_sheet.dart';
 import 'lumo_call_offline_preview.dart';
 
@@ -179,6 +180,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallLesson? _lesson;
   LumoCallClarification? _pendingClarification;
   LumoCallTurn? _turn;
+  List<String>? _traceSymbols;
+  bool _tracePointerDown = false;
   LumoCallTurn? _serverTurn;
   LumoCallServerTurn? _serverAudioTurn;
   LumoSpeechCancellation? _voiceTransfer;
@@ -710,6 +713,60 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     }
   }
 
+  void _openTraceCoach(List<String> symbols) {
+    _interrupt();
+    _endTafel();
+    _lesson = null;
+    _pendingClarification = null;
+    setState(() {
+      _traceSymbols = symbols;
+      _tracePointerDown = false;
+    });
+    _say(['Hi! Lass uns gemeinsam üben!'],
+      board: const LumoCallBoard.none(), gesture: LumoCallGesture.point);
+  }
+
+  void _closeTraceCoach() {
+    if (_traceSymbols == null) return;
+    _stopVoice();
+    setState(() {
+      _traceSymbols = null;
+      _tracePointerDown = false;
+    });
+    _session.interrupt();
+  }
+
+  void _traceFeedback(LumoTraceFeedback feedback) {
+    if (_traceSymbols == null || _session.ended ||
+        _session.phase == LumoCallPhase.paused) return;
+    final complete = feedback == LumoTraceFeedback.complete;
+    _say([complete ? 'Super! Das hast du toll gemacht!'
+        : 'Schau noch einmal genau hin.'],
+      board: const LumoCallBoard.none(),
+      gesture: complete ? LumoCallGesture.cheer : LumoCallGesture.point);
+  }
+
+  bool _startGradeOneReadAlong(String raw) {
+    if (widget.appState.state.grade != 1) return false;
+    final match = RegExp(
+      r'(?:^|\s)wie\s+(?:liest|lese|lese\s+ich)\s+(?:(?:man|ich)\s+)?(?:das\s+Wort\s+)?[„“"]?([A-Za-zÄÖÜäöüß]{2,20})[„“"]?[.!?]*$',
+      caseSensitive: false,
+    ).firstMatch(raw.trim());
+    if (match == null) return false;
+    final tutor = LumoBoardTutor();
+    final turn = tutor.startGradeOneReadAlong(match.group(1)!);
+    if (turn == null) return false;
+    _closeTraceCoach();
+    _interrupt();
+    _endTafel();
+    _lesson = null;
+    _pendingClarification = null;
+    _tafelTutor = tutor;
+    _tafelPlayer = LumoBoardPlayer();
+    _showTafel(turn);
+    return true;
+  }
+
   void _startLesson(LumoCallLesson lesson) {
     _endTafel();
     _pendingClarification = null;
@@ -1101,6 +1158,36 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    if (!_isSyllableTrial &&
+        intent.kind != LumoCallIntentKind.safetyRedirect) {
+      // Correctness and handwritten points stay on the device, even during
+      // an explicitly authorized adults-only live test.
+      final trace = lumoCallTraceSymbols(raw);
+      if (trace.isNotEmpty) {
+        _openTraceCoach(trace);
+        return;
+      }
+      if (_startGradeOneReadAlong(raw)) return;
+      if (_traceSymbols != null && const {
+        LumoCallIntentKind.unknown,
+        LumoCallIntentKind.startLesson,
+        LumoCallIntentKind.checkClaim,
+      }.contains(intent.kind)) {
+        _closeTraceCoach();
+      }
+    }
+
+    if (_tafelTutor?.pendingQuestionId == 'q-read-along' &&
+        const {
+          LumoCallIntentKind.answer,
+          LumoCallIntentKind.unknown,
+          LumoCallIntentKind.unclear,
+        }.contains(intent.kind)) {
+      // Responses to this local practice are never model input.
+      _pendingClarification = null;
+      _showTafel(_tafelTutor!.childSays(raw));
+      return;
+    }
     // A verified, explicitly approved adult QA call uses the server for
     // explanations even when the offline catalog knows that topic. It still
     // handles safety and local controls locally, and never enables a child.
@@ -1751,8 +1838,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
           aim: aim,
           quiet: _quiet || _session.phase == LumoCallPhase.paused,
-          pointing: _gesture == LumoCallGesture.point ||
-              (_session.phase == LumoCallPhase.explaining && aim != null),
+          watchingBoard: _traceSymbols != null &&
+              _gesture != LumoCallGesture.cheer &&
+              !_session.ended && _session.phase != LumoCallPhase.paused,
+          pointing: !_tracePointerDown &&
+              (_gesture == LumoCallGesture.point ||
+                  (_session.phase == LumoCallPhase.explaining &&
+                      _traceSymbols == null && aim != null)),
           listening: _session.phase == LumoCallPhase.listening ||
               _session.phase == LumoCallPhase.awaitingAnswer,
           thinking: _session.phase == LumoCallPhase.processing ||
@@ -1799,7 +1891,20 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 textAlign: TextAlign.center,
                 style: _white.copyWith(fontSize: 24),
               ),
-            if (shownBoard.kind != LumoCallBoardKind.none)
+            if (_traceSymbols case final symbols? when phase != LumoCallPhase.paused)
+              LumoCallTraceCoach(
+                key: ValueKey(symbols),
+                symbols: symbols,
+                quiet: _quiet,
+                onFeedback: _traceFeedback,
+                onClose: _closeTraceCoach,
+                onTracePointerActive: (active) {
+                  if (mounted && active != _tracePointerDown) {
+                    setState(() => _tracePointerDown = active);
+                  }
+                },
+              )
+            else if (shownBoard.kind != LumoCallBoardKind.none)
               LumoCallBoardView(
                 board: shownBoard,
                 quiet: _quiet,
@@ -1931,6 +2036,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                   Expanded(
                     flex: 7,
                     child: SingleChildScrollView(
+                      physics: _tracePointerDown && phase != LumoCallPhase.paused
+                          ? const NeverScrollableScrollPhysics() : null,
                       padding: const EdgeInsets.all(12),
                       child: work,
                     ),
@@ -1938,13 +2045,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 ],
               )
             : SingleChildScrollView(
+                physics: _tracePointerDown && phase != LumoCallPhase.paused
+                    ? const NeverScrollableScrollPhysics() : null,
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   children: [stage, const SizedBox(height: 8), work],
                 ),
               );
         return LumoBoardPointing(
-          quiet: _quiet || phase != LumoCallPhase.explaining,
+          quiet: _quiet || phase == LumoCallPhase.paused ||
+              (phase != LumoCallPhase.explaining && _traceSymbols == null),
           // Let the actual paw and board highlight explain, not a ray from a
           // fixed estimate of the paw's position.
           drawGuideLine: false,

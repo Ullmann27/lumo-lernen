@@ -21,6 +21,7 @@ class LessonPresenter extends StatelessWidget {
       this.pointing = true,
       this.listening = false,
       this.thinking = false,
+      this.watchingBoard = false,
       this.groundedPraise = false,
       this.loadingPortraitAsset,
       this.aim,
@@ -33,6 +34,7 @@ class LessonPresenter extends StatelessWidget {
   final bool? outcome;
   final String? loadingPortraitAsset;
   final LumoBoardAim? aim;
+  final bool watchingBoard;
   @override
   Widget build(BuildContext context) => SizedBox(
         width: size,
@@ -84,6 +86,7 @@ class LessonPresenter extends StatelessWidget {
                 pointing: pointing,
                 listening: listening,
                 thinking: thinking,
+                watchingBoard: watchingBoard,
                 beat: beat,
                 groundedPraise: groundedPraise,
               ),

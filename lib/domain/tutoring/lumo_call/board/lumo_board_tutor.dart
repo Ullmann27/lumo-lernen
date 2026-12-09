@@ -655,6 +655,41 @@ class LumoBoardTutor {
     ]);
   }
 
+  /// Small read-along for familiar words. The already reviewed syllables
+  /// are shown, not guessed. Voice mode treats the final word as one unit.
+  LumoBoardTurn? startGradeOneReadAlong(String word) {
+    final parts = LumoCallLesson.syllablesOf(word);
+    if (parts == null || parts.isEmpty) return null;
+    _topic = LumoBoardTopic.syllables;
+    _wrong = 0;
+    _wordText = word;
+    _word = parts;
+    return _turn([
+      'Lies die gelegten Teile von links nach rechts. Klingen sie wie das ganze Wort?',
+    ], [
+      B.step(1, 1, title: 'Lies mit', clear: true),
+      B.write('right', B.syllables(parts), slot: 'work'),
+      B.point('right', part: 0),
+      B.ask('q-read-along', 'Lies laut', 'free'),
+    ]);
+  }
+
+  LumoBoardTurn _gradeOneReadAlongAnswer(LumoBoardAnswer answer) {
+    final said = _splitAnswer(answer.value).join().toLowerCase()
+        .replaceFirst(RegExp(r'[.!?]+$'), '');
+    if (said == _wordText.toLowerCase()) {
+      return _turn(['Super! Das hast du toll gemacht!'], [
+        for (var i = 0; i < _word.length; i++)
+          B.highlight('right', part: i, color: 'green'),
+      ], finished: true);
+    }
+    // A transcript mismatch isn't a reliable pronunciation score.
+    return _turn(['Schau noch einmal genau hin.'], [
+      B.point('right', part: 0),
+      B.ask('q-read-along', 'Lies noch mal', 'free'),
+    ]);
+  }
+
   static List<String> _splitAnswer(Object value) {
     if (value is List) return [for (final v in value) '$v'.trim()];
     return '$value'
@@ -1068,6 +1103,10 @@ class LumoBoardTutor {
                 ? 'Sag mir ein Wort, das wir in Silben trennen.'
                 : 'Frag mich etwas über Pflanzen oder Bäume.'
       ], [B.write('note', B.text('Ich höre zu'), slot: 'title')]);
+    }
+    if (answer.questionId == 'q-read-along' &&
+        _topic == LumoBoardTopic.syllables) {
+      return _gradeOneReadAlongAnswer(answer);
     }
     if (answer.questionId == 'q-small') {
       return _startArithmetic(8, '+', 7);

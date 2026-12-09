@@ -22,6 +22,7 @@ import 'shape_trace_task_renderer.dart';
 import 'writing_task_renderer.dart';
 import 'reading_passage_card.dart';
 import 'pictogram_task_prompt.dart';
+import 'grade_one_science_picture_options.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 
 class AdaptiveTaskAnswer {
@@ -847,6 +848,7 @@ class _OptionGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final choicePictures = GradeOneSciencePictureOptions.forTask(task);
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 460;
@@ -898,6 +900,7 @@ class _OptionGrid extends StatelessWidget {
                   : _AnswerButton(
                       key: ValueKey('answer-option-${option.id}'),
                       label: option.label,
+                      picture: choicePictures[option.id],
                       isPicked: isPicked,
                       isWrongPicked: isWrongPicked,
                       isCorrect: isCorrect,
@@ -928,11 +931,13 @@ class _AnswerButton extends StatefulWidget {
     required this.isCorrect,
     required this.solved,
     required this.onTap,
+    this.picture,
     this.enabled = true,
     this.reduceMotion = false,
   });
 
   final String label;
+  final Widget? picture;
   final bool isPicked;
   final bool isWrongPicked;
   final bool isCorrect;
@@ -1021,6 +1026,17 @@ class _AnswerButtonState extends State<_AnswerButton>
         : widget.isWrongPicked
             ? const Color(0xFFF43F5E)
             : Colors.black;
+    final label = Text(
+      widget.label,
+      textAlign: TextAlign.center,
+      softWrap: true,
+      style: TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: 22,
+        fontWeight: FontWeight.w900,
+        color: textColor,
+      ),
+    );
     final card = AnimatedContainer(
       duration: quiet ? Duration.zero : const Duration(milliseconds: 180),
       constraints: const BoxConstraints(minHeight: 80),
@@ -1075,16 +1091,9 @@ class _AnswerButtonState extends State<_AnswerButton>
               ),
             ),
           Flexible(
-            child: Text(
-              widget.label,
-              textAlign: TextAlign.center,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: textColor,
-              ),
+            child: widget.picture == null ? label : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [widget.picture!, const SizedBox(height: 8), label],
             ),
           ),
         ],

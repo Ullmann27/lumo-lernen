@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_call_trace_coach.dart';
+import 'package:lumo_lernen/features/writing/writing_engine.dart';
+
+void main() {
+  test('ABC and single figures are clearly separated from reading and math',
+      () {
+    expect(lumoCallTraceSymbols('Wie schreibt man den Buchstaben A?'), ['A']);
+    expect(lumoCallTraceSymbols('Zeig mir ein kleines b.'), ['b']);
+    for (final letter in ['Ä', 'Ö', 'Ü', 'ä', 'ö', 'ü', 'ß']) {
+      expect(lumoCallTraceSymbols('Wie schreibt man den Buchstaben $letter?'),
+          [letter]);
+    }
+
+    expect(lumoCallTraceSymbols('Wie schreibe ich die Zahl sieben?'), ['7']);
+    expect(lumoCallTraceSymbols('Wie schreibt man 42?'), ['4', '2']);
+    expect(lumoCallTraceSymbols('Wie merkt man sich am einfachsten das ABC?'),
+        containsAll(['A', 'B', 'C', 'Z']));
+    for (final sentence in [
+      'Wie lese ich Apfel?',
+      'Wie groß sind 4 + 2?',
+      'Was bedeutet der Buchstabe A?',
+      'Schreibe mir ein Gedicht',
+      'Wie schreibt man 200001?',
+    ]) {
+      expect(lumoCallTraceSymbols(sentence), isEmpty, reason: sentence);
+    }
+    for (final symbol in [
+      ...LetterTemplates.uppercaseLetters,
+      ...LetterTemplates.lowercaseLetters,
+      ...LetterTemplates.numbers,
+    ]) {
+      expect(
+        lumoCallTraceSymbols(
+            'Wie schreibe ich ${int.tryParse(symbol) == null ? 'den Buchstaben' : 'die Zahl'} $symbol?'),
+        [symbol],
+      );
+      for (final stroke in LetterTemplates.all[symbol]!.demoStrokes) {
+        expect(lumoCallTraceMatches(stroke, stroke), isTrue, reason: symbol);
+      }
+    }
+  });
+
+  test('reversed, half-length and wandering A strokes cannot pass', () {
+    final stroke = LetterTemplates.all['A']!.demoStrokes.first;
+    expect(lumoCallTraceMatches(stroke, stroke.reversed.toList()), isFalse);
+    expect(
+        lumoCallTraceMatches(stroke,
+            [stroke.first, Offset.lerp(stroke.first, stroke.last, .45)!]),
+        isFalse);
+    expect(
+        lumoCallTraceMatches(
+            stroke, [stroke.first, const Offset(95, 70), stroke.last]),
+        isFalse);
+  });
+
+  testWidgets('A waits for three strokes, rejects a bad stroke, then approves',
+      (t) async {
+    final feedback = <LumoTraceFeedback>[];
+    for (final size in [const Size(320, 640), const Size(1024, 750)]) {
+      await t.binding.setSurfaceSize(size);
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      feedback.clear();
+      await t.pumpWidget(MaterialApp(
+          home: Scaffold(
+        body: LumoCallTraceCoach(
+          key: ValueKey(size),
+          symbols: const ['A'],
+          quiet: true,
+          onFeedback: feedback.add,
+          onClose: () {},
+        ),
+      )));
+      final canvas = find.byKey(const ValueKey('lumo-call-trace-canvas'));
+      final a = LetterTemplates.all['A']!.demoStrokes;
+      final r = t.getRect(canvas);
+      final edge = r.shortestSide * .80;
+      Offset screen(Offset p) =>
+          r.center + (p - const Offset(50, 50)) * (edge / 100);
+      Future<void> draw(List<Offset> s) async {
+        final g = await t.startGesture(screen(s.first));
+        for (final p in s.skip(1)) {
+          await g.moveTo(screen(p));
+        }
+        await t.pump();
+        await g.up();
+        await t.pump();
+      }
+
+      await draw(a.first.reversed.toList());
+      expect(feedback, [LumoTraceFeedback.retry]);
+      await draw(a.first);
+      await draw(a[1]);
+      expect(feedback, [LumoTraceFeedback.retry],
+          reason: 'Ohne Querstrich noch kein richtiges A.');
+      await draw(a.last);
+      expect(feedback, [LumoTraceFeedback.retry, LumoTraceFeedback.complete]);
+      expect(t.takeException(), isNull);
+    }
+  });
+}

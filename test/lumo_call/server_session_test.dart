@@ -576,6 +576,70 @@ void main() {
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
     });
 
+    testWidgets('Erstklassfrage am Mikrofon öffnet die A-Schreibspur lokal', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings()..policy = const LumoCallParentPolicy(
+            approved: true, micApproved: true, externalProcessingApproved: true,
+          ),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
+              audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      final speak = find.text('Sprechen');
+      await t.ensureVisible(speak);
+      await t.tap(speak);
+      await _frames(t, 3);
+      expect(mic.finalResult, isNotNull);
+      mic.finish('Wie schreibt man den Buchstaben A?');
+      await _frames(t, 4);
+      expect(api.turns, 0, reason: 'ABC bleibt eine lokale Übung.');
+      expect(find.byKey(const ValueKey('lumo-call-trace-canvas')), findsOneWidget);
+      expect(find.text('A'), findsOneWidget);
+      expect(find.textContaining('Wähle eine Zahl'), findsNothing);
+      await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
+          'Wie liest man Sonne?');
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await _frames(t, 6);
+      expect(find.byKey(const ValueKey('lumo-call-trace-canvas')), findsNothing);
+      final reading = find.byType(LumoBoardSceneView);
+      expect(reading, findsOneWidget);
+      final scene = t.widget<LumoBoardSceneView>(reading).scene;
+      expect(scene.elements.keys, contains('right'));
+      expect(scene.pointer?.target, 'right');
+      expect(find.text('Son'), findsOneWidget);
+      expect(find.text('ne'), findsOneWidget);
+      expect(api.turns, 0, reason: 'Auch das Lese-Beispiel bleibt lokal.');
+      for (final attempt in ['Suppe', 'Sonne']) {
+        await t.enterText(find.byKey(const ValueKey('lumo-call-input')), attempt);
+        await t.testTextInput.receiveAction(TextInputAction.send);
+        await _frames(t, 6);
+        final actual = t.widget<LumoBoardSceneView>(reading).scene;
+        if (attempt == 'Suppe') {
+          expect(actual.ask?.id, 'q-read-along',
+              reason: 'Unklarer Wortlaut bleibt eine Wiederholung, keine Note.');
+        } else {
+          expect(actual.marks.length, 2);
+        }
+        expect(api.turns, 0);
+      }
+
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
     testWidgets('Gesperrte Server-Inhalte gelangen weder als Text noch auf die Tafel', (t) async {
       final (app, mic) = await boot(t);
       final api = FakeCallApi();

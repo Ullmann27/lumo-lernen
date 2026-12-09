@@ -197,6 +197,36 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   late final _success = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 960), value: 1);
   late final _body = AnimationController(vsync: this);
+  late final _boardWatchBlend = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 320), value: 1);
+  Offset _boardWatchFrom = Offset.zero, _boardWatchTo = Offset.zero;
+
+  void _syncBoardWatch() {
+    final aim = widget.aim;
+    final act = widget.act;
+    var target = Offset.zero;
+    if (!_quiet && act != null && act.watchingBoard && !act.pointing &&
+        !act.speaking && act.mood == TutorMood.neutral && aim != null) {
+      final direction = aim.target - aim.origin;
+      final distance = direction.distance;
+      if (direction.isFinite && distance >= 12) {
+        target = Offset(direction.dx / distance,
+            math.max(0.0, direction.dy / distance));
+      }
+    }
+    if (_quiet) {
+      _boardWatchBlend.stop();
+      _boardWatchFrom = _boardWatchTo = Offset.zero;
+      _boardWatchBlend.value = 1;
+    } else if (target != _boardWatchTo) {
+      // A reflow or target change follows from the current expression, not
+      // from the previously requested endpoint.
+      _boardWatchFrom = Offset.lerp(_boardWatchFrom, _boardWatchTo,
+          tutorEase(_boardWatchBlend.value))!;
+      _boardWatchTo = target;
+      _boardWatchBlend.forward(from: 0);
+    }
+  }
   BabyTutorMotion? _skeleton;
   bool _requested = false, _unavailable = false;
   (String?, int, bool)? _current;
@@ -335,7 +365,10 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
       _turn = 0;
       final next = act.clip(0);
       // A gesture under way ends by itself before Lumo stands still again.
-      if (next != TutorAct.idle || !_gestureRunning) _play(next);
+      if (next != TutorAct.idle || !_gestureRunning ||
+          act.watchingBoard && !act.speaking) {
+        _play(next);
+      }
       return;
     }
     final next = act.clip(_turn);
@@ -463,6 +496,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
   }
 
   void _sync() {
+    _syncBoardWatch();
     if (widget.act != null) {
       _syncAct();
     } else {
@@ -495,6 +529,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
     _enter.dispose();
     _cross.dispose();
     _body.dispose();
+    _boardWatchBlend.dispose();
     _success.dispose();
     _point.dispose();
     _motion.dispose();
@@ -555,6 +590,9 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               body: _body,
                               mouthFrom: _mouthFrom,
                               faceSeconds: _faceSeconds,
+                              boardWatchFrom: _boardWatchFrom,
+                              boardWatchTo: _boardWatchTo,
+                              boardWatchBlend: _boardWatchBlend,
                               fromClip: _fromClip,
                               fromPose: _fromPose,
                               fromReach: _fromReach,
@@ -599,6 +637,9 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.celebration = const AlwaysStoppedAnimation(1),
       this.mouthFrom,
       this.faceSeconds,
+      this.boardWatchFrom = Offset.zero,
+      this.boardWatchTo = Offset.zero,
+      this.boardWatchBlend = const AlwaysStoppedAnimation(1),
       this.fromClip,
       this.fromPose,
       this.fromReach,
@@ -609,7 +650,7 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
-                [clock, if (faceSeconds != null) faceSeconds, blend, point, celebration, body, cross, entrance]));
+                [clock, if (faceSeconds != null) faceSeconds, blend, point, celebration, body, cross, entrance, boardWatchBlend]));
   final BabyTutorMotion? skeleton;
   final String? motionClip;
   final Animation<double> body;
@@ -630,6 +671,16 @@ class BabyTutorMeshPainter extends CustomPainter {
   final Animation<double> entrance;
   final double walkShare;
   final LumoBoardAim? aim;
+
+  final Offset boardWatchFrom, boardWatchTo;
+  final Animation<double> boardWatchBlend;
+
+  ({double horizontal, double down}) get boardWatch {
+    if (quiet) return (horizontal: 0, down: 0);
+    final look = Offset.lerp(boardWatchFrom, boardWatchTo,
+        tutorEase(boardWatchBlend.value))!;
+    return (horizontal: look.dx, down: look.dy);
+  }
 
   /// While walking, Lumo looks to the board on screen right.
   static const walkYaw = 1.2;
@@ -751,7 +802,19 @@ class BabyTutorMeshPainter extends CustomPainter {
       morph(sway >= 0 ? 'tailSwayRight' : 'tailSwayLeft', sway.abs() * .48);
       morph('blink', tutorBlinkAt(faceSeconds?.value ?? phase * 6));
       if (line != TutorLine.right) {
-        morph('nod', (1 - attention) * (.10 + .08 * math.sin(phase * math.pi * 2)));
+        final watch = boardWatch;
+        final strength = watch.horizontal.abs() * (1 - attention);
+        if (strength > 0) {
+          final right = (c >= 0) == (watch.horizontal >= 0);
+          morph(right ? 'gazeRight' : 'gazeLeft', .50 * strength);
+          morph(right ? 'turnRight' : 'turnLeft', .64 * strength);
+        }
+        // Keep the planted idle pose and use only a bounded share of the
+        // existing weighted head morph. There is no approval nod while
+        // watching the pencil move below the presenter.
+        final idleNod = (.10 + .08 * math.sin(phase * math.pi * 2)) *
+            (1 - math.max(watch.down, watch.horizontal.abs()));
+        morph('nod', (1 - attention) * (.53 * watch.down + idleNod));
       }
       final arrived = tutorEase(blend.value);
       (mouthFrom ?? {if (previousMouth != 'rest') previousMouth: 1.0})
@@ -853,6 +916,9 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.previousMouth != previousMouth ||
       old.mouthFrom != mouthFrom ||
       old.faceSeconds != faceSeconds ||
+      old.boardWatchFrom != boardWatchFrom ||
+      old.boardWatchTo != boardWatchTo ||
+      old.boardWatchBlend != boardWatchBlend ||
       old.fromClip != fromClip ||
       old.fromPose != fromPose ||
       old.fromReach != fromReach ||

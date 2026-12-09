@@ -13,6 +13,7 @@ class TutorAct {
     this.writing = false,
     this.listening = false,
     this.thinking = false,
+    this.watchingBoard = false,
     this.mood = TutorMood.neutral,
     this.beat = 0,
     this.entrance = true,
@@ -28,6 +29,10 @@ class TutorAct {
   /// The chalk is writing.
   final bool writing;
   final bool listening, thinking;
+
+  /// Follow the drawing surface while the learner works; not a response
+  /// evaluation and not the microphone's listening gesture.
+  final bool watchingBoard;
   final TutorMood mood;
 
   /// Changes with every new hint or step: Lumo starts a fresh gesture.
@@ -48,8 +53,16 @@ class TutorAct {
 
   /// A new scene begins when this changes. Speech alone does not restart a
   /// gesture: the movement under way ends first.
-  (bool, bool, bool, bool, TutorMood, int, bool) get scene =>
-      (pointing, writing, listening, thinking, mood, beat, groundedPraise);
+  (bool, bool, bool, bool, TutorMood, int, bool, bool) get scene => (
+        pointing,
+        writing,
+        listening,
+        thinking,
+        mood,
+        beat,
+        groundedPraise,
+        watchingBoard
+      );
 
   /// The movement for the [turn]-th gesture since the scene began.
   String clip(int turn) {
@@ -63,6 +76,7 @@ class TutorAct {
     if (mood == TutorMood.wrong && turn < 2) {
       return const ['tafel_think', 'tafel_talk_open'][turn];
     }
+    if (watchingBoard && !speaking) return idle;
     if (writing) return 'tafel_write';
     if (speaking) {
       if (pointing) {
