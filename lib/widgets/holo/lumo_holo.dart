@@ -188,8 +188,13 @@ class _LumoHoloStageState extends State<LumoHoloStage>
       // Vorlesen sind dort zu sehen. Die Fahrt hilft erst, wenn das Kind
       // schon nach unten zu den Antworten gegangen ist.
       if (position.pixels <= position.minScrollExtent + 24) return;
-      // Wer die Seite gerade selbst bewegt, behält sie in der Hand.
-      if (position.isScrollingNotifier.value) return;
+      // Wer die Seite gerade selbst bewegt, behält sie in der Hand – das
+      // gilt auch für eine äußere Scrollfläche.
+      for (ScrollableState? s = scrollable;
+          s != null;
+          s = Scrollable.maybeOf(s.context)) {
+        if (s.position.isScrollingNotifier.value) return;
+      }
       final target = (viewport.getOffsetToReveal(box, 0).offset - 10)
           .clamp(position.minScrollExtent, position.maxScrollExtent);
       final offset = target - position.pixels;
