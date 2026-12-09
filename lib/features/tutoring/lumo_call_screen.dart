@@ -25,6 +25,7 @@ import '../../domain/tutoring/lumo_call/lumo_call_syllable_trial.dart';
 import '../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../widgets/parent_lock_dialog.dart';
+import '../../widgets/holo/lumo_holo.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_internal_premium.dart';
 import 'lumo_call_trace_coach.dart';
@@ -199,6 +200,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoBoardTutor? _tafelTutor;
   LumoBoardPlayer? _tafelPlayer;
   LumoCallGesture _gesture = LumoCallGesture.listen;
+  // Zählt Lob-Gesten; löst nur den Lichtimpuls der Projektion aus.
+  int _cheers = 0;
   String _subtitle = '';
   String? _speaking;
   String? _endReason;
@@ -800,6 +803,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _turn = turn;
       _board = turn.board;
       _gesture = turn.gesture;
+      if (turn.gesture == LumoCallGesture.cheer) _cheers++;
       _beat++;
     });
     unawaited(_speakAll(turn, ticket));
@@ -1599,7 +1603,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
               ),
           ],
         ),
-        body: SafeArea(child: body),
+        body: LumoHoloBackdrop(
+          reduceMotion: _quiet,
+          child: SafeArea(child: body),
+        ),
         ),
       ),
     );
@@ -1612,7 +1619,22 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             constraints: const BoxConstraints(maxWidth: 560),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: children,
+              children: [
+                LayoutBuilder(
+                  // Auf sehr schmalen Geräten bleibt „Anruf starten“ ohne
+                  // Scrollen erreichbar.
+                  builder: (context, box) => Center(
+                    child: LumoHoloAvatar(
+                      asset: 'assets/baby_tutor/website_v15_portrait.webp',
+                      size: box.maxWidth < 320 ? 64 : 132,
+                      reduceMotion: _quiet,
+                      semanticLabel: 'LUMO im Lichtkreis',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...children,
+              ],
             ),
           ),
         ),
@@ -1909,7 +1931,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         final stage = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!activelyTracing) Center(child: _presenter(figure)),
+            if (!activelyTracing)
+              Center(
+                child: LumoHoloPedestal(
+                  active: phase == LumoCallPhase.explaining,
+                  reduceMotion: _quiet,
+                  child: _presenter(figure),
+                ),
+              ),
             _status(phase, remaining),
             if (_timeWarning(remaining) case final warning?)
               Semantics(
@@ -1955,17 +1984,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 },
               )
             else if (shownBoard.kind != LumoCallBoardKind.none)
-              LumoCallBoardView(
-                board: shownBoard,
-                quiet: _quiet,
-                onSceneAnswer: _session.ended ||
-                        (_link?.active != true && _tafelTutor == null) ||
-                        phase == LumoCallPhase.paused
-                    ? null
-                    : _sceneAnswered,
-                onAction: _isSyllableTrial || phase == LumoCallPhase.paused
-                    ? null
-                    : (action) => _applyBoardAction(shownBoard, action),
+              // Die Aufgabe fliegt als Projektion ein, sobald LUMO eine neue
+              // Tafel zeigt; Schritte derselben Tafel bleiben ruhig stehen.
+              LumoHoloStage(
+                key: const ValueKey('lumo-call-holo-board'),
+                flyInId: Object.hash(_lesson?.title, shownBoard.kind),
+                burstSerial: _cheers,
+                reduceMotion: _quiet,
+                radius: 20,
+                tilt: false,
+                child: LumoCallBoardView(
+                  board: shownBoard,
+                  quiet: _quiet,
+                  onSceneAnswer: _session.ended ||
+                          (_link?.active != true && _tafelTutor == null) ||
+                          phase == LumoCallPhase.paused
+                      ? null
+                      : _sceneAnswered,
+                  onAction: _isSyllableTrial || phase == LumoCallPhase.paused
+                      ? null
+                      : (action) => _applyBoardAction(shownBoard, action),
+                ),
               ),
             const SizedBox(height: 10),
             _subtitleCard(),
@@ -2154,14 +2193,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   Widget _subtitleCard() => Semantics(
         liveRegion: true,
-        child: Container(
+        child: LumoHoloCaption(
           key: const ValueKey('lumo-call-subtitle'),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: LumoVisualTokens.glassRow,
-            border: Border.all(color: const Color(0x6653DDFD)),
-            borderRadius: BorderRadius.circular(18),
-          ),
           child: Text(_subtitle.isEmpty ? '…' : _subtitle, style: _white),
         ),
       );
@@ -2171,16 +2204,21 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         spacing: 12,
         runSpacing: 12,
         children: [
-          for (final n in choices)
-            ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 88, minHeight: 64),
-              child: FilledButton(
-                key: ValueKey('lumo-call-answer-$n'),
-                onPressed:
-                    _session.phase == LumoCallPhase.processing || !_canAnswer
-                        ? null
-                        : () => _answer(n),
-                child: Text('$n', style: const TextStyle(fontSize: 28)),
+          for (final (i, n) in choices.indexed)
+            LumoHoloFlyIn(
+              flyInId: Object.hashAll(choices),
+              index: i,
+              reduceMotion: _quiet,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 88, minHeight: 64),
+                child: FilledButton(
+                  key: ValueKey('lumo-call-answer-$n'),
+                  onPressed:
+                      _session.phase == LumoCallPhase.processing || !_canAnswer
+                          ? null
+                          : () => _answer(n),
+                  child: Text('$n', style: const TextStyle(fontSize: 28)),
+                ),
               ),
             ),
         ],
