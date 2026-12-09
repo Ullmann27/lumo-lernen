@@ -166,6 +166,9 @@ class BabyTutorModelView extends StatefulWidget {
       this.fallback,
       this.aim,
       this.chalkContact = 0,
+      this.chalkTurn = 0,
+      this.chalkPin,
+      this.chalkApplause = false,
       this.closeUp = false})
       : assert(motionClip == null || act == null);
 
@@ -177,7 +180,9 @@ class BabyTutorModelView extends StatefulWidget {
   final int replay;
   final Widget? fallback;
   final LumoBoardAim? aim;
-  final double chalkContact;
+  final double chalkContact, chalkTurn;
+  final Offset? chalkPin;
+  final bool chalkApplause;
   final double height;
   final TutorLine line;
   final String mouth;
@@ -575,7 +580,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                           painter: BabyTutorMeshPainter(
                               snapshot.requireData,
                               _phase,
-                              _yaw,
+                              _yaw + widget.chalkTurn,
                               widget.line,
                               _quiet ? 'rest' : widget.mouth,
                               widget.marked,
@@ -603,6 +608,8 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               entrance: _enter,
                               aim: widget.aim,
                               chalkContact: widget.chalkContact,
+                              chalkPin: widget.chalkPin,
+                              chalkApplause: widget.chalkApplause,
                               walkShare: _walkShare),
                           child: const SizedBox.expand()));
                   if (widget.act == null) return figure;
@@ -651,6 +658,8 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.entrance = const AlwaysStoppedAnimation(1),
       this.aim,
       this.chalkContact = 0,
+      this.chalkPin,
+      this.chalkApplause = false,
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
@@ -676,6 +685,8 @@ class BabyTutorMeshPainter extends CustomPainter {
   final double walkShare;
   final LumoBoardAim? aim;
   final double chalkContact;
+  final Offset? chalkPin;
+  final bool chalkApplause;
 
   final Offset boardWatchFrom, boardWatchTo;
   final Animation<double> boardWatchBlend;
@@ -852,20 +863,20 @@ class BabyTutorMeshPainter extends CustomPainter {
           math.max(0.0, -.38 * nx + .61 * normals[j + 1] + frontLight * nz);
       light[i] = .69 + .38 * diffuse;
     }
-    var contactDx = 0.0;
-    if (chalkContact > 0 && mesh.rig != null) {
-      final anchor = mesh.rig!.projectedPaw(sx, sy, (c >= 0));
-      if (anchor case (final ax, final ay)) {
-        contactDx = (size.width * .70 - ax) * chalkContact;
-        final dy = (size.height * .50 - ay) * chalkContact;
-        for (var i = 0; i < n; i++) {
-          sx[i] += contactDx;
-          sy[i] += dy;
-        }
-      }
+    if (chalkContact > 0 && chalkPin != null && mesh.rig != null) {
+      mesh.rig!.reachChalk(sx, sy, c >= 0, chalkPin!, chalkContact);
+    } else if (chalkApplause && !quiet && mesh.rig != null &&
+        celebration.value > 0 && celebration.value < 1) {
+      final t = celebration.value;
+      final lift = math.sin(math.pi * t).clamp(0.0, 1.0);
+      final separation = (6 + 17 * (1 - math.cos(math.pi * 6 * t))) *
+          (size.shortestSide / 300);
+      final center = Offset(size.width * .40, size.height * .61);
+      mesh.rig!.reachChalk(sx, sy, true, center + Offset(separation, 0), lift);
+      mesh.rig!.reachChalk(sx, sy, false, center - Offset(separation, 0), lift);
     }
     final ground = Offset(
-        size.width * .40 + shift * scale + contactDx, sy.reduce(math.max));
+        size.width * .40 + shift * scale, sy.reduce(math.max));
     canvas.drawOval(
         Rect.fromCenter(
             center: ground, width: scale * .72, height: scale * .065),
@@ -944,5 +955,7 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.fromPhase != fromPhase ||
       old.aim != aim ||
       old.chalkContact != chalkContact ||
+      old.chalkPin != chalkPin ||
+      old.chalkApplause != chalkApplause ||
       old.walkShare != walkShare;
 }

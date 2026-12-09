@@ -27,6 +27,9 @@ class LessonPresenter extends StatelessWidget {
       this.loadingPortraitAsset,
       this.aim,
       this.chalkContact = 0,
+      this.chalkTurn = 0,
+      this.chalkPin,
+      this.chalkApplause = false,
       this.outcome});
   final double size, height;
   final LumoVoice? voice;
@@ -36,7 +39,9 @@ class LessonPresenter extends StatelessWidget {
   final bool? outcome;
   final String? loadingPortraitAsset;
   final LumoBoardAim? aim;
-  final double chalkContact;
+  final double chalkContact, chalkTurn;
+  final Offset? chalkPin;
+  final bool chalkApplause;
   final bool watchingBoard, walkingOnBoard;
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -70,6 +75,9 @@ class LessonPresenter extends StatelessWidget {
               interactive: false,
               aim: aim,
               chalkContact: chalkContact,
+              chalkTurn: chalkTurn,
+              chalkPin: chalkPin,
+              chalkApplause: chalkApplause,
               fallback: loadingPortraitAsset == null
                   ? null
                   : Image.asset(

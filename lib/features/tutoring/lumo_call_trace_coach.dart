@@ -127,6 +127,34 @@ LumoTraceCoaching lumoCallTraceCoaching(
   );
 }
 
+typedef LumoChalkPose = ({
+  double yaw,
+  double travel,
+  double reach,
+  bool walking,
+});
+
+/// Separate body rotation, walking and writing. During the demonstration
+/// Lumo stops walking and faces the board. The return rotation doesn't move
+/// his feet; he keeps his place while the child draws.
+LumoChalkPose lumoChalkBlocking(double progress, {required bool first}) {
+  double between(double a, double b) =>
+      Curves.easeInOut.transform(((progress - a) / (b - a)).clamp(0, 1));
+  final stepAt = first ? .10 : .09;
+  final stopAt = first ? .37 : .34;
+  final side = math.pi / 2;
+  final back = math.pi * .89;
+  final turning =
+      side * between(0, stepAt) + (back - side) * between(stopAt, .47);
+  final yaw = turning * (1 - between(.80, 1));
+  return (
+    yaw: yaw,
+    travel: between(stepAt, stopAt),
+    reach: between(stopAt, .47) * (1 - between(.77, .87)),
+    walking: progress > stepAt && progress < stopAt,
+  );
+}
+
 /// Measure a completed stroke in the taught 100×100 coordinate space.
 /// Landmark order and local direction matter, not just bounding box.
 bool lumoCallTraceMatches(List<Offset> guideline, List<Offset> attempt) {
@@ -183,17 +211,19 @@ class LumoCallTraceCoach extends StatefulWidget {
     this.onTracePointerActive,
     this.buildLumo,
     this.onCoaching,
+    this.onLessonEnd,
   });
 
   final List<String> symbols;
   final bool quiet;
   final ValueChanged<LumoTraceFeedback> onFeedback;
   final VoidCallback onClose;
+  final VoidCallback? onLessonEnd;
   final ValueChanged<bool>? onTracePointerActive;
   final void Function(LumoTraceCoaching cue, bool correct, bool finished)?
       onCoaching;
-  final Widget Function(
-      double size, double contact, LumoBoardAim aim, bool walking)? buildLumo;
+  final Widget Function(double size, double contact, LumoBoardAim aim,
+      bool walking, double yaw, Offset? pin)? buildLumo;
 
   @override
   State<LumoCallTraceCoach> createState() => _LumoCallTraceCoachState();
@@ -203,15 +233,26 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     with SingleTickerProviderStateMixin {
   late final AnimationController _lead = AnimationController(vsync: this)
     ..addStatusListener((status) {
-      if (mounted && _showing && status == AnimationStatus.completed) {
-        setState(() => _showing = false);
+      if (!mounted || status != AnimationStatus.completed) return;
+      if (_returning) {
+        (widget.onLessonEnd ?? widget.onClose)();
+      } else if (_showing) {
+        setState(() {
+          _showing = false;
+          _arrived = true;
+          _previousStep = _step;
+        });
       }
     });
   var _symbol = 0;
   var _step = 0;
+  var _previousStep = 0;
   var _showing = false;
-  static const _approachEnd = .25;
-  static const _drawEnd = .81;
+  var _arrived = false;
+  var _firstApproach = true;
+  var _returning = false;
+  double get _approachEnd => widget.buildLumo == null ? .25 : .47;
+  double get _drawEnd => widget.buildLumo == null ? .81 : .77;
   var _retry = false;
   var _tries = 0;
   LumoTraceCoaching? _cue;
@@ -231,7 +272,13 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   void _demonstrate() {
     _lead.stop();
     _showing = !widget.quiet;
-    _lead.duration = const Duration(milliseconds: 1220);
+    _firstApproach = !_arrived;
+    _lead.duration = Duration(
+        milliseconds: widget.buildLumo == null
+            ? 1220
+            : _firstApproach
+                ? 3200
+                : 1870);
     if (_showing) {
       _lead.forward(from: 0);
     } else {
@@ -243,6 +290,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   void _reset() {
     _pointer = null;
     _step = 0;
+    _previousStep = 0;
     _finished.clear();
     _ink = [];
     _retry = false;
@@ -253,7 +301,14 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
 
   void _advance() {
     if (_symbol + 1 == widget.symbols.length) {
-      widget.onClose();
+      if (_returning) return;
+      if (widget.quiet || widget.buildLumo == null) {
+        (widget.onLessonEnd ?? widget.onClose)();
+      } else {
+        setState(() => _returning = true);
+        _lead.duration = const Duration(milliseconds: 1260);
+        _lead.forward(from: 0);
+      }
       return;
     }
     setState(() {
@@ -276,8 +331,10 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   }
 
   Offset _normalize(Offset p, Size size) {
-    final edge = size.shortestSide * .80;
-    return (p - size.center(Offset.zero)) * (100 / edge) + const Offset(50, 50);
+    final edge = size.shortestSide * (widget.buildLumo == null ? .80 : .34);
+    final center = _boardPoint(size, const Offset(50, 50),
+        sharedStage: widget.buildLumo != null);
+    return (p - center) * (100 / edge) + const Offset(50, 50);
   }
 
   void _begin(PointerDownEvent event, Size size) {
@@ -340,31 +397,48 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
         child: AnimatedBuilder(
           animation: Listenable.merge([_lead, _frame]),
           builder: (_, __) {
-            final character = (size.shortestSide * .53).clamp(96.0, 230.0);
+            final character = (size.shortestSide * .70).clamp(118.0, 320.0);
             final path = _paths[math.min(_step, _paths.length - 1)];
-            final inkTip =
-                _boardPoint(size, _point(path, _length(path) * _drawFraction));
+            final inkTip = _boardPoint(
+                size, _point(path, _length(path) * _drawFraction),
+                sharedStage: true);
             final resting =
-                Offset(character * .06, size.height - character * 1.06);
-            // The feet stay on the stage instead of climbing with the ink.
-            // A long writing stylus extends from the anchored paw to the board.
-            final drawing = Offset(
-                (inkTip.dx - character * .70 - 42)
-                    .clamp(0, size.width - character),
-                resting.dy);
-            final entering = Curves.easeInOut
-                .transform((_lead.value / _approachEnd).clamp(0, 1));
-            final retreating = Curves.easeInOut.transform(
-                ((_lead.value - _drawEnd) / (1 - _drawEnd)).clamp(0, 1));
-            final holdingChalk =
-                _showing && !_entering && _lead.value < _drawEnd;
-            final spot = _showing
-                ? Offset.lerp(resting, drawing, entering * (1 - retreating))!
-                : resting;
+                Offset(character * .02, size.height - character * 1.0);
+            Offset placeFor(int index) {
+              final points = _paths[math.min(index, _paths.length - 1)];
+              final center = (points.map((e) => e.dx).reduce(math.min) +
+                      points.map((e) => e.dx).reduce(math.max)) /
+                  2;
+              final x =
+                  _boardPoint(size, Offset(center, 50), sharedStage: true).dx -
+                      character * .65;
+              return Offset(x.clamp(0, size.width - character), resting.dy);
+            }
+
+            final nearBoard = placeFor(_step);
+            final previous = _firstApproach ? resting : placeFor(_previousStep);
+            final pose = lumoChalkBlocking(_showing ? _lead.value : 1,
+                first: _firstApproach);
+            final turnReturn = Curves.easeInOut
+                .transform(((_lead.value - .14) / .64).clamp(0, 1));
+            final returnYaw = -math.pi /
+                2 *
+                Curves.easeInOut.transform((_lead.value / .14).clamp(0, 1)) *
+                (1 -
+                    Curves.easeInOut
+                        .transform(((_lead.value - .78) / .22).clamp(0, 1)));
+            final writing = _showing &&
+                _lead.value > _approachEnd &&
+                _lead.value < _drawEnd;
+            final spot = _returning
+                ? Offset.lerp(nearBoard, resting, turnReturn)!
+                : Offset.lerp(previous, nearBoard, _showing ? pose.travel : 1)!;
+            final chalkLength = math.min(13.0, character * .095);
+            final grip = inkTip - Offset(chalkLength * .90, -chalkLength * .43);
             final palm = spot + Offset(character * .70, character * .50);
-            final contact = _showing ? entering * (1 - retreating) : 0.0;
+            final contact = _showing ? pose.reach : 0.0;
             final gaze = !_showing && _ink.isNotEmpty
-                ? _boardPoint(size, _ink.last)
+                ? _boardPoint(size, _ink.last, sharedStage: true)
                 : inkTip;
             return Stack(
               clipBehavior: Clip.hardEdge,
@@ -374,15 +448,24 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                   top: spot.dy,
                   child: KeyedSubtree(
                     key: const ValueKey('lumo-call-chalk-foreground-actor'),
-                    child: build(character, contact, LumoBoardAim(palm, gaze),
-                        _showing && (_entering || retreating > 0)),
+                    child: build(
+                        character,
+                        contact,
+                        LumoBoardAim(palm, gaze),
+                        _returning
+                            ? _lead.value > .14 && _lead.value < .78
+                            : _showing &&
+                                pose.walking &&
+                                (previous - nearBoard).distance > 4,
+                        _returning ? returnYaw : pose.yaw,
+                        _showing && contact > 0 ? grip - spot : null),
                   ),
                 ),
-                if (holdingChalk)
+                if (writing)
                   Positioned.fill(
                     child: CustomPaint(
                       key: const ValueKey('lumo-call-chalk-tip'),
-                      painter: _TraceStylusPainter(palm, inkTip),
+                      painter: _TraceStylusPainter(grip, inkTip),
                     ),
                   ),
               ],
@@ -448,7 +531,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                     },
                     child: CustomPaint(
                       painter: _TracePainter(_paths, _finished, _ink, _step,
-                          _showing, _approachEnd, _drawEnd, _lead, _frame),
+                          _showing, _approachEnd, _drawEnd, _lead, _frame,
+                          sharedStage: widget.buildLumo != null),
                       size: size,
                     ),
                   );
@@ -496,7 +580,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                 ),
                 if (_complete)
                   FilledButton.icon(
-                    onPressed: _advance,
+                    onPressed: _returning ? null : _advance,
                     icon: const Icon(Icons.check_rounded),
                     label: Text(_symbol + 1 == widget.symbols.length
                         ? 'Fertig'
@@ -534,30 +618,23 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   }
 }
 
-Offset _boardPoint(Size size, Offset point) =>
+Offset _boardPoint(Size size, Offset point, {required bool sharedStage}) =>
     size.center(Offset.zero) +
-    (point - const Offset(50, 50)) * (size.shortestSide * .008);
+    (sharedStage ? Offset(-size.width * .03, size.height * .24) : Offset.zero) +
+    (point - const Offset(50, 50)) *
+        (size.shortestSide * (sharedStage ? .0034 : .008));
 
 class _TraceStylusPainter extends CustomPainter {
   const _TraceStylusPainter(this.palm, this.tip);
   final Offset palm, tip;
   @override
   void paint(Canvas canvas, Size size) {
-    final cap = Offset.lerp(palm, tip, .91)!;
-    final grip = Offset.lerp(palm, tip, .18)!;
     canvas.drawLine(
-        grip,
-        cap,
-        Paint()
-          ..color = const Color(0xFF174362)
-          ..strokeWidth = 6
-          ..strokeCap = StrokeCap.round);
-    canvas.drawLine(
-        cap,
+        palm,
         tip,
         Paint()
-          ..color = const Color(0xFFE87314)
-          ..strokeWidth = 4
+          ..color = const Color(0xFFFFC078)
+          ..strokeWidth = 6
           ..strokeCap = StrokeCap.round);
   }
 
@@ -568,7 +645,8 @@ class _TraceStylusPainter extends CustomPainter {
 
 class _TracePainter extends CustomPainter {
   _TracePainter(this.paths, this.finished, this.ink, this.step, this.showing,
-      this.approachEnd, this.drawEnd, this.lead, Listenable frame)
+      this.approachEnd, this.drawEnd, this.lead, Listenable frame,
+      {required this.sharedStage})
       : super(repaint: Listenable.merge([lead, frame]));
   final List<List<Offset>> paths;
   final List<List<Offset>> finished;
@@ -577,6 +655,7 @@ class _TracePainter extends CustomPainter {
   final bool showing;
   final double approachEnd, drawEnd;
   final Animation<double> lead;
+  final bool sharedStage;
 
   static const _orange = Color(0xFFE87314);
   static const _blue = Color(0xFF145CBE);
@@ -587,10 +666,7 @@ class _TracePainter extends CustomPainter {
         RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(14)));
     canvas.drawRect(
         Offset.zero & size, Paint()..color = const Color(0xFFF7FBFF));
-    final edge = size.shortestSide * .80;
-    final factor = edge / 100;
-    final origin = size.center(Offset.zero) - Offset(edge / 2, edge / 2);
-    Offset pos(Offset p) => origin + p * factor;
+    Offset pos(Offset p) => _boardPoint(size, p, sharedStage: sharedStage);
     Paint pen(Color color, double width) => Paint()
       ..color = color
       ..strokeWidth = width
@@ -613,8 +689,8 @@ class _TracePainter extends CustomPainter {
 
     for (final y in [10.0, 50.0, 90.0]) {
       canvas.drawLine(
-          Offset(12, origin.dy + y * factor),
-          Offset(size.width - 12, origin.dy + y * factor),
+          Offset(12, pos(Offset(0, y)).dy),
+          Offset(size.width - 12, pos(Offset(0, y)).dy),
           pen(const Color(0xFFD8E6FA), 1.5));
     }
     if (step < paths.length && lead.value >= approachEnd) {

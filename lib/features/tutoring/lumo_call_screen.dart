@@ -741,7 +741,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   void _traceCoaching(LumoTraceCoaching cue, bool correct, bool complete) {
     if (_traceSymbols == null || _session.ended ||
         _session.phase == LumoCallPhase.paused) return;
-    _say([cue.voice],
+    _say([if (complete) 'Bravo!', cue.voice],
       board: const LumoCallBoard.none(),
       gesture: complete ? LumoCallGesture.cheer
         : correct ? LumoCallGesture.explain : LumoCallGesture.think);
@@ -780,9 +780,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     List<String> lines, {
     LumoCallGesture gesture = LumoCallGesture.explain,
     LumoCallBoard? board,
+    bool waiting = false,
   }) {
     _present(
-      LumoCallTurn(lines: lines, gesture: gesture, board: board ?? _board),
+      LumoCallTurn(lines: lines, gesture: gesture, board: board ?? _board,
+          waiting: waiting),
     );
   }
 
@@ -1851,7 +1853,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       );
 
   Widget _callActor(double size, LumoBoardAim? aim,
-      {bool? writing, double chalkContact = 0, bool traveling = false}) => LessonPresenter(
+      {bool? writing, double chalkContact = 0, bool traveling = false, double chalkTurn = 0,
+        Offset? chalkPin}) => LessonPresenter(
           size: size,
           height: size,
           voice: !_session.muted &&
@@ -1863,6 +1866,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
               _session.phase == LumoCallPhase.explaining ? _speaking : null,
           beat: _beat,
           chalkContact: chalkContact,
+          chalkTurn: chalkTurn,
+          chalkPin: chalkPin,
+          chalkApplause: writing != null && _gesture == LumoCallGesture.cheer,
           walkingOnBoard: traveling,
           groundedPraise: true,
           loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
@@ -1930,8 +1936,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 onFeedback: (_) {},
                 onCoaching: _traceCoaching,
                 onClose: _closeTraceCoach,
-                buildLumo: (size, contact, aim, walking) => _callActor(size, aim,
-                    writing: contact > .01, chalkContact: contact, traveling: walking),
+                onLessonEnd: () {
+                  _closeTraceCoach();
+                  _say(['Noch eine Frage, oder möchtest du einen anderen Buchstaben üben?'],
+                    gesture: LumoCallGesture.ask, waiting: true);
+                },
+                buildLumo: (size, contact, aim, walking, yaw, pin) => _callActor(size, aim,
+                    writing: contact > .01, chalkContact: contact, traveling: walking,
+                    chalkTurn: yaw, chalkPin: pin),
                 onTracePointerActive: (active) {
                   if (mounted && active != _tracePointerDown) {
                     setState(() => _tracePointerDown = active);

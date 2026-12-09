@@ -654,7 +654,7 @@ void main() {
       await frames(18);
       mic.finish('Wie schreibt man ein A?');
       await _frames(t, captureDir == null ? 4 : 1);
-      await frames(24);
+      await frames(56);
       expect(api.turns, 0, reason: 'ABC bleibt eine lokale Übung.');
       expect(find.byKey(const ValueKey('lumo-call-trace-canvas')), findsOneWidget);
       final coach = t.widget<LumoCallTraceCoach>(
@@ -666,8 +666,8 @@ void main() {
         final paths = LetterTemplates.all['A']!.demoStrokes;
         Future<void> illustrate(List<Offset> stroke, int pause) async {
           final r = t.getRect(c);
-          Offset place(Offset p) => r.center +
-              (p - const Offset(50, 50)) * (r.shortestSide * .008);
+          Offset place(Offset p) => r.center + Offset(-r.width * .03, r.height * .24) +
+              (p - const Offset(50, 50)) * (r.shortestSide * .0034);
           final g = await t.startGesture(place(stroke.first));
           for (var i = 1; i < stroke.length; i++) {
             for (var sub = 1; sub <= 9; sub++) {
@@ -682,12 +682,12 @@ void main() {
         await illustrate(paths.first.reversed.toList(), 39);
         expect(find.text('Starte am orangefarbenen Punkt.'), findsOneWidget);
         for (final stroke in paths) {
-          await illustrate(stroke, 30);
+          await illustrate(stroke, 36);
         }
         expect(find.text('Fertig'), findsOneWidget);
         await frames(30);
         await t.tap(find.text('Fertig'));
-        await frames(14);
+        await frames(35);
         expect(c, findsNothing);
         await t.runAsync(() => File('$captureDir/original-cues.json')
             .writeAsString(jsonEncode(playedLines)));
