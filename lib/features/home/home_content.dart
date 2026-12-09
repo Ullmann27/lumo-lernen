@@ -235,9 +235,11 @@ class HomeContent extends StatelessWidget {
           final missionUnit = recommendation?.unit;
           final missionTitle = missionUnit != null && missionUnit != 'Alle'
               ? Curriculum.prettifyUnit(missionUnit)
-              : recommendation == null
+              // Eine Empfehlung ohne Fach startet unten Mathematik; der Titel
+              // nennt deshalb dasselbe Fach statt „null“.
+              : recommendation?.subject == null
                   ? 'Kurze Mathe-Runde'
-                  : 'Kurze Runde: ${recommendation.subject}';
+                  : 'Kurze Runde: ${recommendation!.subject}';
           void startMission() => _startPractice(
                 recommendation?.subject ?? 'Mathematik',
                 unit: missionUnit,
