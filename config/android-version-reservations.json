@@ -359,6 +359,16 @@
       "native_tree": "7552cb997715401fc0d58cebf3df6cd38caa9945",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2137",
+      "status": "draft_pending_live_reservation",
+      "gitlab_branch": "integration/lumo-2137-schreiben-lesen-kart-20261209",
+      "host_parent_commit": "cbe29878e2ca2e8d367699e16b6082de500319f2",
+      "native_commit": "2e3b042110ee79197cd5462fe2ee2715c5880c58",
+      "native_tree": "5081c012cb279904c6a272076aad3c1799cee655",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

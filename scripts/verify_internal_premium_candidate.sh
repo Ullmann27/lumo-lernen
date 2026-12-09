@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Only the explicitly selected private test APK (2134, 2135, 2136) may compile test credit.
+# Only the explicitly selected private test APK (2134, 2135, 2136, 2137) may compile test credit.
 set -euo pipefail
 
 fail() { printf 'Internal Premium: %s\n' "$*" >&2; exit 3; }
-[[ "$#" == 2 && "$1" == 0.15.23 && ( "$2" == 2134 || "$2" == 2135 || "$2" == 2136 ) ]] ||
-  fail 'only the reserved versions 0.15.23+2134, +2135 and +2136 are supported'
+[[ "$#" == 2 && "$1" == 0.15.23 && ( "$2" == 2134 || "$2" == 2135 || "$2" == 2136 || "$2" == 2137 ) ]] ||
+  fail 'only the reserved versions 0.15.23+2134, +2135, +2136 and +2137 are supported'
 case "$2" in
   2134) branch='integration/lumo-2134-lernreise-20261208' ;;
   2135) branch='integration/lumo-2135-abschluss-20261208' ;;
   2136) branch='integration/lumo-2136-portal-20261208' ;;
+  2137) branch='integration/lumo-2137-schreiben-lesen-kart-20261209' ;;
 esac
 
 if [[ "${CI:-}" == true || "${GITLAB_CI:-}" == true || -n "${CI_PROJECT_ID:-}" || -n "${GITHUB_ACTIONS:-}" ]]; then
