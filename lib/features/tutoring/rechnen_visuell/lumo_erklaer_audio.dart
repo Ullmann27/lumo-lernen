@@ -12,6 +12,7 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 
+import '../../../core/lumo_voice.dart';
 import 'lumo_erklaer_aufnahmen.dart';
 
 /// Austauschbare Sprachausgabe einer Erklärung.
@@ -34,6 +35,39 @@ class LumoErklaerStimmeStumm implements LumoErklaerStimme {
 
   @override
   Future<void> stopp() async {}
+}
+
+/// Originalaufnahmen aus dem LUMO-Katalog; keine Ersatzstimme.
+class LumoErklaerStimmeOriginal implements LumoErklaerStimme {
+  LumoErklaerStimmeOriginal({LumoVoice? voice})
+      : _voice = voice ?? LumoVoice.instance;
+
+  final LumoVoice _voice;
+  int? _eigeneAnfrage;
+
+  @override
+  Future<bool> sprich(String schluessel, String text) async {
+    final vorher = _voice.requestRevision;
+    final playback = _voice.speakBundledWebsiteRecording(text);
+    final revision = _voice.requestRevision;
+    if (revision == vorher) return playback;
+    _eigeneAnfrage = revision;
+    try {
+      return await playback;
+    } finally {
+      if (_eigeneAnfrage == revision) _eigeneAnfrage = null;
+    }
+  }
+
+  @override
+  Future<void> stopp() async {
+    final revision = _eigeneAnfrage;
+    _eigeneAnfrage = null;
+    // Beim Zurückwechseln kein neueres Audio auf einer anderen Seite stoppen.
+    if (revision != null && revision == _voice.requestRevision) {
+      await _voice.stop();
+    }
+  }
 }
 
 /// Wiedergabe vorab erzeugter Audiodateien aus den App-Assets.
