@@ -3,6 +3,39 @@
 set -euo pipefail
 
 fail() { printf 'Internal Premium: %s\n' "$*" >&2; exit 3; }
+# This separate path cannot enable test credit in a public or production APK.
+if [[ "${CIRCLECI:-}" == true && "${2:-}" == 2138 ]]; then
+  [[ "$#" == 2 && "$1" == 0.15.23 && "${CI:-}" == true &&
+     "${CIRCLE_PROJECT_USERNAME:-}/${CIRCLE_PROJECT_REPONAME:-}" == Ullmann27/lumo-ci-privat &&
+     "${CIRCLE_BRANCH:-}" == circleci-lumo-quellzugriff &&
+     "${CIRCLE_JOB:-}" == lumo-private-arm64-export-2138 &&
+     "${CIRCLE_BUILD_NUM:-}" =~ ^[0-9]+$ &&
+     "${CIRCLE_WORKFLOW_ID:-}" =~ ^[a-f0-9-]{36}$ &&
+     "${LUMO_INTERNAL_PREMIUM_LOCAL:-0}" == 0 &&
+     -z "${GITLAB_CI:-}${GITHUB_ACTIONS:-}${CI_PROJECT_ID:-}" ]] ||
+    fail 'CircleCI is not the reserved private 2138 export job'
+  circle_ref='qa/lumo-2138-circle-private-export-20261209'
+  [[ "$(git symbolic-ref --quiet --short HEAD)" == "$circle_ref" &&
+     "$(git config --local --get remote.origin.url)" == https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen.git &&
+     "$(git rev-parse --verify HEAD^)" == e3507ef39121c886969b9d7d4579ec331fc87a19 &&
+     "$(git rev-parse --verify HEAD)" == "$(git rev-parse --verify "refs/remotes/origin/$circle_ref")" &&
+     -z "$(git status --porcelain=v1 --untracked-files=normal)" ]] ||
+    fail 'use the unchanged private 2138 checkout at its approved source parent'
+  expected=$(cat <<'PATHS'
+.gitlab/ci/source-contract.json
+config/android-version-reservations.json
+config/godot-source.json
+config/intelligence-2-0-apk-request.json
+config/test-apk-request.json
+pubspec.yaml
+scripts/verify_internal_premium_candidate.sh
+PATHS
+)
+  [[ "$(git diff --name-only HEAD^ HEAD)" == "$expected" ]] ||
+    fail 'the 2138 adapter must change only reviewed packaging bindings'
+  exit 0
+fi
+
 [[ "$#" == 2 && "$1" == 0.15.23 && ( "$2" == 2134 || "$2" == 2135 || "$2" == 2136 || "$2" == 2137 ) ]] ||
   fail 'only the reserved versions 0.15.23+2134, +2135, +2136 and +2137 are supported'
 case "$2" in

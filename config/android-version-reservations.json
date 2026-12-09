@@ -369,6 +369,16 @@
       "native_tree": "5081c012cb279904c6a272076aad3c1799cee655",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2138",
+      "status": "reserved_for_private_circle_bundle_20261209",
+      "gitlab_branch": "qa/lumo-2138-circle-private-export-20261209",
+      "host_parent_commit": "e3507ef39121c886969b9d7d4579ec331fc87a19",
+      "native_commit": "146312501b2f70c997862c697f8c1484af7af3bc",
+      "native_tree": "c71c69bb004a32cab4e0886dc6365fdd62e34aeb",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
