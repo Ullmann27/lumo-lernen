@@ -110,3 +110,22 @@ test('HTTP erst nach explizitem Opt-in und geprüftem Tester; Kinder bleiben ges
     integration.callSessions.close();
   }
 });
+
+test('Beispiel für die Tafel verwendet nur die Platzwerte, die die App versteht', async () => {
+  const provider = adapter(async (_url, opts) => {
+    const prompt = JSON.parse(opts.body).messages[0].content;
+    assert.match(prompt, /optionale slot ist genau title, main, work oder side/);
+    const boardActions = [
+      {type:'write',id:'satz',slot:'main',cue:0,content:{kind:'words',
+        parts:['Der','blaue','Fuchs','malt'],tags:['artikel','adjektiv','nomen','praedikat']}},
+      {type:'pointAt',target:'satz',cue:0,part:3},
+    ];
+    return wrap({speech:[{cue:0,text:'Was tut der Fuchs?'}],boardActions});
+  });
+  const {providerSessionId} = await open(provider);
+  const result = await turn(provider,providerSessionId,'Was ist das Prädikat?');
+  assert.equal(result.boardActions[0].slot,'main');
+  assert.equal(result.boardActions[1].part,3);
+  assert.match(result.reply,/\?$/);
+  await provider.stop({providerSessionId});
+});
