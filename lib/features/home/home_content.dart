@@ -12,6 +12,7 @@ import 'widgets/lumo_subject_register.dart';
 import '../help/lumo_help_screen.dart';
 import '../news/lumo_news_screen.dart';
 import '../tutoring/lumo_call_screen.dart';
+import '../holo_lab/lumo_holo_lab_screen.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import '../teacher_demo/demo_pin_dialog.dart';
@@ -358,6 +359,18 @@ class HomeContent extends StatelessWidget {
                           ),
                           onTap: () => _open(
                               context, LumoCallScreen(appState: appState)),
+                        ),
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'holo-lab',
+                            title: 'Holo-Labor',
+                            hint: 'Körper drehen und zählen',
+                            icon: Icons.view_in_ar_rounded,
+                            color: Color(0xFF0B5E8A),
+                          ),
+                          onTap: () => _open(
+                              context,
+                              LumoHoloLabScreen(reduceMotion: reduceMotion)),
                         ),
                         LumoRegisterAction(
                           entry: const LumoRegisterEntry(
