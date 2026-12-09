@@ -28,6 +28,13 @@ class _StilleStimme implements LumoVoice {
   }
 
   @override
+  Future<bool> speakBundledWebsiteRecording(String text,
+      {double speedFactor = 1}) async {
+    gesagt.add(text);
+    return false;
+  }
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
