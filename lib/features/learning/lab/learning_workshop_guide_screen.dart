@@ -227,6 +227,14 @@ class _LearningWorkshopGuideScreenState
                           key: ValueKey('workshop-syllables-${guide.id}'),
                           tasks: tasks,
                           enabled: _active,
+                          onReadInstruction:
+                              widget.appState.state.settings.voiceEnabled
+                                  ? () => unawaited(_narration.read(
+                                        WorkshopSyllableFlow.instruction,
+                                        originalOnly: true,
+                                      ))
+                                  : null,
+                          onStopInstruction: () => unawaited(_narration.stop()),
                           reduceMotion:
                               widget.appState.state.settings.reduceAnimations ||
                                   widget.appState.state.settings.calmMode,

@@ -361,8 +361,17 @@ class WorkshopSyllableFlow extends StatefulWidget {
     this.enabled = true,
     this.reduceMotion = false,
     this.onTaskCompleted,
+    this.onReadInstruction,
+    this.onStopInstruction,
   });
 
+  // Exact original-fox clip. No exercise word or solution belongs in the
+  // instruction audio, including during the independent transfer.
+  static const instruction =
+      'Sprich das Wort auf der Tafel langsam. Klatsche einmal für jede Silbe.';
+
+  final VoidCallback? onReadInstruction;
+  final VoidCallback? onStopInstruction;
   final List<SyllableTask> tasks;
   final bool enabled;
   final bool reduceMotion;
@@ -458,6 +467,7 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
 
   void restart() {
     _timer?.cancel();
+    widget.onStopInstruction?.call();
     controller.restart();
   }
 
@@ -485,7 +495,9 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
       _clapOpen = false;
       _claps = 0;
     }
-    final hasPicture = LumoTaskObjectArt.assetForName(task.word) != null;
+    final showExample = !task.transfer || c.hintLevel > 0;
+    final hasPicture = (!task.transfer || solved) &&
+        LumoTaskObjectArt.assetForName(task.word) != null;
 
     Widget tile(int syllable,
             {required String key,
@@ -529,6 +541,31 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
               'Tippe die Sprechstücke in der richtigen Reihenfolge an oder '
               'ziehe sie in die Wortzeile. Sprich jedes Stück leise mit.',
               style: _body),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              const Tooltip(
+                message: 'Klatsche für jedes Sprechstück',
+                child: Icon(Icons.back_hand_rounded,
+                    key: ValueKey('syllable-clap-cue'), color: _gold),
+              ),
+              const Tooltip(
+                message: 'Tippe die Stücke an',
+                child: Icon(Icons.touch_app_rounded,
+                    key: ValueKey('syllable-tap-cue'), color: _violet),
+              ),
+              if (widget.onReadInstruction != null)
+                IconButton(
+                  key: const ValueKey('syllable-read-instruction'),
+                  tooltip: 'Anleitung anhören',
+                  icon: const Icon(Icons.volume_up_rounded),
+                  color: _ink,
+                  onPressed: enabled ? widget.onReadInstruction : null,
+                ),
+            ],
+          ),
           const SizedBox(height: 12),
           if (hasPicture)
             LumoTaskReveal(
@@ -541,7 +578,7 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                     semanticLabel: 'Bild: ${task.word}'),
               ),
             ),
-          if (enabled)
+          if (enabled && showExample)
             LumoSyllableMagicDemo(
               key: ValueKey(('syllable-demo', revealKey)),
               word: example.word,
@@ -762,7 +799,12 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                   key: const ValueKey('syllable-next'),
                   style:
                       FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                  onPressed: enabled ? c.next : null,
+                  onPressed: enabled
+                      ? () {
+                          widget.onStopInstruction?.call();
+                          c.next();
+                        }
+                      : null,
                   icon: const Icon(Icons.arrow_forward_rounded),
                   label: const Text('Nächstes Wort'),
                 ),
