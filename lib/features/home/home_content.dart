@@ -362,18 +362,6 @@ class HomeContent extends StatelessWidget {
                         ),
                         LumoRegisterAction(
                           entry: const LumoRegisterEntry(
-                            id: 'holo-lab',
-                            title: 'Holo-Labor',
-                            hint: 'Körper drehen und zählen',
-                            icon: Icons.view_in_ar_rounded,
-                            color: Color(0xFF0B5E8A),
-                          ),
-                          onTap: () => _open(
-                              context,
-                              LumoHoloLabScreen(reduceMotion: reduceMotion)),
-                        ),
-                        LumoRegisterAction(
-                          entry: const LumoRegisterEntry(
                             id: 'space-expedition',
                             title: 'Weltall',
                             hint: '3D-Entdeckungsreise und Filme',
@@ -432,6 +420,24 @@ class HomeContent extends StatelessWidget {
                           _open(context, LearningLabHub(appState: appState)),
                       icon: const Icon(Icons.view_in_ar_rounded),
                       label: const Text('3D-Lernwerkstatt mit Lumo'),
+                    ),
+                    const SizedBox(height: 8),
+                    // Eigener Platz neben der Werkstatt: Die Fächerreihe
+                    // darüber bleibt auf schmalen Geräten unverändert.
+                    OutlinedButton.icon(
+                      key: const ValueKey('home-holo-lab'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                        backgroundColor: const Color(0xCC071A33),
+                        foregroundColor: LumoVisualTokens.white,
+                        side: const BorderSide(
+                            color: LumoVisualTokens.cyanBright, width: 1.4),
+                      ),
+                      onPressed: () => _open(context,
+                          LumoHoloLabScreen(reduceMotion: reduceMotion)),
+                      icon: const Icon(Icons.blur_on_rounded,
+                          color: LumoVisualTokens.cyanBright),
+                      label: const Text('Holo-Labor: Körper drehen und zählen'),
                     ),
                     const SizedBox(height: 12),
                     SizedBox(

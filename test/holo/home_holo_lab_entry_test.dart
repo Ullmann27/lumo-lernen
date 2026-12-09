@@ -30,7 +30,7 @@ void main() {
     // Ohne Empfehlung nennt die Startkarte das Fach, das sie startet.
     expect(find.textContaining('null'), findsNothing);
 
-    final tile = find.byKey(const ValueKey('home-register-holo-lab'));
+    final tile = find.byKey(const ValueKey('home-holo-lab'));
     await t.ensureVisible(tile);
     await t.pump();
     expect(tile.hitTestable(), findsOneWidget);
