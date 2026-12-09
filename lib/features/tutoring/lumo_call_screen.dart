@@ -1035,6 +1035,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _present(turn);
   }
 
+  static final _freieFrage = RegExp(
+    r'^(?:(?:und|aber)\s+)?(?:warum|wieso|weshalb|'
+    r'wie\s+(?:funktioniert|entsteht|waechst|kann|kannst|lerne)|'
+    r'was\s+(?:ist|sind|passiert|bedeutet|macht)|'
+    r'hast\s+du\s+(?:einen|tipps)|gib\s+mir\s+(?:einen\s+tipp|tipps))\b',
+  );
+
   void _handleText(String raw) {
     if (_stage != _Stage.call ||
         _session.ended ||
@@ -1052,6 +1059,18 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    // An explicit new question is not a wrong numeric answer. Keep local
+    // lessons and safety redirects first; offer the free question only in an
+    // already authenticated server session.
+    if (!_isSyllableTrial &&
+        _link?.active == true &&
+        _pendingClarification == null &&
+        (intent.kind == LumoCallIntentKind.unknown ||
+            intent.kind == LumoCallIntentKind.unclear) &&
+        _freieFrage.hasMatch(LumoCallSafety.folded(raw).trim())) {
+      if (!_startTafel(raw)) unawaited(_askServer(raw));
+      return;
+    }
     // Laufende Tafel-Nachhilfe mit offener Frage: Antworten und freie Sätze
     // gehören zur Tafel; Steuerbefehle (auflegen, wiederholen, …) nicht.
     if (!_isSyllableTrial &&

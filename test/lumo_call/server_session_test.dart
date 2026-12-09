@@ -342,6 +342,43 @@ void main() {
       await t.pump(const Duration(seconds: 8));
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
     });
+    testWidgets('Eine freie Rückfrage bleibt bei offener Rechenaufgabe nicht hängen', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api,
+              deviceId: 'dev1', audience: 'adult_synthetic',
+              heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      Future<void> say(String text) async {
+        await t.enterText(find.byKey(const ValueKey('lumo-call-input')), text);
+        await t.testTextInput.receiveAction(TextInputAction.send);
+        await _frames(t, 3);
+      }
+      await say('8 + 7');
+      expect(api.turns, 0, reason: 'Die konkrete Rechnung bleibt lokal.');
+      await say('Wer sitzt im Parlament?');
+      expect(api.turns, 0, reason: 'Die Eingabesperre hat Vorrang.');
+      await say('Warum ist der Himmel blau?');
+      expect(api.turns, 1, reason: 'Eine sichere freie Frage darf weitergehen.');
+      expect(find.textContaining('Synthetische Antwort'), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
     testWidgets('Gesperrte Server-Inhalte gelangen weder als Text noch auf die Tafel', (t) async {
       final (app, mic) = await boot(t);
       final api = FakeCallApi();
