@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/progress_repository.dart';
+import 'package:lumo_lernen/core/reading_progress_repository.dart';
 import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/core/lumo_learning_session_contract.dart';
@@ -467,6 +468,53 @@ void main() {
     expect(find.textContaining('Lesesicherheit:'), findsNothing);
     expect(find.byKey(const ValueKey('reading-lumo-listening')), findsNothing);
   });
+  testWidgets('Unklarer Satz verfälscht gespeicherten Lesefortschritt nicht',
+      (tester) async {
+    final speech = _Speech();
+    final app = await _mount(tester, _Speech());
+    LumoVoice.instance.isEnabled = false;
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: ReadingContent(
+      appState: app,
+      onBack: () {},
+      speechListener: speech,
+    ))));
+    await _frames(tester);
+    final bus = LumoCompanionRequests.instance;
+    Future<void> read(String text) async {
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.finish(text);
+      await _frames(tester);
+    }
+
+    await read(bus.taskContext.value!.prompt);
+    final repo = ReadingProgressRepository();
+    final before = (await tester.runAsync(repo.loadReadingSummaries))!.single;
+    expect(before.completedSentences, 1);
+    expect(before.averageAlignmentScore, 1);
+    final current = bus.taskContext.value!.prompt;
+    final words = RegExp(r'[A-Za-zÄÖÜäöüß]+')
+        .allMatches(current)
+        .map((match) => match[0]!)
+        .toList();
+    expect(words.length, greaterThanOrEqualTo(3));
+    await read(words.first);
+    expect(bus.taskContext.value!.prompt, current);
+    expect(find.textContaining('Das war kein Fehler.'), findsWidgets);
+    final after = (await tester.runAsync(repo.loadReadingSummaries))!.single;
+    expect(after.completedSentences, before.completedSentences);
+    expect(after.averageAlignmentScore, before.averageAlignmentScore);
+    expect(after.updatedAt, before.updatedAt);
+    expect(after.interventionCount, before.interventionCount);
+    expect(after.problemWords, before.problemWords);
+    await read(current);
+    final confirmed =
+        (await tester.runAsync(repo.loadReadingSummaries))!.single;
+    expect(confirmed.completedSentences, 2);
+    expect(confirmed.averageAlignmentScore, 1);
+  });
+
   testWidgets('Satz lässt sich ohne Mikrofon und ohne Bewertung weiterlesen',
       (tester) async {
     final speech = _Speech();

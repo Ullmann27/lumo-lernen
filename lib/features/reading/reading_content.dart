@@ -525,7 +525,11 @@ class _ReadingContentState extends State<ReadingContent>
       _finished = adjustedProgress.isComplete;
     });
 
-    _persistReadingProgress(latestScore: result.analysis.alignmentScore);
+    // A recognition retry is not evidence for the saved reading average.
+    if (!attemptDecision.shouldKeepSameAttempt) {
+      unawaited(
+          _persistReadingProgress(latestScore: result.analysis.alignmentScore));
+    }
 
     widget.appState.update(widget.appState.state.copyWith(
       mood: adjustedProgress.isComplete
