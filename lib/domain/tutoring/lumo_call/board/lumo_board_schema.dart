@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../lumo_call_safety.dart';
 import 'lumo_board_media_catalog.dart';
 
 /// Universelle Anruf-Tafel, Schema `lumo.board.v1`.
@@ -895,7 +896,9 @@ class LumoBoardValidator {
   static void _checkText(String s, String field, int max) {
     if (s.trim().isEmpty) throw _Reject(LumoBoardIssueCode.missingField, field);
     if (s.length > max) throw _Reject(LumoBoardIssueCode.textTooLong, field);
-    if (_forbidden.hasMatch(s) || s.runes.any((r) => r < 0x20)) {
+    if (_forbidden.hasMatch(s) ||
+        s.runes.any((r) => r < 0x20) ||
+        LumoCallSafety.redirectProviderReply(s) != null) {
       throw _Reject(LumoBoardIssueCode.forbiddenContent, field);
     }
   }

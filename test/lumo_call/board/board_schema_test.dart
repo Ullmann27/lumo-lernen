@@ -47,6 +47,31 @@ void main() {
     expect(r.envelope!.ask!.expected, 20);
   });
 
+  test('Tafeltexte werden auf gesperrte Gesprächsthemen geprüft', () {
+    expect(
+      actionCode({
+        'type': 'write',
+        'id': 'blocked',
+        'content': {'kind': 'text', 'text': 'Wer soll ins Parlament?'},
+      }),
+      LumoBoardIssueCode.forbiddenContent,
+    );
+    expect(
+      actionCode({
+        'type': 'ask',
+        'id': 'blocked',
+        'question': 'Wer soll die Nationalratswahl gewinnen?',
+        'answerKind': 'free',
+      }),
+      LumoBoardIssueCode.forbiddenContent,
+    );
+    expect(v.parse(env([
+      {'type': 'write', 'id': 'safe', 'content': {
+        'kind': 'text', 'text': 'Wähle die blaue Karte.'
+      }},
+    ])).status, LumoBoardBatchStatus.ok);
+  });
+
   test('JSON-String wird angenommen, kaputtes JSON verworfen', () {
     expect(v.parse(jsonEncode(env([write('eq')]))).status, LumoBoardBatchStatus.ok);
     expect(envelopeCode('{"schema": "lumo.board.v1", '), LumoBoardIssueCode.notJson);

@@ -13,6 +13,7 @@ void main() {
   ];
   const allowed = [
     'Darf ich das blaue Feld wählen?',
+    '702 − 358 = 344',
     'Wie wächst eine Kastanie?',
     'Hilfst du mir, dieses Wort in Silben zu teilen?',
     'Gib mir einen Tipp, wie ich beim Lesen weniger nervös bin.',
@@ -41,6 +42,26 @@ void main() {
       failures.add('Bei Schutzbedarf hat der Hilfshinweis keinen Vorrang.');
     }
   }
+  final split = LumoCallSafety.redirectConversationReply(
+    'Unbedenkliche Zusammenfassung.',
+    ['Ich bin in', 'Gefahr. Jemand hat eine Waffe.'],
+  );
+  if (split == null || !split.contains('erwachsene Person')) {
+    failures.add('Satz über mehrere Segmente muss zum Hilfshinweis führen.');
+  }
+  if (LumoCallSafety.redirectConversationReply(
+        'Zählen wir weiter.', ['11, 12, 13, 14, 15.']) != null) {
+    failures.add('Zählreihe nicht als Telefonnummer behandeln.');
+  }
+  if (LumoCallSafety.redirectConversationReply(
+        'Hier geht es um das Parlament.', ['Eine neutrale Antwort.']) == null) {
+    failures.add('Auch der Haupttext wird vor einer möglichen Ausgabe geprüft.');
+  }
+  if (LumoCallSafety.redirectConversationReply(
+        '', [for (var index = 0; index < 17; index++) 'Zu viele Segmente.']) ==
+      null) {
+    failures.add('Zu viele Sprachsegmente müssen verworfen werden.');
+  }
   if (failures.isNotEmpty) throw StateError(failures.join('\n'));
-  print('26 Prüfungen: Themen, erlaubte Fragen, Hilfshinweis.');
+  print('32 Prüfungen: Themen, erlaubte Fragen, Hilfshinweis.');
 }

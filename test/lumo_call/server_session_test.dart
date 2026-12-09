@@ -342,6 +342,55 @@ void main() {
       await t.pump(const Duration(seconds: 8));
       await t.runAsync(() async { mic.dispose(); app.dispose(); });
     });
+    testWidgets('Gesperrte Server-Inhalte gelangen weder als Text noch auf die Tafel', (t) async {
+      final (app, mic) = await boot(t);
+      final api = FakeCallApi();
+      api.turnBuilder = (turnId, status) => LumoCallServerTurn(
+        turnId: turnId,
+        seq: 1,
+        reply: 'Eine sichere Zusammenfassung',
+        speech: const [
+          (cue: 0, text: 'Das Parlament.'),
+          (cue: 1, text: 'Darüber erzähle ich dir etwas.'),
+        ],
+        boardActions: const [
+          {'type': 'write', 'id': 'eq',
+           'content': {'kind': 'math', 'text': '8 + 7 = ?'}},
+        ],
+        status: status,
+      );
+      await t.pumpWidget(MaterialApp(
+        home: LumoCallScreen(
+          appState: app,
+          repository: _Settings(),
+          readVerifiedMinutes: (_) async => const Duration(minutes: 10),
+          voice: _CountingVoice(),
+          speechListener: mic,
+          serverSession: () => LumoCallServerSession(api: api,
+              deviceId: 'dev1', audience: 'adult_synthetic',
+              heartbeatEvery: const Duration(hours: 1)),
+        ),
+      ));
+      await _frames(t);
+      final start = find.byKey(const ValueKey('lumo-call-start'));
+      await t.ensureVisible(start);
+      await t.tap(start);
+      await _frames(t);
+      await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
+          'Warum ist der Himmel blau');
+      await t.testTextInput.receiveAction(TextInputAction.send);
+      await _frames(t, 3);
+      expect(api.turns, 1);
+      expect(find.textContaining('Parlament'), findsNothing);
+      expect(find.byType(LumoBoardSceneView), findsNothing);
+      expect(find.textContaining('Darüber kann ich nicht sprechen'), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 8));
+      expect(api.stops, 1, reason: 'Wegnavigation beendet den Anruf genau einmal.');
+      expect(t.takeException(), isNull);
+      await t.runAsync(() async { mic.dispose(); app.dispose(); });
+    });
+
     testWidgets('Tafel läuft sprachsynchron zu den Server-Segmenten (cue) ; Auflegen beendet die Sitzung', (t) async {
       final (app, mic) = await boot(t);
       final api = FakeCallApi();

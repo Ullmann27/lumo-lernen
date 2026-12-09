@@ -60,9 +60,28 @@ abstract final class LumoCallSafety {
     return _contentRedirect(input);
   }
 
+  /// Zweite Schranke für Antworten der Sitzungs-API. Auch Wörter am
+  /// Segmentwechsel dürfen die Inhaltsprüfung nicht umgehen.
+  static String? redirectConversationReply(
+    String reply,
+    List<String> speech,
+  ) {
+    if (reply.length > 1200 ||
+        speech.length > 16 ||
+        speech.any((line) => line.length > 300)) {
+      return _stop;
+    }
+    final joined = speech.join(' ');
+    // Der Hinweis für ein Kind in Gefahr hat Vorrang vor allen Sperrgründen.
+    final inReply = _contentRedirect(reply);
+    final inSpeech = _contentRedirect(joined);
+    if (inReply == _help || inSpeech == _help) return _help;
+    return inSpeech ?? inReply;
+  }
+
   static String? _contentRedirect(String input) {
     final text = folded(input)
-        .replaceAll(RegExp(r'[^a-z0-9@.+%-]+'), ' ')
+        .replaceAll(RegExp(r'[^a-z0-9@.,:+%=×÷−-]+'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ');
     if (_helpSignal.hasMatch(text)) return _help;
     if (_privateSignal.hasMatch(text)) return _private;

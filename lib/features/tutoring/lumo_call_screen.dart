@@ -14,6 +14,7 @@ import '../../domain/tutoring/tafel/lumo_tafel_routing.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_dialogue.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_lesson.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_safety.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_server_session.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_session.dart';
 import '../../domain/tutoring/lumo_call/lumo_call_syllable_trial.dart';
@@ -202,6 +203,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   LumoCallServerSession? _link;
   bool _connecting = false;
   bool _offerOffline = false;
+  bool _disposing = false;
 
   bool get _isSyllableTrial =>
       widget.syllableTask != null && widget.adultSyllableVerifier != null;
@@ -658,11 +660,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         final rest =
             _link == null ? await _premium?.debit(_student, _elapsed) : null;
         await _repo.addUsage(_student, _elapsed);
-        if (mounted && rest != null) {
+        if (mounted && !_disposing && rest != null) {
           setState(() => _usageFeedback = 'Testguthaben übrig: ${_mmss(rest)}');
         }
       } catch (_) {
-        if (mounted) {
+        if (mounted && !_disposing) {
           setState(
             () => _usageFeedback = 'Minuten konnten nicht gespeichert werden.',
           );
@@ -1198,6 +1200,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           gesture: LumoCallGesture.ask);
       return;
     }
+    final safeReply = LumoCallSafety.redirectConversationReply(
+      turn.reply,
+      turn.lines,
+    );
+    if (safeReply != null) {
+      // Reject the whole server turn before handing any of it to the board
+      // or synthesizer; retain the current learning state.
+      _say([safeReply], gesture: LumoCallGesture.listen);
+      return;
+    }
     // Tafel (Bot 3): geprüfte boardActions werden sprachsynchron gespielt
     // (Segment i beginnt → Aktionen mit cue ≤ i). Ungültige Lieferungen
     // lässt der Player fallen (fail-closed); gesprochen wird trotzdem mit der
@@ -1296,6 +1308,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
 
   @override
   void dispose() {
+    _disposing = true;
     WidgetsBinding.instance.removeObserver(this);
     _session.removeListener(_rebuild);
     _session.removeListener(_reportLinkPhase);
@@ -1303,6 +1316,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     final link = _link;
     if (link != null) {
       link.removeListener(_rebuild);
+      // The stop call completes the link synchronously too. Do not let its
+      // callback rebuild a screen already being removed from the tree.
+      link.onEnded = null;
       if (link.active) unawaited(link.hangUp());
       link.dispose();
     }
