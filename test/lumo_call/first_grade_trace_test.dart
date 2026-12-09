@@ -56,6 +56,20 @@ void main() {
         isFalse);
   });
 
+  test('the coaching response reflects the observed error, not a random phrase',
+      () {
+    final s = LetterTemplates.all['A']!.demoStrokes.first;
+    expect(lumoCallTraceCoaching(s, s.reversed.toList(), retries: 0).hint,
+        startsWith('Starte'));
+    expect(
+        lumoCallTraceCoaching(s, [s.first, Offset.lerp(s.first, s.last, .45)!],
+                retries: 0)
+            .hint,
+        contains('ein Stück'));
+    expect(lumoCallTraceCoaching(s, s.reversed.toList(), retries: 1).voice,
+        isNot(lumoCallTraceCoaching(s, s.reversed.toList(), retries: 0).voice));
+  });
+
   testWidgets('blank board, then Lumo demonstrates one stroke at a time',
       (t) async {
     final feedback = <LumoTraceFeedback>[];

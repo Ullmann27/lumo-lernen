@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../../app/app_theme.dart';
+import '../../theme/lumo_visual_tokens.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
@@ -736,14 +738,13 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     _session.interrupt();
   }
 
-  void _traceFeedback(LumoTraceFeedback feedback) {
+  void _traceCoaching(LumoTraceCoaching cue, bool correct, bool complete) {
     if (_traceSymbols == null || _session.ended ||
         _session.phase == LumoCallPhase.paused) return;
-    final complete = feedback == LumoTraceFeedback.complete;
-    _say([complete ? 'Super! Das hast du toll gemacht!'
-        : 'Schau noch einmal genau hin.'],
+    _say([cue.voice],
       board: const LumoCallBoard.none(),
-      gesture: complete ? LumoCallGesture.cheer : LumoCallGesture.point);
+      gesture: complete ? LumoCallGesture.cheer
+        : correct ? LumoCallGesture.explain : LumoCallGesture.think);
   }
 
   bool _startGradeOneReadAlong(String raw) {
@@ -1557,12 +1558,19 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     };
     return PopScope(
       canPop: true,
-      child: Scaffold(
-        backgroundColor: const Color(0xFF14213D),
+      child: Theme(
+        data: LumoAppTheme.light(),
+        child: Scaffold(
+        backgroundColor: LumoVisualTokens.night,
         appBar: AppBar(
-          backgroundColor: const Color(0xFF14213D),
-          foregroundColor: Colors.white,
+          backgroundColor: LumoVisualTokens.navigation,
+          foregroundColor: LumoVisualTokens.white,
           title: const Text('LUMO anrufen'),
+          bottom: const PreferredSize(
+            preferredSize: Size.fromHeight(1),
+            child: ColoredBox(color: Color(0x6653DDFD),
+              child: SizedBox(height: 1, width: double.infinity)),
+          ),
           actions: [
             if (_stage == _Stage.call)
               IconButton(
@@ -1573,6 +1581,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           ],
         ),
         body: SafeArea(child: body),
+        ),
       ),
     );
   }
@@ -1591,7 +1600,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       );
 
   static const _white = TextStyle(
-    color: Colors.white,
+    fontFamily: 'Nunito',
+    color: LumoVisualTokens.white,
     fontSize: 18,
     height: 1.4,
     fontWeight: FontWeight.w700,
@@ -1866,9 +1876,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
     return LayoutBuilder(
       builder: (context, c) {
         final wide = c.maxWidth >= 720;
-        final figure = (wide ? c.maxHeight * .52 : c.maxHeight * .24).clamp(
+        final figure = (wide ? c.maxHeight * .57 : c.maxHeight * .29).clamp(
           118.0,
-          wide ? 300.0 : 210.0,
+          wide ? 328.0 : 245.0,
         );
         final activelyTracing =
             _traceSymbols != null && phase != LumoCallPhase.paused;
@@ -1903,7 +1913,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 key: ValueKey(symbols),
                 symbols: symbols,
                 quiet: _quiet,
-                onFeedback: _traceFeedback,
+                onFeedback: (_) {},
+                onCoaching: _traceCoaching,
                 onClose: _closeTraceCoach,
                 buildLumo: (size, contact, aim, walking) => _callActor(size, aim,
                     writing: contact > .01, chalkContact: contact, traveling: walking),
@@ -2111,8 +2122,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           key: const ValueKey('lumo-call-subtitle'),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: Colors.white12,
-            borderRadius: BorderRadius.circular(16),
+            color: LumoVisualTokens.glassRow,
+            border: Border.all(color: const Color(0x6653DDFD)),
+            borderRadius: BorderRadius.circular(18),
           ),
           child: Text(_subtitle.isEmpty ? '…' : _subtitle, style: _white),
         ),

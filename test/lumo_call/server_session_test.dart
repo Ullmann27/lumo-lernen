@@ -2,6 +2,7 @@
 // synthetische Erwachsenenkonten; kein Netz, kein Kauf, keine Kinderdaten.
 
 import 'dart:typed_data';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
@@ -165,6 +166,7 @@ class _Settings extends LumoCallPolicyRepository {
 }
 
 class _CountingVoice extends Fake implements LumoVoice {
+  void Function(String)? onBundledLine;
   final adultWav = <String>[];
   Future<bool> playOriginalFoxCallWav(String text, Uint8List data,
       {double speedFactor = 1}) async {
@@ -179,7 +181,10 @@ class _CountingVoice extends Fake implements LumoVoice {
   Future<bool> speakBundledWebsiteRecording(
     String text, {
     double speedFactor = 1,
-  }) async => false;
+  }) async {
+    onBundledLine?.call(text);
+    return onBundledLine != null;
+  }
 }
 
 class _CountingMic extends LumoSpeechListener {
@@ -588,6 +593,13 @@ void main() {
       final captureDir = Platform.environment['LUMO_CHALK_CAPTURES'];
       final capture = GlobalKey();
       var captureNumber = 0;
+      final playedLines = <Map<String, Object>>[];
+      final captureVoice = _CountingVoice();
+      if (captureDir != null) {
+        captureVoice.onBundledLine = (text) {
+          playedLines.add({'frame': captureNumber, 'text': text});
+        };
+      }
       if (captureDir != null) {
         t.view.physicalSize = const Size(690, 829);
         t.view.devicePixelRatio = 1;
@@ -623,7 +635,7 @@ void main() {
             approved: true, micApproved: true, externalProcessingApproved: true,
           ),
           readVerifiedMinutes: (_) async => const Duration(minutes: 10),
-          voice: _CountingVoice(),
+          voice: captureVoice,
           speechListener: mic,
           serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
               audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
@@ -651,26 +663,34 @@ void main() {
       expect(find.textContaining('Wähle eine Zahl'), findsNothing);
       if (captureDir != null) {
         final c = find.byKey(const ValueKey('lumo-call-trace-canvas'));
-        for (final stroke in LetterTemplates.all['A']!.demoStrokes) {
+        final paths = LetterTemplates.all['A']!.demoStrokes;
+        Future<void> illustrate(List<Offset> stroke, int pause) async {
           final r = t.getRect(c);
           Offset place(Offset p) => r.center +
               (p - const Offset(50, 50)) * (r.shortestSide * .008);
           final g = await t.startGesture(place(stroke.first));
           for (var i = 1; i < stroke.length; i++) {
-            for (var sub = 1; sub <= 8; sub++) {
+            for (var sub = 1; sub <= 9; sub++) {
               await g.moveTo(place(Offset.lerp(
-                  stroke[i - 1], stroke[i], sub / 8)!));
+                  stroke[i - 1], stroke[i], sub / 9)!));
               await frames(1);
             }
           }
           await g.up();
-          await frames(23);
+          await frames(pause);
+        }
+        await illustrate(paths.first.reversed.toList(), 39);
+        expect(find.text('Starte am orangefarbenen Punkt.'), findsOneWidget);
+        for (final stroke in paths) {
+          await illustrate(stroke, 30);
         }
         expect(find.text('Fertig'), findsOneWidget);
-        await frames(22);
+        await frames(30);
         await t.tap(find.text('Fertig'));
         await frames(14);
         expect(c, findsNothing);
+        await t.runAsync(() => File('$captureDir/original-cues.json')
+            .writeAsString(jsonEncode(playedLines)));
       }
       await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
           'Wie liest man Sonne?');

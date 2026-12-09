@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
+import '../../theme/lumo_visual_tokens.dart';
 import '../writing/writing_engine.dart';
 
 enum LumoTraceFeedback { retry, complete }
@@ -87,6 +88,45 @@ LetterTemplate? _traceTemplate(String symbol) {
       description: '$symbol: Zwei Punkte gehören dazu.');
 }
 
+typedef LumoTraceCoaching = ({String hint, String voice});
+
+/// Feedback describes the child's stroke. These short spoken reactions are
+/// existing Original-Fox recordings; the exact hint stays alongside the ink.
+LumoTraceCoaching lumoCallTraceCoaching(
+    List<Offset> guide, List<Offset> attempt,
+    {required int retries}) {
+  final steady = retries >= 1;
+  if (guide.isEmpty || attempt.isEmpty) {
+    return (
+      hint: 'Probier den Strich mit mir.',
+      voice:
+          'Du schaffst das! Wir probieren es gemeinsam. Zuerst schauen wir genau hin.'
+    );
+  }
+  if ((attempt.first - guide.first).distance > 13) {
+    return (
+      hint: 'Starte am orangefarbenen Punkt.',
+      voice: steady
+          ? 'Das war schwierig. Versuchen wir es einfacher.'
+          : 'Schau mal so:'
+    );
+  }
+  if (_length(attempt) < _length(guide) * .70) {
+    return (
+      hint: 'Zeichne noch ein Stück bis zum Ende.',
+      voice: steady
+          ? 'Knapp daneben, versuchen wir es nochmal!'
+          : 'Fast! Schau nochmal.'
+    );
+  }
+  return (
+    hint: 'Bleib näher an der Spur. Ich zeig es noch mal.',
+    voice: steady
+        ? 'Das war schwierig. Versuchen wir es einfacher.'
+        : 'Schau noch einmal genau hin.'
+  );
+}
+
 /// Measure a completed stroke in the taught 100×100 coordinate space.
 /// Landmark order and local direction matter, not just bounding box.
 bool lumoCallTraceMatches(List<Offset> guideline, List<Offset> attempt) {
@@ -142,6 +182,7 @@ class LumoCallTraceCoach extends StatefulWidget {
     required this.onClose,
     this.onTracePointerActive,
     this.buildLumo,
+    this.onCoaching,
   });
 
   final List<String> symbols;
@@ -149,6 +190,8 @@ class LumoCallTraceCoach extends StatefulWidget {
   final ValueChanged<LumoTraceFeedback> onFeedback;
   final VoidCallback onClose;
   final ValueChanged<bool>? onTracePointerActive;
+  final void Function(LumoTraceCoaching cue, bool correct, bool finished)?
+      onCoaching;
   final Widget Function(
       double size, double contact, LumoBoardAim aim, bool walking)? buildLumo;
 
@@ -170,6 +213,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   static const _approachEnd = .25;
   static const _drawEnd = .81;
   var _retry = false;
+  var _tries = 0;
+  LumoTraceCoaching? _cue;
   int? _pointer;
   List<Offset> _ink = [];
   final _finished = <List<Offset>>[];
@@ -201,6 +246,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     _finished.clear();
     _ink = [];
     _retry = false;
+    _tries = 0;
+    _cue = null;
     _demonstrate();
   }
 
@@ -255,9 +302,24 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     final end = _normalize(event.localPosition, size);
     if ((end - _ink.last).distance > .4) _ink.add(end);
     final matches = lumoCallTraceMatches(_paths[_step], _ink);
+    final finalStroke = _step + 1 == _paths.length;
+    final coaching = matches
+        ? (
+            hint: finalStroke
+                ? 'Geschafft! Das ist dein ${_template.letter}.'
+                : 'Der Strich sitzt. Schau, wie es weitergeht.',
+            voice: finalStroke
+                ? (_step.isEven
+                    ? 'Super! Das hast du toll gemacht!'
+                    : 'Voll richtig!')
+                : (_step.isEven ? 'Genau richtig!' : 'Spitze, weiter so!')
+          )
+        : lumoCallTraceCoaching(_paths[_step], _ink, retries: _tries);
     _lead.stop();
     setState(() {
       _retry = !matches;
+      _cue = coaching;
+      _tries = matches ? 0 : _tries + 1;
       if (matches) {
         _finished.add(_ink);
         _step++;
@@ -265,6 +327,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
       _ink = [];
       if (!_complete) _demonstrate();
     });
+    widget.onCoaching?.call(coaching, matches, _complete);
     if (!matches) widget.onFeedback(LumoTraceFeedback.retry);
     if (_complete) widget.onFeedback(LumoTraceFeedback.complete);
   }
@@ -275,9 +338,9 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     return Positioned.fill(
       child: IgnorePointer(
         child: AnimatedBuilder(
-          animation: _lead,
+          animation: Listenable.merge([_lead, _frame]),
           builder: (_, __) {
-            final character = (size.shortestSide * .38).clamp(86.0, 156.0);
+            final character = (size.shortestSide * .53).clamp(96.0, 230.0);
             final path = _paths[math.min(_step, _paths.length - 1)];
             final inkTip =
                 _boardPoint(size, _point(path, _length(path) * _drawFraction));
@@ -300,6 +363,9 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                 : resting;
             final palm = spot + Offset(character * .70, character * .50);
             final contact = _showing ? entering * (1 - retreating) : 0.0;
+            final gaze = !_showing && _ink.isNotEmpty
+                ? _boardPoint(size, _ink.last)
+                : inkTip;
             return Stack(
               clipBehavior: Clip.hardEdge,
               children: [
@@ -308,7 +374,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                   top: spot.dy,
                   child: KeyedSubtree(
                     key: const ValueKey('lumo-call-chalk-foreground-actor'),
-                    child: build(character, contact, LumoBoardAim(palm, inkTip),
+                    child: build(character, contact, LumoBoardAim(palm, gaze),
                         _showing && (_entering || retreating > 0)),
                   ),
                 ),
@@ -333,15 +399,36 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     return DecoratedBox(
       key: const ValueKey('lumo-call-trace-coach'),
       decoration: BoxDecoration(
-        color: const Color(0xFF102947),
-        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [LumoVisualTokens.lessonPanel, LumoVisualTokens.glassDeep],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        border: Border.all(color: const Color(0x8853DDFD)),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(9, 3, 8, 8),
+                child: Text('SCHREIBTAFEL',
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      letterSpacing: 1.4,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      color: LumoVisualTokens.cyanBright,
+                    )),
+              ),
+            ),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 700),
+              constraints: BoxConstraints(
+                  maxWidth:
+                      math.min(700, MediaQuery.sizeOf(context).height * .94)),
               child: AspectRatio(
                 aspectRatio: 1.34,
                 child: LayoutBuilder(builder: (context, c) {
@@ -375,6 +462,21 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                 }),
               ),
             ),
+            if (_cue case final cue?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 7, 10, 0),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(cue.hint,
+                      key: const ValueKey('lumo-call-chalk-coaching'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          fontFamily: 'Nunito',
+                          color: LumoVisualTokens.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15)),
+                ),
+              ),
             const SizedBox(height: 8),
             Wrap(
               alignment: WrapAlignment.center,
