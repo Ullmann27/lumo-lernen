@@ -591,6 +591,13 @@ void main() {
     testWidgets('Erstklassfrage am Mikrofon öffnet die A-Schreibspur lokal', (t) async {
       final (app, mic) = await boot(t);
       final captureDir = Platform.environment['LUMO_CHALK_CAPTURES'];
+      final width = captureDir == null
+          ? 344.0
+          : double.tryParse(Platform.environment['LUMO_CHALK_CAPTURE_WIDTH'] ?? '') ?? 690.0;
+      t.view.physicalSize = Size(width, width < 400 ? 882 : 829);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
       final capture = GlobalKey();
       var captureNumber = 0;
       final playedLines = <Map<String, Object>>[];
@@ -601,10 +608,6 @@ void main() {
         };
       }
       if (captureDir != null) {
-        t.view.physicalSize = const Size(690, 829);
-        t.view.devicePixelRatio = 1;
-        addTearDown(t.view.resetPhysicalSize);
-        addTearDown(t.view.resetDevicePixelRatio);
         await t.runAsync(() async {
           await BabyTutorMesh.load();
           await loadLumoCaptureFonts();
@@ -661,8 +664,11 @@ void main() {
           find.byType(LumoCallTraceCoach));
       expect(coach.symbols, ['A']);
       expect(find.textContaining('Wähle eine Zahl'), findsNothing);
+      final c = find.byKey(const ValueKey('lumo-call-trace-canvas'));
+      expect(t.getTopLeft(c).dy, greaterThanOrEqualTo(
+          t.getBottomLeft(find.byType(AppBar)).dy),
+        reason: 'Opening the board must discard the microphone scroll offset.');
       if (captureDir != null) {
-        final c = find.byKey(const ValueKey('lumo-call-trace-canvas'));
         final paths = LetterTemplates.all['A']!.demoStrokes;
         Future<void> illustrate(List<Offset> stroke, int pause) async {
           final r = t.getRect(c);

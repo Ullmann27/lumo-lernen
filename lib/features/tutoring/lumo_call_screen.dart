@@ -716,6 +716,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   }
 
   void _openTraceCoach(List<String> symbols) {
+    // When a typed prompt opens the child-input canvas, stop reserving
+    // space for the keyboard. Starting from the mic is unaffected.
+    FocusManager.instance.primaryFocus?.unfocus();
     _interrupt();
     _endTafel();
     _lesson = null;
@@ -2092,6 +2095,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 ],
               )
             : SingleChildScrollView(
+                // Don't reuse the scroll position of the mic or text box
+                // for a newly opened board. On narrow screens that position
+                // can leave the stylus and first stroke under the app bar.
+                key: ValueKey(activelyTracing
+                    ? 'lumo-call-scroll-tracing'
+                    : 'lumo-call-scroll-conversation'),
                 physics: _tracePointerDown && phase != LumoCallPhase.paused
                     ? const NeverScrollableScrollPhysics() : null,
                 padding: const EdgeInsets.all(12),
