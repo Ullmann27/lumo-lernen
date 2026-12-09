@@ -11,6 +11,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_answer_crystal.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
+import '../../../widgets/holo/lumo_holo.dart';
 import '../lumo_task_entrance.dart';
 import '../widgets/data_chart_workbench.dart';
 import '../widgets/interactive_task_workspace.dart';
@@ -114,6 +115,8 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   (String, String)? _otherHelp;
   bool _workspaceHelpUsed = false;
   bool _marbleOpen = false;
+  // Zählt richtige Antworten dieser Fläche; löst nur den Lichtimpuls aus.
+  int _holoBurst = 0;
   String? _workspaceExplanation;
   String? _workspaceKind;
   Map<String, Object?> _workspaceState = const {};
@@ -189,13 +192,17 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
             widget.feedback!,
             const SizedBox(height: 12),
           ],
-          WritingTaskRenderer(
-            task: task,
-            presentPrompt: _enterPrompt,
-            showLanguageExample: widget.allowRetry,
+          LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
             reduceMotion: widget.reduceMotion,
-            onSubmitted: widget.onWritingSubmitted,
-            speak: widget.onWritingPraise,
+            child: WritingTaskRenderer(
+              task: task,
+              presentPrompt: _enterPrompt,
+              showLanguageExample: widget.allowRetry,
+              reduceMotion: widget.reduceMotion,
+              onSubmitted: widget.onWritingSubmitted,
+              speak: widget.onWritingPraise,
+            ),
           ),
         ],
       );
@@ -214,11 +221,15 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
             widget.feedback!,
             const SizedBox(height: 12),
           ],
-          ShapeTraceTaskRenderer(
-            task: task,
-            presentPrompt: _enterPrompt,
-            onSubmitted: widget.onShapeTraced,
-            allowRetry: widget.allowRetry,
+          LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
+            reduceMotion: widget.reduceMotion,
+            child: ShapeTraceTaskRenderer(
+              task: task,
+              presentPrompt: _enterPrompt,
+              onSubmitted: widget.onShapeTraced,
+              allowRetry: widget.allowRetry,
+            ),
           ),
         ],
       );
@@ -245,7 +256,15 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         // borderRadius + uniform border.
         LumoStageTarget(
           id: 'learning-task',
-          child: _enterPrompt(Container(
+          child: _enterPrompt(LumoHoloStage(
+            key: const ValueKey('task-holo-stage'),
+            accent: subjectAccent,
+            flyInId: task.taskInstanceId,
+            burstSerial: _holoBurst,
+            reduceMotion: widget.reduceMotion,
+            // Nur im Lernbildschirm: Die Seite gleitet zur neuen Aufgabe.
+            focus: widget.animatePrompt,
+            child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
@@ -361,13 +380,17 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                 ),
               ),
             ),
-          )),
+          ))),
         ),
         const SizedBox(height: 12),
         LumoStageTarget(
           id: 'task-workspace',
           kind: LumoStageRegionKind.obstacle,
-          child: dataChart != null
+          child: LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
+            index: 1,
+            reduceMotion: widget.reduceMotion,
+            child: dataChart != null
               ? DataChartObservations(exercise: dataChart)
               : widget.allowRetry
               ? InteractiveTaskWorkspace(
@@ -394,6 +417,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                   onInteraction: _workspaceChanged,
                 )
               : _AdaptiveVisual(task: task, picked: _picked, solved: _solved),
+          ),
         ),
       ],
     );
@@ -648,6 +672,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
     setState(() {
       if (correct) {
         _picked = answer;
+        _holoBurst++;
       } else if (!widget.guided) {
         _wrongAnswers.add(answerKey);
       }
@@ -883,7 +908,11 @@ class _OptionGrid extends StatelessWidget {
                 option.label.length <= 14;
             return SizedBox(
               width: itemWidth,
-              child: crystalAnswer
+              child: LumoHoloFlyIn(
+                flyInId: task.taskInstanceId,
+                index: 2 + task.options.indexOf(option),
+                reduceMotion: reduceMotion,
+                child: crystalAnswer
                   ? LumoAnswerCrystal(
                       buttonKey: ValueKey('math-crystal-${option.label}'),
                       label: option.label,
@@ -909,6 +938,7 @@ class _OptionGrid extends StatelessWidget {
                       reduceMotion: reduceMotion,
                       onTap: () => onPick(option),
                     ),
+              ),
             );
           }).toList(),
         );
