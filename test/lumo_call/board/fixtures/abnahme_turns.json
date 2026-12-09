@@ -327,6 +327,267 @@
     ]
   },
   {
+    "case": "Bruch: Drei Viertel",
+    "turns": [
+      {
+        "child": "Was sind drei Viertel?",
+        "speech": [
+          "Der Nenner ist die Zahl unten.",
+          "Ich teile ein Ganzes in gleich große Stücke.",
+          "Wie viele gleich große Teile hat das Ganze?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Ein Ganzes teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-all",
+              "question": "Wie viele gleich große Teile hat das Ganze?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Der Nenner ist die Zahl unten.",
+          "Zähl alle gleich großen Teile. Die blauen und die hellen zählen.",
+          "Wie viele gleich große Teile hat das Ganze?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Ein Ganzes teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-all",
+              "question": "Wie viele gleich große Teile hat das Ganze?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Oben steht der Zähler. Er sagt, wie viele Teile wir nehmen.",
+          "Wie viele Teile sind blau?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Markierte Teile zählen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "part": 2,
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-blue",
+              "question": "Wie viele Teile sind blau?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Jetzt probierst du ein zweites Beispiel.",
+          "Wie viele der 4 Teile sind jetzt blau?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Jetzt probierst du es",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "2 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 2,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-own",
+              "question": "Wie viele der 4 Teile sind jetzt blau?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Genau richtig!",
+          "Unten zählst du alle Teile. Oben zählst du nur die blauen."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "bruchband",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
     "case": "5×4 mit Gruppen",
     "turns": [
       {
@@ -1377,15 +1638,48 @@
         "finished": false
       },
       {
-        "child": "Wasser und Wärme",
+        "child": "nur Wasser",
         "speech": [
-          "Ja! Wasser, Wärme und Luft braucht jeder Samen zum Keimen.",
-          "Was kommt zuerst aus dem Samen heraus?"
+          "Wasser stimmt. Was gibt dem Samen im Frühling noch den richtigen Start?",
+          "Was braucht er also?"
         ],
         "board": {
           "schema": "lumo.board.v1",
           "turnId": "off-4",
           "seq": 4,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "pic",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-need",
+              "question": "Was braucht ein Samen zum Keimen?",
+              "answerKind": "choice",
+              "choices": [
+                "Wasser und Wärme",
+                "Nur Dunkelheit",
+                "Zucker"
+              ],
+              "expected": "Wasser und Wärme",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Wasser und Wärme",
+        "speech": [
+          "Ja! Die meisten Samen brauchen Wasser, Luft und eine passende Temperatur.",
+          "Was kommt zuerst aus dem Samen heraus?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
           "actions": [
             {
               "type": "step",
@@ -1440,8 +1734,8 @@
         ],
         "board": {
           "schema": "lumo.board.v1",
-          "turnId": "off-5",
-          "seq": 5,
+          "turnId": "off-6",
+          "seq": 6,
           "actions": [
             {
               "type": "step",
@@ -1486,8 +1780,8 @@
         ],
         "board": {
           "schema": "lumo.board.v1",
-          "turnId": "off-6",
-          "seq": 6,
+          "turnId": "off-7",
+          "seq": 7,
           "actions": [
             {
               "type": "arrow",

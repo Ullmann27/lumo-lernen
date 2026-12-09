@@ -272,10 +272,40 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
         LumoBoardProcess(:final steps) => _process(id, steps),
         LumoBoardColumn() => _tafel(id).column(c),
         LumoBoardTimesRow() => _tafel(id).timesRow(c),
+        LumoBoardArray(:final rows, :final split) when id == 'bruchband' =>
+          _fractionBand(id, rows, split ?? 0),
         LumoBoardArray(:final color) =>
           _tafel(id).array(c, LumoBoardSceneView.colors[color]!),
         LumoBoardWords() => _tafel(id).words(c),
       };
+
+  Widget _fractionBand(String id, int total, int chosen) => Semantics(
+    label: '$chosen von $total gleich großen Teilen markiert',
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text('$chosen', style: const TextStyle(
+            color: Color(0xFF75D6FF), fontSize: 24, fontWeight: FontWeight.w900)),
+        Container(width: 31, height: 2, color: Colors.white70),
+        Text('$total', style: const TextStyle(
+            color: Colors.white, fontSize: 24, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 8),
+        Row(mainAxisSize: MainAxisSize.min, children: [
+        for (var i = 0; i < total; i++)
+          _target(id, i, Container(
+              key: ValueKey('lumo-bruchband-$i'),
+              height: 45, width: 35,
+              decoration: BoxDecoration(
+                color: _partMark(id, i) ??
+                    (i < chosen ? const Color(0xFF237BE5) : const Color(0xFFE3F1FC)),
+                border: Border.all(color: _pointed(id, i)
+                    ? const Color(0xFFFFCC54) : const Color(0xFF1F548C), width: 1.4),
+              ),
+          )),
+        ]),
+      ]),
+    ),
+  );
 
   LumoBoardTafelTeile _tafel(String id) => LumoBoardTafelTeile(
         id: id,

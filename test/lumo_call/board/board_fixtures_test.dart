@@ -34,13 +34,14 @@ Map<String, Object?> _case(String name, String question, List<Object> steps) {
 
 List<Map<String, Object?>> buildFixtures() => [
       _case('8+7 mit Zerlegung', '8 + 7', [3, 7, 2, 14, 15, 15]),
+      _case('Bruch: Drei Viertel', 'Was sind drei Viertel?', [3, 4, 3, 2]),
       _case('5×4 mit Gruppen', '5 × 4', [9, 16]),
       _case('18÷3 mit Verteilung', '18 ÷ 3', [15, 6]),
       _case('unbekanntes Rechenbeispiel 34+27', '34 + 27', [51, 61]),
       _case('unbekanntes Rechenbeispiel 17÷3 mit Rest', '17 ÷ 3', [5]),
       _case('falsch getrennte Silbe', 'Wie trennt man Tomate?', ['Tom-a-te', 3]),
       _case('Wie wächst eine Pflanze? + Kastanie', 'Wie wächst eine Pflanze?',
-          ['!Ist eine Kastanie auch ein Samen?', true, 'Wasser und Wärme', 'Die Wurzel', 'Frucht mit Samen']),
+          ['!Ist eine Kastanie auch ein Samen?', true, '!nur Wasser', 'Wasser und Wärme', 'Die Wurzel', 'Frucht mit Samen']),
       _case('Welche Bäume tragen Früchte? (unklar → Alltag → Botanik)', 'Welche Bäume tragen Früchte?',
           ['!weiß nicht', 'Obst zum Essen', true, false]),
       // Tafel-Nachhilfe (8.12.2026): neue Inhalte column, timesRow, array, words.

@@ -29,6 +29,7 @@ enum LumoBoardTopic {
   subtraction,
   multiplication,
   division,
+  fraction,
   outOfRange,
   syllables,
   plantGrowth,
@@ -227,7 +228,7 @@ class LumoBoardTutor {
     'right', 'rule', 'proc', 'pic', 'need', 'kastanie', 'kcard', 'frucht',
     'obst', 'baum', 'bluete', 'nadel', 'note', 'result', 'skip', 'hint',
     'col', 'reihe', 'feld', 'satz', 'frage', 'bsp', 'teil', 'zahlen', 'rest',
-    'probe', 'merk', 'quot',
+    'probe', 'merk', 'quot', 'bruchband',
   };
 
   static final _arith =
@@ -238,6 +239,13 @@ class LumoBoardTutor {
     _wrong = 0;
     _resume = null;
     final q = question.trim();
+    final fraction = lumoProperFractionQuestion(q);
+    if (fraction != null) {
+      _a = fraction.$1;
+      _b = fraction.$2;
+      _topic = LumoBoardTopic.fraction;
+      return _fractionDenominator();
+    }
     final m = _arith.firstMatch(q.replaceFirst(RegExp(r'^(was ist|wie viel ist|rechne)\s*', caseSensitive: false), ''));
     if (m != null) {
       final a = int.parse(m.group(1)!), b = int.parse(m.group(3)!);
@@ -285,6 +293,75 @@ class LumoBoardTutor {
       B.ask('q-topic', 'Worum geht es?', 'choice',
           choices: ['Rechnen', 'Wörter', 'Natur'], cue: 1),
     ]);
+  }
+
+  LumoBoardTurn _fractionDenominator({bool retry = false}) {
+    final speech = [
+      'Der Nenner ist die Zahl unten.',
+      retry
+          ? 'Zähl alle gleich großen Teile. Die blauen und die hellen zählen.'
+          : 'Ich teile ein Ganzes in gleich große Stücke.',
+      'Wie viele gleich große Teile hat das Ganze?'
+    ];
+    return _turn(speech, [
+      B.step(1, 3, title: 'Ein Ganzes teilen', clear: true),
+      B.write('eq', B.card('$_a von $_b'), slot: 'title'),
+      B.write('bruchband', B.array(_b, 1, split: _a), slot: 'work', cue: 1),
+      B.point('bruchband', cue: 1),
+      B.ask('q-fraction-all', speech.last, 'number', expected: _b, cue: 2),
+    ]);
+  }
+
+  LumoBoardTurn _fractionNumerator({bool retry = false}) {
+    final speech = [
+      retry
+          ? 'Du hast alle Teile gezählt. Diesmal zähl nur die blauen Teile.'
+          : 'Oben steht der Zähler. Er sagt, wie viele Teile wir nehmen.',
+      'Wie viele Teile sind blau?'
+    ];
+    return _turn(speech, [
+      B.step(2, 3, title: 'Markierte Teile zählen', clear: true),
+      B.write('eq', B.card('$_a von $_b'), slot: 'title'),
+      B.write('bruchband', B.array(_b, 1, split: _a), slot: 'work'),
+      B.point('bruchband', part: _a - 1),
+      B.ask('q-fraction-blue', speech.last, 'number', expected: _a, cue: 1),
+    ]);
+  }
+
+  int get _fractionTransferCount => _b == 2 ? 1 : _a == 1 ? 2 : _a - 1;
+
+  LumoBoardTurn _fractionTransfer({bool retry = false}) {
+    final n = _fractionTransferCount;
+    final speech = [
+      if (retry)
+        'Unten bleiben $_b Teile. Du zählst nur, wie viele davon jetzt blau sind.'
+      else
+        'Jetzt probierst du ein zweites Beispiel.',
+      'Wie viele der $_b Teile sind jetzt blau?'
+    ];
+    return _turn(speech, [
+      B.step(3, 3, title: 'Jetzt probierst du es', clear: true),
+      B.write('eq', B.card('$n von $_b'), slot: 'title'),
+      B.write('bruchband', B.array(_b, 1, split: n), slot: 'work', cue: 1),
+      B.ask('q-fraction-own', speech.last, 'number', expected: n, cue: 1),
+    ]);
+  }
+
+  LumoBoardTurn _fractionAnswer(LumoBoardAnswer answer) {
+    final got = lumoParseChildNumber(answer.value);
+    return switch (answer.questionId) {
+      'q-fraction-all' => got == _b
+          ? _fractionNumerator() : _fractionDenominator(retry: true),
+      'q-fraction-blue' => got == _a
+          ? _fractionTransfer() : _fractionNumerator(retry: true),
+      'q-fraction-own' when got == _fractionTransferCount => _turn([
+        'Genau richtig!', 'Unten zählst du alle Teile. Oben zählst du nur die blauen.'
+      ], [
+        B.highlight('bruchband', color: 'green', part: _fractionTransferCount - 1),
+      ], finished: true),
+      'q-fraction-own' => _fractionTransfer(retry: true),
+      _ => _fractionDenominator(),
+    };
   }
 
   // ------------------------------------------------------------ Rechnen
@@ -827,9 +904,14 @@ class LumoBoardTutor {
     final v = '${answer.value}'.toLowerCase();
     switch (answer.questionId) {
       case 'q-need':
-        if (v.contains('wasser') || v.contains('wärme') || v.contains('warm')) {
+        final water = v.contains('wasser') && !v.contains('ohne wasser') &&
+            !v.contains('kein wasser');
+        final heat = (v.contains('wärme') || v.contains('warm')) &&
+            !v.contains('ohne wärme') && !v.contains('keine wärme') &&
+            !v.contains('nicht warm');
+        if (water && heat && !v.contains('nur wasser')) {
           return _turn([
-            'Ja! Wasser, Wärme und Luft braucht jeder Samen zum Keimen.',
+            'Ja! Die meisten Samen brauchen Wasser, Luft und eine passende Temperatur.',
             'Was kommt zuerst aus dem Samen heraus?'
           ], [
             B.step(2, 3, title: 'Keimen'),
@@ -842,7 +924,11 @@ class LumoBoardTutor {
         }
         _wrong++;
         return _turn([
-          v.contains('dunkel')
+          water && !heat
+              ? 'Wasser stimmt. Was gibt dem Samen im Frühling noch den richtigen Start?'
+              : heat && !water
+                  ? 'Wärme stimmt. Womit befeuchten wir die Erde?'
+                  : v.contains('dunkel')
               ? 'Manche Samen keimen im Dunkeln. Aber ohne Wasser keimt kein Samen.'
               : v.contains('zucker')
                   ? 'Zucker braucht der Samen nicht. Seine Nahrung hat er schon in sich.'
@@ -918,6 +1004,14 @@ class LumoBoardTutor {
     final lower = utterance.toLowerCase();
     if (lower.contains('kastanie')) {
       return _chestnut(resumeAfter: _pendingAsk != null);
+    }
+    if (_pendingAsk != null && _topic == LumoBoardTopic.fraction &&
+        _wantsHelp(lower) && lumoParseChildNumber(lower) == null) {
+      return switch (_pendingAsk) {
+        'q-fraction-blue' => _fractionNumerator(retry: true),
+        'q-fraction-own' => _fractionTransfer(retry: true),
+        _ => _fractionDenominator(retry: true),
+      };
     }
     if (_pendingAsk != null) {
       final hilfe = _tafelHilfe(utterance);
@@ -1120,12 +1214,39 @@ class LumoBoardTutor {
       LumoBoardTopic.multiplication ||
       LumoBoardTopic.division =>
         _arithmeticAnswer(answer),
+      LumoBoardTopic.fraction => _fractionAnswer(answer),
       LumoBoardTopic.syllables => _syllableAnswer(answer),
       LumoBoardTopic.plantGrowth || LumoBoardTopic.chestnut => _plantAnswer(answer),
       LumoBoardTopic.fruitTrees => _treeAnswer(answer),
       _ => start('${answer.value}'),
     };
   }
+}
+
+/// A clearly stated proper fraction, separate from ordinary division.
+(int, int)? lumoProperFractionQuestion(String question) {
+  final q = question.toLowerCase();
+  if (q.length > 180) return null;
+  final numeric = RegExp(r'\b(\d{1,2})\s*/\s*(\d{1,2})\b').allMatches(q).toList();
+  if (numeric.length > 1 || RegExp(r'[+×*÷=]|\d\s*[-−]\s*\d').hasMatch(q)) return null;
+  int? a, b;
+  if (numeric.length == 1) {
+    final m = numeric.single;
+    a = int.parse(m[1]!);
+    b = int.parse(m[2]!);
+  } else {
+    final word = RegExp(
+      r'\b(ein(?:e|s)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun)\s+(halb(?:e|es)?|drittel|viertel|fünftel|sechstel|siebtel|achtel|neuntel|zehntel)\b',
+    ).firstMatch(q);
+    if (word == null || RegExp(r'stunden?|uhr|minuten?|kilometer').hasMatch(q)) return null;
+    a = word[1]!.startsWith('ein') ? 1 : lumoParseChildNumber(word[1]);
+    b = word[2]!.startsWith('halb') ? 2 : const {
+      'drittel': 3, 'viertel': 4, 'fünftel': 5, 'sechstel': 6,
+      'siebtel': 7, 'achtel': 8, 'neuntel': 9, 'zehntel': 10,
+    }[word[2]];
+  }
+  if (a == null || b == null || a < 1 || a >= b || b > 10) return null;
+  return (a, b);
 }
 
 /// Bequemer Helfer für Bot 2/Tests: Turn sofort komplett auf eine Szene

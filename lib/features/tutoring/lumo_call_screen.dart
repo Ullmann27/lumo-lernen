@@ -1168,6 +1168,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         _openTraceCoach(trace);
         return;
       }
+      if (lumoProperFractionQuestion(raw) != null && _startTafel(raw)) {
+        _pendingClarification = null;
+        _lesson = null;
+        return;
+      }
       if (_startGradeOneReadAlong(raw)) return;
       if (_traceSymbols != null && const {
         LumoCallIntentKind.unknown,
@@ -1178,6 +1183,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       }
     }
 
+    if (_tafelTutor?.topic == LumoBoardTopic.fraction &&
+        _tafelTutor?.pendingQuestionId != null &&
+        const {LumoCallIntentKind.answer, LumoCallIntentKind.unknown,
+          LumoCallIntentKind.unclear, LumoCallIntentKind.different,
+          LumoCallIntentKind.checkClaim}.contains(intent.kind)) {
+      _pendingClarification = null;
+      _showTafel(_tafelTutor!.childSays(raw));
+      return;
+    }
     if (_tafelTutor?.pendingQuestionId == 'q-read-along' &&
         const {
           LumoCallIntentKind.answer,
