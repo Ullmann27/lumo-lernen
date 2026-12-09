@@ -176,3 +176,38 @@ test('Diagnose meldet nur feste Kategorien bei kaputter oder unsicherer Antwort'
     assert.deepEqual(events,[expected]);
   }
 });
+
+test('GPT-4.1 mini uses strict semantic cards, not free-form renderer commands', async () => {
+  const cases=[
+    [{kind:'words',parts:['Der','blaue','Fuchs','malt'],tags:['artikel','adjektiv','nomen','praedikat']},3,'write'],
+    [{kind:'tens',tens:1,ones:5},null,'write'],
+    [{kind:'graphic',mediaId:'sachkunde.pflanze.keimung'},null,'showGraphic'],
+  ];
+  for (const [card,part,type] of cases) {
+    const provider=adapter(async (_url,opts)=>{
+      const {response_format:r}=JSON.parse(opts.body);
+      assert.equal(r.type,'json_schema'); assert.equal(r.json_schema.strict,true);
+      assert.equal(r.json_schema.schema.additionalProperties,false);
+      assert.equal(r.json_schema.schema.properties.panels.items.anyOf.some(x=>x.properties.kind.enum[0]===card.kind),true);
+      return wrap({lines:['Schau einmal genau hin.'],question:'Was fällt dir auf?',
+        panels:[card], focus:{panel:0,part}});
+    },{model:'gpt-4.1-mini'});
+    const {providerSessionId}=await open(provider);
+    const r=await turn(provider,providerSessionId,'Kannst du mir das zeigen?');
+    assert.equal(r.boardActions[0].type,type);
+    assert.deepEqual(r.boardActions[1], {type:'pointAt',target:'panel_0',cue:0,...(part===null?{}:{part})});
+    assert.equal(r.speech.at(-1).text,'Was fällt dir auf?');
+  }
+});
+test('strukturierte Tafel filtert fremde Inhalte und zeigt nicht auf ein erfundenes Wort', async () => {
+  const events=[];
+  const provider=adapter(async()=>wrap({lines:['Schau dir den Satz an.'],question:'Welche Wörter siehst du?',
+    panels:[{kind:'graphic',mediaId:'sachkunde.nicht.freigegeben'},
+      {kind:'words',parts:['Der','Fuchs'],tags:['artikel','nomen']}],
+    focus:{panel:1,part:25}}),{model:'gpt-4.1-mini',onDiagnostic:code=>events.push(code)});
+  const {providerSessionId}=await open(provider);
+  const r=await turn(provider,providerSessionId,'Zeigst du mir den Satz?');
+  assert.equal(r.boardActions[0].id,'panel_1');
+  assert.deepEqual(r.boardActions[1],{type:'pointAt',target:'panel_1',cue:0});
+  assert.deepEqual(events,['board_filtered']);
+});
