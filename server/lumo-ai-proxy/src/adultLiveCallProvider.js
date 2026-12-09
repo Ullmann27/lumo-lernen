@@ -46,26 +46,39 @@ function safeBoard(action) {
   });
 }
 
-function cleanAnswer(value) {
-  const invalid = () => { throw new Error('adult_live_invalid_reply'); };
+class AdultReplyError extends Error {
+  constructor(category) {
+    super('adult_live_invalid_reply');
+    this.category = category;
+  }
+}
+
+function cleanAnswer(value, diagnostic) {
+  const invalid = category => { throw new AdultReplyError(category); };
   if (!value || Array.isArray(value) || typeof value !== 'object' ||
-      Object.keys(value).some(k => k !== 'speech' && k !== 'boardActions') ||
-      !Array.isArray(value.speech) || value.speech.length < 1 ||
-      value.speech.length > maxSegments || !Array.isArray(value.boardActions) ||
-      value.boardActions.length > 12) invalid();
+      Object.keys(value).some(k => k !== 'speech' && k !== 'boardActions')) invalid('reply_shape');
+  if (!Array.isArray(value.speech) || value.speech.length < 1 ||
+      value.speech.length > maxSegments) invalid('speech_shape');
   const speech = value.speech.map((line, i) => {
     if (!line || typeof line !== 'object' || Object.keys(line).length !== 2 ||
         line.cue !== i || typeof line.text !== 'string' || !line.text.trim() ||
-        line.text.length > maxSegmentChars || /[<>\u0000-\u001f]/u.test(line.text) ||
-        safety(line.text)) invalid();
+        line.text.length > maxSegmentChars || /[<>\u0000-\u001f]/u.test(line.text)) invalid('speech_shape');
+    if (safety(line.text)) invalid('speech_unsafe');
     return {cue: i, text: line.text.trim()};
   });
-  const result = value.boardActions.length
-    ? validateBoardActions(value.boardActions)
-    : {actions: [], issues: []};
-  if (result.issues.length || result.actions.length !== value.boardActions.length ||
-      result.actions.some(action => (action.cue ?? 0) >= speech.length || !safeBoard(action))) invalid();
-  return {reply: speech.map(x => x.text).join(' '), speech, boardActions: result.actions};
+  // Board commands are optional and cannot invalidate independently safe speech.
+  // Remove unsafe/out-of-sync commands before validating IDs and dependencies.
+  const raw = value.boardActions;
+  let boardActions = [];
+  if (Array.isArray(raw) && raw.length <= 12) {
+    const candidates = raw.filter(action => action && typeof action === 'object' &&
+      !Array.isArray(action) && (action.cue == null ||
+        (Number.isInteger(action.cue) && action.cue >= 0 && action.cue < speech.length)) &&
+      safeBoard(action));
+    boardActions = candidates.length ? validateBoardActions(candidates).actions : [];
+  }
+  if (!Array.isArray(raw) || boardActions.length !== raw.length) diagnostic('board_filtered');
+  return {reply: speech.map(x => x.text).join(' '), speech, boardActions};
 }
 
 async function smallJson(response, signal) {
@@ -84,7 +97,7 @@ async function smallJson(response, signal) {
       done = part.done;
       if (done) break;
       size += part.value.byteLength;
-      if (size > maxBodyBytes) throw new Error('adult_live_invalid_reply');
+      if (size > maxBodyBytes) throw new AdultReplyError('reply_too_large');
       input.push(part.value);
     }
     return JSON.parse(Buffer.concat(input, size).toString('utf8'));
@@ -95,7 +108,7 @@ async function smallJson(response, signal) {
 }
 
 export function createAdultLiveCallProvider({
-  apiKey, model, fetchImpl = globalThis.fetch, timeoutMs = 12_000, requestBudget = 24,
+  apiKey, model, fetchImpl = globalThis.fetch, timeoutMs = 12_000, requestBudget = 24, onDiagnostic,
 } = {}) {
   if (typeof apiKey !== 'string' || apiKey.length < 20 || /\s/.test(apiKey) ||
       typeof model !== 'string' || !/^gpt-[a-zA-Z0-9._-]{1,60}$/.test(model) ||
@@ -104,6 +117,9 @@ export function createAdultLiveCallProvider({
       !Number.isInteger(requestBudget) || requestBudget < 1 || requestBudget > 100) {
     throw new TypeError('adult_live_not_configured');
   }
+  const diagnostic = category => {
+    try { onDiagnostic?.(category); } catch { /* diagnostics never affect tutoring */ }
+  };
   const active = new Map();
   let requestsRemaining = requestBudget;
   return {
@@ -162,18 +178,28 @@ export function createAdultLiveCallProvider({
         })]);
         controller.signal.throwIfAborted();
         const choice = response?.choices?.[0];
-        if (choice?.finish_reason !== 'stop' || typeof choice.message?.content !== 'string' ||
-            choice.message.refusal) throw new Error('adult_live_invalid_reply');
-        const result = cleanAnswer(JSON.parse(choice.message.content));
+        if (choice?.message?.refusal || choice?.finish_reason === 'content_filter') {
+          throw new AdultReplyError('reply_refused');
+        }
+        if (choice?.finish_reason === 'length') throw new AdultReplyError('reply_incomplete');
+        if (choice?.finish_reason !== 'stop' || typeof choice.message?.content !== 'string') {
+          throw new AdultReplyError('reply_shape');
+        }
+        const result = cleanAnswer(JSON.parse(choice.message.content), diagnostic);
         session.history.push({role: 'user', content: input}, {role: 'assistant', content: result.reply});
         session.history = session.history.slice(-historyMessages);
         return result;
       } catch (error) {
         // Do not surface arbitrary fetch, provider, or JSON errors (may contain input).
-        if (controller.signal.aborted) throw new Error('adult_live_cancelled');
-        if (error?.message === 'adult_live_invalid_reply' || error instanceof SyntaxError) {
+        if (controller.signal.aborted) {
+          diagnostic(signal?.aborted ? 'session_cancelled' : 'provider_timeout');
+          throw new Error('adult_live_cancelled');
+        }
+        if (error instanceof AdultReplyError || error instanceof SyntaxError) {
+          diagnostic(error instanceof AdultReplyError ? error.category : 'reply_json');
           throw new Error('adult_live_invalid_reply');
         }
+        diagnostic('provider_unavailable');
         throw new Error('adult_live_provider_unavailable');
       } finally {
         clearTimeout(timer);

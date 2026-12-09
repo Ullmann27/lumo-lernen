@@ -49,9 +49,6 @@ test('Inhaltssperre vor Netz, einschließlich privater Kontaktdaten', async () =
 
 test('Keine ungültigen oder unsicheren Antworten bis zur Tafel oder Stimme', async () => {
   const variants = [
-    {...example, boardActions: [...example.boardActions, {type: 'pointAt', target: 'missing', cue: 1}]},
-    {...example, boardActions: [{type: 'write', id: 'x', cue: 8, content: {kind: 'text', text: 'Fuchs'}}]},
-    {...example, boardActions: [{type: 'write', id: 'x', cue: 0, content: {kind: 'text', text: 'Politik im Parlament'}}]},
     {...example, speech: [{cue: 0, text: 'Wie lautet dein Passwort?'}]},
     {...example, speech: [{cue: 2, text: 'Nächster Versuch.'}]},
   ];
@@ -128,4 +125,54 @@ test('Beispiel für die Tafel verwendet nur die Platzwerte, die die App versteht
   assert.equal(result.boardActions[1].part,3);
   assert.match(result.reply,/\?$/);
   await provider.stop({providerSessionId});
+});
+
+test('ein falscher Tafelbefehl unterbricht weder die sichere Stimme noch das Zeigen', async () => {
+  const events = [];
+  const boardActions = [
+    {type:'write',id:'satz',slot:'main',cue:0,content:{kind:'words',
+      parts:['Der','blaue','Fuchs','malt'],tags:['artikel','adjektiv','nomen','praedikat']}},
+    {type:'pointAt',target:'satz',cue:0,part:3},
+    {type:'showGraphic',id:'bad',cue:0,mediaId:'https://example.invalid/unerlaubt'},
+    {type:'pointAt',target:'bad',cue:0},
+    {type:'write',id:'bad_cue',cue:8,content:{kind:'text',text:'Fuchs'}},
+    {type:'write',id:'bad_topic',cue:0,content:{kind:'text',text:'Politik im Parlament'}},
+  ];
+  const provider = adapter(async () => wrap({
+    speech:[{cue:0,text:'Was tut der Fuchs?'}],boardActions,
+  }), {onDiagnostic: code => events.push(code)});
+  const {providerSessionId} = await open(provider);
+  const r = await turn(provider,providerSessionId,'Was ist das Prädikat?');
+  assert.equal(r.reply,'Was tut der Fuchs?');
+  assert.deepEqual(r.boardActions,boardActions.slice(0,2));
+  assert.deepEqual(events,['board_filtered']);
+});
+
+test('eine fehlende Tafel lässt eine gültige Sprachantwort zu, ohne etwas zu erfinden', async () => {
+  const events=[];
+  const provider=adapter(async()=>wrap({speech:[{cue:0,text:'Was tut der Fuchs?'}]}),
+    {onDiagnostic: code=>events.push(code)});
+  const {providerSessionId}=await open(provider);
+  const r=await turn(provider,providerSessionId,'Hallo Lumo!');
+  assert.equal(r.reply,'Was tut der Fuchs?');
+  assert.deepEqual(r.boardActions,[]);
+  assert.deepEqual(events,['board_filtered']);
+});
+
+test('Diagnose meldet nur feste Kategorien bei kaputter oder unsicherer Antwort', async () => {
+  for (const [response, expected] of [
+    [{choices:[{finish_reason:'length',message:{content:'privater Text'}}]},'reply_incomplete'],
+    [{choices:[{finish_reason:'stop',message:{refusal:'private Begründung'}}]},'reply_refused'],
+    [{choices:[{finish_reason:'stop',message:{content:'kaputtes JSON mit privatem Text'}}]},'reply_json'],
+    [{choices:[{finish_reason:'stop',message:{content:JSON.stringify({
+      speech:[{cue:0,text:'Wie lautet dein Passwort?'}],boardActions:[],
+    })}}]},'speech_unsafe'],
+  ]) {
+    const events=[];
+    const provider=adapter(async()=>Response.json(response),
+      {onDiagnostic: code=>events.push(code)});
+    const {providerSessionId}=await open(provider);
+    await assert.rejects(()=>turn(provider,providerSessionId,'Was ist eine Eiche?'),/adult_live_invalid_reply/);
+    assert.deepEqual(events,[expected]);
+  }
 });
