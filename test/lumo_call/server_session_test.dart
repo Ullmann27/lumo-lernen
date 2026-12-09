@@ -2,6 +2,12 @@
 // synthetische Erwachsenenkonten; kein Netz, kein Kauf, keine Kinderdaten.
 
 import 'dart:typed_data';
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
+import 'package:lumo_lernen/widgets/baby_tutor/baby_tutor_mesh.dart';
+import 'package:lumo_lernen/features/writing/writing_engine.dart';
+import '../helpers/lumo_capture.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +21,7 @@ import 'package:lumo_lernen/domain/tutoring/lumo_call/board/lumo_board_scene.dar
 import 'package:lumo_lernen/features/tutoring/lumo_board_scene_view.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_call/lumo_call_server_session.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_call_screen.dart';
+import 'package:lumo_lernen/features/tutoring/lumo_call_trace_coach.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Mock-Server: verhält sich wie /call/session/* für ein Konto.
@@ -578,9 +585,39 @@ void main() {
 
     testWidgets('Erstklassfrage am Mikrofon öffnet die A-Schreibspur lokal', (t) async {
       final (app, mic) = await boot(t);
+      final captureDir = Platform.environment['LUMO_CHALK_CAPTURES'];
+      final capture = GlobalKey();
+      var captureNumber = 0;
+      if (captureDir != null) {
+        t.view.physicalSize = const Size(690, 829);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        await t.runAsync(() async {
+          await BabyTutorMesh.load();
+          await loadLumoCaptureFonts();
+          await Directory(captureDir).create(recursive: true);
+        });
+      }
+      Future<void> frames(int count) async {
+        if (captureDir == null) return;
+        for (var i = 0; i < count; i++) {
+          await t.pump(const Duration(milliseconds: 67));
+          final render = capture.currentContext!.findRenderObject()!
+              as RenderRepaintBoundary;
+          final n = (captureNumber++).toString().padLeft(4, '0');
+          await t.runAsync(() async {
+            final image = await render.toImage(pixelRatio: 1);
+            final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+            await File('$captureDir/frame-$n.png').writeAsBytes(bytes!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+      }
       final api = FakeCallApi();
       await t.pumpWidget(MaterialApp(
-        home: LumoCallScreen(
+        theme: captureDir == null ? null : ThemeData(fontFamily: 'Nunito'),
+        home: RepaintBoundary(key: capture, child: LumoCallScreen(
           appState: app,
           repository: _Settings()..policy = const LumoCallParentPolicy(
             approved: true, micApproved: true, externalProcessingApproved: true,
@@ -590,7 +627,7 @@ void main() {
           speechListener: mic,
           serverSession: () => LumoCallServerSession(api: api, deviceId: 'dev1',
               audience: 'adult_synthetic', heartbeatEvery: const Duration(hours: 1)),
-        ),
+        )),
       ));
       await _frames(t);
       final start = find.byKey(const ValueKey('lumo-call-start'));
@@ -602,12 +639,39 @@ void main() {
       await t.tap(speak);
       await _frames(t, 3);
       expect(mic.finalResult, isNotNull);
-      mic.finish('Wie schreibt man den Buchstaben A?');
-      await _frames(t, 4);
+      await frames(18);
+      mic.finish('Wie schreibt man ein A?');
+      await _frames(t, captureDir == null ? 4 : 1);
+      await frames(24);
       expect(api.turns, 0, reason: 'ABC bleibt eine lokale Übung.');
       expect(find.byKey(const ValueKey('lumo-call-trace-canvas')), findsOneWidget);
-      expect(find.text('A'), findsOneWidget);
+      final coach = t.widget<LumoCallTraceCoach>(
+          find.byType(LumoCallTraceCoach));
+      expect(coach.symbols, ['A']);
       expect(find.textContaining('Wähle eine Zahl'), findsNothing);
+      if (captureDir != null) {
+        final c = find.byKey(const ValueKey('lumo-call-trace-canvas'));
+        for (final stroke in LetterTemplates.all['A']!.demoStrokes) {
+          final r = t.getRect(c);
+          Offset place(Offset p) => r.center +
+              (p - const Offset(50, 50)) * (r.shortestSide * .008);
+          final g = await t.startGesture(place(stroke.first));
+          for (var i = 1; i < stroke.length; i++) {
+            for (var sub = 1; sub <= 8; sub++) {
+              await g.moveTo(place(Offset.lerp(
+                  stroke[i - 1], stroke[i], sub / 8)!));
+              await frames(1);
+            }
+          }
+          await g.up();
+          await frames(23);
+        }
+        expect(find.text('Fertig'), findsOneWidget);
+        await frames(22);
+        await t.tap(find.text('Fertig'));
+        await frames(14);
+        expect(c, findsNothing);
+      }
       await t.enterText(find.byKey(const ValueKey('lumo-call-input')),
           'Wie liest man Sonne?');
       await t.testTextInput.receiveAction(TextInputAction.send);

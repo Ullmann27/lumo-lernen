@@ -165,6 +165,7 @@ class BabyTutorModelView extends StatefulWidget {
       this.replay = 0,
       this.fallback,
       this.aim,
+      this.chalkContact = 0,
       this.closeUp = false})
       : assert(motionClip == null || act == null);
 
@@ -176,6 +177,7 @@ class BabyTutorModelView extends StatefulWidget {
   final int replay;
   final Widget? fallback;
   final LumoBoardAim? aim;
+  final double chalkContact;
   final double height;
   final TutorLine line;
   final String mouth;
@@ -600,6 +602,7 @@ class _BabyTutorModelViewState extends State<BabyTutorModelView>
                               cross: _cross,
                               entrance: _enter,
                               aim: widget.aim,
+                              chalkContact: widget.chalkContact,
                               walkShare: _walkShare),
                           child: const SizedBox.expand()));
                   if (widget.act == null) return figure;
@@ -647,6 +650,7 @@ class BabyTutorMeshPainter extends CustomPainter {
       this.cross = const AlwaysStoppedAnimation(1),
       this.entrance = const AlwaysStoppedAnimation(1),
       this.aim,
+      this.chalkContact = 0,
       this.walkShare = 1})
       : super(
             repaint: Listenable.merge(
@@ -671,6 +675,7 @@ class BabyTutorMeshPainter extends CustomPainter {
   final Animation<double> entrance;
   final double walkShare;
   final LumoBoardAim? aim;
+  final double chalkContact;
 
   final Offset boardWatchFrom, boardWatchTo;
   final Animation<double> boardWatchBlend;
@@ -742,7 +747,9 @@ class BabyTutorMeshPainter extends CustomPainter {
 
     final phase = clock.value;
     final crossWeight = tutorEase(cross.value);
-    final pointing = motionClip == null
+    final pointing = chalkContact > 0
+        ? .72 * chalkContact + .15
+        : motionClip == null
         ? point.value
         : boardReach(motionClip, body.value) * crossWeight +
             (fromReach ?? boardReach(fromClip, fromPhase)) * (1 - crossWeight);
@@ -845,8 +852,20 @@ class BabyTutorMeshPainter extends CustomPainter {
           math.max(0.0, -.38 * nx + .61 * normals[j + 1] + frontLight * nz);
       light[i] = .69 + .38 * diffuse;
     }
-    final ground =
-        Offset(size.width * .40 + shift * scale, sy.reduce(math.max));
+    var contactDx = 0.0;
+    if (chalkContact > 0 && mesh.rig != null) {
+      final anchor = mesh.rig!.projectedPaw(sx, sy, (c >= 0));
+      if (anchor case (final ax, final ay)) {
+        contactDx = (size.width * .70 - ax) * chalkContact;
+        final dy = (size.height * .50 - ay) * chalkContact;
+        for (var i = 0; i < n; i++) {
+          sx[i] += contactDx;
+          sy[i] += dy;
+        }
+      }
+    }
+    final ground = Offset(
+        size.width * .40 + shift * scale + contactDx, sy.reduce(math.max));
     canvas.drawOval(
         Rect.fromCenter(
             center: ground, width: scale * .72, height: scale * .065),
@@ -924,5 +943,6 @@ class BabyTutorMeshPainter extends CustomPainter {
       old.fromReach != fromReach ||
       old.fromPhase != fromPhase ||
       old.aim != aim ||
+      old.chalkContact != chalkContact ||
       old.walkShare != walkShare;
 }

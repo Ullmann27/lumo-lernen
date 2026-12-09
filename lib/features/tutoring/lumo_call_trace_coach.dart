@@ -23,9 +23,12 @@ List<String> lumoCallTraceSymbols(String input) {
   }
   if (!cue.hasMatch(raw)) return const [];
   final letter = RegExp(
-    r'(?:buchstab(?:e|en)|[gG]ro(?:ß|ss)es|[kK]leines)\s+([A-Za-zÄÖÜäöüß])(?=\s|[,.!?]|$)',
-    caseSensitive: false,
-  ).firstMatch(raw);
+        r'(?:buchstab(?:e|en)|[gG]ro(?:ß|ss)es|[kK]leines)\s+([A-Za-zÄÖÜäöüß])(?=\s|[,.!?]|$)',
+        caseSensitive: false,
+      ).firstMatch(raw) ??
+      RegExp(
+        r'\b(?:schreibt|schreibe|zeichne)\s+(?:man\s+|ich\s+)?(?:ein\s+)?([A-ZÄÖÜ])\s*[.!?]*$',
+      ).firstMatch(raw);
   if (letter != null) {
     var symbol = letter.group(1)!;
     final descriptor = letter.group(0)!.toLowerCase();
@@ -138,6 +141,7 @@ class LumoCallTraceCoach extends StatefulWidget {
     required this.onFeedback,
     required this.onClose,
     this.onTracePointerActive,
+    this.buildLumo,
   });
 
   final List<String> symbols;
@@ -145,6 +149,8 @@ class LumoCallTraceCoach extends StatefulWidget {
   final ValueChanged<LumoTraceFeedback> onFeedback;
   final VoidCallback onClose;
   final ValueChanged<bool>? onTracePointerActive;
+  final Widget Function(
+      double size, double contact, LumoBoardAim aim, bool walking)? buildLumo;
 
   @override
   State<LumoCallTraceCoach> createState() => _LumoCallTraceCoachState();
@@ -161,6 +167,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   var _symbol = 0;
   var _step = 0;
   var _showing = false;
+  static const _approachEnd = .25;
+  static const _drawEnd = .81;
   var _retry = false;
   int? _pointer;
   List<Offset> _ink = [];
@@ -171,15 +179,19 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   List<List<Offset>> get _paths => _template.demoStrokes;
   bool get _complete => _step == _paths.length;
 
-  void _startGuide({required bool full}) {
+  bool get _entering => _showing && _lead.value < _approachEnd;
+  double get _drawFraction =>
+      ((_lead.value - _approachEnd) / (_drawEnd - _approachEnd)).clamp(0, 1);
+
+  void _demonstrate() {
     _lead.stop();
-    _lead.duration = full
-        ? Duration(milliseconds: 700 + _paths.length * 620)
-        : const Duration(milliseconds: 1150);
-    if (!widget.quiet) {
+    _showing = !widget.quiet;
+    _lead.duration = const Duration(milliseconds: 1220);
+    if (_showing) {
       _lead.forward(from: 0);
     } else {
-      _lead.value = 0;
+      // Reduced motion still reveals only the current stroke.
+      _lead.value = 1;
     }
   }
 
@@ -189,7 +201,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     _finished.clear();
     _ink = [];
     _retry = false;
-    _lead.reset();
+    _demonstrate();
   }
 
   void _advance() {
@@ -206,10 +218,7 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   @override
   void initState() {
     super.initState();
-    if (!widget.quiet) {
-      _showing = true;
-      _startGuide(full: true);
-    }
+    _demonstrate();
   }
 
   @override
@@ -229,7 +238,6 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
     _pointer = event.pointer;
     widget.onTracePointerActive?.call(true);
     _ink = [_normalize(event.localPosition, size)];
-    _startGuide(full: false);
     _frame.notifyListeners();
   }
 
@@ -255,12 +263,68 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
         _step++;
       }
       _ink = [];
+      if (!_complete) _demonstrate();
     });
-    if (!matches) {
-      _startGuide(full: false);
-      widget.onFeedback(LumoTraceFeedback.retry);
-    }
+    if (!matches) widget.onFeedback(LumoTraceFeedback.retry);
     if (_complete) widget.onFeedback(LumoTraceFeedback.complete);
+  }
+
+  Widget _foregroundLumo(Size size) {
+    final build = widget.buildLumo;
+    if (build == null) return const SizedBox.shrink();
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _lead,
+          builder: (_, __) {
+            final character = (size.shortestSide * .38).clamp(86.0, 156.0);
+            final path = _paths[math.min(_step, _paths.length - 1)];
+            final inkTip =
+                _boardPoint(size, _point(path, _length(path) * _drawFraction));
+            final resting =
+                Offset(character * .06, size.height - character * 1.06);
+            // The feet stay on the stage instead of climbing with the ink.
+            // A long writing stylus extends from the anchored paw to the board.
+            final drawing = Offset(
+                (inkTip.dx - character * .70 - 42)
+                    .clamp(0, size.width - character),
+                resting.dy);
+            final entering = Curves.easeInOut
+                .transform((_lead.value / _approachEnd).clamp(0, 1));
+            final retreating = Curves.easeInOut.transform(
+                ((_lead.value - _drawEnd) / (1 - _drawEnd)).clamp(0, 1));
+            final holdingChalk =
+                _showing && !_entering && _lead.value < _drawEnd;
+            final spot = _showing
+                ? Offset.lerp(resting, drawing, entering * (1 - retreating))!
+                : resting;
+            final palm = spot + Offset(character * .70, character * .50);
+            final contact = _showing ? entering * (1 - retreating) : 0.0;
+            return Stack(
+              clipBehavior: Clip.hardEdge,
+              children: [
+                Positioned(
+                  left: spot.dx,
+                  top: spot.dy,
+                  child: KeyedSubtree(
+                    key: const ValueKey('lumo-call-chalk-foreground-actor'),
+                    child: build(character, contact, LumoBoardAim(palm, inkTip),
+                        _showing && (_entering || retreating > 0)),
+                  ),
+                ),
+                if (holdingChalk)
+                  Positioned.fill(
+                    child: CustomPaint(
+                      key: const ValueKey('lumo-call-chalk-tip'),
+                      painter: _TraceStylusPainter(palm, inkTip),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
   }
 
   @override
@@ -276,13 +340,8 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-            Text(target,
-                style: const TextStyle(
-                    fontSize: 35,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700)),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
+              constraints: const BoxConstraints(maxWidth: 700),
               child: AspectRatio(
                 aspectRatio: 1.34,
                 child: LayoutBuilder(builder: (context, c) {
@@ -297,21 +356,21 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                       if (_pointer != e.pointer) return;
                       _pointer = null;
                       widget.onTracePointerActive?.call(false);
-                      _lead.stop();
                       _ink.clear();
                       _frame.notifyListeners();
                     },
                     child: CustomPaint(
                       painter: _TracePainter(_paths, _finished, _ink, _step,
-                          _showing, _retry, _lead, _frame),
+                          _showing, _approachEnd, _drawEnd, _lead, _frame),
                       size: size,
                     ),
                   );
                   return Semantics(
                     label: 'Schreibtafel für $target',
-                    child: _complete
-                        ? paper
-                        : LumoBoardPointerTarget(child: paper),
+                    child: RepaintBoundary(
+                      key: const ValueKey('lumo-call-shared-chalkboard'),
+                      child: Stack(children: [paper, _foregroundLumo(size)]),
+                    ),
                   );
                 }),
               ),
@@ -323,17 +382,12 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
               runSpacing: 6,
               children: [
                 FilledButton.tonalIcon(
-                  onPressed: _complete
+                  onPressed: _complete || _pointer != null
                       ? null
-                      : () {
-                          setState(() {
-                            _pointer = null;
-                            _ink = [];
-                            _showing = !widget.quiet;
+                      : () => setState(() {
                             _retry = false;
-                          });
-                          _startGuide(full: true);
-                        },
+                            _demonstrate();
+                          }),
                   icon: const Icon(Icons.play_arrow_rounded,
                       color: Color(0xFFFFAA45)),
                   label: const Text('Vormachen'),
@@ -347,13 +401,22 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
                         : 'Weiter'),
                   )
                 else
-                  Semantics(
-                    liveRegion: true,
-                    child: Chip(
-                      avatar: Icon(
-                          _retry ? Icons.replay_rounded : Icons.touch_app,
-                          color: const Color(0xFF145CBE)),
-                      label: Text(_retry ? 'Noch mal' : 'Du bist dran'),
+                  AnimatedBuilder(
+                    animation: _lead,
+                    builder: (_, __) => Semantics(
+                      liveRegion: true,
+                      child: Chip(
+                        avatar: Icon(
+                            _showing ? Icons.edit_outlined : Icons.touch_app,
+                            color: const Color(0xFF145CBE)),
+                        label: Text(_entering
+                            ? 'Lumo geht zur Tafel'
+                            : _showing
+                                ? 'Lumo zeichnet Strich ${_step + 1}'
+                                : _retry
+                                    ? 'Noch mal: Strich ${_step + 1}'
+                                    : 'Du zeichnest Strich ${_step + 1}'),
+                      ),
                     ),
                   ),
                 IconButton(
@@ -369,16 +432,48 @@ class _LumoCallTraceCoachState extends State<LumoCallTraceCoach>
   }
 }
 
+Offset _boardPoint(Size size, Offset point) =>
+    size.center(Offset.zero) +
+    (point - const Offset(50, 50)) * (size.shortestSide * .008);
+
+class _TraceStylusPainter extends CustomPainter {
+  const _TraceStylusPainter(this.palm, this.tip);
+  final Offset palm, tip;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cap = Offset.lerp(palm, tip, .91)!;
+    final grip = Offset.lerp(palm, tip, .18)!;
+    canvas.drawLine(
+        grip,
+        cap,
+        Paint()
+          ..color = const Color(0xFF174362)
+          ..strokeWidth = 6
+          ..strokeCap = StrokeCap.round);
+    canvas.drawLine(
+        cap,
+        tip,
+        Paint()
+          ..color = const Color(0xFFE87314)
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round);
+  }
+
+  @override
+  bool shouldRepaint(_TraceStylusPainter old) =>
+      old.palm != palm || old.tip != tip;
+}
+
 class _TracePainter extends CustomPainter {
   _TracePainter(this.paths, this.finished, this.ink, this.step, this.showing,
-      this.retry, this.lead, Listenable frame)
+      this.approachEnd, this.drawEnd, this.lead, Listenable frame)
       : super(repaint: Listenable.merge([lead, frame]));
   final List<List<Offset>> paths;
   final List<List<Offset>> finished;
   final List<Offset> ink;
   final int step;
   final bool showing;
-  final bool retry;
+  final double approachEnd, drawEnd;
   final Animation<double> lead;
 
   static const _orange = Color(0xFFE87314);
@@ -420,8 +515,20 @@ class _TracePainter extends CustomPainter {
           Offset(size.width - 12, origin.dy + y * factor),
           pen(const Color(0xFFD8E6FA), 1.5));
     }
-    for (final p in paths) {
-      stroke(p, const Color(0xFFBCD2ED), 6);
+    if (step < paths.length && lead.value >= approachEnd) {
+      final current = paths[step];
+      final t = showing
+          ? ((lead.value - approachEnd) / (drawEnd - approachEnd))
+              .clamp(0.0, 1.0)
+          : 1.0;
+      final arc = _length(current) * t;
+      if (t > 0) {
+        final samples = [
+          for (var j = 0; j <= 24; j++) _point(current, arc * j / 24)
+        ];
+        stroke(samples, showing ? _orange : const Color(0xFFE9B583),
+            showing ? 5 : 4);
+      }
     }
     for (final p in finished) {
       stroke(p, _blue, 5);
@@ -429,26 +536,6 @@ class _TracePainter extends CustomPainter {
     stroke(ink, _blue, 5);
     if (ink.isNotEmpty) {
       canvas.drawCircle(pos(ink.last), 6, Paint()..color = _blue);
-    }
-    if (!showing && step >= paths.length) return;
-    if (showing) {
-      final progress = lead.value * paths.length;
-      final i = math.min(progress.floor(), paths.length - 1);
-      for (var j = 0; j < i; j++) {
-        stroke(paths[j], _orange, 5);
-      }
-      final current = paths[i];
-      final arc = _length(current) * (progress - i).clamp(0, 1);
-      final samples = [
-        for (var j = 0; j <= 24; j++) _point(current, arc * j / 24)
-      ];
-      stroke(samples, _orange, 5);
-      canvas.drawCircle(pos(samples.last), 7, Paint()..color = _orange);
-    } else {
-      final path = paths[step];
-      final t = ink.isEmpty && !retry ? 0.0 : lead.value;
-      canvas.drawCircle(
-          pos(_point(path, _length(path) * t)), 7, Paint()..color = _orange);
     }
   }
 

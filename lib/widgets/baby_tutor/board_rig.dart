@@ -8,12 +8,16 @@ import 'baby_tutor_motion.dart';
 class BoardRig {
   final _parts = List.generate(5, (_) => <(int, double)>[]);
   final Set<int> seams = {};
+  final _hands = List.generate(2, (_) => <(int, double)>[]);
   BoardRig(BabyTutorMotion skin, Float32List rest, Int32List faces) {
     final arm = Float32List(skin.vertices);
     for (var i = 0; i < skin.vertices; i++) {
       final weights = List<double>.filled(5, 0);
+      final paw = [0.0, 0.0];
       for (int k = i * 4; k < i * 4 + 4; k++) {
         final j = skin.bytes[k], w = skin.bytes[skin.weightsOffset + k] / 255;
+        if (const {5, 17, 18, 19}.contains(j)) paw[0] += w;
+        if (const {8, 22, 23, 24}.contains(j)) paw[1] += w;
         if (const {3, 4, 5, 17, 18, 19}.contains(j)) {
           weights[0] += w;
           if (j != 3) weights[1] += w;
@@ -23,6 +27,9 @@ class BoardRig {
           if (j != 6) weights[3] += w;
         }
         if (const {2, 20, 25}.contains(j)) weights[4] += w;
+      }
+      for (var side = 0; side < 2; side++) {
+        if (paw[side] >= .55) _hands[side].add((i, paw[side]));
       }
       arm[i] = weights[0] + weights[2];
       for (var k = 0; k < 5; k++) {
@@ -41,6 +48,20 @@ class BoardRig {
       }
     }
   }
+
+  /// Palm anchor measured from the real, already posed paw vertices.
+  (double, double)? projectedPaw(Float32List x, Float32List y, bool right) {
+    final points = _hands[right ? 0 : 1];
+    if (points.isEmpty) return null;
+    var total = 0.0, sx = 0.0, sy = 0.0;
+    for (final (i, weight) in points) {
+      total += weight;
+      sx += x[i] * weight;
+      sy += y[i] * weight;
+    }
+    return (sx / total, sy / total);
+  }
+
   void pose(Float32List p, double reach, double attention, bool right,
       {double pitch = 0}) {
     final side = right ? 1.0 : -1.0, arm = right ? 0 : 2;

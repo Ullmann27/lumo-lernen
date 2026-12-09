@@ -17,6 +17,7 @@ class TutorAct {
     this.mood = TutorMood.neutral,
     this.beat = 0,
     this.entrance = true,
+    this.walkingOnBoard = false,
     this.groundedPraise = false,
   });
 
@@ -40,6 +41,7 @@ class TutorAct {
 
   /// Lumo walks in when the board appears.
   final bool entrance;
+  final bool walkingOnBoard;
 
   /// Use an approving nod rather than a full-body jump in close-up calls.
   final bool groundedPraise;
@@ -53,7 +55,7 @@ class TutorAct {
 
   /// A new scene begins when this changes. Speech alone does not restart a
   /// gesture: the movement under way ends first.
-  (bool, bool, bool, bool, TutorMood, int, bool, bool) get scene => (
+  (bool, bool, bool, bool, TutorMood, int, bool, bool, bool) get scene => (
         pointing,
         writing,
         listening,
@@ -61,11 +63,13 @@ class TutorAct {
         mood,
         beat,
         groundedPraise,
-        watchingBoard
+        watchingBoard,
+        walkingOnBoard
       );
 
   /// The movement for the [turn]-th gesture since the scene began.
   String clip(int turn) {
+    if (walkingOnBoard) return walk;
     if (listening) return turn == 0 ? 'tafel_yes' : idle;
     if (thinking) return turn == 0 ? 'tafel_think' : idle;
     if (mood == TutorMood.right) {

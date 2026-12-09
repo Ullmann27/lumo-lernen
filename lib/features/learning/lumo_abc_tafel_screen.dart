@@ -128,12 +128,12 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
                 ),
               ),
               if (_originalAudioUnavailable)
-                const SliverPadding(
-                  padding: EdgeInsets.fromLTRB(19, 0, 19, 14),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(19, 0, 19, 14),
                   sliver: SliverToBoxAdapter(
                     child: Semantics(
                       liveRegion: true,
-                      child: Text(
+                      child: const Text(
                         'Lumos Stimme ist hier gerade nicht verfügbar.',
                         style: TextStyle(color: Color(0xFFE1F5FF)),
                       ),

@@ -8,6 +8,7 @@ void main() {
       () {
     expect(lumoCallTraceSymbols('Wie schreibt man den Buchstaben A?'), ['A']);
     expect(lumoCallTraceSymbols('Zeig mir ein kleines b.'), ['b']);
+    expect(lumoCallTraceSymbols('Wie schreibt man ein A?'), ['A']);
     for (final letter in ['Ä', 'Ö', 'Ü', 'ä', 'ö', 'ü', 'ß']) {
       expect(lumoCallTraceSymbols('Wie schreibt man den Buchstaben $letter?'),
           [letter]);
@@ -53,6 +54,49 @@ void main() {
         lumoCallTraceMatches(
             stroke, [stroke.first, const Offset(95, 70), stroke.last]),
         isFalse);
+  });
+
+  testWidgets('blank board, then Lumo demonstrates one stroke at a time',
+      (t) async {
+    final feedback = <LumoTraceFeedback>[];
+    await t.pumpWidget(MaterialApp(
+      home: Scaffold(
+          body: LumoCallTraceCoach(
+        symbols: const ['A'],
+        quiet: false,
+        onFeedback: feedback.add,
+        onClose: () {},
+      )),
+    ));
+    final surface = find.byKey(const ValueKey('lumo-call-trace-canvas'));
+    final coach = find.byKey(const ValueKey('lumo-call-trace-coach'));
+    expect(find.descendant(of: coach, matching: find.text('A')), findsNothing);
+    expect(find.text('Lumo geht zur Tafel'), findsOneWidget);
+    final r = t.getRect(surface);
+    final first = LetterTemplates.all['A']!.demoStrokes.first;
+    Offset screen(Offset p) =>
+        r.center + (p - const Offset(50, 50)) * (r.shortestSide * .008);
+    Future<void> drawFirst() async {
+      final g = await t.startGesture(screen(first.first));
+      for (final p in first.skip(1)) {
+        await g.moveTo(screen(p));
+      }
+      await g.up();
+      await t.pump();
+    }
+
+    await drawFirst();
+    expect(feedback, isEmpty, reason: 'Eingabe beim Vormachen ist gesperrt.');
+    await t.pump(const Duration(milliseconds: 310));
+    expect(find.text('Lumo zeichnet Strich 1'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+    expect(find.text('Du zeichnest Strich 1'), findsOneWidget);
+    await drawFirst();
+    await t.pump(const Duration(milliseconds: 310));
+    expect(find.text('Lumo zeichnet Strich 2'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+    expect(find.text('Du zeichnest Strich 2'), findsOneWidget);
+    expect(feedback, isEmpty, reason: 'Kein Abschluss vor dem Querstrich.');
   });
 
   testWidgets('A waits for three strokes, rejects a bad stroke, then approves',

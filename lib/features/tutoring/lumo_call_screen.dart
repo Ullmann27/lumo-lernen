@@ -1823,7 +1823,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       ]);
 
   Widget _presenter(double size) => LumoBoardPointerOrigin(
-        builder: (aim) => LessonPresenter(
+        builder: (aim) => _callActor(size, aim),
+      );
+
+  Widget _callActor(double size, LumoBoardAim? aim,
+      {bool? writing, double chalkContact = 0, bool traveling = false}) => LessonPresenter(
           size: size,
           height: size,
           voice: !_session.muted &&
@@ -1834,6 +1838,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           ownedText: () =>
               _session.phase == LumoCallPhase.explaining ? _speaking : null,
           beat: _beat,
+          chalkContact: chalkContact,
+          walkingOnBoard: traveling,
           groundedPraise: true,
           loadingPortraitAsset: 'assets/baby_tutor/website_v15_portrait.webp',
           aim: aim,
@@ -1841,17 +1847,16 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           watchingBoard: _traceSymbols != null &&
               _gesture != LumoCallGesture.cheer &&
               !_session.ended && _session.phase != LumoCallPhase.paused,
-          pointing: !_tracePointerDown &&
+          pointing: writing ?? (!_tracePointerDown &&
               (_gesture == LumoCallGesture.point ||
                   (_session.phase == LumoCallPhase.explaining &&
-                      _traceSymbols == null && aim != null)),
+                      _traceSymbols == null && aim != null))),
           listening: _session.phase == LumoCallPhase.listening ||
               _session.phase == LumoCallPhase.awaitingAnswer,
           thinking: _session.phase == LumoCallPhase.processing ||
               _gesture == LumoCallGesture.think,
           outcome: _gesture == LumoCallGesture.cheer ? true : null,
-        ),
-      );
+        );
 
   Widget _call() {
     final phase = _session.phase;
@@ -1865,10 +1870,12 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           118.0,
           wide ? 300.0 : 210.0,
         );
+        final activelyTracing =
+            _traceSymbols != null && phase != LumoCallPhase.paused;
         final stage = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(child: _presenter(figure)),
+            if (!activelyTracing) Center(child: _presenter(figure)),
             _status(phase, remaining),
             if (_timeWarning(remaining) case final warning?)
               Semantics(
@@ -1898,6 +1905,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                 quiet: _quiet,
                 onFeedback: _traceFeedback,
                 onClose: _closeTraceCoach,
+                buildLumo: (size, contact, aim, walking) => _callActor(size, aim,
+                    writing: contact > .01, chalkContact: contact, traveling: walking),
                 onTracePointerActive: (active) {
                   if (mounted && active != _tracePointerDown) {
                     setState(() => _tracePointerDown = active);
@@ -1947,7 +1956,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
                   onPressed: _next,
                   child: const Text('Weiter'),
                 ),
-              if (!_isSyllableTrial &&
+              if (!activelyTracing && !_isSyllableTrial &&
                   (_lesson == null || turn?.finished == true))
                 _starters(),
               if (_premium != null &&
@@ -2022,7 +2031,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             if (phase != LumoCallPhase.paused) _controls(),
           ],
         );
-        final content = wide
+        final content = wide && !activelyTracing
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
