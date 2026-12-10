@@ -41,7 +41,10 @@ class LumoExplainHolo extends StatefulWidget {
         ClockModel _ => 'Uhr mit Stunden- und Minutenzeiger',
         MoneyModel _ => 'Bild mit Münzen und Scheinen',
         FractionModel m => 'Bruchbild mit ${m.denominator} gleichen Teilen',
-        CompareModel m => 'Vergleich: ${m.left} und ${m.right}',
+        CompareModel m => _compareBlocks(m) == null
+            ? 'Vergleich: ${m.left} und ${m.right}'
+            : 'Vergleich: ${m.left} und ${m.right}, gelegt mit Platten, '
+                'Stangen und Würfeln für Hunderter, Zehner und Einer',
         WallModel _ => 'Zahlenmauer',
         ShapesModel m => 'Formen: ${m.names.join(', ')}',
         ShapeModel m => switch (m.mode) {
@@ -236,7 +239,7 @@ double _pictureHeight(ExplainModel model, double width) => switch (model) {
       ClockModel _ => 168,
       MoneyModel _ => 104,
       FractionModel _ => 136,
-      CompareModel _ => 96,
+      CompareModel m => _compareBlocks(m) == null ? 96 : 178,
       WallModel m => 22.0 + m.bottom.length * 40,
       ShapesModel m => m.names.length > 4 ? 190 : 104,
       ShapeModel _ => 188,

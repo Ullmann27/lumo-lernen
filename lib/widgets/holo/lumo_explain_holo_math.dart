@@ -412,7 +412,9 @@ void _unitCubes(_Ink ink, Rect area, int count, Color color) {
 }
 
 void _rods(_Ink ink, Rect area, int count, Color color) {
-  final rod = math.min(area.width / 10.5, 7.0);
+  // Auch neun Stangen bleiben in ihrer Spalte.
+  final rod = math.min(math.min(area.width / 10.5, 7.0),
+      area.width / (math.max(count, 1) * 1.45));
   final gap = rod * .45;
   final total = count * rod + math.max(0, count - 1) * gap;
   final height = area.height.clamp(40.0, 96.0);
@@ -747,6 +749,16 @@ void _paintFraction(_Ink ink, FractionModel m) {
 
 // ---------------------------------------------------------------- Vergleich
 
+/// Zwei ganze Zahlen bis 999, davon mindestens eine mit Zehnern: Sie lassen
+/// sich als Hunderterplatten, Zehnerstangen und Einerwürfel nebeneinanderlegen.
+(int, int)? _compareBlocks(CompareModel m) {
+  final digits = RegExp(r'^\d{1,3}$');
+  final left = m.left.trim(), right = m.right.trim();
+  if (!digits.hasMatch(left) || !digits.hasMatch(right)) return null;
+  final l = int.parse(left), r = int.parse(right);
+  return l < 10 && r < 10 ? null : (l, r);
+}
+
 void _paintCompare(_Ink ink, CompareModel m) {
   final w = ink.size.width, h = ink.size.height;
   final side = (w - 66) / 2;
@@ -755,10 +767,53 @@ void _paintCompare(_Ink ink, CompareModel m) {
   double fit(String s) => s.length <= 4 ? 26 : s.length <= 8 ? 20 : 15;
   ink.tile(leftRect, LumoHolo.cyan, opacity: .14, radius: 12);
   ink.tile(rightRect, LumoHolo.mint, opacity: .14, radius: 12);
-  ink.text(m.left, leftRect.center,
-      size: fit(m.left), weight: FontWeight.w900, maxWidth: side - 8);
-  ink.text(m.right, rightRect.center,
-      size: fit(m.right), weight: FontWeight.w900, maxWidth: side - 8);
+  final blocks = _compareBlocks(m);
+  if (blocks == null) {
+    ink.text(m.left, leftRect.center,
+        size: fit(m.left), weight: FontWeight.w900, maxWidth: side - 8);
+    ink.text(m.right, rightRect.center,
+        size: fit(m.right), weight: FontWeight.w900, maxWidth: side - 8);
+  } else {
+    // Von links nach rechts gelegt: erst Hunderter, dann Zehner, dann Einer.
+    // So sieht das Kind, warum die größte Stelle zuerst entscheidet. Beide
+    // Seiten haben dieselben Spalten, auch wenn eine Zahl kürzer ist.
+    final places = math.max(blocks.$1, blocks.$2) >= 100 ? 3 : 2;
+    final shares = places == 3 ? const [.34, .40, .26] : const [.62, .38];
+    for (final (i, rect, number) in [
+      (0, leftRect, blocks.$1),
+      (1, rightRect, blocks.$2),
+    ]) {
+      ink.text('$number', Offset(rect.center.dx, rect.top + 18),
+          size: 24, weight: FontWeight.w900);
+      final part = ink.part(i, 2);
+      final inner = rect.width - 8;
+      var x = rect.left + 4;
+      for (var column = 0; column < places; column++) {
+        final place = places - 1 - column;
+        final width = inner * shares[column];
+        final area = Rect.fromLTRB(
+            x + 2, rect.top + 36, x + width - 2, rect.bottom - 22);
+        x += width;
+        final digit = switch (place) {
+          2 => number ~/ 100,
+          1 => number ~/ 10 % 10,
+          _ => number % 10,
+        };
+        final shown = (digit * part).round();
+        final color = _placeColors[place];
+        switch (place) {
+          case 2:
+            _plates(ink, area, shown, color);
+          case 1:
+            _rods(ink, area, shown, color);
+          default:
+            _unitCubes(ink, area, shown, color);
+        }
+        ink.text(_placeLetters[place], Offset(area.center.dx, rect.bottom - 11),
+            size: 12.5, color: color, weight: FontWeight.w900);
+      }
+    }
+  }
   ink.unknown(Rect.fromCenter(
       center: Offset(w / 2, leftRect.center.dy), width: 44, height: 44));
   ink.text('<   =   >', Offset(w / 2, h - 11),

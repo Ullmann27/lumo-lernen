@@ -65,6 +65,56 @@ void main() {
     }
   });
 
+  testWidgets(
+      'Zahlenvergleich bis 999 wird mit Platten, Stangen und Würfeln gelegt',
+      (tester) async {
+    double pictureHeight() => tester
+        .getSize(find.descendant(
+            of: find.byKey(const ValueKey('lumo-explain-holo')),
+            matching: find.byType(CustomPaint)).last)
+        .height;
+    final heights = <String, double>{};
+    for (final (left, right) in const [
+      ('343', '362'),
+      ('47', '52'),
+      ('7', '12'),
+      ('999', '99'),
+      ('3', '8'),
+      ('48 + 37', '86'),
+      ('1200', '999'),
+    ]) {
+      for (final (size, scale) in [
+        (const Size(412, 915), 1.0),
+        (const Size(280, 740), 2.0),
+      ]) {
+        await _show(
+          tester,
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: LumoExplainHolo(
+                model: CompareModel(left, right), quiet: true),
+          ),
+          size: size,
+          textScale: scale,
+        );
+        expect(tester.takeException(), isNull,
+            reason: '$left und $right bei $size');
+        heights['$left|$right'] = pictureHeight();
+      }
+    }
+    // Mit Material braucht das Bild mehr Höhe als die reine Zahlenkarte.
+    final plain = heights['3|8']!;
+    expect(heights['48 + 37|86'], plain);
+    expect(heights['1200|999'], plain);
+    for (final pair in ['343|362', '47|52', '7|12', '999|99']) {
+      expect(heights[pair], greaterThan(plain + 40), reason: pair);
+    }
+    expect(LumoExplainHolo.describe(const CompareModel('343', '362')),
+        contains('Hunderter, Zehner und Einer'));
+    expect(LumoExplainHolo.describe(const CompareModel('3', '8')),
+        'Vergleich: 3 und 8');
+  });
+
   test('die Bildbeschreibung für Vorleser nennt nie die Lösung', () {
     for (final subject in ['Mathematik']) {
       for (final (task, e) in _withPicture(subject, perUnit: 6)) {
