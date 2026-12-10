@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Elternbereich enthält „Schultests und Noten“ mit Leerzustand',
+  testWidgets('Elternbereich enthält Schultest-Noten und Denktest-Profil',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final app = LumoAppState();
@@ -44,6 +44,20 @@ void main() {
         findsOneWidget);
     expect(find.byKey(const ValueKey('parent-school-tests-empty')),
         findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Direkt darunter: das Denktest-Profil mit dem Hinweis zum IQ-Wert.
+    final thinking = find.byKey(const ValueKey('parent-thinking-card'),
+        skipOffstage: false);
+    await tester.scrollUntilVisible(thinking, 400,
+        scrollable: find.byType(Scrollable).first);
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(find.text('Denktest-Profil'), findsOneWidget);
+    expect(find.textContaining('Kein normierter IQ-Wert'), findsOneWidget);
+    expect(find.text('Noch kein Holo-Denktest gemacht.'), findsOneWidget);
+    expect(find.text('Noch kein Knobel-Test gemacht.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
