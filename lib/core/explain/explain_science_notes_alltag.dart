@@ -271,7 +271,7 @@ const scienceNotesAlltag = <String, SciNote>{
           'Bei welcher Karte sehen dich die Fahrer?',
           'Hinter dem parkenden Auto bist du unsichtbar. Geh ein Stück weiter. Wonach suchst du dort?',
           'Frag dich: Sehe ich an meiner Stelle weit nach links und nach rechts?'),
-  'Mit welcher Hand zeigst du an, dass du links abbiegst?': SciNote(
+  'Wie zeigst du auf dem Fahrrad an, dass du links abbiegst?': SciNote(
       'links',
       'Wer abbiegt, zeigt in die Richtung, in die er fahren will.',
       'Welche Karte kann zur Seite zeigen?',
@@ -743,10 +743,10 @@ const scienceNotesAlltag = <String, SciNote>{
       'Welche Zahl gehört zu den Monaten eines Jahres?',
       'Ein Monat hat etwas mehr als 4 Wochen. Ein Jahr hat 12 Monate. Rechne und gib noch ein paar Wochen dazu.',
       'Frag dich: Ist meine Zahl ein bisschen größer als 4 mal 12?'),
-  'Welche Monate haben 31 Tage?': SciNote(
+  'Bei welchem Paar haben beide Monate 31 Tage?': SciNote(
       '31 Tage',
       'Sieben Monate haben 31 Tage. Die anderen sind kürzer.',
-      'Bei welchem Paar haben beide Monate 31 Tage?',
+      'Schau jedes Paar an: Ist ein kürzerer Monat dabei?',
       'Mach eine Faust und zähl die Monate über Knöchel und Täler. Jeder Monat auf einem Knöchel hat 31 Tage.',
       'Prüf beide Monate deiner Karte an der Faust: Liegen beide auf einem Knöchel?'),
 };
