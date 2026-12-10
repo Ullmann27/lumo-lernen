@@ -80,7 +80,25 @@ Keine Prüfung wurde übersprungen oder abgeschaltet.
 
 ## Geprüft
 
-ERGEBNISSE
+Alles im Container, Flutter aus `/home/user/tools/flutter`.
+
+- **Gesamtlauf auf `16e6a0ba7`** (eigener sauberer Arbeitsbaum):
+  `flutter test` 5266 bestanden, 202 übersprungen, 0 Fehler;
+  `flutter analyze` 0 Fehler, 12 Warnungen in schon vorher vorhandenen
+  Dateien. Ein Lauf davor (`6d3c43663`) hatte zwei Fehler in
+  `test/task_hint_structure_test.dart` (Logik); sie sind durch Wortwahl in
+  der Erklärung behoben, nicht durch Änderung der Prüfung.
+- Vertragstests über jede Katalogaufgabe: `test/explain/` (Mathematik,
+  Deutsch, Sachunterricht, Englisch, Logik) – jede Erklärung besteht den
+  Lösungsschutz.
+- `test/holo/` 31 Tests: Holo-Bilder ohne Überlauf bei 412×915 und 280×740
+  mit doppelter Schrift, Flächen-Labor, Labor-Knopf, Startform des Labors
+  für alle Rechtecke 1×1 bis 12×12.
+- **Am Bild (Linux-Desktoplauf, 412×915, echte App):** Uhr-Abenteuer
+  2. Klasse an der Tafel, Mehrzahl 2. Klasse („Sonne“), Sachunterricht
+  3. Klasse („sechs Beine“), Englisch 4. Klasse („sprechen“), Umfang
+  3. Klasse mit Holo-Rechteck und Knopf ins Labor, Flächeninhalt 4. Klasse
+  mit Kästchenraster, Flächen-Labor in beiden Ansichten.
 
 ## Nicht geprüft
 
