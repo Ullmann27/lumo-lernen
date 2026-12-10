@@ -29,6 +29,7 @@ import '../../widgets/holo/lumo_holo.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_internal_premium.dart';
 import 'lumo_call_trace_coach.dart';
+import 'lumo_trace_lesson_page.dart';
 import 'lumo_call_parent_sheet.dart';
 import 'lumo_call_offline_preview.dart';
 
@@ -2293,15 +2294,41 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             'Silben: Banane',
             () => _startLesson(LumoCallLesson.syllables('Banane')),
           ),
+          // Lumos Schreibtafel war bisher nur über einen getippten Satz wie
+          // „Wie schreibt man A?“ erreichbar. Jetzt gibt es einen Knopf.
+          _starter(
+            'Lumo schreibt vor',
+            () => unawaited(_pickTraceSymbol()),
+            key: const ValueKey('lumo-call-trace-start'),
+            icon: Icons.draw_rounded,
+          ),
         ],
       );
 
-  Widget _starter(String label, VoidCallback onTap) => ConstrainedBox(
+  Future<void> _pickTraceSymbol() async {
+    final symbol = await LumoTraceSymbolPicker.show(context);
+    if (!mounted || symbol == null || _session.ended) return;
+    _openTraceCoach([symbol]);
+  }
+
+  Widget _starter(String label, VoidCallback onTap,
+          {Key? key, IconData? icon}) =>
+      ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-        child: OutlinedButton(
-          onPressed: onTap,
-          child: Text(label, style: const TextStyle(color: Colors.white)),
-        ),
+        child: icon == null
+            ? OutlinedButton(
+                key: key,
+                onPressed: onTap,
+                child: Text(label, style: const TextStyle(color: Colors.white)),
+              )
+            : OutlinedButton.icon(
+                key: key,
+                onPressed: onTap,
+                icon: Icon(icon, color: LumoVisualTokens.gold),
+                label: Text(label,
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w800)),
+              ),
       );
 
   Widget _textRow() => Row(
