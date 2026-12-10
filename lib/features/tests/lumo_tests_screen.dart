@@ -13,6 +13,10 @@ import 'iq/iq_tests_card.dart';
 import 'iq_test_screen.dart';
 import 'school/school_test_result.dart';
 import 'school/school_tests_hub_screen.dart';
+import 'spatial/spatial_cards.dart';
+import 'spatial/spatial_model.dart';
+import 'spatial/spatial_repository.dart';
+import 'spatial/spatial_test_screen.dart';
 
 /// Tests wie in Heinz' Bild 05: Kategorie, Schwierigkeit, Test-Karte und das
 /// echte letzte Ergebnis mit Bestleistung.
@@ -25,6 +29,7 @@ class LumoTestsScreen extends StatefulWidget {
     this.results = const TestResultRepository(),
     this.iqResults = const IqTestRepository(),
     this.schoolResults = const SchoolTestRepository(),
+    this.spatialResults = const SpatialTestRepository(),
   });
 
   final LumoAppState appState;
@@ -39,6 +44,9 @@ class LumoTestsScreen extends StatefulWidget {
 
   /// Gespeicherte Schultests (die Note dazu steht nur im Elternbereich).
   final SchoolTestRepository schoolResults;
+
+  /// Gespeicherte Ergebnisse des Lumo Holo-Denktests.
+  final SpatialTestRepository spatialResults;
 
   @override
   State<LumoTestsScreen> createState() => _LumoTestsScreenState();
@@ -128,6 +136,7 @@ class _LumoTestsScreenState extends State<LumoTestsScreen> {
   TestResultSummary _summary = const TestResultSummary();
   IqTestResult? _iqLast;
   SchoolTestResult? _schoolLast;
+  SpatialTestResult? _spatialLast;
 
   List<_TestCategory> get _visible =>
       _showAll ? const [..._categories, _mixed] : _categories;
@@ -172,10 +181,12 @@ class _LumoTestsScreenState extends State<LumoTestsScreen> {
     _summary = const TestResultSummary();
     _iqLast = null;
     _schoolLast = null;
+    _spatialLast = null;
     if (!widget.appState.resetting) {
       _loadResults();
       _loadIq();
       _loadSchool();
+      _loadSpatial();
     }
   }
 
@@ -201,6 +212,28 @@ class _LumoTestsScreenState extends State<LumoTestsScreen> {
     if (mounted && _resultsRevision == revision) {
       setState(() => _schoolLast = all.isEmpty ? null : all.last);
     }
+  }
+
+  Future<void> _loadSpatial() async {
+    final revision = _resultsRevision;
+    final id = await IqTestScreen.studentIdFor(widget.appState);
+    if (!mounted || _resultsRevision != revision) return;
+    final last = await widget.spatialResults.latest(id);
+    if (mounted && _resultsRevision == revision) {
+      setState(() => _spatialLast = last);
+    }
+  }
+
+  Future<void> _openSpatial() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => SpatialTestScreen(
+          appState: widget.appState,
+          repository: widget.spatialResults,
+        ),
+      ),
+    );
+    if (mounted) _loadSpatial();
   }
 
   Future<void> _openSchoolTests() async {
@@ -278,6 +311,7 @@ class _LumoTestsScreenState extends State<LumoTestsScreen> {
           last: _iqLast,
           onOpen: _openIq,
         ),
+        SpatialTestsCard(last: _spatialLast, onOpen: _openSpatial),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
           child: Card(
