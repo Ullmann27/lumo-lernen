@@ -86,8 +86,20 @@ Kart-Rundgang an dasselbe neue Menü an.
 - **Vorbestehend rot, unverändert:** `kart_scenery_quality_regression` (20
   Fehler) und `kart_track_theme_world_regression` (42 von 94).
 - **Kart „Fahrzeug verschwindet aus der Menü-Vorschau“:** In 30 kopflosen
-  Rückkehren nicht aufgetreten. Der Lauf mit 30 tatsächlich gefahrenen Rennen
-  und Renderer war bei Abschluss dieses Protokolls noch nicht fertig.
+  Rückkehren nicht aufgetreten. Nachtrag: Der Lauf mit 30 tatsächlich
+  gefahrenen Rennen und Renderer (X11, OpenGL) ist abgeschlossen: 339
+  Prüfungen, 0 Fehler, 60 Runden, das Kart stand nach jeder Rückkehr in der
+  Vorschau. Die zwei protokollierten Reparaturen gehören zu den absichtlich
+  eingespielten Fehlern am Testanfang. Am Android-Gerät ist das nicht
+  bestätigt.
+- **Lumo Cards, Nachtrag:** Wertung mit gestaffelten Zeilen, hochzählenden
+  Punkten und Sternenregen (nativ `3feb06c9`), Tisch-Effekte (`e3677ad2`),
+  matte Tischkarten (`bbe11d96`). Ein Lauf von `cards_durchspiel_regression`
+  schlug unter hoher Rechnerlast an der Echtzeit-Tempomessung fehl (163
+  Prüfungen, 1 Fehler), die Wiederholung bestand mit 219/0; der Commit-Text von
+  `bbe11d96` nennt den Test als bestanden, obwohl der Lauf davor rot war.
+- **Website und Filme, Nachtrag:** Website V12 und fünf neu gebaute Filme sind
+  als Dateien übergeben; veröffentlicht ist auf der Live-Adresse nichts.
 - **`config/godot-source.json`** zeigt noch auf den älteren nativen Stand; die
   nativen Änderungen des 10.12. sind erst nach neuer Bindung und neuem Build in
   einer APK enthalten.
