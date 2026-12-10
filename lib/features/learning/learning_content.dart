@@ -3474,66 +3474,124 @@ class _LearningContentState extends State<LearningContent>
     super.dispose();
   }
 
-  Widget _nachhilfeEinstieg(NachhilfeAufgabe aufgabe) => SizedBox(
-        width: double.infinity,
-        child: FilledButton.icon(
-          key: const ValueKey('nachhilfe-open'),
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(48, 56),
-            backgroundColor: const Color(0xFFFFC94A),
-            foregroundColor: const Color(0xFF10243A),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          ),
-          onPressed: _nativeLearningOpen
-              ? null
-              : () => unawaited(_openNachhilfe(aufgabe)),
-          icon: const Icon(Icons.school_rounded, size: 26),
-          label: const Text('Schritt für Schritt mit Lumo',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+  /// Eine Kachel in „Lumos Hilfe“: Symbol, Name und in einem Satz, was
+  /// passiert. Alle Lernwege sehen gleich aus und stehen bei jeder Aufgabe in
+  /// derselben Reihenfolge.
+  Widget _helpWay({
+    Key? key,
+    required IconData icon,
+    required String label,
+    required String hint,
+    required VoidCallback? onPressed,
+    Color? background,
+    Color? foreground,
+    Color? hintColor,
+    BorderSide? side,
+    Key? hintKey,
+    bool hintForScreenReader = false,
+  }) {
+    Widget hintText = Text(hint,
+        key: hintKey,
+        style: TextStyle(
+            fontSize: 12.5,
+            height: 1.2,
+            fontWeight: FontWeight.w600,
+            color: hintColor));
+    // Vorlesehilfen und Geräteprüfungen finden die Kachel weiter unter ihrem
+    // bisherigen Namen.
+    if (!hintForScreenReader) hintText = ExcludeSemantics(child: hintText);
+    final content = Row(children: [
+      Icon(icon, size: 24),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label,
+                style: const TextStyle(
+                    fontSize: 15, height: 1.15, fontWeight: FontWeight.w800)),
+            hintText,
+          ],
         ),
-      );
-
-  Widget _fachNachhilfeEinstieg(FachAufgabe aufgabe) => SizedBox(
-        width: double.infinity,
-        child: FilledButton.icon(
-          key: const ValueKey('fach-nachhilfe-open'),
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(48, 56),
-            backgroundColor: const Color(0xFFFFC94A),
-            foregroundColor: const Color(0xFF10243A),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          ),
-          onPressed: _nativeLearningOpen
-              ? null
-              : () => unawaited(_openFachNachhilfe(aufgabe)),
-          icon: const Icon(Icons.school_rounded, size: 26),
-          label: const Text('Schritt für Schritt mit Lumo',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-        ),
-      );
-
-  Widget _buildDirectTutorEntry() {
-    final lesson = lessonFor(_taskInstance);
-    return FilledButton.icon(
-      key: const ValueKey('principle-preview'),
-      onPressed: () => _openBoardWindow(lesson: lesson != null),
-      style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-      icon: const Icon(Icons.co_present_rounded),
-      label: Text(
-        lesson == null
-            ? 'Nachhilfe mit Lumo'
-            : _wrongCount > 0
-                ? 'Mit LUMO an der Tafel üben'
-                : 'LUMO erklärt · ${lesson.topic}',
       ),
+    ]);
+    const shape = RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(16)));
+    const padding = EdgeInsets.symmetric(horizontal: 10, vertical: 8);
+    if (side != null) {
+      return OutlinedButton(
+        key: key,
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 56),
+          foregroundColor: foreground,
+          backgroundColor: background,
+          side: side,
+          padding: padding,
+          shape: shape,
+        ),
+        child: content,
+      );
+    }
+    return FilledButton(
+      key: key,
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 56),
+        foregroundColor: foreground,
+        backgroundColor: background,
+        padding: padding,
+        shape: shape,
+      ),
+      child: content,
     );
   }
 
-  Widget _coachControls() {
+  /// Die Nachhilfe-Kachel sieht bei jeder Aufgabe gleich aus, egal welche
+  /// Nachhilfe dahinter liegt.
+  Widget _schrittFuerSchritt(Key key, VoidCallback open) => _helpWay(
+        key: key,
+        icon: Icons.school_rounded,
+        label: 'Schritt für Schritt mit Lumo',
+        hint: 'Nachhilfe: ein Schritt nach dem anderen',
+        onPressed: _nativeLearningOpen ? null : open,
+        background: const Color(0xFFFFC94A),
+        foreground: const Color(0xFF10243A),
+      );
+
+  Widget _nachhilfeEinstieg(NachhilfeAufgabe aufgabe) => _schrittFuerSchritt(
+      const ValueKey('nachhilfe-open'),
+      () => unawaited(_openNachhilfe(aufgabe)));
+
+  Widget _fachNachhilfeEinstieg(FachAufgabe aufgabe) => _schrittFuerSchritt(
+      const ValueKey('fach-nachhilfe-open'),
+      () => unawaited(_openFachNachhilfe(aufgabe)));
+
+  /// Lumos Beispiel an der Tafel. Ohne eigene Lektion öffnete dieser Knopf
+  /// dieselbe Tafel wie „Hilf mir“; dann gibt es nur noch die eine Kachel.
+  Widget? _buildDirectTutorEntry() {
+    final lesson = lessonFor(_taskInstance);
+    if (lesson == null) return null;
+    return _helpWay(
+      key: const ValueKey('principle-preview'),
+      icon: Icons.auto_stories_rounded,
+      label: _wrongCount > 0
+          ? 'Mit LUMO an der Tafel üben'
+          : 'LUMO erklärt · ${lesson.topic}',
+      hint: 'Lumo zeigt ein Beispiel',
+      onPressed: () => _openBoardWindow(lesson: true),
+    );
+  }
+
+  /// „Lumos Hilfe“: alle Hilfen einer Aufgabe in einem Feld und in fester
+  /// Reihenfolge – Tafel, Beispiel, Nachhilfe, Anfassen, Fragen; darunter
+  /// Lumos Stimme und aufklappbar die weiteren Hilfen.
+  Widget _coachControls({required bool window}) {
+    const outline = BorderSide(color: Color(0xFF73D4ED));
     Widget action(String label, IconData icon, VoidCallback onPressed,
-            {Key? key, String? hint}) =>
+            {Key? key}) =>
         OutlinedButton.icon(
           key: key,
           onPressed: onPressed,
@@ -3541,71 +3599,96 @@ class _LearningContentState extends State<LearningContent>
             minimumSize: const Size(48, 48),
             foregroundColor: Colors.white,
             backgroundColor: const Color(0xFF12366A),
-            side: const BorderSide(color: Color(0xFF73D4ED)),
+            side: outline,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           ),
           icon: Icon(icon, size: 22),
-          label: hint == null
-              ? Text(label)
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label),
-                    Text(hint,
-                        key: const ValueKey('help-board-hint'),
-                        style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFFBFE9F6))),
-                  ],
-                ),
+          label: Text(label),
         );
+    final settings = widget.appState.state.settings;
     final active = !_answered && !_tutoringExplaining;
-    Widget row(List<Widget> controls) => Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 6,
-          runSpacing: 4,
-          children: controls,
-        );
+    final entries = !_answered && !window && !_sessionFinished;
     final arithmetic = active ? NachhilfeAufgabe.ausTask(_taskInstance) : null;
     final subject =
         active && arithmetic == null ? FachAufgabe.ausTask(_task) : null;
+    final example = entries ? _buildDirectTutorEntry() : null;
     return Column(children: [
       LearningHelpChoices(
         key: ValueKey('help-choices-${_taskInstance.taskInstanceId}-$active'),
-        pages: [
+        openMore: _requestedHelpLevel > 0,
+        ways: [
           if (active)
             // The board with Baby-Lumo opens here for every task.
-            action('Hilf mir', Icons.co_present_rounded,
-                _openBoardWindow,
-                hint: 'Lumo kommt an die Tafel'),
+            _helpWay(
+              icon: Icons.co_present_rounded,
+              label: 'Hilf mir',
+              hint: 'Lumo kommt an die Tafel',
+              hintKey: const ValueKey('help-board-hint'),
+              hintForScreenReader: true,
+              onPressed: _openBoardWindow,
+              background: const Color(0xFF12366A),
+              foreground: Colors.white,
+              hintColor: const Color(0xFFBFE9F6),
+              side: outline,
+            ),
+          if (example != null) example,
           if (arithmetic case final nachhilfe?)
             _nachhilfeEinstieg(nachhilfe)
           else if (subject case final fach?)
             _fachNachhilfeEinstieg(fach),
-          if (active)
-            row([
-              action('Noch einmal', Icons.replay_rounded,
-                  () => _coach.request(LumoLearningAction.repeat)),
-              action('Langsamer', Icons.slow_motion_video_rounded,
-                  () => _coach.request(LumoLearningAction.slower)),
-            ]),
-          if (active)
-            row([
-              action('Anders erklären', Icons.swap_horiz_rounded,
-                  () => _coach.request(LumoLearningAction.explain)),
-              action('Selbst versuchen', Icons.touch_app_outlined, () {
-                final identity = _coach.identity;
-                if (identity != null) _coach.tryMyself(identity);
-              }, key: const ValueKey('learning-self-try')),
-            ]),
-          if (active && widget.appState.state.settings.microphoneEnabled)
-            action(
-                _listening ? 'Zuhören beenden' : 'Frag Lumo',
-                _listening ? Icons.mic_off_rounded : Icons.mic_rounded,
-                () => unawaited(_askLumo()),
-                key: const ValueKey('learning-ask-lumo')),
+          if (!_answered &&
+              NativeLearningActivity.forTask(_taskInstance) != null)
+            _helpWay(
+              key: const ValueKey('adaptive-open-3d'),
+              icon: Icons.view_in_ar_rounded,
+              label: 'Mit Lumo in 3D ausprobieren',
+              hint: 'Anfassen und selbst probieren',
+              onPressed: _nativeLearningOpen
+                  ? null
+                  : () => unawaited(_openNativeLearning()),
+            ),
+          if (active && settings.microphoneEnabled)
+            _helpWay(
+              key: const ValueKey('learning-ask-lumo'),
+              icon: _listening ? Icons.mic_off_rounded : Icons.mic_rounded,
+              label: _listening ? 'Zuhören beenden' : 'Frag Lumo',
+              hint: _listening ? 'Lumo hört dir gerade zu' : 'Sag Lumo deine Frage',
+              onPressed: () => unawaited(_askLumo()),
+              background: const Color(0xFF12366A),
+              foreground: Colors.white,
+              hintColor: const Color(0xFFBFE9F6),
+              side: outline,
+            ),
+        ],
+        featured: [
+          // Die Zehner-Werkstatt ist von Anfang an sichtbar angeboten und
+          // nicht mehr hinter drei Hinweisen und dem Tafelfenster verborgen.
+          if (entries && !_placeValueWorkshopOpen && _placeValueNumber != null)
+            _PlaceValueWorkshopEntry(
+              number: _placeValueNumber!,
+              onOpen: _openPlaceValueWorkshop,
+            ),
+        ],
+        voice: [
+          if (active) ...[
+            action('Noch einmal', Icons.replay_rounded,
+                () => _coach.request(LumoLearningAction.repeat)),
+            action('Langsamer', Icons.slow_motion_video_rounded,
+                () => _coach.request(LumoLearningAction.slower)),
+            if (settings.voiceEnabled || _listening || _requestedHelpLevel > 0)
+              action('Stopp', Icons.stop_circle_outlined,
+                  () => _coach.interrupt('stop')),
+          ],
+        ],
+        more: [
+          if (active) ...[
+            action('Anders erklären', Icons.swap_horiz_rounded,
+                () => _coach.request(LumoLearningAction.explain)),
+            action('Selbst versuchen', Icons.touch_app_outlined, () {
+              final identity = _coach.identity;
+              if (identity != null) _coach.tryMyself(identity);
+            }, key: const ValueKey('learning-self-try')),
+          ],
           OutlinedButton.icon(
             key: const ValueKey('learning-3d-workshop'),
             onPressed:
@@ -3620,10 +3703,6 @@ class _LearningContentState extends State<LearningContent>
           ),
         ],
       ),
-      if (active &&
-          (widget.appState.state.settings.voiceEnabled || _listening || _requestedHelpLevel > 0))
-        action('Stopp', Icons.stop_circle_outlined,
-            () => _coach.interrupt('stop')),
       if (_listening)
         Semantics(
           liveRegion: true,
@@ -4206,18 +4285,11 @@ class _LearningContentState extends State<LearningContent>
                                 MediaQuery.disableAnimationsOf(context),
                           ),
                           const SizedBox(height: 12),
-                          if (_allowHelp &&
-                              !_answered &&
-                              !window &&
-                              !_sessionFinished) ...[
-                            _buildDirectTutorEntry(),
-                            const SizedBox(height: 8),
-                          ],
                           if (_allowHelp)
                             LumoStageTarget(
                               id: 'coach-controls',
                               kind: LumoStageRegionKind.control,
-                              child: _coachControls(),
+                              child: _coachControls(window: window),
                             ),
                           if (_showHelp && _rechentricks != null) ...[
                             const SizedBox(height: 14),
@@ -4271,22 +4343,6 @@ class _LearningContentState extends State<LearningContent>
                                       explainAvailability: true)),
                                 )),
                           ],
-                          if (_allowHelp &&
-                              !_answered &&
-                              NativeLearningActivity.forTask(_taskInstance) !=
-                                  null) ...[
-                            const SizedBox(height: 12),
-                            FilledButton.icon(
-                              key: const ValueKey('adaptive-open-3d'),
-                              onPressed: _nativeLearningOpen
-                                  ? null
-                                  : () => unawaited(_openNativeLearning()),
-                              style: FilledButton.styleFrom(
-                                  minimumSize: const Size(48, 56)),
-                              icon: const Icon(Icons.view_in_ar_rounded),
-                              label: const Text('Mit Lumo in 3D ausprobieren'),
-                            ),
-                          ],
                           // After choosing three explicit help steps, let the
                           // child count actual tens instead of merely rereading
                           // the explanation. No rewards or automatic answers.
@@ -4333,21 +4389,6 @@ class _LearningContentState extends State<LearningContent>
                                     minimumSize: const Size(48, 48)),
                                 child:
                                     const Text('Lernschritt erneut speichern')),
-                          ],
-                          // Die Zehner-Werkstatt ist von Anfang an sichtbar
-                          // angeboten und nicht mehr hinter drei Hinweisen
-                          // und dem Tafelfenster verborgen.
-                          if (_allowHelp &&
-                              !_answered &&
-                              !window &&
-                              !_sessionFinished &&
-                              !_placeValueWorkshopOpen &&
-                              _placeValueNumber != null) ...[
-                            const SizedBox(height: 10),
-                            _PlaceValueWorkshopEntry(
-                              number: _placeValueNumber!,
-                              onOpen: _openPlaceValueWorkshop,
-                            ),
                           ],
                           if (_placeValueWorkshopOpen) ...[
                             SizedBox(key: _placeValuePosition, height: 14),
