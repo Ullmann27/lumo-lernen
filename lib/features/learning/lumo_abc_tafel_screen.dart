@@ -1,9 +1,12 @@
 // Lumo ABC-Abenteuer – responsive Hologlas-Lernwelt.
 // Alle 26 deutschen Buchstaben, Beispielwörter und Lumo-Audio bleiben erhalten.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/lumo_voice.dart';
+import '../tutoring/lumo_trace_lesson_page.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../theme/lumo_visual_tokens.dart';
 
@@ -85,6 +88,15 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
     }
   }
 
+  /// Lumo geht zur Tafel und schreibt den großen und den kleinen
+  /// Buchstaben Strich für Strich vor; das Kind fährt nach.
+  void _trace(_LetterEntry entry) {
+    _speechRequest++;
+    unawaited(LumoVoice.instance.stop());
+    Navigator.of(context).push(LumoTraceLessonPage.route(
+        [entry.letter, entry.letter.toLowerCase()]));
+  }
+
   @override
   Widget build(BuildContext context) {
     final selected = _abc.where((e) => e.letter == _selectedLetter);
@@ -124,6 +136,7 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
                   child: _SelectedLetterBar(
                     entry: chosen,
                     onReplay: chosen == null ? null : () => _speak(chosen),
+                    onTrace: chosen == null ? null : () => _trace(chosen),
                   ),
                 ),
               ),
@@ -295,13 +308,14 @@ class _AbcHero extends StatelessWidget {
 }
 
 class _SelectedLetterBar extends StatelessWidget {
-  const _SelectedLetterBar({required this.entry, this.onReplay});
+  const _SelectedLetterBar({required this.entry, this.onReplay, this.onTrace});
   final _LetterEntry? entry;
   final VoidCallback? onReplay;
+  final VoidCallback? onTrace;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    final bar = Semantics(
       liveRegion: true,
       child: Container(
         key: const ValueKey('abc-selected-guide'),
@@ -350,6 +364,28 @@ class _SelectedLetterBar extends StatelessWidget {
           ],
         ),
       ),
+    );
+    final trace = onTrace;
+    if (trace == null) return bar;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        bar,
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          key: const ValueKey('abc-trace-with-lumo'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 56),
+            backgroundColor: LumoVisualTokens.gold,
+            foregroundColor: const Color(0xFF2A1600),
+            textStyle: const TextStyle(
+                fontFamily: 'Nunito', fontSize: 18, fontWeight: FontWeight.w900),
+          ),
+          onPressed: trace,
+          icon: const Icon(Icons.draw_rounded),
+          label: Text('Lumo schreibt ${entry!.letter} an der Tafel vor'),
+        ),
+      ],
     );
   }
 }

@@ -118,6 +118,48 @@ void main() {
     await _close(t, app, mic);
   });
 
+  testWidgets('Lumo schreibt vor: sichtbar mit und ohne Anruf-Freigabe',
+      (t) async {
+    for (final approved in [true, false]) {
+      final repo = _Settings(LumoCallParentPolicy(approved: approved));
+      final (app, mic) = await _open(t, repo, local: true);
+      final key = ValueKey(
+          approved ? 'lumo-call-menu-trace' : 'lumo-call-gate-trace');
+      final button = find.byKey(key);
+      expect(button, findsOneWidget, reason: 'Freigabe: $approved');
+      await t.ensureVisible(button);
+      await t.pump();
+      expect(t.getSize(button).height, greaterThanOrEqualTo(48));
+      await t.tap(button);
+      await _frames(t, 4);
+      expect(find.byKey(const ValueKey('lumo-trace-symbol-picker')),
+          findsOneWidget);
+      final pick = find.byKey(const ValueKey('lumo-trace-pick-A'));
+      await t.ensureVisible(pick);
+      await t.pump();
+      await t.tap(pick);
+      await _frames(t, 6);
+      expect(
+          find.byKey(const ValueKey('lumo-call-trace-canvas')), findsOneWidget,
+          reason: 'Freigabe: $approved');
+      expect(t.takeException(), isNull);
+      await _close(t, app, mic);
+    }
+  });
+
+  testWidgets('im laufenden Anruf steht „Lumo schreibt vor“ bei den Themen',
+      (t) async {
+    final repo = _Settings(const LumoCallParentPolicy(approved: true));
+    final (app, mic) = await _open(t, repo, local: true);
+    final start = find.byKey(const ValueKey('lumo-call-start'));
+    await t.ensureVisible(start);
+    await t.tap(start);
+    await _frames(t);
+    expect(find.byKey(const ValueKey('lumo-call-trace-start')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await _close(t, app, mic);
+  });
+
   testWidgets('Vorschau: Elternblatt erklärt den lokalen Anruf', (t) async {
     final repo = _Settings(const LumoCallParentPolicy(approved: false));
     final (app, mic) = await _open(t, repo, local: true);

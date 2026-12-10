@@ -29,6 +29,7 @@ import '../../widgets/holo/lumo_holo.dart';
 import 'lumo_call_board_view.dart';
 import 'lumo_call_internal_premium.dart';
 import 'lumo_call_trace_coach.dart';
+import 'lumo_trace_lesson_page.dart';
 import 'lumo_call_parent_sheet.dart';
 import 'lumo_call_offline_preview.dart';
 
@@ -1769,6 +1770,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         icon: const Icon(Icons.dashboard_outlined),
         label: const Text('Kostenlose Offline-Tafel'),
       ),
+      // Lumos Schreibtafel braucht weder Mikrofon noch Internet noch
+      // Minuten: Sie ist auch ohne freigegebenen Anruf erreichbar.
+      const SizedBox(height: 8),
+      _traceLessonButton(const ValueKey('lumo-call-gate-trace')),
       if (_retryAvailability) ...[
         const SizedBox(height: 8),
         OutlinedButton.icon(
@@ -1872,6 +1877,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           style: const TextStyle(fontSize: 20),
         ),
       ),
+      const SizedBox(height: 10),
+      _traceLessonButton(const ValueKey('lumo-call-menu-trace')),
       const SizedBox(height: 12),
       const Text(
         'Danach kannst du eine Aufgabe wählen oder eine Rechenaufgabe tippen.',
@@ -2293,15 +2300,65 @@ class _LumoCallScreenState extends State<LumoCallScreen>
             'Silben: Banane',
             () => _startLesson(LumoCallLesson.syllables('Banane')),
           ),
+          // Lumos Schreibtafel war bisher nur über einen getippten Satz wie
+          // „Wie schreibt man A?“ erreichbar. Jetzt gibt es einen Knopf.
+          _starter(
+            'Lumo schreibt vor',
+            () => unawaited(_pickTraceSymbol()),
+            key: const ValueKey('lumo-call-trace-start'),
+            icon: Icons.draw_rounded,
+          ),
         ],
       );
 
-  Widget _starter(String label, VoidCallback onTap) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-        child: OutlinedButton(
-          onPressed: onTap,
-          child: Text(label, style: const TextStyle(color: Colors.white)),
+  /// Lumos Schreibtafel braucht weder Mikrofon noch Internet noch Minuten:
+  /// Sie ist vor dem Gespräch und auch ohne freigegebenen Anruf erreichbar.
+  Widget _traceLessonButton(Key key) => OutlinedButton.icon(
+        key: key,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          minimumSize: const Size(48, 56),
+          side: const BorderSide(color: Color(0xFFFFD675), width: 1.4),
         ),
+        onPressed:
+            _editingPolicy ? null : () => unawaited(_openTraceLessonPage()),
+        icon: const Icon(Icons.draw_rounded, color: Color(0xFFFFD675)),
+        label: const Text('Lumo schreibt vor'),
+      );
+
+  /// Schreibstunde an Lumos Tafel ohne laufenden Anruf.
+  Future<void> _openTraceLessonPage() async {
+    final symbol = await LumoTraceSymbolPicker.show(context);
+    if (!mounted || symbol == null) return;
+    await Navigator.of(context).push<void>(LumoTraceLessonPage.route(
+        [symbol],
+        voiceEnabled: widget.appState.state.settings.voiceEnabled));
+  }
+
+  Future<void> _pickTraceSymbol() async {
+    final symbol = await LumoTraceSymbolPicker.show(context);
+    if (!mounted || symbol == null || _session.ended) return;
+    _openTraceCoach([symbol]);
+  }
+
+  Widget _starter(String label, VoidCallback onTap,
+          {Key? key, IconData? icon}) =>
+      ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        child: icon == null
+            ? OutlinedButton(
+                key: key,
+                onPressed: onTap,
+                child: Text(label, style: const TextStyle(color: Colors.white)),
+              )
+            : OutlinedButton.icon(
+                key: key,
+                onPressed: onTap,
+                icon: Icon(icon, color: LumoVisualTokens.gold),
+                label: Text(label,
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w800)),
+              ),
       );
 
   Widget _textRow() => Row(
