@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumo_lernen/core/explain/lumo_explain_model.dart';
 import 'package:lumo_lernen/core/explain/lumo_task_explainer.dart';
 import 'package:lumo_lernen/features/learning/widgets/lumo_explain_panel.dart';
 import 'package:lumo_lernen/widgets/holo/lumo_explain_holo.dart';

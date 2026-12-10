@@ -40,6 +40,9 @@ LumoTaskExplanation? _capitalNoun(ExplainInput t) {
 LumoTaskExplanation? _fallback(ExplainInput t) {
   final quoted = Ex.quoted(t.prompt);
   if (t.handwriting || t.choices.length < 2) return null;
+  // Ohne ein Wort aus der Aufgabe bliebe nur ein allgemeiner Lesesatz. Dann
+  // ist der bewährte Tipp der Einheit (etwa die Rechtschreibregel) besser.
+  if (quoted.isEmpty) return null;
   final cards = Gk.cardsOder(t);
   if (cards.length > 150) return null;
   final focus = quoted.isNotEmpty && quoted.first.length <= 60

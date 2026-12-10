@@ -39,25 +39,52 @@ class TaskHintService {
     return bewaehrt;
   }
 
-  /// Einheiten, deren bewährte Tipps aus den Ziffern oder dem Uhrbild der
-  /// Aufgabe gebaut sind, ohne eine ganze Zahl der Angabe zu wiederholen.
+  /// Einheiten, deren bewährte Tipps aus den Ziffern der Aufgabe gebaut
+  /// sind, ohne eine ganze Zahl der Angabe zu wiederholen.
   static const _folgenAusZiffern = <String>{
-    'Uhrzeit',
     'Schriftliche Addition',
     'Schriftliche Subtraktion',
   };
 
-  /// Ob für diese Aufgabe die bewährte Tippfolge gilt: Eine ihrer drei Stufen
-  /// nennt eine Angabe der Aufgabe (eine ihrer Zahlen oder ein Wort in
+  /// Ob für diese Aufgabe die bewährte Tippfolge gilt: Sie stammt aus einer
+  /// gezielt für diese Aufgabenform gebauten Hilfe, oder eine ihrer drei
+  /// Stufen nennt eine Angabe der Aufgabe (eine ihrer Zahlen oder ein Wort in
   /// Anführungszeichen), oder Lumo hat keine eigene Erklärung dafür.
   bool usesProvenHints(LumoTask task) {
     if (_folgenAusZiffern.contains(task.unit)) return true;
+    if (_hatGezielteFolge(task)) return true;
     for (var level = 1; level <= 3; level++) {
       if (nenntAngabe(task.prompt, _bewaehrterTipp(task, level: level))) {
         return true;
       }
     }
     return explanationFor(task) == null;
+  }
+
+  /// Folgt die Aufgabe einer der gezielt gebauten Hilfen (Diagramm, eigene
+  /// Aufgabenform, Brüche, Dezimalzahlen, Stellenwert, kleines Einmaleins,
+  /// Silben, Rechtschreibregel)? Die Reihenfolge entspricht
+  /// [_bewaehrterTipp]: Ein Einheiten-Tipp davor verdeckt die späteren.
+  bool _hatGezielteFolge(LumoTask task) {
+    if (task.dataChart != null) return true;
+    // Die Ersatzprobe ist die Methode; die Karten zu nennen wäre hier schon
+    // die halbe Antwort.
+    if (task.unit.toLowerCase().contains('dass oder das')) return true;
+    for (var level = 1; level <= 3; level++) {
+      if (gezielterHint(task, level) != null ||
+          _fractionHint(task, level) != null ||
+          _decimalHint(task, level) != null) {
+        return true;
+      }
+      if (_unitHint(task, level) != null) continue;
+      if (_placeValueHint(task, level, aufloesen: false) != null ||
+          _kleinesEinmaleins(task, level) != null ||
+          _silbenHint(task, level) != null ||
+          _rechtschreibHint(task, level) != null) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// Erster Tipp einer reinen Rechnung mit ihren Zahlen. Er muss zum zweiten
