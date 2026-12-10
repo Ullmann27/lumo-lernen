@@ -204,13 +204,18 @@ Der Zugangsschlüssel der verschlüsselten Filmseite gehört in keine Datei.
    auf dem Drehteller.** Lokal am aktuellen Zweig (OpenGL, echtes 2400×1080,
    Dichte 2,625, Weg Rennen → Pause → Menü → Garage) stand das Kart in jedem
    der ersten acht Bilder nach dem Umschalten und im Ruhebild korrekt auf der
-   Bühne, die Liste zeigte zwei Karts. Schluss daraus (begründete Vermutung,
-   am Gerät nicht bewiesen): Der Rundgang fotografiert im ersten Moment, in dem
-   „Teile wechseln“ lesbar ist; auf dem langsamen Emulator sind Liste und
-   Kameraausschnitt dann noch nicht gesetzt. Ob ein Kind diese leere Bühne
-   sichtbar lange sieht, ist offen. **Nächster Schritt:** im Android-Rundgang
-   nach dem Tipp auf „Garage“ eine Bildfolge über zwei bis drei Sekunden
-   speichern und Dauer der leeren Bühne messen; das erste Bild weiter
+   Bühne, die Liste zeigte zwei Karts. **Einordnung:** Das spätere Bild
+   stammt aus der Teilewerkstatt, also einem anderen Garagenzustand mit
+   eigenem Kameraausschnitt. Es belegt, dass Kart und Bühnenmodell im Lauf
+   vorhanden waren, aber nicht, dass die Bühne im Karts-Tab von selbst
+   erscheint. Ob es ein Übergangsbild des langsamen Emulators ist oder der
+   Karts-Tab am Gerät dauerhaft leer bleibt, ist offen; lokal ließ sich der
+   Fehler nicht nachstellen.
+   **Nächster Schritt:** im Android-Rundgang
+   nach dem Tipp auf „Garage“ im selben Karts-Tab ohne weiteren Klick eine
+   Bildfolge über zwei bis drei Sekunden speichern, dazu aktive Kamera,
+   Viewport-Größe und Bühnenmodell protokollieren; zuerst auf dem Pin
+   `14631250`, dann auf dem aktuellen nativen Zweig; das erste Bild weiter
    protokollieren, die Bühnenprüfung zusätzlich am eingeschwungenen Bild
    machen, keine Grenzwerte senken. Dauert die leere Phase länger als wenige
    Bilder, im Menü (`scripts/games/kart_spatial_menu.gd`,
