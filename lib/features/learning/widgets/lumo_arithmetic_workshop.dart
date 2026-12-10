@@ -326,6 +326,14 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
   String _z(int n) => n == 1 ? '1 Zehnerstange' : '$n Zehnerstangen';
   String _e(int n) => n == 1 ? '1 Einerwürfel' : '$n Einerwürfel';
 
+  /// Nennt nur, was wirklich gelegt wird: „8 Einerwürfel“ statt
+  /// „0 Zehnerstangen und 8 Einerwürfel“.
+  String _parts(int tens, int ones) {
+    if (tens == 0) return _e(ones);
+    if (ones == 0) return _z(tens);
+    return '${_z(tens)} und ${_e(ones)}';
+  }
+
   static const _bundleHint =
       'Zehn Einer sind so viel wie ein Zehner. Tippe auf '
       '„10 Einer bündeln“!';
@@ -333,19 +341,17 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
       'Genau, das ist ${problem.a}! Tippe auf „Weiter“.';
   String get _firstTooMuchText =>
       'Das ist mehr als ${problem.a}. Nimm etwas zurück.';
-  String get _buildText =>
-      'Lege zuerst ${problem.a}: ${_z(aTens)} und ${_e(aOnes)}.';
+  String get _buildText => 'Lege zuerst ${problem.a}: ${_parts(aTens, aOnes)}.';
   String get _plusReadyText =>
       'Prima, ${problem.b} liegen dazu. Tippe auf „Weiter“.';
   String get _plusText =>
-      'Jetzt kommen ${problem.b} dazu. Lege ${_z(bTens)} und '
-      '${_e(bOnes)} in Gold dazu.';
+      'Jetzt kommen ${problem.b} dazu. Lege ${_parts(bTens, bOnes)} '
+      'in Gold dazu.';
   String get _minusReadyText =>
       'Du hast ${problem.b} weggenommen. Tippe auf „Weiter“.';
   static const _openText = 'Es liegen zu wenig Einer da. Brich eine '
       'Zehnerstange in zehn Einer auf!';
-  String get _minusText =>
-      'Nimm ${problem.b} weg: ${_z(bTens)} und ${_e(bOnes)}.';
+  String get _minusText => 'Nimm ${problem.b} weg: ${_parts(bTens, bOnes)}.';
   static const _regroupText = 'Jetzt liegen mehr als neun Einer da. Immer '
       'zehn Einer kannst du zu einer Zehnerstange bündeln!';
   static const _tooEarlyText =
@@ -353,7 +359,7 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
   static const _countText = 'Zähle jetzt, was auf dem Tisch liegt. Tippe '
       'zuerst die Zehnerstangen an, dann die Einer.';
   static const _doneText =
-      'Super gezählt! Schreib dein Ergebnis jetzt oben in die Aufgabe.';
+      'Super gezählt! Antworte jetzt mit deinem Ergebnis bei der Aufgabe.';
 
   /// Alle Sätze, die Lumo bei dieser Aufgabe sagen kann. Die Sprechblase
   /// hält Platz für den längsten, damit darunter nichts verrutscht.
@@ -434,12 +440,6 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       LumoLivingController(state: LumoLivingState.greet);
   String? _spoken;
 
-  /// Höchststand der sichtbaren Stangen und Würfel dieser Aufgabe. Die
-  /// Felder behalten diese Höhe, damit die Knöpfe darunter beim Legen und
-  /// Zurücknehmen nicht unter dem Finger wegrutschen.
-  int _rodsHigh = 0;
-  int _cubesHigh = 0;
-
   @override
   void initState() {
     super.initState();
@@ -455,8 +455,6 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       _model.dispose();
       _model = ArithmeticWorkshopModel(widget.problem)..addListener(_changed);
       _spoken = null;
-      _rodsHigh = 0;
-      _cubesHigh = 0;
     }
   }
 
@@ -526,9 +524,11 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
                   const SizedBox(height: 10),
                   _lumoRow(lumoSize),
                   const SizedBox(height: 12),
-                  _table(cube, calm),
-                  const SizedBox(height: 12),
+                  // Knöpfe über den Feldern: Wenn die Felder beim Legen
+                  // wachsen, bleibt jeder Knopf unter dem Finger des Kindes.
                   _controls(),
+                  const SizedBox(height: 12),
+                  _table(cube, calm),
                 ],
               ),
             ),
@@ -730,8 +730,7 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
     final counting = _model.step == ArithmeticWorkshopStep.count ||
         _model.step == ArithmeticWorkshopStep.done;
     final minus = !widget.problem.plus;
-    Widget column(String title, String? info, Widget content,
-            {Key? key, Widget? reserve}) =>
+    Widget column(String title, String? info, Widget content, {Key? key}) =>
         Expanded(
           child: Container(
             key: key,
@@ -759,12 +758,12 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
                 // Ruhige Darstellung ohne Größenanimation: Eine Dauer von
                 // null lässt AnimatedSize während des Layouts nachlaufen.
                 if (calm)
-                  _reserved(reserve, content)
+                  content
                 else
                   AnimatedSize(
                     duration: LearningSceneMotion.interaction,
                     alignment: Alignment.topCenter,
-                    child: _reserved(reserve, content),
+                    child: content,
                   ),
               ],
             ),
@@ -791,9 +790,11 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
         break;
     }
 
+    // Enger Abstand: Auf einem 412-dp-Handy passen drei Stangen in eine
+    // Reihe, jede behält ihre 48-dp-Tippfläche.
     final rods = Wrap(
       alignment: WrapAlignment.center,
-      spacing: 6,
+      spacing: 2,
       runSpacing: 10,
       crossAxisAlignment: WrapCrossAlignment.end,
       children: [
@@ -876,86 +877,14 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       ],
     );
 
-    // Platz für alles, was bei dieser Aufgabe vorkommen kann: beim Legen,
-    // nach dem Dazulegen oder Öffnen und beim Zählen in 48-dp-Feldern.
-    final p = widget.problem;
-    final aTens = p.a ~/ 10, aOnes = p.a % 10;
-    final bTens = p.b ~/ 10, bOnes = p.b % 10;
-    final expectedRods =
-        p.plus ? aTens + bTens + (aOnes + bOnes >= 10 ? 1 : 0) : aTens;
-    final expectedCubes =
-        p.plus ? aOnes + bOnes : aOnes + (aOnes < bOnes ? 10 : 0);
-    _rodsHigh = math.max(
-        _rodsHigh, _model.rods.length + (minus ? _model.removedTens : 0));
-    _cubesHigh = math.max(
-        _cubesHigh, _model.cubes.length + (minus ? _model.removedOnes : 0));
-    final rodSlots = math.max(expectedRods, _rodsHigh);
-    final cubeSlots = math.max(expectedCubes, _cubesHigh);
-    final countedOnes = p.result % 10;
-    final rodsReserve = Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 6,
-      runSpacing: 10,
-      crossAxisAlignment: WrapCrossAlignment.end,
-      children: [
-        for (var i = 0; i < rodSlots; i++) PlaceValueRod(cube: cube, label: ''),
-      ],
-    );
-    final cubesReserve = Stack(children: [
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 2,
-        runSpacing: 2,
-        children: [
-          for (var i = 0; i < cubeSlots; i++)
-            PlaceValueCube(cube: cube, label: ''),
-        ],
-      ),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 2,
-        runSpacing: 2,
-        children: [
-          for (var i = 0; i < countedOnes; i++)
-            const SizedBox.square(dimension: 48),
-          if (minus)
-            for (var i = 0; i < bOnes; i++)
-              PlaceValueCube(cube: cube, label: ''),
-        ],
-      ),
-    ]);
-
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         column('Zehner', tensInfo, rods,
-            key: const ValueKey('arith-tens-column'), reserve: rodsReserve),
+            key: const ValueKey('arith-tens-column')),
         const SizedBox(width: 8),
         column('Einer', onesInfo, cubes,
-            key: const ValueKey('arith-ones-column'), reserve: cubesReserve),
-      ],
-    );
-  }
-
-  /// Unsichtbare, nicht antippbare Platzhalter halten die Feldhöhe fest.
-  Widget _reserved(Widget? reserve, Widget content) {
-    if (reserve == null) return content;
-    return Stack(
-      fit: StackFit.passthrough,
-      alignment: Alignment.topCenter,
-      children: [
-        ExcludeSemantics(
-          child: IgnorePointer(
-            child: Visibility(
-              visible: false,
-              maintainSize: true,
-              maintainAnimation: true,
-              maintainState: true,
-              child: reserve,
-            ),
-          ),
-        ),
-        content,
+            key: const ValueKey('arith-ones-column')),
       ],
     );
   }

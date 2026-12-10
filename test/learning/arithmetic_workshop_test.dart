@@ -41,16 +41,14 @@ void main() {
         'Wie viele Zehner hat 47?',
         '2,5 + 3 = ?',
       ]) {
-        expect(ArithmeticWorkshopProblem.parse(prompt), isNull,
-            reason: prompt);
+        expect(ArithmeticWorkshopProblem.parse(prompt), isNull, reason: prompt);
       }
       // Passt die Lösung der Aufgabe nicht zur Rechnung, bleibt es zu.
       expect(ArithmeticWorkshopProblem.parse('34 + 25 = ?', correctAnswer: 60),
           isNull);
     });
 
-    test('jede erzeugte Aufgabe „Plus/Minus bis 100“ der 2. Klasse passt',
-        () {
+    test('jede erzeugte Aufgabe „Plus/Minus bis 100“ der 2. Klasse passt', () {
       var opened = 0;
       for (final unit in ['Plus bis 100', 'Minus bis 100']) {
         for (var seed = 0; seed < 120; seed++) {
@@ -60,8 +58,7 @@ void main() {
           final problem = ArithmeticWorkshopProblem.parse(task.prompt,
               correctAnswer: task.answer);
           expect(problem, isNotNull, reason: task.prompt);
-          expect('${problem!.result}', task.answer.trim(),
-              reason: task.prompt);
+          expect('${problem!.result}', task.answer.trim(), reason: task.prompt);
           opened++;
         }
       }
@@ -191,6 +188,34 @@ void main() {
         expect(text.contains('63'), isFalse, reason: text);
       }
     });
+
+    test('Lumo nennt keine null Stangen oder null Würfel', () {
+      // Echter Fund in der App: „Lege 0 Zehnerstangen und 8 Einerwürfel“.
+      final plus = ArithmeticWorkshopModel(
+          const ArithmeticWorkshopProblem(49, 8, plus: true));
+      expect(
+          plus.instruction,
+          'Lege zuerst 49: 4 Zehnerstangen und '
+          '9 Einerwürfel.');
+      lay(plus, 4, 9);
+      plus.advance();
+      expect(plus.instruction,
+          'Jetzt kommen 8 dazu. Lege 8 Einerwürfel in Gold dazu.');
+
+      final minus = ArithmeticWorkshopModel(
+          const ArithmeticWorkshopProblem(70, 30, plus: false));
+      expect(minus.instruction, 'Lege zuerst 70: 7 Zehnerstangen.');
+      lay(minus, 7, 0);
+      minus.advance();
+      expect(minus.instruction, 'Nimm 30 weg: 3 Zehnerstangen.');
+
+      for (final m in [plus, minus]) {
+        for (final text in m.allInstructions) {
+          expect(text, isNot(contains(' 0 ')), reason: text);
+          expect(text, isNot(contains('oben')), reason: text);
+        }
+      }
+    });
   });
 
   group('Werkstatt mit Knöpfen bedienen', () {
@@ -215,8 +240,7 @@ void main() {
         var closed = false;
         await tester.pumpWidget(MediaQuery(
           data: MediaQueryData(
-              size: size,
-              textScaler: TextScaler.linear(narrow ? 1.6 : 1.0)),
+              size: size, textScaler: TextScaler.linear(narrow ? 1.6 : 1.0)),
           child: MaterialApp(
             theme: LumoAppTheme.light(),
             home: Scaffold(
@@ -259,7 +283,7 @@ void main() {
           await tap(tester, 'arith-cube-$i');
         }
         expect(find.byKey(const ValueKey('arith-done')), findsOneWidget);
-        expect(spoken.last, contains('Schreib dein Ergebnis'));
+        expect(spoken.last, contains('Antworte jetzt mit deinem Ergebnis'));
         expect(spoken.any((t) => t.contains('63')), isFalse);
         await tap(tester, 'arith-close');
         expect(closed, isTrue);
@@ -295,7 +319,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
         final box = find.byKey(const ValueKey('lumo-arithmetic-workshop'));
         Offset where(String key) =>
-            tester.getCenter(find.byKey(ValueKey(key))) - tester.getTopLeft(box);
+            tester.getCenter(find.byKey(ValueKey(key))) -
+            tester.getTopLeft(box);
         // Innerhalb eines Schritts tippt das Kind mehrmals hintereinander;
         // dabei darf der Knopf nicht wandern. Ein neuer Schritt darf die
         // Leiste neu ordnen.
