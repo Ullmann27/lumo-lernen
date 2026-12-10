@@ -63,7 +63,9 @@ void main() {
           'Lumos Kart-Turnier beginnt um 7 Uhr und dauert 1 Stunde. '
           'Um wie viel Uhr ist es aus?',
           unit: 'Uhr-Abenteuer'));
-      expect(all.first, 'Zähle die Stunden von der Startzeit weiter.');
+      // Der erste Tipp nennt die Startzeit genau dieser Aufgabe.
+      expect(all.first, contains('7 Uhr'));
+      expect(all.join(' '), contains('weiter'));
       for (final text in all) {
         expect(text, isNot(contains(minusTip)));
         expect(text, isNot(contains('Wandle zuerst die ganzen Stunden um')));
@@ -107,13 +109,18 @@ void main() {
       }
     });
 
-    test('reine Rechnungen behalten ihren Plus- und Minus-Tipp', () {
-      expect(hints.explain(task('9 - 4 = ?', unit: 'Minus bis 10')),
-          contains(minusTip));
-      expect(hints.explain(task('62 − 24 = ?', unit: 'Minus bis 100')),
-          contains(minusTip));
-      expect(hints.explain(task('5 + 3 = ?', unit: 'Plus bis 10')),
-          contains(plusTip));
+    test('reine Rechnungen bekommen einen Minus- oder Plus-Tipp mit ihren Zahlen',
+        () {
+      // Seit Lumos aufgabenbezogenen Erklärungen nennt schon der erste Tipp
+      // die Zahlen der Rechnung, statt allgemein von „der zweiten Menge“ zu
+      // sprechen.
+      final minus10 = hints.explain(task('9 - 4 = ?', unit: 'Minus bis 10'));
+      expect(minus10, allOf(contains('9'), contains('4'), contains('weg')));
+      final minus100 =
+          hints.explain(task('62 − 24 = ?', unit: 'Minus bis 100'));
+      expect(minus100, allOf(contains('24'), contains('weg')));
+      final plus10 = hints.explain(task('5 + 3 = ?', unit: 'Plus bis 10'));
+      expect(plus10, allOf(contains('5'), contains('3'), contains('dazu')));
     });
 
     test('alle Abenteuer-Aufgaben: drei eigene Stufen, passende Rechenart', () {

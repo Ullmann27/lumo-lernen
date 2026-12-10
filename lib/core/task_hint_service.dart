@@ -1,5 +1,6 @@
 import '../domain/learning/whole_arithmetic.dart';
 import '../domain/tutoring/lumo_nachhilfe.dart';
+import 'explain/lumo_task_explainer.dart';
 import 'holo_lesson_catalog.dart';
 import 'school_exercise_generator.dart';
 
@@ -9,10 +10,95 @@ part 'task_hint_targeted.dart';
 class TaskHintService {
   const TaskHintService();
 
+  /// Lumos aufgabenbezogene Erklärung mit Bild für die Tafel, falls es für
+  /// diese Aufgabe eine gibt. Aufgaben mit Diagramm behalten ihre eigene Hilfe.
+  LumoTaskExplanation? explanationFor(LumoTask task) => task.dataChart != null
+      ? null
+      : const LumoTaskExplainer().explain(ExplainInput.of(task));
+
   /// [stellenwertAufloesen] ist nur für die Mini-Lektion des lokalen Tutors
   /// gedacht: Dort zeigt die dritte Stufe die Zerlegung mit Zehnerstangen.
   /// Im Übungsablauf bleibt auch der dritte Tipp ohne Lösung.
+  ///
+  /// Die bewährte Tippfolge bleibt, wenn sie auf genau diese Aufgabe eingeht
+  /// (siehe [usesProvenHints]). Eine Folge aus allgemeinen Sätzen, die zu
+  /// jeder Aufgabe der Einheit passen würde, weicht Lumos Erklärung zu genau
+  /// dieser Aufgabe. Bei einer reinen Rechnung nennt außerdem schon der erste
+  /// Tipp ihre Zahlen.
   String explain(LumoTask task,
+      {int level = 1, bool stellenwertAufloesen = false}) {
+    final bewaehrt = _bewaehrterTipp(task,
+        level: level, stellenwertAufloesen: stellenwertAufloesen);
+    if (stellenwertAufloesen) return bewaehrt;
+    final eigen = explanationFor(task);
+    if (eigen == null) return bewaehrt;
+    if (!usesProvenHints(task)) return eigen.step(level);
+    if (level == 1 && !nenntAngabe(task.prompt, bewaehrt)) {
+      return _einstiegMitZahlen(task, eigen) ?? bewaehrt;
+    }
+    return bewaehrt;
+  }
+
+  /// Einheiten, deren bewährte Tipps aus den Ziffern oder dem Uhrbild der
+  /// Aufgabe gebaut sind, ohne eine ganze Zahl der Angabe zu wiederholen.
+  static const _folgenAusZiffern = <String>{
+    'Uhrzeit',
+    'Schriftliche Addition',
+    'Schriftliche Subtraktion',
+  };
+
+  /// Ob für diese Aufgabe die bewährte Tippfolge gilt: Eine ihrer drei Stufen
+  /// nennt eine Angabe der Aufgabe (eine ihrer Zahlen oder ein Wort in
+  /// Anführungszeichen), oder Lumo hat keine eigene Erklärung dafür.
+  bool usesProvenHints(LumoTask task) {
+    if (_folgenAusZiffern.contains(task.unit)) return true;
+    for (var level = 1; level <= 3; level++) {
+      if (nenntAngabe(task.prompt, _bewaehrterTipp(task, level: level))) {
+        return true;
+      }
+    }
+    return explanationFor(task) == null;
+  }
+
+  /// Erster Tipp einer reinen Rechnung mit ihren Zahlen. Er muss zum zweiten
+  /// bewährten Tipp passen: Führt der über das Zerlegen, schickt der erste
+  /// das Kind nicht schon zum Untereinanderschreiben.
+  String? _einstiegMitZahlen(LumoTask task, LumoTaskExplanation eigen) {
+    final rechnung = _reineRechnung(task.prompt);
+    if (rechnung == null) return null;
+    final einstieg = eigen.step(1);
+    final zweiter = _bewaehrterTipp(task, level: 2);
+    if (!einstieg.contains('untereinander') &&
+        !einstieg.contains('darunter')) {
+      return einstieg;
+    }
+    if (zweiter.contains('untereinander')) return einstieg;
+    final links = rechnung.group(1)!;
+    final rechts = rechnung.group(3)!;
+    return switch (rechnung.group(2)!) {
+      '+' => 'Zu $links kommen $rechts dazu. Das geht gut in Teilen: '
+          'erst die große Stelle, dann die kleineren.',
+      '−' || '-' => 'Von $links sollen $rechts weg. Das geht gut in Teilen: '
+          'erst die große Stelle, dann die kleineren.',
+      _ => null,
+    };
+  }
+
+  static final _zahl = RegExp(r'\d+(?:[.,]\d+)*');
+  static final _zitat = RegExp(r'„([^“”"]+)[“”"]');
+
+  /// Nennt [tipp] eine Zahl oder ein zitiertes Wort aus [prompt]?
+  static bool nenntAngabe(String prompt, String tipp) {
+    final zahlen = {for (final m in _zahl.allMatches(prompt)) m[0]!};
+    if (_zahl.allMatches(tipp).any((m) => zahlen.contains(m[0]))) return true;
+    for (final m in _zitat.allMatches(prompt)) {
+      final wort = m[1]!.trim();
+      if (wort.length >= 2 && tipp.contains(wort)) return true;
+    }
+    return false;
+  }
+
+  String _bewaehrterTipp(LumoTask task,
       {int level = 1, bool stellenwertAufloesen = false}) {
     if (task.dataChart case final exercise?) {
       if (exercise.tallyToTable) {
@@ -850,6 +936,14 @@ class TaskHintService {
     return null;
   }
 
+  /// Reine Rechnung wie „47 + 28 = ?“ oder „Rechne 9 · 6“.
+  static RegExpMatch? _reineRechnung(String prompt) =>
+      RegExp(r'^\s*(?:(?:Schriftlich|Blitzlicht):\s*)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*=\s*\?\s*$')
+          .firstMatch(prompt) ??
+      RegExp(r'^\s*(?:Rechne\s+)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*[.?]?\s*$',
+              caseSensitive: false)
+          .firstMatch(prompt);
+
   String _guidedHint(LumoTask task, int level) {
     final unit = task.unit.toLowerCase();
     if (task.subject == 'Mathematik') {
@@ -857,12 +951,7 @@ class TaskHintService {
       if (million != null) return million;
       final missing = _MissingNumber.parse(task.prompt);
       if (missing != null) return missing.hint(level);
-      final expression = RegExp(
-                  r'^\s*(?:(?:Schriftlich|Blitzlicht):\s*)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*=\s*\?\s*$')
-              .firstMatch(task.prompt) ??
-          RegExp(r'^\s*(?:Rechne\s+)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*[.?]?\s*$',
-                  caseSensitive: false)
-              .firstMatch(task.prompt);
+      final expression = _reineRechnung(task.prompt);
       if (expression != null) {
         final left = int.parse(expression.group(1)!);
         final right = int.parse(expression.group(3)!);
@@ -989,8 +1078,8 @@ class TaskHintService {
           : 'Prüfe jede Antwort: Gibt es im Text eine Stelle, die sie belegt? Wähle erst, wenn du diese Stelle gefunden hast.';
     }
     return level == 2
-        ? '${explain(task)} Probiere jede Antwort einzeln und begründe, ob sie zur Frage passt.'
-        : '${explain(task)} Schließe zuerst eine unpassende Antwort aus. Vergleiche die übrigen noch einmal mit dem entscheidenden Wort in der Frage.';
+        ? '${_bewaehrterTipp(task)} Probiere jede Antwort einzeln und begründe, ob sie zur Frage passt.'
+        : '${_bewaehrterTipp(task)} Schließe zuerst eine unpassende Antwort aus. Vergleiche die übrigen noch einmal mit dem entscheidenden Wort in der Frage.';
   }
 }
 

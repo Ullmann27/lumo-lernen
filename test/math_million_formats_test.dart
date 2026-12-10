@@ -34,11 +34,15 @@ void main() {
         compare++;
       } else if (task.prompt.startsWith('Welchen Wert')) {
         place++;
-        expect(hints.explain(task), contains('Stellenwerttafel'));
+        // Der erste Tipp schickt zu der Ziffer genau dieser Zahl und zu
+        // ihrer Stelle; die Stellenwerttafel zeigt Lumos Holo-Bild dazu.
+        expect(hints.explain(task),
+            allOf(contains('Such die Ziffer'), contains('Stelle')));
       } else {
         round++;
         expect(task.prompt, startsWith('Runde '));
-        expect(hints.explain(task, level: 2), contains('Hunderterziffer'));
+        // Der zweite Tipp zeigt auf die Hunderterstelle genau dieser Zahl.
+        expect(hints.explain(task, level: 2), contains('Hunderter'));
       }
       // Die Lösung steht nicht in der Frage.
       expect(task.prompt.contains(' ${task.answer}?'), isFalse);
