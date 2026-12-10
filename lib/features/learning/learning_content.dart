@@ -27,6 +27,7 @@ import '../../core/school_exercise_generator.dart';
 import '../../core/task_quality_guard.dart';
 import '../../core/writing_target_parser.dart';
 import '../../core/task_hint_service.dart';
+import '../../core/explain/lumo_explain_model.dart';
 import '../../core/recent_task_repository.dart';
 import '../../core/session_variety_guard.dart';
 import '../../core/session_round_resume.dart';
@@ -298,10 +299,10 @@ class _LearningContentState extends State<LearningContent>
       _tutorHint != null && _tutorHint == _boardFrame.instruction;
   String? _ownedVoiceText;
   TaskTutorFrame get _boardFrame {
-    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', question: _inBoardWindow ? _boardQuestion : null);
+    final frame = TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', question: _inBoardWindow ? _boardQuestion : null, explanation: _taskExplanation);
     final alternate = _boardAlternate;
     return alternate == null || frame.halfTotal != null ? frame : TaskTutorFrame(alternate,frame.items,frame.focus,
-        objectId:frame.objectId, syllableExample: frame.syllableExample);
+        objectId:frame.objectId, syllableExample: frame.syllableExample, explanation: frame.explanation);
   }
   bool _ownsBoardVoice(String text) => _foreground && _routeVisible && !_nativeLearningOpen &&
     _voiceRequest != null && _voice.playbackRequestRevision == _voiceRequest &&
@@ -377,6 +378,8 @@ class _LearningContentState extends State<LearningContent>
   static const int _recentUnitMemory = 10;
 
   late LumoTask _task;
+  /// Lumos Erklärung zur aktuellen Aufgabe für Tafel und Holo-Bild.
+  LumoTaskExplanation? _taskExplanation;
   late TaskInstance _taskInstance;
   DateTime _taskStartedAt = DateTime.now();
   bool _answered = false;
@@ -1054,6 +1057,7 @@ class _LearningContentState extends State<LearningContent>
       childId: _childId,
       difficulty: _task.difficulty,
     );
+    _taskExplanation = _taskHints.explanationFor(_task);
     _taskStartedAt = DateTime.now();
     _answered = false;
     _lastCorrect = null;
@@ -1479,7 +1483,7 @@ class _LearningContentState extends State<LearningContent>
       return;
     }
     final priorMaterial = _inBoardWindow && _boardOpen
-        ? TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '').instruction
+        ? TaskTutorFrame.forTask(_taskInstance, _workspace, _requestedHelpLevel, _tutorHint ?? '', explanation: _taskExplanation).instruction
         : null;
     final priorInstruction = _boardOpen ? _boardFrame.instruction : null;
     _boardOpen = true;

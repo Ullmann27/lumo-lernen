@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/explain/lumo_explain_model.dart';
 import '../../../core/lumo_voice.dart';
 import '../../../core/primary_school_word_data.dart';
 import '../../../domain/learning/lumo_learning_domain.dart';
 import '../../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../../widgets/baby_tutor/lumo_teaching_board_surface.dart';
+import '../../../widgets/holo/lumo_explain_holo.dart';
 import 'principle_material.dart';
 import 'bridge_coach.dart';
 import 'interactive_task_workspace.dart';
@@ -33,8 +35,12 @@ class TaskTutorFrame {
     this.objectId = 'learning-task',
     this.halfTotal,
     this.syllableExample,
+    this.explanation,
   });
 
+  /// Lumos Erklärung zu genau dieser Aufgabe. Sie liefert die Zeigeziele und
+  /// das Holo-Bild der Tafel, wenn kein eigenes Arbeitsmaterial offen ist.
+  final LumoTaskExplanation? explanation;
   final String instruction;
   final List<String> items;
   final int focus;
@@ -49,7 +55,7 @@ class TaskTutorFrame {
 
   factory TaskTutorFrame.forTask(TaskInstance task,
       TaskWorkspaceInteraction? event, int level, String hint,
-      {TutorQuestion? question}) {
+      {TutorQuestion? question, LumoTaskExplanation? explanation}) {
     final current = event?.taskId == task.taskInstanceId ? event : null;
     final state = current?.visibleState ?? const <String, Object?>{};
     final half = _halfPrompt.firstMatch(task.prompt);
@@ -105,8 +111,24 @@ class TaskTutorFrame {
           objectId: aside ? 'removed-tray' : 'remaining-tray');
     }
     if (question != null) {
-      final base = TaskTutorFrame.forTask(task, event, level, hint);
+      final base = TaskTutorFrame.forTask(task, event, level, hint,
+          explanation: explanation);
       final item = base.items[base.focus];
+      if (base.explanation case final own?) {
+        // Antworten auf „Wo hängst du gerade?“ aus Lumos Erklärung zu dieser
+        // Aufgabe, nicht aus allgemeinen Sätzen.
+        final words = switch (question) {
+          TutorQuestion.goal => own.goal,
+          TutorQuestion.meaning => own.step(2),
+          TutorQuestion.start => own.step(1),
+          TutorQuestion.next => current?.explanation.trim().isNotEmpty == true
+              ? current!.explanation
+              : own.step(level + 1),
+          TutorQuestion.check => own.check,
+        };
+        return TaskTutorFrame(words, base.items, base.focus,
+            objectId: base.objectId, explanation: own);
+      }
       final words = switch (question) {
         TutorQuestion.goal => InteractiveTaskWorkspace.goalFor(task),
         TutorQuestion.meaning => 'Schau auf „$item“. ${base.instruction}',
@@ -292,6 +314,20 @@ class TaskTutorFrame {
       }
     }
     final detail = current?.explanation.trim() ?? '';
+    if (explanation != null) {
+      final step = (level.clamp(1, 3)) - 1;
+      return TaskTutorFrame(
+        hint.isNotEmpty
+            ? hint
+            : detail.isNotEmpty
+                ? detail
+                : explanation.steps[step],
+        explanation.anchors,
+        step.clamp(0, explanation.anchors.length - 1),
+        objectId: current?.objectId ?? 'learning-task',
+        explanation: explanation,
+      );
+    }
     return TaskTutorFrame(
       hint.isNotEmpty
           ? hint
@@ -372,6 +408,18 @@ class TaskTutorBoard extends StatelessWidget {
     final text = Text(label, style: const TextStyle(
       color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700));
     if (index != frame.focus) return text;
+    if (frame.explanation != null) {
+      // Lumo zeigt auf eine Marke vor dem Etikett, damit der Zeigepunkt
+      // keine Ziffer und keinen Buchstaben verdeckt.
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const LumoBoardPointerTarget(child: SizedBox(width: 10, height: 10)),
+          const SizedBox(width: 6),
+          Flexible(child: text),
+        ],
+      );
+    }
     final separator = label.lastIndexOf('·');
     final actual = RegExp(r'\d+(?:[,.]\d+)?').allMatches(label, separator + 1).firstOrNull;
     return LumoBoardPointerTarget(
@@ -547,6 +595,36 @@ class TaskTutorBoard extends StatelessWidget {
           ),
         ),
       ),
+      if (frame.explanation case final own?) ...[
+        // Der Name des Wegs gehört zu Lumos eigenen Stufen. Steht ein
+        // bewährter Rechentipp auf der Tafel, bleibt nur das Bild.
+        if (own.steps.contains(frame.instruction) ||
+            frame.instruction == own.goal ||
+            frame.instruction == own.check)
+        Row(
+          key: const ValueKey('lumo-explain-way'),
+          children: [
+            const Icon(Icons.route_rounded, color: Color(0xffffd675), size: 18),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                'Lumos Weg: ${own.way}',
+                style: const TextStyle(
+                  color: Color(0xffffd675),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (own.model case final model?)
+          LumoExplainHolo(
+            key: ValueKey(('explain-holo', task.taskInstanceId)),
+            model: model,
+            quiet: quiet,
+          ),
+      ],
       if (workspace case final event?
           when event.toggleSubtractionStone != null &&
               event.taskId == task.taskInstanceId)
