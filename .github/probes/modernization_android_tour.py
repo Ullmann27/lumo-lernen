@@ -397,8 +397,35 @@ def _showroom_after_race(out: Path) -> dict:
 
     wait_for('Neue Fahrt auswählen', '22_pause_zur_garage', press=True)
     home = wait_for('Garage', '22_rueckkehr_hauptmenue', press=True, min_y=.80, max_y=.985)
-    garage = wait_for('Teile wechseln', '22_rueckkehr_garage', press=True)
+    garage = wait_for('Teile wechseln', '22_rueckkehr_garage', press=False)
+    # Keep the Karts tab untouched for three seconds. A kart rendered in the
+    # parts bay does not prove that the original Karts-tab preview appeared.
+    box = (.48,.38,.82,.65)
+    observation_start = time.monotonic()
+    observations = []
+    for index, offset in enumerate((0., .5, 1., 1.5, 2., 2.5, 3.)):
+        delay = observation_start + offset - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        frame = garage if index == 0 else _screencap()
+        frame_path = out / f'22_garage_karts_{index:02d}.png'
+        frame_path.write_bytes(frame)
+        row = {'file': frame_path.name, 'seconds': round(time.monotonic() - observation_start, 3),
+               'sha256': hashlib.sha256(frame).hexdigest()}
+        try:
+            row['stage'] = stage(frame, box)
+        except RuntimeError as error:
+            row['error'] = str(error)
+        observations.append(row)
+    (out / '22_garage_karts_same_tab.json').write_text(
+        json.dumps({'tab': 'Karts', 'touches_during_observation': 0,
+                    'frames': observations}, ensure_ascii=False, indent=2) + '\n')
+    wait_for('Teile wechseln', '22_garage_teile_aktion', press=True)
     parts = wait_for('Teilewerkstatt', '22_teilewerkstatt', press=False, max_y=.7)
+    # Keep the original first-frame gate and also fail on a later blank frame.
+    if any('error' in row for row in observations):
+        raise RuntimeError('Kartbühne im selben Karts-Tab nicht durchgehend sichtbar; '
+                           'siehe 22_garage_karts_same_tab.json')
     # Each sampled area is inside the unobscured 3D subject stage, excluding
     # tabs, balance and action buttons. Full original frames stay in the artifact.
     return {'hauptmenue': stage(home, (.15,.28,.39,.56)),
