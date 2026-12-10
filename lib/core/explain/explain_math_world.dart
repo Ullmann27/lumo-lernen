@@ -143,8 +143,11 @@ LumoTaskExplanation? _clockTrip(MathBuild b, String p) {
   final toFull = 60 - min;
   final Object third;
   if (min + d > 60) {
-    third = 'Bis zur vollen Stunde fehlen $toFull Minuten. Danach bleiben '
-        'noch ${d - toFull} Minuten für die neue Stunde.';
+    // Keine ausgerechneten Zwischenwerte: Der Rest steht schon für die
+    // Minuten der gesuchten Uhrzeit.
+    third = 'Der lange Zeiger kommt ganz oben an der vollen Stunde vorbei. '
+        'Wie viele Minuten fehlen von $start bis dahin? Den Rest der $d '
+        'Minuten zählst du in der neuen Stunde weiter.';
   } else if (min + d == 60) {
     third = 'Bis zur vollen Stunde fehlen genau $toFull Minuten. Der lange '
         'Zeiger landet ganz oben, der kurze erreicht die nächste Zahl.';

@@ -59,6 +59,10 @@ abstract final class LumoExplainGuard {
     if (e.way.trim().isEmpty || e.way.length > 44) {
       out.add('way: 1 bis 44 Zeichen');
     }
+    // Der Name des Wegs steht auf der Tafel, also gilt auch für ihn:
+    // keine Lösung.
+    final wayLeak = _leak(task, e.way);
+    if (wayLeak != null) out.add('way: $wayLeak');
     if (e.anchors.isEmpty || e.anchors.length > 4) {
       out.add('anchors: ein bis vier Etiketten');
     }

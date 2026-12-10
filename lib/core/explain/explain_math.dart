@@ -184,7 +184,8 @@ LumoTaskExplanation _plus(MathBuild b, int x, int y, bool written) {
       anchors: ['$x', '$y', if (tens > 0 && ones > 0) '$tens und $ones'],
       model: NumberLineModel(
         from: x ~/ 10 * 10,
-        to: ((sum + 9) ~/ 10) * 10,
+        // Immer über das Ergebnis hinaus: Das Ende des Strahls verrät nichts.
+        to: (sum ~/ 10 + 1) * 10,
         step: 10,
         marks: [x],
         hidden: [sum],
@@ -307,7 +308,10 @@ LumoTaskExplanation _minus(MathBuild b, int x, int y, bool written) {
       check: 'Rechne zur Probe dazu: dein Ergebnis plus $y muss $x ergeben.',
       anchors: ['$x', '$y', if (tens > 0 && ones > 0) '$tens und $ones'],
       model: NumberLineModel(
-        from: (x - y) ~/ 10 * 10,
+        // Der Strahl beginnt vor dem Ergebnis: Sein Anfang verrät nichts.
+        from: (x - y) % 10 == 0 && x - y >= 10
+            ? x - y - 10
+            : (x - y) ~/ 10 * 10,
         to: ((x + 9) ~/ 10) * 10,
         step: 10,
         marks: [x],
