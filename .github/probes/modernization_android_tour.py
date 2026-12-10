@@ -1795,9 +1795,19 @@ def main() -> int:
              visible_labels=len(lernen_before))
 
         tapped = try_tap(out, ['Spielen', 'Spiele'], 'nav-spiele')
-        time.sleep(2)
+        games_ready = False
+        for attempt_index in range(10):
+            nodes = live.live_nodes(out, f'nav-spiele-confirm-{attempt_index}')
+            if probe.games_page_ready(nodes, probe.PACKAGE):
+                games_ready = True
+                break
+            time.sleep(1)
+        if not games_ready:
+            probe.capture(out, '20_spiele_blocked')
+            step('navigate-spiele', False, label=tapped)
+            raise RuntimeError('Lumo Spielewelt is not visible with an enabled Kart entry')
         probe.capture_flutter_ready(out, '20_spiele')
-        step('navigate-spiele', tapped is not None, label=tapped)
+        step('navigate-spiele', True, label=tapped)
         prefs_before = probe.prefs(out, 'before-kart')
         if json.loads(prefs_before.get(evidence.PROFILE_KEY, '{}')).get('name') != 'LumoTest':
             raise RuntimeError('The onboarded child profile LumoTest is not stored')

@@ -286,8 +286,14 @@ class LumoTraceSymbolPicker extends StatelessWidget {
                   fontWeight: FontWeight.w900,
                   fontSize: 20)),
           const SizedBox(height: 14),
-          group('Große Buchstaben', LetterTemplates.uppercaseLetters..sort()),
-          group('Kleine Buchstaben', LetterTemplates.lowercaseLetters..sort()),
+          group('Große Buchstaben', [
+            ...(LetterTemplates.uppercaseLetters..sort()),
+            'Ä', 'Ö', 'Ü',
+          ]),
+          group('Kleine Buchstaben', [
+            ...(LetterTemplates.lowercaseLetters..sort()),
+            'ä', 'ö', 'ü', 'ß',
+          ]),
           group('Zahlen', LetterTemplates.numbers..sort()),
         ],
       ),
