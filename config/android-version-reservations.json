@@ -405,9 +405,9 @@
       "version": "0.15.23+2141",
       "status": "reserved_for_private_github_complete_candidate_20261210",
       "github_branch": "claude/lumo-120min-candidate-8vwv09",
-      "host_parent_commit": "44e65cab2aecb961ee0ba2a39bff4856cf2fcebb",
-      "native_commit": "450b8c3a3fb10e813506f2c66c8bf774e7017bf0",
-      "native_tree": "3d6b1709c94c3f2f3545078b14f6fa8177ec155a",
+      "host_parent_commit": "ee52b126754582b647cd63fde97a4ba654ad91ce",
+      "native_commit": "8542dc81e12f00a9c82bb26f4b2ce94218d6aa5a",
+      "native_tree": "21f3fc0af3c2be466eb44991f0d75818635d1280",
       "binary_exists": false,
       "release_accepted": false
     }
