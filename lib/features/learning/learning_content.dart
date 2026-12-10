@@ -216,6 +216,84 @@ class _LearningContentState extends State<LearningContent>
     });
   }
   String? _boardAlternate;
+
+  final GlobalKey _placeValuePosition = GlobalKey();
+
+  /// Zahl einer Zehner-und-Einer-Aufgabe, zu der es Lumos Zehner-Werkstatt
+  /// gibt: Stangen antippen, zählen und selbst bündeln.
+  int? get _placeValueNumber => _task.subject == 'Mathematik'
+      ? LumoPlaceValueWorkshop.numberForPrompt(_task.prompt)
+      : null;
+
+  bool get _placeValueWorkshopOpen =>
+      _allowHelp &&
+      !_answered &&
+      _requestedHelpLevel >= 3 &&
+      _placeValueNumber != null;
+
+  /// Öffnet die Zehner-Werkstatt direkt bei der Aufgabe. Früher lag sie
+  /// hinter drei Hinweisen und dem Tafelfenster; für die Wertung bleibt es
+  /// derselbe Weg: Das Kind hat Hilfe der dritten Stufe genutzt.
+  void _openPlaceValueWorkshop() {
+    final number = _placeValueNumber;
+    if (!mounted ||
+        _activeSessionScope != _sessionScope ||
+        !_allowHelp ||
+        _answered ||
+        _sessionFinished ||
+        number == null) {
+      return;
+    }
+    if (_boardOpen) _closeBoard();
+    _autoReadTimer?.cancel();
+    if (_placeValueLesson == null) {
+      final target = const LumoIntelligenceEngine()
+          .transferNumber(number, widget.appState.learningProfile.sceneMemory);
+      if (target != null) {
+        _placeValueLesson = PlaceValueLessonSession(
+            sourceNumber: number,
+            targetNumber: target,
+            sourceProblemId: _publishedTaskContext!.tutorScope.problemId,
+            sourceTaskId: _taskInstance.taskInstanceId,
+            generation: widget.appState.profileGeneration);
+      }
+    }
+    _placeValueLesson?.markTransferHelp();
+    final opened = _requestedHelpLevel < 3;
+    setState(() {
+      _showHelp = true;
+      _requestedHelpLevel = 3;
+      _sceneRequestSerial++;
+    });
+    if (opened) {
+      LumoCompanionRequests.instance
+          .recordInteraction(LumoInteractionKind.helpRequested);
+      _publishTaskContext();
+      LumoCompanionRequests.instance.recordLearningEvent(
+          LumoLearningEventKind.hintRequested,
+          context: _publishedTaskContext);
+      LumoCompanionRequests.instance.recordLearningEvent(
+          LumoLearningEventKind.hintAccepted,
+          context: _publishedTaskContext);
+    }
+    final taskId = _taskInstance.taskInstanceId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final anchor = _placeValuePosition.currentContext;
+      if (!mounted ||
+          taskId != _taskInstance.taskInstanceId ||
+          anchor == null ||
+          !_routeVisible) {
+        return;
+      }
+      final quiet = widget.appState.state.settings.reduceAnimations ||
+          widget.appState.state.settings.calmMode ||
+          MediaQuery.disableAnimationsOf(anchor);
+      revealIdleLearningTarget(anchor,
+          alignment: .04,
+          duration: quiet ? Duration.zero : const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic);
+    });
+  }
   bool get _boardIsHint => _boardOpen && _allowHelp && !_answered && _showHelp &&
       _tutorHint != null && _tutorHint == _boardFrame.instruction;
   String? _ownedVoiceText;
@@ -4252,19 +4330,27 @@ class _LearningContentState extends State<LearningContent>
                                 child:
                                     const Text('Lernschritt erneut speichern')),
                           ],
+                          // Die Zehner-Werkstatt ist von Anfang an sichtbar
+                          // angeboten und nicht mehr hinter drei Hinweisen
+                          // und dem Tafelfenster verborgen.
                           if (_allowHelp &&
                               !_answered &&
-                              _requestedHelpLevel >= 3 &&
-                              _task.subject == 'Mathematik' &&
-                              LumoPlaceValueWorkshop.numberForPrompt(
-                                      _task.prompt) !=
-                                  null) ...[
-                            const SizedBox(height: 14),
+                              !window &&
+                              !_sessionFinished &&
+                              !_placeValueWorkshopOpen &&
+                              _placeValueNumber != null) ...[
+                            const SizedBox(height: 10),
+                            _PlaceValueWorkshopEntry(
+                              number: _placeValueNumber!,
+                              onOpen: _openPlaceValueWorkshop,
+                            ),
+                          ],
+                          if (_placeValueWorkshopOpen) ...[
+                            SizedBox(key: _placeValuePosition, height: 14),
                             LumoPlaceValueWorkshop(
                               key: ValueKey(
                                   'lumo-place-value-${_taskInstance.taskInstanceId}'),
-                              number: LumoPlaceValueWorkshop.numberForPrompt(
-                                  _task.prompt)!,
+                              number: _placeValueNumber!,
                               lesson: _placeValueLesson,
                               onTransferChecked: (result) {
                                 if (!_allowHelp || result.proof == null) return;
@@ -5885,4 +5971,134 @@ class _LessonProgressRow extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// Gut sichtbarer Einstieg in Lumos Zehner-Werkstatt bei Aufgaben mit
+/// Zehnern und Einern.
+class _PlaceValueWorkshopEntry extends StatelessWidget {
+  const _PlaceValueWorkshopEntry({required this.number, required this.onOpen});
+
+  final int number;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Zehner-Werkstatt öffnen. $number mit Stangen und Würfeln '
+          'selbst zählen.',
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const ValueKey('place-value-workshop-open'),
+          onTap: onOpen,
+          borderRadius: BorderRadius.circular(20),
+          child: Ink(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF12447C), Color(0xFF0B2A57)],
+              ),
+              border: Border.all(color: const Color(0xFF53DDFD), width: 1.6),
+              boxShadow: const [
+                BoxShadow(
+                    color: Color(0x5553DDFD), blurRadius: 16, spreadRadius: -4),
+              ],
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 58,
+                  height: 62,
+                  child: CustomPaint(
+                    painter: _PlaceValueEntryPainter(
+                        tens: number ~/ 10, ones: number % 10),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Lumos Zehner-Werkstatt',
+                        style: TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Tippe die Stangen von $number an und zähle selbst.',
+                        style: const TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 13.5,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFBFE9F6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Icon(Icons.touch_app_rounded,
+                    color: Color(0xFFFFD675), size: 28),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Kleine Vorschau: bis zu vier Zehnerstangen und die Einer der Zahl.
+class _PlaceValueEntryPainter extends CustomPainter {
+  const _PlaceValueEntryPainter({required this.tens, required this.ones});
+
+  final int tens;
+  final int ones;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rods = tens.clamp(1, 4);
+    final rodWidth = size.width / 6.2;
+    final rodHeight = size.height * .68;
+    final rod = Paint()..color = const Color(0xFF55D3F7);
+    final line = Paint()
+      ..color = const Color(0xFF0E5F92)
+      ..strokeWidth = 1;
+    for (var i = 0; i < rods; i++) {
+      final left = i * rodWidth * 1.5;
+      final rect = RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, 0, rodWidth, rodHeight),
+          const Radius.circular(2.5));
+      canvas.drawRRect(rect, rod);
+      for (var k = 1; k < 10; k++) {
+        final y = rodHeight * k / 10;
+        canvas.drawLine(Offset(left, y), Offset(left + rodWidth, y), line);
+      }
+    }
+    final cube = Paint()..color = const Color(0xFFFFC266);
+    final side = size.width / 7.5;
+    for (var i = 0; i < ones.clamp(0, 5); i++) {
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              Rect.fromLTWH(i * side * 1.25, size.height - side, side, side),
+              const Radius.circular(2)),
+          cube);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlaceValueEntryPainter old) =>
+      old.tens != tens || old.ones != ones;
 }
