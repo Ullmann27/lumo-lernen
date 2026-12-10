@@ -154,11 +154,12 @@ LumoTaskExplanation? _rules(WorldBuild b, String p) {
   final table = m[4];
   final third = switch (property) {
     'gerade' =>
-      'Für die dritte Regel schau auf die letzte Ziffer: Gerade Zahlen '
-          'enden auf 0, 2, 4, 6 oder 8. Welche der übrigen Karten endet so?',
+      'Für die dritte Regel schau auf die letzte Ziffer: Bei geraden Zahlen '
+          'ist sie 0, 2, 4, 6 oder 8. Welche der übrigen Karten endet so?',
     'ungerade' =>
-      'Für die dritte Regel schau auf die letzte Ziffer: Ungerade Zahlen '
-          'enden auf 1, 3, 5, 7 oder 9. Welche der übrigen Karten endet so?',
+      'Für die dritte Regel schau auf die letzte Ziffer: Bei ungeraden '
+          'Zahlen ist sie 1, 3, 5, 7 oder 9. Welche der übrigen Karten endet '
+          'so?',
     'in der 5er-Reihe' =>
       'Für die dritte Regel schau auf die letzte Ziffer: Zahlen der '
           '5er-Reihe enden immer auf 0 oder 5. Welche der übrigen Karten '
@@ -374,8 +375,8 @@ LumoTaskExplanation? _oddOne(WorldBuild b, String p) {
           '${Ex.oder(things)}.',
     ],
     s1: [
-      '„Passt nicht dazu“ heißt: Bei ${Ex.und(things)} gehören drei Dinge '
-          'zur selben Gruppe. Eines gehört woanders hin.',
+      '„Passt nicht dazu“ heißt: Bei ${Ex.und(things)} haben drei Dinge '
+          'etwas Gemeinsames. Eines gehört woanders hin.',
     ],
     s2: [b.cards(ask)],
     s3: [
@@ -429,9 +430,9 @@ LumoTaskExplanation? _code(WorldBuild b, String p) {
       : 'E = 5, J = 10, O = 15, T = 20';
   final rule = shifted
       ? '„A = 2“ heißt: Jeder Buchstabe bekommt eine Zahl, die um 1 größer '
-          'ist als sein Platz im Abc.'
+          'ist als sein Platz im Alphabet.'
       : '„A = 1“ heißt: Jeder Buchstabe bekommt die Zahl seines Platzes im '
-          'Abc.';
+          'Alphabet.';
   final ask = sameLength.length == t.choices.length
       ? 'An welcher Stelle unterscheiden sich die Wörter?'
       : 'Welche haben genau $letters?';
