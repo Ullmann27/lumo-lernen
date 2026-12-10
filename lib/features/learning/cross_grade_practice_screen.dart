@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/app_state.dart';
 import '../../core/data_chart_exercise.dart';
+import '../../core/explain/lumo_explain_model.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/lumo_learning_session_contract.dart';
 import '../../core/task_hint_service.dart';
@@ -19,6 +20,7 @@ import 'renderers/shape_trace_task_renderer.dart';
 import 'renderers/writing_task_renderer.dart';
 import 'widgets/data_chart_workbench.dart';
 import 'widgets/interactive_task_workspace.dart';
+import 'widgets/lumo_explain_panel.dart';
 import 'widgets/cross_grade_visual_scene.dart';
 import '../../widgets/design/lumo_answer_crystal.dart';
 
@@ -60,6 +62,9 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
   static const _hints = TaskHintService();
   late final ExerciseFactory _factory;
   late LumoTask _task;
+
+  /// Lumos Erklärung zu genau dieser Aufgabe (Tipp, Zeigeziele, Holo-Bild).
+  LumoTaskExplanation? _explanation;
   late TaskInstance _taskInstance;
   String? _taskError;
   String? _selected;
@@ -253,6 +258,7 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
         throw StateError('The task changed the requested learning scope');
       }
       _task = next;
+      _explanation = _hints.explanationFor(next);
       _taskInstance = _adapter.toTaskInstance(
         task: next,
         childId: _scope,
@@ -359,6 +365,26 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
       _workspaceMessage = _hints.explain(_task, level: _helpLevel);
     });
     _publishTask();
+    _revealExplanation();
+  }
+
+  final _explainPanelKey = GlobalKey();
+
+  /// Holt Lumos Erklärung ins Bild, damit sie nicht unter den Knöpfen
+  /// verborgen bleibt.
+  void _revealExplanation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final panel = _explainPanelKey.currentContext;
+      if (!mounted || panel == null) return;
+      Scrollable.ensureVisible(
+        panel,
+        alignment: .12,
+        duration: _reduced || MediaQuery.of(context).disableAnimations
+            ? Duration.zero
+            : const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   bool get _ownsCompanion =>
@@ -947,6 +973,23 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
                       ],
                       _learningControls(),
                       const SizedBox(height: 16),
+                      // Lumos Erklärung steht direkt bei der Aufgabe, nicht
+                      // erst unter den Antworten.
+                      if (_showSupport &&
+                          !_supportStopped &&
+                          _helpLevel > 0 &&
+                          !_completed) ...[
+                        LumoExplainPanel(
+                          key: _explainPanelKey,
+                          text: _hints.explain(_task, level: _helpLevel),
+                          level: _helpLevel,
+                          explanation: _explanation,
+                          quiet: _reduced ||
+                              MediaQuery.of(context).disableAnimations,
+                          accent: accent,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                       if (_speechSubtitle?.isNotEmpty ?? false) ...[
                         Semantics(
                             liveRegion: true,
