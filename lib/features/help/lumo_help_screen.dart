@@ -5,6 +5,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_night_scope.dart';
 import '../../widgets/parent_lock_dialog.dart';
 import '../onboarding/lumo_intro_tour.dart';
+import '../tutorial/lumo_tutorial.dart';
 
 /// Hilfe „Erste Schritte“: wie man anfängt, was man tun kann und was Eltern
 /// einstellen. Die Seite ist ohne Netz lesbar. Die ausführliche Anleitung
@@ -161,6 +162,20 @@ class LumoHelpScreen extends StatelessWidget {
                         title: step.$1,
                         text: step.$2,
                       ),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      key: const ValueKey('help-tutorial'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(48, 56),
+                        backgroundColor: LumoVisualTokens.gold,
+                        foregroundColor: LumoVisualTokens.night,
+                      ),
+                      // Schließt die Hilfe und beginnt Lumos geführte Runde
+                      // auf der Startseite von vorn.
+                      onPressed: () => LumoTutorial.instance.restart(),
+                      icon: const Icon(Icons.explore_rounded),
+                      label: const Text('Tutorial erneut starten'),
+                    ),
                     const SizedBox(height: 8),
                     OutlinedButton.icon(
                       key: const ValueKey('help-intro'),

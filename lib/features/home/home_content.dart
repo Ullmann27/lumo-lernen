@@ -12,6 +12,8 @@ import 'widgets/lumo_subject_register.dart';
 import '../help/lumo_help_screen.dart';
 import '../news/lumo_news_screen.dart';
 import '../tutoring/lumo_call_screen.dart';
+import '../tutorial/lumo_tutorial.dart';
+import '../tutorial/lumo_tutorial_call_demo.dart';
 import '../holo_lab/lumo_holo_lab_screen.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import '../onboarding/lumo_intro_tour.dart';
@@ -357,8 +359,13 @@ class HomeContent extends StatelessWidget {
                             icon: Icons.support_agent_rounded,
                             color: Color(0xFF142B4A),
                           ),
-                          onTap: () => _open(
-                              context, LumoCallScreen(appState: appState)),
+                          // Nur an der Anruf-Station der geführten Runde
+                          // öffnet sich der gekennzeichnete Demo-Anruf.
+                          onTap: () => LumoTutorial.instance.takesCall
+                              ? unawaited(LumoTutorialCallDemo.open(
+                                  context, appState))
+                              : _open(
+                                  context, LumoCallScreen(appState: appState)),
                         ),
                         LumoRegisterAction(
                           entry: const LumoRegisterEntry(

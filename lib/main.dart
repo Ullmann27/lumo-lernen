@@ -15,6 +15,8 @@ import 'core/profile_repository.dart';
 import 'core/user_profile.dart';
 import 'features/companion/lumo_lottie.dart';
 import 'features/intro/lumo_start_intro.dart';
+import 'features/tutorial/lumo_tutorial.dart';
+import 'features/tutorial/lumo_tutorial_host.dart';
 import 'features/onboarding/lumo_onboarding_holo_screen.dart';
 import 'widgets/fox/stage/lumo_actor_library.dart';
 
@@ -233,6 +235,9 @@ class _LumoAppState extends State<LumoApp> with WidgetsBindingObserver {
     final cleanProfile = profile.normalized();
     try {
       await _repo.saveProfile(cleanProfile);
+      // Ein neues Profil bekommt beim ersten Erreichen der Startseite Lumos
+      // geführte erste Runde. Bestehende Profile bleiben unberührt.
+      await LumoTutorial.markPending(cleanProfile.id);
       if (!mounted) return;
       setState(() => _profile = cleanProfile);
     } catch (_) {
@@ -334,14 +339,15 @@ class _LumoAppState extends State<LumoApp> with WidgetsBindingObserver {
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _scaffoldMessengerKey,
       theme: LumoAppTheme.light(),
-      navigatorObservers: [_voiceRouteObserver],
+      navigatorObservers: [_voiceRouteObserver, LumoTutorial.instance.routes],
       // The URI has already been mapped to an app section above. Letting the
       // Navigator also interpret it would create a second, unknown route.
       initialRoute: '/',
       // Lumos Einstieg liegt beim Start über der App und gleitet in sie über.
       builder: (context, child) => LumoStartIntroGate(
         skip: _startedByLink,
-        child: child ?? const SizedBox.shrink(),
+        // Die geführte erste Runde zeigt auf die echte App darunter.
+        child: LumoTutorialHost(child: child ?? const SizedBox.shrink()),
       ),
       home: home,
     );

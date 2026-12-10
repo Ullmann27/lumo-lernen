@@ -12,6 +12,7 @@ import '../widgets/fox/stage/lumo_actor_library.dart';
 import '../core/lumo_asset_paths.dart';
 import '../features/kart_friends/kart_friends_inbox.dart';
 import '../features/onboarding/lumo_intro_tour.dart';
+import '../features/tutorial/lumo_tutorial.dart';
 import '../features/companion/lumo_lottie.dart';
 import '../features/agent/lumo_agent_content.dart';
 import '../features/games/games_content.dart';
@@ -146,6 +147,11 @@ class _AppShellState extends State<AppShell>
       } else {
         _appState.update(_appState.state.copyWith(section: deepSection));
       }
+    }
+    if (profile != null) {
+      // Lumos geführte erste Runde zeigt auf diese Hülle und ihre Bereiche.
+      LumoTutorial.instance.attach(
+          profileId: profile.id, appState: _appState, navigate: _navigateTo);
     }
     _loadSettings();
     _embeddedGames.start();
@@ -314,6 +320,14 @@ class _AppShellState extends State<AppShell>
 
   Future<void> _welcome(bool read) async {
     if (_appState.state.section != LumoSection.home) return;
+    // Neue Profile führt Lumo selbst durch die echte App; ein abgebrochener
+    // Rundgang setzt am letzten sicheren Schritt fort. Das ältere Intro
+    // bleibt über Startseite, Hilfe und Elternbereich erreichbar.
+    if (await LumoTutorial.instance.maybeAutoStart()) {
+      await LumoIntroTour.markSeen();
+      return;
+    }
+    if (!mounted) return;
     final toured = await LumoIntroTour.maybeShowFirstRun(context, speak: read);
     if (toured ||
         !mounted ||
@@ -444,6 +458,7 @@ class _AppShellState extends State<AppShell>
 
   @override
   void dispose() {
+    LumoTutorial.instance.detach(_appState);
     _embeddedGames.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _keepAliveTimer?.cancel();

@@ -56,6 +56,10 @@ class LumoStartIntroGate extends StatefulWidget {
 
   static bool _playedThisStart = false;
 
+  /// Der Einstieg liegt gerade über der App. Wer danach etwas zeigen oder
+  /// sagen will (Lumos erste Runde), wartet darauf.
+  static final ValueNotifier<bool> playing = ValueNotifier<bool>(false);
+
   static bool get enabled =>
       debugEnabled ??
       (kIsWeb || !Platform.environment.containsKey('FLUTTER_TEST'));
@@ -120,6 +124,7 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
     }
     LumoStartIntroGate._playedThisStart = true;
     _active = true;
+    LumoStartIntroGate.playing.value = true;
     unawaited(_prepare());
   }
 
@@ -190,6 +195,7 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
   }
 
   void _finish() {
+    LumoStartIntroGate.playing.value = false;
     if (!mounted) return;
     unawaited(_endSound());
     setState(() {
@@ -200,6 +206,7 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
 
   @override
   void dispose() {
+    if (_active) LumoStartIntroGate.playing.value = false;
     _time.dispose();
     unawaited(_endSound());
     super.dispose();

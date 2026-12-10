@@ -79,6 +79,13 @@ class LumoIntroTour extends StatefulWidget {
     return true;
   }
 
+  /// Das Intro gilt als gezeigt, ohne es zu öffnen (Lumos geführte erste
+  /// Runde ersetzt es beim ersten Start).
+  static Future<void> markSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(seenKey, true);
+  }
+
   /// Intro öffnen (auch erneut aus Startseite/Elternbereich).
   static Future<void> show(BuildContext context, {bool speak = true}) async {
     await Navigator.of(context).push<void>(
