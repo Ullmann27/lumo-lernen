@@ -1324,7 +1324,7 @@ const List<_VerbFormItem> _verbForms = <_VerbFormItem>[
 const List<_SentencePartItem> _sentenceParts = <_SentencePartItem>[
   _SentencePartItem('Lena liest am Nachmittag ein Buch.', 'Wer?', 'Lena',
       <String>['liest', 'am Nachmittag', 'ein Buch']),
-  _SentencePartItem('Der Hund bellt im Garten.', 'Was tut er?', 'bellt',
+  _SentencePartItem('Der Hund bellt laut im Garten.', 'Was tut er?', 'bellt',
       <String>['Der Hund', 'im Garten', 'laut']),
   _SentencePartItem('Opa fährt mit dem Zug nach Wien.', 'Wohin?', 'nach Wien',
       <String>['Opa', 'fährt', 'mit dem Zug']),
