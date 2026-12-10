@@ -14,6 +14,7 @@ import 'core/lumo_voice_clips.dart';
 import 'core/profile_repository.dart';
 import 'core/user_profile.dart';
 import 'features/companion/lumo_lottie.dart';
+import 'features/intro/lumo_start_intro.dart';
 import 'features/onboarding/lumo_onboarding_holo_screen.dart';
 import 'widgets/fox/stage/lumo_actor_library.dart';
 
@@ -147,6 +148,9 @@ class _LumoAppState extends State<LumoApp> with WidgetsBindingObserver {
   LumoSection? _initialSection;
   int _deepLinkRequestId = 0;
 
+  /// Rückweg aus einem Spiel oder direkter Link: dann ohne Einstiegsfilm.
+  bool _startedByLink = false;
+
   @override
   void initState() {
     super.initState();
@@ -156,6 +160,7 @@ class _LumoAppState extends State<LumoApp> with WidgetsBindingObserver {
     _initialSection = DeepLinkRouter.parseInitialSection(
       WidgetsBinding.instance.platformDispatcher.defaultRouteName,
     );
+    _startedByLink = _initialSection != null;
     _load();
     // Tier 1 Foundation 2026-05-23: Hot-Path Assets vorzeitig dekodieren.
     // Wenn das Kind ins Spiel geht sind die Bilder schon im Bild-Cache
@@ -333,6 +338,11 @@ class _LumoAppState extends State<LumoApp> with WidgetsBindingObserver {
       // The URI has already been mapped to an app section above. Letting the
       // Navigator also interpret it would create a second, unknown route.
       initialRoute: '/',
+      // Lumos Einstieg liegt beim Start über der App und gleitet in sie über.
+      builder: (context, child) => LumoStartIntroGate(
+        skip: _startedByLink,
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: home,
     );
   }
