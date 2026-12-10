@@ -26,6 +26,7 @@ import '../learning/learning_dna_card.dart';
 import '../home/widgets/home_music_switch.dart';
 import '../rewards/test_photo_entry_card.dart';
 import '../teacher/teacher_dashboard_screen.dart';
+import '../tests/school/parent_school_tests_card.dart';
 import 'legacy_learning_data_card.dart';
 import 'native_game_saves_card.dart';
 import 'parent_report_card.dart';
@@ -687,6 +688,9 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 ),
                 const SizedBox(height: 12),
                 ParentReportCard(appState: widget.appState),
+                const SizedBox(height: 18),
+                // Schultests: Orientierungsnote, Punkte, Themen und Verlauf.
+                ParentSchoolTestsCard(appState: widget.appState),
                 const SizedBox(height: 18),
                 // Phase 6b: Schreibcoach-Uebungsstand (geuebte/schwache Buchstaben,
                 // Diktatwoerter, kurze Lumo-Empfehlung).
