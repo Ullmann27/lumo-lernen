@@ -1770,6 +1770,10 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         icon: const Icon(Icons.dashboard_outlined),
         label: const Text('Kostenlose Offline-Tafel'),
       ),
+      // Lumos Schreibtafel braucht weder Mikrofon noch Internet noch
+      // Minuten: Sie ist auch ohne freigegebenen Anruf erreichbar.
+      const SizedBox(height: 8),
+      _traceLessonButton(const ValueKey('lumo-call-gate-trace')),
       if (_retryAvailability) ...[
         const SizedBox(height: 8),
         OutlinedButton.icon(
@@ -1873,6 +1877,8 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           style: const TextStyle(fontSize: 20),
         ),
       ),
+      const SizedBox(height: 10),
+      _traceLessonButton(const ValueKey('lumo-call-menu-trace')),
       const SizedBox(height: 12),
       const Text(
         'Danach kannst du eine Aufgabe wählen oder eine Rechenaufgabe tippen.',
@@ -2304,6 +2310,30 @@ class _LumoCallScreenState extends State<LumoCallScreen>
           ),
         ],
       );
+
+  /// Lumos Schreibtafel braucht weder Mikrofon noch Internet noch Minuten:
+  /// Sie ist vor dem Gespräch und auch ohne freigegebenen Anruf erreichbar.
+  Widget _traceLessonButton(Key key) => OutlinedButton.icon(
+        key: key,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          minimumSize: const Size(48, 56),
+          side: const BorderSide(color: Color(0xFFFFD675), width: 1.4),
+        ),
+        onPressed:
+            _editingPolicy ? null : () => unawaited(_openTraceLessonPage()),
+        icon: const Icon(Icons.draw_rounded, color: Color(0xFFFFD675)),
+        label: const Text('Lumo schreibt vor'),
+      );
+
+  /// Schreibstunde an Lumos Tafel ohne laufenden Anruf.
+  Future<void> _openTraceLessonPage() async {
+    final symbol = await LumoTraceSymbolPicker.show(context);
+    if (!mounted || symbol == null) return;
+    await Navigator.of(context).push<void>(LumoTraceLessonPage.route(
+        [symbol],
+        voiceEnabled: widget.appState.state.settings.voiceEnabled));
+  }
 
   Future<void> _pickTraceSymbol() async {
     final symbol = await LumoTraceSymbolPicker.show(context);
