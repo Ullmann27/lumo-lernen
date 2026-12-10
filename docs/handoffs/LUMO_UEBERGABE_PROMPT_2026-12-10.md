@@ -89,8 +89,8 @@ Heinz' Regeln im Wortlaut oder sinngemäß, alle gültig:
 
 | Was | Ort | Stand |
 |---|---|---|
-| Lern-App (Flutter-Host) | `Ullmann27/lumo-lernen`, Zweig `claude/lumo-120min-candidate-8vwv09` | Kopf `32d1fa0742e36412ab4da174e7a45b9ba419824a`, Entwurfs-PR #607 |
-| Spiele (Godot 4.6.3) | `Ullmann27/lumo-godot`, Zweig `claude/lumo-120min-candidate-8vwv09` | Kopf `bbe11d965216d2cac51633d020682c5ad141e72b`, Entwurfs-PR #258 |
+| Lern-App (Flutter-Host) | `Ullmann27/lumo-lernen`, Zweig `claude/lumo-120min-candidate-8vwv09` | Code-Kopf `32d1fa0742e36412ab4da174e7a45b9ba419824a`, danach nur noch Übergabe-Dokumente; Entwurfs-PR #607 |
+| Spiele (Godot 4.6.3) | `Ullmann27/lumo-godot`, Zweig `claude/lumo-120min-candidate-8vwv09` | Kopf `927d4fca4df0621cea52f5a8d322a8834186556e` (letzte Inhaltsänderung `bbe11d96…`, danach nur nachgetragene Godot-`.uid`-Dateien); Entwurfs-PR #258 |
 | Arbeitsprotokoll | `docs/handoffs/LUMO_MASTER_AUDIT_2026-12-10.md` (Host) | mit Nachtrag |
 | App-Version im Quelltext | `pubspec.yaml`: `0.15.23+2139` | nativer Pin in `config/godot-source.json`: `14631250…` (älter als der native Kopf) |
 
@@ -145,18 +145,57 @@ Betreibertext wortgleich, keine Schlüssel. Offen laut Prüfung: Startbild wirkt
 Bildschirme lang, nur in Chromium geprüft, auf der Live-Adresse nicht
 veröffentlicht (das Hochladen muss Heinz selbst machen).
 
-**Filme** (1280×720, 30 fps, −16 LUFS): Persönlich (an Mag. Philipp Teufl,
-Leiter der WKNÖ-Bezirksstelle Gänserndorf – Schreibweise bei wko.at
-nachgelesen), Kennenlernen, Hauptteil, Werbefilm, Trailer. „LUMO anrufen“ als
-eigener Abschnitt erklärt; Spiele-Ausschnitte; Sterne statt In-App-Käufe;
-Schlussbotschaft mit Bitte um Fehlermeldungen. Gegenprüfung: Schulnote 2–3.
-Offen: Lumos gesprochener Begrüßungstext ist wortgleich mit der alten Aufnahme
-(ein neuer Text braucht eine neue Originalaufnahme); keine belegte
-Meldeadresse; Erzählstimme ist eine Computerstimme; außer Lumo Kart sind die
-Spiele Standbilder mit Zoom; nichts wurde abgehört, nur gemessen und per
-Mitschrift geprüft. Der genaue Endstand der Filme (Name entfernt, Werbefilm
-als echter Spot) steht im Abschnitt „Ablage und letzter Stand“ der
-PDF-Fassung.
+**Filme, Endstand 10.12.2026, 13:15 Uhr**
+
+| Film | Länge | Stand |
+|---|---|---|
+| `LUMO-TV-Spot-30s.mp4` (Sendefassung) | 30,0 s | 1920×1080, 25 B/s, −23,0 LUFS; neu, als Fernsehspot gebaut |
+| `LUMO-TV-Spot-30s-online.mp4` | 30,0 s | 1280×720, −16,0 LUFS, 10 MB |
+| `LUMO-Hauptteil.mp4` | 5:00 | 1280×720, 30 B/s, −16 LUFS; **Name entfernt** |
+| `LUMO-Allgemein.mp4` (Kennenlernen) | 5:48 | wie oben; **Name entfernt** |
+| `LUMO-Trailer.mp4` | 30 s | unverändert, geprüft: kein Name in Bild und Ton |
+| `LUMO-Persoenlich.mp4` | rund 6 min | einziger Film mit Namen (an Mag. Philipp Teufl, Leiter der WKNÖ-Bezirksstelle Gänserndorf – Schreibweise bei wko.at nachgelesen) |
+| `LUMO-Werbung.mp4` | 1:30 | alter Werbefilm, von Heinz als „kommt nicht wie Werbung rüber“ abgelehnt; nur noch als Archiv, steckt aber noch in der Website V12 |
+
+**TV-Spot, Aufbau** (Heinz' Auftrag: „wie für Pro7, Sat.1, RTL 2“): dunkler
+Auftakt mit Lichtpunkt → Problem (Kind an den Hausaufgaben, „Schon wieder
+Streit?“) → Auftritt Lumo aus dem Tablet („Hallo! Ich bin Lumo.“,
+Originalaufnahme) → Markenname schlägt ein → drei Vorteile mit Ziffern
+(1 Lernen: „Erklärt, statt vorzusagen“; 2 LUMO anrufen: Hilfe an der Tafel,
+Schritt für Schritt; 3 Spielen: Kart, Escape Room, Karten, Rhythmus, „Sterne
+statt Geld – keine In-App-Käufe in den Spielen“) → Gefühl (Kind zeigt der
+Mutter das Heft, Lumo: „Ich bin stolz auf dich!“) → dunkle Markenkarte mit
+winkendem Lumo, „Selber lösen. Stolz sein.“, Klanglogo. 18 Einstellungen,
+Schnitte auf 120 BPM, Musik „Funkelreise“ aus Rhythm Party. Sprecherin ist eine
+KI-Stimme („Helena“, Higgsfield), Lumo spricht nur mit vorhandenen
+Originalaufnahmen. Kein Preis, kein Datum, kein Store-Logo. Higgsfield-Verbrauch
+dafür 9,30 Credits (44,79 → 35,49), nichts gekauft.
+Bauskripte: Arbeitsordner der Sitzung `filmstudio/tv/lib/` (`spot.html`,
+`render.js`, `mixspot.py`, `final.sh`), Drehbuch `filmstudio/tv/STORYBOARD.md`
+(liegt als Kopie im Drive, siehe PDF-Abschnitt 13).
+
+**Namensschnitt:** In Hauptteil und Kennenlernen sind Bauchbinde, Titelkarte,
+Schlusskarte, Kontaktzeile und Lumos Sätze mit dem Namen entfernt oder
+ersetzt („EIN OFFENES WORT VOM LUMO-TEAM“, „HEUTE ZU GAST: LUMO“). Lumos
+Originalaufnahme wurde nur in Sprechpausen geschnitten; neu erzeugt ist allein
+eine Zeile der Erzählstimme.
+
+**Geprüft an den Filmen:** Kontaktbögen und Einzelbilder angesehen,
+vollständige Mitschrift (faster-whisper) ohne Treffer für den Namen, Lautheit
+gemessen, vollständiger Dekodierlauf ohne Fehler. **Nicht geprüft:** Kein Film
+wurde abgehört (Mischung, Taktlage, Klang der Sprecherin sind nur gemessen und
+mitgeschrieben); keine Wiedergabe auf Fernseher oder Handy; die zweite,
+unabhängige Abnahme des TV-Spots wurde auf Heinz' Wunsch nach Tempo
+abgebrochen – sie hatte bis dahin die Schrift der Schlusskarte vergrößert und
+ein Spielbild getauscht, einen schriftlichen Befund gibt es nicht.
+
+**Weiter offen an den Filmen:** Erzählstimme der langen Filme ist eine
+Computerstimme („Thorsten“); außer Lumo Kart sind die Spiele Standbilder mit
+Zoom; keine belegte Meldeadresse; der Kennenlern-Satz „Heute habe ich einen
+etwas anderen Auftrag, Ihnen unsere App vorzustellen.“ hat nach dem Schnitt
+eine halbe Sekunde Pause in der Mitte; die verschlüsselte Filmseite (`site/`)
+enthält noch die alten Fassungen mit Namen und muss vor jedem Hochladen neu
+gebaut werden.
 
 Der Zugangsschlüssel der verschlüsselten Filmseite gehört in keine Datei.
 
@@ -296,6 +335,26 @@ unverändert, Android-Rundgang, dann Link an Heinz.
 
 **H. Sicherung** – erzeugtes Spielmaterial nach Google Drive sichern.
 
+**I. Werbung, Filme, Website** (das hätte ich als Nächstes gemacht)
+1. Heinz' Urteil zum TV-Spot einholen; Spot einmal mit Ton auf Fernseher und
+   Handy ansehen (bisher nur gemessen).
+2. TV-Spot in die Website V12 einsetzen (`filme/lumo.mp4`, Zeile „1:30 Minuten
+   · mit Ton“ in `assets/js/lumo.js` auf „30 Sekunden“ ändern, neues Posterbild
+   aus der Markenkarte), Paket neu packen, Vorschau neu veröffentlichen.
+3. Schnittfassungen des Spots: 20 s und 10 s (Reminder), 9:16 für Reels und
+   Shorts, 6-s-Bumper; jeweils mit Untertiteln für tonloses Abspielen.
+4. Für echte Ausstrahlung: Senderanforderungen der Vermarkter einholen
+   (Dateiformat, Lautheit EBU R 128, Vor-/Nachlauf, Kennzeichnung), Sprecherin
+   als Mensch aufnehmen oder KI-Stimme rechtlich klären, Musikrechte
+   dokumentieren (Eigenkomposition aus Rhythm Party), Werbung an Kinder nach
+   österreichischem und deutschem Recht prüfen lassen. Das ist eine
+   Entscheidung von Heinz und nichts, was ohne ihn eingereicht wird.
+5. Spiele im Spot als echte Bewegung aufnehmen (Escape Room, Karten, Rhythmus
+   sind derzeit Standbilder), sobald die native Sammel-APK steht.
+6. Verschlüsselte Filmseite mit den namenlosen Fassungen neu bauen.
+7. Alte Fassungen mit Namen (`alt_vor_namensschnitt/`) erst nach Heinz' Ja
+   löschen.
+
 ## 10. Entscheidungen, die bei Heinz liegen
 
 1. Wünsche aus GitHub-Kommentaren auf PR #607 und #258 (vom Konto
@@ -319,7 +378,10 @@ unverändert, Android-Rundgang, dann Link an Heinz.
 3. Website-Adresse für die App-Hilfe.
 4. Welches zweite Spiel neben dem Würfelspiel gelöscht werden darf.
 5. Neue Originalaufnahme von Lumo für eine wirklich neue Begrüßung.
-6. Freigabe von Meshy- oder Higgsfield-Credits mit Kostenliste.
+6. Freigabe von Meshy- oder Higgsfield-Credits mit Kostenliste (Higgsfield
+   Stand 10.12.: 35,49 Credits).
+7. TV-Spot: gefällt er als Fernsehwerbung, was fehlt? Soll er auf die Website?
+   Echte Ausstrahlung oder nur Online?
 
 ## 11. Vorschläge, um die App weiter anzuheben
 
