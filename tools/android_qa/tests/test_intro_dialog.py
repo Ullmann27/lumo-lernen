@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from intro_dialog import INTRO_TITLES, intro_skip_target
+from intro_dialog import INTRO_TITLES, intro_skip_target, tutorial_skip_target
 
 PACKAGE = 'dev.ullmann.lumo.lumo_lernen.coachpreview'
 
@@ -52,6 +52,45 @@ class IntroDialogTests(unittest.TestCase):
         self.assertEqual(intro_skip_target([
             node('Hallo, ich bin Lumo!'), node('Überspringen'), node('Überspringen')
         ], PACKAGE), (650, 160))
+
+
+class TutorialDialogTests(unittest.TestCase):
+    def test_bubble_opens_the_skip_question(self):
+        self.assertEqual(tutorial_skip_target([
+            node(clickable='false', **{'content-desc': 'Station 1 von 4'}),
+            node('Hallo! Ich bin Lumo. Ich zeige dir die App.', clickable='false'),
+            node('Überspringen'), node('Los geht’s', bounds='[600,2140][1020,2280]'),
+        ], PACKAGE), ('skip', (650, 160)))
+
+    def test_question_is_answered_with_back_to_start(self):
+        self.assertEqual(tutorial_skip_target([
+            node('Tutorial überspringen?', clickable='false'),
+            node('Nein, weiterlernen', bounds='[105,1177][975,1322]'),
+            node('Ja, zur Startseite', bounds='[105,1350][975,1495]'),
+            node('Überspringen', clickable='false'),
+        ], PACKAGE), ('confirm', (540, 1422)))
+
+    def test_older_intro_race_preview_and_system_dialogs_are_left_alone(self):
+        self.assertIsNone(tutorial_skip_target([
+            node('Hallo, ich bin Lumo!'), node('Station 1 von 4'), node('Überspringen')
+        ], PACKAGE))
+        self.assertIsNone(tutorial_skip_target([node('Tippen zum Überspringen')], PACKAGE))
+        self.assertIsNone(tutorial_skip_target([
+            node('Station 1 von 4', package='android'), node('Überspringen', package='android')
+        ], PACKAGE))
+        self.assertIsNone(tutorial_skip_target([], PACKAGE))
+
+    def test_unclear_or_untouchable_controls_fail_closed(self):
+        self.assertIsNone(tutorial_skip_target([
+            node('Tutorial überspringen?'), node('Ja, zur Startseite', enabled='false')
+        ], PACKAGE))
+        self.assertIsNone(tutorial_skip_target([
+            node('Station 2 von 4'), node('Überspringen'),
+            node('Überspringen', bounds='[100,100][200,200]')
+        ], PACKAGE))
+        self.assertIsNone(tutorial_skip_target([
+            node('Station 2 von 4'), node('Überspringen', bounds='[1,2][2,3]')
+        ], PACKAGE))
 
 
 if __name__ == '__main__':

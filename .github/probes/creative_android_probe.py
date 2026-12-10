@@ -34,7 +34,7 @@ os.environ.setdefault('OMP_THREAD_LIMIT','1')
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts' / 'probes'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'android_qa'))
 from rooted_emulator import ensure_rooted_emulator
-from intro_dialog import intro_skip_target
+from intro_dialog import intro_skip_target, tutorial_skip_target
 from native_ocr_tiles import observed_matches, read_tiled_word
 from native_surface_readiness import inspect_surface, target_observation
 import pr207_android_smoke as base
@@ -863,6 +863,40 @@ def dismiss_intro_if_visible(out: Path, nodes: list[dict], tag: str) -> bool:
     return True
 
 
+def finish_tutorial_if_visible(out: Path, tag: str, wait: float = 12) -> bool:
+    """End the guided first-run tutorial through its own two real controls.
+
+    Only a profile created in a current APK gets the tutorial; older APKs never
+    show it, so the bounded wait simply expires. Run 48555166316 stayed inside
+    the open "Tutorial überspringen?" question for the whole tour.
+    """
+    deadline = time.monotonic() + wait
+    seen, clear, attempt = False, 0, 0
+    while time.monotonic() < deadline:
+        found = tutorial_skip_target(live.live_nodes(out, f'{tag}-{attempt}'), PACKAGE)
+        attempt += 1
+        if found is None:
+            clear += 1
+            if seen and clear >= 2:
+                print('[TutorialNavigation] Guided tutorial ended; home is free', flush=True)
+                return True
+            time.sleep(1)
+            continue
+        clear = 0
+        if not seen:
+            capture(out, tag + '-tutorial-before-skip')
+            seen = True
+            deadline = time.monotonic() + 30
+        kind, (x, y) = found
+        base.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '120')
+        print(f'[TutorialNavigation] Observed guided tutorial and pressed {kind}', flush=True)
+        time.sleep(2)
+    if seen:
+        capture(out, tag + '-tutorial-still-open')
+        raise RuntimeError('Guided tutorial stayed open after its own skip controls')
+    return False
+
+
 def onboard(out: Path) -> dict:
     flutter_tap(out,"Los geht's!",'onboard-welcome')
     nodes = live.live_nodes(out,'onboard-name')
@@ -922,6 +956,7 @@ def onboard(out: Path) -> dict:
         time.sleep(1)
     else:
         raise RuntimeError('Saved full profile name missing from actual home UI')
+    tutorial_finished = finish_tutorial_if_visible(out, 'onboard-tutorial')
     home = capture_flutter_ready(out,'07_home_after_onboarding')
     # One accessibility read 2 s after the tap missed a still-building games
     # page (run 38909874763, same app that passed in run 38892673870). Wait
@@ -936,7 +971,8 @@ def onboard(out: Path) -> dict:
             if any(s in text for s in ('Lumo Cards','Lumo Kart','Spielewelt')):
                 games = capture(out,'08_games_after_navigation')
                 return {'status':'PASS','profile_name':'LumoTest','captures':[home,games],
-                        'games_label':label, 'intro_skipped_via_observed_control': intro_skipped}
+                        'games_label':label, 'intro_skipped_via_observed_control': intro_skipped,
+                        'tutorial_finished_via_observed_control': tutorial_finished}
             time.sleep(1)
     capture(out,'08_games_after_navigation')
     raise RuntimeError('Actual games entry missing after onboarding')
