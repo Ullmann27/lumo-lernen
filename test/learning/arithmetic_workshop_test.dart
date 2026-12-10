@@ -188,6 +188,34 @@ void main() {
         expect(text.contains('63'), isFalse, reason: text);
       }
     });
+
+    test('Lumo nennt keine null Stangen oder null Würfel', () {
+      // Echter Fund in der App: „Lege 0 Zehnerstangen und 8 Einerwürfel“.
+      final plus = ArithmeticWorkshopModel(
+          const ArithmeticWorkshopProblem(49, 8, plus: true));
+      expect(
+          plus.instruction,
+          'Lege zuerst 49: 4 Zehnerstangen und '
+          '9 Einerwürfel.');
+      lay(plus, 4, 9);
+      plus.advance();
+      expect(plus.instruction,
+          'Jetzt kommen 8 dazu. Lege 8 Einerwürfel in Gold dazu.');
+
+      final minus = ArithmeticWorkshopModel(
+          const ArithmeticWorkshopProblem(70, 30, plus: false));
+      expect(minus.instruction, 'Lege zuerst 70: 7 Zehnerstangen.');
+      lay(minus, 7, 0);
+      minus.advance();
+      expect(minus.instruction, 'Nimm 30 weg: 3 Zehnerstangen.');
+
+      for (final m in [plus, minus]) {
+        for (final text in m.allInstructions) {
+          expect(text, isNot(contains(' 0 ')), reason: text);
+          expect(text, isNot(contains('oben')), reason: text);
+        }
+      }
+    });
   });
 
   group('Werkstatt mit Knöpfen bedienen', () {
@@ -255,10 +283,86 @@ void main() {
           await tap(tester, 'arith-cube-$i');
         }
         expect(find.byKey(const ValueKey('arith-done')), findsOneWidget);
-        expect(spoken.last, contains('Schreib dein Ergebnis'));
+        expect(spoken.last, contains('Antworte jetzt mit deinem Ergebnis'));
         expect(spoken.any((t) => t.contains('63')), isFalse);
         await tap(tester, 'arith-close');
         expect(closed, isTrue);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 1));
+      });
+    }
+
+    // Im echten App-Lauf (65 + 20) wuchs das Zehnerfeld mit jeder neuen
+    // Stangenreihe; die Knöpfe rutschten unter dem Finger weg.
+    for (final (a, b, plus, knob) in [
+      (65, 20, true, 'arith-add-rod'),
+      (38, 25, true, 'arith-add-cube'),
+      (52, 27, false, 'arith-take-cube'),
+    ]) {
+      testWidgets(
+          '$a ${plus ? '+' : '−'} $b: Knöpfe bleiben beim Legen an ihrem Platz',
+          (tester) async {
+        const size = Size(412, 915);
+        await tester.binding.setSurfaceSize(size);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(MaterialApp(
+          theme: LumoAppTheme.light(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(12),
+              child: LumoArithmeticWorkshop(
+                  problem: ArithmeticWorkshopProblem(a, b, plus: plus)),
+            ),
+          ),
+        ));
+        await tester.pump(const Duration(milliseconds: 600));
+        final box = find.byKey(const ValueKey('lumo-arithmetic-workshop'));
+        Offset where(String key) =>
+            tester.getCenter(find.byKey(ValueKey(key))) -
+            tester.getTopLeft(box);
+        // Innerhalb eines Schritts tippt das Kind mehrmals hintereinander;
+        // dabei darf der Knopf nicht wandern. Ein neuer Schritt darf die
+        // Leiste neu ordnen.
+        var positions = <Offset>[];
+        void record() {
+          if (find.byKey(ValueKey(knob)).evaluate().isNotEmpty) {
+            positions.add(where(knob));
+          }
+        }
+
+        Future<void> lay(String key, int times) async {
+          for (var i = 0; i < times; i++) {
+            await tap(tester, key);
+            record();
+          }
+        }
+
+        void stepDone(String step) {
+          // Unter einem Pixel ist Rundung, kein Wandern.
+          for (final at in positions) {
+            expect((at - positions.first).distance, lessThan(1),
+                reason: '„$knob“ wanderte beim $step: $positions');
+          }
+          positions = <Offset>[];
+        }
+
+        record();
+        await lay('arith-add-rod', a ~/ 10);
+        await lay('arith-add-cube', a % 10);
+        stepDone('Legen der ersten Zahl');
+        await tap(tester, 'arith-next');
+        record();
+        if (plus) {
+          await lay('arith-add-rod', b ~/ 10);
+          await lay('arith-add-cube', b % 10);
+        } else {
+          await lay('arith-take-rod', b ~/ 10);
+          await tap(tester, 'arith-open');
+          record();
+          await lay('arith-take-cube', b % 10);
+        }
+        stepDone(plus ? 'Dazulegen' : 'Wegnehmen');
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(const Duration(seconds: 1));

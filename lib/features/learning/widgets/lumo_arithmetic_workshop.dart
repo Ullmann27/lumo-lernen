@@ -37,9 +37,10 @@ class ArithmeticWorkshopProblem {
         .replaceAll('minus', '-');
     if (RegExp(r'[×·*:/÷]|\bmal\b|geteilt').hasMatch(text)) return null;
     if (RegExp(r'=\s*\d').hasMatch(text)) return null;
-    final matches = RegExp(r'(?<![\d.,])(\d{1,3})\s*([+-])\s*(\d{1,3})(?![\d.,])')
-        .allMatches(text)
-        .toList();
+    final matches =
+        RegExp(r'(?<![\d.,])(\d{1,3})\s*([+-])\s*(\d{1,3})(?![\d.,])')
+            .allMatches(text)
+            .toList();
     if (matches.length != 1) return null;
     final m = matches.single;
     // „3 + 4 + 5“: ein weiteres Rechenzeichen direkt an der Rechnung.
@@ -99,8 +100,7 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
   int get bTens => problem.b ~/ 10;
   int get bOnes => problem.b % 10;
 
-  bool get firstReady =>
-      rods.length == aTens && cubes.length == aOnes;
+  bool get firstReady => rods.length == aTens && cubes.length == aOnes;
   bool get firstTooMuch => rods.length * 10 + cubes.length > problem.a;
 
   bool get changeReady => problem.plus
@@ -151,17 +151,17 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
 
   bool get canTakeBackRod => switch (_step) {
         ArithmeticWorkshopStep.buildFirst => rods.isNotEmpty,
-        ArithmeticWorkshopStep.change =>
-          problem.plus ? rods.contains(WorkshopPiece.second) && laidTens > 0
-              : rods.isNotEmpty && removedTens < bTens,
+        ArithmeticWorkshopStep.change => problem.plus
+            ? rods.contains(WorkshopPiece.second) && laidTens > 0
+            : rods.isNotEmpty && removedTens < bTens,
         _ => false,
       };
 
   bool get canTakeBackCube => switch (_step) {
         ArithmeticWorkshopStep.buildFirst => cubes.isNotEmpty,
-        ArithmeticWorkshopStep.change =>
-          problem.plus ? cubes.contains(WorkshopPiece.second) && laidOnes > 0
-              : cubes.isNotEmpty && removedOnes < bOnes,
+        ArithmeticWorkshopStep.change => problem.plus
+            ? cubes.contains(WorkshopPiece.second) && laidOnes > 0
+            : cubes.isNotEmpty && removedOnes < bOnes,
         _ => false,
       };
 
@@ -323,54 +323,86 @@ class ArithmeticWorkshopModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  String _z(int n) => n == 1 ? '1 Zehnerstange' : '$n Zehnerstangen';
+  String _e(int n) => n == 1 ? '1 Einerwürfel' : '$n Einerwürfel';
+
+  /// Nennt nur, was wirklich gelegt wird: „8 Einerwürfel“ statt
+  /// „0 Zehnerstangen und 8 Einerwürfel“.
+  String _parts(int tens, int ones) {
+    if (tens == 0) return _e(ones);
+    if (ones == 0) return _z(tens);
+    return '${_z(tens)} und ${_e(ones)}';
+  }
+
+  static const _bundleHint =
+      'Zehn Einer sind so viel wie ein Zehner. Tippe auf '
+      '„10 Einer bündeln“!';
+  String get _firstReadyText =>
+      'Genau, das ist ${problem.a}! Tippe auf „Weiter“.';
+  String get _firstTooMuchText =>
+      'Das ist mehr als ${problem.a}. Nimm etwas zurück.';
+  String get _buildText => 'Lege zuerst ${problem.a}: ${_parts(aTens, aOnes)}.';
+  String get _plusReadyText =>
+      'Prima, ${problem.b} liegen dazu. Tippe auf „Weiter“.';
+  String get _plusText =>
+      'Jetzt kommen ${problem.b} dazu. Lege ${_parts(bTens, bOnes)} '
+      'in Gold dazu.';
+  String get _minusReadyText =>
+      'Du hast ${problem.b} weggenommen. Tippe auf „Weiter“.';
+  static const _openText = 'Es liegen zu wenig Einer da. Brich eine '
+      'Zehnerstange in zehn Einer auf!';
+  String get _minusText => 'Nimm ${problem.b} weg: ${_parts(bTens, bOnes)}.';
+  static const _regroupText = 'Jetzt liegen mehr als neun Einer da. Immer '
+      'zehn Einer kannst du zu einer Zehnerstange bündeln!';
+  static const _tooEarlyText =
+      'Zähle zuerst die Zehnerstangen: 10, 20, 30 … Dann die Einer.';
+  static const _countText = 'Zähle jetzt, was auf dem Tisch liegt. Tippe '
+      'zuerst die Zehnerstangen an, dann die Einer.';
+  static const _doneText =
+      'Super gezählt! Antworte jetzt mit deinem Ergebnis bei der Aufgabe.';
+
+  /// Alle Sätze, die Lumo bei dieser Aufgabe sagen kann. Die Sprechblase
+  /// hält Platz für den längsten, damit darunter nichts verrutscht.
+  List<String> get allInstructions => [
+        _bundleHint,
+        _firstReadyText,
+        _firstTooMuchText,
+        _buildText,
+        if (problem.plus) ...[_plusReadyText, _plusText, _regroupText],
+        if (!problem.plus) ...[_minusReadyText, _openText, _minusText],
+        _tooEarlyText,
+        _countText,
+        _doneText,
+      ];
+
   /// Lumos Satz zum aktuellen Stand. Verrät nie das Ergebnis.
   String get instruction {
-    String z(int n) => n == 1 ? '1 Zehnerstange' : '$n Zehnerstangen';
-    String e(int n) => n == 1 ? '1 Einerwürfel' : '$n Einerwürfel';
     switch (_step) {
       case ArithmeticWorkshopStep.buildFirst:
-        if (cubes.length >= 10) {
-          return 'Zehn Einer sind so viel wie ein Zehner. Tippe auf '
-              '„10 Einer bündeln“!';
-        }
-        if (firstReady) return 'Genau, das ist ${problem.a}! Tippe auf „Weiter“.';
-        if (firstTooMuch) return 'Das ist mehr als ${problem.a}. Nimm etwas zurück.';
-        return 'Lege zuerst ${problem.a}: ${z(aTens)} und ${e(aOnes)}.';
+        if (cubes.length >= 10) return _bundleHint;
+        if (firstReady) return _firstReadyText;
+        if (firstTooMuch) return _firstTooMuchText;
+        return _buildText;
       case ArithmeticWorkshopStep.change:
-        if (problem.plus) {
-          if (changeReady) {
-            return 'Prima, ${problem.b} liegen dazu. Tippe auf „Weiter“.';
-          }
-          return 'Jetzt kommen ${problem.b} dazu. Lege ${z(bTens)} und '
-              '${e(bOnes)} in Gold dazu.';
-        }
-        if (changeReady) {
-          return 'Du hast ${problem.b} weggenommen. Tippe auf „Weiter“.';
-        }
-        if (needsOpening) {
-          return 'Es liegen zu wenig Einer da. Brich eine Zehnerstange in '
-              'zehn Einer auf!';
-        }
-        return 'Nimm ${problem.b} weg: ${z(bTens)} und ${e(bOnes)}.';
+        if (problem.plus) return changeReady ? _plusReadyText : _plusText;
+        if (changeReady) return _minusReadyText;
+        if (needsOpening) return _openText;
+        return _minusText;
       case ArithmeticWorkshopStep.regroup:
-        return 'Jetzt liegen mehr als neun Einer da. Immer zehn Einer kannst '
-            'du zu einer Zehnerstange bündeln!';
+        return _regroupText;
       case ArithmeticWorkshopStep.count:
-        if (tappedOnesTooEarly) {
-          return 'Zähle zuerst die Zehnerstangen: 10, 20, 30 … Dann die Einer.';
-        }
-        return 'Zähle jetzt, was auf dem Tisch liegt. Tippe zuerst die '
-            'Zehnerstangen an, dann die Einer.';
+        return tappedOnesTooEarly ? _tooEarlyText : _countText;
       case ArithmeticWorkshopStep.done:
-        return 'Super gezählt! Schreib dein Ergebnis jetzt oben in die Aufgabe.';
+        return _doneText;
     }
   }
 
   LumoLivingState get lumoState => switch (_step) {
         ArithmeticWorkshopStep.done => LumoLivingState.celebrate,
         ArithmeticWorkshopStep.regroup => LumoLivingState.idea,
-        ArithmeticWorkshopStep.count =>
-          tappedOnesTooEarly ? LumoLivingState.encourage : LumoLivingState.listen,
+        ArithmeticWorkshopStep.count => tappedOnesTooEarly
+            ? LumoLivingState.encourage
+            : LumoLivingState.listen,
         _ when needsOpening => LumoLivingState.idea,
         _ when canAdvance => LumoLivingState.approve,
         ArithmeticWorkshopStep.buildFirst when firstTooMuch =>
@@ -492,9 +524,11 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
                   const SizedBox(height: 10),
                   _lumoRow(lumoSize),
                   const SizedBox(height: 12),
-                  _table(cube, calm),
-                  const SizedBox(height: 12),
+                  // Knöpfe über den Feldern: Wenn die Felder beim Legen
+                  // wachsen, bleibt jeder Knopf unter dem Finger des Kindes.
                   _controls(),
+                  const SizedBox(height: 12),
+                  _table(cube, calm),
                 ],
               ),
             ),
@@ -508,7 +542,8 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       curve: LearningSceneMotion.settle,
       builder: (context, t, child) => Opacity(
         opacity: t,
-        child: Transform.translate(offset: Offset(0, 16 * (1 - t)), child: child),
+        child:
+            Transform.translate(offset: Offset(0, 16 * (1 - t)), child: child),
       ),
       child: view,
     );
@@ -609,6 +644,8 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
   }
 
   Widget _lumoRow(double size) {
+    const style = TextStyle(
+        color: Color(0xFF0B2347), fontSize: 16, fontWeight: FontWeight.w800);
     final bubble = Semantics(
       liveRegion: true,
       child: Container(
@@ -621,11 +658,20 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
             BoxShadow(color: Color(0x55000814), blurRadius: 10),
           ],
         ),
-        child: Text(_model.instruction,
-            style: const TextStyle(
-                color: Color(0xFF0B2347),
-                fontSize: 16,
-                fontWeight: FontWeight.w800)),
+        child: Stack(children: [
+          // Unsichtbar: Platz für den längsten Satz dieser Aufgabe.
+          for (final text in _model.allInstructions)
+            ExcludeSemantics(
+              child: Visibility(
+                visible: false,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: Text(text, style: style),
+              ),
+            ),
+          Text(_model.instruction, style: style),
+        ]),
       ),
     );
     return Row(
@@ -744,9 +790,11 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
         break;
     }
 
+    // Enger Abstand: Auf einem 412-dp-Handy passen drei Stangen in eine
+    // Reihe, jede behält ihre 48-dp-Tippfläche.
     final rods = Wrap(
       alignment: WrapAlignment.center,
-      spacing: 6,
+      spacing: 2,
       runSpacing: 10,
       crossAxisAlignment: WrapCrossAlignment.end,
       children: [
@@ -804,7 +852,8 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
               badge: _model.countedCubes.contains(i)
                   ? '${_model.badgeForCube(i)}'
                   : null,
-              onTap: counting && _model.step == ArithmeticWorkshopStep.count &&
+              onTap: counting &&
+                      _model.step == ArithmeticWorkshopStep.count &&
                       !_model.countedCubes.contains(i)
                   ? () => _model.countCube(i)
                   : null,
@@ -879,33 +928,43 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
     switch (m.step) {
       case ArithmeticWorkshopStep.buildFirst:
         children.addAll([
-          button('Zehnerstange', Icons.add_rounded,
-              m.canAddRod ? m.addRod : null, key: 'arith-add-rod'),
-          button('Einerwürfel', Icons.add_rounded,
-              m.canAddCube ? m.addCube : null, key: 'arith-add-cube'),
+          button(
+              'Zehnerstange', Icons.add_rounded, m.canAddRod ? m.addRod : null,
+              key: 'arith-add-rod'),
+          button(
+              'Einerwürfel', Icons.add_rounded, m.canAddCube ? m.addCube : null,
+              key: 'arith-add-cube'),
           button('Stange zurück', Icons.remove_rounded,
-              m.canTakeBackRod ? m.takeRod : null, key: 'arith-take-rod'),
+              m.canTakeBackRod ? m.takeRod : null,
+              key: 'arith-take-rod'),
           button('Würfel zurück', Icons.remove_rounded,
-              m.canTakeBackCube ? m.takeCube : null, key: 'arith-take-cube'),
+              m.canTakeBackCube ? m.takeCube : null,
+              key: 'arith-take-cube'),
         ]);
       case ArithmeticWorkshopStep.change:
         if (plus) {
           children.addAll([
             button('Zehnerstange dazu', Icons.add_rounded,
-                m.canAddRod ? m.addRod : null, key: 'arith-add-rod'),
+                m.canAddRod ? m.addRod : null,
+                key: 'arith-add-rod'),
             button('Einerwürfel dazu', Icons.add_rounded,
-                m.canAddCube ? m.addCube : null, key: 'arith-add-cube'),
+                m.canAddCube ? m.addCube : null,
+                key: 'arith-add-cube'),
             button('Stange zurück', Icons.undo_rounded,
-                m.canTakeBackRod ? m.takeRod : null, key: 'arith-take-rod'),
+                m.canTakeBackRod ? m.takeRod : null,
+                key: 'arith-take-rod'),
             button('Würfel zurück', Icons.undo_rounded,
-                m.canTakeBackCube ? m.takeCube : null, key: 'arith-take-cube'),
+                m.canTakeBackCube ? m.takeCube : null,
+                key: 'arith-take-cube'),
           ]);
         } else {
           children.addAll([
             button('Zehnerstange wegnehmen', Icons.remove_rounded,
-                m.canTakeBackRod ? m.takeRod : null, key: 'arith-take-rod'),
+                m.canTakeBackRod ? m.takeRod : null,
+                key: 'arith-take-rod'),
             button('Einerwürfel wegnehmen', Icons.remove_rounded,
-                m.canTakeBackCube ? m.takeCube : null, key: 'arith-take-cube'),
+                m.canTakeBackCube ? m.takeCube : null,
+                key: 'arith-take-cube'),
             if (m.needsOpening)
               button('Zehner aufbrechen', Icons.call_split_rounded,
                   m.canOpen ? m.open : null,
@@ -927,11 +986,12 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
                 key: 'arith-done', strong: true),
         ]);
     }
+    // Neue Knöpfe kommen ans Ende: Was das Kind gerade antippt, bleibt
+    // an seinem Platz.
     if (m.canBundle) {
-      children.insert(
-          0,
-          button('10 Einer bündeln', Icons.inventory_2_rounded, m.bundle,
-              key: 'arith-bundle', strong: true));
+      children.add(button(
+          '10 Einer bündeln', Icons.inventory_2_rounded, m.bundle,
+          key: 'arith-bundle', strong: true));
     }
     if (m.canAdvance) {
       children.add(button('Weiter', Icons.arrow_forward_rounded, m.advance,
