@@ -376,10 +376,14 @@ class SpatialHoloStem extends StatelessWidget {
     }
     final build = puzzle.build;
     if (build != null) {
-      return CustomPaint(
-        size: Size.infinite,
-        painter: VoxelHoloPainter(
-            build: build, accent: accent, marker: puzzle.view),
+      // Eigene Ebene: Das Dauerlicht der Holo-Bühne läuft darüber, ohne dass
+      // der Bau in jedem Bild neu gezeichnet werden muss.
+      return RepaintBoundary(
+        child: CustomPaint(
+          size: Size.infinite,
+          painter: VoxelHoloPainter(
+              build: build, accent: accent, marker: puzzle.view),
+        ),
       );
     }
     final pattern = puzzle.pattern;
@@ -581,7 +585,9 @@ class SpatialOptionCard extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
                       12, number == null ? 26 : 8, 12, number == null ? 10 : 8),
-                  child: picture,
+                  // Das Bild bleibt stehen, wenn nur der Rahmen der Karte
+                  // beim Auswählen wechselt.
+                  child: RepaintBoundary(child: picture),
                 ),
               ),
               Positioned(
