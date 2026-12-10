@@ -154,10 +154,26 @@ veröffentlicht (das Hochladen muss Heinz selbst machen).
 | `LUMO-Hauptteil.mp4` | 5:00 | 1280×720, 30 B/s, −16 LUFS; **Name entfernt** |
 | `LUMO-Allgemein.mp4` (Kennenlernen) | 5:48 | wie oben; **Name entfernt** |
 | `LUMO-Trailer.mp4` | 30 s | unverändert, geprüft: kein Name in Bild und Ton |
-| `LUMO-Persoenlich.mp4` | rund 6 min | einziger Film mit Namen (an Mag. Philipp Teufl, Leiter der WKNÖ-Bezirksstelle Gänserndorf – Schreibweise bei wko.at nachgelesen) |
+| `LUMO-Persoenlich.mp4` | 7:22 | einziger Film mit Namen (an Mag. Philipp Teufl, Leiter der WKNÖ-Bezirksstelle Gänserndorf – Schreibweise bei wko.at nachgelesen) |
 | `LUMO-Werbung.mp4` | 1:30 | alter Werbefilm, von Heinz als „kommt nicht wie Werbung rüber“ abgelehnt; nur noch als Archiv, steckt aber noch in der Website V12 |
 
-**TV-Spot, Aufbau** (Heinz' Auftrag: „wie für Pro7, Sat.1, RTL 2“): dunkler
+**Heinz' Urteil zum TV-Spot (10.12.2026, im Chat): noch nicht zufrieden.**
+Seine Vorgaben für die Überarbeitung, sinngemäß in seinen Worten:
+- Drüberschauen und verbessern.
+- Nicht immer dieselben Sequenzen: Bisher wurde ein vorhandenes Video
+  (`LUMO-V4.mp4`, Kind am Schreibtisch, Mutter, Lumo aus dem Tablet) immer
+  wieder zerlegt und neu verwendet. Das soll aufhören.
+- Jedes Video muss anders sein. Er will mehrere unterschiedliche Werbungen,
+  nicht immer dieselbe mit diesem Kind.
+- Etwas komplett Eigenes, freie Entfaltung.
+- Animierter Lumo mit seiner richtigen Stimme (Original-Fuchsstimme, keine
+  Ersatzstimme).
+- Alles muss flüssig laufen.
+- Die App muss wirklich gewaltig gut präsentiert werden.
+
+Der unten beschriebene Spot ist damit ein Zwischenstand, keine Abnahme.
+
+**TV-Spot, Aufbau des Zwischenstands** (Heinz' Auftrag: „wie für Pro7, Sat.1, RTL 2“): dunkler
 Auftakt mit Lichtpunkt → Problem (Kind an den Hausaufgaben, „Schon wieder
 Streit?“) → Auftritt Lumo aus dem Tablet („Hallo! Ich bin Lumo.“,
 Originalaufnahme) → Markenname schlägt ein → drei Vorteile mit Ziffern
@@ -335,25 +351,57 @@ unverändert, Android-Rundgang, dann Link an Heinz.
 
 **H. Sicherung** – erzeugtes Spielmaterial nach Google Drive sichern.
 
-**I. Werbung, Filme, Website** (das hätte ich als Nächstes gemacht)
-1. Heinz' Urteil zum TV-Spot einholen; Spot einmal mit Ton auf Fernseher und
-   Handy ansehen (bisher nur gemessen).
-2. TV-Spot in die Website V12 einsetzen (`filme/lumo.mp4`, Zeile „1:30 Minuten
-   · mit Ton“ in `assets/js/lumo.js` auf „30 Sekunden“ ändern, neues Posterbild
-   aus der Markenkarte), Paket neu packen, Vorschau neu veröffentlichen.
-3. Schnittfassungen des Spots: 20 s und 10 s (Reminder), 9:16 für Reels und
-   Shorts, 6-s-Bumper; jeweils mit Untertiteln für tonloses Abspielen.
-4. Für echte Ausstrahlung: Senderanforderungen der Vermarkter einholen
-   (Dateiformat, Lautheit EBU R 128, Vor-/Nachlauf, Kennzeichnung), Sprecherin
-   als Mensch aufnehmen oder KI-Stimme rechtlich klären, Musikrechte
-   dokumentieren (Eigenkomposition aus Rhythm Party), Werbung an Kinder nach
-   österreichischem und deutschem Recht prüfen lassen. Das ist eine
-   Entscheidung von Heinz und nichts, was ohne ihn eingereicht wird.
-5. Spiele im Spot als echte Bewegung aufnehmen (Escape Room, Karten, Rhythmus
-   sind derzeit Standbilder), sobald die native Sammel-APK steht.
-6. Verschlüsselte Filmseite mit den namenlosen Fassungen neu bauen.
-7. Alte Fassungen mit Namen (`alt_vor_namensschnitt/`) erst nach Heinz' Ja
-   löschen.
+**I. Werbung, Filme, Website** (Auftrag von Heinz, siehe sein Urteil in
+Abschnitt 6)
+1. **Neue, eigenständige Werbespots statt Wiederverwertung.** Kein Bild aus
+   `LUMO-V4.mp4` und keine Szene mit dem bisherigen Kind mehr. Mindestens drei
+   klar verschiedene Spots, jeder mit eigener Idee, eigenem Schauplatz, eigener
+   Musik und eigenem Schnitt. Vorschläge:
+   - *„Lumo räumt auf“*: nur Lumo, kein Kind. Lumo springt durch die App,
+     wischt Aufgaben auf, baut ein Zehnerfeld aus Lichtkugeln, zeichnet an der
+     Tafel, springt ins Kart. Die App ist die Bühne.
+   - *„Der Anruf“*: Ein Handy klingelt auf einem leeren Tisch, Lumo hebt im
+     Holo-Raum ab und erklärt eine Aufgabe Schritt für Schritt. Zeigt „LUMO
+     anrufen“ als Herzstück.
+   - *„Erst lernen, dann Vollgas“*: Sterne fallen aus gelösten Aufgaben, werden
+     zu Kart-Bauteilen, das Kart rollt aus der Garage auf die Strecke. Zeigt
+     „Sterne statt Geld“.
+   - *„Ein Tag mit Lumo“*: schnelle Reise durch alle Welten (Lernen, Escape
+     Room, Karten, Rhythm Party, Lumo World, Kart) als ein durchgehender Flug.
+2. **Lumo wirklich animiert:** Figur und Bewegung aus Meshy (Rig und
+   Animationen sind im nativen Projekt vorhanden) in Godot als Filmszenen
+   rendern, mit Kamerafahrten; Mundbewegung passend zur Aufnahme. Keine
+   Standbilder mit Zoom, keine selbst gebastelten Ersatzfiguren.
+3. **Lumos richtige Stimme:** nur Original-Fuchsaufnahmen aus
+   `assets/audio/voice/` des Hosts. Vor dem Schreiben eines Drehbuchs den
+   Bestand an Sätzen sichten und das Drehbuch aus vorhandenen Sätzen bauen.
+   Fehlt ein Satz, Heinz um eine neue Originalaufnahme bitten, nicht mit einer
+   KI-Stimme als Lumo überbrücken. Eine Erzählstimme neben Lumo nur, wenn Heinz
+   das will.
+4. **Flüssig:** App- und Spielszenen als echte Bildschirmaufnahme mit
+   mindestens 30 Bildern je Sekunde aufnehmen (Flutter-Integrationslauf
+   beziehungsweise Godot-Filmmodus), nicht aus Einzelbildern zusammensetzen;
+   jeden Schnitt und jede Blende am laufenden Bild prüfen, nicht nur am
+   Kontaktbogen; Ruckler, Sprünge und unscharfe Hochskalierungen beheben.
+5. **Die App groß zeigen:** echte Aufgaben mit „Lumo erklärt“, Holo-Lernfläche,
+   Tafel, Schultests, Spiele in Bewegung; jede gezeigte Funktion muss im
+   aktuellen Stand wirklich existieren.
+6. Jeden Spot Heinz als Bildfolge und als Film zeigen, bevor er als fertig
+   gilt. Jede Fassung nach Google Drive in „LUMO – Werbung und Filme 2026“
+   hochladen und Heinz den genauen Ort nennen.
+7. Danach: gewählten Spot in die Website V12 einsetzen (`filme/lumo.mp4`,
+   Zeile „1:30 Minuten · mit Ton“ in `assets/js/lumo.js` anpassen, neues
+   Posterbild), Paket neu packen, Vorschau neu veröffentlichen, Paket nach
+   Drive („03 Website V12“).
+8. Schnittfassungen je Spot: 20 s, 10 s, 9:16 für Reels und Shorts, 6-s-Bumper,
+   jeweils mit Untertiteln.
+9. Für eine echte Ausstrahlung: Senderanforderungen der Vermarkter, Rechte an
+   Stimme und Musik, Regeln für Werbung an Kinder in Österreich und Deutschland
+   prüfen lassen. Nichts ohne Heinz einreichen.
+10. Verschlüsselte Filmseite mit den namenlosen Fassungen neu bauen; alte
+    Fassungen mit Namen (`alt_vor_namensschnitt/`) erst nach Heinz' Ja löschen.
+11. Higgsfield nur innerhalb des vorhandenen Guthabens (35,49 Credits) und nur
+    wo es einen echten Mehrwert bringt; nichts kaufen.
 
 ## 10. Entscheidungen, die bei Heinz liegen
 
@@ -380,8 +428,9 @@ unverändert, Android-Rundgang, dann Link an Heinz.
 5. Neue Originalaufnahme von Lumo für eine wirklich neue Begrüßung.
 6. Freigabe von Meshy- oder Higgsfield-Credits mit Kostenliste (Higgsfield
    Stand 10.12.: 35,49 Credits).
-7. TV-Spot: gefällt er als Fernsehwerbung, was fehlt? Soll er auf die Website?
-   Echte Ausstrahlung oder nur Online?
+7. Werbespots: welche der neuen Spot-Ideen (Abschnitt 9 I) zuerst; echte
+   Ausstrahlung oder nur online; neue Originalaufnahmen von Lumo für die
+   Spots.
 
 ## 11. Vorschläge, um die App weiter anzuheben
 
