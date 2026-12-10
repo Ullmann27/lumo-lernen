@@ -246,7 +246,16 @@ void main() {
         for (var i = 0; i < 6; i++) {
           await tap(tester, 'arith-rod-$i');
         }
+        // Gezählte Würfel bleiben an ihrem Platz: Die übrigen dürfen nicht
+        // unter dem Finger wegrutschen (im echten App-Lauf gesehen).
+        final last = find.byKey(const ValueKey('arith-cube-2'));
+        await tester.ensureVisible(last);
+        await tester.pump();
+        final before = tester.getCenter(last);
         for (var i = 0; i < 3; i++) {
+          if (i < 2) {
+            expect(tester.getCenter(last), before, reason: 'nach Würfel $i');
+          }
           await tap(tester, 'arith-cube-$i');
         }
         expect(find.byKey(const ValueKey('arith-done')), findsOneWidget);

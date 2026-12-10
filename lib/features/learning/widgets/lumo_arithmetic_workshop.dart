@@ -670,6 +670,15 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
     glow: Color(0xFF8BEA8F),
   );
 
+  /// Beim Zählen behält jeder Würfel seine 48-dp-Fläche, auch nachdem er
+  /// gezählt ist. Sonst schrumpft der gezählte Würfel und die übrigen
+  /// rutschen unter dem Finger des Kindes weg.
+  Widget _countSlot(bool counting, {required Key key, required Widget child}) =>
+      counting
+          ? SizedBox.square(
+              key: key, dimension: 48, child: Center(child: child))
+          : KeyedSubtree(key: key, child: child);
+
   /// Stellenwerttafel: links die Zehner, rechts die Einer.
   Widget _table(double cube, bool calm) {
     final counting = _model.step == ArithmeticWorkshopStep.count ||
@@ -782,7 +791,8 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       runSpacing: 2,
       children: [
         for (var i = 0; i < _model.cubes.length; i++)
-          KeyedSubtree(
+          _countSlot(
+            counting,
             key: ValueKey('arith-cube-$i-${_model.cubes[i].name}'),
             child: PlaceValueCube(
               cube: cube,
