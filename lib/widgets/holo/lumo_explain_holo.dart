@@ -352,6 +352,7 @@ class _Ink {
       text: TextSpan(
         text: value,
         style: TextStyle(
+          fontFamily: 'Nunito',
           color: color,
           fontSize: size,
           fontWeight: weight,

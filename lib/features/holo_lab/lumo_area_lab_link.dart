@@ -57,7 +57,8 @@ class LumoAreaLabLink extends StatelessWidget {
           foregroundColor: Colors.white,
           minimumSize: const Size(48, 48),
           side: BorderSide(color: LumoHolo.cyan.withOpacity(.7), width: 1.3),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+          textStyle: const TextStyle(
+              fontFamily: 'Nunito', fontSize: 15, fontWeight: FontWeight.w800),
         ),
       ),
     );
