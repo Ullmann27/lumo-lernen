@@ -12,6 +12,7 @@ Map<String, Object?> verifyMathExactTopicSelection() {
   final unitsByGrade = <String, List<String>>{};
   final fixedCases = <Map<String, Object?>>[];
   final sameTopicGrades = <int>{};
+  final curatedTopicsSeen = <(int, String)>{};
   var checks = 0;
   var templateCalls = 0;
   var factoryCalls = 0;
@@ -44,18 +45,35 @@ Map<String, Object?> verifyMathExactTopicSelection() {
       'actual_pattern': task.promptPattern,
     };
     check(task.unit == unit, 'template preserves exact topic', context);
-    // Check the underlying template, not just a relabelled output unit.
-    check(
-      MathTaskTemplates.templates.any(
-        (template) =>
-            template.unit == unit &&
-            template.grade <= grade &&
-            template.grade == task.difficulty &&
-            template.promptPattern == task.promptPattern,
-      ),
-      'pattern and difficulty belong to the selected allowed topic',
-      context,
-    );
+    // A curated lesson is not a parameterized template. Check its audited
+    // grade, unit, prompt and visual without trusting the generator's registry.
+    if (task.promptPattern == 'haelfte-und-viertel') {
+      final exactCuratedTopic =
+          const {(3, 'Brüche Vorbereitung'), (4, 'Bruchrechnen einfach')}
+              .contains((grade, unit));
+      if (exactCuratedTopic) curatedTopicsSeen.add((grade, unit));
+      check(
+        exactCuratedTopic &&
+            task.difficulty == grade &&
+            task.prompt == '1/2 + 1/4 = ?' &&
+            task.visual == 'fraction_half_plus_quarter',
+        'the authored example belongs to the exact grade and topic',
+        context,
+      );
+    } else {
+      // Check the underlying template, not just a relabelled output unit.
+      check(
+        MathTaskTemplates.templates.any(
+          (template) =>
+              template.unit == unit &&
+              template.grade <= grade &&
+              template.grade == task.difficulty &&
+              template.promptPattern == task.promptPattern,
+        ),
+        'pattern and difficulty belong to the selected allowed topic',
+        context,
+      );
+    }
     check(task.answer.isNotEmpty, 'template has an answer', context);
     check(
       task.visual == 'shape_trace'
@@ -171,6 +189,12 @@ Map<String, Object?> verifyMathExactTopicSelection() {
       }
     }
   }
+
+  check(
+    curatedTopicsSeen.length == 2,
+    'the authored example is reachable in both intended grade-topic pairs',
+    {'observed_topics': curatedTopicsSeen.map((topic) => '$topic').toList()},
+  );
 
   // Preserve current-grade practice and allowed earlier-grade review within
   // the same topic. Do not replace this with a cross-topic alias.

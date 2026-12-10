@@ -34,9 +34,8 @@ os.environ.setdefault('OMP_THREAD_LIMIT','1')
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts' / 'probes'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'android_qa'))
 from rooted_emulator import ensure_rooted_emulator
-from intro_dialog import intro_skip_target, tutorial_skip_target
-from tutorial_games_readiness import (TUTORIAL_CONFIRM, TUTORIAL_SKIP, games_page_ready,
-                                     observed_button, tutorial_modal_visible)
+from intro_dialog import intro_skip_target, tutorial_skip_target, tutorial_visible
+from tutorial_games_readiness import TUTORIAL_SKIP, games_page_ready, observed_button
 from native_ocr_tiles import observed_matches, read_tiled_word
 from native_surface_readiness import inspect_surface, target_observation
 import pr207_android_smoke as base
@@ -948,39 +947,54 @@ def onboard(out: Path) -> dict:
     base.tap_label(out,'Weiter','onboard-age-next')
     base.tap_label(out,'Profil speichern','onboard-grade-save')
     intro_skipped = False
-    tutorial_skip_requested = False
-    tutorial_skip_confirmed = False
+    tutorial_seen = False
+    tutorial_actions = set()
+    home_reads = 0
     for attempt in range(40):
-        nodes = live.live_nodes(out, f'onboard-home-{attempt}')
-        if not intro_skipped and dismiss_intro_if_visible(out, nodes, f'onboard-home-{attempt}'):
+        tag = f'onboard-home-{attempt}'
+        nodes = live.live_nodes(out, tag)
+        if not intro_skipped and dismiss_intro_if_visible(out, nodes, tag):
             intro_skipped = True
+            home_reads = 0
             continue
-        if tutorial_modal_visible(nodes, PACKAGE):
-            if (not tutorial_skip_confirmed
-                    and observed_button(nodes, PACKAGE, TUTORIAL_CONFIRM)):
-                capture(out, 'onboard-tutorial-before-confirm')
-                flutter_tap(out, TUTORIAL_CONFIRM, 'onboard-tutorial-confirm',
-                            scroll_attempts=1)
-                tutorial_skip_confirmed = True
-            time.sleep(1)
-            continue
-        if observed_button(nodes, PACKAGE, TUTORIAL_SKIP):
-            if not tutorial_skip_requested:
-                capture(out, 'onboard-tutorial-before-skip')
-                flutter_tap(out, TUTORIAL_SKIP, 'onboard-tutorial-skip',
-                            scroll_attempts=1)
-                tutorial_skip_requested = True
-            time.sleep(1)
-            continue
-        if tutorial_skip_requested and not tutorial_skip_confirmed:
+        if tutorial_visible(nodes, PACKAGE) or observed_button(
+                nodes, PACKAGE, TUTORIAL_SKIP):
+            tutorial_seen = True
+            home_reads = 0
+            target = tutorial_skip_target(nodes, PACKAGE)
+            if target is not None:
+                kind, _ = target
+                if kind not in tutorial_actions:
+                    capture(out, f'onboard-tutorial-before-{kind}')
+                # Recheck the exact control after the capture, before using
+                # its coordinates. No fallback tap on obscured home controls.
+                fresh = tutorial_skip_target(
+                    live.live_nodes(out, tag + '-tutorial-target'), PACKAGE)
+                if fresh is not None and fresh[0] == kind:
+                    _, (x, y) = fresh
+                    base.adb('shell', 'input', 'swipe',
+                             str(x), str(y), str(x), str(y), '120')
+                    tutorial_actions.add(kind)
+                    time.sleep(2)
+                    continue
             time.sleep(1)
             continue
         if 'LumoTest' in base.accessible_text(nodes):
-            break
+            home_reads += 1
+            if home_reads >= 2:
+                break
+        else:
+            home_reads = 0
         time.sleep(1)
     else:
+        if tutorial_seen:
+            capture(out, 'onboard-tutorial-still-open')
+            raise RuntimeError('Guided tutorial did not clear through its own controls')
         raise RuntimeError('Saved full profile name missing from actual home UI')
-    tutorial_finished = finish_tutorial_if_visible(out, 'onboard-tutorial')
+    # Bounded second look with the original helper: a tutorial that appears
+    # only after the home name was read is still ended through its own controls.
+    tutorial_finished = ('confirm' in tutorial_actions
+                         or finish_tutorial_if_visible(out, 'onboard-tutorial'))
     home = capture_flutter_ready(out,'07_home_after_onboarding')
     # One accessibility read 2 s after the tap missed a still-building games
     # page (run 38909874763, same app that passed in run 38892673870). Wait

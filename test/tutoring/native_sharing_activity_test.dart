@@ -338,8 +338,20 @@ void main() {
             autoReadEnabled: false,
             reduceAnimations: true));
       });
-      await tester.pumpWidget(
-          MaterialApp(home: Scaffold(body: LearningContent(appState: app!))));
+      // This regression is for the existing native same-denominator studio,
+      // not the separate local half-and-quarter workshop. Select a real
+      // catalog seed for this specific renderer, never a generated mock task.
+      final seed = Iterable<int>.generate(64).firstWhere((seed) {
+        final exercise = ExerciseFactory(seed: seed).nextExact(
+          grade: 4,
+          subject: 'Mathematik',
+          unit: 'Bruchrechnen einfach',
+        );
+        return exercise.visual == 'fraction_add';
+      });
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(body: LearningContent(appState: app!, taskSeed: seed)),
+      ));
       await frames(tester, 40);
       final current = tester
           .widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer))

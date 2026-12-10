@@ -56,10 +56,15 @@ void main() {
       expect(find.byType(LumoArithmeticWorkshop), findsNothing);
       expect(find.byKey(const ValueKey('cross-grade-arithmetic-open')),
           findsOneWidget);
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('cross-grade-question')))
+            .data,
+        prompt,
+      );
       // Öffnen allein speichert keinen Versuch.
       final prefs = await SharedPreferences.getInstance();
-      expect(
-          prefs.getKeys().where((k) => k.endsWith(':answered')), isEmpty);
+      expect(prefs.getKeys().where((k) => k.endsWith(':answered')), isEmpty);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });

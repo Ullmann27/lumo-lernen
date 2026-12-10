@@ -46,12 +46,26 @@ def intro_skip_target(nodes: list[dict], package: str) -> tuple[int, int] | None
 # question because no probe answered it.
 TUTORIAL_QUESTION = 'Tutorial überspringen?'
 TUTORIAL_CONFIRM = 'Ja, zur Startseite'
+TUTORIAL_SKIP = 'Überspringen'
+TUTORIAL_MODAL_LABELS = {TUTORIAL_QUESTION, 'Nein, weiterlernen', TUTORIAL_CONFIRM}
 TUTORIAL_STATION = re.compile(r'Station [1-9] von 4')
 
 
 def _captions(node: dict) -> set[str]:
     return {line.strip() for key in ('text', 'content-desc')
             for line in (node.get(key) or '').splitlines() if line.strip()}
+
+
+def _visible_app_nodes(nodes: list[dict], package: str) -> list[dict]:
+    return [node for node in nodes if node.get('package') == package
+            and node.get('visible-to-user') != 'false']
+
+
+def tutorial_visible(nodes: list[dict], package: str) -> bool:
+    # An overlay still blocks the tour when its controls cannot be tapped.
+    captions = set().union(*map(_captions, _visible_app_nodes(nodes, package)))
+    return bool(captions & TUTORIAL_MODAL_LABELS) or any(
+        TUTORIAL_STATION.fullmatch(caption) for caption in captions)
 
 
 def _single_touch_target(app: list[dict], caption: str) -> tuple[int, int] | None:
@@ -80,15 +94,14 @@ def tutorial_skip_target(nodes: list[dict], package: str
     Anything else, including the older intro, a race preview or a system
     dialog, is left alone (None).
     """
-    app = [node for node in nodes if node.get('package') == package
-           and node.get('visible-to-user') != 'false']
-    captions = set().union(*map(_captions, app)) if app else set()
+    app = _visible_app_nodes(nodes, package)
+    captions = set().union(*map(_captions, app))
     if TUTORIAL_QUESTION in captions:
         target = _single_touch_target(app, TUTORIAL_CONFIRM)
         return ('confirm', target) if target else None
     if captions & INTRO_TITLES:
         return None
     if any(TUTORIAL_STATION.fullmatch(caption) for caption in captions):
-        target = _single_touch_target(app, 'Überspringen')
+        target = _single_touch_target(app, TUTORIAL_SKIP)
         return ('skip', target) if target else None
     return None

@@ -1,3 +1,4 @@
+import 'half_plus_quarter.dart';
 import '../domain/learning/whole_arithmetic.dart';
 import '../domain/tutoring/lumo_nachhilfe.dart';
 import 'explain/lumo_task_explainer.dart';
@@ -817,6 +818,13 @@ class TaskHintService {
   String? _fractionHint(LumoTask task, int level) {
     if (task.subject != 'Mathematik') return null;
     final prompt = task.prompt.trim();
+    if (task.visual == HalfPlusQuarter.visual && prompt == HalfPlusQuarter.prompt) {
+      return switch (level) {
+        <= 1 => '1/2 und 1/4 sind verschieden groß. Schau auf den Bruchstreifen: Wie kannst du die Stücke gleich groß machen?',
+        2 => 'Unterteile 1/2 in Stücke so groß wie 1/4. Der blaue Anteil am Ganzen bleibt dabei gleich.',
+        _ => 'Lege ein Viertel dazu. Zähle die gefärbten Stücke und vergleiche sie mit allen gleich großen Stücken des ganzen Streifens.',
+      };
+    }
     final expansion = RegExp(
       r'^(?:Knobelaufgabe: )?Erweitere den Bruch (\d+)/(\d+) mit (\d+)\. Wie heißt der neue Bruch\?$',
     ).firstMatch(prompt);

@@ -368,6 +368,47 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       });
     }
+
+    testWidgets('52 − 27: erst entbündeln, dann richtig zählen und schließen',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(412, 915));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var closed = false;
+      await tester.pumpWidget(MaterialApp(
+        theme: LumoAppTheme.light(),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: LumoArithmeticWorkshop(
+              problem: const ArithmeticWorkshopProblem(52, 27, plus: false),
+              onClose: () => closed = true,
+            ),
+          ),
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 450));
+      await tap(tester, 'arith-add-rod', times: 5);
+      await tap(tester, 'arith-add-cube', times: 2);
+      await tap(tester, 'arith-next');
+      await tap(tester, 'arith-take-rod', times: 2);
+      await tap(tester, 'arith-take-cube', times: 2);
+      expect(find.text('Zehner aufbrechen'), findsOneWidget);
+      await tap(tester, 'arith-open');
+      expect(find.byKey(const ValueKey('arith-cube-9')), findsOneWidget);
+      await tap(tester, 'arith-take-cube', times: 5);
+      await tap(tester, 'arith-next');
+      for (var i = 0; i < 2; i++) {
+        await tap(tester, 'arith-rod-$i');
+      }
+      for (var i = 0; i < 5; i++) {
+        await tap(tester, 'arith-cube-$i');
+      }
+      expect(find.byKey(const ValueKey('arith-done')), findsOneWidget);
+      await tap(tester, 'arith-done');
+      expect(closed, isTrue);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 1));
+    });
   });
 
   group('in der Lernseite', () {
@@ -427,8 +468,8 @@ void main() {
       final workshop = find.byType(LumoArithmeticWorkshop);
       expect(workshop, findsOneWidget);
       expect(find.byKey(entry), findsNothing);
-      final problem = tester.widget<LumoArithmeticWorkshop>(workshop).problem;
-      expect(problem.plus, isTrue);
+      final original = tester.widget<LumoArithmeticWorkshop>(workshop);
+      expect(original.problem.plus, isTrue);
 
       final addRod = find.byKey(const ValueKey('arith-add-rod'));
       await tester.ensureVisible(addRod);
@@ -436,6 +477,20 @@ void main() {
       await tester.tap(addRod);
       await tester.pump();
       expect(find.byKey(const ValueKey('arith-rod-0')), findsOneWidget);
+
+      final close = find.byKey(const ValueKey('arith-close'));
+      await tester.ensureVisible(close);
+      await tester.pump();
+      await tester.tap(close);
+      await settle(tester);
+      expect(workshop, findsNothing);
+      await tester.ensureVisible(find.byKey(entry));
+      await tester.pump();
+      await tester.tap(find.byKey(entry));
+      await settle(tester);
+      final reopened = tester.widget<LumoArithmeticWorkshop>(workshop);
+      expect(reopened.key, original.key);
+      expect(reopened.problem.label, original.problem.label);
 
       // Die Werkstatt selbst vergibt keine Sterne und keine XP.
       expect(app.state.stars, stars);
