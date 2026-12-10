@@ -193,26 +193,31 @@ Der Zugangsschlüssel der verschlüsselten Filmseite gehört in keine Datei.
 
 ## 8. Bekannte Fehler und offene Befunde
 
-1. **Kart: leere 3D-Bühne in der Garage (Android-Lauf).** Lauf
-   `48483681650` auf Host `eb3c95b7` (nativer Pin `14631250`), 2400×1080
-   Querformat, Schritt `showroom-after-race`: Nach Rennen → Pause → „Neue Fahrt
-   auswählen“ zeigt das Hauptmenü das Kart, aber unter Garage → Karts steht
-   links die Comet-Karte und rechts eine leere Bühne (Wand, ganz rechts unten
-   ein Stück Podest). Messung des Rundgangs: 3 Farben, 0 Kanten im Feld
-   `(.48,.38,.82,.65)`. Lokal am aktuellen Zweig mit OpenGL bei 1280×720 war
-   das Kart vor und nach dem Rennen gleich sichtbar, allerdings nur am rechten
-   Rand und teils hinter den Knöpfen. Das 20:9-Format ließ sich unter Xvfb
-   nicht einstellen (Fenster blieb 1280×720), der Befund ist also lokal **nicht
-   nachgestellt**. Vermutung, nicht bewiesen: Der Kameraausschnitt
-   (`_visible_stage_region` und die Kamera-Anpassung in
-   `scripts/games/kart_spatial_menu.gd`) passt im kurzen Querformat nicht, unabhängig vom
-   Rennen. Der bestehende `kart_showroom_return_regression` prüft nur
-   1812×2176 und 2176×1812 und nur den Weg über das Ergebnis. **Nächster
-   Schritt:** echtes 2400×1080 nachstellen (Fenstergröße erzwingen oder Test
-   über die Bühnenregion bei dieser Größe), aktive Kamera, Viewport-Größe,
-   Bühneninstanz und gewähltes Fahrzeug über mindestens 30 Rückkehren
-   protokollieren, Test um 20:9 und den Pause-Weg erweitern, keine Grenzwerte
-   senken.
+1. **Kart: leere 3D-Bühne in der Garage (Android-Lauf) – eingegrenzt, nicht
+   behoben.** Lauf `48483681650` auf Host `eb3c95b7` (nativer Pin `14631250`),
+   2400×1080 Querformat, Schritt `showroom-after-race`: Nach Rennen → Pause →
+   „Neue Fahrt auswählen“ zeigt das Hauptmenü das Kart; im Bild
+   `22_rueckkehr_garage.png` (Garage → Karts) steht links nur die Comet-Karte
+   und rechts eine leere Bühne (3 Farben, 0 Kanten im Feld
+   `(.48,.38,.82,.65)`). **Im selben Lauf zeigt das nächste Bild
+   `22_teilewerkstatt.png` etwa eine Sekunde später Kart und Lumo vollständig
+   auf dem Drehteller.** Lokal am aktuellen Zweig (OpenGL, echtes 2400×1080,
+   Dichte 2,625, Weg Rennen → Pause → Menü → Garage) stand das Kart in jedem
+   der ersten acht Bilder nach dem Umschalten und im Ruhebild korrekt auf der
+   Bühne, die Liste zeigte zwei Karts. Schluss daraus (begründete Vermutung,
+   am Gerät nicht bewiesen): Der Rundgang fotografiert im ersten Moment, in dem
+   „Teile wechseln“ lesbar ist; auf dem langsamen Emulator sind Liste und
+   Kameraausschnitt dann noch nicht gesetzt. Ob ein Kind diese leere Bühne
+   sichtbar lange sieht, ist offen. **Nächster Schritt:** im Android-Rundgang
+   nach dem Tipp auf „Garage“ eine Bildfolge über zwei bis drei Sekunden
+   speichern und Dauer der leeren Bühne messen; das erste Bild weiter
+   protokollieren, die Bühnenprüfung zusätzlich am eingeschwungenen Bild
+   machen, keine Grenzwerte senken. Dauert die leere Phase länger als wenige
+   Bilder, im Menü (`scripts/games/kart_spatial_menu.gd`,
+   `_visible_stage_region` und Kamera-Anpassung) die Bühne erst zeigen, wenn
+   Layout und Kamera gesetzt sind. Der bestehende
+   `kart_showroom_return_regression` prüft nur 1812×2176 und 2176×1812 und nur
+   den Weg über das Ergebnis; um 2400×1080 und den Pause-Weg erweitern.
 2. **Falsche Aussage im Commit `bbe11d96`:** Der Commit-Text nennt
    `cards_durchspiel_regression` als bestanden; der Lauf unmittelbar davor war
    rot (163 Prüfungen, 1 Fehler an der Echtzeit-Tempomessung bei Rechnerlast 8
@@ -288,12 +293,23 @@ unverändert, Android-Rundgang, dann Link an Heinz.
 
 ## 10. Entscheidungen, die bei Heinz liegen
 
-1. Wünsche aus GitHub-Kommentaren (noch nicht von Heinz im Chat bestätigt):
-   Online-Bestenlisten, zufällige Online-Gegner, Ausbau der Kampfarena mit
-   Sternenblaster, „Hallo, bist du noch da?“-Anklopfen bei Untätigkeit mit
-   Originalstimme, mehr Ruhe-Animationen für Lumo, Eltern-Übergabe im
-   Tutorial, „Lernnachweis“, Android-Abnahme mit dem vorhandenen Kandidaten
-   2139, Abnahmefälle für „LUMO anrufen“.
+1. Wünsche aus GitHub-Kommentaren auf PR #607 und #258 (vom Konto
+   `Ullmann27`, noch nicht von Heinz im Chat bestätigt): Android-Abnahme mit
+   dem vorhandenen signierten Kandidaten 2139 ohne neuen Bau (ADB-Status,
+   Installation und Paketidentität zuerst, Profilanlage bis zur Startseite
+   nachweisen, dann Lernatelier, Kart, Garage, Lernstand); Lernhilfe an echten
+   Aufgaben abnehmen (Klasse 1: Hören, Zeigen, Mitmachen; Klasse 3/4:
+   `½ + ¼` mit Denkfehler „2/6“); Abnahmefälle für „LUMO anrufen“ (Prädikat
+   und Adjektiv, Sachfrage, „Wie schreibe ich A?“ mit Strich-für-Strich an der
+   Tafel); altes automatisches `LumoIntroTour` durch das neue Tutorial
+   ersetzen, einmal je Profil, Demo mit `8 + 7` und `4 × 3`, ausdrückliche
+   Eltern-Übergabe; „Lernnachweis“ (allein / mit App-Hilfe / mit Erwachsenem /
+   noch nicht); für den Sammelbau eine höhere Buildnummer als 2139 und den
+   geprüften Godot-Commit eindeutig binden; Online-Bestenlisten, zufällige
+   Online-Gegner, Ausbau der Kampfarena mit Sternenblaster,
+   „Hallo, bist du noch da?“-Anklopfen bei Untätigkeit mit Originalstimme,
+   mehr Ruhe-Animationen für Lumo; Sonnenhafen-Ruckeln messen. Erledigt davon:
+   der Zahlen-Leser im Probe-Anruf (`32d1fa074`).
 2. Adresse für Fehlermeldungen (für Filme, Website, App).
 3. Website-Adresse für die App-Hilfe.
 4. Welches zweite Spiel neben dem Würfelspiel gelöscht werden darf.
