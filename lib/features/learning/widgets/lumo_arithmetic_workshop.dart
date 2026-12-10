@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'workshop_entry_card.dart';
+
 import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_glass_optics.dart';
 import '../../../widgets/fox/living/lumo_living_character.dart';
@@ -932,4 +934,22 @@ class _LumoArithmeticWorkshopState extends State<LumoArithmeticWorkshop> {
       children: children,
     );
   }
+}
+
+/// Einstiegskarte zur Rechenwerkstatt für eine bestimmte Aufgabe.
+Widget arithmeticWorkshopEntry(ArithmeticWorkshopProblem problem,
+    {required VoidCallback onTap,
+    Key buttonKey = const ValueKey('arithmetic-workshop-open')}) {
+  final verb =
+      problem.plus ? 'dazulegen und bündeln' : 'wegnehmen und aufbrechen';
+  return WorkshopEntryCard(
+    buttonKey: buttonKey,
+    title: 'Mit Stangen und Würfeln rechnen',
+    subtitle: 'Lege ${problem.label} mit Lumo selbst: $verb, dann zählen.',
+    semanticsLabel: 'Rechenwerkstatt öffnen. ${problem.label} mit '
+        'Zehnerstangen und Würfeln selbst legen.',
+    tens: problem.a ~/ 10,
+    ones: problem.a % 10,
+    onTap: onTap,
+  );
 }

@@ -3793,9 +3793,9 @@ class _LearningContentState extends State<LearningContent>
           // Plus und Minus bis 100: mit Zehnerstangen und Würfeln selbst
           // legen, bündeln oder aufbrechen und zählen.
           if (entries && !_arithmeticWorkshopOpen && _arithmeticProblem != null)
-            _ArithmeticWorkshopEntry(
-              problem: _arithmeticProblem!,
-              onOpen: _openArithmeticWorkshop,
+            arithmeticWorkshopEntry(
+              _arithmeticProblem!,
+              onTap: _openArithmeticWorkshop,
             ),
         ],
         voice: [
@@ -6158,94 +6158,6 @@ class _LessonProgressRow extends StatelessWidget {
         const SizedBox(width: 6),
         avatar,
       ]),
-    );
-  }
-}
-
-/// Karte in „Lumos Hilfe“: öffnet die Rechenwerkstatt zur Aufgabe.
-class _ArithmeticWorkshopEntry extends StatelessWidget {
-  const _ArithmeticWorkshopEntry({required this.problem, required this.onOpen});
-
-  final ArithmeticWorkshopProblem problem;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final verb = problem.plus ? 'dazulegen und bündeln' : 'wegnehmen und aufbrechen';
-    return Semantics(
-      button: true,
-      label: 'Rechenwerkstatt öffnen. ${problem.label} mit Zehnerstangen und '
-          'Würfeln selbst legen.',
-      excludeSemantics: true,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: const ValueKey('arithmetic-workshop-open'),
-          onTap: onOpen,
-          borderRadius: BorderRadius.circular(20),
-          child: Ink(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF12447C), Color(0xFF0B2A57)],
-              ),
-              border: Border.all(color: const Color(0xFFFFD675), width: 1.6),
-              boxShadow: const [
-                BoxShadow(
-                    color: Color(0x55FFD675), blurRadius: 16, spreadRadius: -4),
-              ],
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 58,
-                  height: 62,
-                  child: CustomPaint(
-                    painter: _PlaceValueEntryPainter(
-                        tens: math.min(problem.a ~/ 10, 4),
-                        ones: problem.a % 10),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text(
-                        'Mit Stangen und Würfeln rechnen',
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Lege ${problem.label} mit Lumo selbst: $verb, dann zählen.',
-                        style: const TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 13.5,
-                          height: 1.25,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFFBFE9F6),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 6),
-                const Icon(Icons.touch_app_rounded,
-                    color: Color(0xFFFFD675), size: 28),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
