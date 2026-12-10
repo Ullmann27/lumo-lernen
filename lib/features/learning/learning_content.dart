@@ -77,6 +77,7 @@ import 'widgets/lumo_tutoring_hour.dart';
 import '../tutoring/guided_lesson_screen.dart';
 import '../../domain/tutoring/guided_lesson_catalog.dart';
 import 'widgets/lumo_place_value_workshop.dart';
+import 'widgets/lumo_arithmetic_workshop.dart';
 import 'widgets/lumo_learning_scene_card.dart';
 import 'widgets/interactive_task_workspace.dart';
 import 'widgets/task_tutor_board.dart';
@@ -233,6 +234,73 @@ class _LearningContentState extends State<LearningContent>
       !_answered &&
       _requestedHelpLevel >= 3 &&
       _placeValueNumber != null;
+
+  final GlobalKey _arithmeticWorkshopPosition = GlobalKey();
+  String? _arithmeticWorkshopTaskId;
+
+  /// Plus- und Minusaufgaben bis 100, die Lumos Rechenwerkstatt legen kann.
+  /// Zehner-und-Einer-Aufgaben behalten ihre eigene Zehner-Werkstatt.
+  ArithmeticWorkshopProblem? get _arithmeticProblem =>
+      _task.subject == 'Mathematik' && _placeValueNumber == null
+          ? ArithmeticWorkshopProblem.parse(_task.prompt,
+              correctAnswer: _taskInstance.correctAnswer)
+          : null;
+
+  bool get _arithmeticWorkshopOpen =>
+      _allowHelp &&
+      !_answered &&
+      _arithmeticWorkshopTaskId == _taskInstance.taskInstanceId &&
+      _arithmeticProblem != null;
+
+  /// Öffnet die Rechenwerkstatt bei der Aufgabe. Für die Wertung zählt sie
+  /// wie die Zehner-Werkstatt als Hilfe der dritten Stufe; Sterne und
+  /// Lernstand werden von der Werkstatt selbst nicht verändert.
+  void _openArithmeticWorkshop() {
+    if (!mounted ||
+        _activeSessionScope != _sessionScope ||
+        !_allowHelp ||
+        _answered ||
+        _sessionFinished ||
+        _arithmeticProblem == null) {
+      return;
+    }
+    if (_boardOpen) _closeBoard();
+    _autoReadTimer?.cancel();
+    final opened = _requestedHelpLevel < 3;
+    setState(() {
+      _arithmeticWorkshopTaskId = _taskInstance.taskInstanceId;
+      _showHelp = true;
+      _requestedHelpLevel = 3;
+    });
+    if (opened) {
+      LumoCompanionRequests.instance
+          .recordInteraction(LumoInteractionKind.helpRequested);
+      _publishTaskContext();
+      LumoCompanionRequests.instance.recordLearningEvent(
+          LumoLearningEventKind.hintRequested,
+          context: _publishedTaskContext);
+      LumoCompanionRequests.instance.recordLearningEvent(
+          LumoLearningEventKind.hintAccepted,
+          context: _publishedTaskContext);
+    }
+    final taskId = _taskInstance.taskInstanceId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final anchor = _arithmeticWorkshopPosition.currentContext;
+      if (!mounted ||
+          taskId != _taskInstance.taskInstanceId ||
+          anchor == null ||
+          !_routeVisible) {
+        return;
+      }
+      final quiet = widget.appState.state.settings.reduceAnimations ||
+          widget.appState.state.settings.calmMode ||
+          MediaQuery.disableAnimationsOf(anchor);
+      revealIdleLearningTarget(anchor,
+          alignment: .04,
+          duration: quiet ? Duration.zero : const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic);
+    });
+  }
 
   /// Öffnet die Zehner-Werkstatt direkt bei der Aufgabe. Früher lag sie
   /// hinter drei Hinweisen und dem Tafelfenster; für die Wertung bleibt es
@@ -3722,6 +3790,13 @@ class _LearningContentState extends State<LearningContent>
               number: _placeValueNumber!,
               onOpen: _openPlaceValueWorkshop,
             ),
+          // Plus und Minus bis 100: mit Zehnerstangen und Würfeln selbst
+          // legen, bündeln oder aufbrechen und zählen.
+          if (entries && !_arithmeticWorkshopOpen && _arithmeticProblem != null)
+            _ArithmeticWorkshopEntry(
+              problem: _arithmeticProblem!,
+              onOpen: _openArithmeticWorkshop,
+            ),
         ],
         voice: [
           if (active) ...[
@@ -4465,6 +4540,21 @@ class _LearningContentState extends State<LearningContent>
                               reduceMotion: st.settings.reduceAnimations ||
                                   st.settings.calmMode,
                               sounds: st.settings.soundEnabled,
+                            ),
+                          ],
+                          if (_arithmeticWorkshopOpen) ...[
+                            SizedBox(
+                                key: _arithmeticWorkshopPosition, height: 14),
+                            LumoArithmeticWorkshop(
+                              key: ValueKey(
+                                  'lumo-arithmetic-${_taskInstance.taskInstanceId}'),
+                              problem: _arithmeticProblem!,
+                              onSpeak: (text) =>
+                                  unawaited(_speakTutorHint(text, automatic: true)),
+                              onClose: () => setState(
+                                  () => _arithmeticWorkshopTaskId = null),
+                              reduceMotion: st.settings.reduceAnimations ||
+                                  st.settings.calmMode,
                             ),
                           ],
                           if (_allowHelp && _showHelp && !_answered)
@@ -6068,6 +6158,94 @@ class _LessonProgressRow extends StatelessWidget {
         const SizedBox(width: 6),
         avatar,
       ]),
+    );
+  }
+}
+
+/// Karte in „Lumos Hilfe“: öffnet die Rechenwerkstatt zur Aufgabe.
+class _ArithmeticWorkshopEntry extends StatelessWidget {
+  const _ArithmeticWorkshopEntry({required this.problem, required this.onOpen});
+
+  final ArithmeticWorkshopProblem problem;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final verb = problem.plus ? 'dazulegen und bündeln' : 'wegnehmen und aufbrechen';
+    return Semantics(
+      button: true,
+      label: 'Rechenwerkstatt öffnen. ${problem.label} mit Zehnerstangen und '
+          'Würfeln selbst legen.',
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const ValueKey('arithmetic-workshop-open'),
+          onTap: onOpen,
+          borderRadius: BorderRadius.circular(20),
+          child: Ink(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF12447C), Color(0xFF0B2A57)],
+              ),
+              border: Border.all(color: const Color(0xFFFFD675), width: 1.6),
+              boxShadow: const [
+                BoxShadow(
+                    color: Color(0x55FFD675), blurRadius: 16, spreadRadius: -4),
+              ],
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 58,
+                  height: 62,
+                  child: CustomPaint(
+                    painter: _PlaceValueEntryPainter(
+                        tens: math.min(problem.a ~/ 10, 4),
+                        ones: problem.a % 10),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Mit Stangen und Würfeln rechnen',
+                        style: TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Lege ${problem.label} mit Lumo selbst: $verb, dann zählen.',
+                        style: const TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 13.5,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFBFE9F6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Icon(Icons.touch_app_rounded,
+                    color: Color(0xFFFFD675), size: 28),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
