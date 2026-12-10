@@ -491,6 +491,49 @@ void main() {
     await close(tester);
   });
 
+  testWidgets(
+      'Demo-Anruf: mehrdeutige Eingabe fragt nach, falsches Vorzeichen ist falsch',
+      (tester) async {
+    await prepare(stored: '{"status":"running","anchor":"call"}');
+    await start(tester);
+    await goTo(tester, 'call-demo');
+    expect(key('tutorial-call-demo'), findsOneWidget);
+    await ticks(tester, 40);
+    expect(find.textContaining('Beispiel 1 von 2'), findsOneWidget);
+
+    Future<void> type(String text) async {
+      await tester.ensureVisible(key('tutorial-call-input'));
+      await tester.enterText(key('tutorial-call-input'), text);
+      await tapReal(tester, 'tutorial-call-send');
+    }
+
+    // Zwei Zahlen, Kommazahl und Bruch werden nicht still gekürzt.
+    for (final unclear in ['3 oder 4', '3,5', '3/4']) {
+      await type(unclear);
+      expect(find.textContaining('Tippe genau eine Zahl'), findsOneWidget,
+          reason: unclear);
+      expect(find.textContaining('Fast! Schau nochmal.'), findsNothing,
+          reason: unclear);
+      expect(find.textContaining('Beispiel 1 von 2'), findsOneWidget);
+      expect(key('tutorial-call-waiting'), findsOneWidget);
+    }
+    // Minus drei ist nicht drei: falsche Antwort, das Beispiel bleibt stehen.
+    for (final wrong in ['−3', '-3']) {
+      await type(wrong);
+      expect(find.textContaining('Fast! Schau nochmal.'), findsOneWidget,
+          reason: wrong);
+      expect(find.textContaining('Tippe genau eine Zahl'), findsNothing,
+          reason: wrong);
+      expect(find.textContaining('10 plus 2 ist 12'), findsNothing);
+    }
+    // Die richtige Einzelantwort führt weiter bis zum Ende des Beispiels.
+    await type('3');
+    expect(find.textContaining('Fast! Schau nochmal.'), findsNothing);
+    await tapReal(tester, 'tutorial-call-choice-2');
+    expect(find.textContaining('10 plus 2 ist 12'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('Zurück-Taste: Probe-Aufgabe und Demo-Anruf führen sicher weiter',
       (tester) async {
     await prepare();

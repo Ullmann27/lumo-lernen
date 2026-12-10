@@ -30,11 +30,15 @@ class LumoTutorialCallDemo extends StatefulWidget {
         builder: (_) => LumoTutorialCallDemo(appState: appState),
       ));
 
-  /// Liest eine Zahl aus getippter Eingabe; null heißt „unklar“.
+  /// Liest genau eine ganze Zahl aus getippter Eingabe; null heißt „unklar“.
+  ///
+  /// Mehrere Zahlen („12 oder 13“), Kommazahlen („1,2“) und Brüche („1/2“)
+  /// werden nicht still auf die erste Ziffernfolge gekürzt, sondern gelten
+  /// als unklar: LUMO fragt am selben Beispiel noch einmal. Ein Minus bleibt
+  /// erhalten, „−12“ ist also −12 und damit eine falsche Antwort, nicht 12.
   static int? readNumber(String input) {
     final text = input.trim().toLowerCase();
-    final digits = RegExp(r'\d+').firstMatch(text);
-    if (digits != null) return int.tryParse(digits[0]!);
+    if (text.isEmpty) return null;
     const words = {
       'null': 0,
       'eins': 1,
@@ -57,11 +61,28 @@ class LumoTutorialCallDemo extends StatefulWidget {
       'fünfzehn': 15,
       'sechzehn': 16,
     };
-    for (final word in text.split(RegExp(r'[^a-zäöüß]+'))) {
-      final value = words[word];
-      if (value != null) return value;
+    // Zahlen samt Vorzeichen und angehängten Komma-, Punkt- oder Bruchteilen.
+    final numbers = RegExp(r'[-−–+]?\s*\d+(?:\s*[.,/:]\s*\d+)*')
+        .allMatches(text)
+        .map((match) => match[0]!.replaceAll(RegExp(r'\s+'), ''))
+        .toList();
+    final spoken = text.split(RegExp(r'[^a-zäöüß]+'));
+    final named = [
+      for (final word in spoken)
+        if (words[word] != null) words[word]!,
+    ];
+    if (numbers.length + named.length != 1) return null;
+    if (named.length == 1) {
+      return spoken.contains('minus') ? -named.single : named.single;
     }
-    return null;
+    final number = numbers.single;
+    final whole = RegExp(r'^([-−–+]?)(\d+)$').firstMatch(number);
+    // Ein abschließender Satzpunkt („12.“) ist keine Kommazahl.
+    final value = int.tryParse(whole?[2] ?? '');
+    if (whole == null || value == null) return null;
+    final minus = const ['-', '−', '–'].contains(whole[1]) ||
+        spoken.contains('minus');
+    return minus ? -value : value;
   }
 
   @override
@@ -441,16 +462,20 @@ class _LumoTutorialCallDemoState extends State<LumoTutorialCallDemo>
                             const Icon(Icons.hourglass_top_rounded,
                                 color: LumoVisualTokens.gold, size: 22),
                             const SizedBox(width: 6),
-                            Text(
-                              _unclear
-                                  ? 'Das habe ich nicht verstanden. Tippe eine Zahl.'
-                                  : 'LUMO wartet auf deine Antwort.',
-                              key: const ValueKey('tutorial-call-waiting'),
-                              style: const TextStyle(
-                                fontFamily: 'Nunito',
-                                color: LumoVisualTokens.goldLight,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
+                            // Der Hinweis darf auf schmalen Handys umbrechen.
+                            Flexible(
+                              child: Text(
+                                _unclear
+                                    ? 'Das habe ich nicht verstanden. Tippe genau eine Zahl.'
+                                    : 'LUMO wartet auf deine Antwort.',
+                                key: const ValueKey('tutorial-call-waiting'),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontFamily: 'Nunito',
+                                  color: LumoVisualTokens.goldLight,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ]),
