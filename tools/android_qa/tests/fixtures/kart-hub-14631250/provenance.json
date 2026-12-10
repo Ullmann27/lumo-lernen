@@ -1,0 +1,12 @@
+{
+ "source": "Ullmann27/lumo-godot scripts/games/kart_neon_hub.gd",
+ "source_commit": "146312501b2f70c997862c697f8c1484af7af3bc (the Godot pin in config/godot-source.json)",
+ "origin": "Real Android emulator screenshot (2400x1080, software GL) from the android-tour job of unified run 48427374308, file 21_kart_premium_start.png in its tour evidence; JPEG-compressed.",
+ "description": "The Kart hub the tour could not start a race from: the golden start tile is captioned \"Start\" and sits beside the course preview at about a third of the height, above the footer band the tour used to read. Used to prove the tour finds that tile and only accepts it on a frame that also shows the dock entry \"Spielarten\".",
+ "files": {
+  "hub-2400x1080.jpg": {
+   "sha256": "87dc9f97b3aa3ce3b7fc0b5158d47406548310c52267ded59d82a72dd15f43d5",
+   "bytes": 446262
+  }
+ }
+}

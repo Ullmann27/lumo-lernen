@@ -716,7 +716,12 @@ def _read_garage_footer(png: bytes, expected: str, *, min_y: float = .6,
     min_run = max(10, int(image.width * .02)) * step
     gold_rows: list[tuple[int, int, int]] = []
     pixels = image.load()
-    for row_y in range(int(image.height * .70), image.height, step):
+    # The classic footers keep their fixed bottom strip. A caller that names a
+    # band above it (Kart hub of 9.12.2026: the golden start tile sits beside
+    # the course preview at about a third of the height) gets exactly that band.
+    gold_top = int(image.height * (.70 if min_y >= .6 else min_y))
+    gold_bottom = min(image.height, int(image.height * max_y))
+    for row_y in range(gold_top, gold_bottom, step):
         best = (0, -1, -1)
         run_start = previous = None
         for col_x in range(0, image.width, step):
@@ -738,8 +743,30 @@ def _read_garage_footer(png: bytes, expected: str, *, min_y: float = .6,
             bands[-1].append(row)
         else:
             bands.append([row])
-    band = max(bands, key=len, default=[])
-    if len(band) >= 6:
+    # A wide caption on a narrow control leaves less than ``min_run`` of gold
+    # on either side of the word ("▶ Start" on the hub's start tile, run
+    # 48427374308): its caption rows drop out and split one control into an
+    # upper and a lower band. Rejoin halves that share both side edges.
+    def _edges(rows: list[tuple[int, int, int]]) -> tuple[int, int]:
+        return min(row[1] for row in rows), max(row[2] for row in rows)
+
+    joined: list[list[tuple[int, int, int]]] = []
+    for band in bands:
+        if joined:
+            upper = joined[-1]
+            gap = band[0][0] - upper[-1][0]
+            (upper_left, upper_right), (left, right) = _edges(upper), _edges(band)
+            if (gap <= image.height * .05 and abs(upper_left - left) <= step * 4
+                    and abs(upper_right - right) <= step * 4):
+                upper.extend(band)
+                continue
+        joined.append(list(band))
+    bands = joined
+    # Largest band first: that is the action control. Smaller gold details
+    # (logo, trophies, stars) are only read if it does not carry the caption.
+    for band in sorted(bands, key=len, reverse=True):
+        if len(band) < 6:
+            break
         top = band[0][0]
         bottom = band[-1][0]
         left = min(row[1] for row in band)
@@ -1169,6 +1196,33 @@ def _start_actual_embedded_race(out: Path) -> dict:
                 'step': 'premium-start', 'button': 'START', 'tap': premium_start,
             })
             time.sleep(2)
+            break
+        # Kart hub of 9.12.2026 (native 14631250, run 48427374308): the
+        # golden primary tile beside the course preview starts the quick race
+        # directly (kart_neon_hub.gd: Mode_race -> _start("race")). It is
+        # captioned "Start" on narrow and "Rennen starten" on wide layouts and
+        # sits at about a third of the height, above the classic footer band.
+        # Only this hub has the dock entry "Spielarten": without it a word in
+        # that band is not taken for the start tile.
+        hub_primary = None
+        hub_caption = ''
+        if _read_garage_footer(screen, 'Spielarten') is not None:
+            for hub_caption in ('Start', 'Rennen starten'):
+                hub_primary = _read_garage_footer(
+                    screen, hub_caption, min_y=.15, max_y=.6)
+                if hub_primary is not None:
+                    break
+        if hub_primary is not None:
+            garage_fifth = screen
+            base.adb('shell', 'input', 'tap', str(hub_primary[0]), str(hub_primary[1]))
+            evidence_taps.append({
+                'step': 'hub-primary-race', 'button': hub_caption, 'tap': hub_primary,
+            })
+            time.sleep(2)
+            # As for the older hub: the race_world_ready marker and the
+            # rendered race frame below decide whether the race started.
+            hub_start = hub_primary
+            premium_start = hub_primary
             break
         # Kart hub of 17.11.2026: four mode tiles in one row - Rennen,
         # Turniere, Saison, Event. Tapping "Rennen" starts the quick race
