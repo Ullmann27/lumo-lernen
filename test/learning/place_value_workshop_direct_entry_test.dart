@@ -89,10 +89,13 @@ void main() {
     await tester.pump();
     await tester.tap(firstRod);
     await tester.pump();
+    // Die Aufgabe ist zufällig: Bei 10 bis 19 ist nach der ersten Stange
+    // schon alles gezählt, sonst geht das Zählen weiter.
+    final feedback = number ~/ 10 == 1
+        ? 'Geschafft! Du hast 1 vollen Zehner und ${number % 10} Einer gezählt.'
+        : 'Du hast 1 vollen Zehner gezählt. Zähle weiter – in jeder Stange stecken zehn.';
     expect(
-        find.descendant(
-            of: workshop,
-            matching: find.textContaining('Du hast 1 vollen Zehner gezählt')),
+        find.descendant(of: workshop, matching: find.text(feedback)),
         findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
