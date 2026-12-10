@@ -400,6 +400,17 @@
       "binary_exists": false,
       "release_accepted": false,
       "reservation_checked_at": "2026-12-10T14:13:32.139079+00:00"
+    },
+    {
+      "version": "0.15.23+2141",
+      "status": "local_source_preflight_pending_product_native_and_package_gates",
+      "local_branch": "sol/lumo-fraction-workshop-20261210",
+      "host_parent_commit": "5a1714a9f2f8f7c21d5b029a2b89bba4975b359e",
+      "native_commit": "9376279f79b503d2fcfec58d73693c188e361124",
+      "native_tree": "2c7c10ae86dda9f15d4c9f012da8cdbbdee3f274",
+      "binary_exists": false,
+      "release_accepted": false,
+      "reservation_checked_at": "2026-12-10T17:47:16.261144+00:00"
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
