@@ -54,6 +54,8 @@ import '../tutoring/lumo_nachhilfe_screen.dart';
 import '../tutoring/arithmetic_task_aid.dart';
 import '../tutoring/guided_product_array.dart';
 import '../lumo3d/lumo3d_launcher.dart';
+import '../holo_lab/lumo_shape_lesson.dart';
+import '../holo_lab/lumo_shape_lesson_screen.dart';
 import 'lab/learning_lab_hub.dart';
 import 'widgets/learning_help_choices.dart';
 import '../../domain/learning/lumo_learning_domain.dart';
@@ -1372,6 +1374,51 @@ class _LearningContentState extends State<LearningContent>
         onSpeak: settings.voiceEnabled
             ? (text, {bool langsam = false}) => _voice.speak(text,
                 style: VoiceStyle.explain, speedFactor: langsam ? .7 : 1)
+            : null,
+        onStopSpeech: () => unawaited(_voice.stop()),
+      ),
+    ));
+    if (mounted &&
+        widget.appState.profileGeneration == generation &&
+        _taskInstance.taskInstanceId == taskId) {
+      _publishTaskContext();
+    }
+  }
+
+  /// Lumos Holo-Stunde zu Umfang oder Flächeninhalt. Sie rechnet an einem
+  /// eigenen Beispiel vor, nie an der Aufgabe des Kindes. Für die Wertung
+  /// zählt sie wie jede Nachhilfe als genutzte Hilfe; sie vergibt nichts.
+  Future<void> _openShapeLesson(ShapeLesson lesson) async {
+    if (!mounted ||
+        _activeSessionScope != _sessionScope ||
+        !_allowHelp ||
+        _answered ||
+        _sessionFinished ||
+        _nativeLearningOpen) {
+      return;
+    }
+    final taskId = _taskInstance.taskInstanceId;
+    final generation = widget.appState.profileGeneration;
+    final settings = widget.appState.state.settings;
+    final stopping = _cancelCoachMedia();
+    setState(() => _requestedHelpLevel = math.max(1, _requestedHelpLevel));
+    _publishTaskContext(immediately: true);
+    LumoCompanionRequests.instance.recordLearningEvent(
+        LumoLearningEventKind.hintRequested,
+        context: _publishedTaskContext);
+    await stopping;
+    if (!mounted ||
+        widget.appState.profileGeneration != generation ||
+        _taskInstance.taskInstanceId != taskId) {
+      return;
+    }
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => LumoShapeLessonScreen(
+        lesson: lesson,
+        reduceMotion: settings.reduceAnimations || settings.calmMode,
+        doneLabel: 'Zurück zur Aufgabe',
+        onSpeak: settings.voiceEnabled
+            ? (text) => _voice.speak(text, style: VoiceStyle.explain)
             : null,
         onStopSpeech: () => unawaited(_voice.stop()),
       ),
@@ -3612,6 +3659,10 @@ class _LearningContentState extends State<LearningContent>
     final subject =
         active && arithmetic == null ? FachAufgabe.ausTask(_task) : null;
     final example = entries ? _buildDirectTutorEntry() : null;
+    // Umfang und Flächeninhalt haben ihre eigene Holo-Stunde.
+    final shape = active && arithmetic == null && subject == null
+        ? ShapeLesson.forModel(_taskExplanation?.model)
+        : null;
     return Column(children: [
       LearningHelpChoices(
         key: ValueKey('help-choices-${_taskInstance.taskInstanceId}-$active'),
@@ -3635,7 +3686,10 @@ class _LearningContentState extends State<LearningContent>
           if (arithmetic case final nachhilfe?)
             _nachhilfeEinstieg(nachhilfe)
           else if (subject case final fach?)
-            _fachNachhilfeEinstieg(fach),
+            _fachNachhilfeEinstieg(fach)
+          else if (shape != null)
+            _schrittFuerSchritt(const ValueKey('shape-lesson-open'),
+                () => unawaited(_openShapeLesson(shape))),
           if (!_answered &&
               NativeLearningActivity.forTask(_taskInstance) != null)
             _helpWay(

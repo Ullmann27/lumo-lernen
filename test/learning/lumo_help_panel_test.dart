@@ -4,6 +4,8 @@ import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/app/app_theme.dart';
 import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
+import 'package:lumo_lernen/features/holo_lab/lumo_shape_lesson.dart';
+import 'package:lumo_lernen/features/holo_lab/lumo_shape_lesson_screen.dart';
 import 'package:lumo_lernen/features/learning/learning_content.dart';
 import 'package:lumo_lernen/features/learning/renderers/adaptive_task_renderer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -144,6 +146,60 @@ void main() {
     expect(find.text('Nachhilfe mit Lumo'), findsNothing);
     expect(find.byKey(const ValueKey('principle-preview')), findsNothing);
     expect(find.widgetWithText(OutlinedButton, 'Hilf mir'), findsOneWidget);
+    await close(tester);
+  });
+
+  for (final (grade, unit, topic) in const [
+    (3, 'Umfang', ShapeLessonTopic.perimeter),
+    (4, 'Flächeninhalt', ShapeLessonTopic.area),
+  ]) {
+    testWidgets('$unit: „Schritt für Schritt“ öffnet Lumos Holo-Stunde',
+        (tester) async {
+      await open(tester, grade: grade, unit: unit);
+      await settle(tester);
+      final before = renderer(tester).task.taskInstanceId;
+      final answer = RegExp(r'\d+')
+          .firstMatch('${renderer(tester).task.correctAnswer}')![0]!;
+      expect(renderer(tester).requestedHelpLevel, 0);
+      final entry = find.byKey(const ValueKey('shape-lesson-open'));
+      expect(entry, findsOneWidget);
+      expect(inPanel(find.text('Schritt für Schritt mit Lumo')), findsOneWidget);
+      expect(tester.getSize(entry).height, greaterThanOrEqualTo(48));
+      await tester.ensureVisible(entry);
+      await tester.pump();
+      await tester.tap(entry);
+      await settle(tester);
+      final screen = find.byType(LumoShapeLessonScreen);
+      expect(screen, findsOneWidget);
+      final lesson = tester.widget<LumoShapeLessonScreen>(screen).lesson;
+      expect(lesson.topic, topic);
+      // Die Stunde rechnet nicht die Aufgabe des Kindes vor.
+      final shown = {
+        lesson.width * lesson.height,
+        2 * (lesson.width + lesson.height),
+        lesson.side * lesson.side,
+        4 * lesson.side,
+        lesson.quizWidth * lesson.quizHeight,
+        2 * (lesson.quizWidth + lesson.quizHeight),
+      };
+      expect(shown, isNot(contains(int.parse(answer))));
+
+      await tester.pageBack();
+      await settle(tester);
+      expect(find.byType(LumoShapeLessonScreen), findsNothing);
+      // Dieselbe Aufgabe, und die Stunde zählt wie jede Nachhilfe als Hilfe.
+      expect(renderer(tester).task.taskInstanceId, before);
+      expect(renderer(tester).requestedHelpLevel, greaterThanOrEqualTo(1));
+      expect(tester.takeException(), isNull);
+      await close(tester);
+    });
+  }
+
+  testWidgets('Aufgaben ohne Geometrie bekommen die Holo-Stunde nicht',
+      (tester) async {
+    await open(tester, grade: 2, unit: 'Plus bis 100');
+    await settle(tester);
+    expect(find.byKey(const ValueKey('shape-lesson-open')), findsNothing);
     await close(tester);
   });
 
