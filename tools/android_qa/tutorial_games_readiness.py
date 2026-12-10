@@ -1,25 +1,25 @@
 """Recognize the installed app's accessible games page, not home cards."""
-TUTORIAL_SKIP = 'Überspringen'
-TUTORIAL_CONFIRM = 'Ja, zur Startseite'
-_MODAL_LABELS = ('Tutorial überspringen?', 'Nein, weiterlernen', TUTORIAL_CONFIRM)
+from intro_dialog import TUTORIAL_SKIP, tutorial_visible
+
 _GAME_HEADING = 'Lumo Spielewelt'
 _KART_TILE = 'Lumo Kart. Fahre mit Lumo um die Wette! Spielen'
 
 
 def _label(node, package, label):
-    return node.get('package') == package and any(
+    return (node.get('package') == package
+            and node.get('visible-to-user') != 'false' and any(
         label in {part.strip() for part in (node.get(field) or '').splitlines()}
         for field in ('text', 'content-desc')
-    )
+    ))
 
 
 def observed_button(nodes, package, label):
     return any(_label(n, package, label) and n.get('clickable') == 'true'
-               and n.get('enabled') != 'false' for n in nodes)
+               and n.get('enabled') == 'true' for n in nodes)
 
 
 def tutorial_modal_visible(nodes, package):
-    return any(_label(n, package, label) for n in nodes for label in _MODAL_LABELS)
+    return tutorial_visible(nodes, package)
 
 
 def games_page_ready(nodes, package):

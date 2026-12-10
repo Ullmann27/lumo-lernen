@@ -27,6 +27,7 @@ import '../../core/school_exercise_generator.dart';
 import '../../core/task_quality_guard.dart';
 import '../../core/writing_target_parser.dart';
 import '../../core/task_hint_service.dart';
+import '../../core/half_plus_quarter.dart';
 import '../../core/explain/lumo_explain_model.dart';
 import '../../core/recent_task_repository.dart';
 import '../../core/session_variety_guard.dart';
@@ -78,6 +79,7 @@ import '../tutoring/guided_lesson_screen.dart';
 import '../../domain/tutoring/guided_lesson_catalog.dart';
 import 'widgets/lumo_place_value_workshop.dart';
 import 'widgets/lumo_arithmetic_workshop.dart';
+import 'widgets/lumo_half_plus_quarter.dart';
 import 'widgets/lumo_learning_scene_card.dart';
 import 'widgets/interactive_task_workspace.dart';
 import 'widgets/task_tutor_board.dart';
@@ -234,6 +236,56 @@ class _LearningContentState extends State<LearningContent>
       !_answered &&
       _requestedHelpLevel >= 3 &&
       _placeValueNumber != null;
+
+  bool get _isHalfPlusQuarter =>
+      _task.subject == 'Mathematik' &&
+      _task.visual == HalfPlusQuarter.visual &&
+      _task.prompt == HalfPlusQuarter.prompt;
+
+  bool _fractionWorkshopOpen = false;
+
+  Future<void> _openFractionWorkshop({bool afterDenominatorMistake = false}) async {
+    if (!mounted ||
+        _activeSessionScope != _sessionScope ||
+        !_allowHelp ||
+        _answered ||
+        _sessionFinished ||
+        _fractionWorkshopOpen ||
+        !_isHalfPlusQuarter) {
+      return;
+    }
+    if (_boardOpen) _closeBoard();
+    _autoReadTimer?.cancel();
+    final taskId = _taskInstance.taskInstanceId;
+    setState(() {
+      _fractionWorkshopOpen = true;
+      _requestedHelpLevel = math.max(_requestedHelpLevel, 2);
+    });
+    _publishTaskContext(immediately: true);
+    LumoCompanionRequests.instance
+        .recordInteraction(LumoInteractionKind.helpRequested);
+    LumoCompanionRequests.instance.recordLearningEvent(
+        LumoLearningEventKind.hintRequested,
+        context: _publishedTaskContext);
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => LumoHalfPlusQuarter(
+          afterDenominatorMistake: afterDenominatorMistake,
+          onReturn: () => Navigator.of(dialogContext).pop(),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _fractionWorkshopOpen = false);
+        if (afterDenominatorMistake &&
+            _taskInstance.taskInstanceId == taskId &&
+            !_answered) {
+          _revealFeedback();
+        }
+      }
+    }
+  }
 
   final GlobalKey _arithmeticWorkshopPosition = GlobalKey();
   String? _arithmeticWorkshopTaskId;
@@ -3145,7 +3197,11 @@ class _LearningContentState extends State<LearningContent>
     // While the solution is worked through together, a wrong tap only gets a
     // pointer back to the explained answer. The task already counts as
     // solved together; nothing more is recorded and nothing is skipped.
-    if (!correct && _guided) {
+    final denominatorMistake = !correct &&
+        _allowHelp &&
+        _isHalfPlusQuarter &&
+        '$answerGiven'.trim() == HalfPlusQuarter.denominatorMistake;
+    if (!correct && _guided && !denominatorMistake) {
       _lumo.comfort();
       setState(() => _guidedNudge = true);
       if (!workshopFeedback) _revealFeedback();
@@ -3285,7 +3341,12 @@ class _LearningContentState extends State<LearningContent>
       _wrongCount++;
       final options = _taskInstance.options.length;
       final blindTapLeft = options > 0 && options - _wrongCount <= 1;
-      if (_wrongCount >= 2 || blindTapLeft) {
+      if (denominatorMistake) {
+        // Give a hands-on correction instead of revealing a worked answer.
+        recognised = true;
+        mistakeMessage = HalfPlusQuarter.denominatorFeedback;
+        workedSteps = const <String>[];
+      } else if (_wrongCount >= 2 || blindTapLeft) {
         workedSteps = _buildWorkedSteps();
       } else {
         recognised = detection!.isRecognised;
@@ -3324,7 +3385,7 @@ class _LearningContentState extends State<LearningContent>
         _mistakeRecognised = recognised;
       }
     });
-    if (!correct && _allowHelp && !workshopFeedback) {
+    if (!correct && _allowHelp && !workshopFeedback && !denominatorMistake) {
       _revealFeedback();
       // Nach dem Trösten läuft Lumo zur Rückmeldung und erklärt dort.
       final stageText = _guided ? _guidedCallToAction : _mistakeMessage;
@@ -3401,7 +3462,9 @@ class _LearningContentState extends State<LearningContent>
         reference: vergleich ? _twinSource!.prompt : '',
         method: methode,
       );
-      if (_allowHelp && workedSteps.isEmpty) {
+      if (denominatorMistake) {
+        unawaited(_openFractionWorkshop(afterDenominatorMistake: true));
+      } else if (_allowHelp && workedSteps.isEmpty) {
         final retry = LumoTaskNarration.retry(_task.prompt,
             unit: _task.unit, attempt: _wrongCount);
         unawaited(_speakTutorHint(retry,
@@ -3783,6 +3846,16 @@ class _LearningContentState extends State<LearningContent>
             ),
         ],
         featured: [
+          if (entries && _isHalfPlusQuarter)
+            _helpWay(
+              key: const ValueKey('fraction-workshop-open'),
+              icon: Icons.view_week_rounded,
+              label: 'Bruchstreifen ausprobieren',
+              hint: 'Unterteilen, legen und selbst zählen',
+              onPressed: _fractionWorkshopOpen
+                  ? null
+                  : () => unawaited(_openFractionWorkshop()),
+            ),
           // Die Zehner-Werkstatt ist von Anfang an sichtbar angeboten und
           // nicht mehr hinter drei Hinweisen und dem Tafelfenster verborgen.
           if (entries && !_placeValueWorkshopOpen && _placeValueNumber != null)

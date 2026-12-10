@@ -1,3 +1,4 @@
+import '../half_plus_quarter.dart';
 import 'explain_math_world.dart';
 import 'explain_text.dart';
 import 'lumo_explain_guard.dart';
@@ -518,6 +519,20 @@ final _fracExpand =
     RegExp(r'Erweitere den Bruch (\d+)/(\d+) mit (\d+)\.');
 
 LumoTaskExplanation? _fraction(MathBuild b, String p) {
+  if (b.t.visual == HalfPlusQuarter.visual && p == HalfPlusQuarter.prompt) {
+    return b.make(
+      way: 'Halbe in gleich große Viertel teilen',
+      goal: 'Du legst 1/2 und 1/4 auf denselben Streifen.',
+      s1: '1/2 und 1/4 sind verschieden groß. Vergleiche die beiden Stücke.',
+      s2: 'Unterteile 1/2 in Stücke so groß wie 1/4. Die blaue Fläche '
+          'bleibt dabei gleich groß.',
+      s3: 'Lege das Stück 1/4 dazu. Zähle nur gleich große Stücke.',
+      check: 'Vergleiche die gefärbten Stücke mit allen Stücken des Ganzen.',
+      anchors: ['1/2', '1/4'],
+      // Show only the original half. The child adds the other piece.
+      model: const FractionModel(1, 2, split: 2, pizza: false),
+    );
+  }
   final add = _fracAdd.firstMatch(p);
   if (add != null && add[2] == add[4]) {
     final n1 = int.parse(add[1]!), n2 = int.parse(add[3]!);

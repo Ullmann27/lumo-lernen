@@ -36,6 +36,13 @@ class TutorialGamesReadinessTest(unittest.TestCase):
             [self.heading, self.tile, node('Überspringen', clickable=True)],
             PACKAGE))
 
+    def test_visible_tutorial_station_blocks_even_without_a_skip_target(self):
+        station = node('Station 2 von 4', description=True)
+        self.assertFalse(games_page_ready([self.heading, self.tile, station], PACKAGE))
+        self.assertTrue(games_page_ready(
+            [self.heading, self.tile, dict(station, **{'visible-to-user': 'false'})],
+            PACKAGE))
+
     def test_heading_and_separate_enabled_card_pass(self):
         self.assertTrue(games_page_ready([self.heading, self.tile], PACKAGE))
         self.assertFalse(games_page_ready([self.heading], PACKAGE))
