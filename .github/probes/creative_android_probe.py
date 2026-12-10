@@ -35,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts' / 'probes
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'android_qa'))
 from rooted_emulator import ensure_rooted_emulator
 from intro_dialog import intro_skip_target, tutorial_skip_target
+from tutorial_games_readiness import (TUTORIAL_CONFIRM, TUTORIAL_SKIP, games_page_ready,
+                                     observed_button, tutorial_modal_visible)
 from native_ocr_tiles import observed_matches, read_tiled_word
 from native_surface_readiness import inspect_surface, target_observation
 import pr207_android_smoke as base
@@ -946,10 +948,32 @@ def onboard(out: Path) -> dict:
     base.tap_label(out,'Weiter','onboard-age-next')
     base.tap_label(out,'Profil speichern','onboard-grade-save')
     intro_skipped = False
+    tutorial_skip_requested = False
+    tutorial_skip_confirmed = False
     for attempt in range(40):
         nodes = live.live_nodes(out, f'onboard-home-{attempt}')
         if not intro_skipped and dismiss_intro_if_visible(out, nodes, f'onboard-home-{attempt}'):
             intro_skipped = True
+            continue
+        if tutorial_modal_visible(nodes, PACKAGE):
+            if (not tutorial_skip_confirmed
+                    and observed_button(nodes, PACKAGE, TUTORIAL_CONFIRM)):
+                capture(out, 'onboard-tutorial-before-confirm')
+                flutter_tap(out, TUTORIAL_CONFIRM, 'onboard-tutorial-confirm',
+                            scroll_attempts=1)
+                tutorial_skip_confirmed = True
+            time.sleep(1)
+            continue
+        if observed_button(nodes, PACKAGE, TUTORIAL_SKIP):
+            if not tutorial_skip_requested:
+                capture(out, 'onboard-tutorial-before-skip')
+                flutter_tap(out, TUTORIAL_SKIP, 'onboard-tutorial-skip',
+                            scroll_attempts=1)
+                tutorial_skip_requested = True
+            time.sleep(1)
+            continue
+        if tutorial_skip_requested and not tutorial_skip_confirmed:
+            time.sleep(1)
             continue
         if 'LumoTest' in base.accessible_text(nodes):
             break
@@ -967,8 +991,8 @@ def onboard(out: Path) -> dict:
         except RuntimeError:
             continue
         for attempt in range(10):
-            text = base.accessible_text(live.live_nodes(out, f'onboard-games-{label}-{attempt}'))
-            if any(s in text for s in ('Lumo Cards','Lumo Kart','Spielewelt')):
+            nodes = live.live_nodes(out, f'onboard-games-{label}-{attempt}')
+            if games_page_ready(nodes, PACKAGE):
                 games = capture(out,'08_games_after_navigation')
                 return {'status':'PASS','profile_name':'LumoTest','captures':[home,games],
                         'games_label':label, 'intro_skipped_via_observed_control': intro_skipped,
