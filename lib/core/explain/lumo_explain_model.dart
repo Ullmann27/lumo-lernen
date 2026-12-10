@@ -92,7 +92,7 @@ class ObjectsModel extends ExplainModel {
   final ObjectsRelation relation;
 }
 
-enum ObjectsRelation { compare, join, take, equalGroups, share }
+enum ObjectsRelation { compare, join, take, equalGroups, share, pairs }
 
 class ObjectGroup {
   const ObjectGroup(this.label, this.count,
@@ -181,9 +181,40 @@ class MoneyModel extends ExplainModel {
 }
 
 class FractionModel extends ExplainModel {
-  const FractionModel(this.numerator, this.denominator, {this.pizza = true});
+  const FractionModel(this.numerator, this.denominator,
+      {this.pizza = true, this.second = 0, this.split = 1});
   final int numerator, denominator;
   final bool pizza;
+
+  /// Zweiter Zähler in anderer Farbe (Addition gleichnamiger Brüche).
+  final int second;
+
+  /// Jedes Stück wird zusätzlich in so viele Teile zerlegt (Erweitern).
+  final int split;
+}
+
+/// Zwei Seiten, zwischen denen ein Zeichen gesucht ist.
+class CompareModel extends ExplainModel {
+  const CompareModel(this.left, this.right);
+  final String left, right;
+}
+
+/// Zahlenmauer: unterste Reihe bekannt, darüber Fragezeichen.
+class WallModel extends ExplainModel {
+  const WallModel(this.bottom, {this.top});
+  final List<int> bottom;
+
+  /// Bekannter oberster Stein, wenn die Aufgabe ihn nennt.
+  final int? top;
+}
+
+/// Mehrere benannte Formen nebeneinander, etwa die Antwortkarten.
+class ShapesModel extends ExplainModel {
+  const ShapesModel(this.names, {this.showCorners = true});
+
+  /// „Kreis“, „Quadrat“, „Dreieck“, „Rechteck“, „Oval“ …
+  final List<String> names;
+  final bool showCorners;
 }
 
 enum ShapeKind { rectangle, square, triangle, circle, glyph }

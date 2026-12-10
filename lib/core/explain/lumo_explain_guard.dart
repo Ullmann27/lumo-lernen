@@ -70,7 +70,9 @@ abstract final class LumoExplainGuard {
       if (leak != null) out.add('anchor „$anchor“: $leak');
     }
     final tokens = taskTokens(task);
-    if (tokens.isNotEmpty) {
+    // Aufgaben wie „Wie spät ist es?“ tragen ihre Angaben im Bild, nicht im
+    // Text. Dort gibt es nichts, worauf sich ein Etikett beziehen könnte.
+    if (_tokensOf(task.prompt).length >= 2) {
       final related = texts.values.where((t) => _shares(t, tokens)).length;
       if (related < 2) {
         out.add('bezug: nur $related von ${texts.length} Texten nennen etwas '
@@ -97,8 +99,10 @@ abstract final class LumoExplainGuard {
   };
 
   /// Zahlen und Inhaltswörter der Aufgabe samt Antwortkarten.
-  static Set<String> taskTokens(ExplainInput task) {
-    final source = '${task.prompt} ${task.choices.join(' ')}';
+  static Set<String> taskTokens(ExplainInput task) =>
+      _tokensOf('${task.prompt} ${task.choices.join(' ')}');
+
+  static Set<String> _tokensOf(String source) {
     return {
       for (final m in _number.allMatches(source)) m[0]!,
       for (final m in _word.allMatches(source))
@@ -125,6 +129,10 @@ abstract final class LumoExplainGuard {
     );
     return pattern.hasMatch(text);
   }
+
+  /// Ob [text] die Lösung von [task] verraten würde.
+  static bool leaks(ExplainInput task, String text) =>
+      _leak(task, text) != null || _reveal.hasMatch(text);
 
   /// Grund, warum [text] die Lösung verrät, oder null.
   static String? _leak(ExplainInput task, String text) {
