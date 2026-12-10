@@ -615,7 +615,9 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                     if (!context.mounted) return;
                     final saved = await showLumoCallParentSheet(
                         context, owner.studentId, LumoCallPolicyRepository(),
-                        accountMessage: lumoCallNoMinutesService);
+                        accountMessage: lumoCallLocalPreviewBuild
+                            ? null
+                            : lumoCallNoMinutesService);
                     if (!context.mounted || !saved) return;
                     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
                       const SnackBar(content: Text('Elterneinstellungen gespeichert. '

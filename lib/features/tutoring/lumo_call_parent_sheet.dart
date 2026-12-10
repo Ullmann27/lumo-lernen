@@ -17,6 +17,12 @@ class LumoCallMinutesAccount {
   final LumoCallPurchaseCoordinator coordinator;
 }
 
+/// Vorschau-Paket (Nebeneinander-Installation): Ohne Minutenkonto und ohne
+/// Server führt LUMO den Anruf mit dem eingebauten Tutor. Elternfreigabe,
+/// Eltern-PIN und Zeitlimits gelten unverändert; es wird nichts gebucht und
+/// kein Testguthaben freigeschaltet.
+const lumoCallLocalPreviewBuild = bool.fromEnvironment('LUMO_SIDE_BY_SIDE');
+
 const lumoCallNoMinutesService =
     'In dieser App-Version ist kein Minutenkonto verbunden. '
     'Der Premium-Anruf bleibt gesperrt.';
@@ -30,11 +36,15 @@ Future<bool> showLumoCallParentSheet(
   String? accountMessage,
   LumoCallInternalPremium? internalPremium,
   LumoCallMinutesAccount? minutesAccount,
+  bool? localCall,
 }) async {
   final policy = await repo.load(studentId);
   final used = await repo.usedToday(studentId);
   final testBalance = await internalPremium?.balance(studentId);
   if (!context.mounted) return false;
+  final local = internalPremium == null &&
+      minutesAccount == null &&
+      (localCall ?? lumoCallLocalPreviewBuild);
   return await showModalBottomSheet<bool>(
         context: context,
         isScrollControlled: true,
@@ -45,10 +55,11 @@ Future<bool> showLumoCallParentSheet(
           repo: repo,
           initial: policy,
           used: used,
-          accountMessage: accountMessage,
+          accountMessage: local ? null : accountMessage,
           internalPremium: internalPremium,
           testBalance: testBalance,
           minutesAccount: minutesAccount,
+          localCall: local,
         ),
       ) ??
       false;
@@ -87,6 +98,7 @@ class _ParentSheet extends StatefulWidget {
     required this.internalPremium,
     required this.testBalance,
     this.minutesAccount,
+    this.localCall = false,
   });
   final String studentId;
   final LumoCallPolicyRepository repo;
@@ -96,6 +108,7 @@ class _ParentSheet extends StatefulWidget {
   final LumoCallInternalPremium? internalPremium;
   final Duration? testBalance;
   final LumoCallMinutesAccount? minutesAccount;
+  final bool localCall;
 
   @override
   State<_ParentSheet> createState() => _ParentSheetState();
@@ -295,6 +308,16 @@ class _ParentSheetState extends State<_ParentSheet> {
                             service: widget.minutesAccount!.service,
                             coordinator: widget.minutesAccount!.coordinator,
                           ),
+                )
+              else if (widget.localCall)
+                const ListTile(
+                  key: ValueKey('lumo-call-parent-local-note'),
+                  title: Text('Lokaler Anruf in dieser Vorschau'),
+                  subtitle: Text(
+                    'Nach deiner Freigabe startet das Gespräch mit dem '
+                    'eingebauten Tutor: ohne Internet, ohne Buchung. '
+                    'Gesprächs- und Tageslimit gelten.',
+                  ),
                 )
               else if (widget.internalPremium == null)
                 const ListTile(

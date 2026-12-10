@@ -115,6 +115,7 @@ class LumoCallScreen extends StatefulWidget {
     this.internalPremium,
     this.internalAiRequestForTest,
     this.serverSession,
+    this.localPreviewCall,
   });
 
   final LumoAppState appState;
@@ -140,6 +141,10 @@ class LumoCallScreen extends StatefulWidget {
   @visibleForTesting
   final LumoCallInternalAiRequest Function()? internalAiRequestForTest;
 
+  /// Lokaler Anruf des Vorschau-Pakets; `null` folgt dem Bau-Schalter
+  /// [lumoCallLocalPreviewBuild].
+  final bool? localPreviewCall;
+
   @override
   State<LumoCallScreen> createState() => _LumoCallScreenState();
 }
@@ -155,6 +160,14 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       : widget.internalPremium ?? LumoCallInternalPremium.forBuild();
   late final LumoCallPolicyRepository _repo = widget.repository ??
       LumoCallPolicyRepository(internalTest: _premium != null);
+  // Nur wenn weder Testguthaben noch Minutenkonto noch Server verbunden sind.
+  late final bool _localCall = !_isSyllableTrial &&
+      _premium == null &&
+      widget.readVerifiedMinutes == null &&
+      widget.serverSession == null &&
+      (widget.localPreviewCall ?? lumoCallLocalPreviewBuild);
+  // Kein Guthaben: Die Dauer begrenzen allein die Elterngrenzen.
+  static const _localCallTime = Duration(hours: 24);
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
   late final int _generation;
   String _student = '';
@@ -357,7 +370,9 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       verified = const Duration(minutes: 10);
     } else {
       final verify = _premium?.balance ?? widget.readVerifiedMinutes;
-      if (verify == null) {
+      if (verify == null && _localCall) {
+        verified = _localCallTime;
+      } else if (verify == null) {
         accountMessage = lumoCallNoMinutesService;
       } else {
         try {
@@ -1680,6 +1695,7 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         _repo,
         accountMessage: _accountMessage,
         internalPremium: _premium,
+        localCall: _localCall,
       );
       if (!mounted || _session.ended) return;
       if (!saved) {
@@ -1721,7 +1737,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         ),
       ),
       const SizedBox(height: 8),
-      if (_premium == null)
+      if (_localCall)
+        const Text(
+          'Dieser Anruf läuft ganz auf dem Gerät: LUMO erklärt mit den '
+          'eingebauten Lernthemen, ohne Internet und ohne Minuten. '
+          'Die Freigabe geben deine Eltern unter „Eltern: Einstellungen“.',
+          key: ValueKey('lumo-call-local-gate'),
+          style: TextStyle(color: Colors.white),
+        )
+      else if (_premium == null)
         const Text(
           'Für den Premium-Anruf brauchst du bestätigte Nachhilfeminuten '
           'und eine Elternfreigabe.',
@@ -1801,6 +1825,27 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       _intro(),
       if (_premium != null)
         Text('Interner Test · Guthaben ${_mmss(_verifiedTime)}', style: _white),
+      if (_localCall)
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(
+            key: const ValueKey('lumo-call-local-menu'),
+            children: const [
+              Icon(Icons.offline_bolt_rounded,
+                  color: Color(0xFF7CF7D4), size: 20),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Lokaler Anruf · ohne Internet, ohne Minutenkonto',
+                  style: TextStyle(
+                    color: Color(0xFF7CF7D4),
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       if (_parentFeedback != null) _feedback(),
       const SizedBox(height: 12),
       OutlinedButton(
