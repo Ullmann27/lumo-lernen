@@ -4,6 +4,7 @@ import 'package:lumo_lernen/core/explain/lumo_explain_model.dart';
 import 'package:lumo_lernen/features/holo_lab/lumo_area_lab_link.dart';
 import 'package:lumo_lernen/features/holo_lab/lumo_holo_area_lab_screen.dart';
 import 'package:lumo_lernen/features/holo_lab/lumo_holo_lab_screen.dart';
+import 'package:lumo_lernen/features/holo_lab/lumo_shape_lesson_screen.dart';
 import 'package:lumo_lernen/features/learning/widgets/lumo_explain_panel.dart';
 
 void main() {
@@ -57,7 +58,11 @@ void main() {
       tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
   Future<void> tapCell(WidgetTester tester, int column, int row) async {
-    await tester.tap(find.byKey(ValueKey('area-lab-cell-$column-$row')));
+    final cell = find.byKey(ValueKey('area-lab-cell-$column-$row'));
+    // Nach einem Knopf weiter unten liegt das Raster nicht mehr im Bild.
+    await tester.ensureVisible(cell);
+    await tester.pump();
+    await tester.tap(cell);
     await tester.pump();
   }
 
@@ -150,6 +155,28 @@ void main() {
     expect(find.byKey(const ValueKey('area-lab-stage')), findsOneWidget);
   });
 
+  testWidgets('das Labor führt in Lumos Holo-Stunde und zurück',
+      (tester) async {
+    await open(tester);
+    final lesson = find.byKey(const ValueKey('area-lab-lesson'));
+    await tester.ensureVisible(lesson);
+    await tester.pump();
+    expect(find.text('Lumo erklärt die Fläche'), findsOneWidget);
+    expect(tester.getSize(lesson).height, greaterThanOrEqualTo(48));
+    await tester.tap(lesson);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(LumoShapeLessonScreen), findsOneWidget);
+    expect(find.text('Fläche verstehen'), findsOneWidget);
+    // Aus der Stunde führt kein zweiter Weg zurück ins Labor im Kreis.
+    expect(
+        tester
+            .widget<LumoShapeLessonScreen>(find.byType(LumoShapeLessonScreen))
+            .offerLab,
+        isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   test('das Labor startet nie mit den Zahlen der Aufgabe', () {
     for (var w = 1; w <= 12; w++) {
       for (var h = 1; h <= 12; h++) {
@@ -210,6 +237,52 @@ void main() {
     // 4 mal 3 ist die Aufgabe: Das Labor zeigt ein anderes Rechteck.
     expect(text(tester, 'area-lab-perimeter'), isNot(contains('= 14 cm')));
     expect(text(tester, 'area-lab-area'), isNot(contains('12 Kästchen')));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('eine Umfangaufgabe führt im Erklärfeld auch in die Holo-Stunde',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const own = LumoTaskExplanation(
+      way: 'Einmal außen herum gehen',
+      goal: 'Gesucht ist der Weg um das Rechteck.',
+      steps: ['Geh einmal außen herum.', 'Zähle jede Seite.', 'Addiere.'],
+      check: 'Hast du alle vier Seiten?',
+      anchors: ['5 cm', '3 cm'],
+      model: ShapeModel(ShapeKind.rectangle,
+          mode: ShapeMode.perimeter, width: 5, height: 3, unit: 'cm'),
+    );
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: LumoExplainPanel(
+            text: own.steps.first,
+            level: 1,
+            explanation: own,
+            quiet: true,
+          ),
+        ),
+      ),
+    ));
+    await tester.pump();
+    final link = find.byKey(const ValueKey('lumo-explain-shape-lesson'));
+    expect(link, findsOneWidget);
+    expect(find.text('Lumo erklärt den Umfang'), findsOneWidget);
+    expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
+    // Der Weg ins Labor bleibt daneben erhalten.
+    expect(find.byKey(const ValueKey('lumo-explain-area-lab')), findsOneWidget);
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    expect(find.text('Umfang verstehen'), findsOneWidget);
+    final lesson = tester
+        .widget<LumoShapeLessonScreen>(find.byType(LumoShapeLessonScreen))
+        .lesson;
+    // 5 mal 3 ist die Aufgabe: Die Stunde rechnet ein anderes Rechteck vor.
+    expect(2 * (lesson.width + lesson.height), isNot(16));
+    expect(lesson.width * lesson.height, isNot(15));
     expect(tester.takeException(), isNull);
   });
 }

@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import '../../core/explain/lumo_explain_model.dart';
 import '../../widgets/holo/lumo_holo.dart';
 import 'lumo_holo_area_lab_screen.dart';
+import 'lumo_shape_lesson.dart';
+import 'lumo_shape_lesson_screen.dart';
 
-/// Weg von einer Flächen- oder Umfangaufgabe ins Flächen-Labor.
+/// Weg von einer Flächen- oder Umfangaufgabe in Lumos Holo-Stunde und ins
+/// Flächen-Labor.
 ///
 /// Das Labor öffnet nie mit dem Rechteck der Aufgabe: Dort stünde sonst die
 /// Lösung als Zahl. Das Kind baut selbst und zählt selbst.
@@ -36,30 +39,61 @@ class LumoAreaLabLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final perimeter = model.mode == ShapeMode.perimeter;
+    final lesson = ShapeLesson.forModel(model);
+    final style = OutlinedButton.styleFrom(
+      foregroundColor: Colors.white,
+      minimumSize: const Size(48, 48),
+      side: BorderSide(color: LumoHolo.cyan.withOpacity(.7), width: 1.3),
+      textStyle: const TextStyle(
+          fontFamily: 'Nunito', fontSize: 15, fontWeight: FontWeight.w800),
+    );
     return Align(
       alignment: Alignment.centerLeft,
-      child: OutlinedButton.icon(
-        key: const ValueKey('lumo-explain-area-lab'),
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => LumoHoloAreaLabScreen(
-              reduceMotion: quiet,
-              initialShape: startShape(model),
-              initialView: perimeter ? HoloAreaView.perimeter : HoloAreaView.area,
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          // Erst verstehen, dann selbst bauen.
+          if (lesson != null)
+            OutlinedButton.icon(
+              key: const ValueKey('lumo-explain-shape-lesson'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LumoShapeLessonScreen(
+                    lesson: lesson,
+                    reduceMotion: quiet,
+                    doneLabel: 'Zurück zur Tafel',
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.school_rounded, size: 20),
+              label: Text(perimeter
+                  ? 'Lumo erklärt den Umfang'
+                  : 'Lumo erklärt die Fläche'),
+              style: style.copyWith(
+                side: WidgetStatePropertyAll(BorderSide(
+                    color: LumoHolo.gold.withOpacity(.85), width: 1.3)),
+              ),
             ),
+          OutlinedButton.icon(
+            key: const ValueKey('lumo-explain-area-lab'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => LumoHoloAreaLabScreen(
+                  reduceMotion: quiet,
+                  initialShape: startShape(model),
+                  initialView:
+                      perimeter ? HoloAreaView.perimeter : HoloAreaView.area,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.grid_on_rounded, size: 20),
+            label: Text(perimeter
+                ? 'Rand im Flächen-Labor abgehen'
+                : 'Im Flächen-Labor selbst bauen'),
+            style: style,
           ),
-        ),
-        icon: const Icon(Icons.grid_on_rounded, size: 20),
-        label: Text(perimeter
-            ? 'Rand im Flächen-Labor abgehen'
-            : 'Im Flächen-Labor selbst bauen'),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.white,
-          minimumSize: const Size(48, 48),
-          side: BorderSide(color: LumoHolo.cyan.withOpacity(.7), width: 1.3),
-          textStyle: const TextStyle(
-              fontFamily: 'Nunito', fontSize: 15, fontWeight: FontWeight.w800),
-        ),
+        ],
       ),
     );
   }

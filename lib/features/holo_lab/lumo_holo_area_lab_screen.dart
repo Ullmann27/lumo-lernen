@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_motion.dart';
 import '../../widgets/holo/lumo_holo.dart';
+import 'lumo_shape_lesson.dart';
+import 'lumo_shape_lesson_screen.dart';
 
 /// Wie das Kind im Flächen-Labor baut.
 enum HoloAreaBuild { rectangle, square, free }
@@ -125,9 +127,14 @@ class LumoHoloAreaLabScreen extends StatefulWidget {
     this.reduceMotion = false,
     this.initialShape,
     this.initialView = HoloAreaView.area,
+    this.offerLesson = true,
   });
 
   final bool reduceMotion;
+
+  /// Den Weg in Lumos Holo-Stunde anbieten. Aus, wenn das Labor aus der
+  /// Stunde geöffnet wurde.
+  final bool offerLesson;
 
   /// Form beim Öffnen; ohne Angabe ein Rechteck mit 4 mal 3 Kästchen.
   final HoloAreaShape? initialShape;
@@ -397,6 +404,33 @@ class _LumoHoloAreaLabScreenState extends State<LumoHoloAreaLabScreen>
                       icon: const Icon(Icons.lightbulb_rounded),
                       label: const Text('Lumo zählt vor'),
                     ),
+                    if (widget.offerLesson)
+                      OutlinedButton.icon(
+                        key: const ValueKey('area-lab-lesson'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(48, 52),
+                          side: BorderSide(color: accent.withOpacity(.7)),
+                        ),
+                        onPressed: () {
+                          setState(_stopCounting);
+                          Navigator.of(context).push(MaterialPageRoute<void>(
+                            builder: (_) => LumoShapeLessonScreen(
+                              lesson: ShapeLesson(
+                                  _view == HoloAreaView.perimeter
+                                      ? ShapeLessonTopic.perimeter
+                                      : ShapeLessonTopic.area),
+                              reduceMotion: widget.reduceMotion,
+                              offerLab: false,
+                              doneLabel: 'Zurück ins Labor',
+                            ),
+                          ));
+                        },
+                        icon: const Icon(Icons.school_rounded),
+                        label: Text(_view == HoloAreaView.perimeter
+                            ? 'Lumo erklärt den Umfang'
+                            : 'Lumo erklärt die Fläche'),
+                      ),
                     if (_build == HoloAreaBuild.free)
                       OutlinedButton.icon(
                         key: const ValueKey('area-lab-clear'),
