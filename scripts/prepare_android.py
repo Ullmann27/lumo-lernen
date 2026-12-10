@@ -393,9 +393,7 @@ def prepare(root: Path, keystore_directory: Path, side_by_side: bool = False,
             output.write('# Optional non-Latin MLKit OCR APIs (Lumo uses Latin only).\n')
             output.write('\n'.join(missing_rules) + '\n')
 
-    # The side-by-side signing block already references the original key in place.
-    # Do not copy it into a user-level Android debug keystore for a preview build.
-    if distribution == 'family' and not side_by_side:
+    if distribution == 'family':
         keystore_directory.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / 'tools/lumo-debug.keystore', keystore_directory / 'debug.keystore')
     print(f'Android host prepared: {namespace}; distribution={distribution}; 3D bridge connected')
