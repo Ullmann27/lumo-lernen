@@ -120,9 +120,20 @@ class HoloAreaEdge {
 /// zeigt den Flächeninhalt als gezählte Kästchen und den Umfang als Weg außen
 /// herum. Freies Entdecken: keine Sterne, kein Lernfortschritt.
 class LumoHoloAreaLabScreen extends StatefulWidget {
-  const LumoHoloAreaLabScreen({super.key, this.reduceMotion = false});
+  const LumoHoloAreaLabScreen({
+    super.key,
+    this.reduceMotion = false,
+    this.initialShape,
+    this.initialView = HoloAreaView.area,
+  });
 
   final bool reduceMotion;
+
+  /// Form beim Öffnen; ohne Angabe ein Rechteck mit 4 mal 3 Kästchen.
+  final HoloAreaShape? initialShape;
+
+  /// Ansicht beim Öffnen: Fläche oder Umfang.
+  final HoloAreaView initialView;
 
   @override
   State<LumoHoloAreaLabScreen> createState() => _LumoHoloAreaLabScreenState();
@@ -131,8 +142,9 @@ class LumoHoloAreaLabScreen extends StatefulWidget {
 class _LumoHoloAreaLabScreenState extends State<LumoHoloAreaLabScreen>
     with TickerProviderStateMixin {
   HoloAreaBuild _build = HoloAreaBuild.rectangle;
-  HoloAreaView _view = HoloAreaView.area;
-  HoloAreaShape _shape = HoloAreaShape.rectangle(4, 3);
+  late HoloAreaView _view = widget.initialView;
+  late HoloAreaShape _shape =
+      widget.initialShape ?? HoloAreaShape.rectangle(4, 3);
   int _question = 0;
 
   /// Lumo zählt vor: 0 bis 1 über alle Kästchen oder Randstücke.

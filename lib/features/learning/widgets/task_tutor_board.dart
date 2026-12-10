@@ -8,6 +8,7 @@ import '../../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../../widgets/baby_tutor/lumo_board_pointing.dart';
 import '../../../widgets/baby_tutor/lumo_teaching_board_surface.dart';
 import '../../../widgets/holo/lumo_explain_holo.dart';
+import '../../holo_lab/lumo_area_lab_link.dart';
 import 'principle_material.dart';
 import 'bridge_coach.dart';
 import 'interactive_task_workspace.dart';
@@ -624,6 +625,8 @@ class TaskTutorBoard extends StatelessWidget {
             model: model,
             quiet: quiet,
           ),
+        if (LumoAreaLabLink.of(own.model) case final shape?)
+          LumoAreaLabLink(model: shape, quiet: quiet),
       ],
       if (workspace case final event?
           when event.toggleSubtractionStone != null &&

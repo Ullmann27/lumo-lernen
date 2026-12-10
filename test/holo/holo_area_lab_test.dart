@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/core/explain/lumo_explain_model.dart';
+import 'package:lumo_lernen/features/holo_lab/lumo_area_lab_link.dart';
 import 'package:lumo_lernen/features/holo_lab/lumo_holo_area_lab_screen.dart';
 import 'package:lumo_lernen/features/holo_lab/lumo_holo_lab_screen.dart';
+import 'package:lumo_lernen/features/learning/widgets/lumo_explain_panel.dart';
 
 void main() {
   test('Fläche zählt Kästchen, Umfang zählt Randstücke', () {
@@ -145,5 +148,68 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Flächen-Labor'), findsOneWidget);
     expect(find.byKey(const ValueKey('area-lab-stage')), findsOneWidget);
+  });
+
+  test('das Labor startet nie mit den Zahlen der Aufgabe', () {
+    for (var w = 1; w <= 12; w++) {
+      for (var h = 1; h <= 12; h++) {
+        for (final mode in [ShapeMode.area, ShapeMode.perimeter]) {
+          final start = LumoAreaLabLink.startShape(ShapeModel(
+              ShapeKind.rectangle,
+              mode: mode,
+              width: w,
+              height: h));
+          expect(start.area, isNot(w * h), reason: '$w x $h');
+          expect(start.perimeter, isNot(2 * (w + h)), reason: '$w x $h');
+        }
+      }
+    }
+    // Nur Flächen- und Umfangbilder von Rechteck und Quadrat führen ins Labor.
+    expect(LumoAreaLabLink.of(const ShapeModel(ShapeKind.circle)), isNull);
+    expect(
+        LumoAreaLabLink.of(const ShapeModel(ShapeKind.rectangle,
+            mode: ShapeMode.symmetry)),
+        isNull);
+    expect(LumoAreaLabLink.of(const CardsModel('Tiere', ['a', 'b'])), isNull);
+  });
+
+  testWidgets('eine Umfangaufgabe führt ins Labor, Ansicht Umfang',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const own = LumoTaskExplanation(
+      way: 'Einmal außen herum gehen',
+      goal: 'Gesucht ist der Weg um das Rechteck.',
+      steps: ['Geh einmal außen herum.', 'Zähle jede Seite.', 'Addiere.'],
+      check: 'Hast du alle vier Seiten?',
+      anchors: ['4 cm', '3 cm'],
+      model: ShapeModel(ShapeKind.rectangle,
+          mode: ShapeMode.perimeter, width: 4, height: 3, unit: 'cm'),
+    );
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: LumoExplainPanel(
+            text: own.steps.first,
+            level: 1,
+            explanation: own,
+            quiet: true,
+          ),
+        ),
+      ),
+    ));
+    await tester.pump();
+    final link = find.byKey(const ValueKey('lumo-explain-area-lab'));
+    expect(link, findsOneWidget);
+    expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    expect(find.text('Flächen-Labor'), findsOneWidget);
+    // 4 mal 3 ist die Aufgabe: Das Labor zeigt ein anderes Rechteck.
+    expect(text(tester, 'area-lab-perimeter'), isNot(contains('= 14 cm')));
+    expect(text(tester, 'area-lab-area'), isNot(contains('12 Kästchen')));
+    expect(tester.takeException(), isNull);
   });
 }

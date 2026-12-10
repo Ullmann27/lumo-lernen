@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/explain/lumo_explain_model.dart';
 import '../../../widgets/holo/lumo_explain_holo.dart';
 import '../../../widgets/holo/lumo_holo.dart';
+import '../../holo_lab/lumo_area_lab_link.dart';
 
 /// „Lumo erklärt“ direkt bei der Aufgabe: der Tipp der aktuellen Stufe, die
 /// Stellen der Aufgabe, auf die Lumo zeigt, und das Holo-Bild dazu.
@@ -126,6 +127,10 @@ class LumoExplainPanel extends StatelessWidget {
               if (own.model case final model?) ...[
                 const SizedBox(height: 10),
                 LumoExplainHolo(model: model, quiet: quiet, accent: accent),
+                if (LumoAreaLabLink.of(model) case final shape?) ...[
+                  const SizedBox(height: 8),
+                  LumoAreaLabLink(model: shape, quiet: quiet),
+                ],
               ],
               if (stage >= 3) ...[
                 const SizedBox(height: 10),
