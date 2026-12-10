@@ -65,6 +65,7 @@ class AndroidHostTest(unittest.TestCase):
                                          original.partition('\n')[2])
                     self.assertEqual(untouched.read_bytes(),
                                      b'{"fixture":"not real child data","xp":17}')
+                    self.assertFalse((root / 'keystore').exists())
 
     def test_namespace_permissions_signing_and_idempotence(self):
         with tempfile.TemporaryDirectory() as tmp:

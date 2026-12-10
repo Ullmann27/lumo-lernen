@@ -392,13 +392,14 @@
     },
     {
       "version": "0.15.23+2140",
-      "status": "reserved_for_private_github_complete_candidate_20261210",
-      "github_branch": "claude/lumo-120min-candidate-8vwv09",
-      "host_parent_commit": "7180cba64bf43c0ab6637e2782b3dcc3e9a3de9e",
-      "native_commit": "927d4fca4df0621cea52f5a8d322a8834186556e",
-      "native_tree": "b26b19de0f46441850930a48a2b83dc1a4d45be6",
+      "status": "reserved_for_isolated_private_combined_test_candidate_20261210",
+      "local_branch": "integration/lumo-sammel-20261210",
+      "host_parent_commit": "a4208f99a6987c6e7e4bb9e11f6dfacb703dcd48",
+      "native_commit": "450b8c3a3fb10e813506f2c66c8bf774e7017bf0",
+      "native_tree": "3d6b1709c94c3f2f3545078b14f6fa8177ec155a",
       "binary_exists": false,
-      "release_accepted": false
+      "release_accepted": false,
+      "reservation_checked_at": "2026-12-10T14:13:32.139079+00:00"
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
