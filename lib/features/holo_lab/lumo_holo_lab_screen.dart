@@ -6,6 +6,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_motion.dart';
 import '../../widgets/holo/lumo_holo.dart';
 import 'holo_solids.dart';
+import 'lumo_holo_area_lab_screen.dart';
 
 /// Holo-Labor: geometrische Körper als drehbare Hologramme.
 ///
@@ -216,6 +217,26 @@ class _LumoHoloLabScreenState extends State<LumoHoloLabScreen>
         backgroundColor: LumoVisualTokens.navigation,
         foregroundColor: LumoVisualTokens.white,
         title: const Text('Holo-Labor'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: TextButton.icon(
+              key: const ValueKey('holo-lab-open-area'),
+              style: TextButton.styleFrom(
+                foregroundColor: LumoVisualTokens.white,
+                minimumSize: const Size(48, 48),
+              ),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      LumoHoloAreaLabScreen(reduceMotion: widget.reduceMotion),
+                ),
+              ),
+              icon: const Icon(Icons.grid_on_rounded),
+              label: const Text('Flächen'),
+            ),
+          ),
+        ],
       ),
       body: LumoHoloBackdrop(
         accent: accent,
