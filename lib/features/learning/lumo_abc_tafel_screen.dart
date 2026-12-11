@@ -1,9 +1,12 @@
 // Lumo ABC-Abenteuer – responsive Hologlas-Lernwelt.
 // Alle 26 deutschen Buchstaben, Beispielwörter und Lumo-Audio bleiben erhalten.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/lumo_voice.dart';
+import '../tutoring/lumo_trace_lesson_page.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../theme/lumo_visual_tokens.dart';
 
@@ -48,7 +51,6 @@ const List<_LetterEntry> _abc = <_LetterEntry>[
   _LetterEntry(letter: 'Z', exampleWord: 'Zebra', emoji: '🦓'),
 ];
 
-
 class LumoAbcTafelScreen extends StatefulWidget {
   const LumoAbcTafelScreen({super.key});
 
@@ -58,18 +60,41 @@ class LumoAbcTafelScreen extends StatefulWidget {
 
 class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
   String? _selectedLetter;
+  int _speechRequest = 0;
+  bool _originalAudioUnavailable = false;
 
   void _onTap(_LetterEntry entry) {
     HapticFeedback.selectionClick();
-    setState(() => _selectedLetter = entry.letter);
+    setState(() {
+      _selectedLetter = entry.letter;
+      _originalAudioUnavailable = false;
+    });
     _speak(entry);
   }
 
-  void _speak(_LetterEntry entry) {
-    LumoVoice.instance.speak(
+  Future<void> _speak(_LetterEntry entry) async {
+    final voice = LumoVoice.instance;
+    if (!voice.isEnabled) return;
+    final request = ++_speechRequest;
+    final played = await voice.speakBundledWebsiteRecording(
       '${entry.letter} wie ${entry.exampleWord}',
-      style: VoiceStyle.explain,
     );
+    if (!mounted ||
+        request != _speechRequest ||
+        _selectedLetter != entry.letter ||
+        !voice.isEnabled) return;
+    if (_originalAudioUnavailable != !played) {
+      setState(() => _originalAudioUnavailable = !played);
+    }
+  }
+
+  /// Lumo geht zur Tafel und schreibt den großen und den kleinen
+  /// Buchstaben Strich für Strich vor; das Kind fährt nach.
+  void _trace(_LetterEntry entry) {
+    _speechRequest++;
+    unawaited(LumoVoice.instance.stop());
+    Navigator.of(context).push(LumoTraceLessonPage.route(
+        [entry.letter, entry.letter.toLowerCase()]));
   }
 
   @override
@@ -111,9 +136,23 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
                   child: _SelectedLetterBar(
                     entry: chosen,
                     onReplay: chosen == null ? null : () => _speak(chosen),
+                    onTrace: chosen == null ? null : () => _trace(chosen),
                   ),
                 ),
               ),
+              if (_originalAudioUnavailable)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(19, 0, 19, 14),
+                  sliver: SliverToBoxAdapter(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: const Text(
+                        'Lumos Stimme ist hier gerade nicht verfügbar.',
+                        style: TextStyle(color: Color(0xFFE1F5FF)),
+                      ),
+                    ),
+                  ),
+                ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverLayoutBuilder(
@@ -135,7 +174,11 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
                         crossAxisCount: columns,
                         mainAxisSpacing: 12,
                         crossAxisSpacing: 12,
-                        childAspectRatio: columns <= 3 ? 0.70 : columns >= 6 ? 0.88 : 0.78,
+                        childAspectRatio: columns <= 3
+                            ? 0.70
+                            : columns >= 6
+                                ? 0.88
+                                : 0.78,
                       ),
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -143,7 +186,8 @@ class _LumoAbcTafelScreenState extends State<LumoAbcTafelScreen> {
                           return _AbcCard(
                             key: ValueKey('abc-letter-${entry.letter}'),
                             entry: entry,
-                            accent: _AbcCard.accents[index % _AbcCard.accents.length],
+                            accent: _AbcCard
+                                .accents[index % _AbcCard.accents.length],
                             selected: entry.letter == _selectedLetter,
                             onTap: () => _onTap(entry),
                           );
@@ -186,7 +230,8 @@ class _AbcHero extends StatelessWidget {
         ),
         border: Border.all(color: const Color(0xBB54E1F8), width: 1.3),
         boxShadow: const [
-          BoxShadow(color: Color(0x3316CFF6), blurRadius: 20, offset: Offset(0, 7)),
+          BoxShadow(
+              color: Color(0x3316CFF6), blurRadius: 20, offset: Offset(0, 7)),
         ],
       ),
       child: LayoutBuilder(
@@ -227,7 +272,7 @@ class _AbcHero extends StatelessWidget {
                       ),
                       const SizedBox(height: 9),
                       Text(
-                        'Tippe auf einen Buchstaben. Lumo spricht ihn dir vor.',
+                        'Tippe. Lumo liest vor.',
                         style: TextStyle(
                           fontFamily: 'Nunito',
                           fontSize: compact ? 12.5 : 15,
@@ -263,13 +308,14 @@ class _AbcHero extends StatelessWidget {
 }
 
 class _SelectedLetterBar extends StatelessWidget {
-  const _SelectedLetterBar({required this.entry, this.onReplay});
+  const _SelectedLetterBar({required this.entry, this.onReplay, this.onTrace});
   final _LetterEntry? entry;
   final VoidCallback? onReplay;
+  final VoidCallback? onTrace;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    final bar = Semantics(
       liveRegion: true,
       child: Container(
         key: const ValueKey('abc-selected-guide'),
@@ -318,6 +364,28 @@ class _SelectedLetterBar extends StatelessWidget {
           ],
         ),
       ),
+    );
+    final trace = onTrace;
+    if (trace == null) return bar;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        bar,
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          key: const ValueKey('abc-trace-with-lumo'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(48, 56),
+            backgroundColor: LumoVisualTokens.gold,
+            foregroundColor: const Color(0xFF2A1600),
+            textStyle: const TextStyle(
+                fontFamily: 'Nunito', fontSize: 18, fontWeight: FontWeight.w900),
+          ),
+          onPressed: trace,
+          icon: const Icon(Icons.draw_rounded),
+          label: Text('Lumo schreibt ${entry!.letter} an der Tafel vor'),
+        ),
+      ],
     );
   }
 }
@@ -386,9 +454,8 @@ class _AbcCard extends StatelessWidget {
                 final symbolSize = (space.maxHeight * (compact ? .25 : .28))
                     .clamp(23.0, 46.0)
                     .toDouble();
-                final letterSize = (space.maxHeight * .22)
-                    .clamp(23.0, 39.0)
-                    .toDouble();
+                final letterSize =
+                    (space.maxHeight * .22).clamp(23.0, 39.0).toDouble();
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -396,7 +463,8 @@ class _AbcCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: accent.withValues(alpha: .15),
-                        border: Border.all(color: accent.withValues(alpha: .28)),
+                        border:
+                            Border.all(color: accent.withValues(alpha: .28)),
                       ),
                       padding: const EdgeInsets.all(5),
                       child: ExcludeSemantics(
@@ -427,7 +495,8 @@ class _AbcCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(13),
                         color: const Color(0xCC08192F),
-                        border: Border.all(color: accent.withValues(alpha: .48)),
+                        border:
+                            Border.all(color: accent.withValues(alpha: .48)),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: FittedBox(

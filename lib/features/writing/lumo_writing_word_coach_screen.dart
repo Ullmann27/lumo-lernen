@@ -24,6 +24,8 @@ import '../../core/lumo_voice.dart';
 import '../../core/writing_progress_repository.dart';
 import '../../domain/writing/writing_progress.dart';
 import '../../domain/writing/writing_word_bank.dart';
+import '../../theme/lumo_visual_tokens.dart';
+import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_idle_fox.dart';
 import '../../widgets/fox/lumo_reaction_companion.dart';
 import '../../widgets/lumo/lumo.dart';
@@ -56,10 +58,13 @@ class LumoWritingWordCoachScreen extends StatefulWidget {
 class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
     with TickerProviderStateMixin {
   static const int _wordsPerSession = 4;
+  // Dieselben Farben wie im Schreibcoach: blaue Leiste auf der Lernszene.
   static const List<Color> _gradient = [
-    Color(0xFF8B5CF6),
-    Color(0xFF6D28D9),
+    LumoVisualTokens.lessonPanel,
+    LumoVisualTokens.night,
   ];
+  static const Color _paper = Color(0xFFF3FAFF);
+  static const Color _ink = Color(0xFF143254);
 
   late final AnimationController _demoCtrl;
   late final AnimationController _pulseCtrl;
@@ -518,7 +523,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
         content: Text(hint,
             style: const TextStyle(
                 fontFamily: 'Nunito', fontWeight: FontWeight.w800)),
-        backgroundColor: _gradient[1],
+        backgroundColor: LumoVisualTokens.lessonPanel,
         duration: const Duration(seconds: 3),
       ),
     );
@@ -549,7 +554,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
             style:
                 TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w900)),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('$_correctWords / $total Woerter geschafft!',
+          Text('$_correctWords / $total Wörter geschafft!',
               style: const TextStyle(
                   fontFamily: 'Nunito',
                   fontSize: 16,
@@ -602,8 +607,12 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
     return LearningModuleProgressScope(
       progress: _learningProgress,
       child: Scaffold(
-        backgroundColor: const Color(0xFFFFFBEB),
-        body: SafeArea(
+        backgroundColor: LumoVisualTokens.night,
+        body: LumoSceneBackground(
+          key: const ValueKey('writing-word-coach-blue-scene'),
+          scene: LumoScene.learning,
+          dimmed: true,
+          child: SafeArea(
           child: Column(children: [
             _buildTopBar(),
             Expanded(
@@ -611,8 +620,11 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                 // Stable physics: switching while drawing used to relocate
                 // the page and its prompt. Ink pointers are reserved locally.
                 physics: const ClampingScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                child: AnimatedBuilder(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
+                child: Center(
+                  child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: AnimatedBuilder(
                   animation: _entryCtrl,
                   builder: (_, child) =>
                       Opacity(opacity: _entryCtrl.value, child: child),
@@ -621,6 +633,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                     const SizedBox(height: 14),
                     _buildLetterSlots(),
                     const SizedBox(height: 16),
+                    _buildStudioLabel(),
                     _buildCanvas(),
                     const SizedBox(height: 12),
                     if (_lastFeedback != null) _buildFeedback(),
@@ -656,7 +669,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: Colors.white)),
-                              backgroundColor: _gradient[1],
+                              backgroundColor: LumoVisualTokens.lessonPanel,
                               duration: const Duration(seconds: 4),
                               behavior: SnackBarBehavior.floating,
                             ));
@@ -665,9 +678,12 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                     ),
                   ]),
                 ),
+                  ),
+                ),
               ),
             ),
           ]),
+          ),
         ),
       ),
     );
@@ -743,7 +759,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
           title: voiceEnabled
               ? letterPrompt
               : 'Schreib das Wort: ${_currentTask.word}',
-          accent: _gradient[1],
+          accent: LumoVisualTokens.lessonAnswerDeep,
           leading: const LumoIdleFox(size: 44),
           onSpeakerTap: voiceEnabled ? _speakPrompt : null,
         ),
@@ -758,6 +774,13 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                       _markHintUsed();
                       setState(() => _showCurrentLetterHint = true);
                     },
+              style: TextButton.styleFrom(
+                foregroundColor: LumoVisualTokens.goldLight,
+                backgroundColor: LumoVisualTokens.glassDeep.withOpacity(.92),
+                minimumSize: const Size(48, 48),
+                textStyle: const TextStyle(
+                    fontFamily: 'Nunito', fontWeight: FontWeight.w900),
+              ),
               icon: const Icon(Icons.help_outline_rounded),
               label: const Text('Buchstabenhilfe anzeigen'),
             ),
@@ -765,11 +788,23 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
         ],
         if (!voiceEnabled) ...[
           const SizedBox(height: 8),
-          Text(letterPrompt,
-              style: const TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800)),
+          // Eigenes Glasfeld: Über dem hellen Szenenbild bliebe weiße Schrift
+          // sonst schwer lesbar.
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: LumoVisualTokens.glassDeep.withOpacity(.92),
+              borderRadius: BorderRadius.circular(12),
+              border:
+                  Border.all(color: LumoVisualTokens.cyan.withOpacity(.45)),
+            ),
+            child: Text(letterPrompt,
+                style: const TextStyle(
+                    fontFamily: 'Nunito',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white)),
+          ),
         ],
       ],
     );
@@ -814,9 +849,9 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
     final isCurrent = index == _letterCursor && !isCompleted;
     final isWrong = index == _wrongSlot;
 
-    Color bg = Colors.white;
-    Color border = const Color(0xFFD1D5DB);
-    Color textColor = const Color(0xFF9CA3AF);
+    Color bg = LumoVisualTokens.glassDeep;
+    Color border = LumoVisualTokens.cyan.withOpacity(.55);
+    Color textColor = Colors.white;
     String display = '';
 
     if (isCompleted) {
@@ -828,8 +863,8 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
       bg = const Color(0xFFFEE2E2);
       border = const Color(0xFFEF4444);
     } else if (isCurrent) {
-      bg = Colors.white;
-      border = _gradient[0].withOpacity(pulse);
+      bg = _paper;
+      border = LumoVisualTokens.gold.withOpacity(pulse);
     }
 
     final width = isCurrent ? 56.0 : 48.0;
@@ -846,7 +881,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
         boxShadow: isCurrent
             ? [
                 BoxShadow(
-                  color: _gradient[0].withOpacity(0.25 * pulse),
+                  color: LumoVisualTokens.gold.withOpacity(0.45 * pulse),
                   blurRadius: 10,
                   spreadRadius: 1,
                 )
@@ -866,23 +901,53 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
     );
   }
 
+  /// Überschrift der Schreibtafel, wie im Schreibcoach für Buchstaben.
+  Widget _buildStudioLabel() {
+    final (label, icon) = _showDemo
+        ? ('Lumo zeichnet vor', Icons.play_circle_outline_rounded)
+        : ('Deine Schreibtafel', Icons.edit_rounded);
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        key: const ValueKey('writing-word-coach-studio-label'),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [
+            LumoVisualTokens.lessonPanel,
+            LumoVisualTokens.glassDeep,
+          ]),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        ),
+        child: Row(children: [
+          Icon(icon, size: 19, color: LumoVisualTokens.cyan),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontFamily: 'Nunito',
+                  ))),
+          const Icon(Icons.gesture_rounded,
+              size: 18, color: LumoVisualTokens.gold),
+        ]),
+      ),
+    );
+  }
+
   Widget _buildCanvas() {
     return AspectRatio(
       aspectRatio: 1.4,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _gradient[0].withOpacity(0.4), width: 3),
-          boxShadow: [
-            BoxShadow(
-                color: _gradient[0].withOpacity(0.15),
-                blurRadius: 12,
-                offset: const Offset(0, 4))
-          ],
+          color: _paper,
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(20)),
+          border: Border.all(color: LumoVisualTokens.cyan, width: 2),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(17),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(17)),
           child: LumoInkSurface(
             key: const ValueKey('lumo-word-ink-surface'),
             onStart: _onPanStart,
@@ -900,7 +965,7 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
                     showDemo: _showDemo,
                     demoProgress: _demoCtrl.value,
                     template: _currentTemplate,
-                    accent: _gradient[0],
+                    accent: LumoVisualTokens.lessonAnswerDeep,
                   ),
                   child: Container(),
                 );
@@ -916,16 +981,16 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
     final f = _lastFeedback!;
     Color bg = const Color(0xFFD1FAE5);
     Color border = const Color(0xFF10B981);
-    String icon = '✅';
+    IconData icon = Icons.check_circle_rounded;
     if (f.type == FeedbackType.almost) {
       bg = const Color(0xFFFEF3C7);
       border = const Color(0xFFFCD34D);
-      icon = '👍';
+      icon = Icons.auto_awesome_rounded;
     } else if (f.type == FeedbackType.missingStroke ||
         f.type == FeedbackType.demo) {
       bg = const Color(0xFFFEE2E2);
       border = const Color(0xFFEF4444);
-      icon = '💡';
+      icon = Icons.lightbulb_rounded;
     }
     return Container(
       width: double.infinity,
@@ -936,15 +1001,15 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
         border: Border.all(color: border, width: 2),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(icon, style: const TextStyle(fontSize: 24)),
+        Icon(icon, color: _ink, size: 24),
         const SizedBox(width: 10),
         Expanded(
           child: Text(f.message,
-              style: TextStyle(
+              style: const TextStyle(
                   fontFamily: 'Nunito',
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: border)),
+                  color: _ink)),
         ),
       ]),
     );
@@ -958,34 +1023,39 @@ class _LumoWritingWordCoachScreenState extends State<LumoWritingWordCoachScreen>
       runSpacing: 10,
       alignment: WrapAlignment.center,
       children: [
-        _btn(Icons.clear_rounded, 'Loeschen', const Color(0xFF6B7280),
+        _btn(Icons.clear_rounded, 'Löschen', LumoVisualTokens.glassDeep,
             _clearCanvas),
-        _btn(Icons.help_outline_rounded, 'Lumo zeigt', _gradient[0],
-            _replayDemo),
+        _btn(Icons.visibility_rounded, 'Lumo zeigt',
+            LumoVisualTokens.lessonPanel, _replayDemo),
         if (_currentTask.hint != null)
-          _btn(Icons.lightbulb_outline_rounded, 'Tipp', const Color(0xFFFCD34D),
-              _showHint),
+          _btn(Icons.lightbulb_outline_rounded, 'Tipp',
+              LumoVisualTokens.lessonPanel, _showHint),
         if (canRetry)
-          _btn(Icons.refresh_rounded, 'Nochmal', _gradient[0], _retry),
+          _btn(Icons.refresh_rounded, 'Nochmal', LumoVisualTokens.lessonPanel,
+              _retry),
         if (readyForCheck)
-          _btn(Icons.check_circle_rounded, 'Fertig', const Color(0xFF10B981),
+          _btn(Icons.check_circle_rounded, 'Fertig', LumoVisualTokens.gold,
               _checkLetter),
       ],
     );
   }
 
   Widget _btn(IconData icon, String label, Color color, VoidCallback onTap) {
+    final foreground =
+        color == LumoVisualTokens.gold ? LumoVisualTokens.night : Colors.white;
     return ElevatedButton.icon(
       onPressed: _checkInFlight || _learningProgress.hasPending ? null : onTap,
-      icon: Icon(icon, color: Colors.white, size: 20),
+      icon: Icon(icon, color: foreground, size: 20),
       label: Text(label,
-          style: const TextStyle(
+          style: TextStyle(
               fontFamily: 'Nunito',
               fontWeight: FontWeight.w900,
-              color: Colors.white,
+              color: foreground,
               fontSize: 13)),
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
+        side: BorderSide(color: LumoVisualTokens.cyan.withOpacity(.45)),
+        minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),

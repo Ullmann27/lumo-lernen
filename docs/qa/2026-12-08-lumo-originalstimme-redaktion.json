@@ -1,0 +1,302 @@
+{
+  "status": "editorial_review_only_do_not_batch_record",
+  "source": "docs/qa/lumo-voice-pilot-candidates.json at a019bb6277a4d97bf0e34e28030d8b68f22c7ae2",
+  "new_audio_created": false,
+  "ready_for_listening_is_not_production_approval": true,
+  "counts": {
+    "layout_check": 4,
+    "listening_check": 9,
+    "assessment_check": 6,
+    "ready_for_listening": 13
+  },
+  "items": [
+    {
+      "grade": 1,
+      "subject": "Mathematik",
+      "unit": "Mengenvergleich",
+      "source_text": "🍎🍎 oder 🍎 – wo sind mehr Äpfel?",
+      "spoken_draft": "Vergleiche die beiden Apfelgruppen. Tippe auf die Gruppe mit mehr Äpfeln.",
+      "requires": "layout_check",
+      "check": "Keine Anzahl nennen. Erst prüfen, dass beide Gruppen selbst antippbar sind; sonst Anweisungen auf die sichtbaren Antwortfelder abstimmen."
+    },
+    {
+      "grade": 1,
+      "subject": "Deutsch",
+      "unit": "Buchstaben-Lautierung",
+      "source_text": "Welcher Buchstabe passt zum Laut „wwww“?",
+      "spoken_draft": "Welcher Buchstabe passt zu diesem Laut?",
+      "requires": "listening_check",
+      "check": "Eine freigegebene isolierte deutsche /v/-Aufnahme nach der Frage abspielen, nicht „weh“, nicht mehrfaches W und keinen Buchstabennamen."
+    },
+    {
+      "grade": 1,
+      "subject": "Lesen",
+      "unit": "Woerter lesen",
+      "source_text": "Lies: Es ist grün und wächst am Ast.\nWelches Wort passt?",
+      "spoken_draft": "Lies den Satz und wähle das passende Wort.",
+      "requires": "assessment_check",
+      "check": "Den Satz nur in einem ausdrücklich unterstützten Lesemodus vorlesen. Prüfen, ob die Optionen die mehrdeutige Beschreibung eindeutig machen."
+    },
+    {
+      "grade": 1,
+      "subject": "Rechtschreibung",
+      "unit": "Haeufige Woerter",
+      "source_text": "Der ___ bellt.\nWelche Schreibweise passt in die Lücke?",
+      "spoken_draft": "Der … bellt. Welche Schreibweise passt in die Lücke?",
+      "requires": "listening_check",
+      "check": "Kurze hörbare Pause statt Unterstrichen; kein Zielwort ansagen. Lücke zusätzlich visuell erhalten."
+    },
+    {
+      "grade": 1,
+      "subject": "Schreiben",
+      "unit": "Buchstaben nachspuren",
+      "source_text": "Spure den Buchstaben D nach.",
+      "spoken_draft": "Spure den Buchstaben D nach.",
+      "requires": "ready_for_listening",
+      "check": "Im echten Ablauf prüfen, dass der Buchstabename ausgesprochen und nicht lautiert wird."
+    },
+    {
+      "grade": 1,
+      "subject": "Sachunterricht",
+      "unit": "Verkehr",
+      "source_text": "Womit fährt man auf Schienen?",
+      "spoken_draft": "Womit fährt man auf Schienen?",
+      "requires": "ready_for_listening",
+      "check": "Sprechtext deckt die ganze Frage ab; Optionen bei Bedarf getrennt und ohne Hinweis lesen."
+    },
+    {
+      "grade": 1,
+      "subject": "Englisch",
+      "unit": "Farben",
+      "source_text": "Was bedeutet „light green“?",
+      "spoken_draft": "Was bedeutet „light green“?",
+      "requires": "listening_check",
+      "check": "Englischen Ausdruck innerhalb des deutschen Satzes anhören, ohne die Übersetzung vorwegzunehmen."
+    },
+    {
+      "grade": 1,
+      "subject": "Logik",
+      "unit": "Muster",
+      "source_text": "Das Muster wiederholt sich immer gleich: Dreieck – Kreis – Dreieck – Kreis – Dreieck – ? Welche Form folgt?",
+      "spoken_draft": "Hör dir das Muster an: Dreieck, Kreis, Dreieck, Kreis, Dreieck. Welche Form folgt?",
+      "requires": "ready_for_listening",
+      "check": "Gleichmäßige Pausen zwischen Formen, Fragezeichen nicht sprechen; im Vergleich mit der sichtbaren Folge bestätigen."
+    },
+    {
+      "grade": 2,
+      "subject": "Mathematik",
+      "unit": "Mengenvergleich",
+      "source_text": "🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+      "spoken_draft": "Vergleiche die beiden Apfelgruppen. Tippe auf die Gruppe mit mehr Äpfeln.",
+      "requires": "layout_check",
+      "check": "Weder Anzahl noch richtige Seite ansagen; prüfen, ob beide Gruppen antippbar sind."
+    },
+    {
+      "grade": 2,
+      "subject": "Deutsch",
+      "unit": "Wortfamilien",
+      "source_text": "Welche Wörter gehören zur Wortfamilie „les“?",
+      "spoken_draft": "Welche Wörter gehören zur Wortfamilie mit dem Wortstamm „les“?",
+      "requires": "listening_check",
+      "check": "Den Wortstamm als zusammenhängenden Teil von „lesen“ anhören, ohne ein Antwortbeispiel vorwegzunehmen."
+    },
+    {
+      "grade": 2,
+      "subject": "Lesen",
+      "unit": "Woerter lesen",
+      "source_text": "Lies: Sie scheint am Tag am Himmel.\nWelches Wort passt?",
+      "spoken_draft": "Lies den Satz und wähle das passende Wort.",
+      "requires": "assessment_check",
+      "check": "In selbstständigem Lesen Sinnhinweis nicht vorlesen, nur im unterstützten Modus mit Kennzeichnung."
+    },
+    {
+      "grade": 2,
+      "subject": "Rechtschreibung",
+      "unit": "Haeufige Woerter",
+      "source_text": "Meine ___ heißt Anna.\nWelche Schreibweise passt in die Lücke?",
+      "spoken_draft": "Meine … heißt Anna. Welche Schreibweise passt in die Lücke?",
+      "requires": "listening_check",
+      "check": "Kurze hörbare Pause; Zielwort und richtige Buchstabenfolge bleiben geheim."
+    },
+    {
+      "grade": 2,
+      "subject": "Schreiben",
+      "unit": "Satz abschreiben",
+      "source_text": "Schreibe: Lena füttert die Katze.",
+      "spoken_draft": "Schreibe den Satz ab: Lena füttert die Katze.",
+      "requires": "ready_for_listening",
+      "check": "Gilt für sichtbares Abschreiben, nicht für ein verdecktes Diktat."
+    },
+    {
+      "grade": 2,
+      "subject": "Sachunterricht",
+      "unit": "Zeit und Kalender",
+      "source_text": "Wie viele Minuten hat eine halbe Stunde?",
+      "spoken_draft": "Wie viele Minuten hat eine halbe Stunde?",
+      "requires": "ready_for_listening",
+      "check": "Keine Minutenanzahl in der Ansage."
+    },
+    {
+      "grade": 2,
+      "subject": "Englisch",
+      "unit": "Familie",
+      "source_text": "Was bedeutet „grandparents“?",
+      "spoken_draft": "Was bedeutet „grandparents“?",
+      "requires": "listening_check",
+      "check": "Originalstimme muss den englischen Ausdruck verständlich sprechen, keine Übersetzung vorweg."
+    },
+    {
+      "grade": 2,
+      "subject": "Logik",
+      "unit": "Muster",
+      "source_text": "Das Muster wiederholt sich immer gleich: Quadrat – Quadrat – Stern – Quadrat – Quadrat – Stern – ? Welche Form folgt?",
+      "spoken_draft": "Hör dir das Muster an: Quadrat, Quadrat, Stern, Quadrat, Quadrat, Stern. Welche Form folgt?",
+      "requires": "ready_for_listening",
+      "check": "Gleichmäßige Pausen; Formfolge vor Freigabe mit dem sichtbaren Muster vergleichen."
+    },
+    {
+      "grade": 3,
+      "subject": "Mathematik",
+      "unit": "Mengenvergleich",
+      "source_text": "🍎🍎🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+      "spoken_draft": "Vergleiche die beiden Apfelgruppen. Tippe auf die Gruppe mit mehr Äpfeln.",
+      "requires": "layout_check",
+      "check": "Anweisung ans tatsächliche Bedienelement anpassen; Zahlvergleich nicht vorlösen."
+    },
+    {
+      "grade": 3,
+      "subject": "Deutsch",
+      "unit": "Synonyme",
+      "source_text": "Welches Wort hat eine ähnliche Bedeutung wie „mutig“?",
+      "spoken_draft": "Welches Wort hat eine ähnliche Bedeutung wie „mutig“?",
+      "requires": "ready_for_listening",
+      "check": "Die Antwortoptionen nur bei Bedarf zusätzlich vorlesen."
+    },
+    {
+      "grade": 3,
+      "subject": "Lesen",
+      "unit": "Woerter lesen",
+      "source_text": "Lies: Darauf sitzt du am Tisch.\nWelches Wort passt?",
+      "spoken_draft": "Lies den Satz und wähle das passende Wort.",
+      "requires": "assessment_check",
+      "check": "Den Hinweis in einer ungestützten Leseaufgabe nicht sprechen; Optionen auf eindeutigen Bezug prüfen (Sessel/Stuhl)."
+    },
+    {
+      "grade": 3,
+      "subject": "Rechtschreibung",
+      "unit": "Haeufige Woerter",
+      "source_text": "In den ___ fahren wir an einen See.\nWelche Schreibweise passt in die Lücke?",
+      "spoken_draft": "In den … fahren wir an einen See. Welche Schreibweise passt in die Lücke?",
+      "requires": "listening_check",
+      "check": "Kurze Pause; Zielwort nicht verraten."
+    },
+    {
+      "grade": 3,
+      "subject": "Schreiben",
+      "unit": "Buchstaben nachspuren",
+      "source_text": "Schreibe das Wort: Schlüssel",
+      "spoken_draft": "Schreibe das Wort: Schlüssel.",
+      "requires": "assessment_check",
+      "check": "Vor Produktionsfreigabe klären, ob der Bildschirm Nachspuren, Abschreiben oder Diktat ist. Im Diktat keine Buchstabenfolge vorlesen."
+    },
+    {
+      "grade": 3,
+      "subject": "Sachunterricht",
+      "unit": "Wasserkreislauf",
+      "source_text": "Wohin fließt ein Bach meistens?",
+      "spoken_draft": "Wohin fließt ein Bach meistens?",
+      "requires": "ready_for_listening",
+      "check": "Bei der inhaltlichen Abnahme sicherstellen, dass die sichtbaren Optionen nur eine sachlich passende Antwort enthalten."
+    },
+    {
+      "grade": 3,
+      "subject": "Englisch",
+      "unit": "Schulsachen",
+      "source_text": "Wie heißt „Stift“ auf Englisch?",
+      "spoken_draft": "Wie heißt „Stift“ auf Englisch?",
+      "requires": "listening_check",
+      "check": "Sichtbare Optionen und Bild müssen z. B. Bleistift oder Kugelschreiber eindeutig unterscheiden. Gültige Alternativen nicht als falsch ansprechen."
+    },
+    {
+      "grade": 3,
+      "subject": "Logik",
+      "unit": "Muster",
+      "source_text": "Das Muster wiederholt sich immer gleich: Kreis – Kreis – Dreieck – Kreis – Kreis – Dreieck – ? Welche Form folgt?",
+      "spoken_draft": "Hör dir das Muster an: Kreis, Kreis, Dreieck, Kreis, Kreis, Dreieck. Welche Form folgt?",
+      "requires": "ready_for_listening",
+      "check": "Gleichmäßige Pausen; Formfolge vor Freigabe mit dem sichtbaren Muster vergleichen."
+    },
+    {
+      "grade": 4,
+      "subject": "Mathematik",
+      "unit": "Mengenvergleich",
+      "source_text": "🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+      "spoken_draft": "Vergleiche die beiden Apfelgruppen. Tippe auf die Gruppe mit mehr Äpfeln.",
+      "requires": "layout_check",
+      "check": "Anweisung ans tatsächliche Bedienelement anpassen; keine Anzahl aussprechen."
+    },
+    {
+      "grade": 4,
+      "subject": "Deutsch",
+      "unit": "Satzglieder",
+      "source_text": "Lies: „Der Hund jagt den Ball.“ Welche Wörter antworten auf „Wen oder was?“?",
+      "spoken_draft": "Der Hund jagt den Ball. Welche Wörter antworten auf die Frage „wen oder was“?",
+      "requires": "ready_for_listening",
+      "check": "Objekt nicht durch zusätzliche Betonung oder eine wiederholte Teilphrase verraten."
+    },
+    {
+      "grade": 4,
+      "subject": "Lesen",
+      "unit": "Woerter lesen",
+      "source_text": "Lies: Dort leihst du Bücher aus.\nWelches Wort passt?",
+      "spoken_draft": "Lies den Satz und wähle das passende Wort.",
+      "requires": "assessment_check",
+      "check": "Den Hinweis nur im unterstützten Lesemodus vorlesen; österreichische Wortwahl bei den Optionen prüfen."
+    },
+    {
+      "grade": 4,
+      "subject": "Rechtschreibung",
+      "unit": "Haeufige Woerter",
+      "source_text": "Die Forscherin macht eine wichtige ___.\nWelche Schreibweise passt in die Lücke?",
+      "spoken_draft": "Die Forscherin macht eine wichtige … Welche Schreibweise passt in die Lücke?",
+      "requires": "listening_check",
+      "check": "Kurze Lückenpause; keine Lösung ansagen."
+    },
+    {
+      "grade": 4,
+      "subject": "Schreiben",
+      "unit": "Buchstaben nachspuren",
+      "source_text": "Schreibe das Wort: Gemüsesuppe",
+      "spoken_draft": "Schreibe das Wort: Gemüsesuppe.",
+      "requires": "assessment_check",
+      "check": "Aufgabenmodus am Bildschirm validieren; im Diktat weder Wortbild noch Buchstabieren vorwegnehmen."
+    },
+    {
+      "grade": 4,
+      "subject": "Sachunterricht",
+      "unit": "Stromkreise",
+      "source_text": "Der Schalter wird geöffnet. Was geschieht im einfachen Stromkreis?",
+      "spoken_draft": "Der Schalter wird geöffnet. Was geschieht im einfachen Stromkreis?",
+      "requires": "ready_for_listening",
+      "check": "Optionen und Illustration getrennt fachlich prüfen; keine Antwort in der Frage."
+    },
+    {
+      "grade": 4,
+      "subject": "Englisch",
+      "unit": "Verben",
+      "source_text": "Wie heißt „trinken“ auf Englisch?",
+      "spoken_draft": "Wie heißt „trinken“ auf Englisch?",
+      "requires": "ready_for_listening",
+      "check": "Die erwartete englische Form (z. B. mit oder ohne to) nicht in der Frage verraten."
+    },
+    {
+      "grade": 4,
+      "subject": "Logik",
+      "unit": "Muster",
+      "source_text": "Das Muster wiederholt sich immer gleich: Quadrat – Dreieck – Quadrat – Dreieck – ? Welche Form folgt?",
+      "spoken_draft": "Hör dir das Muster an: Quadrat, Dreieck, Quadrat, Dreieck. Welche Form folgt?",
+      "requires": "ready_for_listening",
+      "check": "Gleichmäßige Pausen; Formfolge vor Freigabe mit dem sichtbaren Muster vergleichen."
+    }
+  ]
+}

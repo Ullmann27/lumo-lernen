@@ -55,6 +55,9 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 500));
         expect(tester.takeException(), isNull, reason: 'Vorschau');
+        expect(find.byKey(const ValueKey('letter-writing-blue-scene')),
+            findsOneWidget,
+            reason: 'Vorschau steht auf der Lernszene, nicht auf hellem Blatt');
         final start = find.text('Jetzt schreiben üben');
         await tester.ensureVisible(start);
         await tester.pump();
@@ -68,6 +71,15 @@ void main() {
                 w.painter.runtimeType.toString() == '_StrokesPainter'),
             findsOneWidget,
             reason: 'Die Schreibfläche ist offen');
+        expect(find.byKey(const ValueKey('letter-practice-blue-scene')),
+            findsOneWidget);
+        // Der Geist-Buchstabe füllt den Raum zwischen Mittel- und Grundlinie.
+        final ink = find.byKey(const ValueKey('legacy-letter-ink-surface'));
+        final ghost = find.descendant(
+            of: find.ancestor(of: ink, matching: find.byType(Stack)).first,
+            matching: find.byType(FittedBox));
+        expect(tester.getSize(ghost.first).height,
+            greaterThan(tester.getSize(ink).height * .40));
         final skip = find.text('Überspringen → Nächster Buchstabe');
         if (skip.evaluate().isNotEmpty) {
           expect(tester.getSize(skip).height, greaterThan(0));

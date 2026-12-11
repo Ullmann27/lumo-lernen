@@ -1426,6 +1426,7 @@ enum WritingAnalysisIssue {
   vertikalFehlt,
   horizontalFehlt,
   rundungFehlt,
+  schleifeOffen,
   diagonaleFehlt,
   unklar,
 }
@@ -1461,6 +1462,17 @@ class LetterShapeAnalyzer {
           score: 0.4,
           matched: false,
           issue: WritingAnalysisIssue.zuVieleStrokes);
+    }
+
+    // An O/0 must actually close. Shape similarity alone also rewards a
+    // nearly round C. Allow a small child-sized gap and a deliberate lift.
+    final roundSymbol = const {'O', 'o', '0'}.contains(template.letter);
+    if (roundSymbol && !_closedWritingLoop(userStrokes)) {
+      return const WritingAnalysisResult(
+        score: 0.4,
+        matched: false,
+        issue: WritingAnalysisIssue.schleifeOffen,
+      );
     }
 
     // Stroke-Typen analysieren
@@ -1499,6 +1511,10 @@ class LetterShapeAnalyzer {
         }
       }
     }
+
+    // Two connected arcs together form a circle, although each part
+    // individually is open. The silhouette is still checked below.
+    if (roundSymbol) circleCount = math.max(circleCount, 1);
 
     // Erforderliche Stroke-Typen aus Template zaehlen
     int reqVertical = 0,
@@ -1780,6 +1796,25 @@ class LetterShapeAnalyzer {
     return len;
   }
 
+  static bool _closedWritingLoop(List<WritingStroke> strokes) {
+    final parts = [
+      for (final stroke in strokes)
+        if (stroke.points.length > 1) stroke.points,
+    ];
+    if (parts.isEmpty || parts.length > 2) return false;
+    final points = parts.expand((part) => part).toList();
+    final rect = WritingStroke(points).bounds;
+    final diameter = math.max(rect.width, rect.height);
+    if (diameter < 20) return false;
+    final gap = diameter * .18;
+    bool near(Offset a, Offset b) => (a - b).distance <= gap;
+    final first = parts.first;
+    if (parts.length == 1) return near(first.first, first.last);
+    final second = parts.last;
+    return (near(first.last, second.first) && near(second.last, first.first)) ||
+        (near(first.last, second.last) && near(second.first, first.first));
+  }
+
   /// Heuristik: ist der Stroke ein geschlossener Kreis?
   static bool _isCircleish(WritingStroke s) {
     if (s.points.length < 5) return false;
@@ -1836,7 +1871,36 @@ class WritingFeedbackEngine {
       template: template,
     );
 
-    if (result.matched && result.score >= 0.85) {
+    // A close match to the explicitly known mirror letter is stronger
+    // evidence than generic stroke counts. Keep a margin so ordinary
+    // handwriting variation does not trigger a misleading correction.
+    final mirror = switch (template.letter) {
+      'b' => 'd',
+      'd' => 'b',
+      _ => null,
+    };
+    if (mirror != null && userStrokes.isNotEmpty) {
+      final match = LetterShapeAnalyzer.shapeDistance(
+          userStrokes, LetterTemplates.all[mirror]!);
+      final target = LetterShapeAnalyzer.shapeDistance(userStrokes, template);
+      if (match <= .040 && target - match >= .045) {
+        final side = template.letter == 'b' ? 'rechts' : 'links';
+        return WritingFeedback(
+          type: FeedbackType.missingStroke,
+          message:
+              'Beim ${template.letter} sitzt der Bauch $side. Schau, wo Lumo ihn zeichnet.',
+          showDemo: true,
+          matched: false,
+        );
+      }
+    }
+
+    // Exact geometry also recognises letters like the single-stroke p,
+    // where the expected stroke categories can undercount the loop.
+    final exact = result.matched &&
+        result.score < 0.85 &&
+        LetterShapeAnalyzer.shapeDistance(userStrokes, template) < 0.025;
+    if (result.matched && (result.score >= 0.85 || exact)) {
       return WritingFeedback(
         type: FeedbackType.correct,
         message: _lobMessages[_rng.nextInt(_lobMessages.length)],
@@ -1849,7 +1913,7 @@ class WritingFeedbackEngine {
         type: FeedbackType.almost,
         message: 'Fast! Das sieht schon gut aus. Probier es nochmal!',
         showDemo: false,
-        matched: true,
+        matched: false,
       );
     }
     // Nicht matched - spezifischer Hinweis
@@ -1865,6 +1929,9 @@ class WritingFeedbackEngine {
         break;
       case WritingAnalysisIssue.horizontalFehlt:
         msg = 'Da fehlt ein Querstrich. ${template.description}';
+        break;
+      case WritingAnalysisIssue.schleifeOffen:
+        msg = 'Der Kreis ist noch offen. Verbinde das Ende mit dem Anfang.';
         break;
       case WritingAnalysisIssue.rundungFehlt:
         msg = 'Versuch es runder zu zeichnen! ${template.description}';

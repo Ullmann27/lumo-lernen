@@ -248,6 +248,11 @@ void main() {
     LumoVoice.instance.isEnabled = true;
     await _open(tester, app!, [WritingWordBank.byId('w1_mama')!]);
     expect(find.text('Schreib das Wort: Mama'), findsOneWidget);
+    // Gleiches Gewand wie der Schreibcoach: Lernszene und Schreibtafel.
+    expect(find.byKey(const ValueKey('writing-word-coach-blue-scene')),
+        findsOneWidget);
+    expect(find.text('Deine Schreibtafel'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Löschen'), findsOneWidget);
     expect(find.text('Stimme aus · Du kannst das Wort abschreiben.'),
         findsOneWidget);
     expect(find.text('Schreibe Buchstabe 1 von 4 nach Gehör.'), findsOneWidget);
@@ -286,7 +291,7 @@ void main() {
     }
     await _frames(tester, 100);
     expect(find.text('Wortdiktat fertig!'), findsOneWidget);
-    expect(find.text('1 / 1 Woerter geschafft!'), findsOneWidget);
+    expect(find.text('1 / 1 Wörter geschafft!'), findsOneWidget);
     await _stored(tester, correct: 1, stars: 8, xp: 31);
     await tester.runAsync(() async {
       final writing = await WritingProgressRepository().load();
@@ -346,7 +351,7 @@ void main() {
     expect(await Navigator.of(context).maybePop(), isTrue);
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded),
         warnIfMissed: false);
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Loeschen'),
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Löschen'),
         warnIfMissed: false);
     await _frames(tester, 45);
     expect(find.byType(LumoWritingWordCoachScreen), findsOneWidget);

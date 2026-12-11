@@ -386,7 +386,7 @@ class _MinusBis10ScreenState extends State<MinusBis10Screen>
             child: LumoLessonTaskLayout(
               landscapeAlignment: CrossAxisAlignment.start,
               task: Column(children: [
-                _buildTaskHeader(),
+                enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
                 const SizedBox(height: 12),
                 LumoTaskReveal(
                   revealKey: _taskIdx,

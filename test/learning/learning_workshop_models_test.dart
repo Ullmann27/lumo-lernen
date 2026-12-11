@@ -262,8 +262,12 @@ void main() {
             .widget<WorkshopWaterScene>(find.byType(WorkshopWaterScene))
             .stage,
         WorkshopWaterStage.water);
-    expect(find.textContaining('In unserem Weg folgt jetzt: Verdunsten.'),
+    // Wrong step: the state is explained as a question, the expected step
+    // is not given away.
+    expect(find.textContaining('„Kondensieren“ passt hier noch nicht.'),
         findsOneWidget);
+    expect(find.textContaining('Verdunsten'), findsWidgets);
+    expect(find.textContaining('folgt jetzt'), findsNothing);
     for (final stage in [
       WorkshopWaterStage.vapour,
       WorkshopWaterStage.cloud,

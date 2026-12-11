@@ -205,6 +205,249 @@
       "native_tree": "fb11ee9bae49b4c7c5766cb8b22162e378cfd8bd",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2121",
+      "status": "reserved_for_kart_menu_track_fx_and_learning_polish",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "969954a8507db894708636dbf27cf1e78b47b9b9",
+      "native_commit": "6a9d198a785714f7a3dc96a2b13d94867d28f16e",
+      "native_tree": "230ea57cf1b1679fec15bcd70240c6522e66c1d2",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2122",
+      "status": "reserved_for_scroll_rotation_fixes_and_kart_race_flow",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "bd2ea3bb0f1ad8235320c9c8d83e39fa3d249a05",
+      "native_commit": "4bdc2b17faec435106006ed1a1c914d7ec27119a",
+      "native_tree": "052168343c73f4f94484414865d4bddb16121948",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2123",
+      "status": "reserved_for_board_help_fix_and_learning_ride",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "2355b4b17a50af19e1ff896277053e304dd1a0cf",
+      "native_commit": "4bdc2b17faec435106006ed1a1c914d7ec27119a",
+      "native_tree": "052168343c73f4f94484414865d4bddb16121948",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2124",
+      "status": "reserved_for_escape_room",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "c9062f8376e739cdcea69a46c493afac9bb2d869",
+      "native_commit": "047be3b1446371065878a0b1a48a05a14841d884",
+      "native_tree": "62a54e0f1a961332a039f4cc0968fed5452a3898",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2125",
+      "status": "reserved_for_boxengasse",
+      "github_branch": "integration/lumo-boxengasse-2125-20261204",
+      "host_parent_commit": "1e33ce2e951e1babfe182e2bb79aebc4baa30bb4",
+      "native_commit": "8b761dc97869df0d405e3347852c96528c6a7509",
+      "native_tree": "9f68944cbd10264760916b85ac3c7862dfe3d237",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2126",
+      "status": "reserved_for_gitlab_ready_integration",
+      "github_branch": "integration/lumo-gitlab-ready-20261205",
+      "host_parent_commit": "b49a322c7731049343b2eed2c80b68014f356e1f",
+      "native_commit": "7d6be253764838e4309953ece238afff88d5a5b5",
+      "native_tree": "045b80a6029283c71132fd92e91949fb366e3d2d",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_reservations_checked": false,
+      "note": "GitHub: keine Zweige, Tags oder Releases mit 2126 am 2026-12-05. GitLab war aus der Arbeitsumgebung nicht erreichbar (kein DNS für gitlab.com); vor dem Bau dort erneut prüfen."
+    },
+    {
+      "version": "0.15.23+2127",
+      "status": "reserved_for_unified_tutor_and_audio",
+      "github_branch": "fix/lumo-music-learning-magic-20261206",
+      "host_parent_commit": "aa3c4e68940bdf25e4e5d4dfa1e7cc2b480bb26e",
+      "native_commit": "4bab2b5841c0b1c8dfbeb2746af1aae1c8cf7ac9",
+      "native_tree": "e26c8ac459c4d7c100321b0b569d2cf31311aafc",
+      "binary_exists": false,
+      "release_accepted": false,
+      "gitlab_reservations_checked": true,
+      "note": "Am 2026-12-06 in den ausgewerteten GitHub-Zweigen/Tags, GitLab-Zweigen, jüngsten Pipelines und Releases keine 2127-Kollision gefunden. Privat. Geräteabnahme bleibt offen."
+    },
+    {
+      "version": "0.15.23+2129",
+      "status": "reserved_for_private_fold7_feedback_candidate",
+      "gitlab_branch": "diagnostics/lumo-2129-fold7-20261207",
+      "host_parent_commit": "08ba1645744416f24d3dbe3ec8226bc6df000d74",
+      "native_commit": "d1262d3802f82392488740dcea9a3f8c50b868f6",
+      "native_tree": "41ba5bf53bfa28db384be3f13cd0adcd6a9eb83b",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2130",
+      "status": "reserved_for_private_combined_fold7_fixes",
+      "gitlab_branch": "integration/lumo-2130-fold7-20261207",
+      "host_parent_commit": "49274265d85229800a563e0615a044dd37750ca6",
+      "native_commit": "c0e767be0b35fa50f7f179d68a342e193126bcc2",
+      "native_tree": "9cbd44a191dcb2456a997a5a394155acf6bf0e7e",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2131",
+      "status": "reserved_for_private_internal_premium_test",
+      "gitlab_branch": "integration/lumo-2131-premium-test-20261207",
+      "host_parent_commit": "e59aa4ef6133f99b188b5b25d34a4217d4ff475e",
+      "native_commit": "bebaeada7c34967ebb70246d92e3b8bd87d04b07",
+      "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2132",
+      "status": "reserved_for_private_menu_audio_and_premium_validation",
+      "gitlab_branch": "integration/lumo-2132-menu-premium-20261207",
+      "host_parent_commit": "167a7e41489fcceeddc9fa57e234a5252a9d0296",
+      "native_commit": "bebaeada7c34967ebb70246d92e3b8bd87d04b07",
+      "native_tree": "c1649e58c8f5aa8dcea6b41ada6070a363853a03",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2133",
+      "status": "reserved_for_private_call_and_3d_flight",
+      "gitlab_branch": "integration/lumo-2133-anruf-weltraum-20261207",
+      "host_parent_commit": "a36915e2b9f9be8511635f2674374357d8c39fff",
+      "native_commit": "a9535666027970334aa09f40e5174d11cd1717b1",
+      "native_tree": "c8fffe7541ac4ff4ffd11fb4d9f6a524cf2a8017",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2134",
+      "status": "reserved_for_private_learning_home_refresh",
+      "gitlab_branch": "integration/lumo-2134-lernreise-20261208",
+      "host_parent_commit": "c34592f894b286c0491caa86a97835c4df236b32",
+      "native_commit": "b004b1e10034ceff9371d441ef0797b5e5b010a4",
+      "native_tree": "c6bfb5d7a0c29c150b857d62e348e681752565dc",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2135",
+      "status": "reserved_for_private_final_bundle_20261208",
+      "gitlab_branch": "integration/lumo-2135-abschluss-20261208",
+      "host_parent_commit": "b8d33b9979fa6d80d2e13ae5457b0c5b252e0d4d",
+      "native_commit": "da1ee0b59f5795311040573d4f3cddc7db784726",
+      "native_tree": "84e07fef9f453c272a1e4adc6ec2deaf1f02e382",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2136",
+      "status": "reserved_for_private_portal_bundle_20261208",
+      "gitlab_branch": "integration/lumo-2136-portal-20261208",
+      "host_parent_commit": "a8acd7450b49e12dcbe28dc5a2a7926936404888",
+      "native_commit": "89da4f8eec6d389c0579f9ff0329f4b2b17854c3",
+      "native_tree": "7552cb997715401fc0d58cebf3df6cd38caa9945",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2137",
+      "status": "draft_pending_live_reservation",
+      "gitlab_branch": "integration/lumo-2137-schreiben-lesen-kart-20261209",
+      "host_parent_commit": "cbe29878e2ca2e8d367699e16b6082de500319f2",
+      "native_commit": "2e3b042110ee79197cd5462fe2ee2715c5880c58",
+      "native_tree": "5081c012cb279904c6a272076aad3c1799cee655",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2138",
+      "status": "reserved_for_private_circle_bundle_20261209",
+      "gitlab_branch": "qa/lumo-2138-circle-private-export-20261209",
+      "host_parent_commit": "e3507ef39121c886969b9d7d4579ec331fc87a19",
+      "native_commit": "146312501b2f70c997862c697f8c1484af7af3bc",
+      "native_tree": "c71c69bb004a32cab4e0886dc6365fdd62e34aeb",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2139",
+      "status": "reserved_for_private_github_holo_candidate_20261209",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "2f292f6129449c24afd67e79edb795ea910af628",
+      "native_commit": "146312501b2f70c997862c697f8c1484af7af3bc",
+      "native_tree": "c71c69bb004a32cab4e0886dc6365fdd62e34aeb",
+      "binary_exists": false,
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2140",
+      "status": "reserved_for_isolated_private_combined_test_candidate_20261210",
+      "local_branch": "integration/lumo-sammel-20261210",
+      "host_parent_commit": "a4208f99a6987c6e7e4bb9e11f6dfacb703dcd48",
+      "native_commit": "450b8c3a3fb10e813506f2c66c8bf774e7017bf0",
+      "native_tree": "3d6b1709c94c3f2f3545078b14f6fa8177ec155a",
+      "binary_exists": false,
+      "release_accepted": false,
+      "reservation_checked_at": "2026-12-10T14:13:32.139079+00:00"
+    },
+    {
+      "version": "0.15.23+2141",
+      "status": "local_source_preflight_pending_product_native_and_package_gates",
+      "local_branch": "sol/lumo-fraction-workshop-20261210",
+      "host_parent_commit": "5a1714a9f2f8f7c21d5b029a2b89bba4975b359e",
+      "native_commit": "1e221125783657bb5c4549b3ddf4dc325faf824c",
+      "native_tree": "c6032dc33319aef7f1fc50ad116db93fc320f162",
+      "binary_exists": false,
+      "release_accepted": false,
+      "reservation_checked_at": "2026-12-10T17:47:16.261144+00:00"
+    },
+    {
+      "version": "0.15.23+2142",
+      "status": "reserved_for_private_github_complete_candidate_20261210",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "fe6886dd0eed89df1ced00777fa2f40e78da0955",
+      "native_commit": "31f32fbfd3caafc23d9d60724a15a04e7141718b",
+      "native_tree": "95a8361fd2cd3270724dbaeb6e20a988b5fcca55",
+      "binary_exists": true,
+      "release_accepted": false,
+      "supersedes_unbuilt": [
+        "0.15.23+2141 claude/lumo-120min-candidate-8vwv09 (nie gebaut)"
+      ],
+      "build_run": 48629229811,
+      "binary_note": "Artefakt lumo-unified-arm64-verified des Laufs 48629229811; Android-Rundgang dort an der leeren Kartbühne nach dem Rennen gescheitert, Korrektur 9b3d9702 ab 2143/2144"
+    },
+    {
+      "version": "0.15.23+2143",
+      "status": "used_by_parallel_branch_20261211_not_from_this_branch",
+      "github_branch": "jarvis/lumo-2143-kart-abnahme-20261211",
+      "host_parent_commit": "f5617585e4c952c5caeb1a6c02b8770e473bfc4a",
+      "host_commit": "86b835cdc3cb4e173ab27391a3e4472c052b3e8d",
+      "native_commit": "7429aafcbd2aa960ad3bfe12db7cb8a7e896d463",
+      "build_run": 48723430527,
+      "binary_exists": true,
+      "binary_note": "Artefakt lumo-unified-arm64-verified des Laufs 48723430527 der parallelen Sitzung; von diesem Zweig nicht gebaut und nicht abgenommen",
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2144",
+      "status": "reserved_for_private_github_complete_candidate_20261211",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "16f23906a220c361cfed1dae818f227088822515",
+      "native_commit": "c920f123a494dae00194347db6bc91c4d6547f91",
+      "native_tree": "63aa980830cc83cd4c678ebb44228b9e6ee7b74f",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",

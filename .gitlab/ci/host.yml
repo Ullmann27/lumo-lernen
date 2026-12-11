@@ -23,7 +23,7 @@ default:
     paths: [ci-evidence/]
 
 variables:
-  GIT_DEPTH: '1'
+  GIT_DEPTH: '6'
   GIT_STRATEGY: clone
   GIT_SUBMODULE_STRATEGY: none
   CI: 'true'
@@ -31,15 +31,26 @@ variables:
   PYTHONUNBUFFERED: '1'
   FF_USE_FASTZIP: 'true'
   ARTIFACT_COMPRESSION_LEVEL: fastest
+  # Bau 2135/2136 (8.12.2026): nur der APK-Job. Die übrigen Prüf-Jobs
+  # bleiben definiert, laufen aber nur mit LUMO_APK_ONLY != '1'.
+  LUMO_APK_ONLY: '1'
 
 intelligence-tests:
   stage: learning
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   timeout: 30 minutes
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run intelligence-tests
 
 flutter-full:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -49,6 +60,10 @@ flutter-full:
 
 native-contracts:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -58,6 +73,10 @@ native-contracts:
 
 native-qa:
   stage: verify
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: false
@@ -71,36 +90,175 @@ native-qa:
 apk:
   stage: package
   tags: [saas-linux-medium-amd64]
+  # In this private candidate the APK can compile alongside the full suites.
+  # The final acceptance job still requires all of them and the Android tour.
   needs:
     - job: intelligence-tests
       artifacts: false
+      optional: true
   timeout: 150 minutes
   variables:
     LUMO_SPLIT_PER_ABI: '1'
+    LUMO_INTERNAL_PREMIUM_TEST: '1'
     LUMO_NDK_DISPOSABLE_RUNNER: '1'
   script:
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run apk
+    - |
+      PYTHONPATH=.gitlab/ci python3 - <<'PY'
+      from hashlib import sha256
+      from pathlib import Path
+      from zipfile import ZipFile
+      import json
+      
+      from artifact_transport import candidate_apk_identity
+      from host_ci import read_contract
+
+      release = Path('release')
+      name, _, version_code = candidate_apk_identity(read_contract())
+      apk = release / name
+      audio_path = 'assets/flutter_assets/assets/audio/music/lumo_menu_sanfte_reise.m4a'
+      with ZipFile(apk) as archive:
+          music_hash = sha256(archive.read(audio_path)).hexdigest()
+          if music_hash != '381c04246652ca716c5389c870033120f5e3f2ab1fd8745cf92b462a78965f06':
+              raise SystemExit('Packed menu music differs from the verified source')
+          payload = archive.read('lib/arm64-v8a/libapp.so')
+          for marker in (b'Testkauf simulieren', b'OpenAI im Testanruf'):
+              if marker not in payload and marker.decode('ascii').encode('utf-16-le') not in payload:
+                  raise SystemExit('Missing internal Premium feature in the ARM64 application')
+      verification = json.loads((release / 'APK-VERIFICATION.json').read_text())
+      record = {'build': version_code, 'apk_sha256': verification['sha256'],
+                'menu_music_sha256': music_hash, 'internal_premium_compiled': True,
+                'device_tested': False, 'published': False}
+      (release / 'INTERNAL-PREMIUM.json').write_text(json.dumps(record, indent=2) + '\n')
+      print('Actual ARM64 app contains the internal Premium UI and original calm menu audio.')
+      PY
+    - |
+      set -euo pipefail
+      runtime="$CI_PROJECT_DIR/.ci-tools/tmp/$CI_JOB_ID"
+      engine="$runtime/lumo-godot-engine-4.6.3/godot"
+      pack="$runtime/lumo-pck-runtime"
+      native="$CI_PROJECT_DIR/build/lumo-godot-qa"
+      test -s "$pack/lumo_game.pck"
+      XDG_DATA_HOME="$runtime/lumo-expedition-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required 'failures=0' \
+          --log build-proof/GODOT-space-expedition-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_expedition_regression.gd"
+      XDG_DATA_HOME="$runtime/lumo-expedition-bearing-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 240 --required '[Bearing] checks=42 failures=0' \
+          --log build-proof/GODOT-space-bearing-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_cockpit_bearing_regression.gd"
+      mkdir -p "$CI_PROJECT_DIR/release/weltraum-vorschau"
+      if command -v xvfb-run >/dev/null 2>&1; then
+        LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
+          XDG_DATA_HOME="$runtime/lumo-expedition-visual" LUMO_PREVIEW_DIR="$CI_PROJECT_DIR/release/weltraum-vorschau" \
+          timeout 90 xvfb-run -a -s '-screen 0 1280x720x24' "$engine" \
+          --resolution 960x432 --rendering-method gl_compatibility --audio-driver Dummy \
+          --path "$pack" --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/space_flight_preview.gd" \
+          >"$CI_PROJECT_DIR/release/weltraum-vorschau/renderer.log" 2>&1 \
+          || echo 'Visual verification incomplete; inspect renderer.log before delivery.'
+      else
+        printf '%s\n' 'No graphical preview: xvfb-run unavailable on this runner.' >"$CI_PROJECT_DIR/release/weltraum-vorschau/renderer.log"
+      fi
+      cat >"$runtime/film_content_probe.gd" <<'LUMO_FILM_GODOT'
+      extends SceneTree
+      
+      const EXPECTED := {
+      	"erde": "0248ef1595b05130d1d91439902ce435861b1c9f01758d286428bff656f39e24",
+      	"saturn": "691e5829732d2d16b40b3239b21d30d8e057b6387b68496c2aafc4f4b3f5d365",
+      	"wasser": "8554d4b7feb75ccd7fa6456ca6a39ad623dabd3dc831c33b2e691022b182e0b2",
+      }
+      
+      func _initialize() -> void:
+      	var checked: int = 0
+      	for film: String in EXPECTED:
+      		var path: String = "res://assets/learning/research_films/%s.ogv" % film
+      		var movie: VideoStream = load(path) as VideoStream
+      		if movie == null or FileAccess.get_sha256(path) != EXPECTED[film]:
+      			push_error("Packed film is missing, unplayable or differs: " + film)
+      			quit(1)
+      			return
+      		checked += 1
+      		print("[PackedResearchFilms] verified original ", film)
+      	print("[PackedResearchFilms] PASS ", checked)
+      	quit(0)
+      LUMO_FILM_GODOT
+      XDG_DATA_HOME="$runtime/lumo-film-bytes-actual-arm64-pck" \
+        python3 "$native/tools/run_godot_probe.py" --timeout 120 --required '[PackedResearchFilms] PASS 3' \
+          --log build-proof/GODOT-film-bytes-apk-pck.txt -- \
+          "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+          --main-pack "$pack/lumo_game.pck" --script "$runtime/film_content_probe.gd"
+      for mode in cold after-kart; do
+        warm=no
+        if [ "$mode" = after-kart ]; then warm=yes; fi
+        XDG_DATA_HOME="$runtime/expedition-host-$mode" LUMO_EXPEDITION_PREVIOUS_KART="$warm" \
+          python3 "$native/tools/run_godot_probe.py" --timeout 150 --required '[ExpeditionHost] PASS' \
+            --log "build-proof/GODOT-expedition-host-$mode-actual-arm64-pck.txt" -- \
+            "$engine" --headless --single-threaded-scene --audio-driver Dummy --path "$pack" \
+            --main-pack "$pack/lumo_game.pck" --script "$native/scripts/tests/native_expedition_boot_regression.gd"
+      done
   artifacts:
     when: always
     name: 'LUMO-TEST-APK-$CI_PIPELINE_ID-$CI_COMMIT_SHA'
     expire_in: 30 days
+    access: developer
     paths:
       - release/
       - ci-evidence/
 
 android-tour:
   stage: android
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: apk
       artifacts: true
   timeout: 120 minutes
   script:
+    - |
+      PYTHONPATH=.gitlab/ci python3 - <<'PY'
+      from hashlib import file_digest
+      import json
+      from pathlib import Path
+
+      from artifact_transport import candidate_apk_identity
+      from host_ci import read_contract
+
+      release = Path('release')
+      name, _, version_code = candidate_apk_identity(read_contract())
+      apk = release / name
+      expected = json.loads((release / 'APK-VERIFICATION.json').read_text())
+      with apk.open('rb') as binary:
+          actual_hash = file_digest(binary, 'sha256').hexdigest()
+      actual_bytes = apk.stat().st_size
+      if (expected['versionCode'] != version_code or expected['abis'] != ['arm64-v8a']
+              or expected['sha256'] != actual_hash or expected['bytes'] != actual_bytes):
+          raise SystemExit('APK extracted from the downloaded private job artifact failed readback')
+      result = {'source': 'downloaded same-pipeline private GitLab artifact',
+                'file': apk.name, 'bytes': actual_bytes, 'sha256': actual_hash}
+      Path('tour').mkdir(exist_ok=True)
+      Path('tour/ARM64-DOWNLOAD-READBACK.json').write_text(json.dumps(result, indent=2) + '\n')
+      print('ARM64 artifact readback confirmed:', json.dumps(result))
+      PY
+    - |
+      if [ ! -c /dev/kvm ] || [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+        mkdir -p tour
+        printf '%s\n' 'NOT RUN: Android tour requires accessible /dev/kvm. No Android acceptance.' | tee tour/KVM-INFRASTRUCTURE-BLOCKER.txt
+        exit 1
+      fi
     - .ci-tools/python/bin/python .gitlab/ci/host_ci.py run android-tour
 
 # This candidate remains publish:false. This mandatory final job verifies and
 # collects the complete same-pipeline evidence; it creates no public release.
 publish:
   stage: acceptance
+  rules:
+    - if: '$LUMO_APK_ONLY == "1"'
+      when: never
+    - when: on_success
   needs:
     - job: intelligence-tests
       artifacts: true

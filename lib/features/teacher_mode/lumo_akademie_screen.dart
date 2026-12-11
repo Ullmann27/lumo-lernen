@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../app/app_state.dart';
 import '../../app/app_theme.dart';
@@ -6,12 +8,15 @@ import '../../core/curriculum/academy_topic_units.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../sections/lumo_learning_hub.dart';
+import '../tutorial/lumo_tutorial.dart';
+import '../tutorial/lumo_tutorial_practice_screen.dart';
 import '../learning/learning_navigation.dart';
 import '../learning_modules/learning_module_registry.dart';
 import '../learning/curriculum_activities_screen.dart';
 import '../learning/cross_grade_practice_screen.dart';
 import '../learning/cross_grade_writing_screen.dart';
 import '../writing/lumo_writing_coach_screen.dart';
+import '../writing/lumo_writing_lab_screen.dart';
 import '../writing/lumo_writing_word_coach_screen.dart';
 import '../writing/writing_feature_flags.dart';
 import '../tutoring/guided_learning_hub.dart';
@@ -164,10 +169,10 @@ class LumoCurriculum {
               topics: const [
                 LearningTopic(
                   id: 'd1_schreibcoach',
-                  title: '✨ Schreibcoach LIVE',
+                  title: 'Schreiblabor',
                   icon: Icons.draw_rounded,
-                  gradient: [Color(0xFFEC4899), Color(0xFFDB2777)],
-                  shortDesc: 'Buchstaben schreiben, Lumo schaut zu',
+                  gradient: [Color(0xFF168AB8), Color(0xFF183967)],
+                  shortDesc: 'Schreiben, Wörter und Beistriche üben',
                 ),
                 LearningTopic(
                   id: 'd1_buchstaben_alle',
@@ -923,6 +928,12 @@ class _LumoAkademieScreenState extends State<LumoAkademieScreen> {
   }
 
   void _beginClearLearningTask(String subject, String unit) {
+    // In Lumos geführter erster Runde öffnet das Thema die Probe-Aufgabe mit
+    // eigenem Übungsstand statt der gewerteten Übung.
+    if (LumoTutorial.instance.takesUnitStart) {
+      unawaited(LumoTutorialPracticeScreen.open(context, widget.appState));
+      return;
+    }
     // Preserve real interactive modules on the primary path as well as the
     // original writing/story flows; all other units use the local generator.
     for (final s in _currentGrade.subjects.where((s) => s.name == subject)) {
@@ -1177,7 +1188,7 @@ class _LumoAkademieScreenState extends State<LumoAkademieScreen> {
     if (t.id == 'd1_schreibcoach') {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => LumoWritingCoachScreen(appState: widget.appState),
+          builder: (_) => LumoWritingLabScreen(appState: widget.appState),
         ),
       );
       return;
@@ -1265,7 +1276,7 @@ class _LumoAkademieScreenState extends State<LumoAkademieScreen> {
     if (t.id == 'd1_schreibcoach') {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => LumoWritingCoachScreen(appState: widget.appState),
+          builder: (_) => LumoWritingLabScreen(appState: widget.appState),
         ),
       );
       return;

@@ -15,6 +15,9 @@ import '../../../widgets/design/lumo_answer_crystal.dart';
 
 import '../../../widgets/fox/lumo_character.dart';
 import 'dart:async';
+
+import '../../learning/lumo_task_entrance.dart';
+import '../../learning/widgets/reveal_idle_learning_target.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -36,6 +39,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_design_system.dart';
 import '../../../widgets/design/lumo_quantity_art.dart';
 import '../../../widgets/design/lumo_lesson_progress.dart';
+import '../../../widgets/design/lumo_lesson_success.dart';
 import '../../../widgets/design/lumo_learning_module_frame.dart';
 import '../../../widgets/fox/lumo_companion_requests.dart';
 import '../lumo_phrases.dart';
@@ -512,7 +516,7 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
           !_nativeLearningOpen &&
           _candidateIdentity != null &&
           anchor != null) {
-        unawaited(Scrollable.ensureVisible(anchor, duration: Duration.zero));
+        unawaited(revealIdleLearningTarget(anchor, duration: Duration.zero));
       }
     });
   }
@@ -1353,12 +1357,17 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
                       fontWeight: FontWeight.w800,
                       color: LumoVisualTokens.white,
                       fontSize: 13)),
-              Text('$_correctCount beim ersten Versuch',
-                  style: const TextStyle(
-                      fontFamily: 'Nunito',
-                      fontWeight: FontWeight.w800,
-                      color: LumoVisualTokens.gold,
-                      fontSize: 12)),
+              // Hops once for an answer in this task, not for a restored round.
+              LumoCountPop(
+                key: ValueKey(('plus10-count-pop', _taskIdx)),
+                value: _correctCount,
+                child: Text('$_correctCount beim ersten Versuch',
+                    style: const TextStyle(
+                        fontFamily: 'Nunito',
+                        fontWeight: FontWeight.w800,
+                        color: LumoVisualTokens.gold,
+                        fontSize: 12)),
+              ),
               // A correct answer actually awards five XP in _saveAnswer().
               // Keep this earned-reward indicator visible alongside the
               // premium progress bar, including in narrow/Fold layouts.
@@ -1381,7 +1390,13 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
     );
   }
 
-  Widget _buildTaskCard() {
+  Widget _buildTaskCard() => LumoTaskEntrance(
+        instanceId: 'plus10-$_taskIdx',
+        reduceMotion: _reduceMotion,
+        child: _buildEquationCard(),
+      );
+
+  Widget _buildEquationCard() {
     const decoStar = Icon(Icons.star_border_rounded,
         color: LumoVisualTokens.cyanBright, size: 18);
     return Semantics(
@@ -1548,8 +1563,7 @@ class _PlusBis10ScreenState extends State<PlusBis10Screen>
       final appleSize = ((groupWidth + 1) / wantedColumns - 1)
           .floorToDouble()
           .clamp(12.0, 18.0);
-      final columns =
-          math.max(1, ((groupWidth + 1) / (appleSize + 1)).floor());
+      final columns = math.max(1, ((groupWidth + 1) / (appleSize + 1)).floor());
       final rows = (largest + columns - 1) ~/ columns;
       final quantityHeight = math.max(46.0, rows * (appleSize + 1) - 1 + 8);
       final helpHeight = math.max(116, quantityHeight + 62) * scale;

@@ -3,10 +3,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../app/app_state.dart';
 import '../../domain/tutoring/lumo_nachhilfe.dart';
 import '../../domain/tutoring/native_learning_activity.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
+import 'lumo_call_screen.dart';
 import 'nachhilfe_material.dart';
 import 'rechnen_visuell/lumo_rechenweg_visuell_seite.dart';
 
@@ -62,8 +64,11 @@ class LumoNachhilfeScreen extends StatefulWidget {
     this.onWegGesehen,
     this.antwort,
     this.rechenwegVisuell = false,
+    this.appState,
   });
 
+  /// Für den Einstieg „LUMO anrufen“; ohne Zustand entfällt der Einstieg.
+  final LumoAppState? appState;
   final NachhilfeAufgabe aufgabe;
   final NachhilfeFehlermuster fehler;
   final NachhilfeStufe startStufe;
@@ -589,6 +594,12 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
         backgroundColor: const Color(0xFF0B1D3A),
         foregroundColor: Colors.white,
         title: Text('Nachhilfe mit Lumo · ${widget.aufgabe.text} = ?'),
+        actions: [
+          if (widget.appState != null)
+            LumoCallButton(
+                appState: widget.appState!,
+                task: widget.aufgabe.text),
+        ],
         leading: IconButton(
           key: const ValueKey('nachhilfe-zurueck'),
           tooltip: 'Zurück zur Aufgabe',
@@ -845,6 +856,27 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
     );
   }
 
+  IconData _stufenSymbol(NachhilfeStufe stufe) => switch (stufe) {
+        NachhilfeStufe.hinweis => Icons.lightbulb_outline_rounded,
+        NachhilfeStufe.andereErklaerung => Icons.swap_horiz_rounded,
+        NachhilfeStufe.vorzeigen => Icons.visibility_rounded,
+        NachhilfeStufe.teilschritt => Icons.touch_app_rounded,
+        NachhilfeStufe.ueben => Icons.edit_rounded,
+      };
+
+  Widget _stufenMarke(NachhilfeStufe stufe) {
+    final color =
+        stufe == _stufe ? const Color(0xFF10243A) : Colors.white;
+    // Klasse 1 soll die Hilfestufe am Symbol finden können, ohne die
+    // Nummer oder den Namen der Stufe erst lesen zu müssen.
+    if (widget.appState?.state.grade == 1) {
+      return Icon(_stufenSymbol(stufe), color: color, size: 27);
+    }
+    return Text('${stufe.index + 1}',
+        style: TextStyle(
+            color: color, fontSize: 22, fontWeight: FontWeight.w900));
+  }
+
   /// Hilfeleiter: fünf runde Stufen (je 52 dp) und der Name der aktuellen.
   Widget _stufenLeiste() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -880,13 +912,7 @@ class _LumoNachhilfeScreenState extends State<LumoNachhilfeScreen> {
                             width: stufe == _stufe ? 3 : 1.5),
                       ),
                       child: ExcludeSemantics(
-                        child: Text('${stufe.index + 1}',
-                            style: TextStyle(
-                                color: stufe == _stufe
-                                    ? const Color(0xFF10243A)
-                                    : Colors.white,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w900)),
+                        child: _stufenMarke(stufe),
                       ),
                     ),
                   ),

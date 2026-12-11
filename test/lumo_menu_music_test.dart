@@ -12,6 +12,8 @@ import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_music.dart';
 import 'package:lumo_lernen/core/lumo_voice.dart';
 import 'package:lumo_lernen/features/home/home_content.dart';
+import 'package:lumo_lernen/features/home/widgets/home_music_switch.dart';
+import 'package:lumo_lernen/features/settings/settings_content.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _LocalAudioCache extends AudioCache {
@@ -49,6 +51,7 @@ void main() {
   final voice = LumoVoice.instance.status;
   MockStreamHandlerEventSink? eventSink;
   Completer<void>? awaitingResume;
+  VoidCallback? onResume;
 
   Iterable<MethodCall> native(String method) =>
       calls.where((call) => call.method == method);
@@ -79,6 +82,7 @@ void main() {
           eventSink?.success({'event': 'audio.onPrepared', 'value': true});
         }
         if (call.method == 'resume' && awaitingResume != null) {
+          onResume?.call();
           await awaitingResume!.future;
         }
         return null;
@@ -99,6 +103,7 @@ void main() {
     await music.init();
     calls.clear();
     awaitingResume = null;
+    onResume = null;
   });
 
   Future<void> showHome(WidgetTester tester,
@@ -112,7 +117,7 @@ void main() {
           child: MaterialApp(
             navigatorKey: navigator,
             theme: LumoAppTheme.light(),
-            home: AppShell(menuMusic: music),
+            home: const AppShell(),
           ),
         )));
     await _frames(tester);
@@ -141,14 +146,14 @@ void main() {
     expect(native('stop'), hasLength(1));
   });
 
-  testWidgets('home plays one quiet local loop and ducks speech',
+  testWidgets('explicit music player ducks speech and releases its owner',
       (tester) async {
-    await showHome(tester);
-    expect(find.byType(HomeContent), findsOneWidget);
+    final owner = Object();
+    await tester.runAsync(() => music.setMenuActive(owner, true));
     expect(native('resume'), hasLength(1),
         reason: 'Calls: ${calls.map((call) => call.method).join(', ')}');
     expect(native('setSourceUrl').single.arguments['url'],
-        contains('chill_loop.m4a'));
+        endsWith('/audio/music/lumo_menu_sanfte_reise.m4a'));
     expect(volumes().last, inInclusiveRange(0.08, 0.14));
 
     voice.value = VoiceStatus.preparing;
@@ -162,115 +167,196 @@ void main() {
     expect(volumes().last, inInclusiveRange(0.08, 0.14));
     expect(native('resume'), hasLength(1));
 
-    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() => music.setMenuActive(owner, false));
     await _frames(tester);
     expect(native('stop'), isNotEmpty);
   });
 
+  testWidgets('music carries from home into learning and ducks further there',
+      (tester) async {
+    final owner = Object();
+    await tester.runAsync(() => music.setMenuActive(owner, true));
+    final homeVolume = volumes().last;
+    await tester.runAsync(() => music.setMenuActive(owner, true, learning: true));
+    final studyVolume = volumes().last;
+    expect(studyVolume, greaterThan(0));
+    expect(studyVolume, lessThan(homeVolume));
+    expect(native('resume'), hasLength(1));
+    voice.value = VoiceStatus.speaking;
+    await _frames(tester);
+    expect(volumes().last, lessThan(studyVolume));
+    await tester.runAsync(() => music.setMenuActive(owner, false));
+    expect(native('stop'), hasLength(1));
+  });
+
   testWidgets(
-      'route, spoken conversation cover, quiet settings and lifecycle gate the loop',
+      'home, navigation, settings changes and resume never start menu playback',
       (tester) async {
     final navigator = GlobalKey<NavigatorState>();
     await showHome(tester, navigator: navigator);
     final app = appState(tester);
-    expect(native('resume'), hasLength(1));
+    expect(native('resume'), isEmpty);
 
     unawaited(showModalBottomSheet<void>(
       context: navigator.currentState!.overlay!.context,
       builder: (_) => const Text('Spracheingabe'),
     ));
     await _frames(tester);
-    expect(native('stop'), hasLength(1));
+    expect(native('stop'), isEmpty);
     navigator.currentState!.pop();
     await _frames(tester);
-    expect(native('resume'), hasLength(2));
+    expect(native('resume'), isEmpty);
 
     app.updateSettings(app.state.settings.copyWith(calmMode: true));
     await _frames(tester);
-    expect(native('stop'), hasLength(2));
+    expect(native('stop'), isEmpty);
     app.updateSettings(
         app.state.settings.copyWith(calmMode: false, soundEnabled: false));
     await _frames(tester);
-    expect(native('resume'), hasLength(2));
+    expect(native('resume'), isEmpty);
     app.updateSettings(app.state.settings.copyWith(soundEnabled: true));
     await _frames(tester);
-    expect(native('resume'), hasLength(3));
+    expect(native('resume'), isEmpty);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await _frames(tester);
-    expect(native('stop'), hasLength(3));
+    expect(native('stop'), isEmpty);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await _frames(tester);
-    expect(native('resume'), hasLength(4));
+    expect(native('resume'), isEmpty);
 
     app.setSection(LumoSection.tests);
     await _frames(tester);
-    expect(native('stop'), hasLength(4));
+    expect(native('stop'), isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
     await _frames(tester);
-    expect(native('resume'), hasLength(4));
+    expect(native('resume'), isEmpty);
   });
 
-  testWidgets('a native start still in flight stays silent after leaving home',
+  testWidgets('home plays the calm loop and stops under Kart or system',
       (tester) async {
-    awaitingResume = Completer<void>();
-    await showHome(tester);
-    expect(native('resume'), hasLength(1));
-    expect(volumes().last, 0.0);
-
-    appState(tester).setSection(LumoSection.tests);
-    awaitingResume!.complete();
+    final study = ValueNotifier(false);
+    final navigator = GlobalKey<NavigatorState>();
+    addTearDown(study.dispose);
+    await tester.runAsync(() => tester.pumpWidget(MaterialApp(
+      navigatorKey: navigator,
+      home: ValueListenableBuilder(
+        valueListenable: study,
+        builder: (_, learning, __) => LumoHostMusicScope(
+          enabled: true,
+          learning: learning,
+          child: const Scaffold(body: Text('Flutter shell')),
+        ),
+      ),
+    )));
     await _frames(tester);
+    expect(native('setSourceUrl').single.arguments['url'],
+        endsWith('/audio/music/lumo_menu_sanfte_reise.m4a'));
+    expect(native('resume'), hasLength(1));
+    expect(volumes().last, closeTo(0.12, 0.001));
+
+    study.value = true;
+    await _frames(tester);
+    expect(native('resume'), hasLength(1));
+    expect(volumes().last, closeTo(0.06, 0.001));
+
+    study.value = false;
+    await _frames(tester);
+    expect(native('stop'), isEmpty);
+    expect(volumes().last, closeTo(0.12, 0.001));
+    unawaited(navigator.currentState!.push<void>(
+      MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Kart'))),
+    ));
+    await _frames(tester);
+    expect(native('stop'), hasLength(1));
+    expect(volumes().last, 0);
+    expect(music.current, isNull);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await _frames(tester);
+    navigator.currentState!.pop();
+    await _frames(tester);
+    expect(native('resume'), hasLength(1));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _frames(tester);
+    expect(native('resume'), hasLength(2));
+    expect(native('setSourceUrl'), hasLength(1));
+    expect(native('stop'), hasLength(1));
+    expect(music.current, LumoMusicTrack.chillLoop);
+    await tester.runAsync(() => tester.pumpWidget(const SizedBox.shrink()));
+    await _frames(tester);
+    expect(native('stop'), hasLength(2));
+    // Release the platform player's event subscription while the widget
+    // harness is still alive. The next case must not wait on this one.
+    await tester.runAsync(
+      () => music.dispose().timeout(const Duration(seconds: 5)),
+    );
+  });
+
+  test('a cancelled native start stays silent even if resume completes late',
+      () async {
+    awaitingResume = Completer<void>();
+    final reachedResume = Completer<void>();
+    onResume = reachedResume.complete;
+    final owner = Object();
+    final start = music.setMenuActive(owner, true);
+    await reachedResume.future.timeout(const Duration(seconds: 5));
+    expect(volumes().last, 0.0);
+    final stop = music.setMenuActive(owner, false);
+    awaitingResume!.complete();
+    await Future.wait([start, stop]);
     expect(volumes(), everyElement(0.0));
     expect(native('stop'), isNotEmpty);
-    await tester.pumpWidget(const SizedBox.shrink());
-    await _frames(tester);
   });
 
   testWidgets(
-      'Eltern schalten Menümusik separat aus und lesen sie nach Neustart zurück',
+      'Eltern können ruhige Musik unabhängig von den Sprachoptionen abwählen',
       (tester) async {
     const window = Size(900, 940);
-    final toggle = find.widgetWithText(SwitchListTile, 'Menümusik');
+    final toggle = find.widgetWithText(SwitchListTile, 'Leise Hintergrundmusik');
     Future<void> tap(Finder finder) async {
-      await tester.runAsync(() async {
-        await tester.ensureVisible(finder);
-        await tester.tap(finder);
-      });
+      await tester.ensureVisible(finder);
+      await _frames(tester);
+      if (finder == toggle) {
+        expect(find.byType(SettingsContent), findsOneWidget);
+        // The full settings column is laid out even outside the viewport.
+        // Gesture coordinates are inside the desktop content pane, not
+        // relative to the potentially off-screen scrollable's render box.
+        final gestureStart = Offset(window.width * .62, window.height * .81);
+        final gestureDelta = Offset(0, -window.height * .36);
+        for (var drag = 0;
+            drag < 10 && finder.hitTestable().evaluate().isEmpty;
+            drag++) {
+          await tester.dragFrom(gestureStart, gestureDelta);
+          await _frames(tester);
+        }
+      }
+      expect(finder.hitTestable(), findsOneWidget);
+      await tester.runAsync(() => tester.tap(finder));
       await _frames(tester);
     }
 
-    await showHome(tester, size: window);
-    final app = appState(tester);
-    expect(native('resume'), hasLength(1));
-    await tap(find.text('Eltern'));
-    expect(find.text('Ton und Stimme'), findsOneWidget);
-    expect(toggle, findsOneWidget);
-    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
-    await tap(toggle);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool('lumo_music_muted'), isTrue);
-    expect(app.state.settings.soundEnabled, isTrue);
-    await tap(find.text('Start'));
-    expect(native('resume'), hasLength(1));
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await _frames(tester);
-    await tester.runAsync(music.dispose);
-    await showHome(tester, size: window);
-    expect(native('resume'), hasLength(1));
-    await tap(find.text('Eltern'));
-    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
-    await tap(toggle);
-    expect(prefs.getBool('lumo_music_muted'), isFalse);
-    await tap(find.text('Start'));
-    expect(find.byType(HomeContent), findsOneWidget);
-    await _frames(tester);
-    expect(native('resume'), hasLength(2),
-        reason: 'Calls: ${calls.map((call) => call.method).join(', ')}');
-    expect(volumes().last, 0.12);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await _frames(tester);
+    await tester.runAsync(() async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('lumo_music_muted', false);
+    });
+    for (var launch = 0; launch < 2; launch++) {
+      await showHome(tester, size: window);
+      await tap(find.text('Eltern'));
+      expect(find.text('Ton und Stimme'), findsOneWidget);
+      expect(find.text('Lumo-Stimme'), findsOneWidget);
+      expect(tester.widget<SwitchListTile>(toggle).value, launch == 0);
+      if (launch == 0) {
+        await tap(toggle);
+        expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+        final prefs = await tester.runAsync(SharedPreferences.getInstance);
+        expect(prefs?.getBool('lumo_music_muted'), isTrue);
+      }
+      await tap(find.text('Start'));
+      expect(find.byType(HomeContent), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _frames(tester);
+    }
+    expect(native('resume'), isEmpty);
+    expect(native('setSourceUrl'), isEmpty);
   });
 }

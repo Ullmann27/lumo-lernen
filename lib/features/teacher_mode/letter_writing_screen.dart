@@ -18,8 +18,18 @@ import 'package:flutter/services.dart';
 
 import '../../app/app_state.dart';
 import '../../core/lumo_voice.dart';
+import '../../theme/lumo_visual_tokens.dart';
+import '../../widgets/design/lumo_design_system.dart';
 import '../writing/widgets/lumo_ink_surface.dart';
 import 'lumo_akademie_screen.dart';
+
+// Gleiches Gewand wie der Schreibcoach: blaue Leiste auf der Lernszene,
+// helles Schreibpapier mit Cyan-Rand, Gold für den nächsten Schritt.
+const List<Color> _barColors = [
+  LumoVisualTokens.lessonPanel,
+  LumoVisualTokens.night,
+];
+const Color _paper = Color(0xFFF3FAFF);
 
 class LetterWritingScreen extends StatefulWidget {
   const LetterWritingScreen({
@@ -168,8 +178,12 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBEB),
-      body: SafeArea(
+      backgroundColor: LumoVisualTokens.night,
+      body: LumoSceneBackground(
+        key: const ValueKey('letter-writing-blue-scene'),
+        scene: LumoScene.learning,
+        dimmed: true,
+        child: SafeArea(
         child: Column(
           children: [
             _buildTopBar(),
@@ -205,12 +219,13 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
             ),
           ],
         ),
+        ),
       ),
     );
   }
 
   Widget _buildTopBar() {
-    final g = widget.topic.gradient;
+    const g = _barColors;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -277,14 +292,12 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: widget.topic.gradient),
+        gradient: const LinearGradient(colors: [
+          LumoVisualTokens.lessonPanel,
+          LumoVisualTokens.glassDeep,
+        ]),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-              color: widget.topic.gradient[0].withOpacity(0.3),
-              blurRadius: 10,
-              offset: const Offset(0, 3))
-        ],
+        border: Border.all(color: LumoVisualTokens.cyan.withOpacity(.55)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -313,15 +326,9 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
         constraints: const BoxConstraints(maxWidth: 360),
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 30),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: _paper,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: const Color(0xFFE5E7EB), width: 2),
-          boxShadow: [
-            BoxShadow(
-                color: widget.topic.gradient[0].withOpacity(0.18),
-                blurRadius: 24,
-                offset: const Offset(0, 12))
-          ],
+          border: Border.all(color: LumoVisualTokens.cyan, width: 2),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -338,12 +345,12 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
               ),
             ),
             const SizedBox(height: 6),
-            Text('Schau dir den Schreibweg an!',
+            const Text('Schau dir den Schreibweg an!',
                 style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: widget.topic.gradient[0])),
+                    color: LumoVisualTokens.lessonAnswerDeep)),
           ],
         ),
       ),
@@ -359,11 +366,14 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 18),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: widget.topic.gradient),
+              gradient: const LinearGradient(colors: [
+                LumoVisualTokens.gold,
+                LumoVisualTokens.goldLight,
+              ]),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                    color: widget.topic.gradient[0].withOpacity(0.45),
+                    color: LumoVisualTokens.gold.withOpacity(0.35),
                     blurRadius: 18,
                     offset: const Offset(0, 8))
               ],
@@ -371,7 +381,8 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.edit_rounded, color: Colors.white, size: 24),
+                Icon(Icons.edit_rounded,
+                    color: LumoVisualTokens.night, size: 24),
                 SizedBox(width: 10),
                 Flexible(
                   child: Text('Jetzt schreiben üben',
@@ -380,11 +391,11 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
                           fontFamily: 'Nunito',
                           fontSize: 18,
                           fontWeight: FontWeight.w900,
-                          color: Colors.white)),
+                          color: LumoVisualTokens.night)),
                 ),
                 SizedBox(width: 10),
                 Icon(Icons.arrow_forward_ios_rounded,
-                    color: Colors.white, size: 18),
+                    color: LumoVisualTokens.night, size: 18),
               ],
             ),
           ),
@@ -405,7 +416,7 @@ class _LetterWritingScreenState extends State<LetterWritingScreen>
                       fontFamily: 'Nunito',
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Colors.grey.shade600)),
+                      color: Colors.white.withOpacity(.88))),
             ),
           ),
         ),
@@ -527,8 +538,12 @@ class _LetterPracticeFullScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFBEB),
-      body: SafeArea(
+      backgroundColor: LumoVisualTokens.night,
+      body: LumoSceneBackground(
+        key: const ValueKey('letter-practice-blue-scene'),
+        scene: LumoScene.learning,
+        dimmed: true,
+        child: SafeArea(
         // Die Schreibfläche darf nicht scrollen (Striche). Damit sie bei sehr
         // großer Schrift auf kleinen Handys Platz behält, wachsen Kopfzeile
         // und Knöpfe höchstens bis zum 1,4-Fachen.
@@ -547,12 +562,13 @@ class _LetterPracticeFullScreenState
             ],
           ),
         ),
+        ),
       ),
     );
   }
 
   Widget _buildTopBar() {
-    final g = widget.gradient;
+    const g = _barColors;
     return Container(
       padding: const EdgeInsets.fromLTRB(8, 12, 16, 14),
       decoration: BoxDecoration(
@@ -610,16 +626,9 @@ class _LetterPracticeFullScreenState
   Widget _buildWritingCanvas() {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: _paper,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFCD34D), width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: widget.gradient[0].withOpacity(0.1),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          )
-        ],
+        border: Border.all(color: LumoVisualTokens.cyan, width: 2),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(18),
@@ -654,7 +663,9 @@ class _LetterPracticeFullScreenState
               right: 0,
               top: midY,
               height: letterHeight,
-              child: Center(
+              // Feste Größe statt Center: Nur so füllt der Geist-Buchstabe
+              // wirklich den Raum zwischen Mittel- und Grundlinie.
+              child: SizedBox.expand(
                 child: FittedBox(
                   fit: BoxFit.contain,
                   child: Text(
@@ -714,23 +725,21 @@ class _LetterPracticeFullScreenState
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: _strokes.isEmpty
-                    ? const Color(0xFFF3F4F6)
-                    : Colors.white,
+                color: LumoVisualTokens.glassDeep
+                    .withOpacity(_strokes.isEmpty ? .70 : 1),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                     color: _strokes.isEmpty
-                        ? const Color(0xFFD1D5DB)
-                        : Colors.red.shade300,
+                        ? Colors.white.withOpacity(.25)
+                        : LumoVisualTokens.cyan,
                     width: 2),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.refresh_rounded,
-                      color: _strokes.isEmpty
-                          ? Colors.grey.shade400
-                          : Colors.red.shade700,
+                      color: Colors.white
+                          .withOpacity(_strokes.isEmpty ? .45 : 1),
                       size: 20),
                   const SizedBox(width: 6),
                   Flexible(
@@ -740,9 +749,8 @@ class _LetterPracticeFullScreenState
                             fontFamily: 'Nunito',
                             fontSize: 15,
                             fontWeight: FontWeight.w900,
-                            color: _strokes.isEmpty
-                                ? Colors.grey.shade500
-                                : Colors.red.shade700)),
+                            color: Colors.white
+                                .withOpacity(_strokes.isEmpty ? .45 : 1))),
                   ),
                 ],
               ),
@@ -757,11 +765,14 @@ class _LetterPracticeFullScreenState
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                gradient: LinearGradient(colors: widget.gradient),
+                gradient: const LinearGradient(colors: [
+                  LumoVisualTokens.gold,
+                  LumoVisualTokens.goldLight,
+                ]),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                      color: widget.gradient[0].withOpacity(0.4),
+                      color: LumoVisualTokens.gold.withOpacity(0.35),
                       blurRadius: 12,
                       offset: const Offset(0, 4))
                 ],
@@ -770,7 +781,7 @@ class _LetterPracticeFullScreenState
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.check_circle_rounded,
-                      color: Colors.white, size: 22),
+                      color: LumoVisualTokens.night, size: 22),
                   SizedBox(width: 8),
                   Flexible(
                     child: Text('Fertig & Weiter',
@@ -779,7 +790,7 @@ class _LetterPracticeFullScreenState
                             fontFamily: 'Nunito',
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
-                            color: Colors.white)),
+                            color: LumoVisualTokens.night)),
                   ),
                 ],
               ),

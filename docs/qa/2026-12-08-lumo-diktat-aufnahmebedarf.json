@@ -1,0 +1,89 @@
+{
+  "status": "not_recorded",
+  "voice": "existing LUMO website voice",
+  "locale": "de-DE",
+  "engine": "eleven_v4",
+  "scope": "one approved clip per dictation word, usable for both beginning and repeat",
+  "entries": [
+    {
+      "word": "Mama",
+      "recording_text": "Schreibe das Wort: Mama."
+    },
+    {
+      "word": "Papa",
+      "recording_text": "Schreibe das Wort: Papa."
+    },
+    {
+      "word": "Oma",
+      "recording_text": "Schreibe das Wort: Oma."
+    },
+    {
+      "word": "Opa",
+      "recording_text": "Schreibe das Wort: Opa."
+    },
+    {
+      "word": "Ball",
+      "recording_text": "Schreibe das Wort: Ball."
+    },
+    {
+      "word": "Auto",
+      "recording_text": "Schreibe das Wort: Auto."
+    },
+    {
+      "word": "Baum",
+      "recording_text": "Schreibe das Wort: Baum."
+    },
+    {
+      "word": "Sonne",
+      "recording_text": "Schreibe das Wort: Sonne."
+    },
+    {
+      "word": "Hund",
+      "recording_text": "Schreibe das Wort: Hund."
+    },
+    {
+      "word": "Katze",
+      "recording_text": "Schreibe das Wort: Katze."
+    },
+    {
+      "word": "Maus",
+      "recording_text": "Schreibe das Wort: Maus."
+    },
+    {
+      "word": "Vogel",
+      "recording_text": "Schreibe das Wort: Vogel."
+    },
+    {
+      "word": "Haus",
+      "recording_text": "Schreibe das Wort: Haus."
+    },
+    {
+      "word": "Kind",
+      "recording_text": "Schreibe das Wort: Kind."
+    },
+    {
+      "word": "Brot",
+      "recording_text": "Schreibe das Wort: Brot."
+    },
+    {
+      "word": "Apfel",
+      "recording_text": "Schreibe das Wort: Apfel."
+    },
+    {
+      "word": "Milch",
+      "recording_text": "Schreibe das Wort: Milch."
+    },
+    {
+      "word": "Tisch",
+      "recording_text": "Schreibe das Wort: Tisch."
+    },
+    {
+      "word": "Stuhl",
+      "recording_text": "Schreibe das Wort: Stuhl."
+    },
+    {
+      "word": "Blume",
+      "recording_text": "Schreibe das Wort: Blume."
+    }
+  ]
+}

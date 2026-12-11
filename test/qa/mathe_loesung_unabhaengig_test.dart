@@ -108,9 +108,15 @@ String? solve(String prompt, String pattern, {DataChartExercise? figures}) {
     final tenths = (g(r!, 1) * 10 + g(r, 2)) + (g(r, 3) * 10 + g(r, 4));
     return '${tenths ~/ 10},${tenths % 10}';
   }
-  if ((r = m(r'^(\d+)/(\d+) \+ (\d+)/(\d+) = \?$')) != null &&
-      r!.group(2) == r.group(4)) {
-    return '${g(r, 1) + g(r, 3)}/${g(r, 2)}';
+  if ((r = m(r'^(\d+)/(\d+) \+ (\d+)/(\d+) = \?$')) != null) {
+    final a = g(r!, 1), b = g(r, 2), c = g(r, 3), d = g(r, 4);
+    if (b == 0 || d == 0) return null;
+    // The existing like-denominator exercise asks for the unreduced form.
+    if (b == d) return '${a + c}/$b';
+    final numerator = a * d + c * b;
+    final denominator = b * d;
+    final divisor = numerator.gcd(denominator);
+    return '${numerator ~/ divisor}/${denominator ~/ divisor}';
   }
   if ((r = m(r'Erweitere den Bruch (\d+)/(\d+) mit (\d+)')) != null) {
     return '${g(r!, 1) * g(r, 3)}/${g(r, 2) * g(r, 3)}';
@@ -459,6 +465,14 @@ void main() {
   final solved = <String, int>{};
   // Lage der Lösung unter den Karten, nach Größe sortiert (Befund S1).
   final ranks = <String, List<int>>{};
+
+  test('Bruchsummen unabhängig aus beiden sichtbaren Brüchen berechnen', () {
+    const unlike = 'mathe-haelfte-und-viertel';
+    expect(solve('1/2 + 1/4 = ?', unlike), '3/4');
+    expect(solve('1/2 + 1/3 = ?', unlike), '5/6');
+    expect(solve('1/2 + 1/0 = ?', unlike), isNull);
+    expect(solve('1/4 + 1/4 = ?', 'mathe-gleichnamige-brueche-addieren'), '2/4');
+  });
 
   test('Zähldaten prüfen Null, fehlende Beobachtung und Zielzeile', () {
     const rows = [(label: 'Rosen', value: 0), (label: 'Tulpen', value: null),

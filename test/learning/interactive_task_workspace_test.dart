@@ -500,6 +500,44 @@ void main() {
     expect(events.last.visibleState['inSupply'], 5);
   });
 
+  testWidgets('subtraction across ten follows the stones in both directions',
+      (tester) async {
+    final events = <TaskWorkspaceInteraction>[];
+    Future<void> start(int left, int right) => showWorkspace(tester,
+        InteractiveTaskWorkspace(
+          task: task(id: 'take-$left-$right', prompt: '$left − $right = ?',
+              answer: left - right, data: {'operation': 'subtraction', 'left': left, 'right': right}),
+          onInteraction: events.add,
+        ), size: const Size(360, 800));
+    await start(13, 5);
+    expect(find.textContaining('Tippe 3 Steine'), findsOneWidget);
+    await tap(tester, 'subtraction-predict-false');
+    expect(find.textContaining('Größer würde sie beim Dazulegen'), findsOneWidget);
+    expect(events.last.visibleState['remaining'], 13);
+    await tap(tester, 'subtraction-predict-true');
+    expect(find.textContaining('Jeder weggelegte Stein'), findsOneWidget);
+    for (var i = 0; i < 3; i++) {
+      await tap(tester, 'remaining-counter-$i');
+    }
+    expect(find.textContaining('Jetzt liegen genau zehn da.'), findsOneWidget);
+    expect(events.last.visibleState['stillToRemove'], 2);
+    await tap(tester, 'remaining-counter-3');
+    expect(find.textContaining('noch einen Stein weg.'), findsOneWidget);
+    await tap(tester, 'removed-counter-3');
+    expect(events.last.visibleState['remaining'], 10);
+    await tap(tester, 'remaining-counter-3');
+    await tap(tester, 'remaining-counter-4');
+    expect(events.last.visibleState['remaining'], 8);
+    expect(find.textContaining('Wie viele sind geblieben?'), findsOneWidget);
+    await tap(tester, 'workspace-reset');
+    expect(events.last.visibleState['remaining'], 13);
+    expect(find.textContaining('Jeder weggelegte Stein'), findsNothing);
+    await start(11, 4);
+    expect(find.textContaining('Tippe einen Stein'), findsOneWidget);
+    await start(15, 2);
+    expect(find.byKey(const ValueKey('subtraction-predict-true')), findsNothing);
+  });
+
   testWidgets('subtraction refuses extra fast removals and keeps total fixed',
       (tester) async {
     final events = <TaskWorkspaceInteraction>[];

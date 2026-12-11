@@ -16,6 +16,7 @@ import 'package:lumo_lernen/core/progress_repository.dart';
 import 'package:lumo_lernen/core/reward_wallet_repository.dart';
 import 'package:lumo_lernen/features/learning_modules/learning_module_registry.dart';
 import 'package:lumo_lernen/features/learning_modules/wort_diktat/wort_diktat_screen.dart';
+import 'package:lumo_lernen/features/learning_modules/zeitformen/zeitformen_screen.dart';
 import 'package:lumo_lernen/features/teacher_mode/topic_curriculum.dart';
 import 'package:lumo_lernen/features/writing/widgets/lumo_ink_surface.dart';
 import 'package:lumo_lernen/widgets/design/lumo_learning_module_frame.dart';
@@ -75,6 +76,51 @@ const _modules = [
   _ModuleCase('s2_verkehr', 'Sachunterricht', 'Verkehr', 8),
 ];
 
+// All current traffic quiz correct options (the green-light card has a
+// distractor identical to the stop instruction on the red-light card).
+const _trafficCorrect = {
+  'Schauen und sicher überqueren',
+  'Am Zebrastreifen',
+  'Sichere Überquerung für Fußgänger',
+  'Links, rechts, links',
+  'Einen Helm',
+  'Am Gehsteig',
+  'Ein rotes Achteck',
+  'Passend gesichert und angeschnallt',
+  'In der Dunkelheit',
+  'Achtung, mögliche Gefahr',
+  'Bremsen und den Weg kontrollieren',
+  'Dort können andere dich schlecht sehen',
+  'Hinter dem Schranken warten',
+  'Reflektierende Kleidung tragen',
+  'Erst nach dem vollständigen Anhalten',
+  'Die Fahrerin oder der Fahrer sieht dich womöglich nicht',
+  'Anhalten und Erwachsene um Hilfe bitten',
+  'Verkehr beobachten und sicheren Weg wählen',
+  'Damit du sicher anhalten kannst',
+  'Vorsichtig bleiben und die Bedeutung klären',
+  'Langsam und besonders aufmerksam bewegen',
+  'Warten und nicht losgehen',
+  'Weiter aufmerksam schauen, dann sicher gehen',
+  'Die Augen zumachen',
+  'Auf Fahrzeuge aus mehreren Richtungen achten',
+  'Eine vertrauenswürdige erwachsene Person fragen',
+  'Absperrungen beachten und Abstand halten',
+  'Andere rechtzeitig auf dich aufmerksam machen',
+  'Man übersieht leicht den Verkehr',
+};
+String _trafficRight(WidgetTester tester, List<String> options) {
+  if (find.text('Die Ampel ist rot. Was machst du?').evaluate().isNotEmpty) {
+    return 'Stehen bleiben';
+  }
+  return options.singleWhere(_trafficCorrect.contains);
+}
+
+List<String> _trafficOptions(WidgetTester tester) => tester
+    .widgetList<LumoLessonAnswerTap>(find.byType(LumoLessonAnswerTap))
+    .map((tap) => ((tap.child as AnimatedContainer).child! as Text).data!)
+    .toList();
+
 // Grammar expectations come from the visible noun, independently of the
 // screen's answer closures, private state, and persisted correctness flag.
 const _articles = {
@@ -121,14 +167,16 @@ Future<void> _frames(WidgetTester tester, [int count = 200]) async {
 Future<Type> _open(
   WidgetTester tester,
   LumoAppState app,
-  String topicId,
-) async {
-  await tester.binding.setSurfaceSize(const Size(840, 1000));
-  app.updateSettings(const AppSettings(
+  String topicId, {
+  Widget? instrumentedModule,
+  AppSettings settings = const AppSettings(
     soundEnabled: false,
     voiceEnabled: false,
     autoReadEnabled: false,
-  ));
+  ),
+}) async {
+  await tester.binding.setSurfaceSize(const Size(840, 1000));
+  app.updateSettings(settings);
   final ready = await tester.runAsync(() async {
     await app.hydrateFromWallet().timeout(const Duration(seconds: 15));
     await app.loadLearningProfile().timeout(const Duration(seconds: 15));
@@ -141,7 +189,8 @@ Future<Type> _open(
     navigatorKey: navigator,
     home: const Scaffold(body: Text('Modulauswahl')),
   ));
-  final module = LearningModuleRegistry.builderFor(topicId, app);
+  final module =
+      instrumentedModule ?? LearningModuleRegistry.builderFor(topicId, app);
   expect(module, isNotNull);
   unawaited(navigator.currentState!.push(MaterialPageRoute<void>(
     builder: (_) => module!,
@@ -223,6 +272,7 @@ Future<void> _assertStored(
   required int wrong,
   required int stars,
   required int xp,
+  int hints = 0,
 }) async {
   await tester.runAsync(() async {
     final restored = LumoAppState(walletRepository: RewardWalletRepository());
@@ -237,7 +287,7 @@ Future<void> _assertStored(
       expect(skill.correct, correct);
       expect(skill.wrong, wrong);
       expect(skill.attempts, correct + wrong);
-      expect(skill.hintCount, 0);
+      expect(skill.hintCount, hints);
       expect(
           restored.learningProfile.lastTopics, {module.subject: module.unit});
       expect(restored.learningDailyDone(), correct);
@@ -301,6 +351,9 @@ void main() {
       if (module.topicId == 'd1_woerter') {
         await _revealWrittenWord(tester);
         await _tapText(tester, 'Nochmal\nüben');
+      } else if (module.topicId == 's2_verkehr') {
+        final right = _trafficRight(tester, _trafficOptions(tester));
+        await _tapText(tester, right);
       } else {
         final answer = _firstVisibleAnswer();
         await tester.ensureVisible(answer);
@@ -325,6 +378,138 @@ void main() {
       await _dispose(tester, app);
     });
   }
+
+  for (final secondCorrect in [true, false]) {
+    testWidgets(
+        'traffic retry stays on the task, then second correct=$secondCorrect',
+        (tester) async {
+      final wallet = await nativeStorageFixture(tester, _ControlledWallet.new);
+      final app = await nativeStorageFixture(
+          tester, () => LumoAppState(walletRepository: wallet));
+      await _open(tester, app, 's2_verkehr');
+      final initialTask = _taskLabel(tester);
+      final options = _trafficOptions(tester);
+      expect(options, hasLength(4));
+      final right = _trafficRight(tester, options);
+      final wrong = options.where((option) => option != right).toList();
+      await _tapText(tester, wrong.first);
+      _expectTask(tester, initialTask, 1);
+      expect(find.byKey(const ValueKey('verkehr-retry-hint')), findsOneWidget);
+      expect(find.byKey(const ValueKey('verkehr-continue')), findsNothing);
+      expect(app.state.stars, 0);
+      await _tapText(tester, wrong.first, frames: 10);
+      await _assertStored(tester,
+          module: _modules.last, correct: 0, wrong: 1, stars: 0, xp: 0);
+      await _tapText(tester, secondCorrect ? right : wrong[1]);
+      if (!secondCorrect) {
+        _expectTask(tester, initialTask, 1);
+        expect(find.textContaining('Passende Antwort:'), findsOneWidget);
+        await _tapText(tester, 'Weiter zur nächsten Frage');
+      }
+      _expectTask(tester, initialTask, 2);
+      final correct = secondCorrect ? 1 : 0;
+      expect(wallet.transactions, secondCorrect ? [(1, 8)] : isEmpty);
+      await _assertStored(tester,
+          module: _modules.last,
+          correct: correct,
+          wrong: 2 - correct,
+          stars: correct,
+          xp: correct * 8,
+          hints: 1);
+      await _dispose(tester, app);
+    });
+  }
+
+  testWidgets('tense narration reads the displayed sentence or all choices',
+      (tester) async {
+    final app = await nativeStorageFixture(tester, LumoAppState.new);
+    final prompts = <String>[];
+    await _open(tester, app, 'd3_zeitformen',
+        instrumentedModule:
+            ZeitformenScreen(appState: app, narratePrompt: prompts.add),
+        settings: const AppSettings(soundEnabled: false));
+    final observedModes = <int>{};
+    for (var index = 1; index <= 20; index++) {
+      expect(prompts, hasLength(index));
+      final prompt = prompts.last;
+      final options = tester
+          .widgetList<LumoLessonAnswerTap>(find.byType(LumoLessonAnswerTap))
+          .toList();
+      observedModes.add(options.length);
+      if (options.length == 3) {
+        final visible = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((item) => item.data ?? '')
+            .singleWhere((text) => text.startsWith('"') && text.endsWith('"'));
+        expect(prompt, contains(visible.substring(1, visible.length - 1)));
+        expect(prompt, endsWith('In welcher Zeit steht der Satz?'));
+      } else {
+        expect(options, hasLength(4));
+        final visible = options
+            .map((tap) =>
+                ((tap.child as AnimatedContainer).child! as Text).data!)
+            .join(' ');
+        expect(prompt, startsWith('Welcher Satz steht in der '));
+        expect(prompt, endsWith(visible));
+      }
+      if (index == 20) break;
+      final first = _firstVisibleAnswer();
+      await tester.ensureVisible(first);
+      await tester.pump();
+      await tester.tap(first);
+      await _frames(tester, 115);
+      if (index == 10) {
+        await _tapText(tester, 'Weiter mit Runde 2', frames: 40);
+      }
+    }
+    expect(observedModes, {3, 4});
+    await _dispose(tester, app);
+  });
+
+  for (final (label, settings) in [
+    ('voice disabled', const AppSettings(voiceEnabled: false)),
+    ('automatic reading disabled', const AppSettings(autoReadEnabled: false)),
+    ('calm mode', const AppSettings(calmMode: true)),
+  ]) {
+    testWidgets('tense narration honors $label', (tester) async {
+      final app = await nativeStorageFixture(tester, LumoAppState.new);
+      final prompts = <String>[];
+      await _open(tester, app, 'd3_zeitformen',
+          instrumentedModule:
+              ZeitformenScreen(appState: app, narratePrompt: prompts.add),
+          settings: settings.copyWith(soundEnabled: false));
+      expect(prompts, isEmpty);
+      await _dispose(tester, app);
+    });
+  }
+
+  testWidgets('traffic runs all 30 distinct cards across three rounds',
+      (tester) async {
+    final wallet = await nativeStorageFixture(tester, _ControlledWallet.new);
+    final app = await nativeStorageFixture(
+        tester, () => LumoAppState(walletRepository: wallet));
+    await _open(tester, app, 's2_verkehr');
+    final seen = <String>{};
+    for (var index = 1; index <= 30; index++) {
+      expect(_taskLabel(tester), 'Aufgabe $index / 30');
+      final right = _trafficRight(tester, _trafficOptions(tester));
+      expect(seen.add(right), isTrue, reason: 'No repeated card this session');
+      await _tapText(tester, right, frames: 152);
+      if (index == 10 || index == 20) {
+        expect(
+            find.byKey(const ValueKey('module-round-break')), findsOneWidget);
+        await _tapText(tester, 'Weiter mit Runde ${index ~/ 10 + 1}',
+            frames: 50);
+      }
+    }
+    expect(find.text('30 / 30 richtig!'), findsOneWidget);
+    expect(
+        wallet.transactions.where((entry) => entry == (1, 8)), hasLength(30));
+    expect(wallet.transactions.last, (5, 360));
+    await _assertStored(tester,
+        module: _modules.last, correct: 30, wrong: 0, stars: 35, xp: 600);
+    await _dispose(tester, app);
+  });
 
   testWidgets(
       'visible noun determines right and wrong articles and only right advances Daily',

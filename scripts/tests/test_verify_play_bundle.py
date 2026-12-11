@@ -78,7 +78,7 @@ class PreflightContracts(unittest.TestCase):
                     patch.object(verifier, 'run_tool') as run:
                 with self.assertRaisesRegex(ValueError, 'Samsung release signing is missing'):
                     verifier.preflight(root, root / 'missing.jar', 'samsung')
-                with self.assertRaisesRegex(ValueError, 'play or samsung'):
+                with self.assertRaisesRegex(ValueError, 'play, samsung or direct'):
                     verifier.preflight(root, root / 'missing.jar', 'family')
             run.assert_not_called()
             self.assertEqual(list(root.iterdir()), [])

@@ -25,7 +25,7 @@ void main() {
     ('fold-open-large-text', const Size(690, 829), 1.2),
   ]) {
     testWidgets(
-      'Actual games hub includes a direct village ' + device,
+      'Actual games hub keeps its original village adventure $device',
       (tester) async {
         SharedPreferences.setMockInitialValues({});
         const bridge = MethodChannel('lumo_lernen/bridge');
@@ -62,7 +62,18 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 300)),
         );
         await tester.pump(const Duration(milliseconds: 800));
-        final village = find.byKey(const ValueKey('spielwelt-portal-village'));
+        // The approved image-tile hub puts the separate campaign in
+        // “Originale 3D-Abenteuer”. Do not recreate the old portal or
+        // count the generic World tile as the opt-in settlement route.
+        expect(find.byKey(const ValueKey('spielwelt-portal-world')), findsOneWidget);
+        final village =
+            find.byKey(const ValueKey('spielwelt-original-settlement'));
+        await tester.scrollUntilVisible(
+          village,
+          240,
+          scrollable: find.byType(Scrollable).first,
+          maxScrolls: 40,
+        );
         expect(village, findsOneWidget);
         await tester.ensureVisible(village);
         await tester.pump(const Duration(milliseconds: 150));
@@ -71,14 +82,15 @@ void main() {
         expect(village.hitTestable(), findsOneWidget);
         final label = find.descendant(
           of: village,
-          matching: find.text('Dorfwirtschaft'),
+          matching: find.text('Dorf & Wirtschaft'),
         );
         expect(label, findsOneWidget);
         final paragraph = tester.renderObject<RenderParagraph>(label);
-        expect(paragraph.text.toPlainText(), 'Dorfwirtschaft');
+        const villageTitle = 'Dorf & Wirtschaft';
+        expect(paragraph.text.toPlainText(), villageTitle);
         expect(paragraph.didExceedMaxLines, isFalse);
         final boxes = paragraph.getBoxesForSelection(
-          const TextSelection(baseOffset: 0, extentOffset: 14),
+          TextSelection(baseOffset: 0, extentOffset: villageTitle.length),
         );
         expect(
           boxes,
@@ -94,8 +106,11 @@ void main() {
         expect(globalGlyphs.right, lessThanOrEqualTo(cardRect.right));
         expect(globalGlyphs.top, greaterThanOrEqualTo(cardRect.top));
         expect(globalGlyphs.bottom, lessThanOrEqualTo(cardRect.bottom));
-        expect(tester.widget<Text>(label).style?.fontSize, 17);
-        expect(paragraph.textScaler.scale(17), closeTo(17 * textScale, .001));
+        // ListTile supplies the current design's bodyLarge typography.
+        final fontSize = paragraph.text.style!.fontSize!;
+        expect(fontSize, greaterThanOrEqualTo(16));
+        expect(paragraph.textScaler.scale(fontSize),
+            closeTo(fontSize * textScale, .001));
         await captureLumoBoundary(
           tester,
           key,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumo_lernen/app/app_state.dart';
 import 'package:lumo_lernen/domain/tutoring/lumo_nachhilfe.dart';
 import 'package:lumo_lernen/domain/tutoring/native_learning_activity.dart';
 import 'package:lumo_lernen/features/tutoring/lumo_nachhilfe_screen.dart';
@@ -14,6 +15,7 @@ Future<void> _zeige(
   bool reduceMotion = true,
   double textScale = 1,
   ValueChanged<NachhilfePruefung>? onPruefung,
+  LumoAppState? appState,
   Size groesse = const Size(412, 892),
   Future<bool> Function(BuildContext, NativeLearningActivity)? open3D,
 }) async {
@@ -30,6 +32,7 @@ Future<void> _zeige(
         reduceMotion: reduceMotion,
         onPruefung: onPruefung,
         open3D: open3D,
+        appState: appState,
       ),
     ),
   ));
@@ -235,6 +238,28 @@ void main() {
     await _tippe(tester, const ValueKey('nachhilfe-weiter'));
     expect(find.text('5 Reihen mit je 7 Punkten'), findsOneWidget);
   });
+
+  for (final grade in [1, 2]) {
+    testWidgets('Hilfestufen sind in Klasse $grade altersgerecht', (tester) async {
+      final app = LumoAppState();
+      app.update(app.state.copyWith(grade: grade));
+      addTearDown(app.dispose);
+      await _zeige(tester, NachhilfeAufgabe.addition(8, 5)!,
+          appState: app, groesse: const Size(320, 740), textScale: 1.6);
+      final show = find.byKey(const ValueKey('nachhilfe-stufe-vorzeigen'));
+      final tryIt = find.byKey(const ValueKey('nachhilfe-stufe-ueben'));
+      expect(find.descendant(of: show, matching: find.byIcon(Icons.visibility_rounded)),
+          grade == 1 ? findsOneWidget : findsNothing);
+      expect(find.descendant(of: tryIt, matching: find.byIcon(Icons.edit_rounded)),
+          grade == 1 ? findsOneWidget : findsNothing);
+      expect(find.descendant(of: show, matching: find.text('3')),
+          grade == 2 ? findsOneWidget : findsNothing);
+      await _tippe(tester, const ValueKey('nachhilfe-stufe-vorzeigen'));
+      expect(find.textContaining('Lumo zeigt'), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
 
   testWidgets(
       'Hilfeleiter: alle fünf Stufen wählbar, „Mehr Hilfe“ führt weiter',

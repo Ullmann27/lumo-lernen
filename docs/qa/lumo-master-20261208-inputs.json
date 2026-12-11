@@ -1,0 +1,10 @@
+{
+  "host_commit": "e938d46d305ff108b73c9bf5f7bdb44f292ef306",
+  "host_tree": "85f839094487a54b5dc0b2f98e14e51e288c2759",
+  "native_commit": "472036d4d4a74c3f9d0f5a4f8a6ac3a164668eca",
+  "native_tree": "6095cd4989e428071b3aec220b2d243ab9063b8f",
+  "last_delivered_build": 2134,
+  "build_branch": "integration/lumo-master-20261208",
+  "package": "dev.ullmann.lumo.lumo_lernen.coachpreview",
+  "signer_sha256": "a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702"
+}

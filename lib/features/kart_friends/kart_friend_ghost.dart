@@ -50,16 +50,25 @@ class KartFriendGhost {
     'desert_drift': 'Desert Dune Drift',
     'learning_lab': 'Funkel-Labor',
     'jungle_emerald_3600': 'Dschungelherz',
+    'riesengarten_2400': 'Riesengarten',
     'windwerk_3000': 'Lumos Windwerk',
+    'vulkanexpress_3100': 'Vulkanexpress',
+    'wolkensturm_3300': 'Wolkensturm',
+    'kristallflut_2800': 'Kristallflut',
+    'sternwarte_2700': 'Sternwarten-Gipfel',
+    'dino_schlucht': 'Dino-Schlucht',
+    'apex_lagune': 'Apex-Lagune',
+    'tiefenrausch': 'Tiefenrausch',
+    'portal_expedition_qa': 'Portal-Expedition',
   };
 
   String get trackName => trackNames[track] ?? 'eine Kart-Strecke';
 
   /// „1:23,4“
   String get timeText {
-    final minutes = timeMs ~/ 60000;
-    final tenths = ((timeMs % 60000) / 100).round();
-    final seconds = tenths ~/ 10;
+    final tenths = (timeMs + 50) ~/ 100;
+    final minutes = tenths ~/ 600;
+    final seconds = (tenths ~/ 10) % 60;
     return '$minutes:${seconds.toString().padLeft(2, '0')},${tenths % 10}';
   }
 

@@ -3,6 +3,8 @@ import { synthesizeSulafat, validateSpeechRequest, DEFAULT_TTS_MODEL, SULAFAT_PR
 import { pathToFileURL } from 'node:url';
 import { normalizePrompt, buildCalculationTask } from './taskValidation.js';
 import { inspectChildSafety, buildLumoSystemPrompt, allowedTopicHints } from './childSafetyPolicy.js';
+import { createBillingHandler, billingFromEnv } from './billing/index.js';
+import { handleCallRoute } from './callRoutes.js';
 
 const port = Number(process.env.PORT || 8787);
 const openAiApiKey = process.env.OPENAI_API_KEY || '';
@@ -370,7 +372,19 @@ export function createLumoServer({
   authorizeSpeech = null,
   ttsPerParentDay = Number(process.env.LUMO_TTS_PER_PARENT_DAY || process.env.LUMO_TTS_PER_IP_DAY || 200),
   ttsTotalDay = Number(process.env.LUMO_TTS_TOTAL_DAY || 1600),
+  // LUMO-Anruf Minutenkonto (Bot 1): {ledger, purchases, jobToken} aus
+  // billingFromEnv() plus Eltern-Verifizierer. Ohne beides → 503.
+  billing = null,
+  authorizeParent = null,
+  // LUMO anrufen (Bot 2): serverseitige Sitzungen. Beides ist standardmäßig
+  // nicht installiert; dann antworten /call/session/* mit 503.
+  callSessions = null,
+  authorizeCall = null,
 } = {}) {
+const handleBilling = createBillingHandler({
+  ledger: billing?.ledger, purchases: billing?.purchases, jobToken: billing?.jobToken || '',
+  authorizeParent, readJson, json,
+});
 let upstreamStatus = 'not_checked';
 const taskHistory = new Map();
 const batchInFlight = new Map();
@@ -434,6 +448,10 @@ function speechBudgetFor(principalId) {
 return createServer(async (req, res) => {
   const path = requestPath(req);
   if (req.method === 'OPTIONS') return json(res, 204, {});
+  if (path.startsWith('/v1/') && await handleBilling(req, res, path,
+    new URL(req.url || '/', 'https://lumo.local').searchParams)) return;
+  if (path.startsWith('/call/session/') &&
+      await handleCallRoute(req, res, path, { callSessions, authorizeCall, json, readJson })) return;
   if (req.method === 'GET' && (path === '/' || path === '/health')) {
     return json(res, 200, {
       ...healthPayload(apiKey, upstreamStatus),
@@ -568,7 +586,25 @@ return createServer(async (req, res) => {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-const server = createLumoServer();
+// Ohne Eltern-Verifizierer bleiben Minutenkonto (/v1/*) und Anruf-Sitzungen
+// (/call/session/*) bewusst 503. Es ist KEIN Verifizierer installiert; ein
+// Flag oder Schlüssel allein schaltet nichts frei.
+const billing = billingFromEnv();
+const authorizeParent = null; // Seam: bestehender Eltern-Identitätsdienst (noch nicht vorhanden)
+const authorizeCall = authorizeParent; // gleiche Identität für Anrufe
+// Anruf-Sitzungsdienst nur mit konfiguriertem Minutenkonto; Anbieter = Mock
+// (kein echter KI-/Audio-Anbieter, Kinder-Cloud bleibt aus: child_cloud_disabled).
+let callSessions = null;
+if (billing?.ledger) {
+  const { createCallSessionService, createMockCallProvider } = await import('./callSessions.js');
+  callSessions = await createCallSessionService({
+    balance: billing.ledger,
+    provider: createMockCallProvider(),
+    dbPath: process.env.LUMO_LEDGER_PATH,
+    syntheticAdultEnabled: process.env.LUMO_SYNTHETIC_ADULT_CALLS === '1',
+  });
+}
+const server = createLumoServer({ billing, authorizeParent, callSessions, authorizeCall });
 server.listen(port, '0.0.0.0', () => {
   console.log(`Lumo AI proxy listening on 0.0.0.0:${port}`);
 });

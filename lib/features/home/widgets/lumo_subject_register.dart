@@ -12,8 +12,12 @@ class LumoSubjectRegister extends StatelessWidget {
     super.key,
     required this.onSubject,
     required this.onGames,
+    this.leading = const <LumoRegisterAction>[],
     this.extras = const <LumoRegisterAction>[],
   });
+
+  /// Kacheln vor den Fächern, ohne Wischen sichtbar (z. B. Hilfe).
+  final List<LumoRegisterAction> leading;
 
   /// Zusätzliche Kacheln in derselben Reihe (z. B. Intro, Für Lehrkräfte).
   final List<LumoRegisterAction> extras;
@@ -70,7 +74,7 @@ class LumoSubjectRegister extends StatelessWidget {
       child: LayoutBuilder(builder: (context, constraints) {
         final textScale =
             MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
-        final count = entries.length + extras.length;
+        final count = leading.length + entries.length + extras.length;
         // Eine einzige Reihe: passt sie nicht, wird sie seitlich gewischt.
         // Jede Kachel bleibt mindestens 84 x 76 dp groß (>= 48 dp).
         final fitWidth = (constraints.maxWidth - (count - 1) * 8) / count;
@@ -78,6 +82,12 @@ class LumoSubjectRegister extends StatelessWidget {
         final showHint = tileWidth >= 110;
         final height = (showHint ? 96.0 : 76.0) * textScale;
         final tiles = <Widget>[
+          for (final first in leading)
+            _RegisterTile(
+              entry: first.entry,
+              showHint: showHint,
+              onTap: first.onTap,
+            ),
           for (final entry in entries)
             _RegisterTile(
               entry: entry,

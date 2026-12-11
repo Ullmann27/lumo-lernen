@@ -413,7 +413,7 @@ class _FarbenScreenState extends State<FarbenScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 20),
             if (_typ == _FarbFrageTyp.farbeZuObjekt) ...[
               _buildSingleImage(_correctFarbe),

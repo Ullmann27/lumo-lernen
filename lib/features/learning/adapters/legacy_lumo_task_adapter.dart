@@ -522,7 +522,7 @@ class LegacyLumoTaskAdapter {
     const weekdays = <String>['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
     if (weekdays.contains(a)) return weekdays.where((s) => s != a).take(3).toList();
     // Monate
-    const months = <String>['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    const months = <String>['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
     if (months.contains(a)) return months.where((s) => s != a).take(3).toList();
     // Jahreszeiten
     const seasons = <String>['Frühling', 'Sommer', 'Herbst', 'Winter'];

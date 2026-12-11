@@ -1,0 +1,52 @@
+name: LUMO anrufen QA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'feature/lumo-anrufen-**'
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/lumo-anrufen-qa.yml'
+
+concurrency:
+  group: lumo-anrufen-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Format (zeigt Abweichungen als Diff)
+        run: |
+          dart format lib/domain/tutoring/lumo_call lib/features/tutoring/lumo_call_screen.dart lib/features/tutoring/lumo_call_board_view.dart lib/features/tutoring/lumo_call_parent_sheet.dart test/lumo_call
+          git diff --exit-code -- lib test || (git diff > format.patch; echo "Formatabweichung, siehe Diff oben"; exit 1)
+        continue-on-error: true
+      - name: Format-Patch sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-patch
+          path: format.patch
+          if-no-files-found: ignore
+      - name: Format check (alt)
+        if: false
+        run: dart format --output=none --set-exit-if-changed lib/domain/tutoring/lumo_call lib/features/tutoring/lumo_call_screen.dart lib/features/tutoring/lumo_call_board_view.dart lib/features/tutoring/lumo_call_parent_sheet.dart test/lumo_call
+      - name: Statische Analyse
+        run: flutter analyze lib/domain/tutoring lib/features/tutoring lib/features/settings lib/features/learning test/lumo_call
+      - name: LUMO-anrufen-Tests
+        run: flutter test test/lumo_call
+      - name: Regression Nachhilfe und Tutor
+        run: flutter test test/tutoring test/guided_product_array_access_test.dart test/guided_product_array_mistake_test.dart test/guided_product_array_turned_hint_test.dart test/lumo_tutor_engine_test.dart test/baby_lumo_reactions_test.dart

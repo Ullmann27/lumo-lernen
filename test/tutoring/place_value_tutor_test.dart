@@ -27,7 +27,7 @@ void main() {
     expect(first.speech, isNot(contains('8 volle')));
     expect(second.speech, contains('80 und 4'));
     expect(third.speech, contains('8 Zehnerstangen'));
-    expect(third.speech, contains('85'));
+    expect(third.speech, contains('Probiere danach 94: Wie viele Zehnerstangen'));
     expect({first.speech, second.speech, third.speech}, hasLength(3));
     expect(third.source, 'local_tutor_engine_v1');
   });

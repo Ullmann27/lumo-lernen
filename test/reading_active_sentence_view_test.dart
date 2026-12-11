@@ -20,7 +20,8 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: ReadingActiveSentenceView(sentence: sentence, activeWordIndex: 2),
+          body:
+              ReadingActiveSentenceView(sentence: sentence, activeWordIndex: 2),
         ),
       ),
     );
@@ -56,5 +57,22 @@ void main() {
     );
 
     expect(find.byType(ReadingSyllableChip), findsNWidgets(3));
+  });
+  testWidgets('Satzzeichen bleiben beim Silbenlesen sichtbar', (tester) async {
+    const sentence = StorySentence(
+      id: 's1',
+      index: 0,
+      text: 'Warte, Lumo!',
+      words: [
+        WordToken(text: 'Warte', syllables: ['War', 'te']),
+        WordToken(text: 'Lumo', syllables: ['Lu', 'mo']),
+      ],
+    );
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+      body: ReadingActiveSentenceView(sentence: sentence, activeWordIndex: 0),
+    )));
+    expect(find.text('Warte,', findRichText: true), findsOneWidget);
+    expect(find.text('Lumo!', findRichText: true), findsOneWidget);
   });
 }

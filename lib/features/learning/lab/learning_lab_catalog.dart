@@ -223,7 +223,8 @@ class LabCatalog {
       _english('ball', 'Ball', 'I see a ball.'),
       _english('bird', 'Vogel', 'I see a bird.'),
     ]),
-    LabTopic('nature', 'Der Weg des Wassers', 'Sachunterricht', 'Pflanzen', 1,
+    LabTopic('nature', 'Der Weg des Wassers in der Pflanze', 'Sachunterricht',
+        'Pflanzen', 1,
         LabMode.nature, 'Pflanzenteile mit ihren Aufgaben verbinden.', [
       _nature('root', 'Welcher Teil nimmt Wasser aus dem Boden auf?', 'Wurzel',
           ['Wasser im Boden', 'Wurzel', 'Stängel', 'Blatt']),

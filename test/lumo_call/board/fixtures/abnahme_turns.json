@@ -1,0 +1,3731 @@
+[
+  {
+    "case": "8+7 mit Zerlegung",
+    "turns": [
+      {
+        "child": "8 + 7",
+        "speech": [
+          "Schau, 8 plus 7. Das geht über die 10.",
+          "Die 8 Plättchen liegen im Zehnerfeld.",
+          "Wie viele fehlen der 8 bis zur 10?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Zuerst die 10 voll machen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "8 + 7 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "a",
+              "content": {
+                "kind": "dots",
+                "count": 8,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "content": {
+                "kind": "dots",
+                "count": 7,
+                "color": "orange"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "a",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-gap",
+              "question": "Wie viele fehlen der 8 bis zur 10?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Fast! Zähl die leeren Plätze im Zehnerfeld noch einmal."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "a",
+              "color": "yellow",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "a",
+              "part": 8,
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-gap",
+              "question": "Wie viele Plätze sind leer?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "7",
+        "speech": [
+          "7 ist die Zahl aus der Aufgabe.",
+          "Ich meine die leeren Plätze bis zur 10."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "a",
+              "part": 8,
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-gap",
+              "question": "Wie viele Plätze sind leer?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Genau, 2 fehlen bis zur 10!",
+          "Also zerlegen wir die 7 in 2 und 5.",
+          "Die 2 schieben wir ins Zehnerfeld. Jetzt ist die 10 voll.",
+          "Was ist 10 plus 5?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Zerlegen: 7 = 2 + 5",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "split",
+              "content": {
+                "kind": "math",
+                "text": "7 = 2 + 5"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "arrow",
+              "from": "b",
+              "to": "split",
+              "label": "zerlegen",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "a",
+              "content": {
+                "kind": "dots",
+                "count": 10,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "content": {
+                "kind": "dots",
+                "count": 5,
+                "color": "orange"
+              },
+              "slot": "work",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "a",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-ten",
+              "question": "Was ist 10 + 5?",
+              "answerKind": "number",
+              "expected": 15,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "14",
+        "speech": [
+          "Fast! Nach der 10 zählen wir die 5 Plättchen weiter.",
+          "11, 12, 13, 14, 15"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "write",
+              "id": "count",
+              "content": {
+                "kind": "text",
+                "text": "11, 12, 13, 14, 15"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "b",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-ten",
+              "question": "Was ist 10 + 5?",
+              "answerKind": "number",
+              "expected": 15,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "15",
+        "speech": [
+          "Genau! 10 plus 5 ist 15, also ist 8 plus 7 gleich 15."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-6",
+          "seq": 6,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "8 + 7 = 15"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Jetzt du",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-transfer",
+              "question": "Schaffst du 9 + 6?",
+              "answerKind": "number",
+              "expected": 15,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "15",
+        "speech": [
+          "Super, 9 plus 6 ist 15! Du kannst über die 10 rechnen."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-7",
+          "seq": 7,
+          "actions": [
+            {
+              "type": "write",
+              "id": "result",
+              "content": {
+                "kind": "math",
+                "text": "9 + 6 = 15"
+              },
+              "slot": "side",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "result",
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Bruch: Drei Viertel",
+    "turns": [
+      {
+        "child": "Was sind drei Viertel?",
+        "speech": [
+          "Der Nenner ist die Zahl unten.",
+          "Ich teile ein Ganzes in gleich große Stücke.",
+          "Wie viele gleich große Teile hat das Ganze?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Ein Ganzes teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-all",
+              "question": "Wie viele gleich große Teile hat das Ganze?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Der Nenner ist die Zahl unten.",
+          "Zähl alle gleich großen Teile. Die blauen und die hellen zählen.",
+          "Wie viele gleich große Teile hat das Ganze?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Ein Ganzes teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-all",
+              "question": "Wie viele gleich große Teile hat das Ganze?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Oben steht der Zähler. Er sagt, wie viele Teile wir nehmen.",
+          "Wie viele Teile sind blau?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Markierte Teile zählen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "3 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 3,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "bruchband",
+              "part": 2,
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-blue",
+              "question": "Wie viele Teile sind blau?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Jetzt probierst du ein zweites Beispiel.",
+          "Wie viele der 4 Teile sind jetzt blau?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Jetzt probierst du es",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "wordCard",
+                "text": "2 von 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bruchband",
+              "content": {
+                "kind": "array",
+                "rows": 4,
+                "cols": 1,
+                "split": 2,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fraction-own",
+              "question": "Wie viele der 4 Teile sind jetzt blau?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Genau richtig!",
+          "Unten zählst du alle Teile. Oben zählst du nur die blauen."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "bruchband",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "5×4 mit Gruppen",
+    "turns": [
+      {
+        "child": "5 × 4",
+        "speech": [
+          "5 mal 4 heißt: 5 Gruppen mit je 4.",
+          "Ich lege die Gruppen auf die Tafel.",
+          "Wie viele sind es zusammen?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "5 Gruppen zu je 4",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "5 × 4 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 5,
+              "perGroup": 4,
+              "pool": 0,
+              "label": "5 Gruppen zu je 4",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "groups",
+              "part": 0,
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-prod",
+              "question": "Wie viele sind es zusammen?",
+              "answerKind": "number",
+              "expected": 20,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "9",
+        "speech": [
+          "Du hast 5 plus 4 gerechnet. Mal heißt 5 Gruppen mit je 4."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "groups",
+              "color": "yellow",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-prod",
+              "question": "Wie viele sind es zusammen?",
+              "answerKind": "number",
+              "expected": 20,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "16",
+        "speech": [
+          "Zählen wir in 4er-Sprüngen.",
+          "4, 8, 12, 16, 20",
+          "Wir zeigen es gemeinsam: 5 × 4 = 20."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "skip",
+              "content": {
+                "kind": "text",
+                "text": "4, 8, 12, 16, 20"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "groups",
+              "part": 0,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "groups",
+              "part": 1,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "groups",
+              "part": 2,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "5 × 4 = 20"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "18÷3 mit Verteilung",
+    "turns": [
+      {
+        "child": "18 ÷ 3",
+        "speech": [
+          "18 geteilt durch 3 heißt: 18 gerecht auf 3 Gruppen verteilen.",
+          "Reihum bekommt jede Gruppe eins.",
+          "Alles ist verteilt.",
+          "Wie viele bekommt jede Gruppe?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Gerecht verteilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "18 ÷ 3 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 0,
+              "pool": 18,
+              "label": "18 auf 3 verteilen",
+              "cue": 0
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 1,
+              "pool": 15,
+              "label": "18 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 2,
+              "pool": 12,
+              "label": "18 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 3,
+              "pool": 9,
+              "label": "18 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 4,
+              "pool": 6,
+              "label": "18 auf 3 verteilen",
+              "cue": 2
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 5,
+              "pool": 3,
+              "label": "18 auf 3 verteilen",
+              "cue": 2
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 6,
+              "pool": 0,
+              "label": "18 auf 3 verteilen",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "groups",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-quot",
+              "question": "Wie viele bekommt jede Gruppe?",
+              "answerKind": "number",
+              "expected": 6,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "15",
+        "speech": [
+          "15 wäre 18 minus 3. Wir verteilen aber gerecht."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "groups",
+              "part": 0,
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "groups",
+              "part": 0,
+              "color": "yellow",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-quot",
+              "question": "Wie viele bekommt jede Gruppe?",
+              "answerKind": "number",
+              "expected": 6,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "6",
+        "speech": [
+          "Richtig, 6!"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "18 ÷ 3 = 6"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Geschafft",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "unbekanntes Rechenbeispiel 34+27",
+    "turns": [
+      {
+        "child": "34 + 27",
+        "speech": [
+          "Wir legen 34 und 27 mit Zehnerstangen und Einern.",
+          "Zuerst die Zehner zusammen, dann die Einer.",
+          "Wie viel ist 34 plus 27?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Zehner und Einer",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "34 + 27 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "a",
+              "content": {
+                "kind": "tens",
+                "tens": 3,
+                "ones": 4,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "content": {
+                "kind": "tens",
+                "tens": 2,
+                "ones": 7,
+                "color": "orange"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "a",
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "b",
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-sum",
+              "question": "Wie viel ist 34 + 27?",
+              "answerKind": "number",
+              "expected": 61,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "51",
+        "speech": [
+          "Schau auf die Zehnerstangen. Zähl die Zehner noch einmal."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "a",
+              "color": "yellow",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "b",
+              "color": "yellow",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-sum",
+              "question": "Wie viel ist 34 + 27?",
+              "answerKind": "number",
+              "expected": 61,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "61",
+        "speech": [
+          "Richtig, 61!"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "34 + 27 = 61"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Geschafft",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "unbekanntes Rechenbeispiel 17÷3 mit Rest",
+    "turns": [
+      {
+        "child": "17 ÷ 3",
+        "speech": [
+          "17 geteilt durch 3 heißt: 17 gerecht auf 3 Gruppen verteilen.",
+          "Reihum bekommt jede Gruppe eins.",
+          "2 bleiben übrig.",
+          "Wie viele bekommt jede Gruppe?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Gerecht verteilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "17 ÷ 3 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 0,
+              "pool": 17,
+              "label": "17 auf 3 verteilen",
+              "cue": 0
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 1,
+              "pool": 14,
+              "label": "17 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 2,
+              "pool": 11,
+              "label": "17 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 3,
+              "pool": 8,
+              "label": "17 auf 3 verteilen",
+              "cue": 1
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 4,
+              "pool": 5,
+              "label": "17 auf 3 verteilen",
+              "cue": 2
+            },
+            {
+              "type": "group",
+              "id": "groups",
+              "groups": 3,
+              "perGroup": 5,
+              "pool": 2,
+              "label": "17 auf 3 verteilen",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "groups",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-quot",
+              "question": "Wie viele bekommt jede Gruppe?",
+              "answerKind": "number",
+              "expected": 5,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "5",
+        "speech": [
+          "Richtig, 5!",
+          "2 bleiben übrig, das ist der Rest."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "text",
+                "text": "17 ÷ 3 = 5 Rest 2"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Geschafft",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "falsch getrennte Silbe",
+    "turns": [
+      {
+        "child": "Wie trennt man Tomate?",
+        "speech": [
+          "Wir trennen „Tomate“ in Silben.",
+          "Sprich langsam und klatsch bei jeder Silbe."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Silben klatschen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "word",
+              "content": {
+                "kind": "wordCard",
+                "text": "Tomate"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-syl",
+              "question": "Wie trennst du „Tomate“?",
+              "answerKind": "syllables",
+              "expected": [
+                "To",
+                "ma",
+                "te"
+              ],
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Tom-a-te",
+        "speech": [
+          "Bei „Tom“ ist die Grenze verrutscht.",
+          "Wir sprechen langsam: To – ma – te.",
+          "So ist es richtig: To – ma – te.",
+          "Wie viele Silben hat „Tomate“?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Silbengrenzen prüfen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "child",
+              "content": {
+                "kind": "syllables",
+                "parts": [
+                  "Tom",
+                  "a",
+                  "te"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "child",
+              "part": 0,
+              "color": "red",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "child",
+              "part": 1,
+              "color": "red",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "child",
+              "part": 0,
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "right",
+              "content": {
+                "kind": "syllables",
+                "parts": [
+                  "To",
+                  "ma",
+                  "te"
+                ]
+              },
+              "slot": "work",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "right",
+              "part": 0,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "right",
+              "part": 1,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "arrow",
+              "from": "child",
+              "to": "right",
+              "fromPart": 0,
+              "toPart": 0,
+              "label": "richtig",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-count",
+              "question": "Wie viele Silben hat „Tomate“?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Genau, 3 Silben!"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "right",
+              "part": 0,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "right",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "right",
+              "part": 2,
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Wie wächst eine Pflanze? + Kastanie",
+    "turns": [
+      {
+        "child": "Wie wächst eine Pflanze?",
+        "speech": [
+          "Eine Pflanze beginnt als kleiner Samen.",
+          "In der Erde wächst zuerst eine Wurzel, dann der Keimling.",
+          "Daraus wird eine Pflanze, und später blüht sie.",
+          "Was braucht ein Samen, damit er keimt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Vom Samen zur Pflanze",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "proc",
+              "content": {
+                "kind": "process",
+                "steps": [
+                  "Samen",
+                  "Wurzel",
+                  "Keimling",
+                  "Pflanze",
+                  "Blüte"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "showGraphic",
+              "id": "pic",
+              "mediaId": "sachkunde.pflanze.keimung",
+              "labels": [
+                {
+                  "text": "Samen",
+                  "x": 0.2,
+                  "y": 0.82
+                },
+                {
+                  "text": "Wurzel",
+                  "x": 0.45,
+                  "y": 0.92
+                },
+                {
+                  "text": "Keimling",
+                  "x": 0.7,
+                  "y": 0.35
+                }
+              ],
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "proc",
+              "part": 0,
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 1,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 2,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "proc",
+              "part": 2,
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 3,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 4,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-need",
+              "question": "Was braucht ein Samen zum Keimen?",
+              "answerKind": "choice",
+              "choices": [
+                "Wasser und Wärme",
+                "Nur Dunkelheit",
+                "Zucker"
+              ],
+              "expected": "Wasser und Wärme",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Ist eine Kastanie auch ein Samen?",
+        "speech": [
+          "Gute Frage! Die braune Kastanie ist ein Samen.",
+          "Bei der Rosskastanie steckt sie in einer stacheligen Hülle, das ist die Frucht. Aus dem Samen kann ein neuer Baum keimen.",
+          "Wollen wir mit unserer Pflanze weitermachen?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "showGraphic",
+              "id": "kastanie",
+              "mediaId": "sachkunde.baum.rosskastanie",
+              "labels": [
+                {
+                  "text": "Samen",
+                  "x": 0.55,
+                  "y": 0.55
+                },
+                {
+                  "text": "Fruchthülle",
+                  "x": 0.2,
+                  "y": 0.2
+                }
+              ],
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "kcard",
+              "content": {
+                "kind": "wordCard",
+                "text": "Kastanie",
+                "note": "Samen der Rosskastanie"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "arrow",
+              "from": "kcard",
+              "to": "proc",
+              "toPart": 0,
+              "label": "ist ein Samen",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "kastanie",
+              "part": 0,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-resume",
+              "question": "Weiter mit der Pflanze?",
+              "answerKind": "yesNo",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "true",
+        "speech": [
+          "Gut, weiter mit unserer Pflanze."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "proc",
+              "part": 0,
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-need",
+              "question": "Was braucht ein Samen zum Keimen?",
+              "answerKind": "choice",
+              "choices": [
+                "Wasser und Wärme",
+                "Nur Dunkelheit",
+                "Zucker"
+              ],
+              "expected": "Wasser und Wärme",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "nur Wasser",
+        "speech": [
+          "Wasser stimmt. Was gibt dem Samen im Frühling noch den richtigen Start?",
+          "Was braucht er also?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "pic",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-need",
+              "question": "Was braucht ein Samen zum Keimen?",
+              "answerKind": "choice",
+              "choices": [
+                "Wasser und Wärme",
+                "Nur Dunkelheit",
+                "Zucker"
+              ],
+              "expected": "Wasser und Wärme",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Wasser und Wärme",
+        "speech": [
+          "Ja! Die meisten Samen brauchen Wasser, Luft und eine passende Temperatur.",
+          "Was kommt zuerst aus dem Samen heraus?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Keimen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "need",
+              "content": {
+                "kind": "text",
+                "text": "Wasser + Wärme + Luft"
+              },
+              "slot": "side",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "need",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "proc",
+              "part": 1,
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-first",
+              "question": "Was wächst zuerst?",
+              "answerKind": "choice",
+              "choices": [
+                "Die Wurzel",
+                "Die Blüte"
+              ],
+              "expected": "Die Wurzel",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Die Wurzel",
+        "speech": [
+          "Genau, zuerst die Wurzel. Sie hält die Pflanze fest und holt Wasser.",
+          "Aus der Blüte entsteht später etwas Wichtiges. Was?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-6",
+          "seq": 6,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Blüte und Frucht",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "proc",
+              "part": 4,
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-fruit",
+              "question": "Was entsteht aus der Blüte?",
+              "answerKind": "choice",
+              "choices": [
+                "Frucht mit Samen",
+                "Ein Stein"
+              ],
+              "expected": "Frucht mit Samen",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Frucht mit Samen",
+        "speech": [
+          "Richtig! In der Frucht stecken neue Samen. So beginnt alles von vorn."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-7",
+          "seq": 7,
+          "actions": [
+            {
+              "type": "arrow",
+              "from": "proc",
+              "to": "proc",
+              "fromPart": 4,
+              "toPart": 0,
+              "label": "neue Samen",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "proc",
+              "part": 0,
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Welche Bäume tragen Früchte? (unklar → Alltag → Botanik)",
+    "turns": [
+      {
+        "child": "Welche Bäume tragen Früchte?",
+        "speech": [
+          "Gute Frage! Das Wort Frucht hat zwei Bedeutungen.",
+          "Im Alltag meinen wir Obst, das man essen kann.",
+          "Pflanzenforscher nennen alles Frucht, was aus einer Blüte mit Samen wird.",
+          "Was meinst du?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Was ist eine Frucht?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "frucht",
+              "content": {
+                "kind": "wordCard",
+                "text": "Frucht",
+                "note": "zwei Bedeutungen"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "obst",
+              "content": {
+                "kind": "wordCard",
+                "text": "Alltag",
+                "note": "Obst zum Essen"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "bluete",
+              "content": {
+                "kind": "wordCard",
+                "text": "Forscher",
+                "note": "aus der Blüte, mit Samen"
+              },
+              "slot": "work",
+              "cue": 2
+            },
+            {
+              "type": "arrow",
+              "from": "frucht",
+              "to": "obst",
+              "cue": 1
+            },
+            {
+              "type": "arrow",
+              "from": "frucht",
+              "to": "bluete",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-meaning",
+              "question": "Was meinst du?",
+              "answerKind": "choice",
+              "choices": [
+                "Obst zum Essen",
+                "Wie Forscher"
+              ],
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "weiß nicht",
+        "speech": [
+          "Ich bin nicht sicher, was du meinst.",
+          "Meinst du Obst zum Essen, oder wie Forscher es meinen?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "pointAt",
+              "target": "frucht",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-meaning",
+              "question": "Was meinst du?",
+              "answerKind": "choice",
+              "choices": [
+                "Obst zum Essen",
+                "Wie Forscher"
+              ],
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Obst zum Essen",
+        "speech": [
+          "Obstbäume sind zum Beispiel Apfel, Birne, Kirsche, Marille und Zwetschke.",
+          "Übrigens: Für Forscher tragen auch Eiche und Ahorn Früchte, nur essen wir sie nicht.",
+          "Willst du wissen, warum?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Obstbäume",
+              "clear": true,
+              "keep": [
+                "frucht"
+              ],
+              "cue": 0
+            },
+            {
+              "type": "showGraphic",
+              "id": "baum",
+              "mediaId": "sachkunde.baum.apfelbaum",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "obst",
+              "content": {
+                "kind": "text",
+                "text": "Apfel, Birne, Kirsche, Marille"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "note",
+              "content": {
+                "kind": "wordCard",
+                "text": "Zwetschke",
+                "note": "auch ein Obstbaum"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "hint",
+              "content": {
+                "kind": "wordCard",
+                "text": "Eichel",
+                "note": "Frucht, aber kein Obst"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-why",
+              "question": "Willst du wissen, warum?",
+              "answerKind": "yesNo",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "true",
+        "speech": [
+          "Für Forscher ist eine Frucht das, was aus der Blüte wird und die Samen umhüllt.",
+          "Darum tragen alle Laubbäume Früchte: der Apfelbaum, aber auch Eiche, Ahorn und Kastanie.",
+          "Nadelbäume sind anders: Sie haben Zapfen.",
+          "Hat ein Nadelbaum echte Früchte?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Frucht wie Forscher",
+              "clear": true,
+              "keep": [
+                "frucht"
+              ],
+              "cue": 0
+            },
+            {
+              "type": "showGraphic",
+              "id": "bluete",
+              "mediaId": "sachkunde.baum.bluete_frucht",
+              "labels": [
+                {
+                  "text": "Blüte",
+                  "x": 0.15,
+                  "y": 0.2
+                },
+                {
+                  "text": "Frucht",
+                  "x": 0.8,
+                  "y": 0.2
+                }
+              ],
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "obst",
+              "content": {
+                "kind": "text",
+                "text": "Apfel, Eichel, Ahorn, Kastanie"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "showGraphic",
+              "id": "nadel",
+              "mediaId": "sachkunde.baum.nadelbaum_zapfen",
+              "labels": [
+                {
+                  "text": "Zapfen",
+                  "x": 0.62,
+                  "y": 0.6
+                }
+              ],
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-conifer",
+              "question": "Hat ein Nadelbaum echte Früchte?",
+              "answerKind": "yesNo",
+              "expected": false,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "false",
+        "speech": [
+          "Richtig! Nadelbäume haben Zapfen. Ihre Samen liegen frei an den Schuppen, ohne Frucht."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "nadel",
+              "color": "green",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: schriftlich 347 + 285",
+    "turns": [
+      {
+        "child": "347 + 285",
+        "speech": [
+          "Wir rechnen 347 plus 285 schriftlich.",
+          "Wir schreiben die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner.",
+          "Wir beginnen hinten bei den Einern.",
+          "Bei den Einer: Was ist 7 + 5?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich plus",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "347 + 285 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "result": "__?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 7 + 5?",
+              "answerKind": "number",
+              "expected": 12,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "12",
+        "speech": [
+          "Passt genau, 12!",
+          "Wir schreiben 2 und merken uns 1 bei den Zehner.",
+          "Bei den Zehner: Was ist 4 + 8 + 1 (mit der Merkzahl)?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Jetzt die Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "_1_",
+                "result": "_?2"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 4 + 8 + 1?",
+              "answerKind": "number",
+              "expected": 13,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "12",
+        "speech": [
+          "Fast! Denk an die Merkzahl 1 bei den Zehner."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "orange",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 4 + 8 + 1?",
+              "answerKind": "number",
+              "expected": 13,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "13",
+        "speech": [
+          "Passt genau, 13!",
+          "Wir schreiben 3 und merken uns 1 bei den Hunderter.",
+          "Bei den Hunderter: Was ist 3 + 2 + 1 (mit der Merkzahl)?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Jetzt die Hunderter",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "11_",
+                "result": "?32"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 2,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Was ist 3 + 2 + 1?",
+              "answerKind": "number",
+              "expected": 6,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "6",
+        "speech": [
+          "Passt genau, 6!",
+          "Wir schreiben 6.",
+          "Fertig! 347 plus 285 ist 632.",
+          "Probe: 632 minus 285 muss wieder 347 ergeben."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "347",
+                  "285"
+                ],
+                "op": "+",
+                "carry": "11_",
+                "result": "632"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "347 + 285 = 632"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Probe"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: schriftlich 702 − 358 (Ergänzen)",
+    "turns": [
+      {
+        "child": "702 - 358",
+        "speech": [
+          "Wir rechnen 702 minus 358 schriftlich.",
+          "Wir schreiben die Zahlen genau untereinander: Einer unter Einer, Zehner unter Zehner.",
+          "Wir beginnen hinten bei den Einern.",
+          "Bei den Einer ergänzen wir: Von 8 auf 12 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich minus",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "702 − 358 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "result": "__?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 8 auf 12?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Passt genau, 4!",
+          "Wir schreiben 4 und merken uns 1 – die kommt unten bei den Zehner dazu.",
+          "Bei den Zehner ergänzen wir: Von 6 auf 10 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Jetzt die Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "_1_",
+                "result": "_?4"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 6 auf 10?",
+              "answerKind": "number",
+              "expected": 4,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "4",
+        "speech": [
+          "Passt genau, 4!",
+          "Wir schreiben 4 und merken uns 1 – die kommt unten bei den Hunderter dazu.",
+          "Bei den Hunderter ergänzen wir: Von 4 auf 7 – wie viel fehlt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Jetzt die Hunderter",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "11_",
+                "result": "?44"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 2,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Von 4 auf 7?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Passt genau, 3!",
+          "Wir schreiben 3.",
+          "Fertig! 702 minus 358 ist 344.",
+          "Probe: 344 plus 358 muss wieder 702 ergeben."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "702",
+                  "358"
+                ],
+                "op": "−",
+                "carry": "11_",
+                "result": "344"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "702 − 358 = 344"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Probe"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: 852 : 4",
+    "turns": [
+      {
+        "child": "852 : 4",
+        "speech": [
+          "Wir teilen 852 durch 4 schriftlich.",
+          "Wir beginnen vorne bei der größten Stelle.",
+          "Wie oft passt 4 in 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 4,
+              "title": "Schriftlich teilen",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "col",
+              "content": {
+                "kind": "column",
+                "rows": [
+                  "852"
+                ]
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 2,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 8?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Richtig, 2-mal!",
+          "2 mal 4 ist 8. Von 8 auf 8 fehlen 0 – das ist der Rest.",
+          "Jetzt holen wir die 5 von den Zehner herunter: Das sind 5.",
+          "Wie oft passt 4 in 5?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 4,
+              "title": "Nächste Stelle: Zehner",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 2?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Rest 0, dazu die 5 → 5"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 1,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 1,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 5?",
+              "answerKind": "number",
+              "expected": 1,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "3 mal 4 ist 12 – das ist mehr als 5. Es passt weniger oft."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Tipp: 4er-Reihe"
+              },
+              "slot": "side",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 5?",
+              "answerKind": "number",
+              "expected": 1,
+              "cue": 0
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "1",
+        "speech": [
+          "Richtig, 1-mal!",
+          "1 mal 4 ist 4. Von 4 auf 5 fehlen 1 – das ist der Rest.",
+          "Jetzt holen wir die 2 von den Einer herunter: Das sind 12.",
+          "Wie oft passt 4 in 12?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 4,
+              "title": "Nächste Stelle: Einer",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 21?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Rest 1, dazu die 2 → 12"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "col",
+              "part": 0,
+              "color": "yellow",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "col",
+              "part": 0,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-col",
+              "question": "Wie oft passt 4 in 12?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Richtig, 3-mal!",
+          "3 mal 4 ist 12. Von 12 auf 12 fehlen 0 – das ist der Rest.",
+          "Fertig! 852 durch 4 ist 213.",
+          "Probe: 213 mal 4 ergibt wieder 852."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-5",
+          "seq": 5,
+          "actions": [
+            {
+              "type": "step",
+              "index": 4,
+              "total": 4,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "852 : 4 = 213"
+              },
+              "slot": "title",
+              "cue": 2
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "write",
+              "id": "rest",
+              "content": {
+                "kind": "text",
+                "text": "Probe: 213 · 4 = 852"
+              },
+              "slot": "side",
+              "cue": 3
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Merkhilfe 7 × 8",
+    "turns": [
+      {
+        "child": "Wie merke ich mir 7 mal 8?",
+        "speech": [
+          "7 mal 8 – dafür gibt es einen Trick.",
+          "Mal 8 heißt dreimal verdoppeln – oder mal 10 und zweimal weg.",
+          "Die Anker 1-mal, 2-mal, 5-mal und 10-mal kennst du sicher. Von dort aus rechnen wir weiter.",
+          "Was ist 5 · 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Vom Anker aus: 5 · 8 + 2 · 8",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "7 × 8 = ?"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "reihe",
+              "content": {
+                "kind": "timesRow",
+                "factor": 8,
+                "mark": 7,
+                "hide": true
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "reihe",
+              "part": 4,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "pointAt",
+              "target": "reihe",
+              "part": 4,
+              "cue": 3
+            },
+            {
+              "type": "ask",
+              "id": "q-anker",
+              "question": "Was ist 5 · 8?",
+              "answerKind": "number",
+              "expected": 40,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "40",
+        "speech": [
+          "Genau, 5 mal 8 ist 40.",
+          "Im Punktefeld siehst du: 7 Reihen sind 5 Reihen und 2 Reihen.",
+          "Jetzt noch 2 · 8 dazu. Was ist 2 · 8?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "2 · 8 dazu",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "feld",
+              "content": {
+                "kind": "array",
+                "rows": 7,
+                "cols": 8,
+                "split": 5,
+                "color": "blue"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "teil",
+              "content": {
+                "kind": "math",
+                "text": "5 · 8 = 40"
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "teil",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-rest",
+              "question": "Was ist 2 · 8?",
+              "answerKind": "number",
+              "expected": 16,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "16",
+        "speech": [
+          "Super, 2 mal 8 ist 16.",
+          "Jetzt 40 + 16. Wie viel ist das?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Zusammenrechnen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "teil",
+              "content": {
+                "kind": "math",
+                "text": "40 + 16 = ?"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-ganz",
+              "question": "Was ist 40 + 16?",
+              "answerKind": "number",
+              "expected": 56,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "56",
+        "speech": [
+          "Richtig: 7 mal 8 ist 56!",
+          "Merkspruch: 5, 6, 7, 8: 56 ist 7 mal 8.",
+          "Und die Tauschaufgabe 8 mal 7 ist genauso viel."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-4",
+          "seq": 4,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "7 × 8 = 56"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "reihe",
+              "content": {
+                "kind": "timesRow",
+                "factor": 8,
+                "mark": 7
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "reihe",
+              "part": 6,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "merk",
+              "content": {
+                "kind": "text",
+                "text": "5, 6, 7, 8: 56 ist 7 mal 8."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Adjektiv finden",
+    "turns": [
+      {
+        "child": "Finde das Adjektiv: Der kleine Hund bellt.",
+        "speech": [
+          "Wir suchen das Adjektiv in diesem Satz.",
+          "Frag dich: Wie ist etwas?",
+          "Welches Wort ist ein Adjektiv?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Wo ist das Adjektiv?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "kleine",
+                  "Hund",
+                  "bellt"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "frage",
+              "content": {
+                "kind": "wordCard",
+                "text": "Wie ist etwas?",
+                "note": "Wiewort"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-wort",
+              "question": "Welches Wort ist ein Adjektiv?",
+              "answerKind": "free",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "bellt",
+        "speech": [
+          "„bellt“ ist ein Verb – es sagt, was jemand tut.",
+          "Frag noch einmal: Wie ist etwas?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 3,
+              "color": "red",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-wort",
+              "question": "Welches Wort ist ein Adjektiv?",
+              "answerKind": "free",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "kleine",
+        "speech": [
+          "Richtig, „kleine“ ist ein Adjektiv!",
+          "Steigern: groß, größer, am größten."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "kleine",
+                  "Hund",
+                  "bellt"
+                ],
+                "tags": [
+                  "none",
+                  "adjektiv",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Steigern: groß, größer, am größten."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Subjekt finden",
+    "turns": [
+      {
+        "child": "Finde das Subjekt: Der Hund bellt laut.",
+        "speech": [
+          "Wir suchen das Subjekt, den Satzgegenstand.",
+          "Frag mit dem Tunwort: Wer oder was bellt?",
+          "Welche Wörter sind das Subjekt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Wo ist das Subjekt?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "frage",
+              "content": {
+                "kind": "wordCard",
+                "text": "Wer oder was tut etwas?",
+                "note": "Satzgegenstand"
+              },
+              "slot": "side",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-glied",
+              "question": "Was ist das Subjekt?",
+              "answerKind": "free",
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "laut",
+        "speech": [
+          "Das ist nicht ganz das Subjekt.",
+          "Das Tunwort ist schon rot markiert. Frag: Wer oder was bellt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Mit der Frage suchen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "none",
+                  "none",
+                  "praedikat",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-glied",
+              "question": "Was ist das Subjekt?",
+              "answerKind": "free",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "der Hund",
+        "speech": [
+          "Richtig! „Der Hund“ ist das Subjekt.",
+          "Wer-oder-was-Frage stellen."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Geschafft",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "satz",
+              "content": {
+                "kind": "words",
+                "parts": [
+                  "Der",
+                  "Hund",
+                  "bellt",
+                  "laut"
+                ],
+                "tags": [
+                  "subjekt",
+                  "subjekt",
+                  "none",
+                  "none"
+                ]
+              },
+              "slot": "work",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 0,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "satz",
+              "part": 1,
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "probe",
+              "content": {
+                "kind": "text",
+                "text": "Wer-oder-was-Frage stellen."
+              },
+              "slot": "side",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  },
+  {
+    "case": "Tafel: Sachaufgabe nachfragen",
+    "turns": [
+      {
+        "child": "Im Bus sitzen 12 Kinder, 4 steigen aus.",
+        "speech": [
+          "Ich höre die Zahlen 12 und 4. Was passiert in der Geschichte?",
+          "Kommt etwas dazu, geht etwas weg, sind es gleiche Gruppen oder wird verteilt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 1,
+              "title": "Was passiert?",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "zahlen",
+              "content": {
+                "kind": "math",
+                "text": "12 _ 4"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "ask",
+              "id": "q-art",
+              "question": "Was passiert in der Geschichte?",
+              "answerKind": "choice",
+              "choices": [
+                "Es kommt dazu",
+                "Es geht weg",
+                "Gleiche Gruppen",
+                "Verteilen"
+              ],
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "Es geht weg",
+        "speech": [
+          "Es geht etwas weg – also rechnen wir minus.",
+          "Minus heißt wegnehmen. Hier liegen 12.",
+          "Wir nehmen 4 weg.",
+          "Wie viele bleiben übrig?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 2,
+              "title": "Wegnehmen",
+              "clear": true,
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "12 − 4 = ?"
+              },
+              "slot": "title",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "a",
+              "content": {
+                "kind": "tens",
+                "tens": 1,
+                "ones": 2,
+                "color": "blue"
+              },
+              "slot": "work",
+              "cue": 1
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "content": {
+                "kind": "dots",
+                "count": 4,
+                "color": "red"
+              },
+              "slot": "side",
+              "cue": 2
+            },
+            {
+              "type": "arrow",
+              "from": "a",
+              "to": "b",
+              "label": "4 weg",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-diff",
+              "question": "Wie viele bleiben übrig?",
+              "answerKind": "number",
+              "expected": 8,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false
+      },
+      {
+        "child": "8",
+        "speech": [
+          "Richtig, 8!"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "off-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "content": {
+                "kind": "math",
+                "text": "12 − 4 = 8"
+              },
+              "slot": "title",
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "eq",
+              "color": "green",
+              "cue": 0
+            },
+            {
+              "type": "step",
+              "index": 2,
+              "total": 2,
+              "title": "Geschafft",
+              "cue": 0
+            }
+          ]
+        },
+        "finished": true
+      }
+    ]
+  }
+]

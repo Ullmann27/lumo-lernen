@@ -8,6 +8,7 @@ import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 import 'learning_workshop_catalog.dart';
+import 'lumo_syllable_magic_demo.dart';
 
 // ════════════════════════════════════════════════════════════════════════
 // A07 – Silben bauen als geführter, sanft animierter Lernablauf
@@ -51,6 +52,11 @@ enum SyllableFeedbackKind {
 @immutable
 class SyllableFeedback {
   const SyllableFeedback(this.kind, this.message, this.wrongSlots);
+
+  /// Die erste Stelle (0-basiert), an der die Reihe vom Wort abweicht; dort
+  /// zeigt die Werkstatt den Fehler, die übrigen Stellen bleiben ruhig.
+  int? get firstWrong =>
+      wrongSlots.isEmpty ? null : wrongSlots.reduce((a, b) => a < b ? a : b);
   final SyllableFeedbackKind kind;
   final String message;
 
@@ -124,10 +130,13 @@ class SyllableTask {
       );
     }
     if (placed.first == syllables.first) {
+      final first = wrong.reduce((a, b) => a < b ? a : b);
       return SyllableFeedback(
         SyllableFeedbackKind.orderAfterStart,
-        'Der Anfang „${syllables.first}“ passt. Lies weiter: „$read“. '
-        'Sprich $word langsam und hör, was nach „${syllables.first}“ kommt. '
+        'Lies deine Reihe: „$read“. Bis Stelle $first passt alles. '
+        'An Stelle ${first + 1} ist es zum '
+        'ersten Mal vertauscht: Dort liegt „${placed[first]}“. '
+        'Sprich $word langsam und hör, was nach „${syllables[first - 1]}“ kommt. '
         'Tippe ein Stück an, um es zurückzulegen.',
         wrong,
       );
@@ -352,8 +361,17 @@ class WorkshopSyllableFlow extends StatefulWidget {
     this.enabled = true,
     this.reduceMotion = false,
     this.onTaskCompleted,
+    this.onReadInstruction,
+    this.onStopInstruction,
   });
 
+  // Exact original-fox clip. No exercise word or solution belongs in the
+  // instruction audio, including during the independent transfer.
+  static const instruction =
+      'Sprich das Wort auf der Tafel langsam. Klatsche einmal für jede Silbe.';
+
+  final VoidCallback? onReadInstruction;
+  final VoidCallback? onStopInstruction;
   final List<SyllableTask> tasks;
   final bool enabled;
   final bool reduceMotion;
@@ -370,6 +388,12 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
     onTaskCompleted: (task) => widget.onTaskCompleted?.call(task),
   );
   Timer? _timer;
+
+  /// Zweiter Weg nach einem Fehler: Mitklatschen. Jeder Klatscher zeigt das
+  /// nächste Sprechstück. Reine Hilfe, ändert keine Wertung.
+  bool _clapOpen = false;
+  int _claps = 0;
+  Object? _clapWord;
 
   /// Einführung: Wort und Bausteine stehen nach ≤ 0,8 s.
   static const introDuration = Duration(milliseconds: 800);
@@ -443,6 +467,7 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
 
   void restart() {
     _timer?.cancel();
+    widget.onStopInstruction?.call();
     controller.restart();
   }
 
@@ -459,9 +484,20 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
     final hints = task.hints(example);
     final feedback = c.feedback;
     final solved = c.solved;
-    final wrongSlots =
-        feedback?.correct == false ? feedback!.wrongSlots : const <int>{};
-    final hasPicture = LumoTaskObjectArt.assetForName(task.word) != null;
+    // Only while the checked row is unchanged: after a piece is taken back
+    // the old slot index may already hold the right piece.
+    final firstWrong =
+        c.phase == SyllablePhase.feedback && feedback?.correct == false
+            ? feedback!.firstWrong
+            : null;
+    if (_clapWord != revealKey) {
+      _clapWord = revealKey;
+      _clapOpen = false;
+      _claps = 0;
+    }
+    final showExample = !task.transfer || c.hintLevel > 0;
+    final hasPicture = (!task.transfer || solved) &&
+        LumoTaskObjectArt.assetForName(task.word) != null;
 
     Widget tile(int syllable,
             {required String key,
@@ -505,6 +541,31 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
               'Tippe die Sprechstücke in der richtigen Reihenfolge an oder '
               'ziehe sie in die Wortzeile. Sprich jedes Stück leise mit.',
               style: _body),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              const Tooltip(
+                message: 'Klatsche für jedes Sprechstück',
+                child: Icon(Icons.back_hand_rounded,
+                    key: ValueKey('syllable-clap-cue'), color: _gold),
+              ),
+              const Tooltip(
+                message: 'Tippe die Stücke an',
+                child: Icon(Icons.touch_app_rounded,
+                    key: ValueKey('syllable-tap-cue'), color: _violet),
+              ),
+              if (widget.onReadInstruction != null)
+                IconButton(
+                  key: const ValueKey('syllable-read-instruction'),
+                  tooltip: 'Anleitung anhören',
+                  icon: const Icon(Icons.volume_up_rounded),
+                  color: _ink,
+                  onPressed: enabled ? widget.onReadInstruction : null,
+                ),
+            ],
+          ),
           const SizedBox(height: 12),
           if (hasPicture)
             LumoTaskReveal(
@@ -516,6 +577,13 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                     size: 96,
                     semanticLabel: 'Bild: ${task.word}'),
               ),
+            ),
+          if (enabled && showExample)
+            LumoSyllableMagicDemo(
+              key: ValueKey(('syllable-demo', revealKey)),
+              word: example.word,
+              parts: example.syllables,
+              reduced: reduced,
             ),
           // Wortzeile: gelegte Silben mit Silbenbögen; Ziel für Ziehen.
           DragTarget<int>(
@@ -561,10 +629,15 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                                     'antippen zum Zurücklegen',
                                 accent: solved
                                     ? _gold
-                                    : wrongSlots.contains(slot)
+                                    : firstWrong == slot
                                         ? _retry
                                         : _violet,
                                 onTap: () => c.remove(c.placed[slot])),
+                            if (firstWrong == slot)
+                              Text('↑ hier zuerst',
+                                  key: ValueKey('syllable-first-wrong-$slot'),
+                                  style: _strong.copyWith(
+                                      fontSize: 13, color: _retry)),
                             if (solved || c.hintLevel >= 2)
                               _SyllableArc(
                                   key: ValueKey('syllable-arc-$slot'),
@@ -659,6 +732,18 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
               ),
             ),
           ],
+          if (_clapOpen && !solved) ...[
+            const SizedBox(height: 10),
+            _ClapPanel(
+              key: const ValueKey('syllable-clap-panel'),
+              syllables: task.syllables,
+              claps: _claps,
+              reduced: reduced,
+              onClap: _claps < task.syllables.length
+                  ? () => setState(() => _claps++)
+                  : null,
+            ),
+          ],
           if (c.hintLevel > 0 && !solved) ...[
             const SizedBox(height: 10),
             for (var level = 1; level <= c.hintLevel; level++)
@@ -695,12 +780,31 @@ class WorkshopSyllableFlowState extends State<WorkshopSyllableFlow> {
                           ? 'Noch eine Hilfe'
                           : 'Alle Hilfen offen'),
                 ),
+              if (!solved && feedback?.correct == false && !_clapOpen)
+                OutlinedButton.icon(
+                  key: const ValueKey('syllable-clap'),
+                  style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48), foregroundColor: _ink),
+                  onPressed: enabled
+                      ? () => setState(() {
+                            _clapOpen = true;
+                            _claps = 0;
+                          })
+                      : null,
+                  icon: const Icon(Icons.back_hand_rounded),
+                  label: const Text('Mitklatschen'),
+                ),
               if (c.phase == SyllablePhase.complete && !c.isLast)
                 FilledButton.icon(
                   key: const ValueKey('syllable-next'),
                   style:
                       FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                  onPressed: enabled ? c.next : null,
+                  onPressed: enabled
+                      ? () {
+                          widget.onStopInstruction?.call();
+                          c.next();
+                        }
+                      : null,
                   icon: const Icon(Icons.arrow_forward_rounded),
                   label: const Text('Nächstes Wort'),
                 ),
@@ -853,4 +957,93 @@ class _Message extends StatelessWidget {
           child: Text(text, style: _strong.copyWith(fontSize: 17)),
         ),
       );
+}
+
+/// Mitklatschen: ein großer Klatsch-Knopf, je Klatscher leuchtet ein
+/// Silbenbogen auf und das Sprechstück erscheint in Sprechreihenfolge.
+class _ClapPanel extends StatelessWidget {
+  const _ClapPanel(
+      {super.key,
+      required this.syllables,
+      required this.claps,
+      required this.reduced,
+      required this.onClap});
+
+  final List<String> syllables;
+  final int claps;
+  final bool reduced;
+  final VoidCallback? onClap;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = claps >= syllables.length;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0x2238BDF8),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _violet.withValues(alpha: .6)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text(
+          done
+              ? '${syllables.length} Klatscher. Lege die Stücke jetzt in dieser Reihenfolge.'
+              : 'Sprich das Wort langsam und klatsche bei jedem Sprechstück.',
+          textAlign: TextAlign.center,
+          style: _strong.copyWith(fontSize: 15),
+        ),
+        const SizedBox(height: 10),
+        Semantics(
+          liveRegion: true,
+          label: claps == 0
+              ? 'Noch kein Klatscher'
+              : 'Geklatscht: ${syllables.take(claps).join(', ')}',
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < syllables.length; i++)
+                AnimatedContainer(
+                  key: ValueKey('syllable-clap-beat-$i'),
+                  duration: reduced
+                      ? Duration.zero
+                      : const Duration(milliseconds: 220),
+                  constraints:
+                      const BoxConstraints(minWidth: 56, minHeight: 48),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: i < claps
+                        ? _gold.withValues(alpha: .9)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: i < claps ? _gold : _violet),
+                  ),
+                  child: ExcludeSemantics(
+                    child: Center(
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: Text(i < claps ? syllables[i] : '·',
+                          style: _strong.copyWith(
+                              fontSize: 18,
+                              color:
+                                  i < claps ? const Color(0xFF1A1033) : _ink)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          key: const ValueKey('syllable-clap-beat'),
+          style: FilledButton.styleFrom(minimumSize: const Size(160, 56)),
+          onPressed: onClap,
+          icon: const Icon(Icons.back_hand_rounded),
+          label: Text(done ? 'Fertig geklatscht' : 'Klatsch'),
+        ),
+      ]),
+    );
+  }
 }

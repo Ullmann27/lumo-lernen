@@ -19,7 +19,9 @@ class LumoMusic {
       kIsWeb || !Platform.environment.containsKey('FLUTTER_TEST');
 
   static const String _mutePrefKey = 'lumo_music_muted';
+  static const String _legacyHomePrefKey = 'home_quiet_music_v1';
   static const double _backgroundVolume = 0.12;
+  static const double _studyVolume = 0.06;
   static const double duckedVolume = 0.03;
   static const _assets = {
     LumoMusicTrack.chillLoop: LumoAssetPaths.musicChillLoop,
@@ -28,6 +30,7 @@ class LumoMusic {
   };
 
   Object? _menuOwner;
+  bool _learning = false;
   bool _muted = false;
   bool _muteOverridden = false;
   bool _initialized = false;
@@ -44,8 +47,10 @@ class LumoMusic {
   double _volume = 0.0;
 
   double get targetVolume => switch (LumoVoice.instance.status.value) {
-        VoiceStatus.preparing || VoiceStatus.speaking => duckedVolume,
-        _ => _backgroundVolume,
+        VoiceStatus.preparing ||
+        VoiceStatus.speaking =>
+          _learning ? 0.015 : duckedVolume,
+        _ => _learning ? _studyVolume : _backgroundVolume,
       };
   double get volume => _volume;
   bool get muted => _muted;
@@ -83,7 +88,10 @@ class LumoMusic {
   Future<void> _loadMute() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (!_muteOverridden) _muted = prefs.getBool(_mutePrefKey) ?? false;
+      if (!_muteOverridden) {
+        _muted = prefs.getBool(_mutePrefKey) ??
+            !(prefs.getBool(_legacyHomePrefKey) ?? true);
+      }
     } catch (_) {
       // Keep the current preference if storage is unavailable.
     }
@@ -100,24 +108,29 @@ class LumoMusic {
 
   /// Only the active home shell may withdraw its request. A retired shell
   /// releasing its route must not stop a newer shell's soundtrack.
-  Future<void> setMenuActive(Object owner, bool active) async {
+  Future<void> setMenuActive(Object owner, bool active,
+      {bool learning = false}) async {
     if (active) {
-      if (identical(_menuOwner, owner)) return;
+      if (identical(_menuOwner, owner) && _learning == learning) return;
       _menuOwner = owner;
+      _learning = learning;
       await _request(LumoMusicTrack.chillLoop, loop: true);
     } else if (identical(_menuOwner, owner)) {
       _menuOwner = null;
+      _learning = false;
       await _request(null);
     }
   }
 
   Future<void> play(LumoMusicTrack track, {bool loop = true}) {
     _menuOwner = null;
+    _learning = false;
     return _request(track, loop: loop);
   }
 
   Future<void> stop() {
     _menuOwner = null;
+    _learning = false;
     return _request(null);
   }
 
@@ -160,6 +173,15 @@ class LumoMusic {
     if (_prepared != track || _preparedLoop != loop) {
       await _stopPlayer();
       if (revision != _revision) return;
+      // Music is an accompaniment, not a second Android focus owner that
+      // can interrupt the separate narration player while it is speaking.
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        await player.setAudioContext(AudioContext(
+            android: const AudioContextAndroid(
+          audioFocus: AndroidAudioFocus.none,
+        )));
+        if (revision != _revision) return;
+      }
       await player
           .setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.release);
       if (revision != _revision) return;

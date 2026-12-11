@@ -1,3 +1,4 @@
+import '../help/lumo_help_screen.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,14 +16,18 @@ import '../../core/app_update_service.dart';
 import '../../core/lumo_ai_proxy_client.dart';
 import '../../core/lumo_external_service_policy.dart';
 import '../../core/lumo_error_log.dart';
-import '../../core/lumo_music.dart';
+import '../../core/parent_lock.dart';
 import '../../core/lumo_voice.dart';
+import '../../core/lumo_voice_clips.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/settings_repository.dart';
 import '../../domain/learning/learning_dna_engine.dart';
 import '../learning/learning_dna_card.dart';
+import '../home/widgets/home_music_switch.dart';
 import '../rewards/test_photo_entry_card.dart';
 import '../teacher/teacher_dashboard_screen.dart';
+import '../tests/school/parent_school_tests_card.dart';
+import '../tests/spatial/spatial_cards.dart';
 import 'legacy_learning_data_card.dart';
 import 'native_game_saves_card.dart';
 import 'parent_report_card.dart';
@@ -34,6 +39,12 @@ import 'lumo_privacy_screen.dart';
 import 'discovery_settings_card.dart';
 import '../kart_friends/kart_friends_inbox.dart';
 import 'kart_online_settings_card.dart';
+import 'parent_lock_card.dart';
+import '../../widgets/parent_lock_dialog.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_parent_policy.dart';
+import '../tutoring/lumo_call_parent_sheet.dart';
+import '../tutoring/lumo_call_internal_premium.dart';
+import '../tutoring/lumo_private_adult_call.dart';
 import '../backup/local_backup_card.dart';
 import '../parent_tasks/parent_tasks_editor_card.dart';
 import '../rewards/custom_rewards_card.dart';
@@ -66,7 +77,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
       'KI-Health-Client v4 (root-slash + diagnostics + smoketest)';
 
   late AppSettings _settings = widget.appState.state.settings;
-  late final Future<void> _musicPreference = LumoMusic.instance.init();
   bool _saving = false;
   bool _changingSchoolGrade = false;
   String? _schoolGradeError;
@@ -493,9 +503,33 @@ class _SettingsContentState extends State<_SettingsContentBody> {
     }
   }
 
+  Future<void> _openInternalAiSettings(LumoCallInternalPremium premium) async {
+    if (!await ParentLock.instance.refresh()) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
+          content: Text('Richte zuerst eine Eltern-PIN für den KI-Test ein.'),
+        ));
+      }
+      return;
+    }
+    if (!mounted || !await ParentLockDialog.open(context, action: 'Test öffnen')) {
+      return;
+    }
+    if (!mounted || !await ParentLock.instance.refresh()) return;
+    final owner = await widget.appState.captureLearningProfile();
+    if (!mounted) return;
+    await showLumoCallParentSheet(
+      context,
+      owner.studentId,
+      LumoCallPolicyRepository(internalTest: true),
+      internalPremium: premium,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = widget.appState.state;
+    final internalPremium = LumoCallInternalPremium.forBuild();
     // Same approved night scene as the profile; controls retain a quiet glass surface.
     return LumoSceneBackground(
       scene: LumoScene.profile,
@@ -517,6 +551,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   accent: LumoVisualTokens.white,
                 ),
                 const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const ValueKey('settings-help'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                  ),
+                  onPressed: () => LumoHelpScreen.show(context),
+                  icon: const Icon(Icons.help_rounded),
+                  label: const Text('Hilfe: Erste Schritte'),
+                ),
+                const SizedBox(height: 10),
                 OutlinedButton.icon(
                   key: const ValueKey('settings-intro-replay'),
                   style: OutlinedButton.styleFrom(
@@ -536,6 +580,56 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                   accent: LumoVisualTokens.cyanBright,
                 ),
                 const SizedBox(height: 12),
+                const ParentLockCard(),
+                const SizedBox(height: 18),
+                if (LumoExternalServicePolicy.current.isCandidateLocked) ...[
+                  _SettingsCard(
+                    title: 'Lumo KI',
+                    children: [
+                      const _SwitchRow(
+                        title: 'Online-KI für Kinder',
+                        subtitle: 'In dieser Version aus und gesperrt. '
+                            'Die Offline-Lernhilfe bleibt verfügbar.',
+                        value: false,
+                        onChanged: null,
+                      ),
+                      if (internalPremium != null)
+                        OutlinedButton.icon(
+                          key: const ValueKey('lumo-parent-adult-ai-entry'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                          ),
+                          onPressed: () => _openInternalAiSettings(internalPremium),
+                          icon: const Icon(Icons.science_outlined),
+                          label: const Text('Interner OpenAI-Test für Erwachsene'),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                ],
+                FilledButton.icon(
+                  key: const ValueKey('lumo-call-parent-settings'),
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+                  onPressed: () async {
+                    final owner =
+                        await widget.appState.captureLearningProfile();
+                    if (!context.mounted) return;
+                    final saved = await showLumoCallParentSheet(
+                        context, owner.studentId, LumoCallPolicyRepository(),
+                        accountMessage: lumoCallLocalPreviewBuild
+                            ? null
+                            : lumoCallNoMinutesService);
+                    if (!context.mounted || !saved) return;
+                    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      const SnackBar(content: Text('Elterneinstellungen gespeichert. '
+                          'Es wurden keine Minuten gebucht.')),
+                    );
+                  },
+                  icon: const Icon(Icons.support_agent_rounded),
+                  label: const Text('LUMO anrufen: Freigabe und Zeitlimit'),
+                ),
+                const SizedBox(height: 18),
                 _AppUpdateCard(
                   info: _updateInfo,
                   checking: _checkingUpdate,
@@ -595,6 +689,12 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 ),
                 const SizedBox(height: 12),
                 ParentReportCard(appState: widget.appState),
+                const SizedBox(height: 18),
+                // Schultests: Orientierungsnote, Punkte, Themen und Verlauf.
+                ParentSchoolTestsCard(appState: widget.appState),
+                const SizedBox(height: 18),
+                // Denktests: Profil je Bereich, bewusst ohne IQ-Zahl.
+                ParentThinkingProfileCard(appState: widget.appState),
                 const SizedBox(height: 18),
                 // Phase 6b: Schreibcoach-Uebungsstand (geuebte/schwache Buchstaben,
                 // Diktatwoerter, kurze Lumo-Empfehlung).
@@ -709,18 +809,6 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                 _SettingsCard(
                   title: 'Ton und Stimme',
                   children: [
-                    FutureBuilder<void>(
-                      future: _musicPreference,
-                      builder: (context, _) => _SwitchRow(
-                        title: 'Menümusik',
-                        subtitle: 'Leise Hintergrundmusik auf der Startseite. '
-                            'Bei ausgeschaltetem Ton oder im ruhigen Modus bleibt sie stumm.',
-                        value: !LumoMusic.instance.muted,
-                        onChanged: (enabled) {
-                          setState(() => LumoMusic.instance.muted = !enabled);
-                        },
-                      ),
-                    ),
                     _SwitchRow(
                       title: 'Lumo-Stimme',
                       subtitle: 'Lumo darf Antworten laut sprechen.',
@@ -745,14 +833,16 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       onChanged: (v) => _save(_settings.copyWith(voiceRate: v)),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
+                    if (LumoVoiceClips.website)
+                      const Text('Die deutsche Website-Stimme ist als Offline-Aufnahme verfügbar. „LUMO anrufen“ verwendet keine Ersatz- oder Android-Stimme.')
+                    else const Text(
                         'Lumo Frei: eine helle deutsche Charakterstimme. Die Stimme ist KI-erzeugt. Begrüßung, Lob und Lernaufgaben verwenden dieselbe lokale Stimme; das Sprechtempo gilt auch für die Stimmprobe.',
                         style: TextStyle(fontSize: 12)),
                     const SizedBox(height: 10),
                     _SwitchRow(
                       title: 'Neue Sätze offline vorlesen',
                       subtitle:
-                          'Neue Erklärungen direkt auf diesem Gerät vertonen. Kostenloser Sprachdienst ohne Internet, Mikrofon oder Übertragung an einen Sprachserver. Für das lokale Modell gelten die angezeigten Nutzungsbedingungen. Ohne Freigabe bleiben die mitgelieferten Lernaufnahmen verfügbar.',
+                          'Fehlt eine Aufnahme, darf Lumo Frei in unterstützten Offline-Lernhilfen vorlesen. Diese Einstellung ändert die Fuchsstimme im Anruf nicht.',
                       value: _settings.localVoiceLicenseAccepted,
                       onChanged: _setLocalVoiceLicense,
                     ),
@@ -768,7 +858,13 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                           icon: const Icon(Icons.volume_up_rounded),
                           label: const Text('Stimme testen'),
                         ),
-                        OutlinedButton.icon(
+                        if (LumoVoiceClips.website)
+                          OutlinedButton.icon(
+                            onPressed: _settings.voiceEnabled ? () => LumoVoice.instance.speak('Eine Reihe mit 4 Kugeln. Einmal 4 ist 4.', style: VoiceStyle.explain) : null,
+                            icon: const Icon(Icons.auto_stories_rounded),
+                            label: const Text('Rechenhilfe anhören'),
+                          )
+                        else OutlinedButton.icon(
                           onPressed: _settings.voiceEnabled &&
                                   _settings.localVoiceLicenseAccepted
                               ? () => LumoVoice.instance.speak(
@@ -784,12 +880,13 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
+                    if (!LumoVoiceClips.website) Text(
                         'Aktuelle Stimme: Lumo Frei, lokal. Kein automatischer Wechsel zu Google Gemini oder zur Android-Systemstimme. Die bisherigen Sulafat-Originalaufnahmen bleiben unverändert erhalten.',
                         style: LumoTextStyles.caption
                             .copyWith(color: LumoVisualTokens.muted)),
                     const SizedBox(height: 12),
                     LumoVoiceDiagnosticsCard(serverUrl: _settings.aiProxyUrl),
+                    LumoPrivateAdultCallEntry(appState: widget.appState),
                   ],
                 ),
                 const SizedBox(height: 14),
@@ -822,6 +919,11 @@ class _SettingsContentState extends State<_SettingsContentBody> {
                       value: _settings.soundEnabled,
                       onChanged: (v) =>
                           _save(_settings.copyWith(soundEnabled: v)),
+                    ),
+                    HomeMusicSwitch(
+                      title: 'Leise Hintergrundmusik',
+                      subtitle: 'Für das Hauptmenü und beim Lernen.',
+                      builder: (control) => control,
                     ),
                   ],
                 ),

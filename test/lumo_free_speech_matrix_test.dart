@@ -121,7 +121,29 @@ void main() {
       () {
     expect(scenarios, hasLength(50));
     expect(scenarios.map((row) => row.$3).toSet(), hasLength(50));
-    expect(LumoVoiceClips.freeCount, 178);
+    // 187 base recordings plus the 61 board sentences from principles.json.
+    expect(LumoVoiceClips.freeCount, 187 + 61);
+  });
+  test('Tafel-Erklärungen sind als echte F2-Aufnahmen mit Mundformen verfügbar', () {
+    for (final text in [
+      'Schau auf die Steine über dem Zehner. Welche kannst du zuerst weglegen, damit zehn bleiben?',
+      'Finde die zehn Steine in den ersten beiden Reihen. Tippe danach auf einen Stein in der nächsten Reihe.',
+      'Am Anfang liegen 13 Steine da. 5 sollen weg. Wie viele bleiben übrig?',
+      'Minus heißt wegnehmen. Schau auf die Steine, die du zur Seite legst.',
+      'Zähle beide Gruppen. Sind zusammen wieder 13 Steine da? Schau auch, ob genau 5 auf der Seite liegen.',
+      '3 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?',
+      '4 von 5 Steinen liegen schon auf der Seite. Wie viele sollst du noch wegnehmen?',
+      'Du hast alle 5 Steine weggelegt. Zähle die übrigen Steine.',
+      'Lege einen Stein zur Seite. Behalte im Blick, wie viele du insgesamt wegnehmen sollst.',
+    ]) {
+      final clip = LumoVoiceClips.freeLookup(text)!;
+      final bytes = File('assets/${clip.assetSource}').readAsBytesSync();
+      expect(sha256.convert(bytes).toString(),
+          catalog['clips'][LumoVoiceClips.keyFor(text)]['asset_sha256']);
+      expect(clip.visemes!.length, clip.envelope.length);
+      expect(clip.visemes!.split('').toSet().difference({'X'}).length, greaterThanOrEqualTo(3));
+      expect(clip.visemeAt(clip.duration + const Duration(seconds: 1)), 'rest');
+    }
   });
   for (var i = 0; i < scenarios.length; i++) {
     final (area, occasion, text) = scenarios[i];

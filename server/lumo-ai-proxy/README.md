@@ -37,6 +37,31 @@ node --test test/*.test.js
 
 Die Tests prüfen Modellmigration und Parameter, fehlende Schlüssel, tatsächliche Erreichbarkeit, Fehlerdiagnose, Eingabegrenzen einschließlich unvollständiger TCP-Uploads, Kinderschutz einschließlich deutscher Komposita, Rechnungen, Aufgabenfilter und parallele Aufgabenanfragen. Sie ersetzen keinen echten Render-Aufruf und keinen pädagogischen Unterrichtstest.
 
+## Privater synthetischer Nachhilfe-Pilot vom 6. Dezember 2026
+
+Der Pilot hängt nicht am laufenden Android-Anruf und nicht am öffentlichen
+Proxy. `node src/callSandbox.js` bindet an `127.0.0.1:8791` und benötigt für
+`POST /internal/adult-tutor/turn` einen lokalen Bearer-Testtoken aus
+`LUMO_SYNTHETIC_TOKEN`. Keine Kinder, keine Transkripte, keine Audiodaten und
+keine Identifikatoren. Die fünf erlaubten Eingabefelder sind beispielsweise:
+
+```json
+{"version":1,"exercise":"times_table","factor":5,"stage":"practice","observation":"counted_one_by_one"}
+```
+
+Standardmäßig antwortet der Pilot lokal. Für einen separat freigegebenen
+Test mit ausschließlich synthetischen Eingaben benötigt er
+`LUMO_ADULT_PILOT_WITH_PROVIDER=1` und den Schlüssel
+`LUMO_ADULT_PILOT_OPENAI_API_KEY` im lokalen Prozess. Das optionale
+`LUMO_ADULT_PILOT_LIMIT` begrenzt Provider-Aufrufe pro Prozess (Standard 12,
+zulässig 0–100), auch bei zeitgleichen Anfragen. Es ist kein Euro-Limit
+und springt bei einem Neustart zurück. Der Provider darf nur eine aus drei
+bekannten Strategien wählen. Er liefert weder Erklärtext noch Stimme.
+Fehler und Budgetende fallen auf die lokale Wahl zurück. Für regulären
+Onlinebetrieb fehlt die separate, überprüfte Kinderschutz- und
+Elternfreigabe. Ein echter Provider-Aufruf und eine Hörprüfung auf dem
+Fold7 liegen für diesen Pilot nicht vor.
+
 ## Sulafat-Stimme (Build nach 1925)
 
 Die originale Stimme aus „Stimme testen“ ist **Gemini TTS / Sulafat** und bleibt
@@ -109,3 +134,31 @@ die alten Stimmen. Eine technische Test-APK mit dieser Sperre ist kein fertiges
 app-weites Sprachrelease: Dafür muss `sulafat_manifest.json` vollständig sein
 und jede neue Datei, das Referenzmodell und das Profil verifizieren.
 Niemals nur die Flutter-Stimmprobe als vollständige app-weite Hörprüfung ausgeben.
+
+### Private Probe: mehrstufiger Erwachsenen-Anruf
+
+`src/adultLiveCallProvider.js` stellt eine **explizite**, nicht mit dem
+Standardserver verbundene Komposition bereit. Ein bereits zugelassener,
+privater Starter muss `createVerifiedAdultCallIntegration` mit einem
+vertrauenswürdigen Verifizierer des bereits bestehenden Identitätsdienstes,
+einem separaten Test-Minutenkonto sowie explizitem Modell und Anbieterzugang
+aufrufen. Das Ergebnis ist mit `createLumoServer` kompatibel. Ein API-Schlüssel,
+ein Client-Flag oder ein selbst erfundener Bearer-Wert sind kein Ersatz.
+Der Verifizierer muss für den Testberechtigten aus serverseitigen Daten
+`parentVerified: true`, `adultTesterVerified: true`, `callApproved: true` und
+die zugehörige Konto-ID bestätigen. Das Standardprogramm bleibt unverändert;
+`audience: child` bleibt in dieser Komposition technisch gesperrt.
+
+Nur frei erfundene Testaufgaben und Antworten verwenden.
+Eingabe-Filterschutz, befristete Sitzung, Ausgabefilter und strikte Prüfung
+der Tafel-Cues ergänzen einander; sie sind keine Freigabe für echte Kinderdaten.
+Dem gewählten Sprachmodell werden Text und bis zu drei geprüfte ältere
+Dialogwechsel zugesendet, keine Konto-ID, keine Audiodateien und kein
+unverifizierter Clientkontext. Die App darf Tafel-Cues ausschließlich als
+Daten ausführen. Die Ausgabe hat Segmente und Tafel-Aktionen, aber **keinen
+Ton**; die Original-Fuchsstimme benötigt einen getrennten, autorisierten
+Anbieterweg. Es wird keine Ersatzstimme eingebaut.
+
+Zum Testlaufen: Node.js >= 22.13 für die vorhandenen Sitzungs-/SQLite-Tests,
+`npm test`. Der neue HTTP-Test nutzt synthetische Identitäten und einen
+injizierten OpenAI-Transport, nicht das tatsächliche Anbieterkonto.

@@ -9,18 +9,21 @@ import '../../core/lumo_learning_session_contract.dart';
 import '../../core/learning_attempt_id.dart';
 import '../../domain/tutoring/guided_lesson_catalog.dart';
 import '../../domain/tutoring/guided_lesson_evidence.dart';
+import '../../domain/tutoring/lumo_call/lumo_call_syllable_trial.dart';
 import '../../domain/tutoring/native_learning_activity.dart';
 import '../../domain/tutoring/tutoring_session_planner.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/design/lumo_learning_module_frame.dart';
 import '../../widgets/fox/lumo_character.dart';
+import '../../widgets/baby_tutor/lesson_presenter.dart';
 import '../../widgets/fox/lumo_companion_requests.dart';
 import '../learning/lab/learning_manipulatives.dart';
 import '../learning/nextgen/learning_coach_binding.dart';
 import '../learning_modules/learning_module_progress.dart';
 import '../lumo3d/lumo3d_launcher.dart';
 import 'guided_math_illustration.dart';
+import 'lumo_call_screen.dart';
 
 /// Real five-part instruction using existing tutoring types, central voice,
 /// companion bus and the captured-owner learning writer.
@@ -31,12 +34,16 @@ class GuidedLessonScreen extends StatefulWidget {
     required this.lesson,
     required this.discovery,
     this.voice,
+    this.adultSyllableVerifier,
   });
 
   final LumoAppState appState;
   final GuidedLesson lesson;
   final bool discovery;
   final LumoVoice? voice;
+
+  /// Injected only by the synthetic adult test. Normal lessons stay offline.
+  final LumoCallSyllableVerifier? adultSyllableVerifier;
 
   @override
   State<GuidedLessonScreen> createState() => _GuidedLessonScreenState();
@@ -74,6 +81,7 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
   bool _stale = false;
   late final LumoVoice _voice = widget.voice ?? LumoVoice.instance;
   int? _voiceRequest;
+  String? _playingSentence;
   bool get _ownsVoice =>
       _voiceRequest != null && _voice.requestRevision == _voiceRequest;
   bool _completed = false;
@@ -394,6 +402,19 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
     if (identity == null || !_coach.matches(identity)) return;
     final answer = _candidateController.text.trim();
     if (answer.isNotEmpty) unawaited(_answer(answer));
+  }
+
+  LumoCallSyllableTask? _captureCallTask() {
+    final current = _published;
+    final step = _step;
+    if (!_coach.ownsCurrentTask ||
+        current == null ||
+        !current.answering ||
+        step.answerKind != GuidedAnswerKind.syllableCount) {
+      return null;
+    }
+    return LumoCallSyllableTask.capture(
+        taskId: current.taskId, word: step.word, parts: step.syllables);
   }
 
   void _publish() {
@@ -722,6 +743,7 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
   Future<void> _playOwnedVoice(String text,
       {VoiceStyle style = VoiceStyle.explain}) {
     final before = _voice.requestRevision;
+    _playingSentence = text;
     final playing = _voice.speakAndWait(text,
         style: style, speedFactor: _slowNarration ? .7 : 1);
     _voiceRequest =
@@ -1097,6 +1119,17 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
         progressComplete: _completed,
         hasMistake: _lastCorrect == false,
         characterController: _lumo,
+        presenter: (size) => LessonPresenter(
+          size: size,
+          height: size,
+          voice: settings.voiceEnabled && identical(_voice, LumoVoice.instance) ? _voice : null,
+          ownedText: () => _foreground && _ownsVoice &&
+                  _voice.playbackRequestRevision == _voiceRequest
+              ? _playingSentence : null,
+          beat: Object.hash(_serial, _helpLevel, _replay, _activeSyllable),
+          quiet: _quiet || !_foreground || _presentationStopped,
+          outcome: _lastCorrect,
+        ),
         guidance: 'Du gibst das Tempo vor.',
         mistakeGuidance: 'Wir probieren es gemeinsam.',
         canLeave: _canLeave,
@@ -1111,10 +1144,20 @@ class _GuidedLessonScreenState extends State<GuidedLessonScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(step.title,
-                key: const ValueKey('guided-step-title'),
-                style:
-                    _body.copyWith(fontSize: 24, fontWeight: FontWeight.w900)),
+            Row(children: [
+              Expanded(
+                child: Text(step.title,
+                    key: const ValueKey('guided-step-title'),
+                    style: _body.copyWith(
+                        fontSize: 24, fontWeight: FontWeight.w900)),
+              ),
+              LumoCallButton(
+                appState: widget.appState,
+                captureSyllableTask: _captureCallTask,
+                adultSyllableVerifier: widget.adultSyllableVerifier,
+                voice: widget.adultSyllableVerifier == null ? null : _voice,
+              ),
+            ]),
             const SizedBox(height: 10),
             Text(
                 step.type == TutoringStepType.showExample

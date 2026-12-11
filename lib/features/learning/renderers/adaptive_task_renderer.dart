@@ -11,6 +11,7 @@ import '../../../theme/lumo_visual_tokens.dart';
 import '../../../widgets/design/lumo_answer_crystal.dart';
 import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_motion.dart';
+import '../../../widgets/holo/lumo_holo.dart';
 import '../lumo_task_entrance.dart';
 import '../widgets/data_chart_workbench.dart';
 import '../widgets/interactive_task_workspace.dart';
@@ -22,6 +23,7 @@ import 'shape_trace_task_renderer.dart';
 import 'writing_task_renderer.dart';
 import 'reading_passage_card.dart';
 import 'pictogram_task_prompt.dart';
+import 'grade_one_science_picture_options.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 
 class AdaptiveTaskAnswer {
@@ -100,6 +102,11 @@ class AdaptiveTaskRenderer extends StatefulWidget {
 
 class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   final _entranceKey = GlobalKey(debugLabel: 'learning-task-switcher');
+  // Turning the phone or folding the Fold switches between row and column.
+  // These keys move both halves instead of rebuilding them, so counters the
+  // child already moved stay where they are.
+  final _questionKey = GlobalKey(debugLabel: 'task-question');
+  final _answerKey = GlobalKey(debugLabel: 'task-answers');
   Object? _picked;
   final Set<String> _wrongAnswers = <String>{};
   bool _showGentleHint = false;
@@ -108,6 +115,8 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
   (String, String)? _otherHelp;
   bool _workspaceHelpUsed = false;
   bool _marbleOpen = false;
+  // Zählt richtige Antworten dieser Fläche; löst nur den Lichtimpuls aus.
+  int _holoBurst = 0;
   String? _workspaceExplanation;
   String? _workspaceKind;
   Map<String, Object?> _workspaceState = const {};
@@ -183,13 +192,17 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
             widget.feedback!,
             const SizedBox(height: 12),
           ],
-          WritingTaskRenderer(
-            task: task,
-            presentPrompt: _enterPrompt,
-            showLanguageExample: widget.allowRetry,
+          LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
             reduceMotion: widget.reduceMotion,
-            onSubmitted: widget.onWritingSubmitted,
-            speak: widget.onWritingPraise,
+            child: WritingTaskRenderer(
+              task: task,
+              presentPrompt: _enterPrompt,
+              showLanguageExample: widget.allowRetry,
+              reduceMotion: widget.reduceMotion,
+              onSubmitted: widget.onWritingSubmitted,
+              speak: widget.onWritingPraise,
+            ),
           ),
         ],
       );
@@ -208,11 +221,15 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
             widget.feedback!,
             const SizedBox(height: 12),
           ],
-          ShapeTraceTaskRenderer(
-            task: task,
-            presentPrompt: _enterPrompt,
-            onSubmitted: widget.onShapeTraced,
-            allowRetry: widget.allowRetry,
+          LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
+            reduceMotion: widget.reduceMotion,
+            child: ShapeTraceTaskRenderer(
+              task: task,
+              presentPrompt: _enterPrompt,
+              onSubmitted: widget.onShapeTraced,
+              allowRetry: widget.allowRetry,
+            ),
           ),
         ],
       );
@@ -239,7 +256,15 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         // borderRadius + uniform border.
         LumoStageTarget(
           id: 'learning-task',
-          child: _enterPrompt(Container(
+          child: _enterPrompt(LumoHoloStage(
+            key: const ValueKey('task-holo-stage'),
+            accent: subjectAccent,
+            flyInId: task.taskInstanceId,
+            burstSerial: _holoBurst,
+            reduceMotion: widget.reduceMotion,
+            // Nur im Lernbildschirm: Die Seite gleitet zur neuen Aufgabe.
+            focus: widget.animatePrompt,
+            child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
@@ -355,13 +380,17 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                 ),
               ),
             ),
-          )),
+          ))),
         ),
         const SizedBox(height: 12),
         LumoStageTarget(
           id: 'task-workspace',
           kind: LumoStageRegionKind.obstacle,
-          child: dataChart != null
+          child: LumoHoloFlyIn(
+            flyInId: task.taskInstanceId,
+            index: 1,
+            reduceMotion: widget.reduceMotion,
+            child: dataChart != null
               ? DataChartObservations(exercise: dataChart)
               : widget.allowRetry
               ? InteractiveTaskWorkspace(
@@ -388,6 +417,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
                   onInteraction: _workspaceChanged,
                 )
               : _AdaptiveVisual(task: task, picked: _picked, solved: _solved),
+          ),
         ),
       ],
     );
@@ -544,8 +574,11 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: questionCard),
-              if (!_marbleOpen) ...[const SizedBox(width: 16), Expanded(child: answerPanel)],
+              Expanded(child: KeyedSubtree(key: _questionKey, child: questionCard)),
+              if (!_marbleOpen) ...[
+                const SizedBox(width: 16),
+                Expanded(child: KeyedSubtree(key: _answerKey, child: answerPanel)),
+              ],
             ],
           );
         }
@@ -556,8 +589,11 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            questionCard,
-            if (!_marbleOpen) ...[SizedBox(height: verticalGap), answerPanel],
+            KeyedSubtree(key: _questionKey, child: questionCard),
+            if (!_marbleOpen) ...[
+              SizedBox(height: verticalGap),
+              KeyedSubtree(key: _answerKey, child: answerPanel),
+            ],
           ],
         );
       },
@@ -636,6 +672,7 @@ class _AdaptiveTaskRendererState extends State<AdaptiveTaskRenderer> {
     setState(() {
       if (correct) {
         _picked = answer;
+        _holoBurst++;
       } else if (!widget.guided) {
         _wrongAnswers.add(answerKey);
       }
@@ -836,6 +873,7 @@ class _OptionGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final choicePictures = GradeOneSciencePictureOptions.forTask(task);
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 460;
@@ -870,7 +908,11 @@ class _OptionGrid extends StatelessWidget {
                 option.label.length <= 14;
             return SizedBox(
               width: itemWidth,
-              child: crystalAnswer
+              child: LumoHoloFlyIn(
+                flyInId: task.taskInstanceId,
+                index: 2 + task.options.indexOf(option),
+                reduceMotion: reduceMotion,
+                child: crystalAnswer
                   ? LumoAnswerCrystal(
                       buttonKey: ValueKey('math-crystal-${option.label}'),
                       label: option.label,
@@ -887,6 +929,7 @@ class _OptionGrid extends StatelessWidget {
                   : _AnswerButton(
                       key: ValueKey('answer-option-${option.id}'),
                       label: option.label,
+                      picture: choicePictures[option.id],
                       isPicked: isPicked,
                       isWrongPicked: isWrongPicked,
                       isCorrect: isCorrect,
@@ -895,6 +938,7 @@ class _OptionGrid extends StatelessWidget {
                       reduceMotion: reduceMotion,
                       onTap: () => onPick(option),
                     ),
+              ),
             );
           }).toList(),
         );
@@ -917,11 +961,13 @@ class _AnswerButton extends StatefulWidget {
     required this.isCorrect,
     required this.solved,
     required this.onTap,
+    this.picture,
     this.enabled = true,
     this.reduceMotion = false,
   });
 
   final String label;
+  final Widget? picture;
   final bool isPicked;
   final bool isWrongPicked;
   final bool isCorrect;
@@ -1010,6 +1056,17 @@ class _AnswerButtonState extends State<_AnswerButton>
         : widget.isWrongPicked
             ? const Color(0xFFF43F5E)
             : Colors.black;
+    final label = Text(
+      widget.label,
+      textAlign: TextAlign.center,
+      softWrap: true,
+      style: TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: 22,
+        fontWeight: FontWeight.w900,
+        color: textColor,
+      ),
+    );
     final card = AnimatedContainer(
       duration: quiet ? Duration.zero : const Duration(milliseconds: 180),
       constraints: const BoxConstraints(minHeight: 80),
@@ -1064,16 +1121,9 @@ class _AnswerButtonState extends State<_AnswerButton>
               ),
             ),
           Flexible(
-            child: Text(
-              widget.label,
-              textAlign: TextAlign.center,
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: textColor,
-              ),
+            child: widget.picture == null ? label : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [widget.picture!, const SizedBox(height: 8), label],
             ),
           ),
         ],

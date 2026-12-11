@@ -1293,13 +1293,28 @@ class _RectangleMeasurePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Bereiche: links/oben/rechts/unten je 28px fuer Beschriftungen.
-    const margin = 32.0;
+    const ink = Color(0xFF065F46);
+    final topLabel = _label('$length cm', ink);
+    final leftLabel = _label('$width cm', ink);
+    // Links und oben bleibt genau so viel Platz, wie Maßlinie und
+    // Beschriftung brauchen. Früher ragte die linke Zahl aus der Karte.
+    final leftSpace = leftLabel.width + 30;
+    final topSpace = topLabel.height + 24;
+    const pad = 6.0;
+    final roomW = math.max(40.0, size.width - leftSpace - pad);
+    final roomH = math.max(40.0, size.height - topSpace - pad);
+    // Echte Proportion: ein Quadrat ist quadratisch, ein langes Rechteck
+    // lang. Sehr schmale Formen bleiben mindestens gut sichtbar.
+    final columns = math.max(1, length), rows = math.max(1, width);
+    final cell = math.min(roomW / columns, roomH / rows);
+    final proportional = cell * math.min(columns, rows) >= 26;
+    final w = proportional ? cell * columns : math.max(26.0, cell * columns);
+    final h = proportional ? cell * rows : math.max(26.0, cell * rows);
     final rect = Rect.fromLTWH(
-      margin,
-      margin,
-      size.width - 2 * margin,
-      size.height - 2 * margin,
+      leftSpace + (roomW - math.min(w, roomW)) / 2,
+      topSpace + (roomH - math.min(h, roomH)) / 2,
+      math.min(w, roomW),
+      math.min(h, roomH),
     );
     // Rechteck-Fuellung mit Farbverlauf.
     final fill = Paint()
@@ -1308,35 +1323,66 @@ class _RectangleMeasurePainter extends CustomPainter {
         end: Alignment.bottomRight,
         colors: [Color(0xFFA7F3D0), Color(0xFF34D399)],
       ).createShader(rect);
-    final rrect = RRect.fromRectAndRadius(rect, const Radius.circular(8));
+    final rrect = RRect.fromRectAndRadius(rect, const Radius.circular(6));
     canvas.drawRRect(rrect, fill);
+    // Kästchen zum Abzählen: ein Kästchen ist 1 cm lang und 1 cm breit.
+    if (proportional && columns <= 20 && rows <= 20 && cell >= 9) {
+      final grid = Paint()
+        ..color = const Color(0x55065F46)
+        ..strokeWidth = 1;
+      for (var c = 1; c < columns; c++) {
+        final x = rect.left + c * rect.width / columns;
+        canvas.drawLine(Offset(x, rect.top), Offset(x, rect.bottom), grid);
+      }
+      for (var r = 1; r < rows; r++) {
+        final y = rect.top + r * rect.height / rows;
+        canvas.drawLine(Offset(rect.left, y), Offset(rect.right, y), grid);
+      }
+    }
     final stroke = Paint()
-      ..color = const Color(0xFF065F46)
+      ..color = ink
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
     canvas.drawRRect(rrect, stroke);
 
     // Mass-Linien + Pfeile aussen.
     final guide = Paint()
-      ..color = const Color(0xFF065F46)
+      ..color = ink
       ..strokeWidth = 2;
     // Oben: Laenge
-    const topY = margin - 14;
+    final topY = rect.top - 12;
     canvas.drawLine(Offset(rect.left, topY), Offset(rect.right, topY), guide);
     _drawArrow(canvas, Offset(rect.left, topY), const Offset(-1, 0), guide);
     _drawArrow(canvas, Offset(rect.right, topY), const Offset(1, 0), guide);
     // Links: Breite
-    const leftX = margin - 14;
+    final leftX = rect.left - 12;
     canvas.drawLine(Offset(leftX, rect.top), Offset(leftX, rect.bottom), guide);
     _drawArrow(canvas, Offset(leftX, rect.top), const Offset(0, -1), guide);
     _drawArrow(canvas, Offset(leftX, rect.bottom), const Offset(0, 1), guide);
 
     // Beschriftungen.
-    _drawLabel(canvas, '$length cm', rect.center.dx, topY - 12,
-        anchor: Alignment.center, color: const Color(0xFF065F46));
-    _drawLabel(canvas, '$width cm', leftX - 12, rect.center.dy,
-        anchor: Alignment.centerRight, color: const Color(0xFF065F46));
+    topLabel.paint(
+        canvas,
+        Offset(rect.center.dx - topLabel.width / 2,
+            topY - 6 - topLabel.height));
+    leftLabel.paint(
+        canvas,
+        Offset(leftX - 10 - leftLabel.width,
+            rect.center.dy - leftLabel.height / 2));
   }
+
+  TextPainter _label(String text, Color color) => TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            fontFamily: 'Nunito',
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+            color: color,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
 
   void _drawArrow(Canvas canvas, Offset tip, Offset dir, Paint paint) {
     const len = 6.0;
@@ -1346,25 +1392,6 @@ class _RectangleMeasurePainter extends CustomPainter {
         tip, base + Offset(perp.dx * len * 0.6, perp.dy * len * 0.6), paint);
     canvas.drawLine(
         tip, base - Offset(perp.dx * len * 0.6, perp.dy * len * 0.6), paint);
-  }
-
-  void _drawLabel(Canvas canvas, String text, double x, double y,
-      {required Alignment anchor, required Color color}) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: 16,
-          fontWeight: FontWeight.w900,
-          color: color,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    final dx = x - tp.width * (anchor.x + 1) / 2;
-    final dy = y - tp.height * (anchor.y + 1) / 2;
-    tp.paint(canvas, Offset(dx, dy));
   }
 
   @override

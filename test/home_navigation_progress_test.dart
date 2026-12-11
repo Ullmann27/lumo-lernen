@@ -91,6 +91,38 @@ void main() {
     await tester.binding.setSurfaceSize(null);
   });
 
+  testWidgets('home opens a real reading question with the microphone off',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final state = LumoAppState();
+    addTearDown(state.dispose);
+    await tester.pumpWidget(home(state, (_) {}));
+    await tester.pump();
+    final entry = find.byKey(const ValueKey('home-reading-comprehension'));
+    await tester.scrollUntilVisible(entry, 240,
+        scrollable: find.byType(Scrollable).first, maxScrolls: 60);
+    await tester.ensureVisible(entry);
+    await tester.pump(const Duration(milliseconds: 650));
+    expect(entry.hitTestable(), findsOneWidget);
+    await tester.tap(entry.hitTestable());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    final story = find.text('Im Winter');
+    await tester.ensureVisible(story);
+    await tester.tap(story);
+    await tester.pump();
+    final finish = find.byKey(const ValueKey('reading-finish'));
+    await tester.ensureVisible(finish);
+    await tester.tap(finish);
+    await tester.pump();
+    expect(find.text('Was bekommt der Schneemann als Nase?'), findsOneWidget);
+    expect(state.state.settings.microphoneEnabled, isFalse);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
   testWidgets('home uses persisted daily learning and live wallet values',
       (tester) async {
     final state = (await tester.runAsync(() async {

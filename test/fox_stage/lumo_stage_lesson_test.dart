@@ -166,7 +166,7 @@ void main() {
     'phone-412': Size(412, 915),
     'fold-open': Size(690, 829),
   }.entries) {
-    testWidgets('„Hilf mir“: Lumo läuft zur Aufgabe und zurück (${entry.key})',
+    testWidgets('Kontexthilfe: Lumo läuft zur Aufgabe und zurück (${entry.key})',
         (tester) async {
       if (_captureDir != null) {
         await tester.runAsync(loadLumoCaptureFonts);
@@ -178,10 +178,8 @@ void main() {
       expect(stage.phase, LumoStagePhase.home);
       await _capture(tester, '${entry.key}-1-platz');
 
-      final help = find.widgetWithText(OutlinedButton, 'Hilf mir');
-      await tester.ensureVisible(help);
-      await tester.pump();
-      await tester.tap(help);
+      // Contextual help from the companion leaves the task available for input.
+      LumoCompanionRequests.instance.requestTaskHelp();
       await tester.pump();
       await _pumpFor(tester, const Duration(milliseconds: 420));
       expect(stage.phase, LumoStagePhase.toTarget);
@@ -208,14 +206,39 @@ void main() {
     });
   }
 
+  testWidgets('Nach der Hilfe bleibt die echte Lernaufgabe am Wischziel', (tester) async {
+    await _mount(tester, const Size(360, 800));
+    await _pumpFor(tester, const Duration(milliseconds: 600));
+    // Contextual help from the companion leaves the task available for input.
+    LumoCompanionRequests.instance.requestTaskHelp();
+    await _pumpFor(tester, const Duration(milliseconds: 450));
+    final context = tester.element(find.byType(AdaptiveTaskRenderer));
+    final scroll = Scrollable.of(context).position;
+    final viewport = find.byWidget(scroll.context.storageContext.widget);
+    for (final dy in [180.0, -160.0, 100.0]) {
+      final before = scroll.pixels;
+      await tester.drag(viewport, Offset(0, dy));
+      await _pumpFor(tester, const Duration(milliseconds: 350));
+      final after = scroll.pixels;
+      expect((after - before).abs(), greaterThan(8));
+      await _pumpFor(tester, const Duration(milliseconds: 1100));
+      expect(scroll.pixels, closeTo(after, 1));
+    }
+    final task = tester.widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer)).task;
+    final answer = find.byKey(ValueKey('math-crystal-${task.options.first.label}'));
+    await tester.ensureVisible(answer);
+    await tester.pump();
+    await tester.tap(answer);
+    await tester.pump();
+    expect(LumoCompanionRequests.instance.taskContext.value!.attempts, 1);
+  });
+
   testWidgets('Antwort antippen bricht Lumos Weg ab und wird gewertet',
       (tester) async {
     await _mount(tester, const Size(412, 915));
     await _pumpFor(tester, const Duration(milliseconds: 600));
-    final help = find.widgetWithText(OutlinedButton, 'Hilf mir');
-    await tester.ensureVisible(help);
-    await tester.pump();
-    await tester.tap(help);
+    // Contextual help from the companion leaves the task available for input.
+    LumoCompanionRequests.instance.requestTaskHelp();
     await _pumpFor(tester, const Duration(milliseconds: 500));
     final stage = _stage(tester);
     expect(stage.phase, LumoStagePhase.toTarget);

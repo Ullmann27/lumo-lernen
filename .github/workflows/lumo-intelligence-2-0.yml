@@ -97,6 +97,9 @@ jobs:
             test/design/lumo_mentor_journal_contrast_test.dart \
             test/local_backup_format_test.dart \
             test/features/report_screen_test.dart \
+            test/lumo_menu_music_test.dart \
+            test/lumo_call/internal_premium_test.dart \
+            test/lumo_call/call_screen_flow_test.dart \
             test/parents \
             test/qa \
             test/tutoring \
@@ -448,14 +451,14 @@ jobs:
               godot --headless --single-threaded-scene --audio-driver Dummy --resolution 1280x720 \
               --path build/lumo-godot-qa --script res://scripts/tests/kart_rival_ai_regression.gd \
               -- --tracks=jungle_emerald_3600,jungle_temple
-      - name: Alle 20 Strecken, echtes Hauptmenü und Vorspann prüfen
+      - name: Alle 22 Strecken, echtes Hauptmenü und Vorspann prüfen
         if: matrix.group == 'racing' && steps.reuse.outputs.valid != 'true'
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/build-proof/kart-2108"
           python3 build/lumo-godot-qa/tools/run_godot_probe.py \
-            --timeout 120 --required '[KartCatalogManifest] PASS tracks=20' \
+            --timeout 120 --required '[KartCatalogManifest] PASS tracks=23' \
             --log build-proof/GODOT-kart-catalog-20.txt -- \
             godot --headless --audio-driver Dummy --path build/lumo-godot-qa \
             --script res://scripts/tests/kart_catalog_manifest.gd \
@@ -660,7 +663,7 @@ jobs:
             --script "$PWD/build/lumo-godot-qa/scripts/tests/kart_fleet_regression.gd"
           # All production resources resolve only inside the freshly extracted ARM64 PCK.
           python3 build/lumo-godot-qa/tools/run_godot_probe.py \
-            --timeout 120 --required '[KartCatalogManifest] PASS tracks=20' \
+            --timeout 120 --required '[KartCatalogManifest] PASS tracks=23' \
             --log build-proof/kart-catalog-20-apk-pck.txt -- \
             godot --headless --audio-driver Dummy --path "$RUNNER_TEMP/lumo-pck-runtime" \
             --main-pack "$RUNNER_TEMP/lumo-pck-runtime/lumo_game.pck" \

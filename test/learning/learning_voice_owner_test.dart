@@ -29,6 +29,10 @@ class _Playback {
 /// Native completion and stop gates are controlled independently. This proves
 /// widget ownership, not real speaker output or microphone operation.
 class _Voice extends Fake implements LumoVoice {
+  @override
+  final mediaAudibility = ValueNotifier<bool>(false);
+  @override
+  bool get mediaAudible => mediaAudibility.value;
   int revision = 0, stops = 0, completed = 0, configurations = 0;
   int availabilityCalls = 0;
   Completer<void>? nextStop;
@@ -125,7 +129,8 @@ void main() {
   late _Voice voice;
 
   Future<void> open(WidgetTester tester, String page,
-      {GuidedLesson lesson = GuidedLessonCatalog.plantParts}) async {
+      {GuidedLesson lesson = GuidedLessonCatalog.plantParts,
+      LumoSessionKind sessionKind = LumoSessionKind.quickPractice}) async {
     SharedPreferences.setMockInitialValues(
         {'lumo_app_settings_v1': jsonEncode(_settings.toJson())});
     bus.clearLearningScope();
@@ -142,7 +147,7 @@ void main() {
         grade: 1,
         subject: 'Mathematik',
         unit: 'Plus bis 10',
-        sessionKind: LumoSessionKind.quickPractice,
+        sessionKind: sessionKind,
       ));
     });
     await tester.pumpWidget(MaterialApp(
@@ -199,6 +204,24 @@ void main() {
             .word,
         'Banane');
   }
+
+  testWidgets('The regular practice entry opens the correct example and returns to the same task',
+      (tester) async {
+    await open(tester, 'adaptive');
+    final before = bus.learningIdentity.value!.taskId;
+    await tap(tester, 'principle-preview');
+    expect(find.textContaining('Mein Beispiel ·'), findsOneWidget);
+    await tester.tap(find.byTooltip('Tafel schließen'));
+    await _frames(tester);
+    expect(find.textContaining('Mein Beispiel ·'), findsNothing);
+    expect(bus.learningIdentity.value!.taskId, before);
+  });
+
+  testWidgets('The direct practice tutor stays hidden in a test',
+      (tester) async {
+    await open(tester, 'adaptive', sessionKind: LumoSessionKind.test);
+    expect(find.byKey(const ValueKey('principle-preview')), findsNothing);
+  });
 
   for (final page in ['adaptive', 'guided']) {
     for (final action in ['stop', 'pause', 'dispose']) {

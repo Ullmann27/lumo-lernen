@@ -195,7 +195,9 @@ jobs:
           command -v ffmpeg
           command -v ffprobe
           python3 -m venv .ci-python
-          .ci-python/bin/python -m pip install --disable-pip-version-check Pillow==12.3.0 PyYAML==6.0.2
+          .ci-python/bin/python -m pip install --disable-pip-version-check Pillow==12.3.0 PyYAML==6.0.2 PyMuPDF==2.2
+          # scripts/tests/test_import_lumo_news.py prüft den Heft-Import mit echten PDF-Seiten.
+          .ci-python/bin/python -c 'import fitz; print("PDF verification ready")'
           command -v rg
           .ci-python/bin/python -c 'from PIL import Image; print("App-script image verification ready")'
       - name: Provide the pinned JSON library for the native contract tests
@@ -327,6 +329,8 @@ jobs:
           git checkout -- docs/evidence
           git status --porcelain
       - name: Build unified real Android APK
+        env:
+          LUMO_WEBSITE_URL: ${{ vars.LUMO_WEBSITE_URL }}
         run: bash scripts/build_unified_apk.sh
       - name: Verify APK archive and collect reproducible source hashes
         run: |

@@ -20,6 +20,7 @@ import '../../../app/app_state.dart';
 import '../../../core/lumo_voice.dart';
 import '../lumo_phrases.dart';
 import '../learning_module_progress.dart';
+import '../number_task_narration.dart';
 import '../../learning/nextgen/module_task_scope.dart';
 
 enum _ZahlAufgabenTyp { zaehlen, nachfolger, groesser }
@@ -128,23 +129,18 @@ class _ZahlenBis10ScreenState extends State<ZahlenBis10Screen>
     _selectedAnswer = null;
   }
 
-  void _speakTask() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    String text;
-    switch (_typ) {
-      case _ZahlAufgabenTyp.zaehlen:
-        text = 'Wie viele Punkte siehst du?';
-        break;
-      case _ZahlAufgabenTyp.nachfolger:
-        text = 'Welche Zahl kommt nach $_zahl1?';
-        break;
-      case _ZahlAufgabenTyp.groesser:
-        text = 'Welche Zahl ist größer: $_zahl1 oder $_zahl2?';
-        break;
-    }
-    try {
-      LumoVoice.instance.speak(text);
-    } catch (_) {}
+  String get _taskPrompt => switch (_typ) {
+        _ZahlAufgabenTyp.zaehlen => 'Wie viele Punkte siehst du?',
+        _ZahlAufgabenTyp.nachfolger => 'Welche Zahl kommt nach $_zahl1?',
+        _ZahlAufgabenTyp.groesser =>
+          'Welche Zahl ist größer: $_zahl1 oder $_zahl2?',
+      };
+
+  void _speakTask({bool automatic = true}) {
+    if (!mounted || _answered) return;
+    NumberTaskNarration.read(
+        context, widget.appState.state.settings, _taskPrompt,
+        automatic: automatic);
   }
 
   void _onAnswer(int answer) async {
@@ -264,12 +260,7 @@ class _ZahlenBis10ScreenState extends State<ZahlenBis10Screen>
         progress: _progress,
         moduleId: 'm1_zahlen10',
         taskKey: _taskIdx,
-        prompt: switch (_typ) {
-          _ZahlAufgabenTyp.zaehlen => 'Wie viele Punkte siehst du?',
-          _ZahlAufgabenTyp.nachfolger => 'Welche Zahl kommt nach $_zahl1?',
-          _ZahlAufgabenTyp.groesser =>
-            'Welche Zahl ist größer: $_zahl1 oder $_zahl2?',
-        },
+        prompt: _taskPrompt,
         objective: switch (_typ) {
           _ZahlAufgabenTyp.zaehlen => 'Du zählst jeden Punkt genau einmal.',
           _ZahlAufgabenTyp.nachfolger =>
@@ -334,7 +325,8 @@ class _ZahlenBis10ScreenState extends State<ZahlenBis10Screen>
           },
           child: LumoLessonTaskLayout(
             task: Column(children: [
-              _buildTaskHeader(),
+              enterModuleQuestion(
+                  widget.appState, _taskIdx, _buildTaskHeader()),
               const SizedBox(height: 12),
               _buildVisualization(),
             ]),
@@ -374,13 +366,29 @@ class _ZahlenBis10ScreenState extends State<ZahlenBis10Screen>
           border: Border.all(
               color: LumoVisualTokens.cyan.withValues(alpha: .55), width: 2),
         ),
-        child: Text(text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-                color: LumoVisualTokens.white)),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(text,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                      color: LumoVisualTokens.white)),
+            ),
+            IconButton(
+              tooltip: 'Zahlenaufgabe anhören',
+              color: LumoVisualTokens.white,
+              onPressed: !_answered &&
+                      NumberTaskNarration.canRead(
+                          context, widget.appState.state.settings)
+                  ? () => _speakTask(automatic: false)
+                  : null,
+              icon: const Icon(Icons.volume_up_rounded),
+            ),
+          ],
+        ),
       ),
     );
   }
