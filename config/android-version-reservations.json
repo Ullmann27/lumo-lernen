@@ -419,11 +419,35 @@
       "host_parent_commit": "fe6886dd0eed89df1ced00777fa2f40e78da0955",
       "native_commit": "31f32fbfd3caafc23d9d60724a15a04e7141718b",
       "native_tree": "95a8361fd2cd3270724dbaeb6e20a988b5fcca55",
-      "binary_exists": false,
+      "binary_exists": true,
       "release_accepted": false,
       "supersedes_unbuilt": [
         "0.15.23+2141 claude/lumo-120min-candidate-8vwv09 (nie gebaut)"
-      ]
+      ],
+      "build_run": 48629229811,
+      "binary_note": "Artefakt lumo-unified-arm64-verified des Laufs 48629229811; Android-Rundgang dort an der leeren Kartbühne nach dem Rennen gescheitert, Korrektur 9b3d9702 ab 2143/2144"
+    },
+    {
+      "version": "0.15.23+2143",
+      "status": "used_by_parallel_branch_20261211_not_from_this_branch",
+      "github_branch": "jarvis/lumo-2143-kart-abnahme-20261211",
+      "host_parent_commit": "f5617585e4c952c5caeb1a6c02b8770e473bfc4a",
+      "host_commit": "86b835cdc3cb4e173ab27391a3e4472c052b3e8d",
+      "native_commit": "7429aafcbd2aa960ad3bfe12db7cb8a7e896d463",
+      "build_run": 48723430527,
+      "binary_exists": true,
+      "binary_note": "Artefakt lumo-unified-arm64-verified des Laufs 48723430527 der parallelen Sitzung; von diesem Zweig nicht gebaut und nicht abgenommen",
+      "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2144",
+      "status": "reserved_for_private_github_complete_candidate_20261211",
+      "github_branch": "claude/lumo-120min-candidate-8vwv09",
+      "host_parent_commit": "16f23906a220c361cfed1dae818f227088822515",
+      "native_commit": "c920f123a494dae00194347db6bc91c4d6547f91",
+      "native_tree": "63aa980830cc83cd4c678ebb44228b9e6ee7b74f",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
