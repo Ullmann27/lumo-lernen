@@ -1,4 +1,4 @@
-name: Publish existing LUMO 2144 Android test download
+name: Attach verified LUMO 2144 APK to owner draft
 on:
   push:
     branches: [jarvis/delivery-2144-20261211]
@@ -46,15 +46,19 @@ jobs:
           grep -F "native-code: 'arm64-v8a'" badging.txt
           mv "$APK" "$FILE"
           sha256sum "$FILE" > "$FILE.sha256"
-      - name: Publish only this APK as an Android test prerelease
+      - name: Upload only to the matching unpublished owner draft
         run: |
           set -euo pipefail
-          if gh release view "$TAG" --repo Ullmann27/lumo-lernen >/dev/null 2>&1; then
-            echo "Existing release is retained; only verify its bytes."
-          else
-            gh release create "$TAG" "$FILE" "$FILE.sha256" --repo Ullmann27/lumo-lernen --target "$SOURCE_SHA" --prerelease --latest=false --title "LUMO Lernen 2144 · Android-Testversion" --notes "Signierte Android ARM64-Testversion (kein Store-Release), ohne neuen APK-Bau. Der Android-Emulator-Rundgang ist bestanden. Physischer Fold7- und Live-Anruf-Test sind nicht bestätigt. Nur von der offiziellen LUMO-Familienwelt beziehen. Keine Freigabe für iOS."
-          fi
-          url="https://github.com/Ullmann27/lumo-lernen/releases/download/$TAG/$FILE"
-          curl --fail --location --retry 2 --max-time 450 "$url" --output public.apk
-          test "$(stat -c %s public.apk)" = "$APK_SIZE"
-          printf '%s  %s\n' "$APK_SHA" public.apk | sha256sum -c
+          test "$(gh api repos/Ullmann27/lumo-lernen/commits/jarvis/lumo-2144-release-source --jq .sha)" = "$SOURCE_SHA"
+          gh api 'repos/Ullmann27/lumo-lernen/releases?per_page=30' > releases.json
+          id="$(jq -er --arg tag "$TAG" '[.[] | select(.draft and .prerelease and .tag_name==$tag and .target_commitish=="jarvis/lumo-2144-release-source" and .name=="LUMO Lernen 2144 · Android-Testversion")] | if length==1 then .[0].id else error("Expected exactly one owner-created draft") end' releases.json)"
+          existing="$(gh api "repos/Ullmann27/lumo-lernen/releases/$id" --jq '.assets | length')"
+          test "$existing" = 0
+          for name in "$FILE" "$FILE.sha256"; do
+            mime=application/octet-stream
+            [[ "$name" != *.sha256 ]] || mime=text/plain
+            curl --fail-with-body --silent --show-error --max-time 480 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $mime" --data-binary "@$name" "https://uploads.github.com/repos/Ullmann27/lumo-lernen/releases/$id/assets?name=$name" --output "$name.receipt.json"
+          done
+          jq -e --arg name "$FILE" --arg digest "sha256:$APK_SHA" --argjson size "$APK_SIZE" '.name==$name and .state=="uploaded" and .size==$size and .digest==$digest' "$FILE.receipt.json"
+          gh api "repos/Ullmann27/lumo-lernen/releases/$id" --jq '.draft' | grep -Fx true
+          echo "Verified original binary uploaded to owner draft $id, not published."
