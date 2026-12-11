@@ -1,0 +1,58 @@
+name: Publish existing LUMO 2144 Android test download
+on:
+  push:
+    branches: [jarvis/delivery-2144-20261211]
+    paths: ['.github/workflows/lumo-2144-existing-apk-delivery.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: lumo-2144-existing-apk
+jobs:
+  publish-exact:
+    if: github.repository == 'Ullmann27/lumo-lernen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: 66a4b23a3c988b921db95a3286d55c496c36a299
+      APK_SHA: d579bae91129bef366f5e6ae78b6a4d703a38b179036ca2553bce9942a0aeceb
+      APK_SIZE: '803569085'
+      CERT_SHA: a6b1ef61bf59db4e0794c742aeb3b5506d130f4d21175c9975140e6acdb80702
+      TAG: coachpreview-build-2144
+      FILE: LUMO-Lernen-0.15.23-2144-ARM64.apk
+    steps:
+      - name: Confirm exact successful build and Android emulator evidence
+        run: |
+          set -euo pipefail
+          gh api repos/Ullmann27/lumo-lernen/actions/runs/48740645839 --jq '.conclusion' | grep -Fx success
+          gh api repos/Ullmann27/lumo-lernen/actions/jobs/149857319944 --jq '.conclusion' | grep -Fx success
+          gh api repos/Ullmann27/lumo-lernen/actions/artifacts/16501432633 --jq '.name' | grep -Fx lumo-unified-arm64-verified
+      - name: Retrieve prebuilt APK and verify the original signature and bytes
+        run: |
+          set -euo pipefail
+          mkdir payload
+          gh run download 48740645839 --repo Ullmann27/lumo-lernen --name lumo-unified-arm64-verified --dir payload
+          test "$(stat -c %s payload/Lumo-Lernen-Neu.apk)" = "$APK_SIZE"
+          printf '%s  %s\n' "$APK_SHA" payload/Lumo-Lernen-Neu.apk | sha256sum -c
+          export APK=payload/Lumo-Lernen-Neu.apk
+          tool="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          test -x "$tool"
+          "$tool" verify --print-certs "$APK" | grep -iFx "Signer #1 certificate SHA-256 digest: $CERT_SHA"
+          aapt="$(dirname "$tool")/aapt"
+          "$aapt" dump badging "$APK" > badging.txt
+          grep -F "package: name='dev.ullmann.lumo.lumo_lernen.coachpreview' versionCode='2144' versionName='0.15.23'" badging.txt
+          grep -F "native-code: 'arm64-v8a'" badging.txt
+          mv "$APK" "$FILE"
+          sha256sum "$FILE" > "$FILE.sha256"
+      - name: Publish only this APK as an Android test prerelease
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo Ullmann27/lumo-lernen >/dev/null 2>&1; then
+            echo "Existing release is retained; only verify its bytes."
+          else
+            gh release create "$TAG" "$FILE" "$FILE.sha256" --repo Ullmann27/lumo-lernen --target "$SOURCE_SHA" --prerelease --latest=false --title "LUMO Lernen 2144 · Android-Testversion" --notes "Signierte Android ARM64-Testversion (kein Store-Release), ohne neuen APK-Bau. Der Android-Emulator-Rundgang ist bestanden. Physischer Fold7- und Live-Anruf-Test sind nicht bestätigt. Nur von der offiziellen LUMO-Familienwelt beziehen. Keine Freigabe für iOS."
+          fi
+          url="https://github.com/Ullmann27/lumo-lernen/releases/download/$TAG/$FILE"
+          curl --fail --location --retry 2 --max-time 450 "$url" --output public.apk
+          test "$(stat -c %s public.apk)" = "$APK_SIZE"
+          printf '%s  %s\n' "$APK_SHA" public.apk | sha256sum -c
