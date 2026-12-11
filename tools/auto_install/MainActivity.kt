@@ -34,6 +34,8 @@ class MainActivity : FlutterActivity() {
             info.metaData?.getString("dev.ullmann.lumo.DISTRIBUTION") ?: "unavailable"
         } catch (_: Exception) { "unavailable" }
     }
+    private var restoredHost = false
+    private val restoredHostArgument = "--lumo-restored-host"
     private var pendingGame: MethodChannel.Result? = null
     private var pendingGameScene: String? = null
     private var pendingCallerReturnSession: String? = null
@@ -129,10 +131,24 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Android restores this screen (back from a game or task after the
+        // device freed memory, display change): no fresh app entry.
+        restoredHost = savedInstanceState != null
         // A confirmed import is recovered/applied before Flutter plugins can
         // cache preferences or Dart can write a previous in-memory snapshot.
         LumoLocalBackupBridge.recoverBeforeFlutter(this)
         super.onCreate(savedInstanceState)
+    }
+
+    /**
+     * Lumos Einstieg (Portal-Video) gehört nur zum Öffnen der App. Startet Dart
+     * in einer wiederhergestellten Oberfläche, erfährt es das über dieses
+     * Argument (Gegenstück: LumoStartIntroGate.restoredHostArgument).
+     */
+    override fun getDartEntrypointArgs(): List<String>? {
+        val args = super.getDartEntrypointArgs()
+        if (!restoredHost) return args
+        return (args ?: emptyList()) + restoredHostArgument
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {

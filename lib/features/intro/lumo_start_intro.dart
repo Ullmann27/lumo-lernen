@@ -5,6 +5,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../core/lumo_music.dart';
 import '../../core/lumo_sound.dart';
 
@@ -13,8 +15,10 @@ import '../../core/lumo_sound.dart';
 ///
 /// Der Einstieg liegt über der App und nimmt ihr nichts weg: Tippen
 /// überspringt ihn sofort, bei ausgeschalteten Animationen und bei einem
-/// Start über einen direkten Link entfällt er. Pro App-Start läuft er
-/// einmal. Der Ton folgt den vorhandenen Stumm-Schaltern.
+/// Start über einen direkten Link entfällt er. Er läuft nur beim Öffnen der
+/// App, einmal: nicht, wenn Android die Oberfläche nach einem Spiel oder einer
+/// Aufgabe wiederherstellt, und nicht bei einem Neustart unmittelbar nach der
+/// letzten Nutzung. Der Ton folgt den vorhandenen Stumm-Schaltern.
 class LumoStartIntroGate extends StatefulWidget {
   const LumoStartIntroGate({
     super.key,
@@ -52,9 +56,62 @@ class LumoStartIntroGate extends StatefulWidget {
   static void debugReset() {
     _playedThisStart = false;
     debugEnabled = null;
+    hostRestored = false;
+    lastActive = null;
   }
 
   static bool _playedThisStart = false;
+
+  /// Der Android-Host startet Dart mit diesem Argument, wenn er die Oberfläche
+  /// nur wiederherstellt: Rückkehr aus einem Spiel oder einer Aufgabe, nachdem
+  /// das Gerät Speicher freigegeben hat, oder ein Bildschirmwechsel. Das Kind
+  /// ist dann schon in der App; der Einstieg gehört nur zum Öffnen der App.
+  static const restoredHostArgument = '--lumo-restored-host';
+
+  /// Startet die App so kurz nach ihrer letzten Nutzung neu, war das kein
+  /// Öffnen durch das Kind (etwa ein Neustart nach einem Fehler).
+  static const recentUse = Duration(seconds: 45);
+
+  /// Abstand, in dem die App im Vordergrund ihre Nutzung vermerkt.
+  static const activeMark = Duration(seconds: 20);
+
+  static const _activeKey = 'lumo.app.active_at_ms';
+
+  /// Vom Host gemeldet: Oberfläche wiederhergestellt, nicht neu geöffnet.
+  static bool hostRestored = false;
+
+  /// Letzte vermerkte Nutzung der App, beim Start gelesen.
+  static DateTime? lastActive;
+
+  /// Vor `runApp`: Startargumente des Hosts und die letzte Nutzung lesen.
+  static Future<void> prepareStart(List<String> args) async {
+    hostRestored = args.contains(restoredHostArgument);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final ms = prefs.getInt(_activeKey);
+      lastActive = ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+    } catch (_) {
+      lastActive = null;
+    }
+  }
+
+  /// War die App eben noch in Benutzung? Eine zurückgestellte Uhr zählt nicht.
+  @visibleForTesting
+  static bool recentlyActive(DateTime now) {
+    final last = lastActive;
+    if (last == null) return false;
+    final gap = now.difference(last);
+    return gap > const Duration(seconds: -60) && gap < recentUse;
+  }
+
+  static Future<void> _markActive() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_activeKey, DateTime.now().millisecondsSinceEpoch);
+    } catch (_) {
+      // Ohne Speicher bleibt es beim Einstieg pro App-Start.
+    }
+  }
 
   /// Der Einstieg liegt gerade über der App. Wer danach etwas zeigen oder
   /// sagen will (Lumos erste Runde), wartet darauf.
@@ -80,9 +137,10 @@ class LumoStartIntroGate extends StatefulWidget {
 }
 
 class _LumoStartIntroGateState extends State<LumoStartIntroGate>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final _childKey = GlobalKey(debugLabel: 'LumoStartIntroGate.child');
   late final AnimationController _time;
+  Timer? _activeMarks;
   AudioPlayer? _player;
   bool _decided = false;
   bool _active = false;
@@ -107,6 +165,32 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _finish();
       });
+    if (LumoStartIntroGate.enabled) {
+      WidgetsBinding.instance.addObserver(this);
+      _keepMarkingUse();
+    }
+  }
+
+  /// Solange die App im Vordergrund ist, vermerkt sie ihre Nutzung.
+  void _keepMarkingUse() {
+    _activeMarks?.cancel();
+    unawaited(LumoStartIntroGate._markActive());
+    _activeMarks = Timer.periodic(
+      LumoStartIntroGate.activeMark,
+      (_) => unawaited(LumoStartIntroGate._markActive()),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _keepMarkingUse();
+    } else {
+      // Beim Wechsel in ein Spiel oder in den Hintergrund ein letzter Vermerk.
+      _activeMarks?.cancel();
+      _activeMarks = null;
+      unawaited(LumoStartIntroGate._markActive());
+    }
   }
 
   @override
@@ -117,6 +201,8 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
     final wanted = LumoStartIntroGate.enabled &&
         !LumoStartIntroGate._playedThisStart &&
         !widget.skip &&
+        !LumoStartIntroGate.hostRestored &&
+        !LumoStartIntroGate.recentlyActive(DateTime.now()) &&
         !MediaQuery.disableAnimationsOf(context);
     if (!wanted) {
       _appMounted = true;
@@ -207,6 +293,8 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
   @override
   void dispose() {
     if (_active) LumoStartIntroGate.playing.value = false;
+    _activeMarks?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     _time.dispose();
     unawaited(_endSound());
     super.dispose();

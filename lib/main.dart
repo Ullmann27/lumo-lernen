@@ -20,9 +20,12 @@ import 'features/tutorial/lumo_tutorial_host.dart';
 import 'features/onboarding/lumo_onboarding_holo_screen.dart';
 import 'widgets/fox/stage/lumo_actor_library.dart';
 
-Future<void> main() async {
+Future<void> main([List<String> args = const <String>[]]) async {
   LumoVoiceClips.useWebsiteVoice();
   WidgetsFlutterBinding.ensureInitialized();
+  // Lumos Einstieg nur beim Öffnen der App: der Android-Host meldet eine bloß
+  // wiederhergestellte Oberfläche (zurück aus Spiel oder Aufgabe).
+  await LumoStartIntroGate.prepareStart(args);
 
   // Globaler Fehler-Logger: faengt jeden Widget-Crash ein, speichert die
   // letzten 20 in SharedPreferences. Heinz kann sie im Eltern-Bereich

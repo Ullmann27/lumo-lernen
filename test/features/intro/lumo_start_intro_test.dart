@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/features/intro/lumo_start_intro.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// 1×1-PNG, damit der Einstieg im Test ohne die große Bilddatei läuft.
 final _pixel = MemoryImage(
@@ -45,7 +46,10 @@ Future<void> _loadPictures(WidgetTester tester) async {
 }
 
 void main() {
-  setUp(LumoStartIntroGate.debugReset);
+  setUp(() {
+    LumoStartIntroGate.debugReset();
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
   tearDown(LumoStartIntroGate.debugReset);
 
   testWidgets('in Tests bleibt der Einstieg aus und die App ist sofort da',
@@ -167,5 +171,96 @@ void main() {
     expect(find.text('Entdecken.\nSpielen.\nVerstehen.'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(seconds: 4));
+  });
+
+  // 11.12.2026 (Heinz): Der Einstieg erschien bei jeder Rückkehr aus einer
+  // Aufgabe oder einem Spiel. Er gehört nur zum Öffnen der App.
+  group('nur beim Öffnen der App', () {
+    testWidgets('wiederhergestellte Oberfläche nach Spiel oder Aufgabe: '
+        'kein Einstieg', (tester) async {
+      LumoStartIntroGate.debugEnabled = true;
+      await LumoStartIntroGate.prepareStart(
+          const [LumoStartIntroGate.restoredHostArgument]);
+      expect(LumoStartIntroGate.hostRestored, isTrue);
+      final sound = <String>[];
+      await tester.pumpWidget(_app(sound: sound));
+      await _loadPictures(tester);
+      expect(find.text('Lumos Startseite'), findsOneWidget);
+      expect(find.text('Überspringen'), findsNothing);
+      expect(sound, isEmpty);
+      expect(LumoStartIntroGate.playing.value, isFalse);
+    });
+
+    testWidgets('Neustart unmittelbar nach der letzten Nutzung: kein Einstieg',
+        (tester) async {
+      LumoStartIntroGate.debugEnabled = true;
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'lumo.app.active_at_ms': DateTime.now()
+            .subtract(const Duration(seconds: 10))
+            .millisecondsSinceEpoch,
+      });
+      await LumoStartIntroGate.prepareStart(const []);
+      expect(LumoStartIntroGate.hostRestored, isFalse);
+      final sound = <String>[];
+      await tester.pumpWidget(_app(sound: sound));
+      await _loadPictures(tester);
+      expect(find.text('Lumos Startseite'), findsOneWidget);
+      expect(find.text('Überspringen'), findsNothing);
+      expect(sound, isEmpty);
+    });
+
+    testWidgets('Öffnen nach einer Pause zeigt den Einstieg wie bisher',
+        (tester) async {
+      LumoStartIntroGate.debugEnabled = true;
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'lumo.app.active_at_ms': DateTime.now()
+            .subtract(const Duration(minutes: 10))
+            .millisecondsSinceEpoch,
+      });
+      await LumoStartIntroGate.prepareStart(const []);
+      final sound = <String>[];
+      await tester.pumpWidget(_app(sound: sound));
+      await _loadPictures(tester);
+      expect(find.text('Überspringen'), findsOneWidget);
+      expect(sound, ['play']);
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.text('Lumos Startseite'), findsOneWidget);
+    });
+
+    testWidgets('erstes Öffnen ohne Vermerk zeigt den Einstieg und vermerkt '
+        'die Nutzung', (tester) async {
+      LumoStartIntroGate.debugEnabled = true;
+      await LumoStartIntroGate.prepareStart(const []);
+      expect(LumoStartIntroGate.lastActive, isNull);
+      final sound = <String>[];
+      await tester.pumpWidget(_app(sound: sound));
+      await _loadPictures(tester);
+      expect(find.text('Überspringen'), findsOneWidget);
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final mark = prefs.getInt('lumo.app.active_at_ms');
+      expect(mark, isNotNull);
+      expect(
+        DateTime.now()
+            .difference(DateTime.fromMillisecondsSinceEpoch(mark!))
+            .abs(),
+        lessThan(const Duration(minutes: 1)),
+      );
+      await tester.pump(const Duration(seconds: 9));
+    });
+
+    test('eine weit zurückgestellte Uhr gilt nicht als eben benutzt', () {
+      final now = DateTime(2026, 12, 11, 9);
+      LumoStartIntroGate.lastActive = now.add(const Duration(hours: 3));
+      expect(LumoStartIntroGate.recentlyActive(now), isFalse);
+      LumoStartIntroGate.lastActive =
+          now.subtract(LumoStartIntroGate.recentUse);
+      expect(LumoStartIntroGate.recentlyActive(now), isFalse);
+      LumoStartIntroGate.lastActive =
+          now.subtract(const Duration(seconds: 5));
+      expect(LumoStartIntroGate.recentlyActive(now), isTrue);
+    });
   });
 }
