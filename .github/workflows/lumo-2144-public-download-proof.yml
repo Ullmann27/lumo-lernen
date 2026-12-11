@@ -1,0 +1,24 @@
+name: Verify public LUMO 2144 download without login
+on:
+  push:
+    branches: [jarvis/delivery-2144-20261211]
+    paths: ['.github/workflows/lumo-2144-public-download-proof.yml']
+permissions: {}
+jobs:
+  anonymous-android-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch and hash the full public APK with no GitHub credentials
+        run: |
+          set -euo pipefail
+          url='https://github.com/Ullmann27/lumo-lernen/releases/download/coachpreview-build-2144/LUMO-Lernen-0.15.23-2144-ARM64.apk'
+          for i in $(seq 1 36); do
+            if curl --silent --show-error --fail --location --head --max-time 10 "$url" >/dev/null; then break; fi
+            sleep 7
+          done
+          curl --silent --show-error --fail --location --retry 2 --max-time 420 "$url" -o android.apk
+          test "$(stat -c %s android.apk)" = 803569085
+          echo 'd579bae91129bef366f5e6ae78b6a4d703a38b179036ca2553bce9942a0aeceb  android.apk' | sha256sum -c
+          curl --silent --show-error --fail 'https://api.github.com/repos/Ullmann27/lumo-lernen/git/ref/tags/coachpreview-build-2144' | jq -e '.object.sha=="66a4b23a3c988b921db95a3286d55c496c36a299"'
+          echo 'Anonymous download verified: exact 2144 APK and exact source tag.'
