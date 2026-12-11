@@ -39,7 +39,7 @@ jobs:
           if [ ! -x "$tool" ]; then sdkmanager 'build-tools;36.0.0'; fi
           if [ -n "${JAVA_HOME_17_X64:-}" ]; then export JAVA_HOME="$JAVA_HOME_17_X64"; fi
           "$tool" verify --print-certs "$APK" | tee signer.txt
-          python3 -c 'import re, pathlib, os; s=pathlib.Path("signer.txt").read_text(); d=re.findall(r"^Signer #[0-9]+ (?:certificate )?SHA-256 digest:\\s*([0-9a-f]{64})\\s*$", s, re.I|re.M); assert [v.lower() for v in d] == [os.environ["CERT_SHA"]], "Signer mismatch or unsupported report"; print("Certificate verified")'
+          python3 -c 'import pathlib, os; s=pathlib.Path("signer.txt").read_text(); d=[v.rsplit(":",1)[1].strip().lower() for v in s.splitlines() if v.lower().startswith("signer #") and "sha-256 digest:" in v.lower() and "lineage" not in v.lower()]; assert d == [os.environ["CERT_SHA"]], "Signer mismatch or unsupported report"; print("Certificate verified")'
           aapt="$(dirname "$tool")/aapt"
           "$aapt" dump badging "$APK" > badging.txt
           grep -F "package: name='dev.ullmann.lumo.lumo_lernen.coachpreview' versionCode='2144' versionName='0.15.23'" badging.txt
