@@ -35,9 +35,11 @@ jobs:
           test "$(stat -c %s payload/Lumo-Lernen-Neu.apk)" = "$APK_SIZE"
           printf '%s  %s\n' "$APK_SHA" payload/Lumo-Lernen-Neu.apk | sha256sum -c
           export APK=payload/Lumo-Lernen-Neu.apk
-          tool="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
-          test -x "$tool"
-          "$tool" verify --print-certs "$APK" | grep -iFx "Signer #1 certificate SHA-256 digest: $CERT_SHA"
+          tool="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          if [ ! -x "$tool" ]; then sdkmanager 'build-tools;36.0.0'; fi
+          if [ -n "${JAVA_HOME_17_X64:-}" ]; then export JAVA_HOME="$JAVA_HOME_17_X64"; fi
+          "$tool" verify --print-certs "$APK" | tee signer.txt
+          python3 -c 'import re, pathlib, os; s=pathlib.Path("signer.txt").read_text(); d=re.findall(r"^Signer #[0-9]+ (?:certificate )?SHA-256 digest:\\s*([0-9a-f]{64})\\s*$", s, re.I|re.M); assert [v.lower() for v in d] == [os.environ["CERT_SHA"]], "Signer mismatch or unsupported report"; print("Certificate verified")'
           aapt="$(dirname "$tool")/aapt"
           "$aapt" dump badging "$APK" > badging.txt
           grep -F "package: name='dev.ullmann.lumo.lumo_lernen.coachpreview' versionCode='2144' versionName='0.15.23'" badging.txt
