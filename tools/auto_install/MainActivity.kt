@@ -36,6 +36,8 @@ class MainActivity : FlutterActivity() {
     }
     private var restoredHost = false
     private val restoredHostArgument = "--lumo-restored-host"
+    private var launcherStart = false
+    private val launcherStartArgument = "--lumo-launcher-start"
     private var pendingGame: MethodChannel.Result? = null
     private var pendingGameScene: String? = null
     private var pendingCallerReturnSession: String? = null
@@ -134,6 +136,10 @@ class MainActivity : FlutterActivity() {
         // Android restores this screen (back from a game or task after the
         // device freed memory, display change): no fresh app entry.
         restoredHost = savedInstanceState != null
+        // Neu geöffnet über das App-Symbol (oder die Liste der letzten Apps)
+        // ohne gespeicherten Zustand: echtes Öffnen der App, unabhängig davon,
+        // wie kurz die letzte Nutzung zurückliegt.
+        launcherStart = savedInstanceState == null && isLauncherIntent(intent)
         // A confirmed import is recovered/applied before Flutter plugins can
         // cache preferences or Dart can write a previous in-memory snapshot.
         LumoLocalBackupBridge.recoverBeforeFlutter(this)
@@ -143,13 +149,25 @@ class MainActivity : FlutterActivity() {
     /**
      * Lumos Einstieg (Portal-Video) gehört nur zum Öffnen der App. Startet Dart
      * in einer wiederhergestellten Oberfläche, erfährt es das über dieses
-     * Argument (Gegenstück: LumoStartIntroGate.restoredHostArgument).
+     * Argument (Gegenstück: LumoStartIntroGate.restoredHostArgument). Ein
+     * belegtes Öffnen über das App-Symbol meldet launcherStartArgument
+     * (Gegenstück: LumoStartIntroGate.launcherStartArgument); es geht der
+     * Zeitregel für einen Neustart kurz nach der letzten Nutzung vor.
      */
     override fun getDartEntrypointArgs(): List<String>? {
         val args = super.getDartEntrypointArgs()
-        if (!restoredHost) return args
-        return (args ?: emptyList()) + restoredHostArgument
+        val startKind = when {
+            restoredHost -> restoredHostArgument
+            launcherStart -> launcherStartArgument
+            else -> return args
+        }
+        return (args ?: emptyList()) + startKind
     }
+
+    private fun isLauncherIntent(intent: Intent?): Boolean =
+        intent != null &&
+            intent.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_LAUNCHER)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

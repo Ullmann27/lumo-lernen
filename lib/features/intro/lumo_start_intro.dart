@@ -57,6 +57,7 @@ class LumoStartIntroGate extends StatefulWidget {
     _playedThisStart = false;
     debugEnabled = null;
     hostRestored = false;
+    launcherStart = false;
     lastActive = null;
   }
 
@@ -67,6 +68,12 @@ class LumoStartIntroGate extends StatefulWidget {
   /// das Gerät Speicher freigegeben hat, oder ein Bildschirmwechsel. Das Kind
   /// ist dann schon in der App; der Einstieg gehört nur zum Öffnen der App.
   static const restoredHostArgument = '--lumo-restored-host';
+
+  /// Der Android-Host startet Dart mit diesem Argument, wenn das Kind die App
+  /// über ihr Symbol (oder die Liste der letzten Apps) neu öffnet und kein
+  /// gespeicherter Zustand vorliegt. Das ist belegt ein Öffnen der App und geht
+  /// der Zeitregel [recentUse] vor (Hinweis zur Android-Abnahme, 11.12.2026).
+  static const launcherStartArgument = '--lumo-launcher-start';
 
   /// Startet die App so kurz nach ihrer letzten Nutzung neu, war das kein
   /// Öffnen durch das Kind (etwa ein Neustart nach einem Fehler).
@@ -80,12 +87,16 @@ class LumoStartIntroGate extends StatefulWidget {
   /// Vom Host gemeldet: Oberfläche wiederhergestellt, nicht neu geöffnet.
   static bool hostRestored = false;
 
+  /// Vom Host gemeldet: über das App-Symbol frisch geöffnet.
+  static bool launcherStart = false;
+
   /// Letzte vermerkte Nutzung der App, beim Start gelesen.
   static DateTime? lastActive;
 
   /// Vor `runApp`: Startargumente des Hosts und die letzte Nutzung lesen.
   static Future<void> prepareStart(List<String> args) async {
     hostRestored = args.contains(restoredHostArgument);
+    launcherStart = !hostRestored && args.contains(launcherStartArgument);
     try {
       final prefs = await SharedPreferences.getInstance();
       final ms = prefs.getInt(_activeKey);
@@ -93,6 +104,16 @@ class LumoStartIntroGate extends StatefulWidget {
     } catch (_) {
       lastActive = null;
     }
+  }
+
+  /// Gehört dieser Start zum Öffnen der App? Ein wiederhergestellter Host
+  /// nie; ein belegtes Öffnen über das App-Symbol immer; ohne Angabe des
+  /// Hosts (andere Plattformen, Links) gilt die Zeitregel [recentlyActive].
+  @visibleForTesting
+  static bool freshEntry(DateTime now) {
+    if (hostRestored) return false;
+    if (launcherStart) return true;
+    return !recentlyActive(now);
   }
 
   /// War die App eben noch in Benutzung? Eine zurückgestellte Uhr zählt nicht.
@@ -201,8 +222,7 @@ class _LumoStartIntroGateState extends State<LumoStartIntroGate>
     final wanted = LumoStartIntroGate.enabled &&
         !LumoStartIntroGate._playedThisStart &&
         !widget.skip &&
-        !LumoStartIntroGate.hostRestored &&
-        !LumoStartIntroGate.recentlyActive(DateTime.now()) &&
+        LumoStartIntroGate.freshEntry(DateTime.now()) &&
         !MediaQuery.disableAnimationsOf(context);
     if (!wanted) {
       _appMounted = true;
