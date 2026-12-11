@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/app_state.dart';
@@ -13,6 +14,7 @@ import '../../core/reading_story_memory_repository.dart';
 import '../../domain/agent/lumo_agent_domain.dart';
 import '../../domain/reading/reading_attempt_history.dart';
 import '../../domain/reading/reading_domain.dart';
+import '../../domain/reading/reading_live_follow.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
@@ -34,6 +36,16 @@ class ReadingContent extends StatefulWidget {
   final LumoSpeechListener? speechListener;
   final LumoVoice? voice;
 
+  /// Nach dem letzten gehörten Wort fragt Lumo das Endergebnis ab, statt die
+  /// lange Stillepause der Erkennung abzuwarten. Bewertet wird nur das Ende.
+  @visibleForTesting
+  static const Duration sentenceHeardGrace = Duration(milliseconds: 700);
+
+  /// Eine selbst gemeldete Unsicherheit der Erkennung darunter macht aus
+  /// einem nicht passenden Satz keinen Lesefehler.
+  @visibleForTesting
+  static const double uncertainRecognition = .5;
+
   @override
   State<ReadingContent> createState() => _ReadingContentState();
 }
@@ -53,6 +65,10 @@ class _ReadingContentState extends State<ReadingContent>
 
   static const String _unclearReadingMessage =
       'Ich habe dich nicht gut verstanden. Das war kein Fehler. Lies bitte nochmal langsam.';
+
+  final _follower = const ReadingLiveFollower();
+  Timer? _sentenceHeardTimer;
+  int _readCount = 0;
 
   ReadingSessionProgress? _progress;
   late String _readingSessionId;
@@ -114,6 +130,7 @@ class _ReadingContentState extends State<ReadingContent>
         completedSentenceIds: const <String>[],
       );
       _activeWordIndex = 0;
+      _readCount = 0;
       _liveProblemWord = null;
       _loadingStory = false;
     });
@@ -127,6 +144,7 @@ class _ReadingContentState extends State<ReadingContent>
   void dispose() {
     ++_readingEpoch;
     _listenTimer?.cancel();
+    _sentenceHeardTimer?.cancel();
     _speech.cancel();
     _speech.dispose();
     WidgetsBinding.instance.removeObserver(this);
@@ -137,6 +155,8 @@ class _ReadingContentState extends State<ReadingContent>
   Future<void> _prepareCompanionInteraction() async {
     ++_readingEpoch;
     _listenTimer?.cancel();
+    _sentenceHeardTimer?.cancel();
+    _sentenceHeardTimer = null;
     _processing = false;
     await Future.wait([_speech.cancel(), _stopOwnedSpeech()]);
   }
@@ -245,6 +265,8 @@ class _ReadingContentState extends State<ReadingContent>
   Future<void> _toggleListening() async {
     if (_openingLibrary || ModalRoute.of(context)?.isCurrent != true) return;
     if (_speech.listening) {
+      _sentenceHeardTimer?.cancel();
+      _sentenceHeardTimer = null;
       await _speech.stopListening();
       return;
     }
@@ -282,9 +304,12 @@ class _ReadingContentState extends State<ReadingContent>
     if (!currentCapture() ||
         profileGeneration != widget.appState.profileGeneration) return;
 
+    _sentenceHeardTimer?.cancel();
+    _sentenceHeardTimer = null;
     setState(() {
       _processedTranscript = '';
       _activeWordIndex = 0;
+      _readCount = 0;
       _liveProblemWord = null;
       _lumoLine = 'Ich höre zu. Lies den Satz ruhig bis zum Ende.';
     });
@@ -297,27 +322,40 @@ class _ReadingContentState extends State<ReadingContent>
         if (!currentCapture() ||
             profileGeneration != widget.appState.profileGeneration) return;
         final sentence = _safeProgress.currentSentence;
-        final live =
-            _liveReadingPosition(sentence: sentence, transcript: words);
-        // Mutable speech previews can only move the reading cursor. They
-        // cannot close the microphone, label a mistake or confirm a sentence.
-        if (live.activeIndex != _activeWordIndex) {
-          setState(() => _activeWordIndex = live.activeIndex);
+        final live = _followLive(sentence: sentence, transcript: words);
+        // Mutable speech previews only move the reading trail, word by word.
+        // They never label a mistake or confirm a sentence. Within one capture
+        // the trail does not jump back when the recognizer revises a preview.
+        final read = math.max(_readCount, live.readCount);
+        final active = math.max(_activeWordIndex, live.activeIndex);
+        if (read != _readCount || active != _activeWordIndex) {
+          setState(() {
+            _readCount = read;
+            _activeWordIndex = active;
+          });
         }
+        _armSentenceHeard(live.complete, currentCapture);
       },
       onFinalResult: (words) {
+        _sentenceHeardTimer?.cancel();
+        _sentenceHeardTimer = null;
         if (!currentCapture() ||
             profileGeneration != widget.appState.profileGeneration) return;
         final evidence = _speech.lastRecognition;
-        if (evidence == null ||
-            evidence.text != words ||
-            evidence.needsConfirmation) {
+        if (evidence == null || evidence.text.trim() != words.trim()) {
           _handleNoMatch();
         } else {
-          _processTranscript(words);
+          // Android's on-device recognizer usually reports no confidence.
+          // The known sentence is checked word by word instead; reported low
+          // confidence only keeps a mismatch from counting as a mistake.
+          _processTranscript(words,
+              alternatives: evidence.alternatives,
+              confidence: evidence.confidence);
         }
       },
       onNoMatch: () {
+        _sentenceHeardTimer?.cancel();
+        _sentenceHeardTimer = null;
         if (!currentCapture() ||
             profileGeneration != widget.appState.profileGeneration) return;
         _handleNoMatch();
@@ -325,86 +363,29 @@ class _ReadingContentState extends State<ReadingContent>
     );
   }
 
-  _LiveReadingPosition _liveReadingPosition(
+  ReadingLivePosition _followLive(
       {required StorySentence sentence, required String transcript}) {
-    final expected = _normalizeTokens(sentence.text);
-    final spoken = _normalizeTokens(transcript);
-    if (expected.isEmpty || spoken.isEmpty)
-      return const _LiveReadingPosition(activeIndex: 0);
+    final words = sentence.words.isNotEmpty
+        ? sentence.words.map((word) => word.text).toList(growable: false)
+        : sentence.text.trim().split(RegExp(r'\s+'));
+    return _follower.follow(words: words, transcript: transcript);
+  }
 
-    var expectedIndex = 0;
-    for (final spokenToken in spoken) {
-      if (expectedIndex >= expected.length) break;
-      final expectedToken = expected[expectedIndex];
-      final score = _tokenSimilarity(expectedToken, spokenToken);
-      if (expectedToken == spokenToken ||
-          _isLumoVariant(expectedToken, spokenToken) ||
-          score >= .58) {
-        expectedIndex++;
-        continue;
-      }
-      if (score < .34) {
-        break;
-      }
+  /// When every word of the sentence was heard, Lumo asks for the final
+  /// result after a short grace instead of waiting for the platform's long
+  /// silence timeout. A revised preview that loses the sentence cancels it.
+  void _armSentenceHeard(bool complete, bool Function() currentCapture) {
+    if (!complete) {
+      _sentenceHeardTimer?.cancel();
+      _sentenceHeardTimer = null;
+      return;
     }
-
-    final active = expectedIndex.clamp(0, expected.length - 1).toInt();
-    return _LiveReadingPosition(activeIndex: active);
-  }
-
-  double _tokenSimilarity(String a, String b) {
-    if (a == b) return 1;
-    if (a.isEmpty || b.isEmpty) return 0;
-    final distance = _levenshtein(a, b);
-    final longest = a.length > b.length ? a.length : b.length;
-    return (1 - distance / longest).clamp(0.0, 1.0).toDouble();
-  }
-
-  bool _isLumoVariant(String expected, String spoken) {
-    if (expected != 'lumo') return false;
-    const variants = <String>{
-      'lumo',
-      'limo',
-      'loma',
-      'luna',
-      'luno',
-      'loom',
-      'lumen',
-      'lumos',
-      'humo',
-      'lu'
-    };
-    return variants.contains(spoken) ||
-        _tokenSimilarity(expected, spoken) >= .50;
-  }
-
-  int _levenshtein(String a, String b) {
-    final previous = List<int>.generate(b.length + 1, (index) => index);
-    final current = List<int>.filled(b.length + 1, 0);
-    for (var i = 0; i < a.length; i++) {
-      current[0] = i + 1;
-      for (var j = 0; j < b.length; j++) {
-        final insertCost = current[j] + 1;
-        final deleteCost = previous[j + 1] + 1;
-        final replaceCost = previous[j] + (a[i] == b[j] ? 0 : 1);
-        current[j + 1] =
-            math.min(math.min(insertCost, deleteCost), replaceCost);
-      }
-      for (var j = 0; j < previous.length; j++) {
-        previous[j] = current[j];
-      }
-    }
-    return previous[b.length];
-  }
-
-  List<String> _normalizeTokens(String value) {
-    return value
-        .toLowerCase()
-        .replaceAll('ß', 'ss')
-        .replaceAll(RegExp(r'[^a-zäöü\s]'), ' ')
-        .split(RegExp(r'\s+'))
-        .where((token) => token.isNotEmpty)
-        .toList(growable: false);
+    if (_sentenceHeardTimer != null) return;
+    _sentenceHeardTimer = Timer(ReadingContent.sentenceHeardGrace, () {
+      _sentenceHeardTimer = null;
+      if (!currentCapture() || !_speech.listening) return;
+      unawaited(_speech.stopListening());
+    });
   }
 
   Future<void> _advanceWithoutMicrophone() async {
@@ -427,6 +408,7 @@ class _ReadingContentState extends State<ReadingContent>
     setState(() {
       _listenStartedAt = null;
       _activeWordIndex = 0;
+      _readCount = 0;
       _liveProblemWord = null;
       _showNotHeardHint = false;
       _readingHelpUsed = false;
@@ -452,6 +434,7 @@ class _ReadingContentState extends State<ReadingContent>
     const calm = _unclearReadingMessage;
     setState(() {
       _activeWordIndex = 0;
+      _readCount = 0;
       _liveProblemWord = null;
       _lumoLine = calm;
       _showNotHeardHint = true;
@@ -462,7 +445,30 @@ class _ReadingContentState extends State<ReadingContent>
     ));
   }
 
-  void _processTranscript(String transcript) {
+  /// The recognizer's top result is used unless it is close to the sentence
+  /// and one of its own alternatives matches the sentence: then the child
+  /// read it and the top guess only misheard a word.
+  String _bestHeardSentence({
+    required StorySentence sentence,
+    required String transcript,
+    required List<String> alternatives,
+  }) {
+    final analyzer = _monitor.analyzer;
+    final top = analyzer.analyze(
+        expectedSentence: sentence.text, spokenTranscript: transcript);
+    if (top.correctEnough || top.alignmentScore < .5) return transcript;
+    for (final alternative in alternatives) {
+      final text = alternative.trim();
+      if (text.isEmpty || text == transcript) continue;
+      final candidate = analyzer.analyze(
+          expectedSentence: sentence.text, spokenTranscript: text);
+      if (candidate.correctEnough) return text;
+    }
+    return transcript;
+  }
+
+  void _processTranscript(String transcript,
+      {List<String> alternatives = const <String>[], double? confidence}) {
     final progress = _progress;
     if (progress == null || !_currentOwner || !_foreground) return;
     final text = transcript.trim();
@@ -474,12 +480,20 @@ class _ReadingContentState extends State<ReadingContent>
     _processedTranscript = text;
     _processing = true;
 
+    final heard = _bestHeardSentence(
+        sentence: progress.currentSentence,
+        transcript: text,
+        alternatives: alternatives);
+    final uncertain = confidence != null &&
+        confidence > 0 &&
+        confidence < ReadingContent.uncertainRecognition;
     final result = _monitor.processSentence(
-        childId: _childId, progress: progress, transcript: text);
+        childId: _childId, progress: progress, transcript: heard);
     final attemptDecision = _attemptLedger.recordAnalysis(
       sentence: progress.currentSentence,
       attemptNumber: progress.attemptNumber,
       analysis: result.analysis,
+      recognitionUncertain: uncertain,
     );
     final adjustedProgress = _progressAfterDecision(
       previous: progress,
@@ -508,12 +522,14 @@ class _ReadingContentState extends State<ReadingContent>
               progress.currentSentenceIndex ||
           adjustedProgress.isComplete) {
         _activeWordIndex = 0;
+        _readCount = 0;
         _liveProblemWord = null;
         _readingHelpUsed = false;
       } else {
-        final live = _liveReadingPosition(
-            sentence: progress.currentSentence, transcript: text);
+        final live =
+            _followLive(sentence: progress.currentSentence, transcript: heard);
         _activeWordIndex = live.activeIndex;
+        _readCount = 0;
         _liveProblemWord = attemptDecision.outcome ==
                 ReadingAttemptOutcome.retryBecauseRecognitionWasUnclear
             ? null
@@ -717,6 +733,7 @@ class _ReadingContentState extends State<ReadingContent>
                           finished: _finished,
                           lumoLine: _lumoLine,
                           activeWordIndex: _activeWordIndex,
+                          readCount: _readCount,
                           liveProblemWord: _liveProblemWord,
                           listening: _speech.listening,
                         ),
@@ -788,12 +805,6 @@ class _ReadingContentState extends State<ReadingContent>
       },
     );
   }
-}
-
-class _LiveReadingPosition {
-  const _LiveReadingPosition({required this.activeIndex});
-
-  final int activeIndex;
 }
 
 class _ReadingHeader extends StatelessWidget {
@@ -944,6 +955,7 @@ class _ActiveSentenceCard extends StatelessWidget {
     required this.reduceMotion,
     required this.lumoLine,
     required this.activeWordIndex,
+    this.readCount = 0,
     required this.liveProblemWord,
     required this.listening,
     required this.awaiting,
@@ -954,6 +966,7 @@ class _ActiveSentenceCard extends StatelessWidget {
   final bool reduceMotion, awaiting, finished;
   final String lumoLine;
   final int activeWordIndex;
+  final int readCount;
   final String? liveProblemWord;
   final bool listening;
 
@@ -991,6 +1004,7 @@ class _ActiveSentenceCard extends StatelessWidget {
               ReadingActiveSentenceView(
                 sentence: sentence,
                 activeWordIndex: activeWordIndex,
+                readCount: listening ? readCount : 0,
                 problemWord: liveProblemWord,
                 listening: listening,
                 paper: true,

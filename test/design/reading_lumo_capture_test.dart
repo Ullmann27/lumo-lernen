@@ -7,12 +7,14 @@ import 'package:lumo_lernen/core/app_settings.dart';
 import 'package:lumo_lernen/core/lumo_speech_listener.dart';
 import 'package:lumo_lernen/features/reading/reading_content.dart';
 import 'package:lumo_lernen/widgets/fox/lumo_character.dart';
+import 'package:lumo_lernen/widgets/fox/lumo_companion_requests.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/lumo_capture.dart';
 
 class _LocalSpeech extends LumoSpeechListener {
   bool active = false;
+  ValueChanged<String>? preview;
   @override
   bool get listening => active;
   @override
@@ -22,6 +24,7 @@ class _LocalSpeech extends LumoSpeechListener {
     VoidCallback? onNoMatch,
   }) async {
     active = true;
+    preview = onResult;
     notifyListeners();
   }
 
@@ -52,6 +55,7 @@ void main() {
       await tester.binding.setSurfaceSize(item.value);
       addTearDown(() => tester.binding.setSurfaceSize(null));
       const boundary = ValueKey('reading-new-frame');
+      final speech = _LocalSpeech();
       await tester.pumpWidget(RepaintBoundary(
         key: boundary,
         child: MaterialApp(
@@ -61,7 +65,7 @@ void main() {
               body: ReadingContent(
                   appState: state,
                   onBack: () {},
-                  speechListener: _LocalSpeech())),
+                  speechListener: speech)),
         ),
       ));
       await tester.runAsync(
@@ -73,6 +77,11 @@ void main() {
       await tester.ensureVisible(mic);
       await tester.tap(mic);
       await tester.pump(const Duration(milliseconds: 250));
+      // Lumo liest mit: die erste Satzhälfte ist gehört, die Spur steht davor.
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt.split(' ');
+      speech.preview!(sentence.take(sentence.length ~/ 2).join(' '));
+      await tester.pump(const Duration(milliseconds: 160));
       final partner = find.byKey(const ValueKey('reading-lumo-listening'));
       final fox =
           find.descendant(of: partner, matching: find.byType(LumoCharacter));

@@ -51,9 +51,14 @@ class _Speech extends LumoSpeechListener {
     notifyListeners();
   }
 
-  void finish(String text, {double? confidence = .95}) {
+  void finish(String text,
+      {double? confidence = .95, List<String> alternatives = const []}) {
     evidence = LumoSpeechRecognition(
-        captureId: starts, text: text, isFinal: true, confidence: confidence);
+        captureId: starts,
+        text: text,
+        isFinal: true,
+        confidence: confidence,
+        alternatives: alternatives);
     active = false;
     finalResult?.call(text);
     notifyListeners();
@@ -459,7 +464,15 @@ void main() {
                 find.byType(ReadingActiveSentenceView))
             .problemWord,
         isNull);
-    speech.finish(task.prompt, confidence: .37);
+    // The revised preview lost the sentence, so the microphone stays open.
+    await tester.pump(ReadingContent.sentenceHeardGrace * 2);
+    expect(speech.stops, 0);
+    // A final the recognizer itself rates as unsure never becomes a mistake.
+    final words = task.prompt.split(' ');
+    for (var index = 1; index < words.length; index += 2) {
+      words[index] = 'Zitrone';
+    }
+    speech.finish(words.join(' '), confidence: .37);
     await _frames(tester);
     expect(
         LumoCompanionRequests.instance.taskContext.value!.prompt, task.prompt);
@@ -535,5 +548,136 @@ void main() {
     expect(app.learningDailyDone(), 0);
     expect(app.learningSkills(), isEmpty);
     expect(tester.takeException(), isNull);
+  });
+
+  group('Lesemodus hört wirklich zu (Heinz, 11.12.2026)', () {
+    Future<(_Speech, _ReadingState)> mountReading(WidgetTester tester) async {
+      final speech = _Speech();
+      final app = await _mount(tester, _Speech());
+      LumoVoice.instance.isEnabled = false;
+      await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+              body: ReadingContent(
+                  appState: app, onBack: () {}, speechListener: speech))));
+      await _frames(tester);
+      return (speech, app);
+    }
+
+    ReadingActiveSentenceView view(WidgetTester tester) =>
+        tester.widget<ReadingActiveSentenceView>(
+            find.byType(ReadingActiveSentenceView));
+
+    testWidgets('Markierung folgt jedem gelesenen Wort sofort',
+        (tester) async {
+      final (speech, _) = await mountReading(tester);
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt;
+      final words = sentence.split(' ');
+      expect(words.length, greaterThanOrEqualTo(3));
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      for (var count = 1; count < words.length; count++) {
+        speech.emit(words.take(count).join(' '));
+        await tester.pump();
+        expect(view(tester).readCount, count, reason: words[count - 1]);
+        expect(view(tester).activeWordIndex, count, reason: words[count]);
+      }
+      // A word the recognizer did not catch does not freeze the trail.
+      speech.emit('${words.first} ähm ${words.skip(1).join(' ')}');
+      await tester.pump();
+      expect(view(tester).readCount, words.length);
+      // A revised, shorter preview does not pull the trail back.
+      speech.emit(words.first);
+      await tester.pump();
+      expect(view(tester).readCount, words.length);
+    });
+
+    testWidgets(
+        'erkannter Satz ohne Konfidenzwert wird angenommen und Lumo fragt '
+        'nach dem letzten Wort sofort das Ergebnis ab', (tester) async {
+      final (speech, app) = await mountReading(tester);
+      final bus = LumoCompanionRequests.instance;
+      final sentence = bus.taskContext.value!.prompt;
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.emit(sentence);
+      await tester.pump(ReadingContent.sentenceHeardGrace ~/ 2);
+      expect(speech.stops, 0);
+      await tester.pump(ReadingContent.sentenceHeardGrace);
+      expect(speech.stops, 1);
+      // Android's on-device recognizer reports no confidence (-1 -> null).
+      speech.finish('$sentence ', confidence: null);
+      await _frames(tester);
+      final id = SkillRecord.makeId('Lesen', 'Sätze vorlesen');
+      expect(app.learningSkills()[id]!.correct, 1);
+      expect(app.learningSkills()[id]!.wrong, 0);
+      expect(find.textContaining('Das war kein Fehler.'), findsNothing);
+      expect(bus.taskContext.value!.prompt, isNot(sentence));
+      expect(app.state.stars, 0);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('niedrige Konfidenz bei richtig gelesenem Satz zählt',
+        (tester) async {
+      final (speech, app) = await mountReading(tester);
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt;
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.finish(sentence, confidence: .37);
+      await _frames(tester);
+      final id = SkillRecord.makeId('Lesen', 'Sätze vorlesen');
+      expect(app.learningSkills()[id]!.correct, 1);
+      expect(find.textContaining('Das war kein Fehler.'), findsNothing);
+    });
+
+    testWidgets('falsch gelesenes Wort bekommt einen echten Hinweis statt '
+        '„nicht verstanden“', (tester) async {
+      final (speech, app) = await mountReading(tester);
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt;
+      final words = sentence.split(' ');
+      // Long sentences tolerate one off word; half the words are clearly off.
+      final misread = [...words];
+      for (var index = 1; index <= words.length ~/ 2; index++) {
+        misread[index] = index.isEven ? 'Zitrone' : 'Rakete';
+      }
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.finish(misread.join(' '), confidence: null);
+      await _frames(tester);
+      expect(find.textContaining('Das war kein Fehler.'), findsNothing);
+      expect(
+          find.textContaining(RegExp('Schau auf|Lies den Satz')), findsWidgets);
+      final id = SkillRecord.makeId('Lesen', 'Sätze vorlesen');
+      expect(app.learningSkills()[id], isNull);
+      expect(LumoCompanionRequests.instance.taskContext.value!.prompt,
+          sentence);
+    });
+
+    testWidgets('eine Alternative der Erkennung rettet ein verhörtes Wort',
+        (tester) async {
+      final (speech, app) = await mountReading(tester);
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt;
+      final words = sentence.split(' ');
+      final misheard = [...words]..[words.length - 1] = 'Zitrone.';
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.finish(misheard.join(' '),
+          confidence: null, alternatives: [sentence]);
+      await _frames(tester);
+      final id = SkillRecord.makeId('Lesen', 'Sätze vorlesen');
+      expect(app.learningSkills()[id]!.correct, 1);
+    });
+
+    testWidgets('fremdes Gerede wird weder angenommen noch als Fehler gezählt',
+        (tester) async {
+      final (speech, app) = await mountReading(tester);
+      final sentence =
+          LumoCompanionRequests.instance.taskContext.value!.prompt;
+      await _tap(tester, find.byIcon(Icons.mic_rounded));
+      speech.finish('ja', confidence: null);
+      await _frames(tester);
+      expect(find.textContaining('Das war kein Fehler.'), findsWidgets);
+      expect(app.learningSkills(), isEmpty);
+      expect(LumoCompanionRequests.instance.taskContext.value!.prompt,
+          sentence);
+    });
   });
 }

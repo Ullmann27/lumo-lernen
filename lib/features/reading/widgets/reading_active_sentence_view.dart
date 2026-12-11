@@ -8,6 +8,7 @@ class ReadingActiveSentenceView extends StatelessWidget {
     super.key,
     required this.sentence,
     required this.activeWordIndex,
+    this.readCount = 0,
     this.problemWord,
     this.listening = false,
     this.paper = false,
@@ -15,6 +16,9 @@ class ReadingActiveSentenceView extends StatelessWidget {
 
   final StorySentence sentence;
   final int activeWordIndex;
+
+  /// Wörter vor dem aktiven Wort, die Lumo beim Mitlesen schon gehört hat.
+  final int readCount;
   final String? problemWord;
   final bool listening;
   final bool paper;
@@ -32,7 +36,8 @@ class ReadingActiveSentenceView extends StatelessWidget {
         final normalized = _normalize(word.text);
         return ReadingSyllableChip(
           parts: word.syllables,
-          active: entry.key == activeWordIndex,
+          active: entry.key == activeWordIndex && entry.key >= readCount,
+          done: entry.key < readCount,
           problem: liveProblem.isNotEmpty && normalized == liveProblem,
           listening: listening,
           paper: paper,

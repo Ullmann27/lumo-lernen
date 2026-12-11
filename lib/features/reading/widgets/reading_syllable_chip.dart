@@ -7,6 +7,7 @@ class ReadingSyllableChip extends StatelessWidget {
     super.key,
     required this.parts,
     this.active = false,
+    this.done = false,
     this.problem = false,
     this.listening = false,
     this.paper = false,
@@ -15,6 +16,9 @@ class ReadingSyllableChip extends StatelessWidget {
 
   final List<String> parts;
   final bool active;
+
+  /// Beim Mitlesen schon gehört: ruhige Lesespur ohne Rahmen.
+  final bool done;
   final bool problem;
   final bool listening;
   final bool paper;
@@ -30,6 +34,7 @@ class ReadingSyllableChip extends StatelessWidget {
             ? LumoColors.teal
             : LumoColors.orange;
     final marked = active || problem;
+    final trail = done && !marked;
     final size = active ? 29.0 : 27.0;
     final base = paper ? const Color(0xFF103457) : LumoColors.blue;
     final alternate = paper ? const Color(0xFF9E3D24) : LumoColors.practice;
@@ -38,9 +43,14 @@ class ReadingSyllableChip extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 140),
       padding: EdgeInsets.symmetric(
-          horizontal: marked ? 10 : 0, vertical: marked ? 6 : 0),
+          horizontal: marked || trail ? 10 : 0,
+          vertical: marked || trail ? 6 : 0),
       decoration: BoxDecoration(
-        color: marked ? accent.withOpacity(.10) : Colors.transparent,
+        color: marked
+            ? accent.withOpacity(.10)
+            : trail
+                ? LumoColors.teal.withOpacity(.16)
+                : Colors.transparent,
         borderRadius: BorderRadius.circular(LumoRadius.sm),
         border: marked
             ? Border.all(color: accent.withOpacity(.55), width: 1.6)

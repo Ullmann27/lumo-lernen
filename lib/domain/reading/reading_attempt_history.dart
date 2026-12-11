@@ -70,8 +70,12 @@ class ReadingAttemptLedger {
     required StorySentence sentence,
     required int attemptNumber,
     required SentenceReadingAnalysis analysis,
+    bool recognitionUncertain = false,
   }) {
-    final recognitionUnclear = _isRecognitionUnclear(sentence.text, analysis);
+    // Meldet die Erkennung selbst Unsicherheit, wird ein nicht passender Satz
+    // nicht als Lesefehler gezählt. Ein passender Satz bleibt ein Treffer.
+    final recognitionUnclear = !analysis.correctEnough &&
+        (recognitionUncertain || _isRecognitionUnclear(sentence.text, analysis));
     final attempt = ReadingSentenceAttempt(
       sentenceId: sentence.id,
       sentenceText: sentence.text,
