@@ -130,6 +130,45 @@ abstract final class B {
       {'kind': 'timesRow', 'factor': factor, if (mark != null) 'mark': mark, if (hide) 'hide': true};
   static Map<String, Object?> array(int rows, int cols, {int? split, String color = 'blue'}) =>
       {'kind': 'array', 'rows': rows, 'cols': cols, if (split != null) 'split': split, 'color': color};
+  static Map<String, Object?> fraction(int num, int den,
+          {String shape = 'circle',
+          int away = 0,
+          int cut = 1,
+          bool pick = false,
+          bool label = true,
+          String color = 'blue'}) =>
+      {
+        'kind': 'fraction',
+        'num': num,
+        'den': den,
+        'shape': shape,
+        if (away > 0) 'away': away,
+        if (cut > 1) 'cut': cut,
+        if (pick) 'pick': true,
+        if (!label) 'label': false,
+        'color': color,
+      };
+  static Map<String, Object?> numberLine(int from, int to,
+          {int? start, List<int> hops = const [], String color = 'orange'}) =>
+      {
+        'kind': 'numberLine',
+        'from': from,
+        'to': to,
+        if (start != null) 'start': start,
+        if (hops.isNotEmpty) 'hops': hops,
+        'color': color,
+      };
+  static Map<String, Object?> money(List<int> cents) =>
+      {'kind': 'money', 'cents': cents};
+  static Map<String, Object?> bars(List<String> labels, List<int> values,
+          {String? unit, String style = 'bars'}) =>
+      {
+        'kind': 'bars',
+        'labels': labels,
+        'values': values,
+        if (unit != null) 'unit': unit,
+        'style': style,
+      };
   static Map<String, Object?> words(List<String> parts, List<String> tags) =>
       {'kind': 'words', 'parts': parts, 'tags': tags};
   static Map<String, Object?> ask(String id, String question, String kind,

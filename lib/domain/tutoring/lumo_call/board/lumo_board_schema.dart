@@ -43,6 +43,21 @@ abstract final class LumoBoardLimits {
   static const maxArray = 10;
   static const maxWords = 10;
   static const maxWordLength = 16;
+  // Tafel-Ausbau (additiv, 14.12.2026): Bruchstücke, Zahlenstrahl, Geld und
+  // Balken/Anteile.
+  static const maxFractionParts = 12;
+  static const maxFractionCut = 4;
+  static const maxFractionPieces = 24;
+  static const maxLineValue = 1000;
+  static const maxLineSpan = 100;
+  static const maxLineHops = 6;
+  static const maxMoneyItems = 12;
+  static const maxBars = 6;
+  static const maxBarLabel = 12;
+  static const maxBarValue = 1000;
+  static const moneyCents = [
+    1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000,
+  ];
 }
 
 enum LumoBoardIssueCode {
@@ -258,6 +273,89 @@ final class LumoBoardWords extends LumoBoardContent {
   int get partCount => parts.length;
   @override
   int get textLength => parts.fold(0, (s, p) => s + p.length);
+}
+
+enum LumoBoardFractionShape { circle, bar }
+
+/// Bruch als gleich große Stücke eines Ganzen; `part` = Stück (0 … den − 1).
+/// Die ersten [num] Stücke sind gefärbt. [away] gefärbte Stücke sind
+/// herausgehoben (z. B. beim Wegnehmen). [cut] unterteilt jedes Stück
+/// zusätzlich (Erweitern/Kürzen sichtbar: 1/4 mit cut 2 = 2/8). Mit [pick]
+/// darf das Kind Stücke antippen; die Zahl der gewählten Stücke ist dann die
+/// Antwort auf eine offene Zahlenfrage.
+final class LumoBoardFraction extends LumoBoardContent {
+  const LumoBoardFraction(this.num, this.den,
+      {this.shape = LumoBoardFractionShape.circle,
+      this.away = 0,
+      this.cut = 1,
+      this.pick = false,
+      this.label = true,
+      required this.color});
+  final int num, den, away, cut;
+  final LumoBoardFractionShape shape;
+  final bool pick;
+
+  /// Zeigt den Bruch als Zahl neben dem Bild (aus, wenn danach gefragt wird).
+  final bool label;
+  final LumoBoardColor color;
+  @override
+  int get partCount => den;
+  @override
+  int get textLength => 0;
+}
+
+/// Zahlenstrahl von [from] bis [to] mit Sprüngen ab [start]; `part` 0 ist der
+/// Startpunkt, `part` k der k-te Sprung (sein Zielpunkt).
+final class LumoBoardNumberLine extends LumoBoardContent {
+  const LumoBoardNumberLine(this.from, this.to,
+      {this.start, this.hops = const [], required this.color});
+  final int from, to;
+  final int? start;
+  final List<int> hops;
+  final LumoBoardColor color;
+
+  /// Start und alle Zwischenstände der Sprünge.
+  List<int> get stops {
+    final out = <int>[start ?? from];
+    for (final h in hops) {
+      out.add(out.last + h);
+    }
+    return out;
+  }
+
+  @override
+  int get partCount => hops.length + 1;
+  @override
+  int get textLength => 0;
+}
+
+/// Münzen und Scheine in Cent (nur echte Euro-Werte); `part` = Stück.
+final class LumoBoardMoney extends LumoBoardContent {
+  const LumoBoardMoney(this.cents);
+  final List<int> cents;
+  int get total => cents.fold(0, (s, c) => s + c);
+  @override
+  int get partCount => cents.length;
+  @override
+  int get textLength => 0;
+}
+
+enum LumoBoardBarStyle { bars, pie }
+
+/// Beschriftete Mengen als Balken oder als Anteile eines Ganzen; `part` =
+/// Balken bzw. Anteil.
+final class LumoBoardBars extends LumoBoardContent {
+  const LumoBoardBars(this.labels, this.values,
+      {this.unit, this.style = LumoBoardBarStyle.bars});
+  final List<String> labels;
+  final List<int> values;
+  final String? unit;
+  final LumoBoardBarStyle style;
+  @override
+  int get partCount => labels.length;
+  @override
+  int get textLength =>
+      labels.fold(0, (s, l) => s + l.length) + (unit?.length ?? 0);
 }
 
 // ---------------------------------------------------------------- Aktionen
@@ -486,7 +584,14 @@ class LumoBoardValidator {
     'timesRow': {'kind', 'factor', 'mark', 'hide'},
     'array': {'kind', 'rows', 'cols', 'split', 'color'},
     'words': {'kind', 'parts', 'tags'},
+    'fraction': {
+      'kind', 'num', 'den', 'shape', 'away', 'cut', 'pick', 'label', 'color',
+    },
+    'numberLine': {'kind', 'from', 'to', 'start', 'hops', 'color'},
+    'money': {'kind', 'cents'},
+    'bars': {'kind', 'labels', 'values', 'unit', 'style'},
   };
+  static final _unitPattern = RegExp(r'^[A-Za-zÄÖÜäöüß€%]{1,4}$');
   static final _columnRow = RegExp(r'^[0-9]{1,7}$');
   static final _columnMarks = RegExp(r'^[0-9_?]{1,7}$');
   static final _wordPattern = RegExp(r"^[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9'-]{0,15}$");
@@ -846,6 +951,122 @@ class LumoBoardValidator {
           tags.add(tag.first);
         }
         return LumoBoardWords(parts, List.unmodifiable(tags));
+      case 'fraction':
+        final den = _int(m, 'den', 1, LumoBoardLimits.maxFractionParts,
+            required: true)!;
+        final num = _int(m, 'num', 0, den, required: true)!;
+        final away = _int(m, 'away', 0, num, fallback: 0)!;
+        final cut =
+            _int(m, 'cut', 1, LumoBoardLimits.maxFractionCut, fallback: 1)!;
+        if (den * cut > LumoBoardLimits.maxFractionPieces) {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'cut');
+        }
+        final pick = m['pick'];
+        if (pick != null && pick is! bool) {
+          throw const _Reject(LumoBoardIssueCode.badType, 'pick');
+        }
+        final label = m['label'];
+        if (label != null && label is! bool) {
+          throw const _Reject(LumoBoardIssueCode.badType, 'label');
+        }
+        return LumoBoardFraction(num, den,
+            shape: _enum(m, 'shape', LumoBoardFractionShape.values) ??
+                LumoBoardFractionShape.circle,
+            away: away,
+            cut: cut,
+            pick: pick == true,
+            label: label != false,
+            color: color(LumoBoardColor.blue));
+      case 'numberLine':
+        final from =
+            _int(m, 'from', 0, LumoBoardLimits.maxLineValue, required: true)!;
+        final to =
+            _int(m, 'to', 0, LumoBoardLimits.maxLineValue, required: true)!;
+        if (to <= from || to - from > LumoBoardLimits.maxLineSpan) {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'to');
+        }
+        final start = _int(m, 'start', from, to);
+        final rawHops = m['hops'];
+        final hops = <int>[];
+        if (rawHops != null) {
+          if (rawHops is! List) {
+            throw const _Reject(LumoBoardIssueCode.badType, 'content.hops');
+          }
+          if (rawHops.length > LumoBoardLimits.maxLineHops) {
+            throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.hops');
+          }
+          var at = start ?? from;
+          for (final h in rawHops) {
+            if (h is! int) {
+              throw const _Reject(LumoBoardIssueCode.badType, 'content.hops');
+            }
+            at += h;
+            if (h == 0 || at < from || at > to) {
+              throw const _Reject(
+                  LumoBoardIssueCode.outOfRange, 'content.hops');
+            }
+            hops.add(h);
+          }
+        }
+        return LumoBoardNumberLine(from, to,
+            start: start,
+            hops: List.unmodifiable(hops),
+            color: color(LumoBoardColor.orange));
+      case 'money':
+        final raw = m['cents'];
+        if (raw == null) {
+          throw const _Reject(LumoBoardIssueCode.missingField, 'content.cents');
+        }
+        if (raw is! List) {
+          throw const _Reject(LumoBoardIssueCode.badType, 'content.cents');
+        }
+        if (raw.isEmpty || raw.length > LumoBoardLimits.maxMoneyItems) {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.cents');
+        }
+        final cents = <int>[];
+        for (final c in raw) {
+          if (c is! int) {
+            throw const _Reject(LumoBoardIssueCode.badType, 'content.cents');
+          }
+          if (!LumoBoardLimits.moneyCents.contains(c)) {
+            throw const _Reject(
+                LumoBoardIssueCode.outOfRange, 'content.cents');
+          }
+          cents.add(c);
+        }
+        return LumoBoardMoney(List.unmodifiable(cents));
+      case 'bars':
+        final labels = _strings(m['labels'], 'content.labels',
+            LumoBoardLimits.maxBars, LumoBoardLimits.maxBarLabel);
+        if (labels.length < 2) {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.labels');
+        }
+        final raw = m['values'];
+        if (raw is! List || raw.length != labels.length) {
+          throw const _Reject(LumoBoardIssueCode.badType, 'content.values');
+        }
+        final values = <int>[];
+        for (final v in raw) {
+          if (v is! int) {
+            throw const _Reject(LumoBoardIssueCode.badType, 'content.values');
+          }
+          if (v < 0 || v > LumoBoardLimits.maxBarValue) {
+            throw const _Reject(
+                LumoBoardIssueCode.outOfRange, 'content.values');
+          }
+          values.add(v);
+        }
+        if (values.every((v) => v == 0)) {
+          throw const _Reject(LumoBoardIssueCode.outOfRange, 'content.values');
+        }
+        final unit = _text(m, 'unit', 4);
+        if (unit != null && !_unitPattern.hasMatch(unit)) {
+          throw const _Reject(LumoBoardIssueCode.forbiddenContent, 'content.unit');
+        }
+        return LumoBoardBars(labels, List.unmodifiable(values),
+            unit: unit,
+            style: _enum(m, 'style', LumoBoardBarStyle.values) ??
+                LumoBoardBarStyle.bars);
     }
     throw const _Reject(LumoBoardIssueCode.unknownType, 'content.kind');
   }

@@ -6,6 +6,7 @@ import '../../domain/tutoring/lumo_call/board/lumo_board_media_catalog.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_scene.dart';
 import '../../domain/tutoring/lumo_call/board/lumo_board_schema.dart';
 import '../../widgets/baby_tutor/lumo_board_pointing.dart';
+import 'lumo_board_bausteine.dart';
 import 'lumo_board_graphics.dart';
 import 'lumo_board_tafel_inhalte.dart';
 
@@ -247,6 +248,16 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
             LumoBoardArray(:final rows, :final cols, :final split) =>
               'a$rows.$cols.$split',
             LumoBoardWords(:final parts) => 'x${parts.join(' ')}',
+            // Zähler, weggenommene Stücke und Sprünge gehören nicht zur
+            // Signatur: sie ändern sich im selben Bild und werden dort
+            // bewegt statt ausgetauscht.
+            LumoBoardFraction(:final den, :final shape, :final pick) =>
+              'f$den.${shape.name}.$pick',
+            LumoBoardNumberLine(:final from, :final to, :final start) =>
+              'l$from.$to.$start',
+            LumoBoardMoney(:final cents) => 'e${cents.join('.')}',
+            LumoBoardBars(:final labels, :final values, :final style) =>
+              'b${style.name}${labels.join('|')}${values.join('.')}',
           },
         LumoBoardGroupElement() => 'g',
         LumoBoardGraphicElement(:final graphic) => 'i${graphic.mediaId}',
@@ -277,7 +288,39 @@ class _LumoBoardSceneViewState extends State<LumoBoardSceneView> {
         LumoBoardArray(:final color) =>
           _tafel(id).array(c, LumoBoardSceneView.colors[color]!),
         LumoBoardWords() => _tafel(id).words(c),
+        LumoBoardFraction(:final color) => LumoBoardBruchBild(
+            bruch: c,
+            zugriff: _baustein(id),
+            farbe: LumoBoardSceneView.colors[color]!,
+            onGewaehlt: _pickAnswer()),
+        LumoBoardNumberLine(:final color) => LumoBoardZahlenstrahlBild(
+            line: c,
+            zugriff: _baustein(id),
+            farbe: LumoBoardSceneView.colors[color]!),
+        LumoBoardMoney() => LumoBoardGeldBild(money: c, zugriff: _baustein(id)),
+        LumoBoardBars() => LumoBoardBalkenBild(bars: c, zugriff: _baustein(id)),
       };
+
+  LumoBoardTeilZugriff _baustein(String id) => LumoBoardTeilZugriff(
+        id: id,
+        duration: _d,
+        partMark: (p) => _partMark(id, p),
+        pointed: (p) => _pointed(id, p),
+        target: (p, child) => _target(id, p, child),
+      );
+
+  /// Angetippte Bruchstücke beantworten die offene Zahlenfrage.
+  ValueChanged<int>? _pickAnswer() {
+    final ask = s.ask;
+    final answer = widget.onAnswer;
+    if (ask == null ||
+        answer == null ||
+        ask.answerKind != LumoBoardAnswerKind.number) {
+      return null;
+    }
+    return (n) => answer(LumoBoardAnswer(
+        questionId: ask.id, kind: ask.answerKind, value: '$n'));
+  }
 
   Widget _fractionBand(String id, int total, int chosen) => Semantics(
     label: '$chosen von $total gleich großen Teilen markiert',
