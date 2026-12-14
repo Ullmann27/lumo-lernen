@@ -14,7 +14,8 @@ final lumoMerkBitte = RegExp(
 /// Soll die Tafel-Nachhilfe die Äußerung zuerst prüfen?
 bool lumoTafelPruefen(LumoCallIntentKind kind, String raw) => switch (kind) {
       LumoCallIntentKind.unknown || LumoCallIntentKind.unclear => true,
-      LumoCallIntentKind.startLesson => lumoMerkBitte.hasMatch(raw),
+      LumoCallIntentKind.startLesson =>
+        lumoMerkBitte.hasMatch(raw) || lumoSchrittBitte.hasMatch(raw),
       _ => false,
     };
 

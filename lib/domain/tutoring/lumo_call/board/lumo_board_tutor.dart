@@ -8,6 +8,7 @@ import 'lumo_board_schema.dart';
 import 'lumo_board_scene.dart';
 
 part 'lumo_board_tafel_plaene.dart';
+part 'lumo_board_ausbau_plaene.dart';
 
 /// Ein LUMO-Turn der Offline-Tafel: Sprachsegmente + Tafel-Lieferung im
 /// selben Schema, das auch der Server (Bot 2) liefert.
@@ -43,6 +44,10 @@ enum LumoBoardTopic {
   wordClass,
   sentencePart,
   clarify,
+  // Tafel-Ausbau (14.12.2026)
+  fractionOps,
+  numberLine,
+  knowledge,
 }
 
 /// Kleine Bausteine für Aktionen (nur Datenstrukturen).
@@ -235,6 +240,7 @@ class LumoBoardTutor {
   List<String> _word = const [];
   String _wordText = '';
   final _TafelZustand _tafel = _TafelZustand();
+  final _AusbauZustand _ausbau = _AusbauZustand();
 
   /// Zuletzt offene Frage vor einer spontanen Rückfrage (zum Fortsetzen).
   LumoBoardTurn? _resume;
@@ -268,6 +274,9 @@ class LumoBoardTutor {
     'obst', 'baum', 'bluete', 'nadel', 'note', 'result', 'skip', 'hint',
     'col', 'reihe', 'feld', 'satz', 'frage', 'bsp', 'teil', 'zahlen', 'rest',
     'probe', 'merk', 'quot', 'bruchband',
+    // Tafel-Ausbau (14.12.2026)
+    'bruch-a', 'bruch-b', 'bruch-c', 'bau', 'strahl', 'zerl', 'geld',
+    'balken', 'wissen', 'kette',
   };
 
   static final _arith =
@@ -278,6 +287,10 @@ class LumoBoardTutor {
     _wrong = 0;
     _resume = null;
     final q = question.trim();
+    // Tafel-Ausbau: Brüche rechnen, Zahlenstrahl, Wissenstafeln. Greift nur
+    // bei Eingaben, die bisher nicht (oder nur allgemein) erkannt wurden.
+    final ausbau = _ausbauStart(q);
+    if (ausbau != null) return ausbau;
     final fraction = lumoProperFractionQuestion(q);
     if (fraction != null) {
       _a = fraction.$1;
@@ -1053,6 +1066,8 @@ class LumoBoardTutor {
       };
     }
     if (_pendingAsk != null) {
+      final ausbau = _ausbauHilfe(utterance) ?? _strahlAlsHilfe(utterance);
+      if (ausbau != null) return ausbau;
       final hilfe = _tafelHilfe(utterance);
       if (hilfe != null) return hilfe;
       // „Ich versteh’s nicht“ ohne Zahl: einfacher erklären statt „keine Zahl
@@ -1244,6 +1259,8 @@ class LumoBoardTutor {
     if (answer.questionId == 'q-small') {
       return _startArithmetic(8, '+', 7);
     }
+    final ausbau = _ausbauRespond(answer);
+    if (ausbau != null) return ausbau;
     final tafel = _tafelRespond(answer);
     if (tafel != null) return tafel;
     return switch (_topic) {

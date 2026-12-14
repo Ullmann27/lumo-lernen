@@ -470,3 +470,10 @@ String? _satzAus(String raw) {
   if (lumoSatzWoerter(s).length < 2) return null;
   return s;
 }
+
+/// Ausdrückliche Bitte, eine Rechnung zerlegt Schritt für Schritt (am
+/// Zahlenstrahl) zu zeigen – z. B. „zeig mir 37 + 25 am Zahlenstrahl“.
+/// Tafel-Ausbau 14.12.2026; ergänzt die feste Übungsstunde, ersetzt sie nicht.
+final lumoSchrittBitte = RegExp(
+    r'zahlenstrahl|schritt f(?:ü|ue)r schritt|in schritten|zerleg',
+    caseSensitive: false);

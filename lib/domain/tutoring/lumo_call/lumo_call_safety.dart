@@ -79,6 +79,38 @@ abstract final class LumoCallSafety {
     return inSpeech ?? inReply;
   }
 
+  /// Schmale Staatskunde-Ausnahme (Tafel-Ausbau 14.12.2026): Eine kurze
+  /// Wissensfrage, deren EINZIGER Sperrtreffer das Grundwort „Politik“ ist
+  /// („Was ist Politik?“), darf die feste, geprüfte Offline-Wissenstafel
+  /// bekommen. Sie geht nie an den Server. Parteien, Politikerinnen und
+  /// Politiker, Wahlkampf, Parlament und alle übrigen Sperrthemen bleiben beim
+  /// festen Stopp-Satz; Hilfe- und Datenschutzsignale haben weiter Vorrang.
+  static bool civicsBasics(String input) {
+    if (input.length > 240) return false;
+    final plain = folded(input);
+    final text = plain
+        .replaceAll(RegExp(r'[^a-z0-9@.,:+%=×÷−-]+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ');
+    if (_helpSignal.hasMatch(text) || _privateSignal.hasMatch(text)) {
+      return false;
+    }
+    final hits = _unsafeTopic.allMatches(text).map((m) => m[0]).toList();
+    if (hits.isEmpty || hits.any((h) => h != 'politik')) return false;
+    // Zusätzlich ausdrücklich: keine Parteien (auch Einzahl), Personen,
+    // Ämter, Wahlkampf oder Wahlempfehlungen.
+    if (_civicsExcluded.hasMatch(text)) return false;
+    return RegExp(
+            r'\?|\b(?:was|wie|warum|wieso|weshalb|wozu|erklaer\w*|versteh\w*|'
+            r'bedeute\w*|heisst|zeig\w*)\b')
+        .hasMatch(plain);
+  }
+
+  static final _civicsExcluded = RegExp(
+    r'partei|politiker|wahlkampf|wahlprogramm|kanzler|praesident|minister|'
+    r'regierung|parlament|abgeordnet|nationalrat|bundestag|landtag|opposition|'
+    r'koalition|wen soll|wen waehl|waehlen soll|links|rechts|demonstr',
+  );
+
   static String? _contentRedirect(String input) {
     final text = folded(input)
         .replaceAll(RegExp(r'[^a-z0-9@.,:+%=×÷−-]+'), ' ')
