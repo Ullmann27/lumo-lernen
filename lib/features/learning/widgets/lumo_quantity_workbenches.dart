@@ -160,7 +160,8 @@ class LumoEqualGroupsWorkbench extends StatelessWidget {
         const Text('Gleich große Gruppen', style: _title),
         const SizedBox(height: 6),
         Text(
-            '$groups Gruppen mit je $perGroup Steinen. '
+            '$groups ${groups == 1 ? 'Gruppe' : 'Gruppen'} mit je '
+            '$perGroup ${perGroup == 1 ? 'Stein' : 'Steinen'}. '
             'Markiere jede Gruppe, die du schon gezählt hast.',
             style: _caption),
         const SizedBox(height: 14),

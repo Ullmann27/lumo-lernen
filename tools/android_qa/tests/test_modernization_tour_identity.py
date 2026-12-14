@@ -305,6 +305,90 @@ class TourKartLandingStartTests(unittest.TestCase):
         self.assertIsNone(TOUR_MODULE._read_garage_footer(png, 'START'))
 
 
+@unittest.skipUnless(shutil.which('tesseract'), 'tesseract is required to read the real hub')
+class TourKartHubStartTests(unittest.TestCase):
+    """The Kart hub of native 14631250 starts the quick race from a golden tile.
+
+    Unified run 48427374308 ended with "Missing Android kart footer at step 1:
+    Weiter": the tile is captioned "Start", sits beside the course preview at
+    about a third of the height and its caption splits the gold surface in two.
+    """
+
+    HUB = ROOT / 'tools/android_qa/tests/fixtures/kart-hub-14631250/hub-2400x1080.jpg'
+    FIXTURES = ROOT / 'tools/android_qa/tests/fixtures'
+
+    def test_real_hub_start_tile_is_found_beside_the_course_preview(self):
+        png = self.HUB.read_bytes()
+        point = TOUR_MODULE._read_garage_footer(png, 'Start', min_y=.15, max_y=.6)
+        self.assertIsNotNone(point)
+        # Inside the golden tile (x 1926-2352, y 270-486), right of the preview.
+        self.assertTrue(1926 < point[0] < 2352, point)
+        self.assertTrue(270 < point[1] < 486, point)
+        self.assertIsNotNone(TOUR_MODULE._read_garage_footer(png, 'Spielarten'))
+
+    def test_real_hub_has_neither_the_landing_start_nor_the_wizard_footer(self):
+        png = self.HUB.read_bytes()
+        self.assertIsNone(TOUR_MODULE._read_garage_footer(png, 'START'))
+        self.assertIsNone(TOUR_MODULE._read_garage_footer(png, 'Weiter'))
+
+    def test_older_screens_do_not_show_the_hub_marker(self):
+        for name in ('kart-landing-700baf49/landing-1280x720.jpg',
+                     'kart-landing-700baf49/landing-2400x1080.jpg',
+                     'kart-garage-api35/garage-step1-640x320.png'):
+            with self.subTest(name=name):
+                png = (self.FIXTURES / name).read_bytes()
+                self.assertIsNone(TOUR_MODULE._read_garage_footer(png, 'Spielarten'))
+
+    def test_real_hub_start_is_tapped_and_binds_the_quick_race(self):
+        png = self.HUB.read_bytes()
+        calls = []
+
+        def adb(*args, **kwargs):
+            calls.append(args)
+            return '[Kart] race_world_ready: sonnenhafen mode=race'
+
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.object(TOUR_MODULE, 'godot_alive', return_value=True), \
+                patch.object(TOUR_MODULE, '_screencap', return_value=png), \
+                patch.object(TOUR_MODULE.time, 'sleep'), \
+                patch.object(TOUR_MODULE.base, 'adb', side_effect=adb), \
+                patch.object(TOUR_MODULE.evidence, 'garage_replaced', return_value={}), \
+                patch.object(TOUR_MODULE.evidence, 'rendered_race_frame', return_value={}), \
+                patch.dict('os.environ', {'LUMO_NATIVE_STAGE_MENU': '0'}):
+            report = TOUR_MODULE._start_actual_embedded_race(Path(temp))
+            touches = json.loads((Path(temp) / '21_kart_real_touches.json').read_text())
+        self.assertEqual(report['expected_mode'], 'race')
+        self.assertEqual(report['expected_track'], 'sonnenhafen')
+        self.assertEqual([touch['step'] for touch in touches], ['hub-primary-race'])
+        self.assertEqual(touches[0]['button'], 'Start')
+        taps = [call for call in calls if call[:3] == ('shell', 'input', 'tap')]
+        self.assertEqual(len(taps), 1)
+        self.assertTrue(1926 < int(taps[0][3]) < 2352 and 270 < int(taps[0][4]) < 486, taps)
+
+
+class TourHubMarkerTests(unittest.TestCase):
+    def test_a_start_word_without_the_hub_dock_is_not_taken_for_the_tile(self):
+        asked = []
+
+        def read(png, expected, **band):
+            asked.append((expected, band))
+            # A frame that carries "Start" in the upper band but no hub dock.
+            return (295, 144) if expected == 'Start' else None
+
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.object(TOUR_MODULE, 'godot_alive', return_value=True), \
+                patch.object(TOUR_MODULE, '_screencap', return_value=b'frame'), \
+                patch.object(TOUR_MODULE, '_read_garage_footer', side_effect=read), \
+                patch.object(TOUR_MODULE, '_raise_if_blank_native_frame'), \
+                patch.object(TOUR_MODULE.time, 'sleep'), \
+                patch.object(TOUR_MODULE.base, 'adb', return_value=''), \
+                patch.dict('os.environ', {'LUMO_NATIVE_STAGE_MENU': '0'}):
+            with self.assertRaises(RuntimeError) as caught:
+                TOUR_MODULE._start_actual_embedded_race(Path(temp))
+        self.assertIn('Missing Android kart footer at step 1: Weiter', str(caught.exception))
+        self.assertNotIn('Start', [expected for expected, _ in asked])
+
+
 class TourRaceModeTests(unittest.TestCase):
     def test_premium_start_binds_the_tour_to_the_real_grand_prix_mode(self):
         with tempfile.TemporaryDirectory() as temp, \

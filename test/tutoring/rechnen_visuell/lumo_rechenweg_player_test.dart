@@ -466,6 +466,7 @@ void main() {
             startStufe: NachhilfeStufe.vorzeigen,
             reduceMotion: true,
             rechenwegVisuell: true,
+            onSpeak: (_) async {},
           ),
         ),
       ));
@@ -475,6 +476,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byType(LumoRechenwegPlayer), findsOneWidget);
+      expect(
+        tester.widget<LumoRechenwegVisuellSeite>(
+          find.byType(LumoRechenwegVisuellSeite),
+        ).stimme,
+        isA<LumoErklaerStimmeOriginal>(),
+        reason: 'Keine alten Sprecheraufnahmen statt der Originalstimme.',
+      );
       expect(
         tester
             .widget<LumoRechenwegVisuellSeite>(

@@ -354,7 +354,7 @@ class _QuizShowContentState extends State<QuizShowContent>
         );
       }
     } catch (_) {
-      if (_currentOwner()) {
+      if (_currentOwner() && mounted) {
         await showDialog<void>(
           context: context,
           builder: (dialogContext) => AlertDialog(

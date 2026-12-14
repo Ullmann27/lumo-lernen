@@ -1,8 +1,10 @@
 // A07 – Silben bauen in der Lernwerkstatt: Silbentrennung, Ablauf (6.2),
 // Reduced Motion, richtige und falsche Reihenfolge, Ziehen und Antippen.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumo_lernen/core/primary_school_word_data.dart';
+import 'package:lumo_lernen/core/lumo_voice_clips.dart';
 import 'package:lumo_lernen/features/learning/lab/learning_workshop_catalog.dart';
 import 'package:lumo_lernen/features/learning/lab/learning_workshop_syllable_flow.dart';
 import 'package:lumo_lernen/widgets/design/lumo_motion.dart';
@@ -235,6 +237,46 @@ void main() {
               matching: find.byType(FractionalTranslation)),
           findsNothing);
       expect(await tester.pumpAndSettle(), lessThanOrEqualTo(4));
+    });
+
+    testWidgets('Transfer zeigt keine Bild- oder Beispielhilfe vor der Wahl',
+        (tester) async {
+      final transfer = SyllableTask.fromWordData('Banane', transfer: true)!;
+      var instructions = 0;
+      await tester.pumpWidget(_host(
+          WorkshopSyllableFlow(tasks: [transfer],
+              onReadInstruction: () => instructions++),
+          disableAnimations: true));
+      await tester.pump();
+      expect(find.text('Baue das Wort: die Banane'), findsOneWidget);
+      expect(find.bySemanticsLabel('Bild: Banane'), findsNothing);
+      expect(find.byKey(const ValueKey('syllable-magic-show')), findsNothing);
+      expect(find.byKey(const ValueKey('syllable-clap-cue')), findsOneWidget);
+      expect(find.byKey(const ValueKey('syllable-tap-cue')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('syllable-read-instruction')));
+      await tester.pump();
+      expect(instructions, 1);
+      expect(find.byKey(const ValueKey('syllable-magic-show')), findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('syllable-hint')));
+      await tester.tap(find.byKey(const ValueKey('syllable-hint')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('syllable-magic-show')), findsOneWidget);
+    });
+
+    test('Anleitung nutzt eine enthaltene Originalaufnahme ohne Lösungswort',
+        () async {
+      LumoVoiceClips.useWebsiteVoice();
+      LumoVoiceClips.debugSetFreeCatalog(null);
+      addTearDown(() => LumoVoiceClips.debugSetFreeCatalog(null));
+      await LumoVoiceClips.ensureFreeLoaded();
+      const instruction = WorkshopSyllableFlow.instruction;
+      for (final task in _tasks) {
+        expect(instruction.toLowerCase(), isNot(contains(task.word.toLowerCase())));
+      }
+      final clips = LumoVoiceClips.freeLessonSequence(instruction);
+      expect(clips.single.id, 'web_78bce0aaee42f847');
+      expect((await rootBundle.load('assets/${clips.single.assetSource}')).lengthInBytes,
+          greaterThan(1024));
     });
 
     testWidgets('Einführung: Silben fliegen ein, dann interaktiv',

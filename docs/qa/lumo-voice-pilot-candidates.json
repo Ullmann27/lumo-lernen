@@ -1,0 +1,226 @@
+[
+  {
+    "grade": 1,
+    "subject": "Mathematik",
+    "unit": "Mengenvergleich",
+    "text": "🍎🍎 oder 🍎 – wo sind mehr Äpfel?",
+    "spoken_text": "🍎🍎 oder 🍎 – wo sind mehr Äpfel?"
+  },
+  {
+    "grade": 1,
+    "subject": "Deutsch",
+    "unit": "Buchstaben-Lautierung",
+    "text": "Welcher Buchstabe passt zum Laut „wwww“?",
+    "spoken_text": "Welcher Buchstabe passt zum Laut „wwww“?"
+  },
+  {
+    "grade": 1,
+    "subject": "Lesen",
+    "unit": "Woerter lesen",
+    "text": "Lies: Es ist grün und wächst am Ast.\nWelches Wort passt?",
+    "spoken_text": "Lies: Es ist grün und wächst am Ast.\nWelches Wort passt?"
+  },
+  {
+    "grade": 1,
+    "subject": "Rechtschreibung",
+    "unit": "Haeufige Woerter",
+    "text": "Der ___ bellt.\nWelche Schreibweise passt in die Lücke?",
+    "spoken_text": "Der ___ bellt.\nWelche Schreibweise passt in die Lücke?"
+  },
+  {
+    "grade": 1,
+    "subject": "Schreiben",
+    "unit": "Buchstaben nachspuren",
+    "text": "Spure den Buchstaben D nach.",
+    "spoken_text": "Spure den Buchstaben D nach."
+  },
+  {
+    "grade": 1,
+    "subject": "Sachunterricht",
+    "unit": "Verkehr",
+    "text": "Womit fährt man auf Schienen?",
+    "spoken_text": "Womit fährt man auf Schienen?"
+  },
+  {
+    "grade": 1,
+    "subject": "Englisch",
+    "unit": "Farben",
+    "text": "Was bedeutet „light green“?",
+    "spoken_text": "Was bedeutet „light green“?"
+  },
+  {
+    "grade": 1,
+    "subject": "Logik",
+    "unit": "Muster",
+    "text": "Das Muster wiederholt sich immer gleich: Dreieck – Kreis – Dreieck – Kreis – Dreieck – ? Welche Form folgt?",
+    "spoken_text": "Das Muster wiederholt sich immer gleich: Dreieck – Kreis – Dreieck – Kreis – Dreieck – ? Welche Form folgt?"
+  },
+  {
+    "grade": 2,
+    "subject": "Mathematik",
+    "unit": "Mengenvergleich",
+    "text": "🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+    "spoken_text": "🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?"
+  },
+  {
+    "grade": 2,
+    "subject": "Deutsch",
+    "unit": "Wortfamilien",
+    "text": "Welche Wörter gehören zur Wortfamilie „les“?",
+    "spoken_text": "Welche Wörter gehören zur Wortfamilie „les“?"
+  },
+  {
+    "grade": 2,
+    "subject": "Lesen",
+    "unit": "Woerter lesen",
+    "text": "Lies: Sie scheint am Tag am Himmel.\nWelches Wort passt?",
+    "spoken_text": "Lies: Sie scheint am Tag am Himmel.\nWelches Wort passt?"
+  },
+  {
+    "grade": 2,
+    "subject": "Rechtschreibung",
+    "unit": "Haeufige Woerter",
+    "text": "Meine ___ heißt Anna.\nWelche Schreibweise passt in die Lücke?",
+    "spoken_text": "Meine ___ heißt Anna.\nWelche Schreibweise passt in die Lücke?"
+  },
+  {
+    "grade": 2,
+    "subject": "Schreiben",
+    "unit": "Satz abschreiben",
+    "text": "Schreibe: Lena füttert die Katze.",
+    "spoken_text": "Schreibe: Lena füttert die Katze."
+  },
+  {
+    "grade": 2,
+    "subject": "Sachunterricht",
+    "unit": "Zeit und Kalender",
+    "text": "Wie viele Minuten hat eine halbe Stunde?",
+    "spoken_text": "Wie viele Minuten hat eine halbe Stunde?"
+  },
+  {
+    "grade": 2,
+    "subject": "Englisch",
+    "unit": "Familie",
+    "text": "Was bedeutet „grandparents“?",
+    "spoken_text": "Was bedeutet „grandparents“?"
+  },
+  {
+    "grade": 2,
+    "subject": "Logik",
+    "unit": "Muster",
+    "text": "Das Muster wiederholt sich immer gleich: Quadrat – Quadrat – Stern – Quadrat – Quadrat – Stern – ? Welche Form folgt?",
+    "spoken_text": "Das Muster wiederholt sich immer gleich: Quadrat – Quadrat – Stern – Quadrat – Quadrat – Stern – ? Welche Form folgt?"
+  },
+  {
+    "grade": 3,
+    "subject": "Mathematik",
+    "unit": "Mengenvergleich",
+    "text": "🍎🍎🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+    "spoken_text": "🍎🍎🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?"
+  },
+  {
+    "grade": 3,
+    "subject": "Deutsch",
+    "unit": "Synonyme",
+    "text": "Welches Wort hat eine ähnliche Bedeutung wie „mutig“?",
+    "spoken_text": "Welches Wort hat eine ähnliche Bedeutung wie „mutig“?"
+  },
+  {
+    "grade": 3,
+    "subject": "Lesen",
+    "unit": "Woerter lesen",
+    "text": "Lies: Darauf sitzt du am Tisch.\nWelches Wort passt?",
+    "spoken_text": "Lies: Darauf sitzt du am Tisch.\nWelches Wort passt?"
+  },
+  {
+    "grade": 3,
+    "subject": "Rechtschreibung",
+    "unit": "Haeufige Woerter",
+    "text": "In den ___ fahren wir an einen See.\nWelche Schreibweise passt in die Lücke?",
+    "spoken_text": "In den ___ fahren wir an einen See.\nWelche Schreibweise passt in die Lücke?"
+  },
+  {
+    "grade": 3,
+    "subject": "Schreiben",
+    "unit": "Buchstaben nachspuren",
+    "text": "Schreibe das Wort: Schlüssel",
+    "spoken_text": "Schreibe das Wort: Schlüssel"
+  },
+  {
+    "grade": 3,
+    "subject": "Sachunterricht",
+    "unit": "Wasserkreislauf",
+    "text": "Wohin fließt ein Bach meistens?",
+    "spoken_text": "Wohin fließt ein Bach meistens?"
+  },
+  {
+    "grade": 3,
+    "subject": "Englisch",
+    "unit": "Schulsachen",
+    "text": "Wie heißt „Stift“ auf Englisch?",
+    "spoken_text": "Wie heißt „Stift“ auf Englisch?"
+  },
+  {
+    "grade": 3,
+    "subject": "Logik",
+    "unit": "Muster",
+    "text": "Das Muster wiederholt sich immer gleich: Kreis – Kreis – Dreieck – Kreis – Kreis – Dreieck – ? Welche Form folgt?",
+    "spoken_text": "Das Muster wiederholt sich immer gleich: Kreis – Kreis – Dreieck – Kreis – Kreis – Dreieck – ? Welche Form folgt?"
+  },
+  {
+    "grade": 4,
+    "subject": "Mathematik",
+    "unit": "Mengenvergleich",
+    "text": "🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?",
+    "spoken_text": "🍎🍎🍎🍎🍎🍎 oder 🍎🍎🍎🍎🍎🍎🍎🍎 – wo sind mehr Äpfel?"
+  },
+  {
+    "grade": 4,
+    "subject": "Deutsch",
+    "unit": "Satzglieder",
+    "text": "Lies: „Der Hund jagt den Ball.“ Welche Wörter antworten auf „Wen oder was?“?",
+    "spoken_text": "Lies: „Der Hund jagt den Ball.“ Welche Wörter antworten auf „Wen oder was?“?"
+  },
+  {
+    "grade": 4,
+    "subject": "Lesen",
+    "unit": "Woerter lesen",
+    "text": "Lies: Dort leihst du Bücher aus.\nWelches Wort passt?",
+    "spoken_text": "Lies: Dort leihst du Bücher aus.\nWelches Wort passt?"
+  },
+  {
+    "grade": 4,
+    "subject": "Rechtschreibung",
+    "unit": "Haeufige Woerter",
+    "text": "Die Forscherin macht eine wichtige ___.\nWelche Schreibweise passt in die Lücke?",
+    "spoken_text": "Die Forscherin macht eine wichtige ___.\nWelche Schreibweise passt in die Lücke?"
+  },
+  {
+    "grade": 4,
+    "subject": "Schreiben",
+    "unit": "Buchstaben nachspuren",
+    "text": "Schreibe das Wort: Gemüsesuppe",
+    "spoken_text": "Schreibe das Wort: Gemüsesuppe"
+  },
+  {
+    "grade": 4,
+    "subject": "Sachunterricht",
+    "unit": "Stromkreise",
+    "text": "Der Schalter wird geöffnet. Was geschieht im einfachen Stromkreis?",
+    "spoken_text": "Der Schalter wird geöffnet. Was geschieht im einfachen Stromkreis?"
+  },
+  {
+    "grade": 4,
+    "subject": "Englisch",
+    "unit": "Verben",
+    "text": "Wie heißt „trinken“ auf Englisch?",
+    "spoken_text": "Wie heißt „trinken“ auf Englisch?"
+  },
+  {
+    "grade": 4,
+    "subject": "Logik",
+    "unit": "Muster",
+    "text": "Das Muster wiederholt sich immer gleich: Quadrat – Dreieck – Quadrat – Dreieck – ? Welche Form folgt?",
+    "spoken_text": "Das Muster wiederholt sich immer gleich: Quadrat – Dreieck – Quadrat – Dreieck – ? Welche Form folgt?"
+  }
+]

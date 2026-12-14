@@ -7,10 +7,17 @@ import 'guided_place_value_arithmetic.dart';
 /// Uses the verified operands from the current task after the child requests help.
 class ArithmeticTaskAid extends StatelessWidget {
   const ArithmeticTaskAid(
-      {super.key, required this.task, required this.reduceMotion, this.showExtended = false});
+      {super.key,
+      required this.task,
+      required this.reduceMotion,
+      this.showExtended = false,
+      this.lastWrongAnswer});
   final TaskInstance task;
   final bool reduceMotion;
   final bool showExtended;
+
+  /// The child's last wrong answer to this task; the Punktefeld adapts to it.
+  final int? lastWrongAnswer;
 
   @override
   Widget build(BuildContext context) {
@@ -34,12 +41,19 @@ class ArithmeticTaskAid extends StatelessWidget {
           rows: a,
           columns: b,
           practice: true,
+          lastWrongAnswer: lastWrongAnswer,
           reduceMotion: reduceMotion);
     }
     final op = data['operation'];
-    if (showExtended && a <= 100 && b > 0 && b <= 100 &&
-        ((op == 'addition' && a + b == expected && a + b > 20 && a + b <= 100) ||
-         (op == 'subtraction' && a > 20 && a - b == expected && a >= b))) {
+    if (showExtended &&
+        a <= 100 &&
+        b > 0 &&
+        b <= 100 &&
+        ((op == 'addition' &&
+                a + b == expected &&
+                a + b > 20 &&
+                a + b <= 100) ||
+            (op == 'subtraction' && a > 20 && a - b == expected && a >= b))) {
       return GuidedPlaceValueArithmetic(
         key: ValueKey('place-value-${task.taskInstanceId}'),
         left: a,

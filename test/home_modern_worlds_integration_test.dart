@@ -124,6 +124,9 @@ void main() {
     await tester.scrollUntilVisible(discover, 250,
         scrollable: find.byType(Scrollable).first, maxScrolls: 140);
     await tester.ensureVisible(discover);
+    // A scroll/layout frame must settle before tapping the actual header.
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(discover.hitTestable(), findsOneWidget);
     await tester.tap(discover);
     await tester.pump(const Duration(milliseconds: 650));
     for (final name in const [

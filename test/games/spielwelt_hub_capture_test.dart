@@ -55,6 +55,7 @@ void main() {
         'rhythm',
         'chess',
         'skypost',
+        'escape',
         'kart',
         'connectFour',
         'quizShow',

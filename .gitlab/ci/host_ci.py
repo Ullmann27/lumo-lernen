@@ -33,9 +33,19 @@ GITHUB_JOBS = (*PRODUCER_JOBS, 'acceptance-proof')
 NATIVE_CANONICAL_URL = 'https://github.com/Ullmann27/lumo-godot.git'
 NATIVE_GITLAB_URL = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-godot-import-20261130.git'
 
+NATIVE_CANDIDATE_URL = 'https://gitlab.com/continuum-devicce-ai-group1/lumo-godot.git'
+
 
 def read_contract() -> dict:
     return json.loads(CONTRACT_PATH.read_text())
+
+
+def private_native_candidate_ref(contract: dict) -> str:
+    ref = contract.get('native_candidate_ref')
+    if not isinstance(ref, str) or not re.fullmatch(
+            r'refs/heads/qa/[A-Za-z0-9][A-Za-z0-9_-]*', ref):
+        raise RuntimeError('A named QA ref is required for the private Godot candidate')
+    return ref
 
 
 def validate_native_transport(contract: dict) -> str:
@@ -46,9 +56,12 @@ def validate_native_transport(contract: dict) -> str:
     expected = {
         'github_public_bootstrap': (NATIVE_CANONICAL_URL, False),
         'gitlab_private_mirror': (NATIVE_GITLAB_URL, True),
+        'gitlab_private_candidate': (NATIVE_CANDIDATE_URL, False),
     }
     if mode not in expected:
         raise RuntimeError('An explicit reviewed native transport mode is required')
+    if mode == 'gitlab_private_candidate' and contract.get('native_project_id') != '88341388':
+        raise RuntimeError('The private candidate requires the reviewed native project')
     url, migrated = expected[mode]
     if (contract.get('native_transport_url') != url
             or contract.get('native_repository_migration_complete') is not migrated):
@@ -210,18 +223,22 @@ def environment(root: Path, contract: dict, job: str, group: str) -> dict:
     for name in ('GITHUB_ENV', 'GITHUB_PATH', 'GITHUB_OUTPUT', 'GITHUB_STEP_SUMMARY'):
         Path(env[name]).touch()
     env['PATH'] = str(root / '.ci-tools/python/bin') + os.pathsep + env['PATH']
-    if mode == 'gitlab_private_mirror':
+    if mode in ('gitlab_private_mirror', 'gitlab_private_candidate'):
+        env.pop('LUMO_PRIVATE_NATIVE_CANDIDATE', None)
+        if mode == 'gitlab_private_candidate':
+            env['LUMO_PRIVATE_NATIVE_CANDIDATE'] = '1'
         helper = root / '.gitlab/ci/git_credential.py'
         # Only this exact canonical native URL is redirected. Credentials are
         # confined to the existing exact-path GitLab credential helper.
-        env.update({'GIT_CONFIG_COUNT': '4',
+        env.update({'GIT_CONFIG_COUNT': '5',
             'GIT_CONFIG_KEY_0': 'url.' + contract['native_transport_url'] + '.insteadOf',
             'GIT_CONFIG_VALUE_0': contract['native_canonical_url'],
             'GIT_CONFIG_KEY_1': 'credential.helper', 'GIT_CONFIG_VALUE_1': '',
             'GIT_CONFIG_KEY_2': 'credential.helper',
             'GIT_CONFIG_VALUE_2': '!python3 ' + shlex.quote(str(helper)),
             'GIT_CONFIG_KEY_3': 'credential.https://gitlab.com.useHttpPath',
-            'GIT_CONFIG_VALUE_3': 'true'})
+            'GIT_CONFIG_VALUE_3': 'true',
+            'GIT_CONFIG_KEY_4': 'http.followRedirects', 'GIT_CONFIG_VALUE_4': 'false'})
     # Bootstrap checkout constructs a separate allowlisted, token-free Git
     # environment. The job itself retains its same-project artifact token.
     env.pop('GH_TOKEN', None)
@@ -358,7 +375,7 @@ def require_native_android_compile(root: Path) -> dict:
 
 
 def acceptance(root: Path, contract: dict, identity: dict) -> None:
-    from artifact_transport import digest, version_identity
+    from artifact_transport import candidate_apk_identity, digest
     for field in ('source_tree', 'pipeline_config_commit'):
         if not re.fullmatch(r'[0-9a-f]{40}', identity.get(field, '')):
             raise RuntimeError('Missing exact source or pipeline configuration identity')
@@ -380,11 +397,10 @@ def acceptance(root: Path, contract: dict, identity: dict) -> None:
                     contract['native_repository_migration_complete']):
             raise RuntimeError('Missing successful exact-source same-pipeline host gate: ' + key)
     release = root / 'release'
-    name = 'Lumo-Lernen-Test-' + contract['version'].replace('+', '-') + '.apk'
+    name, version_name, version_code = candidate_apk_identity(contract)
     apk = release / name
     provenance = json.loads((release / 'BUILD-PROVENANCE.json').read_text())
     verified = json.loads((release / 'APK-VERIFICATION.json').read_text())
-    version_name, version_code = version_identity(contract)
     expected = {'package': contract['package'], 'versionName': version_name, 'versionCode': version_code,
                 'flutter_source_commit': identity['commit'], 'abis': ['arm64-v8a'],
                 'signingCertificateSha256': contract['signer_sha256'],

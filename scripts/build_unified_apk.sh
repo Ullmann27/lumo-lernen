@@ -50,8 +50,25 @@ if [ "${CI:-}" = true ] || [ "${LUMO_GRADLE_CENTRAL_MIRROR:-0}" = 1 ]; then
   cp scripts/gradle/lumo-maven-central-mirror.init.gradle "$gradle_init_dir/"
   sha256sum "$gradle_init_dir/lumo-maven-central-mirror.init.gradle"
 fi
+# Adresse der Familien-Website für den Knopf „Anleitung auf der Website“.
+# Leer: Die App zeigt den Knopf nicht. Gesetzt: nur eine https-Adresse, die der
+# Eigentümer für genau diesen Bau freigegeben hat. Kein Standardwert im Skript.
+lumo_website_url="${LUMO_WEBSITE_URL:-}"
+case "$lumo_website_url" in
+  ""|https://?*) ;;
+  *) echo "LUMO_WEBSITE_URL muss leer sein oder mit https:// beginnen" >&2; exit 1 ;;
+esac
 version_values=$(python3 scripts/build_version.py)
 read -r lumo_version_name lumo_build_number <<< "$version_values"
+premium_options=()
+case "${LUMO_INTERNAL_PREMIUM_TEST:-0}" in
+  0) ;;
+  1)
+    bash scripts/verify_internal_premium_candidate.sh "$lumo_version_name" "$lumo_build_number"
+    premium_options+=(--dart-define=LUMO_INTERNAL_PREMIUM_TEST=true)
+    ;;
+  *) echo 'LUMO_INTERNAL_PREMIUM_TEST must be 0 or 1' >&2; exit 1 ;;
+esac
 if [ ! -d android ]; then
   # A Flutter scaffold may replace dependency metadata even with --no-pub.
   # Generate outside this repository and copy ONLY its native Android host.
@@ -84,10 +101,11 @@ if [ "$split_apks" = 1 ]; then
     "-PlumoLocalArm64=$gradle_local_arm64")
 fi
 flutter build apk --no-pub --release --target-platform "$target_platforms" \
-  "${split_options[@]}" \
+  "${split_options[@]}" "${premium_options[@]}" \
   --build-number "$lumo_build_number" --build-name "$lumo_version_name" \
   --dart-define=LUMO_BUILD_NUMBER="$lumo_build_number" \
   --dart-define=LUMO_VERSION_NAME="$lumo_version_name" \
+  --dart-define=LUMO_WEBSITE_URL="$lumo_website_url" \
   --dart-define=LUMO_SIDE_BY_SIDE=true
 require_clean_sources
 mkdir -p dist

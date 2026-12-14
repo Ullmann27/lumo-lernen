@@ -382,7 +382,7 @@ class _WortartenScreenState extends State<WortartenScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             if (_typ == _WortartenFrageTyp.wortKategorisieren) ...[
               _buildWortAnzeige(),

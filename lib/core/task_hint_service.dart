@@ -1,13 +1,133 @@
+import 'half_plus_quarter.dart';
 import '../domain/learning/whole_arithmetic.dart';
 import '../domain/tutoring/lumo_nachhilfe.dart';
+import 'explain/lumo_task_explainer.dart';
 import 'holo_lesson_catalog.dart';
 import 'school_exercise_generator.dart';
+
+part 'task_hint_targeted.dart';
 
 /// Immediate offline explanations of the next step, never the stored answer.
 class TaskHintService {
   const TaskHintService();
 
-  String explain(LumoTask task, {int level = 1}) {
+  /// Lumos aufgabenbezogene Erklärung mit Bild für die Tafel, falls es für
+  /// diese Aufgabe eine gibt. Aufgaben mit Diagramm behalten ihre eigene Hilfe.
+  LumoTaskExplanation? explanationFor(LumoTask task) => task.dataChart != null
+      ? null
+      : const LumoTaskExplainer().explain(ExplainInput.of(task));
+
+  /// [stellenwertAufloesen] ist nur für die Mini-Lektion des lokalen Tutors
+  /// gedacht: Dort zeigt die dritte Stufe die Zerlegung mit Zehnerstangen.
+  /// Im Übungsablauf bleibt auch der dritte Tipp ohne Lösung.
+  ///
+  /// Die bewährte Tippfolge bleibt, wenn sie auf genau diese Aufgabe eingeht
+  /// (siehe [usesProvenHints]). Eine Folge aus allgemeinen Sätzen, die zu
+  /// jeder Aufgabe der Einheit passen würde, weicht Lumos Erklärung zu genau
+  /// dieser Aufgabe. Bei einer reinen Rechnung nennt außerdem schon der erste
+  /// Tipp ihre Zahlen.
+  String explain(LumoTask task,
+      {int level = 1, bool stellenwertAufloesen = false}) {
+    final bewaehrt = _bewaehrterTipp(task,
+        level: level, stellenwertAufloesen: stellenwertAufloesen);
+    if (stellenwertAufloesen) return bewaehrt;
+    final eigen = explanationFor(task);
+    if (eigen == null) return bewaehrt;
+    if (!usesProvenHints(task)) return eigen.step(level);
+    if (level == 1 && !nenntAngabe(task.prompt, bewaehrt)) {
+      return _einstiegMitZahlen(task, eigen) ?? bewaehrt;
+    }
+    return bewaehrt;
+  }
+
+  /// Einheiten, deren bewährte Tipps aus den Ziffern der Aufgabe gebaut
+  /// sind, ohne eine ganze Zahl der Angabe zu wiederholen.
+  static const _folgenAusZiffern = <String>{
+    'Schriftliche Addition',
+    'Schriftliche Subtraktion',
+  };
+
+  /// Ob für diese Aufgabe die bewährte Tippfolge gilt: Sie stammt aus einer
+  /// gezielt für diese Aufgabenform gebauten Hilfe, oder eine ihrer drei
+  /// Stufen nennt eine Angabe der Aufgabe (eine ihrer Zahlen oder ein Wort in
+  /// Anführungszeichen), oder Lumo hat keine eigene Erklärung dafür.
+  bool usesProvenHints(LumoTask task) {
+    if (_folgenAusZiffern.contains(task.unit)) return true;
+    if (_hatGezielteFolge(task)) return true;
+    for (var level = 1; level <= 3; level++) {
+      if (nenntAngabe(task.prompt, _bewaehrterTipp(task, level: level))) {
+        return true;
+      }
+    }
+    return explanationFor(task) == null;
+  }
+
+  /// Folgt die Aufgabe einer der gezielt gebauten Hilfen (Diagramm, eigene
+  /// Aufgabenform, Brüche, Dezimalzahlen, Stellenwert, kleines Einmaleins,
+  /// Silben, Rechtschreibregel)? Die Reihenfolge entspricht
+  /// [_bewaehrterTipp]: Ein Einheiten-Tipp davor verdeckt die späteren.
+  bool _hatGezielteFolge(LumoTask task) {
+    if (task.dataChart != null) return true;
+    // Die Ersatzprobe ist die Methode; die Karten zu nennen wäre hier schon
+    // die halbe Antwort.
+    if (task.unit.toLowerCase().contains('dass oder das')) return true;
+    for (var level = 1; level <= 3; level++) {
+      if (gezielterHint(task, level) != null ||
+          _fractionHint(task, level) != null ||
+          _decimalHint(task, level) != null) {
+        return true;
+      }
+      if (_unitHint(task, level) != null) continue;
+      if (_placeValueHint(task, level, aufloesen: false) != null ||
+          _kleinesEinmaleins(task, level) != null ||
+          _silbenHint(task, level) != null ||
+          _rechtschreibHint(task, level) != null) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Erster Tipp einer reinen Rechnung mit ihren Zahlen. Er muss zum zweiten
+  /// bewährten Tipp passen: Führt der über das Zerlegen, schickt der erste
+  /// das Kind nicht schon zum Untereinanderschreiben.
+  String? _einstiegMitZahlen(LumoTask task, LumoTaskExplanation eigen) {
+    final rechnung = _reineRechnung(task.prompt);
+    if (rechnung == null) return null;
+    final einstieg = eigen.step(1);
+    final zweiter = _bewaehrterTipp(task, level: 2);
+    if (!einstieg.contains('untereinander') &&
+        !einstieg.contains('darunter')) {
+      return einstieg;
+    }
+    if (zweiter.contains('untereinander')) return einstieg;
+    final links = rechnung.group(1)!;
+    final rechts = rechnung.group(3)!;
+    return switch (rechnung.group(2)!) {
+      '+' => 'Zu $links kommen $rechts dazu. Das geht gut in Teilen: '
+          'erst die große Stelle, dann die kleineren.',
+      '−' || '-' => 'Von $links sollen $rechts weg. Das geht gut in Teilen: '
+          'erst die große Stelle, dann die kleineren.',
+      _ => null,
+    };
+  }
+
+  static final _zahl = RegExp(r'\d+(?:[.,]\d+)*');
+  static final _zitat = RegExp(r'„([^“”"]+)[“”"]');
+
+  /// Nennt [tipp] eine Zahl oder ein zitiertes Wort aus [prompt]?
+  static bool nenntAngabe(String prompt, String tipp) {
+    final zahlen = {for (final m in _zahl.allMatches(prompt)) m[0]!};
+    if (_zahl.allMatches(tipp).any((m) => zahlen.contains(m[0]))) return true;
+    for (final m in _zitat.allMatches(prompt)) {
+      final wort = m[1]!.trim();
+      if (wort.length >= 2 && tipp.contains(wort)) return true;
+    }
+    return false;
+  }
+
+  String _bewaehrterTipp(LumoTask task,
+      {int level = 1, bool stellenwertAufloesen = false}) {
     if (task.dataChart case final exercise?) {
       if (exercise.tallyToTable) {
         return switch (level) {
@@ -24,6 +144,10 @@ class TaskHintService {
         _ => 'Füge für jedes gezählte Stück ein Kästchen hinzu. Wenn du 0 gelesen hast, trage ausdrücklich Null ein.',
       };
     }
+    // Aufgabenformen mit eigenem Weg: Tipps mit den Zahlen und Wörtern der
+    // Aufgabe, jede Stufe ein neuer Schritt.
+    final gezielt = gezielterHint(task, level);
+    if (gezielt != null) return gezielt;
     // Fractional values need their own unit before any integer counting or
     // ten-bridge strategy is considered. Hints use only the visible givens.
     final fraction = _fractionHint(task, level);
@@ -36,7 +160,8 @@ class TaskHintService {
     final unitHint = _unitHint(task, level);
     if (unitHint != null) return unitHint;
     // Offline-Stellenwerthilfe mit drei verschiedenen Erklärungsformen.
-    final placeValue = _placeValueHint(task, level);
+    final placeValue = _placeValueHint(task, level,
+        aufloesen: stellenwertAufloesen);
     if (placeValue != null) return placeValue;
     // Kleines Einmaleins: Punktefeld und Kernaufgaben statt allgemeiner Sätze.
     final mal = _kleinesEinmaleins(task, level);
@@ -168,6 +293,12 @@ class TaskHintService {
     }
     if (unit.contains('endlaut')) {
       return 'Sprich das Wort bis ganz zum Ende und höre auf den letzten Laut. Laut und geschriebener Buchstabe können verschieden sein.';
+    }
+    if (unit.contains('doppelmitlaut')) {
+      return 'Sprich das Wort langsam. Klingt der Selbstlaut kurz und schnell? Nach einem kurzen Selbstlaut schreibt man den Mitlaut oft doppelt.';
+    }
+    if (unit.contains('dass oder das')) {
+      return 'Mach die Ersatzprobe: Setz „dieses“ oder „welches“ in die Lücke. Klingt der Satz dann noch richtig, schreibst du es mit einem s. Passt keines davon, schreibst du es mit zwei s.';
     }
     if (unit.contains('anfang') || unit.contains('laut')) {
       return 'Sprich das Wort langsam und höre auf den ersten Laut. Ein Laut kann mit mehreren Buchstaben geschrieben werden, etwa Sch.';
@@ -312,7 +443,9 @@ class TaskHintService {
   /// Rechtschreibung: Lumo nennt die passende Regel oder Strategie
   /// (Mitsprechen, Verlängern, Ableiten, Merken), nie das richtige Wort.
   String? _rechtschreibHint(LumoTask task, int level) {
-    if (task.subject != 'Deutsch') return null;
+    if (task.subject != 'Deutsch' && task.subject != 'Rechtschreibung') {
+      return null;
+    }
     if (!task.prompt.contains('Schreibweise') &&
         !task.prompt.contains('richtig geschrieben')) {
       return null;
@@ -685,6 +818,13 @@ class TaskHintService {
   String? _fractionHint(LumoTask task, int level) {
     if (task.subject != 'Mathematik') return null;
     final prompt = task.prompt.trim();
+    if (task.visual == HalfPlusQuarter.visual && prompt == HalfPlusQuarter.prompt) {
+      return switch (level) {
+        <= 1 => '1/2 und 1/4 sind verschieden groß. Schau auf den Bruchstreifen: Wie kannst du die Stücke gleich groß machen?',
+        2 => 'Unterteile 1/2 in Stücke so groß wie 1/4. Der blaue Anteil am Ganzen bleibt dabei gleich.',
+        _ => 'Lege ein Viertel dazu. Zähle die gefärbten Stücke und vergleiche sie mit allen gleich großen Stücken des ganzen Streifens.',
+      };
+    }
     final expansion = RegExp(
       r'^(?:Knobelaufgabe: )?Erweitere den Bruch (\d+)/(\d+) mit (\d+)\. Wie heißt der neue Bruch\?$',
     ).firstMatch(prompt);
@@ -765,7 +905,8 @@ class TaskHintService {
         : 'Prüfe einen Schritt nach dem anderen: zuerst die Größe eines Teils mit dem Nenner, dann die gemeinten Teile mit dem Zähler. Die Teile müssen gleich groß bleiben.';
   }
 
-  String? _placeValueHint(LumoTask task, int level) {
+  String? _placeValueHint(LumoTask task, int level,
+      {bool aufloesen = false}) {
     if (task.subject != 'Mathematik') return null;
     final prompt = task.prompt.toLowerCase();
     final unit = task.unit.toLowerCase();
@@ -798,7 +939,10 @@ class TaskHintService {
           '${wantsOnes ? "Welche einzelnen Stifte bleiben übrig?" : "Wie viele volle Päckchen sind das?"}';
     }
     // Dritter Versuch: ein neuer, gegenständlicher Zugang mit Transferaufgabe.
-    final check = tens * 10 + ((ones + 1) % 10);
+    final check = wantsOnes
+        ? number + (ones == 9 ? -1 : 1)
+        : number + (tens == 9 ? -10 : 10);
+    // Die Zerlegung bleibt in Stufe 3 sichtbar (task_hint_structure_test S8).
     return wantsOnes
         ? 'Sieh $number als $tens Zehnerstangen und $ones einzelne Würfel. '
             'Jede Stange enthält genau zehn Würfel. Die einzelnen $ones Würfel '
@@ -827,6 +971,14 @@ class TaskHintService {
     return null;
   }
 
+  /// Reine Rechnung wie „47 + 28 = ?“ oder „Rechne 9 · 6“.
+  static RegExpMatch? _reineRechnung(String prompt) =>
+      RegExp(r'^\s*(?:(?:Schriftlich|Blitzlicht):\s*)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*=\s*\?\s*$')
+          .firstMatch(prompt) ??
+      RegExp(r'^\s*(?:Rechne\s+)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*[.?]?\s*$',
+              caseSensitive: false)
+          .firstMatch(prompt);
+
   String _guidedHint(LumoTask task, int level) {
     final unit = task.unit.toLowerCase();
     if (task.subject == 'Mathematik') {
@@ -834,12 +986,7 @@ class TaskHintService {
       if (million != null) return million;
       final missing = _MissingNumber.parse(task.prompt);
       if (missing != null) return missing.hint(level);
-      final expression = RegExp(
-                  r'^\s*(?:(?:Schriftlich|Blitzlicht):\s*)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*=\s*\?\s*$')
-              .firstMatch(task.prompt) ??
-          RegExp(r'^\s*(?:Rechne\s+)?(\d+)\s*([+−\-×·*:÷])\s*(\d+)\s*[.?]?\s*$',
-                  caseSensitive: false)
-              .firstMatch(task.prompt);
+      final expression = _reineRechnung(task.prompt);
       if (expression != null) {
         final left = int.parse(expression.group(1)!);
         final right = int.parse(expression.group(3)!);
@@ -847,7 +994,12 @@ class TaskHintService {
         if (op == '+') {
           final nextTen = (left ~/ 10 + 1) * 10;
           final missing = nextTen - left;
-          if (level >= 3 && left % 10 != 0 && right > missing) {
+          // Nur wenn nach dem Zehner ein kleiner Rest bleibt. Sonst hieße der
+          // Tipp „geh die übrigen 137 Schritte weiter“ (406 + 141).
+          if (level >= 3 &&
+              left % 10 != 0 &&
+              right > missing &&
+              right - missing < 10) {
             return 'Von $left bis $nextTen fehlen $missing. '
                 'Teile $right in $missing und ${right - missing}. '
                 'Gehe zuerst bis $nextTen und dann die übrigen '
@@ -875,7 +1027,11 @@ class TaskHintService {
         }
         if (op == '-' || op == '−') {
           final toTen = left % 10;
-          if (level >= 3 && toTen > 0 && right > toTen && right <= left) {
+          if (level >= 3 &&
+              toTen > 0 &&
+              right > toTen &&
+              right - toTen < 10 &&
+              right <= left) {
             return 'Gehe von $left zuerst $toTen Schritte bis ${left - toTen} zurück. '
                 'Von den $right Schritten bleiben noch ${right - toTen}. '
                 'Gehe auch diese zurück. Wo landest du? '
@@ -957,8 +1113,8 @@ class TaskHintService {
           : 'Prüfe jede Antwort: Gibt es im Text eine Stelle, die sie belegt? Wähle erst, wenn du diese Stelle gefunden hast.';
     }
     return level == 2
-        ? '${explain(task)} Probiere jede Antwort einzeln und begründe, ob sie zur Frage passt.'
-        : '${explain(task)} Schließe zuerst eine unpassende Antwort aus. Vergleiche die übrigen noch einmal mit dem entscheidenden Wort in der Frage.';
+        ? '${_bewaehrterTipp(task)} Probiere jede Antwort einzeln und begründe, ob sie zur Frage passt.'
+        : '${_bewaehrterTipp(task)} Schließe zuerst eine unpassende Antwort aus. Vergleiche die übrigen noch einmal mit dem entscheidenden Wort in der Frage.';
   }
 }
 

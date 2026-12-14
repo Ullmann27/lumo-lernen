@@ -211,6 +211,13 @@ class _GamesContentState extends State<GamesContent> {
     await _launch3D('stars');
   }
 
+  Future<void> _launchEscape() async {
+    if (_launchingGame || !await _allowLaunch() || !mounted) return;
+    LumoCompanionRequests.instance
+        .recordInteraction(LumoInteractionKind.gameRequested);
+    await _launch3D('escape');
+  }
+
   Future<void> _launch3D(String scene, {bool livingVillage = false}) async {
     if (_launchingGame || widget.appState.backupBusy) return;
     if (!await _allowLaunch() ||
@@ -301,6 +308,7 @@ class _GamesContentState extends State<GamesContent> {
       final owner = hubOwner ?? await widget.appState.captureLearningProfile();
       await widget.appState.prepareLearningLease(owner);
       while (mounted && widget.appState.isCurrentLearningLease(owner)) {
+        if (!mounted) break;
         WorldSchoolMissionRequest? school;
         final launched = await launchLumo3D(
           context,
@@ -536,6 +544,8 @@ class _GamesContentState extends State<GamesContent> {
           SpielweltPortal.skypost(onOpen: () => _launch3D('skypost'))
         else if (route.identity == 'stars')
           SpielweltPortal.stars(onOpen: _launchStars)
+        else if (route.identity == 'escape')
+          SpielweltPortal.escape(onOpen: _launchEscape)
         else if (route.identity == 'connectFour')
           SpielweltPortal.connectFour(onOpen: _launchConnectFour)
         else if (route.identity == 'quizShow')

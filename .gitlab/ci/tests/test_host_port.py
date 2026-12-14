@@ -218,6 +218,13 @@ class HostPortContracts(unittest.TestCase):
 
     def test_explicit_public_bootstrap_cannot_claim_migration(self):
         contract = host_ci.read_contract()
+        candidate = {**contract}
+        self.assertEqual(host_ci.validate_native_transport(candidate), 'gitlab_private_candidate')
+        with self.assertRaises(RuntimeError):
+            host_ci.validate_native_transport({**candidate, 'native_project_id': '88341389'})
+        contract = {**candidate, 'native_transport_mode': 'github_public_bootstrap',
+                    'native_transport_url': host_ci.NATIVE_CANONICAL_URL,
+                    'native_repository_migration_complete': False}
         self.assertEqual(host_ci.validate_native_transport(contract), 'github_public_bootstrap')
         self.assertIs(contract['native_repository_migration_complete'], False)
         for change in ({'native_transport_mode': 'auto'},
@@ -257,7 +264,9 @@ class HostPortContracts(unittest.TestCase):
         self.assertEqual(original['CI_JOB_TOKEN'], 'fixture-only')
 
     def test_failed_public_native_fetch_has_no_private_fallback(self):
-        contract = host_ci.read_contract()
+        contract = {**host_ci.read_contract(), 'native_transport_mode': 'github_public_bootstrap',
+                    'native_transport_url': host_ci.NATIVE_CANONICAL_URL,
+                    'native_repository_migration_complete': False}
         calls = []
         def run(command, *, env, check):
             calls.append((command, env))
@@ -350,21 +359,19 @@ class HostPortContracts(unittest.TestCase):
         expected = {'intelligence-tests', 'flutter-full', 'native-contracts', 'native-qa', 'apk', 'android-tour'}
         self.assertEqual({row['job'] for row in document['publish']['needs']}, expected)
         self.assertFalse(any(document[name].get('allow_failure', False) for name in host_ci.JOBS))
+        self.assertEqual(document['apk']['needs'], [{'job': 'intelligence-tests', 'artifacts': False, 'optional': True}])
+        self.assertEqual(document['variables']['LUMO_APK_ONLY'], '1')
         self.assertEqual(document['android-tour']['needs'], [{'job': 'apk', 'artifacts': True}])
 
     def test_api_rule_is_bound_and_checkpoint_does_not_auto_run(self):
         import yaml
         document = yaml.safe_load((CI.parents[1] / '.gitlab-ci.yml').read_text())
         rules = document['workflow']['rules']
-        # These are controller branches. A new product version does not authorize a new runner.
-        branches = ('integration/lumo-gitlab-2107-20261130',
-                    'integration/lumo-gitlab-2108-20261130',
-                    'integration/lumo-pipeline-continuation-20261130')
-        branch_guard = ' || '.join(f'$CI_COMMIT_BRANCH == "{branch}"' for branch in branches)
-        guard = f'$CI_PROJECT_ID == "88341389" && ({branch_guard})'
+        # Only the reviewed private candidate, explicitly dispatched. A push
+        # and every other branch must remain excluded.
+        guard = '$CI_PROJECT_ID == "88341389" && $CI_COMMIT_BRANCH == "integration/lumo-2137-schreiben-lesen-kart-20261209"'
         self.assertEqual(rules, [
             {'if': f'{guard} && $CI_PIPELINE_SOURCE =~ /^(web|api)$/'},
-            {'if': f'{guard} && $CI_PIPELINE_SOURCE == "push"'},
             {'when': 'never'},
         ])
         self.assertEqual(document['workflow']['auto_cancel']['on_new_commit'], 'none')
@@ -610,11 +617,19 @@ class HostPortContracts(unittest.TestCase):
     def test_credential_helper_only_serves_exact_native_path(self):
         helper = str(CI / 'git_credential.py')
         env = {**os.environ, 'CI_PROJECT_ID': '88341389', 'CI_JOB_TOKEN': 'fixture-only'}
+        # Exercise the legacy mirror regardless of the controller's ambient mode.
+        env.pop('LUMO_PRIVATE_NATIVE_CANDIDATE', None)
         positive = 'protocol=https\nhost=gitlab.com\npath=continuum-devicce-ai-group1/lumo-godot-import-20261130.git\n\n'
         result = subprocess.run([sys.executable, helper, 'get'], input=positive, env=env,
                                 text=True, capture_output=True, check=True)
         self.assertIn('username=gitlab-ci-token', result.stdout)
         self.assertIn('password=fixture-only', result.stdout)
+        candidate_env = {**env, 'LUMO_PRIVATE_NATIVE_CANDIDATE': '1'}
+        candidate_path = positive.replace('-import-20261130', '')
+        for request, allowed in ((positive, False), (candidate_path, True)):
+            result = subprocess.run([sys.executable, helper, 'get'], input=request, env=candidate_env,
+                                    text=True, capture_output=True, check=True)
+            self.assertEqual('password=fixture-only' in result.stdout, allowed)
         for request in (positive.replace('lumo-godot', 'another-repository'),
                         positive.replace('gitlab.com', 'other.example'),
                         positive.replace('https', 'http')):

@@ -18,7 +18,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/app_state.dart';
-import '../../app/app_theme.dart';
 import '../../core/lumo_speech_listener.dart';
 import '../../core/lumo_feature_permissions.dart';
 import '../../widgets/design/lumo_design_system.dart';
@@ -48,7 +47,10 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
   String _liveText = '';
   bool _finished = false;
   int? _answer;
+  int? _line;
+  int? _practiceAnswer;
   late int _profileGeneration;
+  late bool _microphoneEnabled;
   int _readingEpoch = 0;
   bool _foreground = true;
 
@@ -59,7 +61,9 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     _learningProgress = LearningModuleProgress(
         appState: widget.appState, subject: 'Lesen', unit: 'Leseverständnis');
     _profileGeneration = widget.appState.profileGeneration;
-    widget.appState.addListener(_onProfileChange);
+    _microphoneEnabled = widget.appState.state.settings.microphoneEnabled;
+    widget.appState.addListener(_onAppChange);
+    unawaited(widget.appState.ensureSettingsLoaded());
     _speech.addListener(_onSpeechUpdate);
     WidgetsBinding.instance.addObserver(this);
   }
@@ -67,7 +71,7 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
   @override
   void dispose() {
     _speech.removeListener(_onSpeechUpdate);
-    widget.appState.removeListener(_onProfileChange);
+    widget.appState.removeListener(_onAppChange);
     _learningProgress.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _speech.dispose();
@@ -96,12 +100,17 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     });
   }
 
-  void _onProfileChange() {
-    if (!mounted || _profileGeneration == widget.appState.profileGeneration) {
-      return;
+  void _onAppChange() {
+    if (!mounted) return;
+    final enabled = widget.appState.state.settings.microphoneEnabled;
+    if (_profileGeneration != widget.appState.profileGeneration) {
+      _profileGeneration = widget.appState.profileGeneration;
+      _microphoneEnabled = enabled;
+      _openText(null);
+    } else if (_microphoneEnabled != enabled) {
+      setState(() => _microphoneEnabled = enabled);
+      if (!enabled) unawaited(_stopListening());
     }
-    _profileGeneration = widget.appState.profileGeneration;
-    _resetAndPickText();
   }
 
   void _finishReading() {
@@ -196,15 +205,20 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     if (!_foreground) unawaited(_stopListening());
   }
 
-  void _resetAndPickText() {
+  void _openText(ReadingText? text) {
     _readingEpoch++;
-    _speech.cancel();
+    if (_selectedText != null) unawaited(_speech.cancel());
+    if (text != null) {
+      _learningProgress.beginPresentedTask('reading:${text.id}:comprehension:v1');
+    }
     setState(() {
-      _selectedText = null;
+      _selectedText = text;
       _progress = null;
       _liveText = '';
       _finished = false;
       _answer = null;
+      _line = null;
+      _practiceAnswer = null;
     });
   }
 
@@ -213,18 +227,44 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
     if (_selectedText == null) {
       return _TextPicker(
         grade: widget.appState.state.grade,
-        onPick: (t) {
-          _learningProgress
-              .beginPresentedTask('reading:${t.id}:comprehension:v1');
-          setState(() => _selectedText = t);
-        },
+        onPick: _openText,
       );
     }
+    final text = _selectedText!;
+    final question = _finished ? ReadingComprehension.forText(text) : null;
+    final practice =
+        question != null && _answer != null && _answer != question.correctIndex;
+    final selectingLine =
+        practice && (_line == null || text.lines[_line!] != question.evidenceLine);
+    final choices =
+        selectingLine ? text.lines : question?.answers ?? const <String>[];
+    final lastChoice = selectingLine ? _line : _practiceAnswer ?? _answer;
+    final solved =
+        question != null && !selectingLine && lastChoice == question.correctIndex;
+    final step = switch ((question, selectingLine, practice)) {
+      (null, _, _) => 'passage',
+      (_, true, _) => 'evidence',
+      (_, _, true) => 'practice',
+      _ => 'comprehension:v1',
+    };
+
+    void choose(int index) {
+      if (_selectedText != text || question == null || solved) return;
+      if (selectingLine) {
+        setState(() => _line = index);
+      } else if (practice) {
+        setState(() => _practiceAnswer = index);
+      } else {
+        unawaited(_answerQuestion(index));
+      }
+    }
+
     return LearningModuleProgressScope(
         progress: _learningProgress,
         child: _ReadingArena(
           text: _selectedText!,
           progress: _progress,
+          microphoneEnabled: _microphoneEnabled,
           isListening: _speech.listening,
           isInitialized: _speech.initialized,
           isAvailable: _speech.available,
@@ -232,28 +272,35 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
           finished: _finished,
           onStart: _startListening,
           onStop: _stopListening,
-          onBack: _resetAndPickText,
+          onBack: () => _openText(null),
           onFinish: _finishReading,
-          answer: _answer,
-          onAnswer: _answerQuestion,
+          comprehension: question == null ? null : _ComprehensionCard(
+            question: question,
+            lines: text.lines,
+            firstAnswer: _answer,
+            line: _line,
+            practiceAnswer: _practiceAnswer,
+            selectingLine: selectingLine,
+            solved: solved,
+            onChoose: choose,
+            onNextStory: () {
+              if (_selectedText != text || _learningProgress.hasPending) return;
+              final stories = ReadingTextLibrary.forGrade(text.grade);
+              _openText(stories[(stories.indexOf(text) + 1) % stories.length]);
+            },
+          ),
           decorateTask: (child) {
-            final text = _selectedText!;
-            final question =
-                _finished ? ReadingComprehension.forText(text) : null;
             return ReadingLessonCompanion(
               appState: widget.appState,
-              taskId:
-                  'reading:${text.id}:${question == null ? 'passage' : 'comprehension:v1'}',
+              taskId: 'reading:${text.id}:$step',
               unit: text.title,
-              prompt: question?.question ?? text.lines.join(' '),
-              choices: question?.answers ?? const [],
-              answering: question == null ? !_finished : _answer == null,
-              lastAnswer: question != null && _answer != null
-                  ? question.answers[_answer!]
-                  : null,
-              lastCorrect: question != null && _answer != null
-                  ? _answer == question.correctIndex
-                  : null,
+              prompt: selectingLine
+                  ? '${question.question} Welcher Satz gibt dir die Antwort?'
+                  : question?.question ?? text.lines.join(' '),
+              choices: choices,
+              answering: question == null ? !_finished : !solved,
+              lastAnswer: lastChoice == null ? null : choices[lastChoice],
+              lastCorrect: lastChoice == null ? null : solved,
               beforeInteraction: _stopListening,
               onHelpUsed: question == null
                   ? null
@@ -261,15 +308,18 @@ class _LumoReadingBuddyScreenState extends State<LumoReadingBuddyScreen>
               onAnswerConfirmed: question == null
                   ? null
                   : (answer) {
-                      final index = question.answers.indexOf(answer);
-                      if (index >= 0) unawaited(_answerQuestion(index));
+                      final index = choices.indexOf(answer);
+                      if (index >= 0) choose(index);
                     },
               helpSteps: question == null
                   ? const [
                       'Lies eine Zeile nach der anderen. Du kannst jederzeit anhalten und ohne Mikrofon weiterlesen.',
                       'Achte auf die Satzzeichen. Ein Punkt ist eine kurze Pause, danach beginnt ein neuer Gedanke.',
                     ]
-                  : [
+                  : selectingLine ? [
+                      'Suche den Satz, der deine Frage beantwortet. Lies jeden Satz bis zum Punkt.',
+                      'In der Geschichte steht: ${question.evidenceLine}',
+                    ] : [
                       'Lies die Frage genau. Welche Person oder Sache wird gesucht?',
                       'Suche die passende Stelle im Text. Vergleiche sie mit den drei Antworten.',
                       'Lies diesen Satz noch einmal: ${question.evidenceLine}',
@@ -416,8 +466,7 @@ class _Hero extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Lies einen Text laut vor — Lumo hört dir zu.\n'
-                  'Wort für Wort wird grün markiert.',
+                  'Wähle eine Geschichte. Lies sie in deinem Tempo und finde die Antwort im Text.',
                   style: TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 12.5,
@@ -510,6 +559,7 @@ class _ReadingArena extends StatelessWidget {
     required this.progress,
     required this.isListening,
     required this.isInitialized,
+    required this.microphoneEnabled,
     required this.isAvailable,
     required this.error,
     required this.finished,
@@ -517,8 +567,7 @@ class _ReadingArena extends StatelessWidget {
     required this.onStop,
     required this.onBack,
     required this.onFinish,
-    required this.answer,
-    required this.onAnswer,
+    required this.comprehension,
     required this.decorateTask,
   });
 
@@ -526,6 +575,7 @@ class _ReadingArena extends StatelessWidget {
   final ReadingProgress? progress;
   final bool isListening;
   final bool isInitialized;
+  final bool microphoneEnabled;
   final bool isAvailable;
   final String? error;
   final bool finished;
@@ -533,8 +583,7 @@ class _ReadingArena extends StatelessWidget {
   final VoidCallback onStop;
   final VoidCallback onBack;
   final VoidCallback onFinish;
-  final int? answer;
-  final ValueChanged<int> onAnswer;
+  final Widget? comprehension;
   final Widget Function(Widget) decorateTask;
 
   @override
@@ -561,6 +610,7 @@ class _ReadingArena extends StatelessWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          key: ValueKey(text.id),
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -568,20 +618,16 @@ class _ReadingArena extends StatelessWidget {
               if (finished)
                 _FinishCard(progress: progress)
               else
-                _ReadingHeader(progress: progress, isListening: isListening),
+                _ReadingHeader(progress: progress, isListening: isListening, microphoneEnabled: microphoneEnabled),
               const SizedBox(height: 14),
               decorateTask(Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _TextDisplay(
                       text: text, progress: progress, finished: finished),
-                  if (finished &&
-                      ReadingComprehension.forText(text) != null) ...[
+                  if (comprehension != null) ...[
                     const SizedBox(height: 16),
-                    _ComprehensionCard(
-                        question: ReadingComprehension.forText(text)!,
-                        answer: answer,
-                        onAnswer: onAnswer),
+                    comprehension!,
                   ],
                 ],
               )),
@@ -606,37 +652,41 @@ class _ReadingArena extends StatelessWidget {
                 ),
               if (!finished) ...[
                 const SizedBox(height: 18),
-                _MicButton(
-                  isListening: isListening,
-                  isAvailable: isAvailable || !isInitialized,
-                  onStart: onStart,
-                  onStop: onStop,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  isListening
-                      ? 'Ich höre dir zu … Lies langsam vor.'
-                      : 'Tipp das Mikro an und lies den Text vor.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: LumoColors.ink600,
+                if (microphoneEnabled) ...[
+                  _MicButton(
+                    isListening: isListening,
+                    isAvailable: isAvailable || !isInitialized,
+                    onStart: onStart,
+                    onStop: onStop,
                   ),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
+                  const SizedBox(height: 10),
+                  Text(
+                    isListening
+                        ? 'Ich höre dir zu … Lies langsam vor.'
+                        : 'Tipp das Mikro an und lies den Text vor.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF3B4D63),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                FilledButton.icon(
                   key: const ValueKey('reading-finish'),
-                  style: OutlinedButton.styleFrom(
+                  style: FilledButton.styleFrom(
                       minimumSize: const Size(160, 48)),
                   onPressed: onFinish,
                   icon: const Icon(Icons.menu_book_rounded),
                   label: const Text('Gelesen · zur Textfrage'),
                 ),
-                const Text(
-                    'Du kannst auch ohne Mikrofon lesen. Die Erkennung ist keine Note.',
-                    textAlign: TextAlign.center),
+                if (microphoneEnabled)
+                  const Text(
+                      'Du kannst auch ohne Mikrofon lesen. Die Erkennung ist keine Note.',
+                      style: TextStyle(color: Color(0xFF3B4D63)),
+                      textAlign: TextAlign.center),
               ],
             ],
           ),
@@ -647,7 +697,12 @@ class _ReadingArena extends StatelessWidget {
 }
 
 class _ReadingHeader extends StatelessWidget {
-  const _ReadingHeader({required this.progress, required this.isListening});
+  const _ReadingHeader({
+    required this.progress,
+    required this.isListening,
+    required this.microphoneEnabled,
+  });
+  final bool microphoneEnabled;
   final ReadingProgress? progress;
   final bool isListening;
 
@@ -706,27 +761,32 @@ class _ReadingHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 5),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: LinearProgressIndicator(
-                    value: pct,
-                    minHeight: 8,
-                    backgroundColor: const Color(0xFFEEF2FF),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFF22C55E),
+                if (!microphoneEnabled)
+                  const Text('Lies in deinem Tempo. Danach kommt eine Frage zum Text.',
+                      style: TextStyle(color: Color(0xFF3B4D63)))
+                else ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: pct,
+                      minHeight: 8,
+                      backgroundColor: const Color(0xFFEEF2FF),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        Color(0xFF22C55E),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${(pct * 100).round()}% vom Mikrofon zugeordnet',
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: LumoColors.ink500,
+                  const SizedBox(height: 4),
+                  Text(
+                    '${(pct * 100).round()}% vom Mikrofon zugeordnet',
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF3B4D63),
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -998,43 +1058,101 @@ class _FinishCard extends StatelessWidget {
 }
 
 class _ComprehensionCard extends StatelessWidget {
-  const _ComprehensionCard(
-      {required this.question, required this.answer, required this.onAnswer});
+  const _ComprehensionCard({
+    required this.question,
+    required this.lines,
+    required this.onNextStory,
+    required this.firstAnswer,
+    required this.line,
+    required this.practiceAnswer,
+    required this.selectingLine,
+    required this.solved,
+    required this.onChoose,
+  });
   final ReadingComprehension question;
-  final int? answer;
-  final ValueChanged<int> onAnswer;
+  final List<String> lines;
+  final VoidCallback onNextStory;
+  final int? firstAnswer;
+  final int? line;
+  final int? practiceAnswer;
+  final bool selectingLine;
+  final bool solved;
+  final ValueChanged<int> onChoose;
+
+  Widget _choice(String key, String label, VoidCallback? onPressed) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: OutlinedButton(
+          key: ValueKey(key),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(0, 48),
+            padding: const EdgeInsets.all(12),
+          ),
+          onPressed: onPressed,
+          child: Text(label, textAlign: TextAlign.center),
+        ),
+      );
+
+  Widget _feedback(String message) => Semantics(
+        liveRegion: true,
+        child: Text(message,
+            key: const ValueKey('reading-answer-feedback'),
+            style: const TextStyle(fontSize: 16, height: 1.4)),
+      );
 
   @override
-  Widget build(BuildContext context) => Card(
-        child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(question.question,
-                    style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 12),
-                for (var index = 0; index < question.answers.length; index++)
-                  Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: OutlinedButton(
-                        key: ValueKey('reading-answer-$index'),
-                        style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            padding: const EdgeInsets.all(12)),
-                        onPressed:
-                            answer == null ? () => onAnswer(index) : null,
-                        child: Text(question.answers[index],
-                            textAlign: TextAlign.center),
-                      )),
-                if (answer != null)
-                  Text(
-                      answer == question.correctIndex
-                          ? 'Genau! Im Text steht: ${question.evidenceLine}'
-                          : 'Schauen wir gemeinsam nach: ${question.evidenceLine}',
-                      key: const ValueKey('reading-answer-feedback'),
-                      style: const TextStyle(fontSize: 16, height: 1.4)),
-              ],
-            )),
-      );
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(question.question,
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            if (firstAnswer != null && !selectingLine && !solved) ...[
+              _feedback(practiceAnswer == null
+                  ? 'Hier steht es: ${question.evidenceLine} Welche Antwort passt dazu?'
+                  : 'Vergleiche deine Antwort mit diesem Satz: ${question.evidenceLine}'),
+              const SizedBox(height: 8),
+            ],
+            for (var i = 0; i < question.answers.length; i++)
+              if (!selectingLine || i == firstAnswer)
+                _choice(
+                  'reading-answer-$i',
+                  selectingLine
+                      ? 'Deine erste Antwort: ${question.answers[i]}'
+                      : question.answers[i],
+                  solved || selectingLine
+                      ? null
+                      : () => onChoose(i),
+                ),
+            if (selectingLine) ...[
+              _feedback(line == null
+                  ? 'Lies noch einmal nach. Mit welchem Satz kannst du die Frage beantworten?'
+                  : 'Lies die Frage noch einmal. Welcher Satz gibt dir genau diese Auskunft?'),
+              const SizedBox(height: 8),
+              for (var i = 0; i < lines.length; i++)
+                _choice('reading-line-$i', lines[i],
+                    () => onChoose(i)),
+              TextButton(
+                onPressed: () => onChoose(lines.indexOf(question.evidenceLine)),
+                child: const Text('Zeig mir den Satz'),
+              ),
+            ],
+            if (solved) ...[
+              _feedback('Genau! Im Text steht: ${question.evidenceLine}'),
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                key: const ValueKey('reading-next-story'),
+                onPressed: onNextStory,
+                icon: const Icon(Icons.menu_book_rounded),
+                label: const Text('Nächsten Text selbst lesen'),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }

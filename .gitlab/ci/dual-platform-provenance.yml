@@ -10,17 +10,24 @@ dual-platform-source-provenance:
     - apt-get install -y --no-install-recommends git ca-certificates
     - python3 .gitlab/ci/checkout_canonical.py
   script:
+    - python3 .gitlab/ci/verify_private_candidate.py
     - python3 -m unittest discover -s tools/ci -p test_git_transport.py -v
     - python3 -m unittest discover -s tools/ci -p test_local_first_handoff.py -v
     - python3 -m unittest discover -s tools/ci/local_first_bridge -p test_git_bridge.py -v
     - python3 -W error::ResourceWarning -m unittest discover -s tools/ci -p test_source_parity.py -v
-    - >-
-      python3 tools/ci/source_parity.py
-      --expected-sha "$(git --no-replace-objects rev-parse HEAD)"
-      --verify-github --metadata-only --provider gitlab
-      --run-id "$CI_PIPELINE_ID"
-      --run-url "$CI_PIPELINE_URL"
-      --output artifacts/source-provenance/gitlab-source.json
+    - |
+      set -eu
+      product="$(python3 -c 'import json; print(json.load(open(".gitlab/ci/source-contract.json"))["host_base_commit"])')"
+      product_tree="$(python3 -c 'import json; print(json.load(open(".gitlab/ci/source-contract.json"))["host_base_tree"])')"
+      git --no-replace-objects merge-base --is-ancestor "$product" HEAD
+      test "$(git --no-replace-objects rev-parse "$product^{tree}")" = "$product_tree"
+      temp_dir="$(mktemp -d)"
+      product_dir="$temp_dir/product"
+      trap 'git worktree remove --force "$product_dir" >/dev/null 2>&1 || true; rmdir "$temp_dir" 2>/dev/null || true' EXIT
+      git --no-replace-objects worktree add --quiet --detach "$product_dir" "$product"
+      python3 tools/ci/source_parity.py --repo "$product_dir" --expected-sha "$product" --expected-tree "$product_tree" \
+        --metadata-only --provider gitlab --run-id "$CI_PIPELINE_ID" --run-url "$CI_PIPELINE_URL" \
+        --output "$CI_PROJECT_DIR/artifacts/source-provenance/gitlab-source.json"
   artifacts:
     when: always
     name: "gitlab-source-provenance-$CI_PIPELINE_ID"

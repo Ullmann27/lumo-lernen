@@ -32,6 +32,10 @@ def version_identity(contract: dict) -> tuple[str, int]:
     return match[1], int(match[2])
 
 
+def candidate_apk_identity(contract: dict) -> tuple[str, str, int]:
+    name, code = version_identity(contract)
+    return f'Lumo-Lernen-Test-{name}-{code}.apk', name, code
+
 def committed_version(root: Path) -> tuple[str, int]:
     contract = json.loads((root / '.gitlab/ci/source-contract.json').read_text())
     return version_identity(contract)

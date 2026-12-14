@@ -224,10 +224,16 @@ run_godot_tests() {
   local repository revision checkout
   read -r repository revision < <(godot_pin)
   ensure_godot
-  checkout="$(mktemp -d "${TMPDIR:-/tmp}/lumo-godot-tests.XXXXXXXX")"
-  git -C "$checkout" init -q
-  git -C "$checkout" fetch -q --depth 1 "$repository" "$revision"
-  git -C "$checkout" checkout -q --detach FETCH_HEAD
+  if [[ -n "${LUMO_PORTABLE_NATIVE_CHECKOUT:-}" ]]; then
+    checkout="$(git -C "$LUMO_PORTABLE_NATIVE_CHECKOUT" rev-parse --show-toplevel)"
+    [[ -z "$(git -C "$checkout" status --porcelain=v1 --untracked-files=normal)" ]] ||
+      { echo 'STOP: supplied Godot checkout contains changes' >&2; exit 3; }
+  else
+    checkout="$(mktemp -d "${TMPDIR:-/tmp}/lumo-godot-tests.XXXXXXXX")"
+    git -C "$checkout" init -q
+    git -C "$checkout" fetch -q --depth 1 "$repository" "$revision"
+    git -C "$checkout" checkout -q --detach FETCH_HEAD
+  fi
   [[ "$(git -C "$checkout" rev-parse HEAD)" == "$revision" ]] || { echo 'STOP: Godot checkout is not the pin' >&2; exit 3; }
   [[ -f "$checkout/tools/validate_project.sh" ]] || { echo 'STOP: pinned Godot source has no validate_project.sh' >&2; exit 3; }
   if command -v xvfb-run >/dev/null; then
@@ -243,6 +249,7 @@ run_godot_tests() {
     exit 3
   }
   printf '%s\n' "$revision" > "$evidence_dir/godot-tested-revision.txt"
+  tested_godot_checkout="$checkout"
   printf 'Godot regressions passed for %s (checkout %s)\n' "$revision" "$checkout"
 }
 
@@ -384,7 +391,11 @@ case "$mode" in
     logged ndk-preflight bash scripts/install_ndk_for_build.sh "$evidence_dir/ndk-preflight"
     # The existing build creates the native host, integrates Godot, and validates
     # the test APK certificate. This is NOT a Play-Store AAB signing pipeline.
-    logged build bash scripts/build_unified_apk.sh
+    if [[ -n "${LUMO_PORTABLE_NATIVE_CHECKOUT:-}" ]]; then
+      logged build bash scripts/build_unified_apk.sh --repo "$tested_godot_checkout"
+    else
+      logged build bash scripts/build_unified_apk.sh
+    fi
     [[ -s dist/Lumo-Lernen-Neu.apk ]] || { echo 'No APK candidate produced' >&2; exit 3; }
     if [[ "$local_arm64" == 1 ]]; then
       python3 scripts/verify_unified_apk.py dist/Lumo-Lernen-Neu.apk --abi arm64-v8a > "$evidence_dir/verification.json"

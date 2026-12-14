@@ -12,6 +12,8 @@ import '../fox/lumo_character.dart';
 import 'lumo_design_system.dart';
 import 'lumo_motion.dart';
 import 'lumo_lesson_progress.dart';
+import 'lumo_lesson_success.dart';
+import '../holo/lumo_holo.dart';
 
 /// Presentation only. Task generation, answer evaluation, storage leases and
 /// rewards remain owned by the existing learning module and its progress scope.
@@ -31,6 +33,7 @@ class LumoLearningModuleFrame extends StatefulWidget {
     this.hasMistake = false,
     this.scrollable = true,
     this.characterController,
+    this.presenter,
     this.correctCaption = 'richtig',
     this.progressComplete = false,
     this.onNavigate,
@@ -55,6 +58,7 @@ class LumoLearningModuleFrame extends StatefulWidget {
   final bool hasMistake;
   final bool scrollable;
   final LumoCharacterController? characterController;
+  final Widget Function(double size)? presenter;
   final String correctCaption;
   final bool progressComplete;
   final Future<void> Function(LumoSection section)? onNavigate;
@@ -87,6 +91,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
   Object? _presentedTask;
   int _methodHelpLevel = 0;
   bool _quiet = false;
+  int _starMoments = 0;
   bool _helpOpen = false;
   bool get _reduced =>
       _quiet || LumoLessonStyle.reducedMotion(context, widget.appState);
@@ -121,6 +126,13 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _taskScroll.hasClients) _taskScroll.jumpTo(0);
       });
+    }
+    // A star moment belongs to an answer in the task on screen. A restored
+    // round moves the task and the count together and stays quiet.
+    if (widget.correctAnswers > oldWidget.correctAnswers &&
+        widget.taskIndex == oldWidget.taskIndex &&
+        widget.moduleTitle == oldWidget.moduleTitle) {
+      _starMoments++;
     }
     // Plus already emits its genuine answer reactions through this controller.
     // Do not create a second success/error stream for that established module.
@@ -163,21 +175,12 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
   }
 
   Widget _hero({required bool wide, double availableHeight = double.infinity}) {
-    final quiet = _reduced;
     return LayoutBuilder(builder: (context, constraints) {
       if (wide) {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            LumoCharacter(
-              key: const ValueKey('learning-module-lumo'),
-              pose: LumoDesignFoxPose.bookPoint,
-              controller: _lumo,
-              size: (constraints.maxWidth * .84).clamp(150.0, 300.0),
-              reduceMotion: quiet,
-              idleHops: false,
-              onTap: _requestHelp,
-            ),
+            _presenter((constraints.maxWidth * .84).clamp(150.0, 300.0), help: true),
             const SizedBox(height: 12),
             LumoGlassCard(
               surfaceOpacity: LumoLessonStyle.glassOpacity,
@@ -203,14 +206,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: [
-              LumoCharacter(
-                key: const ValueKey('learning-module-lumo'),
-                pose: LumoDesignFoxPose.bookPoint,
-                controller: _lumo,
-                size: 108,
-                reduceMotion: quiet,
-                idleHops: false,
-              ),
+              _presenter(108),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -238,15 +234,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
             Positioned(
               left: (constraints.maxWidth - foxSize) / 2,
               bottom: 0,
-              child: LumoCharacter(
-                key: const ValueKey('learning-module-lumo'),
-                pose: LumoDesignFoxPose.bookPoint,
-                controller: _lumo,
-                size: foxSize,
-                reduceMotion: quiet,
-                idleHops: false,
-                onTap: _requestHelp,
-              ),
+              child: _presenter(foxSize, help: true),
             ),
             Positioned(
               left: 12,
@@ -270,6 +258,22 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
         ),
       );
     });
+  }
+
+  Widget _presenter(double size, {bool help = false}) {
+    const key = ValueKey('learning-module-lumo');
+    final build = widget.presenter;
+    if (build == null) {
+      return LumoCharacter(key: key, pose: LumoDesignFoxPose.bookPoint,
+          controller: _lumo, size: size, reduceMotion: _reduced,
+          idleHops: false, onTap: help ? _requestHelp : null);
+    }
+    return SizedBox.square(key: key, dimension: size,
+      child: help ? TextButton(
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        onPressed: _requestHelp,
+        child: Semantics(label: 'Lumo um Hilfe bitten', child: build(size)),
+      ) : build(size));
   }
 
   void _requestHelp() {
@@ -452,12 +456,17 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
                         color: LumoVisualTokens.white)),
-                Text('${widget.correctAnswers} ${widget.correctCaption}',
-                    key: const ValueKey('learning-module-correct-count'),
-                    style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: LumoVisualTokens.gold)),
+                LumoCountPop(
+                  key: ValueKey(('count-pop', widget.taskIndex)),
+                  value: widget.correctAnswers,
+                  child: Text(
+                      '${widget.correctAnswers} ${widget.correctCaption}',
+                      key: const ValueKey('learning-module-correct-count'),
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: LumoVisualTokens.gold)),
+                ),
               ]),
           const SizedBox(height: 4),
           SizedBox(
@@ -520,39 +529,43 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                     color: LumoVisualTokens.white,
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF163650),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: LumoVisualTokens.gold.withValues(alpha: .4),
+                LumoCountPop(
+                  key: ValueKey(('count-pop', widget.taskIndex)),
+                  value: widget.correctAnswers,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        size: 14,
-                        color: LumoVisualTokens.gold,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF163650),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: LumoVisualTokens.gold.withValues(alpha: .4),
                       ),
-                      const SizedBox(width: 5),
-                      Flexible(
-                          child: Text(
-                        '${widget.correctAnswers} ${widget.correctCaption}',
-                        key: const ValueKey('learning-module-correct-count'),
-                        style: const TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          size: 14,
                           color: LumoVisualTokens.gold,
                         ),
-                      )),
-                    ],
+                        const SizedBox(width: 5),
+                        Flexible(
+                            child: Text(
+                          '${widget.correctAnswers} ${widget.correctCaption}',
+                          key: const ValueKey('learning-module-correct-count'),
+                          style: const TextStyle(
+                            fontFamily: 'Nunito',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: LumoVisualTokens.gold,
+                          ),
+                        )),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -629,7 +642,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       _progress(),
       const SizedBox(height: 10),
       _helpOffer(),
-      if (fill) Expanded(child: widget.child) else widget.child,
+      if (fill) Expanded(child: _holoTask()) else _holoTask(),
     ];
     if (widget.immersive) {
       return Padding(
@@ -691,14 +704,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                                 fontSize: 16,
                                 fontWeight: FontWeight.w900,
                                 color: LumoVisualTokens.white)),
-                        LumoCharacter(
-                          key: const ValueKey('learning-module-lumo'),
-                          pose: LumoDesignFoxPose.bookPoint,
-                          controller: _lumo,
-                          size: 92,
-                          reduceMotion: _reduced,
-                          idleHops: false,
-                        ),
+                        _presenter(92),
                         _progress(),
                         _learningMenu(),
                       ],
@@ -717,8 +723,8 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         _helpOffer(),
                         widget.scrollable
-                            ? widget.child
-                            : SizedBox(height: 440, child: widget.child),
+                            ? _holoTask()
+                            : SizedBox(height: 440, child: _holoTask()),
                       ]),
                     ),
                   ),
@@ -728,6 +734,25 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
           ),
         );
       });
+
+  /// Holografische Lernfläche: Jede neue Aufgabe baut sich als Projektion
+  /// auf, jede richtige Antwort löst einen Lichtimpuls aus. Nur Darstellung;
+  /// Aufgaben, Auswertung und Fortschritt bleiben beim Modul.
+  Widget _holoTask() => LumoHoloStage(
+        key: const ValueKey('learning-module-holo-stage'),
+        flyInId: widget.taskIndex,
+        // Derselbe Anlass wie der Sternmoment: eine richtige Antwort in der
+        // Aufgabe auf dem Bildschirm. Eine wiederhergestellte oder neu
+        // begonnene Runde bleibt still.
+        burstSerial: _starMoments,
+        reduceMotion: _reduced,
+        radius: 20,
+        tilt: false,
+        beam: false,
+        frame: false,
+        texture: false,
+        child: widget.child,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -749,7 +774,12 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
       onPointerSignal: (_) => LumoCompanionRequests.instance.noteActivity(),
       child: MediaQuery(
         data: MediaQuery.of(context).copyWith(disableAnimations: quiet),
-        child: Scaffold(
+        // Stars for a count the module already saved rise over the whole
+        // lesson; they are painted only and never receive a touch.
+        child: LumoSuccessStars(
+          count: _starMoments,
+          reduceMotion: quiet,
+          child: Scaffold(
           backgroundColor: LumoVisualTokens.night,
           body: LumoSceneBackground(
             scene: LumoScene.library,
@@ -882,6 +912,7 @@ class _LumoLearningModuleFrameState extends State<LumoLearningModuleFrame> {
                           ],
                         ),
             ),
+          ),
           ),
         ),
       ),

@@ -389,7 +389,7 @@ class _GeldScreenState extends State<GeldScreen> with TickerProviderStateMixin {
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             if (_typ == _GeldFrageTyp.zaehlen) ...[
               _buildCoinsOnTable(),

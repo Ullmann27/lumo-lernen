@@ -76,7 +76,8 @@ jobs:
           command -v ffprobe
           ffmpeg -version
           ffprobe -version
-          python3 -m pip install --disable-pip-version-check Pillow==12.3.0
+          # scripts/tests/test_import_lumo_news.py prüft den Heft-Import mit echten PDF-Seiten.
+          python3 -m pip install --disable-pip-version-check Pillow==12.3.0 PyMuPDF==2.2
           rg --version | head -n 1
           python3 -c 'from PIL import Image; print("Pillow ready")'
       - name: Record source and installed compiler availability

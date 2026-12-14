@@ -637,6 +637,11 @@ class LumoNachhilfe {
       return 'Den Zehner hast du schon voll – super! Jetzt fehlt noch der '
           'Rest: noch ${aufgabe.ergebnis - 10}.';
     }
+    // Bei einer Minusaufgabe hat das Kind dazugezählt: Der Satz muss vom
+    // Minus sprechen, nicht vom Plus.
+    if (fehler == NachhilfeFehlermuster.rechenzeichen && aufgabe.typ.istMinus) {
+      return 'Schau aufs Zeichen: Minus heißt, es kommt etwas weg.';
+    }
     return fehler.rueckmeldung;
   }
 

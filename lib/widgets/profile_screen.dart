@@ -814,7 +814,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       '$nextLevel',
-                      textScaler: TextScaler.noScaling,
+                      textScaler: MediaQuery.textScalerOf(context)
+            .clamp(minScaleFactor: 1, maxScaleFactor: 1.3),
                       style: const TextStyle(
                         fontFamily: _font,
                         color: Colors.white,

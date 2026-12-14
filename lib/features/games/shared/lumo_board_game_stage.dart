@@ -197,7 +197,8 @@ class LumoBoardRoundProgress extends StatelessWidget {
                       ? const Icon(Icons.check_rounded,
                           size: 16, color: LumoBoardColors.ink)
                       : Text('${index + 1}',
-                          textScaler: TextScaler.noScaling,
+                          textScaler: MediaQuery.textScalerOf(context)
+            .clamp(minScaleFactor: 1, maxScaleFactor: 1.3),
                           style: TextStyle(
                               fontFamily: 'Nunito',
                               fontSize: 11,

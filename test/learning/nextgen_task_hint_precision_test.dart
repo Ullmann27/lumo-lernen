@@ -138,15 +138,18 @@ void main() {
       'Schriftlich: 245 + 87 = ?',
       unit: 'Schriftliche Addition',
     );
-    expect(hints.explain(addition), contains('lege die zweite dazu'));
+    // Der erste Tipp nennt die Zahlen der Rechnung und den schriftlichen Weg.
+    expect(hints.explain(addition), contains('245 und 87 untereinander'));
     expect(hints.explain(addition), isNot(contains('Verteile')));
     final subtraction = _task(
       'Schriftlich: 245 - 87 = ?',
       unit: 'Schriftliche Subtraktion',
     );
-    expect(hints.explain(subtraction), contains('nimm die zweite Menge weg'));
+    expect(hints.explain(subtraction),
+        allOf(contains('245'), contains('87'), contains('Einer unter Einer')));
+    expect(hints.explain(subtraction), isNot(contains('Verteile')));
     final division = _task('12 : 3 = ?');
-    expect(hints.explain(division), startsWith('Verteile'));
+    expect(hints.explain(division), contains('verteilen'));
     expect(hints.explain(division, level: 2), contains('12 Dinge auf 3'));
   });
 

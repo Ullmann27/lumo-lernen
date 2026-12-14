@@ -43,7 +43,12 @@ class SymmetryWorkbench extends StatefulWidget {
     final match = RegExp(
             r'^Wie viele Symmetrieachsen hat (.+)\?$|^Kannst du (.+) so falten, dass beide Hälften genau aufeinanderpassen\?$')
         .firstMatch(task.prompt);
-    return match == null ? null : _shapes[match[1] ?? match[2]];
+    if (match == null) return null;
+    final object = (match[1] ?? match[2])!;
+    final symbol = RegExp(r'^(?:der Druckbuchstabe|den Druckbuchstaben|die Ziffer) ([A-Z0-9])$')
+        .firstMatch(object)?[1];
+    if (symbol != null && _glyphs.containsKey(symbol)) return symbol;
+    return _shapes[object];
   }
 
   @override
@@ -99,6 +104,24 @@ class _SymmetryWorkbenchState extends State<SymmetryWorkbench> {
       ]));
 }
 
+// Five-column block letters give the folded drawing exact mirror axes,
+// independent of the device font and its asymmetric stroke corrections.
+const _glyphs = <String, List<int>>{
+  'A': [4,10,17,17,31,17,17], 'H': [17,17,17,31,17,17,17],
+  'M': [17,27,21,21,17,17,17], 'O': [14,17,17,17,17,17,14],
+  'T': [31,4,4,4,4,4,4], 'U': [17,17,17,17,17,17,14],
+  'V': [17,17,17,17,10,10,4], 'W': [17,17,17,21,21,27,17],
+  'Y': [17,17,10,4,4,4,4], '8': [14,17,17,14,17,17,14],
+  '0': [14,17,17,17,17,17,14], 'F': [31,16,16,30,16,16,16],
+  'G': [14,17,16,23,17,17,14], 'J': [7,2,2,2,2,18,12],
+  'L': [16,16,16,16,16,16,31], 'N': [17,25,25,21,19,19,17],
+  'P': [30,17,17,30,16,16,16], 'Q': [14,17,17,17,21,18,13],
+  'R': [30,17,17,30,20,18,17], 'S': [15,16,16,14,1,1,30],
+  'Z': [31,1,2,4,8,16,31], '2': [14,17,1,2,4,8,31],
+  '5': [31,16,16,30,1,1,30], '6': [14,16,16,30,17,17,14],
+  '7': [31,1,2,4,8,8,8], '9': [14,17,17,15,1,1,14],
+};
+
 class _Reflection extends CustomPainter {
   const _Reflection(this.shape, this.angle, this.reflect);
   final String shape;
@@ -115,6 +138,19 @@ class _Reflection extends CustomPainter {
   }
 
   Path _path() {
+    final rows = _glyphs[shape];
+    if (rows != null) {
+      final result = Path();
+      const cell = .24;
+      for (var y = 0; y < rows.length; y++) {
+        for (var x = 0; x < 5; x++) {
+          if ((rows[y] & (1 << (4 - x))) != 0) {
+            result.addRect(Rect.fromLTWH((x - 2.5) * cell, (y - 3.5) * cell, cell, cell));
+          }
+        }
+      }
+      return result;
+    }
     switch (shape) {
       case 'square':
         return Path()..addRect(const Rect.fromLTRB(-.8, -.8, .8, .8));

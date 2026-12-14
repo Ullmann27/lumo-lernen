@@ -9,7 +9,7 @@ import 'package:lumo_lernen/features/learning_modules/einmaleins/einmaleins_scre
 void main() {
   test('every task of the Einmaleins has four different answers up to 100', () {
     for (var a = 1; a <= 10; a++) {
-      for (var b = 2; b <= 10; b++) {
+      for (var b = 1; b <= 10; b++) {
         for (var seed = 0; seed < 25; seed++) {
           final answers = einmaleinsAnswers(a, b, math.Random(seed));
           final reason = '$a x $b, seed $seed: $answers';

@@ -1,3 +1,9 @@
+# LUMO 2126 · gemeinsamer Stand für den GitLab-Bau · 05.12.2026
+
+Quellkandidat `0.15.23+2126` auf `integration/lumo-gitlab-ready-20261205` (Host und Godot). Enthält 2125, Vormachen an der Tafel, 248 Offline-Aufnahmen, LUMO anrufen, Tafel 13 − 5 und die Kart-Strecke Dino-Schlucht. Ohne Weltall. **Keine APK, kein GitLab-Job, kein Gerät.** GitLab war nicht erreichbar. Geprüft wurden die Flutter-Suite (4818 bestanden, 0 Fehler, Flutter 3.44.0 statt der gebundenen 3.44.9), die Python-Verträge, der PCK-Export und alle elf PCK-Prüfungen des APK-Jobs. Einzelheiten, offene Punkte und der nächste Schritt stehen in [docs/handoffs/LUMO_2126_GITLAB_UEBERGABE_2026-12-05.md](docs/handoffs/LUMO_2126_GITLAB_UEBERGABE_2026-12-05.md).
+
+---
+
 # Baby-Lumo an der Rechentafel · interner Android-Kandidat 2117
 
 Die Produktbasis ist 0.15.23+2116 aus GitHub-Commit `9d59d0852ed1e8e26f18f38908e9803c9a369c79`. GitLab 3141800783 bestätigte alle drei Jobs. Das tatsächlich geprüfte ARM64-Paket aus Job 18559110082 hat 739.901.884 Bytes und SHA-256 `6807b5ca0df579e065eeb56f6fc56f22f775c0a7878433b0c2a11ef62c015651`. Godot bleibt auf `55330e74de6d295d10fa3b9c95820cd37876489e`, Engine 4.6.3. [Paketprüfung 2116](https://gitlab.com/continuum-devicce-ai-group1/lumo-lernen/-/jobs/18559110082)

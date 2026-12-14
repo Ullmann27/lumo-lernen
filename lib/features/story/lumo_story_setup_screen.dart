@@ -98,7 +98,7 @@ class _LumoStorySetupScreenState extends State<LumoStorySetupScreen> {
       if (!_currentOwner(generation, route)) return;
       await _openReader(story);
     } catch (_) {
-      if (_currentOwner(generation, route)) {
+      if (_currentOwner(generation, route) && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('Das Abenteuer konnte nicht geöffnet werden. Versuch es noch einmal.'),
         ));

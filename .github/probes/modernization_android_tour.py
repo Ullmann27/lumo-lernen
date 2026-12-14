@@ -397,8 +397,35 @@ def _showroom_after_race(out: Path) -> dict:
 
     wait_for('Neue Fahrt auswählen', '22_pause_zur_garage', press=True)
     home = wait_for('Garage', '22_rueckkehr_hauptmenue', press=True, min_y=.80, max_y=.985)
-    garage = wait_for('Teile wechseln', '22_rueckkehr_garage', press=True)
+    garage = wait_for('Teile wechseln', '22_rueckkehr_garage', press=False)
+    # Keep the Karts tab untouched for three seconds. A kart rendered in the
+    # parts bay does not prove that the original Karts-tab preview appeared.
+    box = (.48,.38,.82,.65)
+    observation_start = time.monotonic()
+    observations = []
+    for index, offset in enumerate((0., .5, 1., 1.5, 2., 2.5, 3.)):
+        delay = observation_start + offset - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        frame = garage if index == 0 else _screencap()
+        frame_path = out / f'22_garage_karts_{index:02d}.png'
+        frame_path.write_bytes(frame)
+        row = {'file': frame_path.name, 'seconds': round(time.monotonic() - observation_start, 3),
+               'sha256': hashlib.sha256(frame).hexdigest()}
+        try:
+            row['stage'] = stage(frame, box)
+        except RuntimeError as error:
+            row['error'] = str(error)
+        observations.append(row)
+    (out / '22_garage_karts_same_tab.json').write_text(
+        json.dumps({'tab': 'Karts', 'touches_during_observation': 0,
+                    'frames': observations}, ensure_ascii=False, indent=2) + '\n')
+    wait_for('Teile wechseln', '22_garage_teile_aktion', press=True)
     parts = wait_for('Teilewerkstatt', '22_teilewerkstatt', press=False, max_y=.7)
+    # Keep the original first-frame gate and also fail on a later blank frame.
+    if any('error' in row for row in observations):
+        raise RuntimeError('Kartbühne im selben Karts-Tab nicht durchgehend sichtbar; '
+                           'siehe 22_garage_karts_same_tab.json')
     # Each sampled area is inside the unobscured 3D subject stage, excluding
     # tabs, balance and action buttons. Full original frames stay in the artifact.
     return {'hauptmenue': stage(home, (.15,.28,.39,.56)),
@@ -716,7 +743,12 @@ def _read_garage_footer(png: bytes, expected: str, *, min_y: float = .6,
     min_run = max(10, int(image.width * .02)) * step
     gold_rows: list[tuple[int, int, int]] = []
     pixels = image.load()
-    for row_y in range(int(image.height * .70), image.height, step):
+    # The classic footers keep their fixed bottom strip. A caller that names a
+    # band above it (Kart hub of 9.12.2026: the golden start tile sits beside
+    # the course preview at about a third of the height) gets exactly that band.
+    gold_top = int(image.height * (.70 if min_y >= .6 else min_y))
+    gold_bottom = min(image.height, int(image.height * max_y))
+    for row_y in range(gold_top, gold_bottom, step):
         best = (0, -1, -1)
         run_start = previous = None
         for col_x in range(0, image.width, step):
@@ -738,8 +770,30 @@ def _read_garage_footer(png: bytes, expected: str, *, min_y: float = .6,
             bands[-1].append(row)
         else:
             bands.append([row])
-    band = max(bands, key=len, default=[])
-    if len(band) >= 6:
+    # A wide caption on a narrow control leaves less than ``min_run`` of gold
+    # on either side of the word ("▶ Start" on the hub's start tile, run
+    # 48427374308): its caption rows drop out and split one control into an
+    # upper and a lower band. Rejoin halves that share both side edges.
+    def _edges(rows: list[tuple[int, int, int]]) -> tuple[int, int]:
+        return min(row[1] for row in rows), max(row[2] for row in rows)
+
+    joined: list[list[tuple[int, int, int]]] = []
+    for band in bands:
+        if joined:
+            upper = joined[-1]
+            gap = band[0][0] - upper[-1][0]
+            (upper_left, upper_right), (left, right) = _edges(upper), _edges(band)
+            if (gap <= image.height * .05 and abs(upper_left - left) <= step * 4
+                    and abs(upper_right - right) <= step * 4):
+                upper.extend(band)
+                continue
+        joined.append(list(band))
+    bands = joined
+    # Largest band first: that is the action control. Smaller gold details
+    # (logo, trophies, stars) are only read if it does not carry the caption.
+    for band in sorted(bands, key=len, reverse=True):
+        if len(band) < 6:
+            break
         top = band[0][0]
         bottom = band[-1][0]
         left = min(row[1] for row in band)
@@ -1169,6 +1223,33 @@ def _start_actual_embedded_race(out: Path) -> dict:
                 'step': 'premium-start', 'button': 'START', 'tap': premium_start,
             })
             time.sleep(2)
+            break
+        # Kart hub of 9.12.2026 (native 14631250, run 48427374308): the
+        # golden primary tile beside the course preview starts the quick race
+        # directly (kart_neon_hub.gd: Mode_race -> _start("race")). It is
+        # captioned "Start" on narrow and "Rennen starten" on wide layouts and
+        # sits at about a third of the height, above the classic footer band.
+        # Only this hub has the dock entry "Spielarten": without it a word in
+        # that band is not taken for the start tile.
+        hub_primary = None
+        hub_caption = ''
+        if _read_garage_footer(screen, 'Spielarten') is not None:
+            for hub_caption in ('Start', 'Rennen starten'):
+                hub_primary = _read_garage_footer(
+                    screen, hub_caption, min_y=.15, max_y=.6)
+                if hub_primary is not None:
+                    break
+        if hub_primary is not None:
+            garage_fifth = screen
+            base.adb('shell', 'input', 'tap', str(hub_primary[0]), str(hub_primary[1]))
+            evidence_taps.append({
+                'step': 'hub-primary-race', 'button': hub_caption, 'tap': hub_primary,
+            })
+            time.sleep(2)
+            # As for the older hub: the race_world_ready marker and the
+            # rendered race frame below decide whether the race started.
+            hub_start = hub_primary
+            premium_start = hub_primary
             break
         # Kart hub of 17.11.2026: four mode tiles in one row - Rennen,
         # Turniere, Saison, Event. Tapping "Rennen" starts the quick race
@@ -1741,9 +1822,19 @@ def main() -> int:
              visible_labels=len(lernen_before))
 
         tapped = try_tap(out, ['Spielen', 'Spiele'], 'nav-spiele')
-        time.sleep(2)
+        games_ready = False
+        for attempt_index in range(10):
+            nodes = live.live_nodes(out, f'nav-spiele-confirm-{attempt_index}')
+            if probe.games_page_ready(nodes, probe.PACKAGE):
+                games_ready = True
+                break
+            time.sleep(1)
+        if not games_ready:
+            probe.capture(out, '20_spiele_blocked')
+            step('navigate-spiele', False, label=tapped)
+            raise RuntimeError('Lumo Spielewelt is not visible with an enabled Kart entry')
         probe.capture_flutter_ready(out, '20_spiele')
-        step('navigate-spiele', tapped is not None, label=tapped)
+        step('navigate-spiele', True, label=tapped)
         prefs_before = probe.prefs(out, 'before-kart')
         if json.loads(prefs_before.get(evidence.PROFILE_KEY, '{}')).get('name') != 'LumoTest':
             raise RuntimeError('The onboarded child profile LumoTest is not stored')

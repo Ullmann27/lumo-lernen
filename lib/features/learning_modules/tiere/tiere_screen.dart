@@ -408,7 +408,7 @@ class _TiereScreenState extends State<TiereScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 20),
             _buildMainImage(),
             const SizedBox(height: 20),

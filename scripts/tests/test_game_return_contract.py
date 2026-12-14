@@ -531,8 +531,8 @@ class GameReturnWiringTest(unittest.TestCase):
         self.assertLess(launch.index('GameStartJournal.begin(this, game'), launch.index('startActivityForResult'))
         self.assertIn('"exception", detail', launch)
         self.assertEqual(set(re.findall(r'refuse\("(invalid_[a-z_]+)"', launch)), {
-            'invalid_village', 'invalid_world_receipt', 'invalid_learning',
-            'invalid_connect_four', 'invalid_table_game',
+            'invalid_scene', 'invalid_village', 'invalid_world_receipt',
+            'invalid_learning', 'invalid_connect_four', 'invalid_table_game',
         })
         returned = text.split('override fun onActivityResult', 1)[1].split('override fun onResume', 1)[0]
         self.assertLess(returned.index('GameStartJournal.finish'), returned.index('completeWhenStopped(0)'))

@@ -88,7 +88,9 @@ AdaptiveTaskRenderer _renderer(WidgetTester tester) =>
 
 /// „Hilf mir“ in Lumos Lernknöpfen.
 Future<void> _hilfMir(WidgetTester tester) async {
-  final button = find.widgetWithText(OutlinedButton, 'Hilf mir');
+  final next = find.byKey(const ValueKey('tutor-board-next'));
+  final button = next.evaluate().isEmpty
+      ? find.widgetWithText(OutlinedButton, 'Hilf mir') : next;
   await tester.ensureVisible(button);
   await tester.pump();
   await tester.tap(button);

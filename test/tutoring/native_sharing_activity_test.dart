@@ -77,6 +77,38 @@ Future<void> frames(WidgetTester tester, [int count = 30]) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // Reine Flutter-Tests haben keinen nativen audioplayers-Transport. Die
+  // echte Bruchhilfe spielt Klick-Effekte; ohne Gegenstelle meldet der globale
+  // Ereigniskanal eine MissingPluginException (Testumgebung, kein Produktfehler).
+  // Es werden exakt die zwei globalen Endpunkte beantwortet, sonst nichts.
+  setUpAll(() {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+        const MethodChannel('xyz.luan/audioplayers.global'), (call) async {
+      if (call.method == 'init' || call.method == 'setGlobalAudioContext') {
+        return null;
+      }
+      throw MissingPluginException(
+          'Unexpected global audio call: ${call.method}');
+    });
+    messenger.setMockMethodCallHandler(
+        const MethodChannel('xyz.luan/audioplayers.global/events'),
+        (call) async {
+      if (call.method == 'listen' || call.method == 'cancel') return null;
+      throw MissingPluginException(
+          'Unexpected audio events call: ${call.method}');
+    });
+  });
+  tearDownAll(() {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+        const MethodChannel('xyz.luan/audioplayers.global'), null);
+    messenger.setMockMethodCallHandler(
+        const MethodChannel('xyz.luan/audioplayers.global/events'), null);
+  });
+
   test('actual current division and multiplication reach exact native objects',
       () {
     final sharing = task('12 : 3 = ?', '4', 'division');
@@ -306,8 +338,20 @@ void main() {
             autoReadEnabled: false,
             reduceAnimations: true));
       });
-      await tester.pumpWidget(
-          MaterialApp(home: Scaffold(body: LearningContent(appState: app!))));
+      // This regression is for the existing native same-denominator studio,
+      // not the separate local half-and-quarter workshop. Select a real
+      // catalog seed for this specific renderer, never a generated mock task.
+      final seed = Iterable<int>.generate(64).firstWhere((seed) {
+        final exercise = ExerciseFactory(seed: seed).nextExact(
+          grade: 4,
+          subject: 'Mathematik',
+          unit: 'Bruchrechnen einfach',
+        );
+        return exercise.visual == 'fraction_add';
+      });
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(body: LearningContent(appState: app!, taskSeed: seed)),
+      ));
       await frames(tester, 40);
       final current = tester
           .widget<AdaptiveTaskRenderer>(find.byType(AdaptiveTaskRenderer))

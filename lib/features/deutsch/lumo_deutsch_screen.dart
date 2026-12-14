@@ -11,7 +11,7 @@ import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../learning_modules/lumo_phrases.dart';
 import '../learning_modules/wort_diktat/wort_diktat_screen.dart';
-import '../writing/lumo_writing_coach_screen.dart';
+import '../writing/lumo_writing_lab_screen.dart';
 import '../story/lumo_story_library_screen.dart';
 import 'deutsch_gap_sentences.dart';
 
@@ -176,6 +176,7 @@ class _LumoDeutschScreenState extends State<LumoDeutschScreen>
                 children: [
                   _buildHero(),
                   _buildGapCard(),
+                  _buildWritingLab(),
                   _buildAreas(),
                   _buildToday(),
                 ],
@@ -533,6 +534,25 @@ class _LumoDeutschScreenState extends State<LumoDeutschScreen>
     ]);
   }
 
+  Widget _buildWritingLab() => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+    child: FilledButton.icon(
+      key: const ValueKey('deutsch-schreiblabor'),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 58),
+        backgroundColor: const Color(0xFF0875A5),
+        foregroundColor: Colors.white,
+        textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
+      ),
+      onPressed: () {
+        if (ModalRoute.of(context)?.isCurrent != true) return;
+        _open(LumoWritingLabScreen(appState: widget.appState));
+      },
+      icon: const Icon(Icons.draw_rounded),
+      label: const Text('Schreiblabor'),
+    ),
+  );
+
   Widget _buildAreas() {
     final areas = [
       (
@@ -556,13 +576,6 @@ class _LumoDeutschScreenState extends State<LumoDeutschScreen>
         Icons.mic_rounded,
         const Color(0xFF14917F),
         () => _open(WortDiktatScreen(appState: widget.appState)),
-      ),
-      (
-        'Schreibcoach',
-        'Besser schreiben',
-        Icons.edit_note_rounded,
-        const Color(0xFFC63A86),
-        () => _open(LumoWritingCoachScreen(appState: widget.appState)),
       ),
       (
         'Geschichten',

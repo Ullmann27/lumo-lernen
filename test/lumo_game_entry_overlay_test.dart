@@ -15,6 +15,7 @@ void main() {
       'treasure': ('Lumo Schatzsuche', 'assets/lumo_design/gameplay/treasure.png'),
       'jump': ('Lumo Abenteuer', 'assets/lumo_design/bg/bg_games.png'),
       'stars': ('Lumo Sternenjagd', 'assets/lumo_design/icons/star_gold.png'),
+      'escape': ('Lumos Escape Room', 'assets/lumo_design/spielwelt/cover_escape.jpg'),
     };
     for (final entry in expected.entries) {
       expect(LumoGameEntryArt.titleFor(entry.key), entry.value.$1);

@@ -1,4 +1,5 @@
 import 'data_chart_exercise.dart';
+import 'half_plus_quarter.dart';
 import 'holo_lesson_catalog.dart';
 import 'shape_question_data.dart';
 
@@ -207,6 +208,9 @@ class MathTaskTemplates {
 
   static MathConcreteTask generate({required int grade, required String unit, required int seed,
   }) {
+    final targetGrade = grade.clamp(1, 4).toInt();
+    final curated = _curatedFractionExercise(targetGrade, unit, seed);
+    if (curated != null) return curated;
     // 75% aktuelle Klassenstufe (strict), 25% Wiederholung aus Vorjahren.
     final useStrict = seed.abs() % 4 != 0;
     final available = templatesForGrade(grade, unit: unit);
@@ -225,6 +229,34 @@ class MathTaskTemplates {
     // Bei 16 Templates wären sonst ganze Familien nie erreichbar.
     final template = selected[_positive(_mixSeed(seed + 101), selected.length)];
     return template.concretize(_mixSeed(seed + 809), forGrade: grade.clamp(1, 4).toInt());
+  }
+
+  /// Ein festes Anschauungsbeispiel gehört zur Einheit, nicht in den
+  /// parametrisierten Vorlagenkatalog. Der Seed mischt nur Auswahl und Karten.
+  static MathConcreteTask? _curatedFractionExercise(
+      int grade, String unit, int seed) {
+    final eligible = (grade == 3 && unit == 'Brüche Vorbereitung') ||
+        (grade == 4 && unit == 'Bruchrechnen einfach');
+    if (!eligible || _positive(_mixSeed(seed + 179), 4) != 0) return null;
+    final choices = [
+      HalfPlusQuarter.answer,
+      HalfPlusQuarter.denominatorMistake,
+      '1/4',
+      '2/4',
+    ];
+    _SeedDice(seed + 389).shuffle(choices);
+    return MathConcreteTask(
+      unit: unit,
+      prompt: HalfPlusQuarter.prompt,
+      answer: HalfPlusQuarter.answer,
+      choices: choices,
+      explanation: 'Die Hälfte nimmt genauso viel Platz wie zwei Viertel '
+          'ein. Wenn du ein Viertel dazulegst, kannst du gleich große '
+          'Stücke zählen.',
+      visual: HalfPlusQuarter.visual,
+      difficulty: grade,
+      promptPattern: 'haelfte-und-viertel',
+    );
   }
 
   /// Vier Antwortkarten für eine Zahlenaufgabe, auch für Spiele und Logik.

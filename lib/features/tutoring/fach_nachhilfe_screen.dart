@@ -3,10 +3,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../app/app_state.dart';
 import '../../domain/tutoring/fach_nachhilfe.dart';
 import '../../domain/tutoring/lumo_nachhilfe.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import '../../widgets/fox/lumo_character.dart';
+import 'lumo_call_screen.dart';
 
 /// Nachhilfe mit Lumo für Englisch, Lesen und Sachunterricht – fünf Stufen wie
 /// die Mathe-Nachhilfe: kleiner Tipp, anders erklärt, Lumo zeigt, gemeinsam,
@@ -27,8 +29,11 @@ class FachNachhilfeScreen extends StatefulWidget {
     this.onMethode,
     this.lernstandSatz,
     this.tutor = const FachNachhilfe(),
+    this.appState,
   });
 
+  /// Für den Einstieg „LUMO anrufen“; ohne Zustand entfällt der Einstieg.
+  final LumoAppState? appState;
   final FachAufgabe aufgabe;
 
   /// Andere ähnliche Aufgabe, an der Lumo es ganz zeigen darf (Englisch).
@@ -275,6 +280,10 @@ class _FachNachhilfeScreenState extends State<FachNachhilfeScreen>
         foregroundColor: Colors.white,
         title: Text('Nachhilfe · $fach',
             key: const ValueKey('fach-appbar-titel')),
+        actions: [
+          if (widget.appState != null)
+            LumoCallButton(appState: widget.appState!),
+        ],
         leading: IconButton(
           key: const ValueKey('fach-zurueck'),
           tooltip: 'Zurück zur Aufgabe',

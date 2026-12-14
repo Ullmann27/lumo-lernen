@@ -189,7 +189,8 @@ class LumoTutorEngine {
           choices: const [],
           explanation: '',
         ),
-        level: request.helpLevel.index + 1);
+        level: request.helpLevel.index + 1,
+        stellenwertAufloesen: true);
     return LumoTutorResponse(
       speech: text,
       shortHint: text,

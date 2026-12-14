@@ -346,11 +346,15 @@ Future<bool> launchLumo3D(
     if (context.mounted) {
       _showLaunchMessage(
         context,
-        (error.code == 'game_running'
-                ? 'Ein Spiel ist bereits geöffnet oder wird gerade beendet. '
-                    'Bitte versuche es nach der Rückkehr erneut.'
-                : 'Das Spiel konnte nicht starten. Bitte versuche es erneut.') +
-            gameStartLogHint,
+        (switch (error.code) {
+          'game_running' =>
+            'Ein Spiel ist bereits geöffnet oder wird gerade beendet. '
+                'Bitte versuche es nach der Rückkehr erneut.',
+          'invalid_scene' =>
+            'Die angeforderte 3D-Welt ist nicht verfügbar. '
+                'Bitte wähle sie erneut.',
+          _ => 'Das Spiel konnte nicht starten. Bitte versuche es erneut.',
+        }) + gameStartLogHint,
       );
     }
     return false;

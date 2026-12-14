@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../theme/lumo_visual_tokens.dart';
+import '../../../widgets/design/lumo_motion.dart';
 import '../../../widgets/design/lumo_task_object_art.dart';
 import '../../tutoring/guided_number_line.dart';
 import '../widgets/lumo_place_value_workshop.dart';
@@ -540,29 +541,91 @@ class _WaterExplorer extends StatefulWidget {
   State<_WaterExplorer> createState() => _WaterExplorerState();
 }
 
-class _WaterExplorerState extends State<_WaterExplorer> {
+class _WaterExplorerState extends State<_WaterExplorer>
+    with SingleTickerProviderStateMixin {
   int _stage = 0;
+  int _steps = 0;
   String? _feedback;
+  late final AnimationController _film = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1600), value: 1);
+
+  /// Why a chosen step does not fit yet, as a question about the current
+  /// state. Names the state, never the expected step.
+  static String _whyNotYet(WorkshopWaterStage now, WorkshopWaterStage chosen) {
+    final question = switch (now) {
+      WorkshopWaterStage.water =>
+        'Das Wasser liegt gerade im See. Was passiert, wenn die Sonne es erwärmt?',
+      WorkshopWaterStage.vapour =>
+        'Der Wasserdampf ist jetzt in der Luft. Was passiert, wenn die Luft weiter oben abkühlt?',
+      WorkshopWaterStage.cloud =>
+        'Die Wolke ist voller Tröpfchen. Was passiert, wenn sie zu schwer werden?',
+      WorkshopWaterStage.rain =>
+        'Der Regen ist gefallen. Wohin gelangt das Wasser danach?',
+    };
+    return '„${chosen.action}“ passt hier noch nicht. $question';
+  }
 
   void _choose(WorkshopWaterStage next) {
     final expected = (_stage + 1) % WorkshopWaterStage.values.length;
     setState(() {
       if (next.index == expected) {
         _stage = expected;
+        _steps++;
         _feedback = null;
       } else {
-        _feedback = 'In unserem Weg folgt jetzt: '
-            '${WorkshopWaterStage.values[expected].action}. '
-            'Schau, in welchem Zustand das Wasser gerade ist.';
+        _feedback = _whyNotYet(WorkshopWaterStage.values[_stage], next);
       }
     });
+  }
+
+  void _play() {
+    if (LumoMotion.reduced(context)) return;
+    _film.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _film.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final stage = WorkshopWaterStage.values[_stage];
+    final reduced = LumoMotion.reduced(context);
+    final looped = _steps >= WorkshopWaterStage.values.length;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      WorkshopWaterScene(stage: stage),
+      AnimatedBuilder(
+        animation: _film,
+        builder: (context, _) => WorkshopWaterScene(
+            stage: stage, progress: reduced ? 1 : _film.value),
+      ),
+      const SizedBox(height: 8),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: reduced
+            ? const Text('Standbild: Bewegung ist reduziert.',
+                key: ValueKey('workshop-water-still'), style: _body)
+            : OutlinedButton.icon(
+                key: const ValueKey('workshop-water-play'),
+                style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(48, 48), foregroundColor: _ink),
+                onPressed: _play,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: const Text('Vorgang ansehen'),
+              ),
+      ),
+      if (looped) ...[
+        const SizedBox(height: 10),
+        Semantics(
+          liveRegion: true,
+          child: const Text(
+              'Geschafft! Du hast den Kreislauf einmal ganz durchlaufen. '
+              'Das Wasser ist wieder im See und kann von vorn beginnen.',
+              key: ValueKey('workshop-water-success'),
+              style: _strong),
+        ),
+      ],
       const SizedBox(height: 12),
       _Result(stage.title, key: const ValueKey('workshop-water-stage')),
       const SizedBox(height: 10),
@@ -598,8 +661,11 @@ class _WaterExplorerState extends State<_WaterExplorer> {
 
 /// Schematic states, not an animated claim about real weather or water speed.
 class WorkshopWaterScene extends StatelessWidget {
-  const WorkshopWaterScene({super.key, required this.stage});
+  const WorkshopWaterScene({super.key, required this.stage, this.progress = 1});
   final WorkshopWaterStage stage;
+
+  /// 0…1 of the short film for this step; 1 is the still image.
+  final double progress;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -611,7 +677,7 @@ class WorkshopWaterScene extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1.65,
               child: RepaintBoundary(
-                child: CustomPaint(painter: _WaterPainter(stage)),
+                child: CustomPaint(painter: _WaterPainter(stage, progress)),
               ),
             ),
           ),
@@ -620,8 +686,9 @@ class WorkshopWaterScene extends StatelessWidget {
 }
 
 class _WaterPainter extends CustomPainter {
-  const _WaterPainter(this.stage);
+  const _WaterPainter(this.stage, [this.progress = 1]);
   final WorkshopWaterStage stage;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -665,7 +732,7 @@ class _WaterPainter extends CustomPainter {
     }
     if (stage == WorkshopWaterStage.vapour) {
       for (final x in [.32, .47, .62]) {
-        final top = Offset(w * x, h * .4);
+        final top = Offset(w * x, h * (.7 - .3 * progress));
         canvas.drawLine(
             Offset(w * x, h * .7),
             top,
@@ -697,14 +764,14 @@ class _WaterPainter extends CustomPainter {
       }
       canvas.drawPath(cloud, Paint()..color = const Color(0xFFE0F3FF));
       if (stage == WorkshopWaterStage.cloud) {
-        for (var i = 0; i < 6; i++) {
+        for (var i = 0; i < (6 * progress).ceil(); i++) {
           canvas.drawCircle(Offset(w * (.56 + i * .045), h * .36), 2.5,
               Paint()..color = const Color(0xFF469BC3));
         }
       } else {
         for (var i = 0; i < 7; i++) {
           final x = w * (.54 + i * .04);
-          final top = h * (.54 + (i % 2) * .06);
+          final top = h * (.54 + (i % 2) * .06) - h * .14 * (1 - progress);
           canvas.drawLine(
               Offset(x, top),
               Offset(x - 5, top + h * .12),
@@ -718,7 +785,8 @@ class _WaterPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WaterPainter oldDelegate) => stage != oldDelegate.stage;
+  bool shouldRepaint(_WaterPainter oldDelegate) =>
+      stage != oldDelegate.stage || progress != oldDelegate.progress;
 }
 
 class _ClockExplorer extends StatefulWidget {

@@ -16,6 +16,7 @@ class LumoLearningNarration extends ChangeNotifier {
   final LumoVoice _voice;
   String? _currentText;
   double _currentSpeedFactor = 1;
+  bool _currentOriginalOnly = false;
   bool _isPaused = false;
   bool _isActive = false;
   bool _disposed = false;
@@ -55,9 +56,11 @@ class LumoLearningNarration extends ChangeNotifier {
   };
 
   /// The newest explicit request cancels preparation and audio immediately.
-  Future<void> read(String text, {double speedFactor = 1}) async {
+  Future<void> read(String text,
+      {double speedFactor = 1, bool originalOnly = false}) async {
     if (_disposed || text.trim().isEmpty) return;
     _currentText = text.trim();
+    _currentOriginalOnly = originalOnly;
     _currentSpeedFactor = speedFactor.isFinite
         ? speedFactor.clamp(.6, 1.4).toDouble()
         : 1;
@@ -66,6 +69,7 @@ class LumoLearningNarration extends ChangeNotifier {
       style: VoiceStyle.explain,
       interrupt: true,
       speedFactor: _currentSpeedFactor,
+      originalOnly: originalOnly,
     );
   }
 
@@ -86,6 +90,7 @@ class LumoLearningNarration extends ChangeNotifier {
     required VoiceStyle style,
     required bool interrupt,
     double speedFactor = 1,
+    bool originalOnly = false,
   }) async {
     final revision = ++_revision;
     final identity = _voice.identity;
@@ -107,11 +112,9 @@ class LumoLearningNarration extends ChangeNotifier {
       }
       if (!_isCurrent(revision) || identity != _voice.identity) return;
       final before = _voice.requestRevision;
-      final playing = _voice.speakAndWait(
-        text,
-        style: style,
-        speedFactor: speedFactor,
-      );
+      final playing = originalOnly
+          ? _voice.speakBundledWebsiteRecording(text, speedFactor: speedFactor)
+          : _voice.speakAndWait(text, style: style, speedFactor: speedFactor);
       _voiceRequest = _voice.requestRevision == before
           ? null
           : _voice.requestRevision;
@@ -139,7 +142,8 @@ class LumoLearningNarration extends ChangeNotifier {
   Future<void> repeat() async {
     final text = _currentText;
     if (_disposed || text == null) return;
-    await read(text, speedFactor: _currentSpeedFactor);
+    await read(text,
+        speedFactor: _currentSpeedFactor, originalOnly: _currentOriginalOnly);
   }
 
   /// Cancels even a slow first line, retaining the explanation for repeat.
@@ -158,6 +162,7 @@ class LumoLearningNarration extends ChangeNotifier {
     ++_revision;
     _currentText = null;
     _currentSpeedFactor = 1;
+    _currentOriginalOnly = false;
     _isActive = false;
     _isPaused = false;
     notifyListeners();

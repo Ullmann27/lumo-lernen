@@ -66,6 +66,13 @@ class SpielweltPortal {
         semanticTitle = 'Lumo Sternenjagd',
         specialId = 'stars';
 
+  /// Lumos Escape Room: drei Rätselräume ohne Sterne oder Lernfortschritt.
+  const SpielweltPortal.escape({required this.onOpen})
+      : game = null,
+        state = const GameUnlockState(unlocked: true),
+        semanticTitle = 'Lumos Escape Room',
+        specialId = 'escape';
+
   final GameDefinition? game;
   final GameUnlockState state;
   final VoidCallback onOpen;
@@ -104,6 +111,7 @@ class SpielweltPortal {
         'chess' => 'Schach lernen mit Lumo – oder gegen ihn spielen',
         'skypost' => 'Fliegen, Briefe liefern, Rätsel lösen',
         'stars' => 'Drei Wellen, Sterne fangen und Bestzeit verbessern',
+        'escape' => 'Drei Zauberräume, Rätsel lösen, Baby-Lumo befreien',
         _ => game?.tagline ?? '',
       };
   bool get playable =>
@@ -122,6 +130,51 @@ const _gameTileTitleStyle = TextStyle(
 );
 
 double _gameTileHorizontalInset(SpielweltPortal portal) => 9;
+
+/// Tile title that never splits a word in the middle: if the longest word is
+/// wider than the tile, only that title is set slightly smaller (at most 25 %).
+class _TileTitle extends StatelessWidget {
+  const _TileTitle({required this.text, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        var fitted = style;
+        if (constraints.maxWidth.isFinite) {
+          var widest = 0.0;
+          for (final word in text.split(' ')) {
+            final painter = TextPainter(
+              text: TextSpan(text: word, style: style),
+              textDirection: TextDirection.ltr,
+              textScaler: scaler,
+              maxLines: 1,
+            )..layout();
+            widest = math.max(widest, painter.width);
+            painter.dispose();
+          }
+          if (widest > constraints.maxWidth) {
+            final size = style.fontSize ?? 17;
+            final factor =
+                (constraints.maxWidth / widest * .98).clamp(.75, 1.0);
+            fitted = style.copyWith(fontSize: size * factor);
+          }
+        }
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: fitted,
+        );
+      },
+    );
+  }
+}
 
 /// The familiar game grid, presented as one calm blue stage. Each tile opens
 /// its original game directly; neither artwork nor layout owns save state.
@@ -367,8 +420,10 @@ class _SpielweltHubState extends State<SpielweltHub> {
                       _grid(
                           _other,
                           innerWidth,
+                          // One row on wide screens keeps every portal
+                          // inside the open Fold viewport without scrolling.
                           wide
-                              ? math.min(4, _other.length)
+                              ? math.min(5, _other.length)
                               : SpielweltLayout.tileColumns(width)),
                     ],
                     if (widget.onEnterNative3D != null) ...[
@@ -656,11 +711,8 @@ class _GameTileState extends State<_GameTile> {
                           child: SpielweltGameIcon(identity: portal.identity),
                         ),
                         const SizedBox(height: 7),
-                        Text(
-                          portal.title,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                        _TileTitle(
+                          text: portal.title,
                           style: widget.titleStyle,
                         ),
                       ],

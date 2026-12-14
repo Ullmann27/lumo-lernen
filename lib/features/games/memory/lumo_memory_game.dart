@@ -182,17 +182,19 @@ class _LumoMemoryScreenState extends State<LumoMemoryScreen>
       controller: _game, transport: widget.nativeTransport, reduceMotion: _reduceMotion,
     );
     _session = session;
+    var nativeReturned = false;
     try {
       await session.open();
       if (!_leaseCurrent || !mounted || attempt != _nativeAttempt || _pendingActions != 0) return;
       setState(() => _nativeLaunching = true);
-      await launchLumo3D(context, scene: 'memory', appState: _statsApp, tableToken: session.token);
+      nativeReturned = await launchLumo3D(context, scene: 'memory', appState: _statsApp, tableToken: session.token);
     } catch (_) {
       // Missing native support keeps the same authoritative round available
       // in Flutter. No synthetic native success or new board is introduced.
     } finally {
       try {
-        await session.close(persist: identical(_session, session) && _nativeLaunching);
+        // A 3D table that never opened must not pause the Flutter round.
+        await session.close(persist: identical(_session, session) && _nativeLaunching && nativeReturned);
       } catch (_) {}
       // A Flutter turn may already have detached this automatic opening.
       // Its late reply must not cancel or restart that turn's local timer.

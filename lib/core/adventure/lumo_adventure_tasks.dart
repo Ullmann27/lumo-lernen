@@ -733,7 +733,7 @@ class LumoAdventureTasks {
           '$n'
       ]),
       explanation: '${noun.syllables.replaceAll('-', ' – ')}: '
-          'das sind $count ${count == 1 ? 'Silbe' : 'Silben'}.',
+          '${count == 1 ? 'das ist 1 Silbe' : 'das sind $count Silben'}.',
     );
   }
 

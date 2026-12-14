@@ -367,7 +367,7 @@ class _JahreszeitenScreenState extends State<JahreszeitenScreen>
               height: 115,
             ),
             const SizedBox(height: 10),
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             if (_typ == _JahreszeitFrageTyp.bildErraten)
               _buildSeasonImage()

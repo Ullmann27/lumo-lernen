@@ -80,7 +80,7 @@ Lernatelier;1;–;academy-tool-s1_farben;academy-tool-s1_farben;FarbenScreen;eig
 Lernatelier;1;–;academy-activity-Deutsch;academy-activity-Deutsch;CurriculumActivitiesScreen;eigenes Modul;–;–;1;ok;–
 Lernatelier;1;–;academy-activity-Englisch;academy-activity-Englisch;CurriculumActivitiesScreen;eigenes Modul;–;–;1;ok;–
 Lernatelier;1;–;academy-activity-Sachunterricht;academy-activity-Sachunterricht;CurriculumActivitiesScreen;eigenes Modul;–;–;1;ok;–
-Lernatelier;1;–;academy-tool-d1_schreibcoach;academy-tool-d1_schreibcoach;LumoWritingCoachScreen;eigenes Modul;–;–;1;ok;–
+Lernatelier;1;–;academy-tool-d1_schreibcoach;academy-tool-d1_schreibcoach;LumoWritingLabScreen;eigenes Modul;–;–;1;ok;–
 Lernatelier;1;–;academy-tool-d1_buchstaben_alle;academy-tool-d1_buchstaben_alle;LetterWritingScreen;eigenes Modul;–;–;1;ok;–
 Lernatelier;1;–;academy-tool-d1_woerter;academy-tool-d1_woerter;LumoWritingWordCoachScreen;eigenes Modul;–;–;1;ok;–
 Lernatelier;1;–;akademie-learning-lab;akademie-learning-lab;LearningLabHub;eigenes Modul;–;–;1;ok;–
@@ -298,7 +298,7 @@ Lernatelier;4;–;akademie-guided-learning;akademie-guided-learning;GuidedLearni
 Lernatelier;4;–;akademie-voluntary-discovery;akademie-voluntary-discovery;GuidedLearningHub;eigenes Modul;–;–;4;ok;–
 Tests;1;Mathematik;Stufe -1 (Kl. 1);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;20 Rubriken;1-1;ok;Schulwissen+Vertiefung
 Tests;1;Mathematik;Stufe 0 (Kl. 1);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;20 Rubriken;1-1;ok;Schulwissen+Vertiefung
-Tests;1;Mathematik;Stufe 1 (Kl. 2);test-category-Mathematik+test-level-1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;28 Rubriken;1-2;ok;Schulwissen+Vertiefung
+Tests;1;Mathematik;Stufe 1 (Kl. 2);test-category-Mathematik+test-level-1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;31 Rubriken;1-2;ok;Schulwissen+Vertiefung
 Tests;1;Deutsch;Stufe -1 (Kl. 1);test-category-Deutsch+test-level--1+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;25 Rubriken;1-1;ok;Schulwissen
 Tests;1;Deutsch;Stufe 0 (Kl. 1);test-category-Deutsch+test-level-0+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;25 Rubriken;1-1;ok;Schulwissen
 Tests;1;Deutsch;Stufe 1 (Kl. 2);test-category-Deutsch+test-level-1+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;33 Rubriken;1-2;ok;Schulwissen
@@ -311,11 +311,11 @@ Tests;1;Englisch;Stufe 1 (Kl. 2);test-category-Englisch+test-level-1+tests-start
 Tests;1;Logik;Stufe -1 (Kl. 1);test-category-Logik+test-level--1+tests-start;Übung Logik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Logik;3 Rubriken;1-1;ok;Schulwissen
 Tests;1;Logik;Stufe 0 (Kl. 1);test-category-Logik+test-level-0+tests-start;Übung Logik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Logik;3 Rubriken;1-1;ok;Schulwissen
 Tests;1;Logik;Stufe 1 (Kl. 2);test-category-Logik+test-level-1+tests-start;Übung Logik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Logik;5 Rubriken;1-2;ok;Schulwissen
-Tests;1;Alle;Stufe -1 (Kl. 1);test-category-Alle+test-level--1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;56 Rubriken;1-1;ok;Schulwissen+Vertiefung
-Tests;1;Alle;Stufe 0 (Kl. 1);test-category-Alle+test-level-0+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;56 Rubriken;1-1;ok;Schulwissen+Vertiefung
+Tests;1;Alle;Stufe -1 (Kl. 1);test-category-Alle+test-level--1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;57 Rubriken;1-1;ok;Schulwissen+Vertiefung
+Tests;1;Alle;Stufe 0 (Kl. 1);test-category-Alle+test-level-0+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;57 Rubriken;1-1;ok;Schulwissen+Vertiefung
 Tests;1;Alle;Stufe 1 (Kl. 2);test-category-Alle+test-level-1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;65 Rubriken;1-2;ok;Schulwissen+Vertiefung
 Tests;2;Mathematik;Stufe -1 (Kl. 1);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;20 Rubriken;1-1;ok;Schulwissen+Vertiefung
-Tests;2;Mathematik;Stufe 0 (Kl. 2);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;30 Rubriken;1-2;ok;Schulwissen+Vertiefung
+Tests;2;Mathematik;Stufe 0 (Kl. 2);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;32 Rubriken;1-2;ok;Schulwissen+Vertiefung
 Tests;2;Mathematik;Stufe 1 (Kl. 3);test-category-Mathematik+test-level-1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;32 Rubriken;1-3;ok;Schulwissen+Vertiefung
 Tests;2;Deutsch;Stufe -1 (Kl. 1);test-category-Deutsch+test-level--1+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;25 Rubriken;1-1;ok;Schulwissen
 Tests;2;Deutsch;Stufe 0 (Kl. 2);test-category-Deutsch+test-level-0+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;33 Rubriken;1-2;ok;Schulwissen
@@ -332,8 +332,8 @@ Tests;2;Logik;Stufe 1 (Kl. 3);test-category-Logik+test-level-1+tests-start;Übun
 Tests;2;Alle;Stufe -1 (Kl. 1);test-category-Alle+test-level--1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;61 Rubriken;1-1;ok;Schulwissen+Vertiefung
 Tests;2;Alle;Stufe 0 (Kl. 2);test-category-Alle+test-level-0+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;63 Rubriken;1-2;ok;Schulwissen+Vertiefung
 Tests;2;Alle;Stufe 1 (Kl. 3);test-category-Alle+test-level-1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;69 Rubriken;1-3;ok;Schulwissen+Vertiefung
-Tests;3;Mathematik;Stufe -1 (Kl. 2);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;29 Rubriken;1-2;ok;Schulwissen+Vertiefung
-Tests;3;Mathematik;Stufe 0 (Kl. 3);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;33 Rubriken;1-3;ok;Schulwissen+Vertiefung
+Tests;3;Mathematik;Stufe -1 (Kl. 2);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;31 Rubriken;1-2;ok;Schulwissen+Vertiefung
+Tests;3;Mathematik;Stufe 0 (Kl. 3);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;32 Rubriken;1-3;ok;Schulwissen+Vertiefung
 Tests;3;Mathematik;Stufe 1 (Kl. 4);test-category-Mathematik+test-level-1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;42 Rubriken;1-4;ok;Schulwissen+Vertiefung
 Tests;3;Deutsch;Stufe -1 (Kl. 2);test-category-Deutsch+test-level--1+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;33 Rubriken;1-2;ok;Schulwissen
 Tests;3;Deutsch;Stufe 0 (Kl. 3);test-category-Deutsch+test-level-0+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;35 Rubriken;1-3;ok;Schulwissen
@@ -350,7 +350,7 @@ Tests;3;Logik;Stufe 1 (Kl. 4);test-category-Logik+test-level-1+tests-start;Übun
 Tests;3;Alle;Stufe -1 (Kl. 2);test-category-Alle+test-level--1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;63 Rubriken;1-2;ok;Schulwissen+Vertiefung
 Tests;3;Alle;Stufe 0 (Kl. 3);test-category-Alle+test-level-0+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;74 Rubriken;1-3;ok;Schulwissen+Vertiefung
 Tests;3;Alle;Stufe 1 (Kl. 4);test-category-Alle+test-level-1+tests-start;Übung Alle/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Englisch+Lesen+Mathematik+Rechtschreibung+Sachunterricht;76 Rubriken;1-4;ok;Schulwissen+Vertiefung
-Tests;4;Mathematik;Stufe -1 (Kl. 3);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;35 Rubriken;1-3;ok;Schulwissen+Vertiefung
+Tests;4;Mathematik;Stufe -1 (Kl. 3);test-category-Mathematik+test-level--1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;36 Rubriken;1-3;ok;Schulwissen+Vertiefung
 Tests;4;Mathematik;Stufe 0 (Kl. 4);test-category-Mathematik+test-level-0+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;35 Rubriken;1-4;ok;Schulwissen+Vertiefung
 Tests;4;Mathematik;Stufe 1 (Kl. 4);test-category-Mathematik+test-level-1+tests-start;Übung Mathematik/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Mathematik;35 Rubriken;1-4;ok;Schulwissen+Vertiefung
 Tests;4;Deutsch;Stufe -1 (Kl. 3);test-category-Deutsch+test-level--1+tests-start;Übung Deutsch/Alle (test, 10 Fragen);ExerciseFactory.next gradedOnly;Deutsch+Lesen+Rechtschreibung;36 Rubriken;1-3;ok;Schulwissen
@@ -383,7 +383,7 @@ Akademie-Thema;1;Mathematik;Minus bis 10;m1_minus10;eigenes Lernmodul;MathTaskTe
 Akademie-Thema;1;Mathematik;Plus bis 20;m1_plus20;Übung Mathematik/Plus bis 20;MathTaskTemplates g1_add_20;–;–;1;ok;Schulwissen
 Akademie-Thema;1;Mathematik;Minus bis 20;m1_minus20;Übung Mathematik/Minus bis 20;MathTaskTemplates g1_sub_20;–;–;1;ok;Schulwissen
 Akademie-Thema;1;Mathematik;Formen;m1_formen;eigenes Lernmodul;MathTaskTemplates g1_shapes;–;–;1;ok;Schulwissen
-Akademie-Thema;1;Deutsch;✨ Schreibcoach LIVE;d1_schreibcoach;Sonderweg (Geschichten/Schreiben/Chat);–;–;–;1;ok;–
+Akademie-Thema;1;Deutsch;Schreiblabor;d1_schreibcoach;Sonderweg (Geschichten/Schreiben/Chat);–;–;–;1;ok;–
 Akademie-Thema;1;Deutsch;Alle Buchstaben A-Z;d1_buchstaben_alle;Übung Deutsch/Buchstaben-Lautierung;GermanTaskTemplates g1_letter_sound;–;–;1;ok;Schulwissen
 Akademie-Thema;1;Deutsch;Erste Wörter;d1_woerter;eigenes Lernmodul;GermanTaskTemplates g1_word_image;–;–;1;ok;Schulwissen
 Akademie-Thema;1;Sachunterricht;Tiere;s1_tiere;eigenes Lernmodul;Sachunterricht-Fragenbank;–;–;1;ok;Schulwissen

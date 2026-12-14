@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/scheduler.dart';
 
 import '../../../core/lumo_voice.dart';
@@ -214,6 +215,7 @@ class LumoActorStageState extends State<LumoActorStage>
     widget.controller.layoutTick.removeListener(_wake);
     widget.character?.removeListener(_characterChanged);
     widget.voice?.status.removeListener(_wake);
+    _watchedScroll?.removeListener(_onScroll);
     _ticker.dispose();
     _repaint.dispose();
     super.dispose();
@@ -239,15 +241,53 @@ class LumoActorStageState extends State<LumoActorStage>
       _spoke = false;
       _speechEndedAt = null;
       _lastReveal = null;
+      _firstReveal = null;
+      _childScrolled = false;
     }
     _wake();
   }
 
   Duration? _lastReveal;
+  Duration? _firstReveal;
+
+  /// Hat das Kind die Seite seit der Bitte selbst bewegt (Finger, auch kurz
+  /// und früh), führt Lumo für diese Bitte nie mehr nach. Scrollt die App
+  /// selbst (Hilfekarten, Rückmeldung), zählt das nicht.
+  bool _childScrolled = false;
+  ScrollPosition? _watchedScroll;
+
+  void _watchScroll(ScrollPosition position) {
+    if (identical(position, _watchedScroll)) return;
+    _watchedScroll?.removeListener(_onScroll);
+    _watchedScroll = position..addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final position = _watchedScroll;
+    if (position != null &&
+        position.userScrollDirection != ScrollDirection.idle) {
+      _childScrolled = true;
+    }
+  }
+
+  /// Nur so lange nach dem ersten Hinführen darf Lumo noch einmal scrollen
+  /// (Hilfekarten bauen sich gerade auf). Danach gehört die Seite dem Kind.
+  static const Duration _revealWindow = Duration(milliseconds: 1500);
 
   /// Holt das Ziel ins Bild. Über ihm bleibt ein Streifen frei, in dem
   /// Lumo stehen kann – erst nach dem nächsten Layout, wenn Hilfekarten stehen.
+  ///
+  /// Scrollt das Kind selbst, zieht Lumo die Seite nicht zurück: nur kurz
+  /// nach der Bitte wird nachgeführt, nie gegen einen laufenden Wisch und nie
+  /// mehr, sobald das Kind die Seite selbst bewegt hat (auch kurz und früh).
   void _revealTarget(String id) {
+    if (_childScrolled) return;
+    final first = _firstReveal;
+    if (first == null) {
+      _firstReveal = _now;
+    } else if (_now - first > _revealWindow) {
+      return;
+    }
     _lastReveal = _now;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -262,6 +302,13 @@ class LumoActorStageState extends State<LumoActorStage>
       }
       final position = Scrollable.maybeOf(targetContext)?.position;
       if (position == null || !position.hasPixels) return;
+      _watchScroll(position);
+      // Das Kind wischt gerade oder hat seit der Bitte selbst gewischt:
+      // nicht dagegen scrollen.
+      if (position.userScrollDirection != ScrollDirection.idle) {
+        _childScrolled = true;
+      }
+      if (_childScrolled) return;
       final top = targetBox.localToGlobal(Offset.zero, ancestor: stageBox).dy;
       final desired = _figureHeight + 64;
       final goal = (position.pixels + top - desired)

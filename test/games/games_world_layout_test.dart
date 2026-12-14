@@ -116,6 +116,7 @@ void main() {
       'chess',
       'skypost',
       'stars',
+      'escape',
       'kart',
       'connectFour',
       'quizShow',
@@ -177,6 +178,7 @@ void main() {
           'chess',
           'skypost',
           'stars',
+          'escape',
           'kart',
           'connectFour',
           'quizShow',
@@ -193,7 +195,7 @@ void main() {
     },
   );
 
-  for (final scene in ['rhythm', 'world', 'stars']) {
+  for (final scene in ['rhythm', 'world', 'stars', 'escape']) {
     testWidgets('$scene portal opens its real native scene after cold start', (
       tester,
     ) async {

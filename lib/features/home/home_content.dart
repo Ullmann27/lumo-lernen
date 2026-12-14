@@ -1,3 +1,4 @@
+import 'widgets/home_music_switch.dart';
 import '../../widgets/design/lumo_adventure_card.dart';
 import 'dart:async';
 
@@ -8,6 +9,13 @@ import '../shared/widgets/lumo_mission_journey.dart';
 import 'widgets/lumo_subject_showcase_card.dart';
 import 'widgets/lumo_home_hero.dart';
 import 'widgets/lumo_subject_register.dart';
+import '../help/lumo_help_screen.dart';
+import '../news/lumo_news_screen.dart';
+import '../tutoring/lumo_call_screen.dart';
+import '../tutorial/lumo_tutorial.dart';
+import '../tutorial/lumo_tutorial_call_demo.dart';
+import '../holo_lab/lumo_holo_lab_screen.dart';
+import '../lumo3d/lumo3d_launcher.dart';
 import '../onboarding/lumo_intro_tour.dart';
 import '../teacher_demo/demo_pin_dialog.dart';
 import '../teacher_demo/teacher_demo_screen.dart';
@@ -82,47 +90,85 @@ class HomeContent extends StatelessWidget {
   Future<void> _chooseTutorTask(BuildContext context) async {
     String? subject;
     final result = await showModalBottomSheet<({String subject, String? unit})>(
-      context: context, isScrollControlled: true, useSafeArea: true,
-      builder: (sheet) => StatefulBuilder(builder: (context,update) {
-        final subjects = Curriculum.exerciseSubjectsForGrade(appState.state.grade);
-        final units = subject == null ? const <String>[] :
-            Curriculum.unitsForGrade(subject!,appState.state.grade,currentGradeOnly:true);
-        return FractionallySizedBox(heightFactor:.82,child: Column(children:[
-          ListTile(
-            leading: subject == null ? const Icon(Icons.school_outlined) :
-              IconButton(tooltip:'Zur Fachauswahl',icon:const Icon(Icons.arrow_back),onPressed:()=>update(()=>subject=null)),
-            title:Text(subject ?? 'Mit Baby-Lumo üben'),
-            trailing:IconButton(tooltip:'Schließen',onPressed:()=>Navigator.pop(sheet),icon:const Icon(Icons.close))),
-          Expanded(child: ListView(key:ValueKey(subject),children:[
-            if(subject == null) ...[
-              if (appState.state.grade == 1)
-                ListTile(key: const ValueKey('tutor-marble-workshop'),
-                  leading: const Icon(Icons.bubble_chart_outlined),
-                  title: const Text('Kugelwerkstatt mit Tim'),
-                  subtitle: const Text('Zwei Kugeln rollen und zusammenzählen'),
-                  onTap: () => Navigator.pop(sheet,(subject:'',unit:'Plus bis 10'))),
-              for(final name in subjects) ListTile(title:Text(name),trailing:const Icon(Icons.chevron_right),
-                key:ValueKey('tutor-subject-$name'),onTap:()=>update(()=>subject=name)),
-              ListTile(key:const ValueKey('tutor-bridge-lab'),title:const Text('Zehnerbrücke im Lernlabor'),
-                subtitle:const Text('7 + 5 mit Steinen legen'),onTap:()=>Navigator.pop(sheet,(subject:'',unit:null))),
-            ] else ...[
-              if(subject != 'Lesen') ListTile(title:const Text('Gemischte Aufgaben'),onTap:()=>Navigator.pop(sheet,(subject:subject!,unit:'Alle'))),
-              for(final unit in units.where((u)=>u!='Alle' && !const {'aktives lesen','vorlesen'}.contains(u.toLowerCase())).toSet()) ListTile(
-                key:ValueKey('tutor-unit-$unit'),title:Text(Curriculum.prettifyUnit(unit)),
-                onTap:()=>Navigator.pop(sheet,(subject:subject!,unit:unit))),
-            ],
-          ])),
-        ]));
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheet) => StatefulBuilder(builder: (context, update) {
+        final subjects =
+            Curriculum.exerciseSubjectsForGrade(appState.state.grade);
+        final units = subject == null
+            ? const <String>[]
+            : Curriculum.unitsForGrade(subject!, appState.state.grade,
+                currentGradeOnly: true);
+        return FractionallySizedBox(
+            heightFactor: .82,
+            child: Column(children: [
+              ListTile(
+                  leading: subject == null
+                      ? const Icon(Icons.school_outlined)
+                      : IconButton(
+                          tooltip: 'Zur Fachauswahl',
+                          icon: const Icon(Icons.arrow_back),
+                          onPressed: () => update(() => subject = null)),
+                  title: Text(subject ?? 'Mit Baby-Lumo üben'),
+                  trailing: IconButton(
+                      tooltip: 'Schließen',
+                      onPressed: () => Navigator.pop(sheet),
+                      icon: const Icon(Icons.close))),
+              Expanded(
+                  child: ListView(key: ValueKey(subject), children: [
+                if (subject == null) ...[
+                  if (appState.state.grade == 1)
+                    ListTile(
+                        key: const ValueKey('tutor-marble-workshop'),
+                        leading: const Icon(Icons.bubble_chart_outlined),
+                        title: const Text('Kugelwerkstatt mit Tim'),
+                        subtitle:
+                            const Text('Zwei Kugeln rollen und zusammenzählen'),
+                        onTap: () => Navigator.pop(
+                            sheet, (subject: '', unit: 'Plus bis 10'))),
+                  for (final name in subjects)
+                    ListTile(
+                        title: Text(name),
+                        trailing: const Icon(Icons.chevron_right),
+                        key: ValueKey('tutor-subject-$name'),
+                        onTap: () => update(() => subject = name)),
+                  ListTile(
+                      key: const ValueKey('tutor-bridge-lab'),
+                      title: const Text('Zehnerbrücke im Lernlabor'),
+                      subtitle: const Text('7 + 5 mit Steinen legen'),
+                      onTap: () =>
+                          Navigator.pop(sheet, (subject: '', unit: null))),
+                ] else ...[
+                  if (subject != 'Lesen')
+                    ListTile(
+                        title: const Text('Gemischte Aufgaben'),
+                        onTap: () => Navigator.pop(
+                            sheet, (subject: subject!, unit: 'Alle'))),
+                  for (final unit in units
+                      .where((u) =>
+                          u != 'Alle' &&
+                          !const {'aktives lesen', 'vorlesen'}
+                              .contains(u.toLowerCase()))
+                      .toSet())
+                    ListTile(
+                        key: ValueKey('tutor-unit-$unit'),
+                        title: Text(Curriculum.prettifyUnit(unit)),
+                        onTap: () => Navigator.pop(
+                            sheet, (subject: subject!, unit: unit))),
+                ],
+              ])),
+            ]));
       }),
     );
     if (!context.mounted || result == null) return;
     if (result.subject.isEmpty && result.unit == 'Plus bis 10') {
       appState.requestMarbleWorkshop();
-      _startPractice('Mathematik',unit: result.unit);
+      _startPractice('Mathematik', unit: result.unit);
     } else if (result.subject.isEmpty) {
-      _open(context,BabyTutorLesson(appState:appState));
+      _open(context, BabyTutorLesson(appState: appState));
     } else {
-      _startPractice(result.subject,unit:result.unit);
+      _startPractice(result.subject, unit: result.unit);
     }
   }
 
@@ -189,6 +235,18 @@ class HomeContent extends StatelessWidget {
               state.settings.calmMode ||
               MediaQuery.disableAnimationsOf(context);
           final recommendation = appState.topLearningRecommendation();
+          final missionUnit = recommendation?.unit;
+          final missionTitle = missionUnit != null && missionUnit != 'Alle'
+              ? Curriculum.prettifyUnit(missionUnit)
+              // Eine Empfehlung ohne Fach startet unten Mathematik; der Titel
+              // nennt deshalb dasselbe Fach statt „null“.
+              : recommendation?.subject == null
+                  ? 'Kurze Mathe-Runde'
+                  : 'Kurze Runde: ${recommendation!.subject}';
+          void startMission() => _startPractice(
+                recommendation?.subject ?? 'Mathematik',
+                unit: missionUnit,
+              );
           final personalSteps = appState.learningProfileLoaded
               ? const LumoPersonalDailyTutorPlanner().buildEvidencePlan(
                   appState.learningSkills(),
@@ -209,6 +267,7 @@ class HomeContent extends StatelessWidget {
               final textScale = MediaQuery.textScalerOf(context).scale(1);
               // Exactly two primary routes; keep them balanced on Fold too.
               const columns = 2;
+              final missionInHero = constraints.maxWidth / textScale >= 235;
               final actions = <Widget>[
                 LumoColorTile(
                   key: const ValueKey('home-learn'),
@@ -231,589 +290,723 @@ class HomeContent extends StatelessWidget {
                   onTap: () => onSection(LumoSection.games),
                 ),
               ];
-              final list = ListView(
-                key: const PageStorageKey('lumo-home-scroll'),
-                padding: EdgeInsets.fromLTRB(16, compact ? 4 : 12, 16, 24),
-                children: [
-                  _HomeEntrance(
-                    reduceMotion: reduceMotion,
-                    child: LumoHomeHero(
-                      name: name,
+              return HomeMusicSwitch(builder: (musicControl) {
+                final list = ListView(
+                  key: const PageStorageKey('lumo-home-scroll'),
+                  padding: EdgeInsets.fromLTRB(16, compact ? 4 : 12, 16, 24),
+                  children: [
+                    _HomeEntrance(
                       reduceMotion: reduceMotion,
-                      onLearn: () => onSection(LumoSection.learn),
-                      onTutor: () => _chooseTutorTask(context),
-                    ),
-                  ),
-                  SizedBox(height: compact ? 4 : 10),
-                  GridView.count(
-                    crossAxisCount: columns,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    mainAxisExtent: compact
-                        // Keep the two primary actions within a narrow Fold
-                        // cover without shrinking their 48dp touch targets.
-                        ? (textScale > 1.2 ? 140 * textScale - 28 : 150)
-                        : textScale > 1.2
-                            ? 140 * textScale.clamp(1.0, 2.0)
-                            : 160,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    children: [
-                      for (var i = 0; i < actions.length; i++)
-                        _HomeEntrance(
-                          reduceMotion: reduceMotion,
-                          delay: Duration(milliseconds: 120 + i * 60),
-                          child: actions[i],
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  // Schul-Demo 24.11.2026: Fächer als klare Register direkt unter Lernen/Spielen.
-                  LumoSubjectRegister(
-                    onSubject: _browseSubject,
-                    onGames: () => onSection(LumoSection.games),
-                    extras: [
-                      LumoRegisterAction(
-                        entry: const LumoRegisterEntry(
-                          id: 'intro',
-                          title: 'Lumo-Intro',
-                          hint: 'Lumo zeigt dir alles',
-                          icon: Icons.play_circle_fill_rounded,
-                          color: Color(0xFF16728F),
-                        ),
-                        onTap: () => LumoIntroTour.show(context),
-                      ),
-                      LumoRegisterAction(
-                        entry: const LumoRegisterEntry(
-                          id: 'teacher',
-                          title: 'Für Lehrkräfte',
-                          hint: 'Demo-Klasse und Auswertung',
-                          icon: Icons.school_rounded,
-                          color: Color(0xFF8A6D1F),
-                        ),
-                        onTap: () => _openTeacherDemo(context),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton.icon(
-                    key: const ValueKey('home-3d-workshop'),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      backgroundColor: const Color(0xFF144D69),
-                      foregroundColor: LumoVisualTokens.white,
-                      side: const BorderSide(color: LumoVisualTokens.cyan),
-                    ),
-                    onPressed: () =>
-                        _open(context, LearningLabHub(appState: appState)),
-                    icon: const Icon(Icons.view_in_ar_rounded),
-                    label: const Text('3D-Lernwerkstatt mit Lumo'),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: textScale > 1.2 ? 80 * textScale : 82,
-                    child: Row(children: [
-                      Expanded(
-                          child: LumoAdventureCard(
-                        key: const ValueKey('home-secondary-tests'),
-                        title: 'Tests',
-                        subtitle: 'Wissen überprüfen',
-                        compact: true,
-                        artwork: 'assets/lumo_design/icons/trophy_gold.png',
-                        scene: 'assets/lumo_design/bg/bg_tests.png',
-                        accent: LumoVisualTokens.gold,
-                        onTap: () => onSection(LumoSection.tests),
-                      )),
-                      const SizedBox(width: 8),
-                      Expanded(
-                          child: LumoAdventureCard(
-                        key: const ValueKey('home-secondary-rewards'),
-                        title: 'Belohnungen',
-                        subtitle: 'Deine Sterne und Extras',
-                        compact: true,
-                        artwork: 'assets/lumo_design/icons/treasure_chest.png',
-                        scene: 'assets/lumo_design/bg/bg_home.png',
-                        accent: LumoVisualTokens.gold,
-                        onTap: () => onSection(LumoSection.rewards),
-                      )),
-                    ]),
-                  ),
-                  const SizedBox(height: 10),
-                  _HomeEntrance(
-                    reduceMotion: reduceMotion,
-                    delay: const Duration(milliseconds: 60),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        key: const ValueKey('home-kart-banner'),
-                        borderRadius: BorderRadius.circular(24),
-                        onTap: () => onSection(LumoSection.games),
-                        child: _KartBanner(compact: compact),
+                      child: LumoHomeHero(
+                        name: name,
+                        reduceMotion: reduceMotion,
+                        onLearn: () => onSection(LumoSection.learn),
+                        onTutor: () => _chooseTutorTask(context),
+                        missionTitle: missionInHero ? missionTitle : null,
+                        onMission: missionInHero ? startMission : null,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Primary action comes before secondary panels and repeated subjects.
-                  const LumoSectionHeading(
-                    title: 'Das passt heute zu dir',
-                    subtitle:
-                        'Eine passende Lernrunde für deinen nächsten Schritt',
-                    icon: Icons.auto_awesome_rounded,
-                    accent: LumoVisualTokens.gold,
-                  ),
-                  const SizedBox(height: 10),
-                  _RecommendationCard(
-                    message: recommendation?.message ??
-                        'Wähle ein Fach. Wir starten mit kleinen Schritten.',
-                    label: recommendation?.cta ?? 'Kurze Lernrunde',
-                    onTap: () => _startPractice(
-                      recommendation?.subject ?? 'Mathematik',
-                      unit: recommendation?.unit,
-                    ),
-                  ),
-                  if (personalSteps.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    LumoPersonalDailyPlanCard(
-                      steps: personalSteps,
-                      onStart: (step) =>
-                          _startPractice(step.subject, unit: step.unit),
-                      onStartTutoring: _startTutoringHour,
-                    ),
-                  ],
-                  const SizedBox(height: 10),
-                  Card(
-                    color: LumoVisualTokens.glass,
-                    child: ExpansionTile(
-                      key: const PageStorageKey<String>('home-all-subjects'),
-                      title: const Text('Alle Fächer direkt öffnen',
-                          style: TextStyle(
-                              color: LumoVisualTokens.white,
-                              fontFamily: 'Nunito',
-                              fontWeight: FontWeight.w900)),
-                      subtitle: const Text('Elf Lernwelten und Logik',
-                          style: TextStyle(color: LumoVisualTokens.muted)),
-                      leading: const Icon(Icons.school_rounded,
-                          color: LumoVisualTokens.cyanBright),
+                    SizedBox(height: compact ? 4 : 10),
+                    GridView.count(
+                      crossAxisCount: columns,
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
+                      mainAxisExtent: compact
+                          // Keep the two primary actions within a narrow Fold
+                          // cover without shrinking their 48dp touch targets.
+                          ? (textScale > 1.2 ? 140 * textScale - 28 : 150)
+                          : textScale > 1.2
+                              ? 140 * textScale.clamp(1.0, 2.0)
+                              : 160,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const LumoSectionHeading(
-                                title: 'Deine Lernfächer',
-                                subtitle:
-                                    'Wähle deine Lernwelt und sammle neue Erfolge',
-                                icon: Icons.school_rounded,
-                                accent: LumoVisualTokens.cyanBright,
-                              ),
-                              const SizedBox(height: 10),
-                              LayoutBuilder(
-                                builder: (context, bounds) {
-                                  final scale =
-                                      MediaQuery.textScalerOf(context).scale(1);
-                                  // 1989: no broken words or microscopic illustration columns
-                                  // on narrow Android/Fold covers. One legible premium card
-                                  // per row; three columns only on a spacious unfolded Fold.
-                                  final columns = bounds.maxWidth >= 700 &&
-                                          scale <= 1.3
-                                      ? 3
-                                      : bounds.maxWidth >= 460 && scale <= 1.2
-                                          ? 2
-                                          : 1;
-                                  const gap = 10.0;
-                                  final width =
-                                      (bounds.maxWidth - (columns - 1) * gap) /
-                                          columns;
-                                  final grade = appState.state.grade;
-                                  final cards = <Widget>[
-                                    _SubjectCard(
-                                      subject: 'Mathematik',
-                                      subtitle: 'Zahlen, Rechnen und Formen',
-                                      icon: Icons.calculate_rounded,
-                                      color: const Color(0xFFFFC04A),
-                                      completed: _correctFor('Mathematik'),
-                                      onTap: () => _browseSubject('Mathematik'),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Deutsch',
-                                      subtitle: 'Buchstaben und Wörter',
-                                      icon: Icons.menu_book_rounded,
-                                      color: const Color(0xFFD6A0FF),
-                                      completed: _correctFor('Deutsch'),
-                                      onTap: () => _browseSubject('Deutsch'),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Lesen',
-                                      subtitle: 'Geschichten verstehen',
-                                      icon: Icons.auto_stories_rounded,
-                                      color: const Color(0xFF86E8A1),
-                                      completed: _correctFor('Lesen'),
-                                      onTap: _startReading,
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Schreiben',
-                                      subtitle: 'Buchstaben gestalten',
-                                      icon: Icons.edit_rounded,
-                                      color: const Color(0xFFFF91BB),
-                                      completed: _correctFor('Schreiben'),
-                                      onTap: () => _browseSubject('Schreiben'),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Englisch',
-                                      subtitle: "Hello! Let's learn",
-                                      icon: Icons.translate_rounded,
-                                      color: const Color(0xFF83D5FF),
-                                      completed: _correctFor('Englisch'),
-                                      onTap: () => _browseSubject('Englisch'),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Sachunterricht',
-                                      subtitle: 'Die Welt erforschen',
-                                      icon: Icons.public_rounded,
-                                      color: const Color(0xFF70E3D4),
-                                      completed: _correctFor('Sachunterricht'),
-                                      onTap: () =>
-                                          _browseSubject('Sachunterricht'),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Musik',
-                                      subtitle: 'Hören und musizieren',
-                                      icon: Icons.music_note_rounded,
-                                      color: const Color(0xFFB9A6FF),
-                                      completed: _correctFor('Musik'),
-                                      onTap: () => _open(
-                                          context,
-                                          CurriculumActivitiesScreen(
-                                              appState: appState,
-                                              grade: grade,
-                                              subject: 'Musik')),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Kunst und Gestaltung',
-                                      subtitle: 'Kreativ gestalten',
-                                      icon: Icons.palette_rounded,
-                                      color: const Color(0xFFFF9E9E),
-                                      completed:
-                                          _correctFor('Kunst und Gestaltung'),
-                                      onTap: () => _open(
-                                          context,
-                                          CurriculumActivitiesScreen(
-                                              appState: appState,
-                                              grade: grade,
-                                              subject: 'Kunst und Gestaltung')),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Bewegung und Sport',
-                                      subtitle: 'Bewegen und fair spielen',
-                                      icon: Icons.sports_gymnastics_rounded,
-                                      color: const Color(0xFF61E69A),
-                                      completed:
-                                          _correctFor('Bewegung und Sport'),
-                                      onTap: () => _open(
-                                          context,
-                                          CurriculumActivitiesScreen(
-                                              appState: appState,
-                                              grade: grade,
-                                              subject: 'Bewegung und Sport')),
-                                    ),
-                                    _SubjectCard(
-                                      subject:
-                                          'Verkehrs- und Mobilitätsbildung',
-                                      subtitle: 'Sicher unterwegs sein',
-                                      icon: Icons.directions_walk_rounded,
-                                      color: const Color(0xFFFFC65C),
-                                      completed: _correctFor(
-                                          'Verkehrs- und Mobilitätsbildung'),
-                                      onTap: () => _open(
-                                          context,
-                                          CurriculumActivitiesScreen(
-                                              appState: appState,
-                                              grade: grade,
-                                              subject:
-                                                  'Verkehrs- und Mobilitätsbildung')),
-                                    ),
-                                    _SubjectCard(
-                                      subject: 'Technik und Design',
-                                      subtitle: 'Erfinden und bauen',
-                                      icon: Icons.handyman_rounded,
-                                      color: const Color(0xFF80DCE7),
-                                      completed:
-                                          _correctFor('Technik und Design'),
-                                      onTap: () => _open(
-                                          context,
-                                          CurriculumActivitiesScreen(
-                                              appState: appState,
-                                              grade: grade,
-                                              subject: 'Technik und Design')),
-                                    ),
-                                  ];
-                                  return Wrap(
-                                    spacing: gap,
-                                    runSpacing: gap,
-                                    children: [
-                                      for (final card in cards)
-                                        SizedBox(
-                                          width: width,
-                                          height: 198.0 *
-                                              scale.clamp(1.0, 1.3).toDouble(),
-                                          child: card,
-                                        ),
-                                    ],
-                                  );
-                                },
-                              ),
-                              const SizedBox(height: 8),
-                              OutlinedButton.icon(
-                                key: const ValueKey('home-logic-shortcut'),
-                                onPressed: () => _startPractice('Logik'),
-                                icon: const Icon(Icons.psychology_alt_rounded),
-                                label:
-                                    const Text('Logik · Rätsel und Denksport'),
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: LumoVisualTokens.cyanBright,
-                                  side: BorderSide(
-                                      color: LumoVisualTokens.cyanBright
-                                          .withOpacity(.5)),
-                                  minimumSize: const Size.fromHeight(48),
-                                ),
-                              ),
-                            ],
+                        for (var i = 0; i < actions.length; i++)
+                          _HomeEntrance(
+                            reduceMotion: reduceMotion,
+                            delay: Duration(milliseconds: 120 + i * 60),
+                            child: actions[i],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    // Schul-Demo 24.11.2026: Fächer als klare Register direkt unter Lernen/Spielen.
+                    LumoSubjectRegister(
+                      onSubject: _browseSubject,
+                      onGames: () => onSection(LumoSection.games),
+                      // Hilfe steht ganz vorn: Wer sich nicht auskennt, sieht
+                      // sie ohne Wischen.
+                      leading: [
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'help',
+                            title: 'Hilfe',
+                            hint: 'So fängst du an',
+                            icon: Icons.help_rounded,
+                            color: Color(0xFF0B7C74),
+                          ),
+                          onTap: () => LumoHelpScreen.show(context,
+                              onParentArea: () =>
+                                  onSection(LumoSection.settings)),
+                        ),
+                        // The call sits in the register so the menu keeps its
+                        // height and every entry below stays where it was.
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'call',
+                            title: 'LUMO anrufen',
+                            hint: 'Lumo erklärt es dir',
+                            icon: Icons.support_agent_rounded,
+                            color: Color(0xFF142B4A),
+                          ),
+                          // Nur an der Anruf-Station der geführten Runde
+                          // öffnet sich der gekennzeichnete Demo-Anruf.
+                          onTap: () => LumoTutorial.instance.takesCall
+                              ? unawaited(LumoTutorialCallDemo.open(
+                                  context, appState))
+                              : _open(
+                                  context, LumoCallScreen(appState: appState)),
+                        ),
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'space-expedition',
+                            title: 'Weltall',
+                            hint: '3D-Entdeckungsreise und Filme',
+                            icon: Icons.rocket_launch_rounded,
+                            color: Color(0xFF41317F),
+                          ),
+                          onTap: () => unawaited(launchLumo3D(
+                            context,
+                            scene: 'expedition',
+                            grade: appState.state.grade,
+                            subject: 'Sachunterricht',
+                            appState: appState,
+                          )),
+                        ),
+                      ],
+                      extras: [
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'intro',
+                            title: 'Lumo-Intro',
+                            hint: 'Lumo zeigt dir alles',
+                            icon: Icons.play_circle_fill_rounded,
+                            color: Color(0xFF16728F),
+                          ),
+                          onTap: () => LumoIntroTour.show(context),
+                        ),
+                        LumoRegisterAction(
+                          entry: const LumoRegisterEntry(
+                            id: 'teacher',
+                            title: 'Für Lehrkräfte',
+                            hint: 'Demo-Klasse und Auswertung',
+                            icon: Icons.school_rounded,
+                            color: Color(0xFF8A6D1F),
+                          ),
+                          onTap: () => _openTeacherDemo(context),
+                        ),
+                      ],
+                    ),
+                    if (!missionInHero) ...[
+                      const SizedBox(height: 10),
+                      LumoHomeMissionButton(
+                        title: missionTitle,
+                        onTap: startMission,
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      key: const ValueKey('home-3d-workshop'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                        backgroundColor: const Color(0xFF144D69),
+                        foregroundColor: LumoVisualTokens.white,
+                        side: const BorderSide(color: LumoVisualTokens.cyan),
+                      ),
+                      onPressed: () =>
+                          _open(context, LearningLabHub(appState: appState)),
+                      icon: const Icon(Icons.view_in_ar_rounded),
+                      label: const Text('3D-Lernwerkstatt mit Lumo'),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: textScale > 1.2 ? 80 * textScale : 82,
+                      child: Row(children: [
+                        Expanded(
+                            child: LumoAdventureCard(
+                          key: const ValueKey('home-secondary-tests'),
+                          title: 'Tests',
+                          subtitle: 'Wissen überprüfen',
+                          compact: true,
+                          artwork: 'assets/lumo_design/icons/trophy_gold.png',
+                          scene: 'assets/lumo_design/bg/bg_tests.png',
+                          accent: LumoVisualTokens.gold,
+                          onTap: () => onSection(LumoSection.tests),
+                        )),
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: LumoAdventureCard(
+                          key: const ValueKey('home-secondary-rewards'),
+                          title: 'Belohnungen',
+                          subtitle: 'Deine Sterne und Extras',
+                          compact: true,
+                          artwork:
+                              'assets/lumo_design/icons/treasure_chest.png',
+                          scene: 'assets/lumo_design/bg/bg_home.png',
+                          accent: LumoVisualTokens.gold,
+                          onTap: () => onSection(LumoSection.rewards),
+                        )),
+                      ]),
+                    ),
+                    const SizedBox(height: 10),
+                    // News und Holo-Labor teilen sich eine Zeile: Die Startseite
+                    // wird dadurch nicht höher, nichts darunter rutscht weg.
+                    Row(children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-lumo-news'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(56),
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            backgroundColor: const Color(0xFF103A7A),
+                            foregroundColor: LumoVisualTokens.white,
+                            side:
+                                const BorderSide(color: LumoVisualTokens.cyan),
+                          ),
+                          onPressed: () =>
+                              _open(context, const LumoNewsScreen()),
+                          icon: const Icon(Icons.newspaper_rounded),
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('LUMO News', maxLines: 1),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  FilledButton.icon(
-                    key: const ValueKey('home-stories'),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      backgroundColor: LumoVisualTokens.navigation,
-                      foregroundColor: LumoVisualTokens.cyanBright,
-                      side: const BorderSide(color: LumoVisualTokens.cyan),
-                    ),
-                    onPressed: () {
-                      if (ModalRoute.of(context)?.isCurrent != true) return;
-                      _open(
-                          context, LumoStoryLibraryScreen(appState: appState));
-                    },
-                    icon: const Icon(Icons.auto_stories_rounded),
-                    label: const Text('Geschichten lesen und erfinden'),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(height: compact ? 6 : 12),
-                  const SizedBox(height: 10),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      key: const ValueKey('home-explanation'),
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(48, 48),
-                        foregroundColor: LumoVisualTokens.cyanBright,
                       ),
-                      onPressed: () => LumoCompanionRequests.instance
-                          .requestAppExplanation(),
-                      icon: const Icon(Icons.waving_hand_rounded, size: 20),
-                      label: const Text("Lumo zeigt's dir"),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  LumoMissionJourney(
-                      appState: appState,
-                      onSubject: (subject) => _startPractice(subject),
-                      onGames: () => onSection(LumoSection.games)),
-                  const SizedBox(height: 12),
-                  LumoGlassCard(
-                      child: Wrap(spacing: 14, runSpacing: 8, children: [
-                    Text('${state.stars} Sterne',
-                        style: const TextStyle(color: LumoVisualTokens.gold)),
-                    Text('Level ${state.level}',
-                        style: const TextStyle(
-                            color: LumoVisualTokens.cyanBright)),
-                    Text(
-                        '${state.xp % 400} / 400 XP bis Level ${state.level + 1}',
-                        key: const ValueKey('home-xp-progress'),
-                        style: const TextStyle(color: Colors.white)),
-                    Text(
-                        'Heute: ${appState.learningDailyDone()} von ${state.settings.dailyGoal} Aufgaben',
-                        key: const ValueKey('home-daily-progress'),
-                        style: const TextStyle(color: LumoVisualTokens.muted)),
-                    Text(
-                        '${appState.learningStreakDays()} ${appState.learningStreakDays() == 1 ? 'Lerntag' : 'Lerntage'} in Folge',
-                        style: const TextStyle(color: LumoVisualTokens.muted)),
-                  ])),
-                  const SizedBox(height: 12),
-                  _MotivationCard(
-                      reduceMotion: reduceMotion,
-                      onLearn: () => onSection(LumoSection.learn)),
-                  const SizedBox(height: 20),
-                  const SizedBox(height: 12),
-                  LumoCoachCard(
-                    appState: appState,
-                    onStart: (subject, unit) =>
-                        _startPractice(subject, unit: unit),
-                  ),
-                  const SizedBox(height: 12),
-                  StudentAssignmentsCard(
-                    appState: appState,
-                    onStart: (subject, unit) =>
-                        _startPractice(subject, unit: unit),
-                  ),
-                  ParentTasksEntryCard(appState: appState),
-                  LumoRoomCard(appState: appState),
-                  const SizedBox(height: 20),
-                  const SizedBox(height: 10),
-                  Card(
-                    margin: EdgeInsets.zero,
-                    color: LumoVisualTokens.glass,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(22),
-                      side: BorderSide(
-                        color: LumoVisualTokens.cyan.withOpacity(.4),
-                      ),
-                    ),
-                    child: ExpansionTile(
-                      key: const PageStorageKey('home-discover'),
-                      title: Text(
-                        'Mehr mit Lumo entdecken',
-                        style: LumoTextStyles.heading3.copyWith(
-                          color: LumoVisualTokens.white,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-holo-lab'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(56),
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            backgroundColor: const Color(0xFF0B2C5C),
+                            foregroundColor: LumoVisualTokens.white,
+                            side: const BorderSide(
+                                color: LumoVisualTokens.cyanBright, width: 1.4),
+                          ),
+                          onPressed: () => _open(context,
+                              LumoHoloLabScreen(reduceMotion: reduceMotion)),
+                          icon: const Icon(Icons.blur_on_rounded,
+                              color: LumoVisualTokens.cyanBright),
+                          label: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Holo-Labor', maxLines: 1),
+                          ),
                         ),
                       ),
-                      subtitle: Text('LIVE, Mirror, Cosmos, Quest und mehr',
-                          style: LumoTextStyles.body
-                              .copyWith(color: LumoVisualTokens.muted)),
-                      leading: const Icon(Icons.explore_rounded,
-                          color: LumoVisualTokens.cyan),
-                      children: [
-                        _extra('Lesen mit Lumo', 'Geschichten Satz für Satz',
-                            Icons.menu_book_rounded, _startReading),
-                        _extra(
-                            'Wer wird Lumo-Meister?',
-                            '20 Fragen · Joker · bis 5.000 Sterne',
-                            Icons.emoji_events_rounded,
-                            () => onSection(LumoSection.games)),
-                        _extra(
-                            'Lumo Kart',
-                            'In der Spieleauswahl starten',
-                            Icons.sports_motorsports_rounded,
-                            () => onSection(LumoSection.games),
-                            key: const ValueKey('home-discover-kart')),
-                        _extra(
-                            'ABC-Tafel',
-                            'Buchstaben anhören und entdecken',
-                            Icons.abc_rounded,
-                            () => _open(context, const LumoAbcTafelScreen())),
-                        _extra(
-                            'Meine Rechentricks',
-                            'Schlaue Wege beim Rechnen',
-                            Icons.lightbulb_rounded,
-                            () => _open(
-                                context, const LumoRechentricksPosterScreen())),
-                        _extra(
-                            'Meine Erfolge',
-                            'Deine gesammelten Abzeichen',
-                            Icons.emoji_events_rounded,
-                            () => _open(context,
-                                AchievementsWallScreen(appState: appState))),
-                        _extra(
-                            'Lumo LIVE',
-                            'Sprache und Foto-Hilfe',
-                            Icons.mic_rounded,
-                            () => _open(
-                                context, LumoLiveProScreen(appState: appState)),
-                            key: const ValueKey('home-discover-live')),
-                        _extra(
-                            'Lumo Mirror',
-                            'Acht Gefühle – Lumo reagiert auf dich',
-                            Icons.face_rounded,
-                            () => _open(
-                                context, const LumoMirrorShowcaseScreen()),
-                            key: const ValueKey('home-discover-mirror')),
-                        _extra(
-                            'Lumo Journal',
-                            'Dein eigenes Tagebuch',
-                            Icons.edit_note_rounded,
-                            () => _open(context,
-                                LumoJournalScreen(appState: appState))),
-                        _extra(
-                            'Meine Welt',
-                            'Deine Inseln wachsen beim Lernen',
-                            Icons.landscape_rounded,
-                            () => _open(
-                                context, LumoWeltScreen(appState: appState))),
-                        _extra(
-                            'Lumo Cosmos',
-                            'Deine wachsende Welt und Tageszeiten',
-                            Icons.auto_awesome_motion_rounded,
-                            () => _open(
-                                context, LumoCosmosScreen(appState: appState)),
-                            key: const ValueKey('home-discover-cosmos')),
-                        _extra(
-                            'Foto-Lektion',
-                            'Übungen zu deinem Heft',
-                            Icons.photo_camera_rounded,
-                            () => _open(context,
-                                LumoPhotoLessonScreen(appState: appState))),
-                        _extra(
-                            'Aufgabe eintippen',
-                            'Deine eigene Aufgabe mit Lumo üben',
-                            Icons.keyboard_alt_rounded,
-                            () => _open(context,
-                                LumoTaskRecognitionScreen(appState: appState)),
-                            key: const ValueKey('home-discover-recognition')),
-                        _extra(
-                            'Laut lesen',
-                            'Lumo hört dir auf Wunsch zu',
-                            Icons.record_voice_over_rounded,
-                            () => _open(context,
-                                LumoReadingBuddyScreen(appState: appState))),
-                        _extra(
-                            'Lumo Quest',
-                            'Kleine Lernabenteuer',
-                            Icons.auto_awesome_rounded,
-                            () => _open(context,
-                                LumoQuestHubScreen(appState: appState)),
-                            key: const ValueKey('home-discover-quest')),
-                        _extra(
-                            'Lumo Zauberwelt',
-                            'Geschichten und weitere Ideen',
-                            Icons.auto_fix_high_rounded,
-                            () => _open(context,
-                                LumoMagicHubScreen(appState: appState)),
-                            key: const ValueKey('home-discover-magic-hub')),
-                        _extra(
-                            'Lumo 3D Welt',
-                            'Deine Spiele in einer App',
-                            Icons.view_in_ar_rounded,
-                            () => onSection(LumoSection.games)),
-                      ],
+                    ]),
+                    const SizedBox(height: 8),
+                    _HomeEntrance(
+                      reduceMotion: reduceMotion,
+                      delay: const Duration(milliseconds: 60),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          key: const ValueKey('home-kart-banner'),
+                          borderRadius: BorderRadius.circular(24),
+                          onTap: () => onSection(LumoSection.games),
+                          child: _KartBanner(compact: compact),
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    key: const ValueKey('home-learning-lab'),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      backgroundColor: const Color(0xFF144D69),
-                      foregroundColor: LumoVisualTokens.white,
-                      side: const BorderSide(color: LumoVisualTokens.cyan),
+                    const SizedBox(height: 16),
+                    // Primary action comes before secondary panels and repeated subjects.
+                    const LumoSectionHeading(
+                      title: 'Das passt heute zu dir',
+                      subtitle:
+                          'Eine passende Lernrunde für deinen nächsten Schritt',
+                      icon: Icons.auto_awesome_rounded,
+                      accent: LumoVisualTokens.gold,
                     ),
-                    onPressed: () =>
-                        _open(context, LearningLabHub(appState: appState)),
-                    icon: const Icon(Icons.auto_awesome_rounded),
-                    label: const Text('Lumos Lernatelier · gemeinsam bauen'),
-                  ),
-                ],
-              );
-              return drawBackground
-                  ? LumoSceneBackground(
-                      scene: LumoScene.home,
-                      showPlaceholderLabel: false,
-                      dimmed: true,
-                      child: list,
-                    )
-                  : list;
+                    const SizedBox(height: 10),
+                    _RecommendationCard(
+                      message: recommendation?.message ??
+                          'Wähle ein Fach. Wir starten mit kleinen Schritten.',
+                      label: recommendation?.cta ?? 'Kurze Lernrunde',
+                      onTap: () => _startPractice(
+                        recommendation?.subject ?? 'Mathematik',
+                        unit: recommendation?.unit,
+                      ),
+                    ),
+                    if (personalSteps.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      LumoPersonalDailyPlanCard(
+                        steps: personalSteps,
+                        onStart: (step) =>
+                            _startPractice(step.subject, unit: step.unit),
+                        onStartTutoring: _startTutoringHour,
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    Card(
+                      color: LumoVisualTokens.glass,
+                      child: ExpansionTile(
+                        key: const PageStorageKey<String>('home-all-subjects'),
+                        title: const Text('Alle Fächer direkt öffnen',
+                            style: TextStyle(
+                                color: LumoVisualTokens.white,
+                                fontFamily: 'Nunito',
+                                fontWeight: FontWeight.w900)),
+                        subtitle: const Text('Elf Lernwelten und Logik',
+                            style: TextStyle(color: LumoVisualTokens.muted)),
+                        leading: const Icon(Icons.school_rounded,
+                            color: LumoVisualTokens.cyanBright),
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const LumoSectionHeading(
+                                  title: 'Deine Lernfächer',
+                                  subtitle:
+                                      'Wähle deine Lernwelt und sammle neue Erfolge',
+                                  icon: Icons.school_rounded,
+                                  accent: LumoVisualTokens.cyanBright,
+                                ),
+                                const SizedBox(height: 10),
+                                LayoutBuilder(
+                                  builder: (context, bounds) {
+                                    final scale =
+                                        MediaQuery.textScalerOf(context)
+                                            .scale(1);
+                                    // 1989: no broken words or microscopic illustration columns
+                                    // on narrow Android/Fold covers. One legible premium card
+                                    // per row; three columns only on a spacious unfolded Fold.
+                                    final columns = bounds.maxWidth >= 700 &&
+                                            scale <= 1.3
+                                        ? 3
+                                        : bounds.maxWidth >= 460 && scale <= 1.2
+                                            ? 2
+                                            : 1;
+                                    const gap = 10.0;
+                                    final width = (bounds.maxWidth -
+                                            (columns - 1) * gap) /
+                                        columns;
+                                    final grade = appState.state.grade;
+                                    final cards = <Widget>[
+                                      _SubjectCard(
+                                        subject: 'Mathematik',
+                                        subtitle: 'Zahlen, Rechnen und Formen',
+                                        icon: Icons.calculate_rounded,
+                                        color: const Color(0xFFFFC04A),
+                                        completed: _correctFor('Mathematik'),
+                                        onTap: () =>
+                                            _browseSubject('Mathematik'),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Deutsch',
+                                        subtitle: 'Buchstaben und Wörter',
+                                        icon: Icons.menu_book_rounded,
+                                        color: const Color(0xFFD6A0FF),
+                                        completed: _correctFor('Deutsch'),
+                                        onTap: () => _browseSubject('Deutsch'),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Lesen',
+                                        subtitle: 'Geschichten verstehen',
+                                        icon: Icons.auto_stories_rounded,
+                                        color: const Color(0xFF86E8A1),
+                                        completed: _correctFor('Lesen'),
+                                        onTap: _startReading,
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Schreiben',
+                                        subtitle: 'Buchstaben gestalten',
+                                        icon: Icons.edit_rounded,
+                                        color: const Color(0xFFFF91BB),
+                                        completed: _correctFor('Schreiben'),
+                                        onTap: () =>
+                                            _browseSubject('Schreiben'),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Englisch',
+                                        subtitle: "Hello! Let's learn",
+                                        icon: Icons.translate_rounded,
+                                        color: const Color(0xFF83D5FF),
+                                        completed: _correctFor('Englisch'),
+                                        onTap: () => _browseSubject('Englisch'),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Sachunterricht',
+                                        subtitle: 'Die Welt erforschen',
+                                        icon: Icons.public_rounded,
+                                        color: const Color(0xFF70E3D4),
+                                        completed:
+                                            _correctFor('Sachunterricht'),
+                                        onTap: () =>
+                                            _browseSubject('Sachunterricht'),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Musik',
+                                        subtitle: 'Hören und musizieren',
+                                        icon: Icons.music_note_rounded,
+                                        color: const Color(0xFFB9A6FF),
+                                        completed: _correctFor('Musik'),
+                                        onTap: () => _open(
+                                            context,
+                                            CurriculumActivitiesScreen(
+                                                appState: appState,
+                                                grade: grade,
+                                                subject: 'Musik')),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Kunst und Gestaltung',
+                                        subtitle: 'Kreativ gestalten',
+                                        icon: Icons.palette_rounded,
+                                        color: const Color(0xFFFF9E9E),
+                                        completed:
+                                            _correctFor('Kunst und Gestaltung'),
+                                        onTap: () => _open(
+                                            context,
+                                            CurriculumActivitiesScreen(
+                                                appState: appState,
+                                                grade: grade,
+                                                subject:
+                                                    'Kunst und Gestaltung')),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Bewegung und Sport',
+                                        subtitle: 'Bewegen und fair spielen',
+                                        icon: Icons.sports_gymnastics_rounded,
+                                        color: const Color(0xFF61E69A),
+                                        completed:
+                                            _correctFor('Bewegung und Sport'),
+                                        onTap: () => _open(
+                                            context,
+                                            CurriculumActivitiesScreen(
+                                                appState: appState,
+                                                grade: grade,
+                                                subject: 'Bewegung und Sport')),
+                                      ),
+                                      _SubjectCard(
+                                        subject:
+                                            'Verkehrs- und Mobilitätsbildung',
+                                        subtitle: 'Sicher unterwegs sein',
+                                        icon: Icons.directions_walk_rounded,
+                                        color: const Color(0xFFFFC65C),
+                                        completed: _correctFor(
+                                            'Verkehrs- und Mobilitätsbildung'),
+                                        onTap: () => _open(
+                                            context,
+                                            CurriculumActivitiesScreen(
+                                                appState: appState,
+                                                grade: grade,
+                                                subject:
+                                                    'Verkehrs- und Mobilitätsbildung')),
+                                      ),
+                                      _SubjectCard(
+                                        subject: 'Technik und Design',
+                                        subtitle: 'Erfinden und bauen',
+                                        icon: Icons.handyman_rounded,
+                                        color: const Color(0xFF80DCE7),
+                                        completed:
+                                            _correctFor('Technik und Design'),
+                                        onTap: () => _open(
+                                            context,
+                                            CurriculumActivitiesScreen(
+                                                appState: appState,
+                                                grade: grade,
+                                                subject: 'Technik und Design')),
+                                      ),
+                                    ];
+                                    return Wrap(
+                                      spacing: gap,
+                                      runSpacing: gap,
+                                      children: [
+                                        for (final card in cards)
+                                          SizedBox(
+                                            width: width,
+                                            height: 198.0 *
+                                                scale
+                                                    .clamp(1.0, 1.3)
+                                                    .toDouble(),
+                                            child: card,
+                                          ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  key: const ValueKey('home-logic-shortcut'),
+                                  onPressed: () => _startPractice('Logik'),
+                                  icon:
+                                      const Icon(Icons.psychology_alt_rounded),
+                                  label: const Text(
+                                      'Logik · Rätsel und Denksport'),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor:
+                                        LumoVisualTokens.cyanBright,
+                                    side: BorderSide(
+                                        color: LumoVisualTokens.cyanBright
+                                            .withOpacity(.5)),
+                                    minimumSize: const Size.fromHeight(48),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    FilledButton.icon(
+                      key: const ValueKey('home-stories'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                        backgroundColor: LumoVisualTokens.navigation,
+                        foregroundColor: LumoVisualTokens.cyanBright,
+                        side: const BorderSide(color: LumoVisualTokens.cyan),
+                      ),
+                      onPressed: () {
+                        if (ModalRoute.of(context)?.isCurrent != true) return;
+                        _open(context,
+                            LumoStoryLibraryScreen(appState: appState));
+                      },
+                      icon: const Icon(Icons.auto_stories_rounded),
+                      label: const Text('Geschichten lesen und erfinden'),
+                    ),
+                    const SizedBox(height: 8),
+                    Card(
+                      margin: EdgeInsets.zero,
+                      color: LumoVisualTokens.navigation,
+                      clipBehavior: Clip.antiAlias,
+                      child: _extra(
+                        'Leseverständnis üben',
+                        'Still oder laut lesen und Fragen zur Geschichte beantworten',
+                        Icons.menu_book_rounded,
+                        () {
+                          if (ModalRoute.of(context)?.isCurrent != true) return;
+                          _open(context,
+                              LumoReadingBuddyScreen(appState: appState));
+                        },
+                        key: const ValueKey('home-reading-comprehension'),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(height: compact ? 6 : 12),
+                    const SizedBox(height: 10),
+                    musicControl,
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        key: const ValueKey('home-explanation'),
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                          foregroundColor: LumoVisualTokens.cyanBright,
+                        ),
+                        onPressed: () => LumoCompanionRequests.instance
+                            .requestAppExplanation(),
+                        icon: const Icon(Icons.waving_hand_rounded, size: 20),
+                        label: const Text("Lumo zeigt's dir"),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    LumoMissionJourney(
+                        appState: appState,
+                        onSubject: (subject) => _startPractice(subject),
+                        onGames: () => onSection(LumoSection.games)),
+                    const SizedBox(height: 12),
+                    LumoGlassCard(
+                        child: Wrap(spacing: 14, runSpacing: 8, children: [
+                      Text('${state.stars} Sterne',
+                          style: const TextStyle(color: LumoVisualTokens.gold)),
+                      Text('Level ${state.level}',
+                          style: const TextStyle(
+                              color: LumoVisualTokens.cyanBright)),
+                      Text(
+                          '${state.xp % 400} / 400 XP bis Level ${state.level + 1}',
+                          key: const ValueKey('home-xp-progress'),
+                          style: const TextStyle(color: Colors.white)),
+                      Text(
+                          'Heute: ${appState.learningDailyDone()} von ${state.settings.dailyGoal} Aufgaben',
+                          key: const ValueKey('home-daily-progress'),
+                          style:
+                              const TextStyle(color: LumoVisualTokens.muted)),
+                      Text(
+                          '${appState.learningStreakDays()} ${appState.learningStreakDays() == 1 ? 'Lerntag' : 'Lerntage'} in Folge',
+                          style:
+                              const TextStyle(color: LumoVisualTokens.muted)),
+                    ])),
+                    const SizedBox(height: 12),
+                    _MotivationCard(
+                        reduceMotion: reduceMotion,
+                        onLearn: () => onSection(LumoSection.learn)),
+                    const SizedBox(height: 20),
+                    const SizedBox(height: 12),
+                    LumoCoachCard(
+                      appState: appState,
+                      onStart: (subject, unit) =>
+                          _startPractice(subject, unit: unit),
+                    ),
+                    const SizedBox(height: 12),
+                    StudentAssignmentsCard(
+                      appState: appState,
+                      onStart: (subject, unit) =>
+                          _startPractice(subject, unit: unit),
+                    ),
+                    ParentTasksEntryCard(appState: appState),
+                    LumoRoomCard(appState: appState),
+                    const SizedBox(height: 20),
+                    const SizedBox(height: 10),
+                    Card(
+                      margin: EdgeInsets.zero,
+                      color: LumoVisualTokens.glass,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        side: BorderSide(
+                          color: LumoVisualTokens.cyan.withOpacity(.4),
+                        ),
+                      ),
+                      child: ExpansionTile(
+                        key: const PageStorageKey('home-discover'),
+                        title: Text(
+                          'Mehr mit Lumo entdecken',
+                          style: LumoTextStyles.heading3.copyWith(
+                            color: LumoVisualTokens.white,
+                          ),
+                        ),
+                        subtitle: Text('LIVE, Mirror, Cosmos, Quest und mehr',
+                            style: LumoTextStyles.body
+                                .copyWith(color: LumoVisualTokens.muted)),
+                        leading: const Icon(Icons.explore_rounded,
+                            color: LumoVisualTokens.cyan),
+                        children: [
+                          _extra('Lesen mit Lumo', 'Geschichten Satz für Satz',
+                              Icons.menu_book_rounded, _startReading),
+                          _extra(
+                              'Wer wird Lumo-Meister?',
+                              '20 Fragen · Joker · bis 5.000 Sterne',
+                              Icons.emoji_events_rounded,
+                              () => onSection(LumoSection.games)),
+                          _extra(
+                              'Lumo Kart',
+                              'In der Spieleauswahl starten',
+                              Icons.sports_motorsports_rounded,
+                              () => onSection(LumoSection.games),
+                              key: const ValueKey('home-discover-kart')),
+                          _extra(
+                              'ABC-Tafel',
+                              'Buchstaben anhören und entdecken',
+                              Icons.abc_rounded,
+                              () => _open(context, const LumoAbcTafelScreen())),
+                          _extra(
+                              'Meine Rechentricks',
+                              'Schlaue Wege beim Rechnen',
+                              Icons.lightbulb_rounded,
+                              () => _open(context,
+                                  const LumoRechentricksPosterScreen())),
+                          _extra(
+                              'Meine Erfolge',
+                              'Deine gesammelten Abzeichen',
+                              Icons.emoji_events_rounded,
+                              () => _open(context,
+                                  AchievementsWallScreen(appState: appState))),
+                          _extra(
+                              'Lumo LIVE',
+                              'Sprache und Foto-Hilfe',
+                              Icons.mic_rounded,
+                              () => _open(context,
+                                  LumoLiveProScreen(appState: appState)),
+                              key: const ValueKey('home-discover-live')),
+                          _extra(
+                              'Lumo Mirror',
+                              'Acht Gefühle – Lumo reagiert auf dich',
+                              Icons.face_rounded,
+                              () => _open(
+                                  context, const LumoMirrorShowcaseScreen()),
+                              key: const ValueKey('home-discover-mirror')),
+                          _extra(
+                              'Lumo Journal',
+                              'Dein eigenes Tagebuch',
+                              Icons.edit_note_rounded,
+                              () => _open(context,
+                                  LumoJournalScreen(appState: appState))),
+                          _extra(
+                              'Meine Welt',
+                              'Deine Inseln wachsen beim Lernen',
+                              Icons.landscape_rounded,
+                              () => _open(
+                                  context, LumoWeltScreen(appState: appState))),
+                          _extra(
+                              'Lumo Cosmos',
+                              'Deine wachsende Welt und Tageszeiten',
+                              Icons.auto_awesome_motion_rounded,
+                              () => _open(context,
+                                  LumoCosmosScreen(appState: appState)),
+                              key: const ValueKey('home-discover-cosmos')),
+                          _extra(
+                              'Foto-Lektion',
+                              'Übungen zu deinem Heft',
+                              Icons.photo_camera_rounded,
+                              () => _open(context,
+                                  LumoPhotoLessonScreen(appState: appState))),
+                          _extra(
+                              'Aufgabe eintippen',
+                              'Deine eigene Aufgabe mit Lumo üben',
+                              Icons.keyboard_alt_rounded,
+                              () => _open(
+                                  context,
+                                  LumoTaskRecognitionScreen(
+                                      appState: appState)),
+                              key: const ValueKey('home-discover-recognition')),
+                          _extra(
+                              'Lumo Quest',
+                              'Kleine Lernabenteuer',
+                              Icons.auto_awesome_rounded,
+                              () => _open(context,
+                                  LumoQuestHubScreen(appState: appState)),
+                              key: const ValueKey('home-discover-quest')),
+                          _extra(
+                              'Lumo Zauberwelt',
+                              'Geschichten und weitere Ideen',
+                              Icons.auto_fix_high_rounded,
+                              () => _open(context,
+                                  LumoMagicHubScreen(appState: appState)),
+                              key: const ValueKey('home-discover-magic-hub')),
+                          _extra(
+                              'Lumo 3D Welt',
+                              'Deine Spiele in einer App',
+                              Icons.view_in_ar_rounded,
+                              () => onSection(LumoSection.games)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      key: const ValueKey('home-learning-lab'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                        backgroundColor: const Color(0xFF144D69),
+                        foregroundColor: LumoVisualTokens.white,
+                        side: const BorderSide(color: LumoVisualTokens.cyan),
+                      ),
+                      onPressed: () =>
+                          _open(context, LearningLabHub(appState: appState)),
+                      icon: const Icon(Icons.auto_awesome_rounded),
+                      label: const Text('Lumos Lernatelier · gemeinsam bauen'),
+                    ),
+                  ],
+                );
+                return drawBackground
+                    ? LumoSceneBackground(
+                        scene: LumoScene.home,
+                        showPlaceholderLabel: false,
+                        dimmed: true,
+                        child: list,
+                      )
+                    : list;
+              });
             },
           );
         },

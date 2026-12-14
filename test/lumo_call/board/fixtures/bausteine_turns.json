@@ -1,0 +1,2708 @@
+[
+  {
+    "case": "Bruch: drei Achtel zeigen, wegnehmen und selbst färben",
+    "turns": [
+      {
+        "child": "Was sind drei Achtel?",
+        "speech": [
+          "Das ist ein Ganzes, in 8 gleich große Stücke geteilt.",
+          "Drei Stücke sind gefärbt.",
+          "Wie viele Achtel sind gefärbt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-1",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "step",
+              "index": 1,
+              "total": 3,
+              "title": "Ein Ganzes in 8 Teile",
+              "clear": true,
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "k",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 3,
+                "den": 8
+              }
+            },
+            {
+              "type": "highlight",
+              "target": "k",
+              "part": 2,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "k",
+              "part": 1,
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-teile",
+              "question": "Wie viele Achtel sind gefärbt?",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 5,
+          "issues": []
+        }
+      },
+      {
+        "child": "3",
+        "speech": [
+          "Genau, drei Achtel.",
+          "Jetzt nehme ich ein Stück weg.",
+          "Ein Viertel ist dasselbe wie zwei Achtel.",
+          "Wie viele Achtel bleiben gefärbt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-2",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "step",
+              "index": 2,
+              "total": 3,
+              "title": "Ein Stück wegnehmen",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "k",
+              "slot": "main",
+              "cue": 1,
+              "content": {
+                "kind": "fraction",
+                "num": 3,
+                "den": 8,
+                "away": 1,
+                "color": "orange"
+              }
+            },
+            {
+              "type": "write",
+              "id": "r",
+              "slot": "work",
+              "cue": 2,
+              "content": {
+                "kind": "fraction",
+                "num": 1,
+                "den": 4,
+                "shape": "bar",
+                "cut": 2,
+                "label": false,
+                "color": "green"
+              }
+            },
+            {
+              "type": "pointAt",
+              "target": "r",
+              "part": 3,
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-rest",
+              "question": "Wie viele Achtel bleiben gefärbt?",
+              "answerKind": "number",
+              "expected": 2,
+              "cue": 3
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 5,
+          "issues": []
+        }
+      },
+      {
+        "child": "2",
+        "speech": [
+          "Richtig.",
+          "Jetzt bist du dran."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-3",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "step",
+              "index": 3,
+              "total": 3,
+              "title": "Selbst färben",
+              "cue": 0
+            },
+            {
+              "type": "write",
+              "id": "bau",
+              "slot": "work",
+              "cue": 1,
+              "content": {
+                "kind": "fraction",
+                "num": 0,
+                "den": 4,
+                "pick": true,
+                "label": false
+              }
+            },
+            {
+              "type": "write",
+              "id": "gross",
+              "slot": "side",
+              "cue": 1,
+              "content": {
+                "kind": "fraction",
+                "num": 5,
+                "den": 12,
+                "cut": 2,
+                "shape": "circle",
+                "away": 0,
+                "color": "purple"
+              }
+            },
+            {
+              "type": "ask",
+              "id": "q-bau",
+              "question": "Färbe drei Viertel.",
+              "answerKind": "number",
+              "expected": 3,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 4,
+          "issues": []
+        }
+      }
+    ]
+  },
+  {
+    "case": "Zahlenstrahl: 37 + 25 in Sprüngen und zurück",
+    "turns": [
+      {
+        "child": "37 + 25",
+        "speech": [
+          "Wir springen auf dem Zahlenstrahl.",
+          "Erst 3 bis zur 40, dann 20 und dann noch 2.",
+          "Wo landen wir?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-4",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "eq",
+              "slot": "title",
+              "cue": 0,
+              "content": {
+                "kind": "math",
+                "text": "37 + 25 = ?"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zs",
+              "slot": "main",
+              "cue": 1,
+              "content": {
+                "kind": "numberLine",
+                "from": 30,
+                "to": 70,
+                "start": 37,
+                "hops": [
+                  3,
+                  20,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "pointAt",
+              "target": "zs",
+              "part": 1,
+              "cue": 1
+            },
+            {
+              "type": "highlight",
+              "target": "zs",
+              "part": 3,
+              "color": "green",
+              "cue": 2
+            },
+            {
+              "type": "ask",
+              "id": "q-ziel",
+              "question": "Wo landen wir?",
+              "answerKind": "number",
+              "expected": 62,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 5,
+          "issues": []
+        }
+      },
+      {
+        "child": "62",
+        "speech": [
+          "Super, 62.",
+          "Zur Probe springen wir zurück.",
+          "Wo landen wir jetzt?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-5",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "write",
+              "id": "zr",
+              "slot": "work",
+              "cue": 1,
+              "content": {
+                "kind": "numberLine",
+                "from": 20,
+                "to": 70,
+                "start": 62,
+                "hops": [
+                  -2,
+                  -20,
+                  -3
+                ],
+                "color": "purple"
+              }
+            },
+            {
+              "type": "arrow",
+              "from": "zs",
+              "to": "zr",
+              "fromPart": 3,
+              "toPart": 0,
+              "label": "zurück",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-probe",
+              "question": "Wo landen wir jetzt?",
+              "answerKind": "number",
+              "expected": 37,
+              "cue": 2
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 3,
+          "issues": []
+        }
+      },
+      {
+        "child": "37",
+        "speech": [
+          "Genau.",
+          "Auch große Zahlen passen auf den Strahl."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-6",
+          "seq": 3,
+          "actions": [
+            {
+              "type": "write",
+              "id": "leer",
+              "slot": "side",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20
+              }
+            },
+            {
+              "type": "write",
+              "id": "gross",
+              "slot": "work",
+              "cue": 1,
+              "content": {
+                "kind": "numberLine",
+                "from": 900,
+                "to": 1000,
+                "hops": [
+                  50,
+                  50
+                ],
+                "color": "blue"
+              }
+            },
+            {
+              "type": "pointAt",
+              "target": "gross",
+              "part": 2,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 3,
+          "issues": []
+        }
+      }
+    ]
+  },
+  {
+    "case": "Geld: 2,75 € legen",
+    "turns": [
+      {
+        "child": "Wie lege ich 2,75 €?",
+        "speech": [
+          "Wir legen Münzen.",
+          "Wie viel Cent sind das zusammen?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-7",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "geld",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  200,
+                  50,
+                  20,
+                  5
+                ]
+              }
+            },
+            {
+              "type": "pointAt",
+              "target": "geld",
+              "part": 0,
+              "cue": 0
+            },
+            {
+              "type": "highlight",
+              "target": "geld",
+              "part": 3,
+              "color": "yellow",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-geld",
+              "question": "Wie viel Cent sind das zusammen?",
+              "answerKind": "number",
+              "expected": 275,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 4,
+          "issues": []
+        }
+      },
+      {
+        "child": "275",
+        "speech": [
+          "Richtig.",
+          "Hier sind alle Münzen und Scheine bis 100 Euro."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-8",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "write",
+              "id": "alle",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  10000,
+                  5000,
+                  2000,
+                  1000,
+                  500,
+                  200,
+                  100,
+                  50,
+                  20,
+                  10,
+                  5,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "cent",
+              "slot": "side",
+              "cue": 1,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 2,
+          "issues": []
+        }
+      }
+    ]
+  },
+  {
+    "case": "Balken: Klassenkasse und Sonnenstunden",
+    "turns": [
+      {
+        "child": "Wofür gibt die Klasse ihr Geld aus?",
+        "speech": [
+          "So ist das Geld aufgeteilt.",
+          "Welcher Teil ist am größten?"
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-9",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "kasse",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Ausflug",
+                  "Bastelzeug",
+                  "Bücher"
+                ],
+                "values": [
+                  40,
+                  35,
+                  25
+                ],
+                "unit": "%",
+                "style": "pie"
+              }
+            },
+            {
+              "type": "highlight",
+              "target": "kasse",
+              "part": 0,
+              "color": "green",
+              "cue": 1
+            },
+            {
+              "type": "ask",
+              "id": "q-gross",
+              "question": "Welcher Teil ist am größten?",
+              "answerKind": "choice",
+              "choices": [
+                "Ausflug",
+                "Bastelzeug",
+                "Bücher"
+              ],
+              "expected": "Ausflug",
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 3,
+          "issues": []
+        }
+      },
+      {
+        "child": "Ausflug",
+        "speech": [
+          "Genau.",
+          "Hier sind Balken mit Sonnenstunden."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-10",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "write",
+              "id": "sonne",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Mo",
+                  "Di",
+                  "Mi"
+                ],
+                "values": [
+                  3,
+                  0,
+                  5
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "preis",
+              "slot": "side",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Apfel",
+                  "Birne"
+                ],
+                "values": [
+                  1000,
+                  2
+                ],
+                "unit": "€",
+                "style": "bars"
+              }
+            },
+            {
+              "type": "pointAt",
+              "target": "sonne",
+              "part": 2,
+              "cue": 1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 3,
+          "issues": []
+        }
+      }
+    ]
+  },
+  {
+    "case": "Bruch: ungültige Lieferungen werden einzeln verworfen",
+    "turns": [
+      {
+        "child": "Bruch kaputt",
+        "speech": [
+          "Diese Lieferung enthält absichtlich ungültige Bausteine."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-11",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "start",
+              "slot": "title",
+              "cue": 0,
+              "content": {
+                "kind": "text",
+                "text": "Brüche"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 1
+              }
+            },
+            {
+              "type": "write",
+              "id": "x2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "den": 4
+              }
+            },
+            {
+              "type": "write",
+              "id": "x3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 5,
+                "den": 4
+              }
+            },
+            {
+              "type": "write",
+              "id": "x4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 1,
+                "den": 13
+              }
+            },
+            {
+              "type": "write",
+              "id": "x5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 1,
+                "den": 0
+              }
+            },
+            {
+              "type": "write",
+              "id": "x6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "away": 3
+              }
+            },
+            {
+              "type": "write",
+              "id": "x7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 8,
+                "cut": 4
+              }
+            },
+            {
+              "type": "write",
+              "id": "x8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "cut": 5
+              }
+            },
+            {
+              "type": "write",
+              "id": "x9",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "cut": 0
+              }
+            },
+            {
+              "type": "write",
+              "id": "x10",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "pick": "ja"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x11",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "label": 1
+              }
+            },
+            {
+              "type": "write",
+              "id": "x12",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "shape": "stern"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x13",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "shape": 1
+              }
+            },
+            {
+              "type": "write",
+              "id": "x14",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "farbe": "rot"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x15",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "color": "pink"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x16",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 1.5,
+                "den": 4
+              }
+            },
+            {
+              "type": "write",
+              "id": "x17",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": "4"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x18",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 2,
+                "den": 4,
+                "away": -1
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "partial",
+          "accepted": 1,
+          "issues": [
+            {
+              "code": "missingField",
+              "action": 1,
+              "field": "den"
+            },
+            {
+              "code": "missingField",
+              "action": 2,
+              "field": "num"
+            },
+            {
+              "code": "outOfRange",
+              "action": 3,
+              "field": "num"
+            },
+            {
+              "code": "outOfRange",
+              "action": 4,
+              "field": "den"
+            },
+            {
+              "code": "outOfRange",
+              "action": 5,
+              "field": "den"
+            },
+            {
+              "code": "outOfRange",
+              "action": 6,
+              "field": "away"
+            },
+            {
+              "code": "outOfRange",
+              "action": 7,
+              "field": "cut"
+            },
+            {
+              "code": "outOfRange",
+              "action": 8,
+              "field": "cut"
+            },
+            {
+              "code": "outOfRange",
+              "action": 9,
+              "field": "cut"
+            },
+            {
+              "code": "badType",
+              "action": 10,
+              "field": "pick"
+            },
+            {
+              "code": "badType",
+              "action": 11,
+              "field": "label"
+            },
+            {
+              "code": "outOfRange",
+              "action": 12,
+              "field": "shape"
+            },
+            {
+              "code": "badType",
+              "action": 13,
+              "field": "shape"
+            },
+            {
+              "code": "unknownField",
+              "action": 14,
+              "field": "content.farbe"
+            },
+            {
+              "code": "outOfRange",
+              "action": 15,
+              "field": "color"
+            },
+            {
+              "code": "badType",
+              "action": 16,
+              "field": "num"
+            },
+            {
+              "code": "badType",
+              "action": 17,
+              "field": "den"
+            },
+            {
+              "code": "outOfRange",
+              "action": 18,
+              "field": "away"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Zahlenstrahl: ungültige Lieferungen werden einzeln verworfen",
+    "turns": [
+      {
+        "child": "Strahl kaputt",
+        "speech": [
+          "Diese Lieferung enthält absichtlich ungültige Bausteine."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-12",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "start",
+              "slot": "title",
+              "cue": 0,
+              "content": {
+                "kind": "text",
+                "text": "Zahlenstrahl"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 10,
+                "to": 10
+              }
+            },
+            {
+              "type": "write",
+              "id": "x2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 101
+              }
+            },
+            {
+              "type": "write",
+              "id": "x3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 1001
+              }
+            },
+            {
+              "type": "write",
+              "id": "x4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": -1,
+                "to": 20
+              }
+            },
+            {
+              "type": "write",
+              "id": "x5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "to": 20
+              }
+            },
+            {
+              "type": "write",
+              "id": "x6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0
+              }
+            },
+            {
+              "type": "write",
+              "id": "x7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "start": 21
+              }
+            },
+            {
+              "type": "write",
+              "id": "x8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "start": "5"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x9",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "start": 18,
+                "hops": [
+                  5
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x10",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": [
+                  0
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x11",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": [
+                  -1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x12",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x13",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": [
+                  "2"
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x14",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": [
+                  2.5
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x15",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "hops": 2
+              }
+            },
+            {
+              "type": "write",
+              "id": "x16",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "color": "pink"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x17",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 20,
+                "schritt": 2
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "partial",
+          "accepted": 1,
+          "issues": [
+            {
+              "code": "outOfRange",
+              "action": 1,
+              "field": "to"
+            },
+            {
+              "code": "outOfRange",
+              "action": 2,
+              "field": "to"
+            },
+            {
+              "code": "outOfRange",
+              "action": 3,
+              "field": "to"
+            },
+            {
+              "code": "outOfRange",
+              "action": 4,
+              "field": "from"
+            },
+            {
+              "code": "missingField",
+              "action": 5,
+              "field": "from"
+            },
+            {
+              "code": "missingField",
+              "action": 6,
+              "field": "to"
+            },
+            {
+              "code": "outOfRange",
+              "action": 7,
+              "field": "start"
+            },
+            {
+              "code": "badType",
+              "action": 8,
+              "field": "start"
+            },
+            {
+              "code": "outOfRange",
+              "action": 9,
+              "field": "content.hops"
+            },
+            {
+              "code": "outOfRange",
+              "action": 10,
+              "field": "content.hops"
+            },
+            {
+              "code": "outOfRange",
+              "action": 11,
+              "field": "content.hops"
+            },
+            {
+              "code": "outOfRange",
+              "action": 12,
+              "field": "content.hops"
+            },
+            {
+              "code": "badType",
+              "action": 13,
+              "field": "content.hops"
+            },
+            {
+              "code": "badType",
+              "action": 14,
+              "field": "content.hops"
+            },
+            {
+              "code": "badType",
+              "action": 15,
+              "field": "content.hops"
+            },
+            {
+              "code": "outOfRange",
+              "action": 16,
+              "field": "color"
+            },
+            {
+              "code": "unknownField",
+              "action": 17,
+              "field": "content.schritt"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Geld: nur echte Euro-Werte",
+    "turns": [
+      {
+        "child": "Geld kaputt",
+        "speech": [
+          "Diese Lieferung enthält absichtlich ungültige Bausteine."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-13",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "start",
+              "slot": "title",
+              "cue": 0,
+              "content": {
+                "kind": "text",
+                "text": "Geld"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  3
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  20000
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  -200
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": []
+              }
+            },
+            {
+              "type": "write",
+              "id": "x5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  "1 €"
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  2.5
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": 200
+              }
+            },
+            {
+              "type": "write",
+              "id": "x9",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x10",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  200
+                ],
+                "euro": 2
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "partial",
+          "accepted": 1,
+          "issues": [
+            {
+              "code": "outOfRange",
+              "action": 1,
+              "field": "content.cents"
+            },
+            {
+              "code": "outOfRange",
+              "action": 2,
+              "field": "content.cents"
+            },
+            {
+              "code": "outOfRange",
+              "action": 3,
+              "field": "content.cents"
+            },
+            {
+              "code": "outOfRange",
+              "action": 4,
+              "field": "content.cents"
+            },
+            {
+              "code": "outOfRange",
+              "action": 5,
+              "field": "content.cents"
+            },
+            {
+              "code": "badType",
+              "action": 6,
+              "field": "content.cents"
+            },
+            {
+              "code": "badType",
+              "action": 7,
+              "field": "content.cents"
+            },
+            {
+              "code": "badType",
+              "action": 8,
+              "field": "content.cents"
+            },
+            {
+              "code": "missingField",
+              "action": 9,
+              "field": "content.cents"
+            },
+            {
+              "code": "unknownField",
+              "action": 10,
+              "field": "content.euro"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Balken: Beschriftung, Werte und Einheit werden geprüft",
+    "turns": [
+      {
+        "child": "Balken kaputt",
+        "speech": [
+          "Diese Lieferung enthält absichtlich ungültige Bausteine."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-14",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "start",
+              "slot": "title",
+              "cue": 0,
+              "content": {
+                "kind": "text",
+                "text": "Balken"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A"
+                ],
+                "values": [
+                  1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": "A,B",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  5,
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Sehr langer Name",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "https://x",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x9",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x10",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x11",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  "1",
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x12",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x13",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  1001
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x14",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  -1,
+                  2
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "x15",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "unit": "Euro!"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x16",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "unit": "kg2"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x17",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "unit": "<b>"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x18",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "unit": " "
+              }
+            },
+            {
+              "type": "write",
+              "id": "x19",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "unit": 5
+              }
+            },
+            {
+              "type": "write",
+              "id": "x20",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "style": "linie"
+              }
+            },
+            {
+              "type": "write",
+              "id": "x21",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A",
+                  "B"
+                ],
+                "values": [
+                  1,
+                  2
+                ],
+                "farbe": "rot"
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "partial",
+          "accepted": 1,
+          "issues": [
+            {
+              "code": "outOfRange",
+              "action": 1,
+              "field": "content.labels"
+            },
+            {
+              "code": "outOfRange",
+              "action": 2,
+              "field": "content.labels"
+            },
+            {
+              "code": "outOfRange",
+              "action": 3,
+              "field": "content.labels"
+            },
+            {
+              "code": "badType",
+              "action": 4,
+              "field": "content.labels"
+            },
+            {
+              "code": "badType",
+              "action": 5,
+              "field": "content.labels"
+            },
+            {
+              "code": "missingField",
+              "action": 6,
+              "field": "content.labels"
+            },
+            {
+              "code": "textTooLong",
+              "action": 7,
+              "field": "content.labels"
+            },
+            {
+              "code": "forbiddenContent",
+              "action": 8,
+              "field": "content.labels"
+            },
+            {
+              "code": "badType",
+              "action": 9,
+              "field": "content.values"
+            },
+            {
+              "code": "badType",
+              "action": 10,
+              "field": "content.values"
+            },
+            {
+              "code": "badType",
+              "action": 11,
+              "field": "content.values"
+            },
+            {
+              "code": "outOfRange",
+              "action": 12,
+              "field": "content.values"
+            },
+            {
+              "code": "outOfRange",
+              "action": 13,
+              "field": "content.values"
+            },
+            {
+              "code": "outOfRange",
+              "action": 14,
+              "field": "content.values"
+            },
+            {
+              "code": "textTooLong",
+              "action": 15,
+              "field": "unit"
+            },
+            {
+              "code": "forbiddenContent",
+              "action": 16,
+              "field": "content.unit"
+            },
+            {
+              "code": "forbiddenContent",
+              "action": 17,
+              "field": "unit"
+            },
+            {
+              "code": "missingField",
+              "action": 18,
+              "field": "unit"
+            },
+            {
+              "code": "badType",
+              "action": 19,
+              "field": "unit"
+            },
+            {
+              "code": "outOfRange",
+              "action": 20,
+              "field": "style"
+            },
+            {
+              "code": "unknownField",
+              "action": 21,
+              "field": "content.farbe"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Teile der neuen Bausteine: markieren, zeigen und Grenzen",
+    "turns": [
+      {
+        "child": "Zeig mir die Teile.",
+        "speech": [
+          "Ich zeige auf einzelne Teile."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-15",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "f",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 3,
+                "den": 8
+              }
+            },
+            {
+              "type": "write",
+              "id": "z",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 0,
+                "to": 10,
+                "hops": [
+                  4,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "m",
+              "slot": "side",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  100,
+                  50
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "slot": "side",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Ja",
+                  "Nein"
+                ],
+                "values": [
+                  7,
+                  3
+                ]
+              }
+            },
+            {
+              "type": "highlight",
+              "target": "f",
+              "part": 7,
+              "color": "green"
+            },
+            {
+              "type": "pointAt",
+              "target": "z",
+              "part": 2
+            },
+            {
+              "type": "highlight",
+              "target": "m",
+              "part": 1
+            },
+            {
+              "type": "pointAt",
+              "target": "b",
+              "part": 1
+            },
+            {
+              "type": "arrow",
+              "from": "f",
+              "to": "b",
+              "fromPart": 0,
+              "toPart": 1,
+              "label": "gleich viel"
+            },
+            {
+              "type": "pointAt",
+              "target": "f",
+              "part": 32
+            },
+            {
+              "type": "highlight",
+              "target": "fehlt",
+              "part": 0
+            },
+            {
+              "type": "pointAt",
+              "target": "z",
+              "part": -1
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "partial",
+          "accepted": 9,
+          "issues": [
+            {
+              "code": "outOfRange",
+              "action": 9,
+              "field": "part"
+            },
+            {
+              "code": "unknownTarget",
+              "action": 10,
+              "field": "target"
+            },
+            {
+              "code": "outOfRange",
+              "action": 11,
+              "field": "part"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Textbudget zählt Balkenbeschriftungen und Einheit",
+    "turns": [
+      {
+        "child": "Viele Balken",
+        "speech": [
+          "Acht Balkenbilder an der Grenze."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-16",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "grenze1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            },
+            {
+              "type": "write",
+              "id": "grenze8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Std"
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "ok",
+          "accepted": 8,
+          "issues": []
+        }
+      },
+      {
+        "child": "Noch mehr Balken",
+        "speech": [
+          "Acht Balkenbilder über der Grenze."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-17",
+          "seq": 2,
+          "actions": [
+            {
+              "type": "write",
+              "id": "zuviel1",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel2",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel3",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel4",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel5",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel6",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel7",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            },
+            {
+              "type": "write",
+              "id": "zuviel8",
+              "slot": "work",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "Pflanzreihe1",
+                  "Pflanzreihe2",
+                  "Pflanzreihe3",
+                  "Pflanzreihe4",
+                  "Pflanzreihe5",
+                  "Pflanzreihe6"
+                ],
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "unit": "Euro"
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "rejected",
+          "accepted": 0,
+          "issues": [
+            {
+              "code": "textBudget",
+              "field": "actions"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "Nur ungültige neue Bausteine: Lieferung wird ganz verworfen",
+    "turns": [
+      {
+        "child": "Alles kaputt",
+        "speech": [
+          "Nichts davon darf an die Tafel."
+        ],
+        "board": {
+          "schema": "lumo.board.v1",
+          "turnId": "bs-18",
+          "seq": 1,
+          "actions": [
+            {
+              "type": "write",
+              "id": "a",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "money",
+                "cents": [
+                  3
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "b",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "bars",
+                "labels": [
+                  "A"
+                ],
+                "values": [
+                  1
+                ]
+              }
+            },
+            {
+              "type": "write",
+              "id": "c",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "fraction",
+                "num": 9,
+                "den": 8
+              }
+            },
+            {
+              "type": "write",
+              "id": "d",
+              "slot": "main",
+              "cue": 0,
+              "content": {
+                "kind": "numberLine",
+                "from": 5,
+                "to": 4
+              }
+            }
+          ]
+        },
+        "finished": false,
+        "expect": {
+          "status": "rejected",
+          "accepted": 0,
+          "issues": [
+            {
+              "code": "outOfRange",
+              "action": 0,
+              "field": "content.cents"
+            },
+            {
+              "code": "outOfRange",
+              "action": 1,
+              "field": "content.labels"
+            },
+            {
+              "code": "outOfRange",
+              "action": 2,
+              "field": "num"
+            },
+            {
+              "code": "outOfRange",
+              "action": 3,
+              "field": "to"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

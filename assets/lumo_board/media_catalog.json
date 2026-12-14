@@ -1,0 +1,161 @@
+{
+  "schema": "lumo.media.v1",
+  "entries": [
+    {
+      "id": "sachkunde.pflanze.keimung",
+      "title": "Vom Samen zur Pflanze",
+      "topic": "Pflanzen: Keimen und Wachsen",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 1,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Keimung – Wikipedia (Voraussetzungen: Wasser, Wärme, Sauerstoff)",
+          "url": "https://de.wikipedia.org/wiki/Keimung"
+        },
+        {
+          "title": "Lehrplan der Volksschule (RIS, Sachunterricht)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009275"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Ein Samen in der Erde, daraus wachsen Wurzel, Keimling und eine junge Pflanze"
+    },
+    {
+      "id": "sachkunde.pflanze.teile",
+      "title": "Teile einer Pflanze",
+      "topic": "Pflanzen: Aufbau",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 1,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Lehrplan der Volksschule (RIS, Sachunterricht)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009275"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Blühende Pflanze mit Wurzel, Stängel, Blatt und Blüte"
+    },
+    {
+      "id": "sachkunde.baum.rosskastanie",
+      "title": "Rosskastanie: Frucht und Samen",
+      "topic": "Bäume: Früchte und Samen",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 1,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Gewöhnliche Rosskastanie – Wikipedia (Kapselfrucht mit 1–3 Samen)",
+          "url": "https://de.wikipedia.org/wiki/Gew%C3%B6hnliche_Rosskastanie"
+        },
+        {
+          "title": "Frucht – Wikipedia (Früchte nur bei Bedecktsamern)",
+          "url": "https://de.wikipedia.org/wiki/Frucht"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Aufgeplatzte stachelige Kapsel der Rosskastanie mit einem braunen glänzenden Samen"
+    },
+    {
+      "id": "sachkunde.baum.apfelbaum",
+      "title": "Apfelbaum mit Äpfeln",
+      "topic": "Bäume: Obstbäume",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 1,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Frucht – Wikipedia (Früchte nur bei Bedecktsamern)",
+          "url": "https://de.wikipedia.org/wiki/Frucht"
+        },
+        {
+          "title": "Lehrplan der Volksschule (RIS, Sachunterricht)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10009275"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Laubbaum mit roten Äpfeln"
+    },
+    {
+      "id": "sachkunde.baum.bluete_frucht",
+      "title": "Aus der Blüte wird die Frucht",
+      "topic": "Bäume: Frucht im botanischen Sinn",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 3,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Frucht – Wikipedia (Früchte nur bei Bedecktsamern)",
+          "url": "https://de.wikipedia.org/wiki/Frucht"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Blüte, Pfeil, Frucht mit Samen im Inneren"
+    },
+    {
+      "id": "sachkunde.baum.nadelbaum_zapfen",
+      "title": "Nadelbaum mit Zapfen",
+      "topic": "Bäume: Nacktsamer",
+      "kind": "vector",
+      "availability": "offline",
+      "gradeMin": 3,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Nacktsamige Pflanzen – Wikipedia",
+          "url": "https://de.wikipedia.org/wiki/Nacktsamer"
+        },
+        {
+          "title": "Frucht – Wikipedia (Früchte nur bei Bedecktsamern)",
+          "url": "https://de.wikipedia.org/wiki/Frucht"
+        }
+      ],
+      "license": "Eigene Vektorgrafik im App-Code (LUMO Lernen, Heinz Ullmann); keine Fremdlizenz",
+      "attribution": "Gezeichnet für LUMO Lernen (Flutter CustomPainter)",
+      "review": "approved",
+      "reviewNote": "Fachinhalt am 8.12.2026 von Bot 3 gegen die Quellen geprüft; pädagogische Abnahme durch eine Lehrkraft offen",
+      "altText": "Nadelbaum mit Zapfen; die Samen liegen frei an den Schuppen"
+    },
+    {
+      "id": "sachkunde.pflanze.keimung_zeitraffer",
+      "title": "Keimung im Zeitraffer (Video)",
+      "topic": "Pflanzen: Keimen und Wachsen",
+      "kind": "video",
+      "availability": "remote",
+      "gradeMin": 1,
+      "gradeMax": 4,
+      "sources": [
+        {
+          "title": "Keimung – Wikipedia (Voraussetzungen: Wasser, Wärme, Sauerstoff)",
+          "url": "https://de.wikipedia.org/wiki/Keimung"
+        }
+      ],
+      "license": "",
+      "attribution": "",
+      "review": "pending",
+      "reviewNote": "Kein geprüftes Video vorhanden; Lizenz, Quelle und SHA-256 fehlen. Bis dahin zeigt die Tafel sachkunde.pflanze.keimung.",
+      "altText": "Zeitraffer: Bohne keimt in Erde"
+    }
+  ]
+}

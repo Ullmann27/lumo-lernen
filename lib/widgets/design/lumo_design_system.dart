@@ -7,6 +7,8 @@ import '../../core/lumo_asset_diagnostics.dart';
 import '../../core/progress_repository.dart';
 import '../../features/shared/widgets/lumo_premium_effects.dart';
 import '../../theme/lumo_visual_tokens.dart';
+import 'lumo_bar_glint.dart';
+import 'lumo_lesson_success.dart';
 import 'lumo_motion.dart';
 import 'lumo_glass_optics.dart';
 import 'lumo_materials.dart';
@@ -488,6 +490,9 @@ class LumoTopBar extends StatelessWidget {
   final VoidCallback? onTapStatus;
   final VoidCallback? onTapFox;
 
+  /// Smallest drawn fill of the XP bar once any point is earned.
+  static const double minXpFill = .09;
+
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
         animation: appState,
@@ -649,9 +654,14 @@ class LumoTopBar extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    Icon(Icons.star_rounded,
-                                        size: compact ? 13 : 17,
-                                        color: LumoVisualTokens.gold),
+                                    // The star hops when real stars arrive.
+                                    LumoCountPop(
+                                      key: const ValueKey('top-bar-star-pop'),
+                                      value: state.stars,
+                                      child: Icon(Icons.star_rounded,
+                                          size: compact ? 13 : 17,
+                                          color: LumoVisualTokens.gold),
+                                    ),
                                     const SizedBox(width: 2),
                                     Text(
                                       '${state.stars}',
@@ -682,9 +692,14 @@ class LumoTopBar extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       flex: 4,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(5),
-                                        child: TweenAnimationBuilder<double>(
+                                      child: LumoBarGlint(
+                                        key: const ValueKey('top-bar-xp-bar'),
+                                        value: xpInLevel / 400,
+                                        reduceMotion: reduceMotion,
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          child: TweenAnimationBuilder<double>(
                                           tween: Tween(
                                               begin: 0, end: xpInLevel / 400),
                                           duration: reduceMotion
@@ -694,16 +709,31 @@ class LumoTopBar extends StatelessWidget {
                                           curve: Curves.easeOutCubic,
                                           builder: (context, value, _) =>
                                               LinearProgressIndicator(
-                                            minHeight: 6,
-                                            value: value,
+                                            // A visible track: the bar reads as
+                                            // a bar even with few points.
+                                            minHeight: 8,
+                                            // Few real points still show as
+                                            // a small fill; the number next
+                                            // to the bar and the announced
+                                            // value stay exact.
+                                            value: xpInLevel > 0 &&
+                                                    xpInLevel / 400 <
+                                                        LumoTopBar.minXpFill
+                                                ? LumoTopBar.minXpFill *
+                                                    (value / (xpInLevel / 400))
+                                                        .clamp(0.0, 1.0)
+                                                : value,
+                                            semanticsValue:
+                                                '${(xpInLevel / 4).round()}%',
                                             backgroundColor:
-                                                const Color(0xFF0B2A52),
+                                                const Color(0xFF1D4C86),
                                             valueColor:
                                                 const AlwaysStoppedAnimation<
                                                     Color>(
                                               LumoVisualTokens.cyanBright,
                                             ),
                                           ),
+                                        ),
                                         ),
                                       ),
                                     ),

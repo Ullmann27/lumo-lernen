@@ -6,8 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/app_state.dart';
 import '../../core/data_chart_exercise.dart';
+import '../../core/explain/lumo_explain_model.dart';
 import '../../core/school_exercise_generator.dart';
 import '../../core/lumo_learning_session_contract.dart';
+import '../../core/lumo_voice.dart';
 import '../../core/task_hint_service.dart';
 import '../../core/writing_target_parser.dart';
 import '../../domain/learning/lumo_learning_domain.dart';
@@ -19,6 +21,10 @@ import 'renderers/shape_trace_task_renderer.dart';
 import 'renderers/writing_task_renderer.dart';
 import 'widgets/data_chart_workbench.dart';
 import 'widgets/interactive_task_workspace.dart';
+import 'widgets/lumo_arithmetic_workshop.dart';
+import 'widgets/lumo_place_value_workshop.dart';
+import 'widgets/workshop_entry_card.dart';
+import 'widgets/lumo_explain_panel.dart';
 import 'widgets/cross_grade_visual_scene.dart';
 import '../../widgets/design/lumo_answer_crystal.dart';
 
@@ -60,6 +66,9 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
   static const _hints = TaskHintService();
   late final ExerciseFactory _factory;
   late LumoTask _task;
+
+  /// Lumos Erklärung zu genau dieser Aufgabe (Tipp, Zeigeziele, Holo-Bild).
+  LumoTaskExplanation? _explanation;
   late TaskInstance _taskInstance;
   String? _taskError;
   String? _selected;
@@ -114,6 +123,85 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
       !_practiceComplete;
 
   bool get _completed => _selected != null || _practiceComplete;
+
+  /// Aufgabe, bei der das Kind Lumos Werkstatt geöffnet hat.
+  String? _workshopTaskId;
+
+  /// „Wie viele Zehner hat 47?“: Lumos Zehner-Werkstatt.
+  int? get _placeValueNumber => _task.subject == 'Mathematik'
+      ? LumoPlaceValueWorkshop.numberForPrompt(_task.prompt)
+      : null;
+
+  /// Plus und Minus bis 100: Lumos Rechenwerkstatt.
+  ArithmeticWorkshopProblem? get _arithmeticProblem =>
+      _task.subject == 'Mathematik' && _placeValueNumber == null
+          ? ArithmeticWorkshopProblem.parse(_task.prompt,
+              correctAnswer: _task.answer)
+          : null;
+
+  bool get _workshopOpen => _workshopTaskId == _taskInstance.taskInstanceId;
+
+  /// Öffnen zählt wie „Hilf mir“ als genutzte Hilfe; Sterne und Lernstand
+  /// verändert die Werkstatt selbst nicht.
+  void _openWorkshop() {
+    if (!_canWork) return;
+    setState(() {
+      _workshopTaskId = _taskInstance.taskInstanceId;
+      _helpLevel = _helpLevel < 1 ? 1 : _helpLevel;
+    });
+    _publishTask();
+  }
+
+  /// Lumo spricht nur mit vorhandenen Original-Aufnahmen, nie mit einer
+  /// Ersatzstimme; ohne Aufnahme steht der Satz in Lumos Sprechblase.
+  void _speakWorkshop(String text) {
+    if (widget.appState?.state.settings.voiceEnabled != true ||
+        !LumoVoice.instance.isEnabled ||
+        !_foreground) {
+      return;
+    }
+    unawaited(LumoVoice.instance.speakBundledWebsiteRecording(text));
+  }
+
+  Widget? _workshop() {
+    if (_completed) return null;
+    final number = _placeValueNumber;
+    final problem = _arithmeticProblem;
+    if (number == null && problem == null) return null;
+    final id = _taskInstance.taskInstanceId;
+    if (!_workshopOpen) {
+      if (problem != null) {
+        return arithmeticWorkshopEntry(problem,
+            onTap: _openWorkshop,
+            buttonKey: const ValueKey('cross-grade-arithmetic-open'));
+      }
+      return WorkshopEntryCard(
+        buttonKey: const ValueKey('cross-grade-place-value-open'),
+        title: 'Lumos Zehner-Werkstatt',
+        subtitle: 'Lege $number mit Zehnerstangen und Einerwürfeln.',
+        semanticsLabel:
+            'Zehner-Werkstatt öffnen. $number mit Stangen und Würfeln legen.',
+        tens: number! ~/ 10,
+        ones: number % 10,
+        onTap: _openWorkshop,
+      );
+    }
+    if (problem != null) {
+      return LumoArithmeticWorkshop(
+        key: ValueKey('cross-grade-arithmetic-$id'),
+        problem: problem,
+        onSpeak: _speakWorkshop,
+        onClose: () => setState(() => _workshopTaskId = null),
+        reduceMotion: _reduced,
+      );
+    }
+    return LumoPlaceValueWorkshop(
+      key: ValueKey('cross-grade-place-value-$id'),
+      number: number!,
+      reduceMotion: _reduced,
+      sounds: widget.appState?.state.settings.soundEnabled == true,
+    );
+  }
 
   String get _scope {
     // This lightweight local scope never changes the official profile grade.
@@ -253,6 +341,7 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
         throw StateError('The task changed the requested learning scope');
       }
       _task = next;
+      _explanation = _hints.explanationFor(next);
       _taskInstance = _adapter.toTaskInstance(
         task: next,
         childId: _scope,
@@ -359,6 +448,26 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
       _workspaceMessage = _hints.explain(_task, level: _helpLevel);
     });
     _publishTask();
+    _revealExplanation();
+  }
+
+  final _explainPanelKey = GlobalKey();
+
+  /// Holt Lumos Erklärung ins Bild, damit sie nicht unter den Knöpfen
+  /// verborgen bleibt.
+  void _revealExplanation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final panel = _explainPanelKey.currentContext;
+      if (!mounted || panel == null) return;
+      Scrollable.ensureVisible(
+        panel,
+        alignment: .12,
+        duration: _reduced || MediaQuery.of(context).disableAnimations
+            ? Duration.zero
+            : const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   bool get _ownsCompanion =>
@@ -947,6 +1056,29 @@ class _CrossGradePracticeScreenState extends State<CrossGradePracticeScreen>
                       ],
                       _learningControls(),
                       const SizedBox(height: 16),
+                      // Rechen- und Zehner-Werkstatt stehen auch beim freien
+                      // Üben in anderen Klassenstufen direkt bei der Aufgabe.
+                      if (_workshop() case final workshop?) ...[
+                        workshop,
+                        const SizedBox(height: 16),
+                      ],
+                      // Lumos Erklärung steht direkt bei der Aufgabe, nicht
+                      // erst unter den Antworten.
+                      if (_showSupport &&
+                          !_supportStopped &&
+                          _helpLevel > 0 &&
+                          !_completed) ...[
+                        LumoExplainPanel(
+                          key: _explainPanelKey,
+                          text: _hints.explain(_task, level: _helpLevel),
+                          level: _helpLevel,
+                          explanation: _explanation,
+                          quiet: _reduced ||
+                              MediaQuery.of(context).disableAnimations,
+                          accent: accent,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                       if (_speechSubtitle?.isNotEmpty ?? false) ...[
                         Semantics(
                             liveRegion: true,

@@ -67,8 +67,15 @@ class _SatzItem {
 enum _ZeitformFrageTyp { satzKategorisieren, satzAuswaehlen }
 
 class ZeitformenScreen extends StatefulWidget {
-  const ZeitformenScreen({super.key, required this.appState});
+  const ZeitformenScreen({
+    super.key,
+    required this.appState,
+    this.narratePrompt,
+  });
   final LumoAppState appState;
+
+  /// Overrides only the local output for deterministic widget testing.
+  final ValueChanged<String>? narratePrompt;
 
   @override
   State<ZeitformenScreen> createState() => _ZeitformenScreenState();
@@ -178,17 +185,32 @@ class _ZeitformenScreenState extends State<ZeitformenScreen>
     _selectedIdx = null;
   }
 
+  bool get _categorize => _typ == _ZeitformFrageTyp.satzKategorisieren;
+
+  String get _taskPrompt => _categorize
+      ? 'In welcher Zeit steht der Satz „${_korrektSatz.satz}“?'
+      : 'Welcher Satz steht in der ${_gefragteZeit.label}?';
+
   void _speakTask() {
-    if (!widget.appState.state.settings.voiceEnabled) return;
-    String text;
-    if (_typ == _ZeitformFrageTyp.satzKategorisieren) {
-      text = 'In welcher Zeit steht der Satz?';
-    } else {
-      text = 'Welcher Satz steht in der ${_gefragteZeit.label}?';
+    if (!mounted) return;
+    final settings = widget.appState.state.settings;
+    if (!settings.voiceEnabled ||
+        !settings.autoReadEnabled ||
+        settings.calmMode ||
+        !(ModalRoute.isCurrentOf(context) ?? true)) {
+      return;
     }
-    try {
-      LumoVoice.instance.speak(text);
-    } catch (_) {}
+    final prompt = _categorize
+        ? 'Lies oder höre den Satz: ${_korrektSatz.satz} '
+            'In welcher Zeit steht der Satz?'
+        : '$_taskPrompt Höre dir die Sätze an: '
+            '${_satzOptions.map((option) => option.satz).join(' ')}';
+    final output = widget.narratePrompt;
+    if (output != null) {
+      output(prompt);
+    } else {
+      LumoVoice.instance.speakAndWait(prompt);
+    }
   }
 
   void _onAnswer(int idx, bool isCorrect) async {
@@ -334,9 +356,7 @@ class _ZeitformenScreenState extends State<ZeitformenScreen>
       progress: _progress,
       moduleId: 'd3_zeitformen',
       taskKey: _taskIdx,
-      prompt: categorize
-          ? 'In welcher Zeit steht der Satz „${_korrektSatz.satz}“?'
-          : 'Welcher Satz steht in der ${_gefragteZeit.label}?',
+      prompt: _taskPrompt,
       objective:
           'Du erkennst Vergangenheit, Gegenwart und Zukunft an den Verbformen.',
       answerChoices: choices,
@@ -389,7 +409,7 @@ class _ZeitformenScreenState extends State<ZeitformenScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 12),
             if (_typ == _ZeitformFrageTyp.satzKategorisieren) ...[
               _buildSatzAnzeige(_korrektSatz.satz),

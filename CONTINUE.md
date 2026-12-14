@@ -1,3 +1,9 @@
+# Nächster Schritt · 5. Dezember 2026
+
+Den Stand `integration/lumo-gitlab-ready-20261205` (Host und Godot) unverändert nach GitLab spiegeln und dort genau einen internen ARM64-Bau starten. Vorher #421 und den dortigen Entwurf `handoff/lumo-gitlab-only-anruf-20261204` lesen und die Versionsnummer 2126 auf GitLab prüfen. Ablauf, Prüfliste für die APK und alle offenen Aufträge: [docs/handoffs/LUMO_2126_GITLAB_UEBERGABE_2026-12-05.md](docs/handoffs/LUMO_2126_GITLAB_UEBERGABE_2026-12-05.md). Die Spielewünsche aus dem folgenden Abschnitt sind weiterhin offen.
+
+---
+
 # Baby-Lumo und die nächste Spielrunde · 2. Dezember 2026
 
 Zuerst den hörbaren Echtzeitlehrer in der bestehenden Lernaufgabe abnehmen. Der Vergleichsstand 2116 bleibt unter 9d59d085 erhalten. Der Arbeitszweig heißt `feature/lumo-echtzeit-nachhilfe`. Die Entstehung der Figur, die eigenen Sprachaufnahmen und die Paketprüfung stehen in [der Werkstattdokumentation](tools/baby_tutor/README.md).

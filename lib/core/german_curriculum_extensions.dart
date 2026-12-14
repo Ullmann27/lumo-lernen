@@ -315,7 +315,7 @@ const List<_SentencePartItem> _sentencePartsExtension = <_SentencePartItem>[
       <String>["Die Katze", "schläft", "Katze"]),
   _SentencePartItem("Nach dem Essen räumen wir auf.", "Wann?", "Nach dem Essen",
       <String>["wir", "räumen auf", "Essen"]),
-  _SentencePartItem("Der Bäcker verkauft Semmeln.", "Wer?", "Der Bäcker",
+  _SentencePartItem("Der Bäcker verkauft heute Semmeln.", "Wer?", "Der Bäcker",
       <String>["verkauft", "Semmeln", "heute"]),
   _SentencePartItem("Die Kinder schenken Oma Blumen.", "Wem?", "Oma",
       <String>["Die Kinder", "Blumen", "schenken"]),

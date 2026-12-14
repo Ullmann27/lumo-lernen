@@ -7,6 +7,7 @@ import '../../domain/tutoring/guided_lesson_catalog.dart';
 import '../../theme/lumo_visual_tokens.dart';
 import '../../widgets/design/lumo_design_system.dart';
 import 'guided_lesson_screen.dart';
+import 'lumo_call_screen.dart';
 
 class GuidedLearningHub extends StatefulWidget {
   const GuidedLearningHub({
@@ -119,6 +120,7 @@ class _GuidedLearningHubState extends State<GuidedLearningHub> {
         title: Text(title,
             maxLines: 2,
             style: _text.copyWith(fontSize: 20, fontWeight: FontWeight.w900)),
+        actions: [LumoCallButton(appState: widget.appState)],
       ),
       body: LumoSceneBackground(
         scene: LumoScene.learning,

@@ -334,11 +334,19 @@ else
 fi
 flutter pub get --enforce-lockfile
 require_clean_sources
+# Website-Adresse der Hilfe: leer (kein Knopf) oder eine vom Eigentümer für
+# diesen Bau freigegebene https-Adresse. Kein Standardwert im Skript.
+lumo_website_url="${LUMO_WEBSITE_URL:-}"
+case "$lumo_website_url" in
+  ""|https://?*) ;;
+  *) fail "LUMO_WEBSITE_URL must be empty or start with https://" ;;
+esac
 flutter build appbundle --no-pub --release \
   --target-platform android-arm64,android-x64 \
   --build-number "$lumo_build_number" --build-name "$lumo_version_name" \
   --dart-define=LUMO_BUILD_NUMBER="$lumo_build_number" \
-  --dart-define=LUMO_VERSION_NAME="$lumo_version_name"
+  --dart-define=LUMO_VERSION_NAME="$lumo_version_name" \
+  --dart-define=LUMO_WEBSITE_URL="$lumo_website_url"
 require_clean_sources
 
 bundles=("$bundle_directory"/*.aab)

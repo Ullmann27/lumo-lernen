@@ -45,7 +45,8 @@ class LumoAssetPaths {
   static const String sfxError = 'assets/audio/sfx/error.m4a';
 
   // ── Hintergrund-Musik ─────────────────────────────────────────────────
-  static const String musicChillLoop = 'assets/audio/music/chill_loop.m4a';
+  static const String musicChillLoop =
+      'assets/audio/music/lumo_menu_sanfte_reise.m4a';
   static const String musicEnergeticLoop =
       'assets/audio/music/energetic_loop.m4a';
   static const String musicVictoryJingle =

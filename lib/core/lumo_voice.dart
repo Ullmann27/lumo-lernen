@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
@@ -11,8 +10,9 @@ import 'lumo_offline_voice_client.dart';
 import 'lumo_voice_clips.dart';
 import 'lumo_voice_policy.dart';
 import 'lumo_wav_audio.dart';
+import 'tutor_mouth_track.dart';
 
-/// Default: Lumo Frei, German F2, local clips and local Android synthesis.
+/// The app selects the recorded website voice before startup.
 /// The earlier Sulafat recordings and their explicitly selected legacy path
 /// are preserved, but never mixed into the free voice or called as a fallback.
 /// Keine Android-TTS-Stimme, kein heimlicher Ersatz bei Netzfehlern.
@@ -55,6 +55,8 @@ class LumoVoice {
   Timer? _mouthTicker;
   Stopwatch? _playbackWatch;
   Duration _playbackMax = Duration.zero;
+  TutorMouthTrack? _track;
+  String? get estimatedMouth => _track?.at(_mediaPosition);
   double Function(Duration)? _mouthEnvelope;
 
   final ValueNotifier<VoiceStatus> status =
@@ -76,6 +78,8 @@ class LumoVoice {
   Duration get mediaDuration => _mediaDuration;
   bool get mouthEnvelopeAvailable => _mouthEnvelope != null;
   bool get mediaAudible => mediaAudibility.value;
+  LumoVoiceClip? _currentRecordedClip;
+  LumoVoiceClip? get currentRecordedClip => _currentRecordedClip;
   double get _activeRate =>
       (_playbackRate * _speechSpeedFactor).clamp(0.70, 1.60).toDouble();
 
@@ -97,7 +101,7 @@ class LumoVoice {
   int? get playbackRequestRevision => _playbackRequestRevision;
 
   String get selectedVoiceName =>
-      _identity == LumoVoiceIdentity.freeOffline ? 'Lumo Frei' : 'Sulafat';
+      _identity == LumoVoiceIdentity.freeOffline ? (LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei') : 'Sulafat';
   bool get localVoiceLicenseAccepted => _localVoiceLicenseAccepted;
   LumoVoiceIdentity get identity => _identity;
   Future<bool> localSpeechAvailable() => _offline.available();
@@ -232,12 +236,18 @@ class LumoVoice {
     bool waitForCompletion = false,
     bool freshLocalAudio = false,
     double speedFactor = 1,
+    bool allowLocalLessonSpeech = false,
+    bool websiteRecordingOnly = false,
   }) async {
     if (!_enabled || text.trim().isEmpty) return false;
+    if (websiteRecordingOnly && !LumoVoiceClips.website) return false;
     // Preflight is independent of the playing generation. Missing offline
     // task audio must not cut a valid praise/welcome recording in mid-sentence.
     final revision = ++_requestRevision;
-    final profile = _identity;
+    // A call explicitly owns the authenticated website catalog. A legacy
+    // profile elsewhere must neither mute that recording nor replace it.
+    final profile =
+        websiteRecordingOnly ? LumoVoiceIdentity.freeOffline : _identity;
     final effectiveStyle =
         style == VoiceStyle.warm ? suggestedStyle(text) : style;
     int? generation;
@@ -247,14 +257,28 @@ class LumoVoice {
       } else {
         await LumoVoiceClips.ensureLoaded();
       }
-      final original = clipsEnabled && !freshLocalAudio
+      final original = clipsEnabled && (!freshLocalAudio || LumoVoiceClips.website)
           ? (profile == LumoVoiceIdentity.freeOffline
               ? LumoVoiceClips.freeLookup(text)
               : LumoVoiceClips.lookup(text))
           : null;
+      final recordings = original != null ? <LumoVoiceClip>[original]
+          : clipsEnabled && waitForCompletion && LumoVoiceClips.website &&
+                  profile == LumoVoiceIdentity.freeOffline
+              ? LumoVoiceClips.freeLessonSequence(text) : const <LumoVoiceClip>[];
       if (!_enabled || revision != _requestRevision) return false;
+      if (websiteRecordingOnly &&
+          (recordings.isEmpty || recordings.any((c) => !c.id.startsWith('web_')))) {
+        return false;
+      }
+      final localLessonFallback = allowLocalLessonSpeech &&
+          profile == LumoVoiceIdentity.freeOffline && _localVoiceLicenseAccepted;
+      if (LumoVoiceClips.website && recordings.isEmpty && !localLessonFallback) {
+        _reportUnavailable('Für diesen Satz gibt es noch keine Aufnahme mit LUMOs Stimme. Du kannst den Text mitlesen.');
+        return false;
+      }
       if (profile == LumoVoiceIdentity.freeOffline &&
-          original == null &&
+          recordings.isEmpty &&
           !_localVoiceLicenseAccepted) {
         _reportUnavailable(
           'Für diesen Satz gibt es noch keine passende lokale Aufnahme. '
@@ -311,7 +335,9 @@ class LumoVoice {
               .contains(_playingStyle)) {
         final finished = _playbackFinished;
         if (finished != null) await finished.future;
-        if (!_enabled || profile != _identity || revision != _requestRevision) {
+        if (!_enabled ||
+            (!websiteRecordingOnly && profile != _identity) ||
+            revision != _requestRevision) {
           return false;
         }
       }
@@ -323,26 +349,23 @@ class LumoVoice {
       _playingStyle = effectiveStyle;
       lastError.value = null;
       status.value = VoiceStatus.preparing;
-      if (original != null) {
-        final end = Completer<bool>();
-        await _play(
-          AssetSource(original.assetSource),
-          generation,
-          requestRevision: revision,
-          duration: original.duration,
-          mouth: original.mouthAt,
-          onFinished: end,
-          identity: profile == LumoVoiceIdentity.freeOffline
-              ? 'Lumo Frei / F2 / lokale Aufnahme ${original.id}.m4a'
-              : null,
-        );
-        if (!waitForCompletion) return false;
-        final completed = await end.future;
-        return completed &&
-            _enabled &&
-            lastError.value == null &&
-            revision == _requestRevision &&
-            generation == _speechGeneration;
+      if (recordings.isNotEmpty) {
+        for (final clip in recordings) {
+          final end = Completer<bool>();
+          _playingStyle = effectiveStyle;
+          status.value = VoiceStatus.preparing;
+          await _play(AssetSource(clip.assetSource), generation,
+            requestRevision: revision, duration: clip.duration,
+            mouth: clip.mouthAt, recordedClip: clip, onFinished: end,
+            identity: profile == LumoVoiceIdentity.freeOffline
+                ? '${LumoVoiceClips.website ? 'LUMO Website' : 'Lumo Frei / F2'} / lokale Aufnahme ${clip.id}.m4a'
+                : null,
+          );
+          if (!waitForCompletion) return false;
+          if (!await end.future || !_enabled || lastError.value != null ||
+              revision != _requestRevision || generation != _speechGeneration) return false;
+        }
+        return true;
       }
       final operation = profile == LumoVoiceIdentity.freeOffline
           ? _speakLocal(text, effectiveStyle, generation, revision)
@@ -406,6 +429,7 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
+            track: TutorMouthTrack.audio(fragment,pcm),
             onFinished: end,
             identity: 'Lumo Frei / F2 / lokale Synthese');
         if (!await end.future || lastError.value != null) return false;
@@ -464,6 +488,7 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: pcm.duration,
             mouth: pcm.mouthAt,
+            track: TutorMouthTrack.audio(fragment,pcm),
             onFinished: end);
         // The playback watchdog measures active time, not time spent paused.
         // A wall-clock timeout would silently end a deliberately paused lesson.
@@ -495,9 +520,69 @@ class LumoVoice {
   /// false even if another source or an earlier segment completed meanwhile.
   /// Existing fire-and-forget and Future<void> callers keep their original API.
   Future<bool> speakAndWaitCompleted(String text,
-          {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1}) =>
+          {VoiceStyle style = VoiceStyle.warm, double speedFactor = 1,
+          bool allowLocalLessonSpeech = false}) =>
       _speakRequest(text,
-          style: style, waitForCompletion: true, speedFactor: speedFactor);
+          style: style, waitForCompletion: true, speedFactor: speedFactor,
+          allowLocalLessonSpeech: allowLocalLessonSpeech);
+
+  /// Only the original bundled website audio. No local or remote synthesis
+  /// if a recording is absent, unavailable or disallowed for this profile.
+  Future<bool> speakBundledWebsiteRecording(
+    String authoredText, {
+    double speedFactor = 1,
+  }) =>
+      _speakRequest(
+        authoredText,
+        style: VoiceStyle.explain,
+        waitForCompletion: true,
+        speedFactor: speedFactor,
+        websiteRecordingOnly: true,
+      );
+
+  /// Audio already authenticated to the adult test session and accepted cue
+  /// by the LUMO server. No synthesis or alternate voice is invoked here.
+  Future<bool> playOriginalFoxCallWav(
+    String text,
+    Uint8List data, {
+    double speedFactor = 1,
+  }) async {
+    if (!_enabled || !LumoVoiceClips.website || data.length > 960044) return false;
+    int? generation;
+    try {
+      final pcm = LumoWavAudio.parse(data);
+      if (pcm.sampleRate != 24000 ||
+          pcm.duration > const Duration(seconds: 20)) {
+        return false;
+      }
+      final revision = ++_requestRevision;
+      generation = ++_speechGeneration;
+      await _stopPlayback();
+      if (!_enabled || generation != _speechGeneration) return false;
+      _speechSpeedFactor =
+          speedFactor.isFinite ? speedFactor.clamp(0.70, 1.60).toDouble() : 1;
+      _playingStyle = VoiceStyle.explain;
+      lastError.value = null;
+      status.value = VoiceStatus.preparing;
+      final done = Completer<bool>();
+      await _play(
+        BytesSource(data, mimeType: 'audio/wav'),
+        generation,
+        requestRevision: revision,
+        duration: pcm.duration,
+        mouth: pcm.mouthAt,
+        track: TutorMouthTrack.audio(text, pcm),
+        onFinished: done,
+        identity: 'LUMO Website / Original-Fuchsstimme live',
+      );
+      return await done.future && generation == _speechGeneration;
+    } catch (_) {
+      if (generation == _speechGeneration && _enabled) {
+        _reportUnavailable('LUMOs Originalstimme konnte nicht abgespielt werden.');
+      }
+      return false;
+    }
+  }
 
   Future<void> _play(
     Source source,
@@ -505,6 +590,8 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
+    TutorMouthTrack? track,
+    LumoVoiceClip? recordedClip,
     Completer<bool>? onFinished,
     String? identity,
   }) async {
@@ -514,6 +601,8 @@ class LumoVoice {
             requestRevision: requestRevision,
             duration: duration,
             mouth: mouth,
+            track: track,
+            recordedClip: recordedClip,
             onFinished: onFinished,
             identity: identity);
       } catch (_) {
@@ -546,6 +635,8 @@ class LumoVoice {
     required int requestRevision,
     required Duration duration,
     double Function(Duration)? mouth,
+    TutorMouthTrack? track,
+    LumoVoiceClip? recordedClip,
     Completer<bool>? onFinished,
     String? identity,
   }) async {
@@ -603,9 +694,11 @@ class LumoVoice {
             : 'Sulafat / ${LumoSulafatClient.referenceProfile} / ${LumoSulafatClient.referenceModel}');
     ++_startedPlaybackCount;
     _playbackRequestRevision = requestRevision;
+    _currentRecordedClip = recordedClip;
     status.value = VoiceStatus.speaking;
     clipMouth.value = 0;
     _playbackWatch = Stopwatch()..start();
+    _track=track;
     _mouthEnvelope = mouth;
     _playbackMax = Duration(
       // Slowest supported rate also covers a tempo change during playback.
@@ -736,10 +829,12 @@ class LumoVoice {
     _playingGeneration = null;
     _playbackRequestRevision = null;
     _playingStyle = null;
+    _currentRecordedClip = null;
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _playbackWatch?.stop();
     _playbackWatch = null;
+    _track=null;
     _mouthEnvelope = null;
     mediaAudibility.value = false;
     clipMouth.value = null;

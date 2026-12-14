@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/app_state.dart';
 import '../../widgets/baby_tutor/baby_tutor_audio.dart';
 import '../../widgets/baby_tutor/baby_tutor_mesh.dart';
+import '../../widgets/baby_tutor/baby_tutor_stage.dart';
 import '../../widgets/baby_tutor/baby_tutor_chalkboard.dart';
 import 'lab/learning_lab_catalog.dart';
 import 'lab/learning_manipulatives.dart';
@@ -294,14 +295,27 @@ class BabyTutorClassroomState extends State<BabyTutorClassroom>
         onChanged: _move);
     return LayoutBuilder(builder: (context, constraints) {
       final narrow = constraints.maxWidth < 370;
-      final model = ClipRect(
-          child: BabyTutorModelView(
-              height: _expanded ? (narrow ? 240 : 290) : 160,
-              closeUp: _expanded,
-              line: speech.line,
-              marked: speech.marked,
-              mouth: speech.mouth,
-              quiet: quiet));
+      final model = BabyTutorModelView(
+          height: _expanded ? (narrow ? 240 : 290) : 160,
+          closeUp: _expanded,
+          line: speech.line,
+          marked: speech.marked,
+          mouth: speech.mouth,
+          // He walks to the board, waves, writes while the chalk runs,
+          // shows the marked stones and reacts to the answer.
+          act: TutorAct(
+              speaking: speech.playing,
+              writing: speech.playing &&
+                  speech.writing > 0 &&
+                  speech.writing < 1,
+              pointing: speech.marked,
+              mood: switch (speech.line) {
+                TutorLine.right => TutorMood.right,
+                TutorLine.wrong => TutorMood.wrong,
+                _ => TutorMood.neutral,
+              },
+              beat: speech.line.index),
+          quiet: quiet);
       return Column(children: [
         Row(children: [
           Expanded(flex: _expanded ? 6 : 4, child: model),

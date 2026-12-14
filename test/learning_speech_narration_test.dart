@@ -20,6 +20,20 @@ void main() {
     voice.clipMouth.dispose();
   });
 
+  test('Originalaufnahme bleibt auch beim Wiederholen der einzige Sprachweg',
+      () async {
+    final reading = narration.read('Anleitung.', originalOnly: true);
+    await _flush();
+    expect(voice.originalRequests, ['Anleitung.']);
+    voice.finishCurrent();
+    await reading;
+    final repeated = narration.repeat();
+    await _flush();
+    expect(voice.originalRequests, ['Anleitung.', 'Anleitung.']);
+    voice.finishCurrent();
+    await repeated;
+  });
+
   test(
     'slower explanation and repeat retain speed without global reconfiguration',
     () async {
@@ -338,6 +352,7 @@ class _NarrationVoice implements LumoVoice {
   @override
   LumoVoiceIdentity identity = LumoVoiceIdentity.freeOffline;
   final playbacks = <_Playback>[];
+  final originalRequests = <String>[];
   Completer<void>? nextStop;
   int stops = 0;
   @override
@@ -383,6 +398,14 @@ class _NarrationVoice implements LumoVoice {
     playbacks.add(audio);
     status.value = VoiceStatus.speaking;
     await audio.finished.future;
+  }
+
+  @override
+  Future<bool> speakBundledWebsiteRecording(String text,
+      {double speedFactor = 1}) async {
+    originalRequests.add(text);
+    await speakAndWait(text, speedFactor: speedFactor);
+    return true;
   }
 
   void finishCurrent() {

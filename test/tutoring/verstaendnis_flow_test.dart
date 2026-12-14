@@ -127,7 +127,9 @@ Future<void> _solve(WidgetTester tester) async {
 
 /// „Hilf mir“ in Lumos Lernknöpfen.
 Future<void> _hilfMir(WidgetTester tester) async {
-  final button = find.widgetWithText(OutlinedButton, 'Hilf mir');
+  final next = find.byKey(const ValueKey('tutor-board-next'));
+  final button = next.evaluate().isEmpty
+      ? find.widgetWithText(OutlinedButton, 'Hilf mir') : next;
   await tester.ensureVisible(button);
   await tester.pump();
   await tester.tap(button);
@@ -255,6 +257,8 @@ void main() {
     final source = _renderer(tester).task;
     await _hilfMir(tester);
     expect(_methode(tester), 'Kleiner Tipp');
+    await tester.tap(find.byTooltip('Tafel schließen'));
+    await tester.pump();
     await _tap(tester, _wrongOptions(source).first);
     await _tap(tester, _rightOption(_renderer(tester).task));
     await _next(tester);

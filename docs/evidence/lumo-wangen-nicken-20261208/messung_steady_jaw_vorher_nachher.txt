@@ -1,0 +1,12 @@
+tafel_idle       Wangen unter Kopfbewegung bis 0.0268	tafel_idle       Wangen unter Kopfbewegung bis 0.0071
+tafel_walk       Wangen unter Kopfbewegung bis 0.0692	tafel_walk       Wangen unter Kopfbewegung bis 0.0063
+tafel_point      Wangen unter Kopfbewegung bis 0.0948	tafel_point      Wangen unter Kopfbewegung bis 0.0166
+tafel_write      Wangen unter Kopfbewegung bis 0.1252	tafel_write      Wangen unter Kopfbewegung bis 0.0124
+tafel_sway       Wangen unter Kopfbewegung bis 0.0645	tafel_sway       Wangen unter Kopfbewegung bis 0.0182
+tafel_wave       Wangen unter Kopfbewegung bis 0.0866	tafel_wave       Wangen unter Kopfbewegung bis 0.0144
+tafel_talk       Wangen unter Kopfbewegung bis 0.1125	tafel_talk       Wangen unter Kopfbewegung bis 0.0260
+tafel_talk_open  Wangen unter Kopfbewegung bis 0.1006	tafel_talk_open  Wangen unter Kopfbewegung bis 0.0256
+tafel_show       Wangen unter Kopfbewegung bis 0.0582	tafel_show       Wangen unter Kopfbewegung bis 0.0138
+tafel_yes        Wangen unter Kopfbewegung bis 0.1419	tafel_yes        Wangen unter Kopfbewegung bis 0.0264
+tafel_think      Wangen unter Kopfbewegung bis 0.0889	tafel_think      Wangen unter Kopfbewegung bis 0.0323
+tafel_hop        Wangen unter Kopfbewegung bis 0.0549	tafel_hop        Wangen unter Kopfbewegung bis 0.0128

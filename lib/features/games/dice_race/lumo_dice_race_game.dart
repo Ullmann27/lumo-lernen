@@ -462,7 +462,8 @@ class _LumoDiceRaceScreenState extends State<LumoDiceRaceScreen>
             top: 6,
             left: 8,
             child: Text('$pos',
-                textScaler: TextScaler.noScaling,
+                textScaler: MediaQuery.textScalerOf(context)
+            .clamp(minScaleFactor: 1, maxScaleFactor: 1.3),
                 style: const TextStyle(
                     fontFamily: 'Nunito',
                     fontSize: 11,

@@ -135,16 +135,14 @@ void lumoRechenwegVisuellStarten(BuildContext context, NachhilfePlan plan,
     {bool reduceMotion = false, bool recordedVoice = false,
     LumoErklaerStimme stimme = const LumoErklaerStimmeStumm()}) {
   final explanation = lumoVisuelleErklaerung(plan);
-  final useRecordings = recordedVoice &&
-      stimme is LumoErklaerStimmeStumm &&
-      ErklaerBeispiele.alle.any((example) => example.id == explanation.id);
-  final voice = useRecordings ? LumoErklaerStimmeAssets.beispiele() : stimme;
+  final voice = recordedVoice && stimme is LumoErklaerStimmeStumm
+      ? LumoErklaerStimmeOriginal()
+      : stimme;
   unawaited(Navigator.of(context).push(MaterialPageRoute<void>(
     builder: (_) => LumoRechenwegVisuellSeite(
       erklaerung: explanation,
       reduceMotion: reduceMotion,
       stimme: voice,
-      disposeStimme: useRecordings,
     ),
   )));
 }

@@ -86,8 +86,9 @@ void main() {
       SpielweltPortal.chess(onOpen: () => opened++),
       SpielweltPortal.skypost(onOpen: () => opened++),
       SpielweltPortal.stars(onOpen: () => opened++),
+      SpielweltPortal.escape(onOpen: () => opened++),
     ];
-    expect(portals, hasLength(13));
+    expect(portals, hasLength(14));
     expect(portals.map((portal) => portal.identity).toSet(),
         SpielweltRoutes.identities.toSet());
 
@@ -116,7 +117,7 @@ void main() {
           reason: '${portal.identity}: existing InkWell still fires once');
       expect(tester.takeException(), isNull, reason: portal.identity);
     }
-    expect(opened, 26);
+    expect(opened, 28);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

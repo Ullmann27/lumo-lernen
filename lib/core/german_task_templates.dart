@@ -1324,7 +1324,7 @@ const List<_VerbFormItem> _verbForms = <_VerbFormItem>[
 const List<_SentencePartItem> _sentenceParts = <_SentencePartItem>[
   _SentencePartItem('Lena liest am Nachmittag ein Buch.', 'Wer?', 'Lena',
       <String>['liest', 'am Nachmittag', 'ein Buch']),
-  _SentencePartItem('Der Hund bellt im Garten.', 'Was tut er?', 'bellt',
+  _SentencePartItem('Der Hund bellt laut im Garten.', 'Was tut er?', 'bellt',
       <String>['Der Hund', 'im Garten', 'laut']),
   _SentencePartItem('Opa fährt mit dem Zug nach Wien.', 'Wohin?', 'nach Wien',
       <String>['Opa', 'fährt', 'mit dem Zug']),
@@ -1580,3 +1580,56 @@ const List<_VerbFormMcItem> _plusquamItems = <_VerbFormMcItem>[
       <String>['war gesungen', 'hatte gesingt', 'sang']),
   ..._plusquamItemsExtension,
 ];
+
+/// Erklärung mit dem Wort der Aufgabe statt nur der allgemeinen Regel
+/// (Schlusskontrolle 03.12.2026, M15). Greift nur bei den bekannten
+/// Aufgabenformen und nur, wenn die Erklärung noch der allgemeine Satz ist;
+/// sonst bleibt [explanation] unverändert.
+String konkreteDeutschErklaerung({
+  required String prompt,
+  required String answer,
+  required String explanation,
+}) {
+  final p = prompt.trim();
+  final a = answer.trim();
+  if (a.isEmpty) return explanation;
+  String? wort(String muster) => RegExp(muster).firstMatch(p)?.group(1);
+  switch (explanation) {
+    case 'Reimwörter klingen am Ende gleich.':
+      final w = wort(r'^Was reimt sich auf (\S+)\?$');
+      if (w != null) return '$w – $a: Beide Wörter klingen am Ende gleich. Sie reimen sich.';
+    case 'Die Mehrzahl sagt: mehr als eines.':
+      final m = RegExp(r'^Wie heißt die Mehrzahl von „(der|die|das) (\S+)“\?$').firstMatch(p);
+      if (m != null && a.startsWith('die ')) {
+        final ein = m[1] == 'die' ? 'Eine' : 'Ein';
+        return '$ein ${m[2]}, viele ${a.substring(4)}: In der Mehrzahl heißt es „$a“.';
+      }
+    case 'Die Mitvergangenheit (Präteritum) erzählt von früher: Er ging, er lief, er sah.':
+      final w = wort(r'^Wie heißt „(\S+)“ in der Mitvergangenheit');
+      if (w != null) return 'Die Mitvergangenheit (Präteritum) erzählt von früher: Aus „$w“ wird „er $a“.';
+    case 'Gegenteile beschreiben die andere Seite einer Eigenschaft.':
+      final w = wort(r'^Was ist das Gegenteil von (\S+)\?$');
+      if (w != null) return '„$w“ und „$a“ sind Gegenteile: Sie beschreiben die zwei Seiten einer Eigenschaft.';
+    case 'Synonyme haben eine ähnliche Bedeutung.':
+      final w = wort(r'^Welches Wort hat eine ähnliche Bedeutung wie „([^“]+)“\?$');
+      if (w != null) return '„$w“ und „$a“ bedeuten fast dasselbe. Solche Wörter heißen Synonyme.';
+    case 'Verkleinerungen enden auf -chen oder -lein. Aus a, o, u wird dabei oft ä, ö, ü.':
+      final w = wort(r'^Was ist die Verkleinerungsform von (\S+)\?$');
+      if (w != null) return 'Aus $w wird $a. $explanation';
+    case 'Ein Oberbegriff fasst mehrere passende Wörter zusammen.':
+      final w = wort(r'^Was ist der Oberbegriff für (.+)\?$');
+      if (w != null) return '$w gehören alle zu „$a“. $explanation';
+    case 'Das Tunwort muss zur Person passen.':
+      final m = RegExp(r'^(\S+(?: \S+)?) _+ \((\S+)\)').firstMatch(p);
+      if (m != null) {
+        const fuerwoerter = {'Ich', 'Du', 'Er', 'Sie', 'Es', 'Wir', 'Ihr'};
+        final wer = fuerwoerter.contains(m[1]) ? m[1]!.toLowerCase() : m[1]!;
+        return 'Zu „$wer“ gehört „$a“ (von „${m[2]}“). $explanation';
+      }
+    case 'Namenwörter bezeichnen Menschen, Tiere, Pflanzen und Dinge.':
+    case 'Tunwörter sagen, was jemand macht.':
+    case 'Wiewörter beschreiben Eigenschaften.':
+      if (!a.contains(' ')) return '„$a“ ist das gesuchte Wort. $explanation';
+  }
+  return explanation;
+}

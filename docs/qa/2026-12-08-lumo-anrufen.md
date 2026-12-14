@@ -1,0 +1,23 @@
+# LUMO anrufen: Bestandsaufnahme und Reparaturkandidat
+
+**Basis:** LUMO-Lernen 2134, GitLab-Projekt `88341389`, Commit `5683098f060a8558daec257edaa724e8a2795839`. Call-Code, Kernabhängigkeiten, Call-Tests und Serverdateien von dieser Revision geladen, gegen GitLab-Blob-Hash und SHA-256 abgeglichen. Der Flutter-Testhost ist eine isolierte lokale Fixture, mit den exakten Call-Dateien und nachgezogenen Abhängigkeiten über einem vorhandenen Testhost. Kein vollständiger APK-Export, keine Hardwareprüfung, kein Push oder Render-Deploy.
+
+## Prüfergebnisse
+
+| Bereich | Ergebnis | Beleg / Grenze |
+| --- | --- | --- |
+| Einstieg im Hauptmenü / Eltern-PIN | Lite-/Offline-Pfad im App-Code vorhanden. Ein PIN allein startet keine Premium-Sitzung. | Widget-/Quell-Prüfung; regulärer Flutter-Einstieg übergibt keinen verifizierenden Minutendienst (`readVerifiedMinutes`). |
+| Fehler beim Laden von Profil, lokaler Freigabe und Minuten | Begrenzt und geschlossen; eine abgebrochene Freigabeprüfung zeigt Offline-Tafel und „Erneut prüfen“. | Zwei gezielte Regressionstests (Stock/Fault) vor Reparatur rot; verspätete Antwort nach Retry kann die Sperre nicht aufheben. Unbestätigter oder leerer Saldo schaltet nichts frei. |
+| Zeitlimit im laufenden Anruf | Verkürztes Gesprächs- und Tageslimit endet jetzt entsprechend; Erhöhung verlängert die laufende Sitzung nicht. Nutzung dient der vorhandenen lokalen Buchführung, kein echtes Billing. | Zwei neue Regressionstests vor Reparatur rot; Erhöhung war und bleibt grün. |
+| Abbruch, App-Hintergrund, Datenschutz | Aktive Testanfrage wird abgebrochen, verspätete Ergebnisse werden verworfen. Gleichzeitiger Widerruf von Mikrofon und KI-Freigabe wird unabhängig geprüft. | Widget- und Transporttests mit simulierten Antworten. Getestet ist kein echter Kinderdatenverkehr. |
+| Mikrofon & Spracherkennung | Android-Code fragt lokale Verfügbarkeit ab, fordert Deutsch und On-device-Erkennung an; Tastatureingabe als Ersatz. | Keine Aussage über Android-Mikrofonrechte, reale Erkennung, Latenz, genutzten OS-Anbieter oder Hörbarkeit; keine Audiodaten gesendet. |
+| Offline-Tafel und LUMO | Bestehende Regeln, unter anderem Rechenwechsel, Zehnerbrücke, Malreihen; Bildzustand/Clipaufruf im Widget überprüft. | Lokale Regeln, keine allgemeine freie Nachhilfe; keine Aussage über Lippen-/Gestensynchronität auf dem Gerät. Originale Stimme nicht ersetzt. |
+| Interne 60 Minuten | Android-Side-by-side-Testversion mit zwei Build-Flags, isoliertem Profilkonto und echter Elternsperre. | Simulation, kein Store-Kauf, keine echte App-Minutengarantie; die isolierte Server-Testbuchhaltung ist nicht der Produktanschluss. |
+| Erwachsenen-KI | Separate intern freigegebene synthetische Fragen, Abbruch, Fehler, Textausgabe, keine Weitergabe an Stimme oder Offline-Aufgabe. | Transport und Proxy auf Loopback mit Stub; keine echte Erwachsenen- oder Kinder-Conversation auf Android in dieser Prüfung. |
+| Render | Öffentlicher `/health` zunächst 18 s ohne Antwort, separater Versuch HTTP 200 in 14,25 s. `openAiConfigured:true`, `openAiAvailable:false`, `upstreamStatus:not_checked`; Angaben zur Sprachanbieter-Freigabe nicht bestätigt. | Konfiguration gemeldet, aktuelle Antworten nicht bestätigt. Eigene Eltern- oder Provider-Live-Zugänge nicht genutzt; private Render-Logs mangels bestätigter Workspace-Zuordnung nicht gelesen. API- oder Umgebungsvariablenwerte wurden nie gelesen. |
+| Produktion „LUMO anrufen“ | Kein durchgehender zahlender Pfad: verifizierte Store-Bestellung, serverseitig verbindliches Minutenkonto und Echtzeitgespräch nicht angeschlossen. | Für echten Betrieb braucht es bestehende autorisierte Verbindungen, dokumentierte Kinder-/Anbieterfreigaben einschließlich passender Datenaufbewahrung, Android-E2E und geprüfte Minutenabrechnung. Nichts davon durch lokale Simulation ersetzen. |
+| Proxy | 59/59 lokale Node-Prüfungen mit synthetischen Testdaten erfolgreich, auch Budget, Abbruch, Offline/Fehlerfälle und Berechtigungsprüfungen. Kein Servercode geändert. | `node-baseline.log`; `node --test test/*.test.js internal/minutes.test.mjs` aus `server/lumo-ai-proxy`. |
+
+## Auslieferungsgrenzen
+
+Keine APK, kein Live-Sprach- oder Kameratest, keine echten Käufe, keine GitLab-Minuten verbraucht. Diesen Patch erst mit dem gemeinsamen Kandidatencode zusammenführen und die bestehende Projekt-CI auf demselben Stand ausführen. Android-Test: zuerst reguläre Sperre mit und ohne Elternfreigabe prüfen, dann separate Test-App mit rein synthetischem Erwachsenenfall für erlaubte Provider-Verbindung, Mikrofon und Abbruch. Keine neuen personenbezogenen Kinder-Testdaten und keine Freigabestufen umgehen.

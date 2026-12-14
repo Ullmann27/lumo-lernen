@@ -454,7 +454,7 @@ class _WetterScreenState extends State<WetterScreen>
                 child: child);
           },
           child: Column(children: [
-            _buildTaskHeader(),
+            enterModuleQuestion(widget.appState, _taskIdx, _buildTaskHeader()),
             const SizedBox(height: 20),
             _buildVisualization(),
             const SizedBox(height: 12),
