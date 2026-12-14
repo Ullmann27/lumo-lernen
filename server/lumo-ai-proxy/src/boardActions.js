@@ -14,6 +14,12 @@ export const BOARD_LIMITS = Object.freeze({
   // Tafel-Nachhilfe (additiv, 8.12.2026), gleich wie LumoBoardLimits in Dart.
   maxColumnRows: 3, maxColumnWidth: 7, maxTimesFactor: 10, maxArray: 10,
   maxWords: 10, maxWordLength: 16,
+  // Tafel-Ausbau (additiv, 14.12.2026): Bruchstücke, Zahlenstrahl, Geld und
+  // Balken/Anteile, gleich wie LumoBoardLimits in Dart.
+  maxFractionParts: 12, maxFractionCut: 4, maxFractionPieces: 24,
+  maxLineValue: 1000, maxLineSpan: 100, maxLineHops: 6,
+  maxMoneyItems: 12, maxBars: 6, maxBarLabel: 12, maxBarValue: 1000,
+  moneyCents: Object.freeze([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]),
 });
 
 const ID = /^[a-z][a-z0-9_-]{0,23}$/;
@@ -44,11 +50,20 @@ const CONTENT_KEYS = {
   timesRow: ['kind', 'factor', 'mark', 'hide'],
   array: ['kind', 'rows', 'cols', 'split', 'color'],
   words: ['kind', 'parts', 'tags'],
+  fraction: ['kind', 'num', 'den', 'shape', 'away', 'cut', 'pick', 'label', 'color'],
+  numberLine: ['kind', 'from', 'to', 'start', 'hops', 'color'],
+  money: ['kind', 'cents'],
+  bars: ['kind', 'labels', 'values', 'unit', 'style'],
 };
 const COLUMN_ROW = /^[0-9]{1,7}$/;
 const COLUMN_MARKS = /^[0-9_?]{1,7}$/;
 const WORD = /^[A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9'-]{0,15}$/;
 const WORD_TAGS = ['none', 'nomen', 'verb', 'adjektiv', 'artikel', 'pronomen', 'subjekt', 'praedikat', 'andere'];
+const UNIT = /^[A-Za-zÄÖÜäöüß€%]{1,4}$/;
+const FRACTION_SHAPES = ['circle', 'bar'];
+const BAR_STYLES = ['bars', 'pie'];
+const isBool = (v) => typeof v === 'boolean';
+const given = (v) => v !== undefined && v !== null;
 
 class Reject extends Error {
   constructor(code, field) { super(code); this.code = code; this.field = field; }
@@ -109,7 +124,9 @@ function textLength(a) {
   switch (a.type) {
     case 'write': {
       const c = a.content;
-      return len(c.text) + len(c.note) + sum(c.parts) + sum(c.steps);
+      // bars: Summe der Beschriftungen plus Einheit (wie LumoBoardBars.textLength).
+      const bars = c.kind === 'bars' ? sum(c.labels) + len(c.unit) : 0;
+      return len(c.text) + len(c.note) + sum(c.parts) + sum(c.steps) + bars;
     }
     case 'group': case 'arrow': return len(a.label);
     case 'showGraphic': return (a.labels || []).reduce((n, l) => n + len(l.text), 0);
@@ -171,6 +188,91 @@ function content(raw) {
       if (!raw.tags.every((t) => WORD_TAGS.includes(t))) throw new Reject('outOfRange', 'content.tags');
       break;
     }
+    // Tafel-Ausbau (14.12.2026). Reihenfolge der Prüfungen wie im Dart-Prüfer.
+    case 'fraction': {
+      const den = int(raw, 'den', 1, L.maxFractionParts, true);
+      const num = int(raw, 'num', 0, den, true);
+      int(raw, 'away', 0, num);
+      const cut = int(raw, 'cut', 1, L.maxFractionCut) ?? 1;
+      if (den * cut > L.maxFractionPieces) throw new Reject('outOfRange', 'cut');
+      if (given(raw.pick) && !isBool(raw.pick)) throw new Reject('badType', 'pick');
+      if (given(raw.label) && !isBool(raw.label)) throw new Reject('badType', 'label');
+      oneOf(raw, 'shape', FRACTION_SHAPES);
+      oneOf(raw, 'color', COLORS);
+      break;
+    }
+    case 'numberLine': {
+      const from = int(raw, 'from', 0, L.maxLineValue, true);
+      const to = int(raw, 'to', 0, L.maxLineValue, true);
+      if (to <= from || to - from > L.maxLineSpan) throw new Reject('outOfRange', 'to');
+      const start = int(raw, 'start', from, to);
+      if (given(raw.hops)) {
+        if (!Array.isArray(raw.hops)) throw new Reject('badType', 'content.hops');
+        if (raw.hops.length > L.maxLineHops) throw new Reject('outOfRange', 'content.hops');
+        let at = start ?? from;
+        for (const h of raw.hops) {
+          if (!isInt(h)) throw new Reject('badType', 'content.hops');
+          at += h;
+          if (h === 0 || at < from || at > to) throw new Reject('outOfRange', 'content.hops');
+        }
+      }
+      oneOf(raw, 'color', COLORS);
+      break;
+    }
+    case 'money': {
+      const cents = raw.cents;
+      if (!given(cents)) throw new Reject('missingField', 'content.cents');
+      if (!Array.isArray(cents)) throw new Reject('badType', 'content.cents');
+      if (cents.length === 0 || cents.length > L.maxMoneyItems) throw new Reject('outOfRange', 'content.cents');
+      for (const c of cents) {
+        if (!isInt(c)) throw new Reject('badType', 'content.cents');
+        if (!L.moneyCents.includes(c)) throw new Reject('outOfRange', 'content.cents');
+      }
+      break;
+    }
+    case 'bars': {
+      const labels = strings(raw.labels, 'content.labels', L.maxBars, L.maxBarLabel);
+      if (labels.length < 2) throw new Reject('outOfRange', 'content.labels');
+      const values = raw.values;
+      if (!Array.isArray(values) || values.length !== labels.length) throw new Reject('badType', 'content.values');
+      for (const v of values) {
+        if (!isInt(v)) throw new Reject('badType', 'content.values');
+        if (v < 0 || v > L.maxBarValue) throw new Reject('outOfRange', 'content.values');
+      }
+      if (values.every((v) => v === 0)) throw new Reject('outOfRange', 'content.values');
+      const unit = text(raw, 'unit', 4);
+      if (unit !== undefined && !UNIT.test(unit)) throw new Reject('forbiddenContent', 'content.unit');
+      oneOf(raw, 'style', BAR_STYLES);
+      break;
+    }
+  }
+}
+
+/**
+ * Zahl adressierbarer Teile eines Inhalts (wie `partCount` in Dart). Der
+ * Prüfer begrenzt `part` bei highlight/pointAt/arrow – wie in Dart – nur mit
+ * maxPart; diese Zählung dient Aufrufern (z. B. dem Erwachsenen-Probeanruf),
+ * die nur auf tatsächlich vorhandene Teile zeigen wollen. Unbekannt: 0.
+ */
+export function boardPartCount(content) {
+  if (!isObj(content)) return 0;
+  const n = (v) => (Array.isArray(v) ? v.length : 0);
+  const chars = (v) => (typeof v === 'string' ? v.length : 0);
+  switch (content.kind) {
+    case 'text': case 'wordCard': return 1;
+    case 'math': return typeof content.text === 'string' ? (content.text.match(/\d+|[^\s\d]/g) || []).length : 0;
+    case 'tens': return (content.tens || 0) + (content.ones || 0);
+    case 'dots': return content.count || 0;
+    case 'syllables': case 'words': return n(content.parts);
+    case 'process': return n(content.steps);
+    case 'column': return Math.max(0, ...(Array.isArray(content.rows) ? content.rows : []).map(chars), chars(content.carry), chars(content.result));
+    case 'timesRow': return 10;
+    case 'array': return content.rows || 0;
+    case 'fraction': return content.den || 0;
+    case 'numberLine': return n(content.hops) + 1;
+    case 'money': return n(content.cents);
+    case 'bars': return n(content.labels);
+    default: return 0;
   }
 }
 

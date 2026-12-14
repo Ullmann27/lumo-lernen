@@ -154,7 +154,20 @@ Eingabe-Filterschutz, befristete Sitzung, Ausgabefilter und strikte Prüfung
 der Tafel-Cues ergänzen einander; sie sind keine Freigabe für echte Kinderdaten.
 Dem gewählten Sprachmodell werden Text und bis zu drei geprüfte ältere
 Dialogwechsel zugesendet, keine Konto-ID, keine Audiodateien und kein
-unverifizierter Clientkontext. Die App darf Tafel-Cues ausschließlich als
+unverifizierter Clientkontext. Turn-, Zeit- und Anfragegrenzen bleiben
+unverändert (höchstens zehn Turns je Sitzung).
+
+Tafelkarten im strengen Modellformat (Stand 14.12.2026): bis zu vier Karten,
+neben words, syllables, text, math, dots, tens, process und graphic auch
+column, timesRow, array, fraction, numberLine, money und bars. Jede Karte darf
+über `line` einem gesprochenen Satz zugeordnet werden und erscheint dann mit
+diesem `cue`; ohne Zuordnung bei cue 0. Vollständige Gleichungen in math-Karten
+und fertige Ergebnisse in column-Karten werden exakt mit ganzen Zahlen
+nachgerechnet (`src/boardMath.js`, kein `eval`); falsche Rechnungen fallen als
+einzelne Karte weg, offene Aufgaben mit `?` oder `_` bleiben. Gemeldet wird nur
+die Anzahl (`droppedPanels`) und die feste Diagnose `board_math_rejected`, nie
+ein Inhalt. Alle Karten durchlaufen weiter Kinderschutz-, Politik- und
+Tafelprüfung (`src/boardActions.js`, Spiegel von `lumo_board_schema.dart`). Die App darf Tafel-Cues ausschließlich als
 Daten ausführen. Die Ausgabe hat Segmente und Tafel-Aktionen, aber **keinen
 Ton**; die Original-Fuchsstimme benötigt einen getrennten, autorisierten
 Anbieterweg. Es wird keine Ersatzstimme eingebaut.
