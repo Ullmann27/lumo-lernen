@@ -52,3 +52,39 @@ ergänzt worden.
   angeschlossen und braucht eine Freigabe (Datenschutz, Kosten).
 - Die Sprachausgabe der neuen Sätze nutzt die bestehende Stimme. Fertige
   Original-Clips gibt es für diese Sätze noch nicht.
+
+## Ausbau 14.12.2026 (ergänzend)
+
+Neue Inhaltsarten in `lumo.board.v1`, in App und Server gleich geprüft
+(`lumo_board_schema.dart` ↔ `server/lumo-ai-proxy/src/boardActions.js`,
+gemeinsame Fixture `test/lumo_call/board/fixtures/bausteine_turns.json`):
+`fraction` `{num, den, shape, away, cut, pick, label, color}`,
+`numberLine` `{from, to, start, hops, color}`, `money` `{cents}`,
+`bars` `{labels, values, unit, style}`. Bestehende Arten, Fixtures und
+Goldens sind unverändert.
+
+| Gebiet | Beispiel | Tafel |
+|---|---|---|
+| Brüche plus/minus (gleicher Nenner) | „3/8 + 2/8“, „fünf achtel minus zwei achtel“ | Kreise mit Stücken; beim Minus fliegen die Stücke heraus, danach Ergebnis und „selbst bauen“ |
+| Brüche vergleichen | „Was ist größer, 3/4 oder 2/3?“ | zwei gleich große Kreise, Auswahl |
+| Gleichwertig, Kürzen, Erweitern | „Ist 2/8 gleich 1/4?“, „kürze 2/8“, „erweitere 1/4 mit 2“ | Stücke werden geteilt oder zusammengelegt (gestrichelte Schnitte) |
+| Bruch selbst bauen | „Ich will einen Bruch bauen“ | Stücke antippen, „Fertig“ (≥ 48 dp) |
+| Plus/Minus bis 100 am Zahlenstrahl | „37 + 25 am Zahlenstrahl“, „62 minus 25 Schritt für Schritt“, oder „Ich versteh das nicht“ während einer Plus-/Minus-Aufgabe | Sprung bis zum Zehner, Zehner, Rest; das Kind nennt jeden Landepunkt |
+| Wissenstafeln | „Was sind Steuern?“, „Wie funktioniert Geld?“, „Warum kostet ein Eis Geld?“, „Wie spart man?“, „Was ist eine Wahl?“, „Was ist ein Gesetz?“, „Was ist Demokratie?“, „Was ist Wirtschaft?“ | feste Tafeln mit Ablauf, Münzen, Balken oder Zahlenstrahl; Kontrollfrage je Schritt |
+
+Grenzen: Brüche mit verschiedenen Nennern beim Plus/Minus und „von“
+laufen unverändert auf den bisherigen Wegen. Zahlenstrahl nur
+bis 100. Wissenstafeln sind fest geschrieben; Zahlen darin sind als
+„Stell dir vor“-Beispiele gekennzeichnet, keine echten Statistiken.
+
+Staatskunde: „Was ist Politik?“ wird vom bestehenden Prüfer weiter
+gesperrt. Nur wenn der einzige Sperrtreffer das Grundwort „Politik“ ist
+(`LumoCallSafety.civicsBasics`), öffnet der Anruf die feste Offline-Tafel
+„Gemeinsam entscheiden“; nie den Server. Parteien (auch Einzahl),
+Politikerinnen und Politiker, Ämter, Wahlkampf und Wahlempfehlungen bleiben
+beim festen Stopp-Satz. Die Tafeltexte enthalten das Sperrwort nicht.
+
+Server (nur verifizierter Erwachsenen-Probeanruf): Die KI darf alle
+Bausteine nutzen, Karten je Satz gestaffelt (`line` → `cue`), vollständige
+Gleichungen werden mit ganzen Zahlen nachgerechnet und falsche Karten
+verworfen. Kein Kinder-KI-Zugang; Verlauf unverändert drei Dialogwechsel.

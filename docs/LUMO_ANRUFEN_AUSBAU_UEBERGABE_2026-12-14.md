@@ -50,6 +50,36 @@ Node-Tests nicht gelaufen, nicht auf dem Gerät.
    falsche verwerfen; Node-Tests. Kein Kinder-KI-Zugang, keine bezahlten Aufrufe.
 6. Doku (`docs/TAFEL_NACHHILFE_2026-12-08.md`, `SCHNITTSTELLEN.md`) ergänzen.
 
+## Stand nach Fortsetzung (14.12.2026, zweiter Teil)
+
+Die Liste oben ist abgearbeitet; die Angaben unter „Erledigt“ beschreiben
+den Stand vor der Fortsetzung.
+
+1. Tests `test/lumo_call/board/board_bausteine_test.dart`; Bilder angesehen
+   und danach korrigiert (Zahlen am Zahlenstrahl, Bruchstücke fliegen weiter
+   heraus, gestrichelte Lücke; Bau-Zeile bricht um statt überzulaufen).
+2. Node-Spiegel und Fixture `bausteine_turns.json`; zusätzlich prüft
+   `board_bausteine_fixture_test.dart` dieselbe Fixture mit dem Dart-Prüfer.
+3. `lumo_board_ausbau_plaene.dart` (neue `part`-Datei, Themen `fractionOps`,
+   `numberLine`, `knowledge` am Ende von `LumoBoardTopic`), Tests
+   `board_ausbau_tutor_test.dart`.
+4. `LumoCallSafety.civicsBasics` und Haken im Anrufbildschirm; Test im
+   echten Bildschirm `test/tafel_nachhilfe/tafel_ausbau_anruf_test.dart`.
+5. Server: alle Bausteine, `line` → `cue`, `src/boardMath.js` rechnet nach;
+   Node-Tests `adultLessonBoard.test.js`, `boardBausteine.test.js`. Der vom
+   Hilfsagenten erhöhte Verlauf (10 Nachrichten) ist auf den bisherigen Wert
+   6 zurückgesetzt (nicht beauftragt, höhere Kosten je Anfrage).
+6. Doku: Abschnitt „Ausbau 14.12.2026“ in `docs/TAFEL_NACHHILFE_2026-12-08.md`.
+   Eine Datei `SCHNITTSTELLEN.md` mit Abschnitt „boardActions“ gibt es auf
+   diesem Zweig nicht; die Server-Seite steht in `server/lumo-ai-proxy/README.md`.
+
+Befund ohne Änderung: Im bestehenden Prüfer `LumoCallSafety` sperrt das
+Muster `parteien?` nur „Parteie“/„Parteien“, nicht „Partei“. Die neuen Wege
+schließen „Partei“ selbst aus; den Prüfer selbst habe ich nicht verändert.
+
+Nicht geprüft: Gerät, Sprachausgabe der neuen Sätze, echte KI-Antworten
+(keine bezahlten Aufrufe).
+
 ## Grenzen
 
 - Der Stand baut auf 2144. Der Quellstand des Geräts (2152) liegt weder auf
