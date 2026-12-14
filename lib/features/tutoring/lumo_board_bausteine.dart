@@ -435,10 +435,16 @@ class _LumoBoardBruchBildState extends State<LumoBoardBruchBild>
               if (b.pick && done != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  // Umbrechend: schmale Geräte und große Schrift laufen nicht über.
+                  child: Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
                     const Text('Tippe die Stücke an.',
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white70, fontSize: 14)),
-                    const SizedBox(width: 10),
                     FilledButton(
                       key: ValueKey('lumo-board-fraction-done-$_id'),
                       style: FilledButton.styleFrom(
