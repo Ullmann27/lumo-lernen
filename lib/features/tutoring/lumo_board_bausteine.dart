@@ -95,14 +95,17 @@ class _TorteGeo {
 
   static const start0 = -math.pi / 2;
 
+  /// Wie weit ein herausgenommenes Stück aus dem Ganzen rückt.
+  static const weg = .62;
+
   Offset versatz(double mid, double gap, double lift) {
-    final out = gap + lift * rx * .34;
+    final out = gap + lift * rx * weg;
     return Offset(
-        math.cos(mid) * out, math.sin(mid) * out * (ry / rx) - lift * 14);
+        math.cos(mid) * out, math.sin(mid) * out * (ry / rx) - lift * 12);
   }
 
   Offset boden(double mid, double gap, double lift) {
-    final out = gap + lift * rx * .34;
+    final out = gap + lift * rx * weg;
     return Offset(math.cos(mid) * out, math.sin(mid) * out * (ry / rx));
   }
 
@@ -173,12 +176,27 @@ class _TortePainter extends CustomPainter {
     final dash = Paint()
       ..color = Colors.black54
       ..strokeWidth = 1.3;
+    // Wo ein Stück herausgenommen wurde, bleibt sein Platz als Kreidelinie.
+    final leer = Paint()
+      ..color = Colors.white60
+      ..strokeWidth = 1.6;
+    for (var i = 0; i < pieces.length; i++) {
+      if (sweeps[i] <= 0 || pieces[i].lift < .5) continue;
+      final a0 = starts[i], a1 = starts[i] + sweeps[i];
+      _strichlinie(canvas, geo.center, geo.punkt(a0, 1), leer);
+      _strichlinie(canvas, geo.center, geo.punkt(a1, 1), leer);
+      const n = 14;
+      for (var k = 0; k < n; k += 2) {
+        canvas.drawLine(geo.punkt(a0 + sweeps[i] * k / n, 1),
+            geo.punkt(a0 + sweeps[i] * (k + 1) / n, 1), leer);
+      }
+    }
     for (final i in order) {
       final p = pieces[i];
       final off = geo.versatz(mid(i), g(i), p.lift);
       _koerper(canvas, geo.pfad(starts[i], sweeps[i]).shift(off), p.face,
           depth,
-          alpha: 1 - .5 * p.lift,
+          alpha: 1 - .22 * p.lift,
           outline: p.outline,
           outlineWidth: p.outlineWidth);
       for (var k = 1; k < cuts; k++) {
@@ -207,7 +225,7 @@ class _RiegelPainter extends CustomPainter {
   final int cuts;
 
   Rect rect(int i, double lift) =>
-      Rect.fromLTWH(left + i * (pw + gap), top - lift * 26, pw, ph);
+      Rect.fromLTWH(left + i * (pw + gap), top - lift * 30, pw, ph);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -223,6 +241,17 @@ class _RiegelPainter extends CustomPainter {
     final dash = Paint()
       ..color = Colors.black54
       ..strokeWidth = 1.3;
+    final leer = Paint()
+      ..color = Colors.white60
+      ..strokeWidth = 1.6;
+    for (var i = 0; i < pieces.length; i++) {
+      if (pieces[i].lift < .5) continue;
+      final r = rect(i, 0);
+      _strichlinie(canvas, r.topLeft, r.topRight, leer);
+      _strichlinie(canvas, r.topRight, r.bottomRight, leer);
+      _strichlinie(canvas, r.bottomRight, r.bottomLeft, leer);
+      _strichlinie(canvas, r.bottomLeft, r.topLeft, leer);
+    }
     for (var i = 0; i < pieces.length; i++) {
       final p = pieces[i];
       final r = rect(i, p.lift);
@@ -232,7 +261,7 @@ class _RiegelPainter extends CustomPainter {
             ..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(4))),
           p.face,
           depth,
-          alpha: 1 - .5 * p.lift,
+          alpha: 1 - .22 * p.lift,
           outline: p.outline,
           outlineWidth: p.outlineWidth);
       for (var k = 1; k < cuts; k++) {
@@ -445,10 +474,14 @@ class _LumoBoardBruchBildState extends State<LumoBoardBruchBild>
   Widget _torte(List<_Stueck> pieces, double gap) {
     final r = b.pick ? 84.0 : 68.0;
     const depth = 11.0;
-    final room = b.pick ? 8.0 : r * .36 + 6;
-    final size = Size(r * 2 + room * 2, r * 1.68 + depth + 34);
-    final geo =
-        _TorteGeo(Offset(size.width / 2, r * .84 + 20), r, r * .84);
+    final weg = b.away > 0;
+    final room = b.pick ? 8.0 : (weg ? r * _TorteGeo.weg + 8 : 10.0);
+    final unten = weg ? r * .84 * _TorteGeo.weg : 0.0;
+    final size = Size(r * 2 + room * 2, r * 1.68 + depth + 34 + unten);
+    final geo = _TorteGeo(
+        Offset(size.width / 2, r * .84 + 20 + (weg ? unten * .35 : 0)),
+        r,
+        r * .84);
     final sweep = math.pi * 2 / b.den;
     final stack = SizedBox(
       width: size.width,
@@ -542,9 +575,12 @@ class _LumoBoardBruchBildState extends State<LumoBoardBruchBild>
 // =========================================================== Zahlenstrahl
 
 class _StrahlPainter extends CustomPainter {
-  _StrahlPainter(this.line, this.t, this.color, this.zugriff);
+  _StrahlPainter(this.line, this.t, this.color, this.zugriff, this.schrift);
 
   final LumoBoardNumberLine line;
+
+  /// Schrift der umgebenden Tafel (gleiche Familie wie die übrigen Texte).
+  final TextStyle schrift;
 
   /// Wie viele Sprünge schon gezeichnet sind (mit Bruchteil).
   final double t;
@@ -558,7 +594,7 @@ class _StrahlPainter extends CustomPainter {
 
   void _text(Canvas canvas, String s, Offset center, TextStyle style) {
     final tp = TextPainter(
-        text: TextSpan(text: s, style: style),
+        text: TextSpan(text: s, style: schrift.merge(style)),
         textDirection: TextDirection.ltr)
       ..layout();
     tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
@@ -593,13 +629,18 @@ class _StrahlPainter extends CustomPainter {
       canvas.drawLine(Offset(x(v), y - (big ? 7 : 4)),
           Offset(x(v), y + (big ? 7 : 4)), big ? chalk : thin);
     }
+    final reachedStops = line.start == null && line.hops.isEmpty
+        ? const <int>[]
+        : line.stops.sublist(0, t.floor().clamp(0, line.hops.length) + 1);
     var lastLabel = -100.0;
     for (var v = line.from; v <= line.to; v++) {
       if (!(v % major == 0 || v == line.from || v == line.to)) continue;
       if (x(v) - lastLabel < 22 && v != line.to) continue;
+      // Wo ein Haltepunkt steht, gilt seine Zahl; die Skala tritt zurück.
+      if (reachedStops.any((st) => (x(st) - x(v)).abs() < 20)) continue;
       lastLabel = x(v);
-      _text(canvas, '$v', Offset(x(v), y + 17),
-          const TextStyle(color: Colors.white70, fontSize: 11.5));
+      _text(canvas, '$v', Offset(x(v), y + 19),
+          const TextStyle(color: Colors.white60, fontSize: 11.5));
     }
 
     final stops = line.stops;
@@ -657,10 +698,8 @@ class _StrahlPainter extends CustomPainter {
     }
 
     final reached = t.floor().clamp(0, line.hops.length);
-    var row = 0;
-    var lastX = -100.0;
+    if (line.start == null && line.hops.isEmpty) return;
     for (var k = 0; k <= reached; k++) {
-      if (line.start == null && line.hops.isEmpty) break;
       final sx = x(stops[k]);
       final mark = zugriff.partMark(k);
       final pointed = zugriff.pointed(k);
@@ -674,16 +713,27 @@ class _StrahlPainter extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeWidth = pointed ? 3 : 1.4
             ..color = pointed ? _zeigeGelb : Colors.black54);
-      row = (sx - lastX).abs() < 28 ? (row + 1) % 2 : 0;
-      lastX = sx;
-      _text(
-          canvas,
-          '${stops[k]}',
-          Offset(sx, y + 36 + row * 17),
-          TextStyle(
-              color: mark ?? (k == reached && k > 0 ? color : Colors.white),
-              fontSize: 16,
-              fontWeight: FontWeight.w900));
+    }
+    // Zahlen der Haltepunkte: eine Zeile, nur bei Platzmangel eine zweite.
+    final order = [for (var k = 0; k <= reached; k++) k]
+      ..sort((a, b) => stops[a].compareTo(stops[b]));
+    final rows = <List<(double, double)>>[[], []];
+    for (final k in order) {
+      final mark = zugriff.partMark(k);
+      final style = schrift.merge(TextStyle(
+          color: mark ?? (k == reached && k > 0 ? color : Colors.white),
+          fontSize: 16,
+          fontWeight: FontWeight.w900));
+      final tp = TextPainter(
+          text: TextSpan(text: '${stops[k]}', style: style),
+          textDirection: TextDirection.ltr)
+        ..layout();
+      final sx = x(stops[k]);
+      final l = sx - tp.width / 2 - 3, r = sx + tp.width / 2 + 3;
+      var row = 0;
+      if (rows[0].any((o) => l < o.$2 && r > o.$1)) row = 1;
+      rows[row].add((l, r));
+      tp.paint(canvas, Offset(sx - tp.width / 2, y + 11 + row * 19));
     }
   }
 
@@ -729,7 +779,8 @@ class LumoBoardZahlenstrahlBild extends StatelessWidget {
                     curve: Curves.easeInOut,
                     builder: (context, t, _) => CustomPaint(
                       key: ValueKey('lumo-board-line-${zugriff.id}'),
-                      painter: _StrahlPainter(line, t, farbe, zugriff),
+                      painter: _StrahlPainter(line, t, farbe, zugriff,
+                          DefaultTextStyle.of(context).style),
                     ),
                   ),
                 ),
