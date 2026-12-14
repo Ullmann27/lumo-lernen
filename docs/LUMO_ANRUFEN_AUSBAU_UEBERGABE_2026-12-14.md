@@ -26,8 +26,10 @@ Goldens bleiben unverändert. Keine APK für diesen Zwischenstand.
 - `lumo_board_scene_view.dart`: Anschluss der vier Bausteine.
 
 Geprüft: `flutter analyze lib/features/tutoring lib/domain/tutoring` ohne
-neue Meldungen. **Nicht geprüft:** keine Tests gelaufen, kein Bild
-angesehen, nicht auf dem Gerät.
+neue Meldungen; `flutter test test/lumo_call/board test/tafel_nachhilfe`:
+191 bestanden (nur die bisherigen Tests; für die neuen Bausteine gibt es
+noch keine). **Nicht geprüft:** kein Bild der neuen Bausteine angesehen,
+Node-Tests nicht gelaufen, nicht auf dem Gerät.
 
 ## Offen, in dieser Reihenfolge
 
