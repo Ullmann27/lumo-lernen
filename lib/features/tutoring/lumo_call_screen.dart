@@ -1184,6 +1184,18 @@ class _LumoCallScreenState extends State<LumoCallScreen>
       pending: _isSyllableTrial ? null : _pendingClarification,
     );
     _pendingClarification = _isSyllableTrial ? null : intent.pending;
+    // Schmale Staatskunde-Route (Tafel-Ausbau 14.12.2026): „Was ist
+    // Politik?“ bekommt nur die feste Offline-Wissenstafel, nie den Server.
+    // Parteien, Politiker, Wahlkampf und alle anderen Sperrthemen bleiben beim
+    // festen Stopp-Satz unten.
+    if (!_isSyllableTrial &&
+        intent.kind == LumoCallIntentKind.safetyRedirect &&
+        LumoCallSafety.civicsBasics(raw) &&
+        _startTafel(raw, nur: LumoBoardTopic.knowledge)) {
+      _pendingClarification = null;
+      _lesson = null;
+      return;
+    }
     if (!_isSyllableTrial &&
         intent.kind != LumoCallIntentKind.safetyRedirect) {
       // Correctness and handwritten points stay on the device, even during
@@ -1194,6 +1206,15 @@ class _LumoCallScreenState extends State<LumoCallScreen>
         return;
       }
       if (lumoProperFractionQuestion(raw) != null && _startTafel(raw)) {
+        _pendingClarification = null;
+        _lesson = null;
+        return;
+      }
+      // Tafel-Ausbau 14.12.2026: Bruchrechnungen mit gleichem Nenner,
+      // Vergleichen, Kürzen, Erweitern, Bruch bauen. Nur wenn der neue
+      // Bruch-Ablauf die Eingabe wirklich übernimmt; sonst bleibt alles wie
+      // bisher (Rückfrage, Übungsstunde, „noch nicht an der Tafel“).
+      if (_startTafel(raw, nur: LumoBoardTopic.fractionOps)) {
         _pendingClarification = null;
         _lesson = null;
         return;
@@ -1480,10 +1501,11 @@ class _LumoCallScreenState extends State<LumoCallScreen>
   /// Neue Aufgabe aus dem Chat: nur wenn die Offline-Erkennung sie sicher
   /// (oder mit klarer Rückfrage) zuordnet. Sonst bleibt alles wie bisher
   /// (Server-Frage bzw. „nicht verstanden“).
-  bool _startTafel(String raw) {
+  bool _startTafel(String raw, {LumoBoardTopic? nur}) {
     final tutor = LumoBoardTutor();
     final turn = tutor.start(raw);
     if (turn.topic == LumoBoardTopic.unknown) return false;
+    if (nur != null && turn.topic != nur) return false;
     _tafelPlayer?.endSession();
     _tafelTutor = tutor;
     _tafelPlayer = LumoBoardPlayer();
