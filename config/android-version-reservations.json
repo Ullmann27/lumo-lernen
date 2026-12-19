@@ -448,6 +448,17 @@
       "native_tree": "63aa980830cc83cd4c678ebb44228b9e6ee7b74f",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.23+2163",
+      "status": "reserved_for_local_kart_v2_test",
+      "github_branch": "feature/lumo-kart-v2",
+      "gitlab_branch": "feature/lumo-kart-v2",
+      "host_parent_commit": "600bb52d0720b28c51ef1faf104864904aabf5ab",
+      "native_commit": "de597032d804ee7c3aef2fdece2590c7fbf7b8d2",
+      "native_tree": "130c430695bf687d025ca2eb0ec7589bedca730c",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
