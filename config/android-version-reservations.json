@@ -459,6 +459,16 @@
       "native_tree": "130c430695bf687d025ca2eb0ec7589bedca730c",
       "binary_exists": false,
       "release_accepted": false
+    },
+    {
+      "version": "0.15.39+2179",
+      "status": "reserved_for_local_kart_gp_test_only",
+      "github_branch": "dev/kart-comet-27",
+      "host_parent_commit": "5c66313a8ddda56f5b34def6358a0c0d25116c6f",
+      "native_commit": "9425406fd73a6c6249cdb9c476389e6cc130fe84",
+      "native_tree": "6bff9748ffc3e5b940b05229e83aaab96e564b1e",
+      "binary_exists": false,
+      "release_accepted": false
     }
   ],
   "scope": "Package-specific reservations; refresh live runs and releases before build. Archive size is not APK size. Reservation is not build acceptance.",
